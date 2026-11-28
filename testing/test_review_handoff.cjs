@@ -27,6 +27,14 @@ for (const org of orgs) {
     assert.ok(s.includes(want),s);
     assert.ok(s.includes(org.ein));assert.ok(s.includes('Next step'));assert.equal(JSON.stringify(r),before);
   }
+  const timed={...base,state:'TN',organization_name:org.name,ein:org.ein,
+    lab_diagnostic:{code:'NY_CONNECTOR_TAB_READY_TIMEOUT',completed_count:0}};
+  assert.match(ui.reviewHandoff(timed),/search form did not become ready/);
+  assert.doesNotMatch(ui.reviewHandoff(timed),/verification/i);
+  const verified={...timed,lab_diagnostic:{...timed.lab_diagnostic,prior_readiness_code:'NY_CONNECTOR_TN_VERIFICATION_PENDING'}};
+  const handoff=ui.reviewHandoff(verified);
+  assert.ok(handoff.includes('verification step')&&handoff.includes('retry also ended')&&handoff.includes(org.ein));
+  for(const status of ['Current','Delinquent','Not Registered','Exempt'])assert.equal(ui.reviewHandoff({...verified,status,success:true}),'');
   for(const status of ['Current','Delinquent','Not Registered','Exempt'])assert.equal(ui.reviewHandoff({...base,status}), '');
   assert.equal(ui.reviewHandoff({...base,identity_review:{candidates:[{name:org.name}]}}),'');
   assert.equal(ui.reviewHandoff({...base,status:'Site Not Reachable',source_availability:{schema:1,kind:'transport_error'}}),'');

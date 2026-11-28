@@ -208,6 +208,14 @@
     let action = '';
     if (result.state === 'NV' && /charitable solicitation registration or exemption|Review the entity's filing scope/i.test(note)) {
       action = 'Check Nevada filing history for a charitable solicitation registration or exemption under the legal name shown above. Compare the filing year and organization before assigning a status.';
+    } else if (result.state === 'TN' && (diagnostic.code === 'NY_CONNECTOR_TN_VERIFICATION_PENDING' ||
+        diagnostic.prior_readiness_code === 'NY_CONNECTOR_TN_VERIFICATION_PENDING')) {
+      reason = 'The Tennessee registry verification step kept the Search button unavailable.';
+      if (diagnostic.prior_readiness_code) reason += ' The retry also ended before the search form was ready.';
+      action = 'Open the Tennessee registry, complete its verification if prompted, and search using the organization name and EIN shown here.';
+    } else if (result.state === 'TN' && diagnostic.code === 'NY_CONNECTOR_TAB_READY_TIMEOUT' && diagnostic.completed_count === 0) {
+      reason = 'The Tennessee search form did not become ready before the check ended.';
+      action = 'Open the Tennessee registry to check the form, or retry Tennessee from this row.';
     } else if (/EIN_CONFLICT|TAX_ID_CONFLICT|ATTACHMENT_IDENTITY_CONFLICT/.test(codes)) {
       reason = 'The tax ID on the state record or filing conflicts with the entered EIN.';
       action = 'Compare the EIN on the state filing with the entered EIN. Use a filing belonging to the entered organization before assigning its status.';

@@ -410,7 +410,14 @@ def final_four_asset(name, text):
                 const retry=await externalLookup(state,names,retrySignal);
                 if(retry?.state===state && (!retrySignal.aborted || (!signal?.aborted &&
                     retrySignal.reason?.name==='TimeoutError' && retry.identity_review?.candidates?.length &&
-                    retry.lab_diagnostic?.code==='NY_CONNECTOR_TIMEOUT')))result=retry;
+                    retry.lab_diagnostic?.code==='NY_CONNECTOR_TIMEOUT'))) {
+                  result=retry;
+                  if(retry.success===false && diagnostic.code==='NY_CONNECTOR_TN_VERIFICATION_PENDING' &&
+                      retry.lab_diagnostic?.code==='NY_CONNECTOR_TAB_READY_TIMEOUT' &&
+                      retry.lab_diagnostic.completed_count===0) {
+                    result={...retry,lab_diagnostic:{...retry.lab_diagnostic,prior_readiness_code:diagnostic.code}};
+                  }
+                }
               } catch(error) {
                 if(error?.stopCleanupFailed)throw error;
                 signal?.throwIfAborted();
