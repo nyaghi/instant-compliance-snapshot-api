@@ -1222,18 +1222,19 @@
       throw new Error('REGISTRY_TN_PAGINATION_INCOMPLETE');
     return {grid,rows,values,total:Number(count[3]),page:Number(current),first:Number(count[1]),last:Number(count[2])};
   }
-  async function tnChanged(action, deadline, previous=null) {
+  async function tnChanged(action, deadline, previous=null, submittedName=null) {
     // Completion requires the observed loading cycle to finish and tnPage
     // to validate every column, row and pager count. An additional page timer
     // can be suspended while hidden and discard that completed grid later.
     let loadingSeen=false,lastParseError='';
     const loading=()=>[...document.querySelectorAll('[id^="SearchResults_"] .k-loading-mask')].some(visible);
-    try { return await wfcAwait("content:tnChanged:945:17",()=>(wait(()=>{
+    const completePage=()=>{
       loadingSeen ||= loading();
       if (!loadingSeen || loading()) return false;
       try { const page=tnPage();lastParseError='';return previous!==null&&JSON.stringify(page.values)===previous?false:page; }
       catch (error) { lastParseError=error.message;return false; }
-    },Math.max(1,Math.min(35000,deadline-Date.now())),{action,settle:0,relevant:mutations=>{
+    };
+    const gridChanged=mutations=>{
       loadingSeen ||= loading() || mutations.some(m=>[...m.addedNodes].some(n=>n.nodeType===1
         && (n.matches?.('.k-loading-mask') || n.querySelector?.('.k-loading-mask'))));
       return mutations.some(m=>{
@@ -1241,8 +1242,22 @@
         return el?.closest?.('[id^="SearchResults_"]') || [...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1
           && (n.matches?.('[id^="SearchResults_"]') || n.querySelector?.('[id^="SearchResults_"]')));
       });
-    }}))); } catch (error) {
+    };
+    try { return await wfcAwait("content:tnChanged:945:17",()=>wait(completePage,
+      Math.max(1,Math.min(35000,deadline-Date.now())),{action,relevant:gridChanged})); } catch (error) {
       if(error.message!=='REGISTRY_RESPONSE_INCOMPLETE')throw error;
+      if(submittedName!==null && loadingSeen && loading() && Date.now()<deadline){
+        const sameForm=()=>document.querySelector('input[id^="Name_"]')?.value===submittedName
+          && document.querySelector('input[id^="Filenumber_"]')?.value===''
+          && document.querySelector('input[id^="City_"]')?.value==='';
+        if(sameForm()){
+          try {
+            return await wait(()=>sameForm()?completePage():null,deadline-Date.now(),{relevant:gridChanged});
+          } catch (pendingError) {
+            if(pendingError.message!=='REGISTRY_RESPONSE_INCOMPLETE')throw pendingError;
+          }
+        }
+      }
       throw new Error(lastParseError || (!loadingSeen ? 'REGISTRY_TN_SEARCH_NOT_STARTED' : loading() ? 'REGISTRY_TN_RESPONSE_PENDING' : 'REGISTRY_TN_RESPONSE_INCOMPLETE'));
     }
   }
@@ -1276,7 +1291,7 @@
     set(document.querySelector('input[id^="City_"]'),'');
     tnObserved.clear();
     tnAbsentDetailProof=null;
-    let page=await wfcAwait("content:tnSearch:991:13",()=>(tnChanged(()=>search.click(),deadline))),total=page.total;
+    let page=await wfcAwait("content:tnSearch:991:13",()=>(tnChanged(()=>search.click(),deadline,null,query.name))),total=page.total;
     if (total > 1000) throw new Error('REGISTRY_TN_RESULT_LIMIT');
     const nextPage=async(action,previous)=>{
       if(Date.now()>=deadline)throw new Error('REGISTRY_TN_PAGINATION_INCOMPLETE');
@@ -1389,7 +1404,8 @@
     const buttons=[...page.rows[indexes[0].index].querySelectorAll('button')].filter(el=>text(el)==='Details');
     if(buttons.length!==1)throw new Error('REGISTRY_TN_DETAIL_NOT_OBSERVED');
     const detailEnd=Math.min(deadline,Date.now()+25000);
-    const request=await wfcAwait("content:tnDetail:1071:18",()=>(tnRequestWatch(selected.identifier,detailEnd,(phase,extra)=>tnTrace(phase,started,extra),quietDetail)));
+    const transferEnd=Math.min(deadline-12000,detailEnd+8000);
+    const request=await wfcAwait("content:tnDetail:1071:18",()=>(tnRequestWatch(selected.identifier,Math.max(detailEnd,transferEnd),(phase,extra)=>tnTrace(phase,started,extra),quietDetail)));
     if(Date.now()>=detailEnd){request.stop();throw new Error('REGISTRY_RESPONSE_INCOMPLETE');}
     let retryTimer,detailStarted=false,retryUsed=false;
     const loading=()=>[...document.querySelectorAll('.k-loading-mask')].some(visible);
@@ -1450,18 +1466,37 @@
       }})));
     } catch(error) {
       tnTrace('detail-incomplete',started,{request_observed:detailStarted,retried:retryUsed});
-      if(error.message==='REGISTRY_TN_DETAIL_TRANSFER_FAILED'&&allowRecovery&&!retryUsed
-          &&detailEnd-Date.now()>=1500&&!loading()&&tnObserved.get(selected.identifier)===selected
-          &&document.querySelector('input[id^="Name_"]')?.value===selected.search_name){
-        request.stop();window.removeEventListener?.('error',publicError);clearTimeout(retryTimer);
-        tnTrace('transfer-retry',started);
-        return tnDetail(query,detailEnd,quietDetail,false);
+      // A proved 200 response can still be transferring. Observe that same
+      // modal without another click, reserving the existing financial-read time.
+      if(error.message==='REGISTRY_RESPONSE_INCOMPLETE' && request.started && !request.finished
+          && request.headers===200 && !request.terminal && transferEnd>Date.now()
+          && loading() && tnObserved.get(selected.identifier)===selected) {
+        try {
+          const sameRecord=()=>tnObserved.get(selected.identifier)===selected
+            && document.querySelector('input[id^="Name_"]')?.value===selected.search_name
+            && !document.querySelector('input[id^="Filenumber_"]')?.value
+            && !document.querySelector('input[id^="City_"]')?.value;
+          fields=await wait(()=>{
+            if(!sameRecord())return null;
+            const value=readDetail();
+            return value?.Name===selected.name?value:null;
+          },transferEnd-Date.now(),{signal:{target:window,type:'message'}});
+        } catch (pendingError) { error=pendingError; }
       }
-      if(error.message==='REGISTRY_RESPONSE_INCOMPLETE'&&request.started&&!request.finished)
-        throw new Error('REGISTRY_TN_DETAIL_RESPONSE_PENDING');
-      if(error.message==='REGISTRY_RESPONSE_INCOMPLETE' && !detailStarted)
-        throw new Error(retryUsed?'REGISTRY_TN_DETAIL_RETRY_NOT_STARTED':'REGISTRY_TN_DETAIL_NOT_STARTED');
-      throw error;
+      if(!fields) {
+        if(error.message==='REGISTRY_TN_DETAIL_TRANSFER_FAILED'&&allowRecovery&&!retryUsed
+            &&detailEnd-Date.now()>=1500&&!loading()&&tnObserved.get(selected.identifier)===selected
+            &&document.querySelector('input[id^="Name_"]')?.value===selected.search_name){
+          request.stop();window.removeEventListener?.('error',publicError);clearTimeout(retryTimer);
+          tnTrace('transfer-retry',started);
+          return tnDetail(query,detailEnd,quietDetail,false);
+        }
+        if(error.message==='REGISTRY_RESPONSE_INCOMPLETE'&&request.started&&!request.finished)
+          throw new Error('REGISTRY_TN_DETAIL_RESPONSE_PENDING');
+        if(error.message==='REGISTRY_RESPONSE_INCOMPLETE' && !detailStarted)
+          throw new Error(retryUsed?'REGISTRY_TN_DETAIL_RETRY_NOT_STARTED':'REGISTRY_TN_DETAIL_NOT_STARTED');
+        throw error;
+      }
     } finally {clearTimeout(retryTimer);request.stop();window.removeEventListener?.('error',publicError);}
     tnTrace('detail-ready',started);
     try { Object.assign(fields,await wfcAwait("content:tnDetail:1126:31",()=>(wait(()=>{

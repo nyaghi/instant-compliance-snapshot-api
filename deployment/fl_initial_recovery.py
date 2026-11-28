@@ -1,6 +1,21 @@
 """Only pre-response transport failures qualify for FL initial-GET recovery."""
 from html import unescape
 import re
+from urllib.parse import parse_qs, urlsplit
+
+
+def charity_application_error(url):
+    """FDACS explicitly redirects a failed Check-A-Charity request to this page."""
+    if not isinstance(url, str):
+        return False
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return False
+    return (parsed.scheme == "https" and parsed.netloc.lower() == "csapp.fdacs.gov"
+            and parsed.path.casefold() == "/cspublicapp/errorpage/generalerror.aspx"
+            and parse_qs(parsed.query).get("aspxerrorpath") == [
+                "/CSPublicApp/CheckACharity/CheckACharity.aspx"])
 
 _CODES = {"ERR_TIMED_OUT", "ERR_CONNECTION_TIMED_OUT", "ERR_CONNECTION_RESET",
           "ERR_CONNECTION_CLOSED", "ERR_CONNECTION_REFUSED", "ERR_EMPTY_RESPONSE"}

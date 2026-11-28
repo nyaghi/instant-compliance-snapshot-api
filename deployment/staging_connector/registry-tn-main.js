@@ -77,7 +77,7 @@
     const id=observedId(m.identifier);
     if(!id){emit({id:m.id},'unavailable');return;}
     stop();
-    const budget=Math.min(25000,m.budget_ms);
+    const budget=Math.min(33000,m.budget_ms);
     active={id:m.id,recordId:id,expires:Date.now()+budget,xhr:null};
     if(m.quiet_detail===true) {
       try { active.restoreOpening=quietOpening(active); } catch { /* Preserve normal behavior if the widget changed. */ }

@@ -9,7 +9,7 @@ from deployment.fl_initial_recovery import initial_transport_failure
 ROOT=Path(__file__).resolve().parents[1]
 CASES=json.loads((ROOT/'testing/fixtures/gate54-state-controls.json').read_text())['cases'][:70]
 
-def run_case(case,first_error=None,unavailable=False,negative=False,wrong_ein=False,partial=False,post_timeout=False,master=c):
+def run_case(case,first_error=None,unavailable=False,negative=False,wrong_ein=False,partial=False,post_timeout=False,master=c,migration=False,application_error=None):
     now=[0.];page=MagicMock();visits=[];routes=[];wire=[];registered=[]
     def response():
         r=MagicMock();r.status=200;r.headers=Message();r.headers['Content-Type']='text/html';r.read1.side_effect=[b'<html>Complete registry response</html>',b''];r.__enter__.return_value=r;return r
@@ -25,6 +25,8 @@ def run_case(case,first_error=None,unavailable=False,negative=False,wrong_ein=Fa
     def goto(url,**kw):
         visits.append({'url':url,'timeout':kw['timeout']});now[0]+=.1
         if url=='about:blank':return SimpleNamespace(status=200)
+        if application_error and not registered:
+            return SimpleNamespace(status=200,url=application_error)
         if registered:
             route=MagicMock();route.request=SimpleNamespace(url=url,method='GET',resource_type='document',post_data_buffer=None,all_headers=lambda:{'Cookie':'session=kept'})
             registered[-1](route);routes.append(route)
@@ -46,7 +48,16 @@ def run_case(case,first_error=None,unavailable=False,negative=False,wrong_ein=Fa
     row=case['name']+' License/Registration Number CH12345 Expiration Date 12/31/2027 Status Current EIN '+('999999999' if wrong_ein else case['ein'])
     page.evaluate.return_value=[{'index':0,'text':row}]
     with patch.object(master.time,'monotonic',side_effect=lambda:now[0]),patch.object(master.time,'sleep',side_effect=lambda seconds:now.__setitem__(0,now[0]+seconds)),patch.object(master,'fl_business_lookup_enabled',return_value=False),patch.object(master,'reviewed_queries_first',return_value=[case['name']]),patch.object(master.checker,'find_visible_input',return_value=page),patch.object(master,'readable_page_text',return_value='No records found' if negative else row),patch.object(master,'no_registry_results_seen',return_value=negative),patch.object(master,'registry_candidate_fields',return_value={'status':'Current'}),patch.object(master.urllib.request,'build_opener',return_value=opener):
-        r=master.search_fl(page,SimpleNamespace(organization_name=case['name'],ein=case['ein']))
+        org=SimpleNamespace(organization_name=case['name'],ein=case['ein'])
+        if migration:
+            transport=master.FloridaVerifiedTransport(page)
+            transport.observe_charity_errors=True
+            try:
+                r=master.search_fl_with_transport(page,org,transport,migration=MagicMock())
+            finally:
+                transport.close()
+        else:
+            r=master.search_fl(page,org)
     return r,visits,wire,now[0],page,routes
 
 class InitialRecovery(unittest.TestCase):

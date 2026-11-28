@@ -2,7 +2,7 @@ from __future__ import annotations
 from deployment.workflow_observation import workflow_call, trace_return, workflow_stage
 from deployment.initial_source_access import attempt as initial_source_attempt, call as initial_source_call, page as initial_source_page
 from deployment.fl_access_diagnostics import call as fl_access_call, step as fl_access_step
-from deployment.fl_initial_recovery import initial_transport_failure
+from deployment.fl_initial_recovery import charity_application_error, initial_transport_failure
 
 
 import base64
@@ -20307,6 +20307,8 @@ class FloridaVerifiedTransport:
         self.enabled = False
         self.initial_timeout_recovery = False
         self.error = None
+        self.charity_application_failed = False
+        self.observe_charity_errors = False
         self.deadline = 0.0
         self.handler = self.route
 
@@ -20375,6 +20377,11 @@ class FloridaVerifiedTransport:
                 location = response.headers.get("Location")
                 if location and not self.allows(urljoin(request.url, location)):
                     raise ValueError("Florida registry redirect left the verified HTTPS origin")
+                if (self.observe_charity_errors and request.resource_type == "document"
+                        and request.url.split("?", 1)[0].casefold() == FL_CHECK_A_CHARITY_URL.casefold()
+                        and 300 <= response.status < 400 and location
+                        and charity_application_error(urljoin(request.url, location))):
+                    raise FloridaApplicationError()
                 if response.headers.get("Content-Encoding", "identity").lower() != "identity":
                     raise ValueError("Unexpected encoding from Florida registry transport")
                 chunks, size = [], 0
@@ -20421,6 +20428,16 @@ def search_fl(page, org):
             and canonical_name_punctuation(run.name) == org.organization_name):
         from deployment.fl_registry_migration import MigrationCheck
         migration = MigrationCheck(sys.modules[__name__], run)
+        transport.observe_charity_errors = True
+    def observe_navigation(request):
+        if (request.resource_type == "document" and request.frame == page.main_frame
+                and charity_application_error(request.url) and request.redirected_from is not None
+                and request.redirected_from.url.split("?", 1)[0].casefold()
+                == FL_CHECK_A_CHARITY_URL.casefold()):
+            transport.charity_application_failed = True
+
+    if migration is not None:
+        page.on("request", observe_navigation)
     try:
         if migration is None:
             return search_fl_with_transport(page, org, transport)
@@ -20428,6 +20445,7 @@ def search_fl(page, org):
         return migration.finish(result, org)
     finally:
         if migration is not None:
+            page.remove_listener("request", observe_navigation)
             migration.close()
         transport.close()
 
@@ -20605,6 +20623,10 @@ def _fl_transient_public_error(exc):
 
 class FloridaEntryTimeout(TimeoutError):
     """A fresh registry form did not return headers within its lookup allowance."""
+
+
+class FloridaApplicationError(OSError):
+    """The state explicitly reported a failure serving the charity application."""
 
 
 def fl_business_public_rows(query: str, deadline: float) -> list:
@@ -20842,22 +20864,43 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
 
     def load_fl_search_page():
         last_error = None
+        # FDACS can take 15 seconds to send its own application-error redirect.
+        # Share the existing 12 s native + 8 s verified GET allowance.
+        patient_entry = migration is not None and not transport.enabled
+        recovery_seconds = 8.0
         for attempt in range(2):
             if deadline_expired():
                 raise TimeoutError("FL lookup exceeded its bounded search window")
             try:
                 if fl_verified_transport_first():
                     transport.enable()
-                fl_access_call("browser_entry", page.goto, url, wait_until="commit", timeout=remaining_ms(12000))
+                entry_started = time.monotonic()
+                limit = 16000 if patient_entry and attempt == 0 else 12000
+                saved_deadline = transport.deadline
+                if patient_entry and attempt == 1 and transport.initial_timeout_recovery:
+                    transport.deadline = min(saved_deadline, entry_started + recovery_seconds)
+                    limit = min(limit, max(1, int(recovery_seconds * 1000)))
+                try:
+                    entry = fl_access_call("browser_entry", page.goto, url, wait_until="commit", timeout=remaining_ms(limit))
+                finally:
+                    transport.deadline = saved_deadline
+                    if patient_entry and attempt == 0:
+                        recovery_seconds = max(0.0, min(8.0, 20.0 - (time.monotonic() - entry_started)))
+                if migration is not None and (transport.charity_application_failed or charity_application_error(getattr(entry, "url", None))):
+                    raise FloridaApplicationError()
                 if transport.error:
                     raise transport.error
                 return
             except Exception as exc:
+                if isinstance(exc, FloridaApplicationError) or isinstance(transport.error, FloridaApplicationError) or (migration is not None and transport.charity_application_failed):
+                    raise FloridaApplicationError() from exc
                 if transport.error:
                     cause = getattr(transport.error, "reason", transport.error)
                     if transport.initial_timeout_recovery and initial_transport_failure(cause):
                         raise FloridaEntryTimeout("Florida Check-A-Charity recovery form did not respond") from transport.error
                     raise transport.error
+                if patient_entry and attempt == 1 and transport.initial_timeout_recovery and initial_transport_failure(exc):
+                    raise FloridaEntryTimeout("The Florida legacy search did not return within the shared entry allowance") from exc
                 if "ERR_CERT_AUTHORITY_INVALID" in str(exc):
                     if transport.enabled:
                         raise FloridaCertificateError("Florida registry certificate verification failed") from exc
@@ -21200,6 +21243,8 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                 if not transport.enabled and initial_transport_failure(exc):
                     transport.recover_initial_timeout()
                 raise
+            if migration is not None and (transport.charity_application_failed or charity_application_error(getattr(submitted.value, "url", None))):
+                raise FloridaApplicationError()
             if submitted.value is None or submitted.value.status >= 400:
                 raise ValueError("Florida search submission did not return a successful document")
             # Skip the rendering pause only on the submitted official form with
@@ -21270,11 +21315,17 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
             completed_search_form = False
             last_error = exc
             result.error = f"FL error: {exc}"
-            if isinstance(exc, FloridaEntryTimeout):
+            if migration is not None and (transport.charity_application_failed or isinstance(transport.error, FloridaApplicationError)):
+                exc = FloridaApplicationError("Florida reported a charity application error")
+            if isinstance(exc, (FloridaApplicationError, FloridaEntryTimeout)):
                 result.status = "Site Not Reachable"
                 result.reason_code = "FL_SOURCE_NOT_RESPONDING"
                 result.raw_status_text = "Florida registry did not respond"
                 result.source_note = "The Florida registry did not return a usable response on the original connection or the fresh connection. No registration status could be verified."
+                if isinstance(exc, FloridaApplicationError):
+                    result.raw_status_text = "Florida reported a charity search application error"
+                    result.source_note = ("Florida redirected the charity search to its application error page. "
+                                          "The legacy registry could not verify a registration.")
                 result.success = False
                 return result
             if isinstance(exc, FloridaCertificateError):

@@ -98,7 +98,7 @@ test('large grid without a page-size control and a discontinuous grid fail conse
 test('initial zero grid cannot become Not Registered before source completion',async()=>{const f=fixture({rows:[],activity:false});await assert.rejects(f.search(),/SEARCH_NOT_STARTED/);});
 test('completed zero results require the count, zero page, and explicit empty marker',async()=>{const f=fixture({rows:[]});assert.equal((await f.search()).total,0);});
 test('verification/form readiness failure is distinct from no records',async()=>{const f=fixture({ready:false});await assert.rejects(f.search(),/VERIFICATION_OR_FORM_PENDING/);});
-test('late response is not accepted',async()=>{const f=fixture({responseDelay:40000});await assert.rejects(f.search(),/RESPONSE_PENDING/);});
+test('response after the original command deadline is not accepted',async()=>{const f=fixture({responseDelay:47000});await assert.rejects(f.search(),/RESPONSE_PENDING/);});
 test('the next alias waits for the prior detail modal to finish closing',async()=>{const f=fixture({closedInitially:false,closeDelay:350});assert.equal((await f.search()).total,2);});
 test('a normal delayed modal close can complete inside the original command budget',async()=>{const f=fixture({closedInitially:false,closeDelay:5000});assert.equal((await f.search()).total,2);});
 test('a modal that never closes cannot submit or accept a new search',async()=>{const f=fixture({closedInitially:false,closeDelay:50000});await assert.rejects(f.search(),/DETAIL_CLOSE_PENDING/);});
@@ -226,3 +226,30 @@ if(process.env.CC_TN_ROSTER){
   }
  });
 }
+
+test('slow TN responses keep one search and one detail inside the existing command deadline',async()=>{
+ const f=fixture({responseDelay:37000,headerStatus:200,detailLoading:true,detailDelay:27000});
+ const start=f.time;assert.equal((await f.search()).total,2);assert.equal(f.time-start,37000);
+ const detailStart=f.time;
+ assert.equal((await f.detail()).fields['CO Number'],'CO2559');
+ assert.equal(f.time-detailStart,27000);assert.equal(f.clicks,1);
+});
+test('TN deadline and incomplete transfers never authorize a match',async()=>{
+ const end=fixture({responseDelay:49000});
+ await assert.rejects(end.search(),/RESPONSE_PENDING/);assert.equal(end.time,46000);
+ for(const options of [{headerStatus:200,detailDelay:34000},{detailDelay:27000},
+   {headerStatus:200,detailDelay:27000,detailName:'OTHER'},{headerStatus:503,detailDelay:27000}]){
+  const f=fixture({...options,detailLoading:true});await f.search();const start=f.time;
+  await assert.rejects(f.detail(),/RESPONSE_(?:PENDING|INCOMPLETE)/);assert.ok(f.time-start<=33000);assert.equal(f.clicks,1);
+ }
+});
+if(process.env.CC_TN_ROSTER)test('100 recorded organizations recover delayed matching TN source fields once',async()=>{
+ const orgs=JSON.parse(fs.readFileSync(process.env.CC_TN_ROSTER,'utf8')).slice(0,100);
+ assert.equal(new Set(orgs.map(o=>o.ein)).size,100);
+ for(const [i,{name}] of orgs.entries()){
+  const id='CO'+(100000+i),row=['Details','','',id,name,'','Active','BOSTON','Massachusetts','MA','1/1/2025'];
+  const f=fixture({queryName:name,targetId:id,rows:[row],detailId:id,detailName:name,
+   responseDelay:37000,headerStatus:200,detailLoading:true,detailDelay:27000});
+  assert.equal((await f.search()).total,1);assert.equal((await f.detail()).fields.Name,name);assert.equal(f.clicks,1);
+ }
+});
