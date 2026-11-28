@@ -1689,7 +1689,8 @@
 
       const states = selectedStates();
 
-      const organizationNameValue = window.CCIdentity?.matchingName?.() || organizationName.value.trim();
+      const organizationNameValue = organizationName.value.trim();
+      const registryMatchingName = window.CCIdentity?.matchingName?.() || organizationNameValue;
 
       const einValue = ein.value.trim();
 
@@ -1767,7 +1768,7 @@
 
       try {
         trackFunnelEvent("free_search_form_submitted", { state: states[0] || "" });
-        const results = await runStateChecks(states, einValue, emailValue, organizationNameValue, runController?.signal);
+        const results = await runStateChecks(states, einValue, emailValue, registryMatchingName, runController?.signal);
         stopElapsedTimer();
 
         renderResults(results);

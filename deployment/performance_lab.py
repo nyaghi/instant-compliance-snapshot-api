@@ -215,6 +215,7 @@ def final_four_asset(name, text):
           return;
         }
         if (organizationNameValue !== organizationName.value.trim() || einValue !== ein.value.trim()
+          || registryMatchingName !== (window.CCIdentity?.matchingName?.() || organizationName.value.trim())
           || emailValue !== email.value.trim() || states.join(",") !== selectedStates().join(",")
           || (namesRequired() && !window.CCIdentity?.ready())) {
           await window.CCNYConnector?.release();
