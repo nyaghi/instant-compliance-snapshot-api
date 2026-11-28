@@ -13,7 +13,7 @@
   const summary = document.getElementById("identitySummary");
   const elapsed = document.getElementById("identityElapsed");
   const addressList = document.getElementById("identityAddressList");
-  let addresses = [], officeEvidence = "", affiliateLegalName = "";
+  let addresses = [], officeEvidence = "", affiliateLegalName = "", irsChapterScope = "", affiliateNameNeeded = false;
   let revision = 0, reviewedIdentity = "", rows = [], busy = false, controller;
   let discoveryStartedAt = 0, discoveryInterval;
   const identity = () => `${einInput.value.replace(/\D/g, "")}|${nameInput.value.trim()}`;
@@ -30,7 +30,7 @@
     discoveryInterval = setInterval(() => { elapsed.textContent = `Finding names… ${discoveryTime()}`; }, 1000);
   }
   function invalidate() {
-    revision++; controller?.abort(); reviewedIdentity = ""; rows = []; addresses = []; affiliateLegalName = ""; officeEvidence = "";
+    revision++; controller?.abort(); reviewedIdentity = ""; rows = []; addresses = []; affiliateLegalName = ""; irsChapterScope = ""; affiliateNameNeeded = false; officeEvidence = "";
     addressList?.replaceChildren();
     clearInterval(discoveryInterval);
     if (elapsed) { elapsed.hidden = true; elapsed.textContent = ""; }
@@ -119,7 +119,7 @@
     const requestIdentity = identity(), requestRevision = ++revision;
     let discoveryCompleted = false;
     startDiscoveryTimer();
-    reviewedIdentity = ""; affiliateLegalName = ""; officeEvidence = ""; find.disabled = true; find.textContent = "Finding alternate names…";
+    reviewedIdentity = ""; affiliateLegalName = ""; irsChapterScope = ""; affiliateNameNeeded = false; officeEvidence = ""; find.disabled = true; find.textContent = "Finding alternate names…";
     nameInput.disabled = true; einInput.disabled = true;
     message.textContent = "Checking EIN-linked records in 14 states and the IRS…"; changed();
     controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 70000);
@@ -142,6 +142,8 @@
       if (requestRevision !== revision || requestIdentity !== identity()) return;
       rows = (data.names || []).slice(0, 7).map(row => ({...row, original: row.name, selected: !row.identity_conflict}));
       affiliateLegalName = typeof data.affiliate_legal_name === "string" ? data.affiliate_legal_name : "";
+      affiliateNameNeeded = data.affiliate_name_needed === true;
+      irsChapterScope = typeof data.irs_chapter_scope === "string" ? data.irs_chapter_scope : "";
       addresses = Array.isArray(data.addresses) ? data.addresses : [];
       officeEvidence = typeof data.ny_office_evidence === "string" && data.ny_office_evidence.length <= 16000 ? data.ny_office_evidence : "";
       const limitations = (data.sources || []).filter(source => !source.complete).map(source => `${source.source}: ${source.limitation || "Some records were unavailable."}`);
@@ -152,7 +154,7 @@
       discoveryCompleted = true;
     } catch (error) {
       if (requestRevision !== revision || requestIdentity !== identity()) return;
-      rows = []; addresses = []; affiliateLegalName = ""; officeEvidence = ""; reviewedIdentity = requestIdentity;
+      rows = []; addresses = []; affiliateLegalName = ""; irsChapterScope = ""; affiliateNameNeeded = false; officeEvidence = ""; reviewedIdentity = requestIdentity;
       message.textContent = "Alternate-name discovery could not finish. You can enter names manually or continue with your entered name. Registration checks have not started.";
     } finally {
       clearTimeout(timeout);
@@ -163,13 +165,20 @@
         find.disabled = busy; find.textContent = "Find names again"; review.hidden = !reviewedIdentity;
         summary.textContent = `${nameInput.value.trim()} · EIN ${einInput.value.trim()}`;
         if (affiliateLegalName) summary.textContent += " · EIN-linked registration name: " + affiliateLegalName;
+        if (affiliateNameNeeded) message.textContent = "The IRS identifies a separate chapter under this EIN. Enter its full registered name above and find names again to check this organization.";
+        if (irsChapterScope) summary.textContent += " · IRS chapter used for matching: " + irsChapterScope;
         render(); changed();
       }
     }
   });
   window.CCIdentity = Object.freeze({
-    ready: () => !!reviewedIdentity && reviewedIdentity === identity(),
-    matchingName: () => reviewedIdentity === identity() && affiliateLegalName ? affiliateLegalName : nameInput.value.trim(),
+    ready: () => !affiliateNameNeeded && !!reviewedIdentity && reviewedIdentity === identity(),
+    matchingName: () => {
+      const entered = nameInput.value.trim();
+      if (reviewedIdentity !== identity()) return entered;
+      if (affiliateLegalName) return affiliateLegalName;
+      return irsChapterScope ? entered + " - " + irsChapterScope : entered;
+    },
     officeEvidence: () => reviewedIdentity && reviewedIdentity === identity() ? officeEvidence : "",
     names: () => rows.filter(row => row.selected && row.name.trim()).map(row => row.name.trim()),
     setBusy(value) {

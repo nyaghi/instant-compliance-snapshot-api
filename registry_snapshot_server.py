@@ -3245,6 +3245,7 @@ def identity_irs_names(ein: str, deadline: float, *, metadata_only: bool = False
                               f"https://projects.propublica.org/nonprofits/organizations/{ein}", str(org.get("updated_at") or ""))
     result = {"names": [item] if item else [], "complete": False, "source_revision": org.get("data_source")}
     if grouped_secondary:
+        result["group_identity"] = {"ein": ein, "group": org.get("name", ""), "subordinate": secondary}
         result["group_name_note"] = "IRS group-ruling metadata identifies this subordinate in its secondary name field. The group primary name was not added as an organization alias."
     PUBLIC_PROFILE_CACHE[ein] = payload
     result["address"] = {key: org.get(key) for key in ("ein", "street", "city", "state", "zipcode")}
@@ -4600,6 +4601,20 @@ def discovery_non_name(value: str) -> bool:
     ))
 
 
+def discovery_chapter_scope(entered, ein, sources):
+    """An IRS subordinate line can constrain matching even without a state legal name."""
+    for source in sources:
+        group = source.get("group_identity") or {}
+        chapter = group.get("subordinate", "").strip()
+        if (source.get("source") == "IRS" and group.get("ein") == ein
+                and identity_name_key(entered) and identity_name_key(entered) == identity_name_key(group.get("group", ""))
+                and re.search(r"\b(?:chapter|branch|affiliate|division)\b", chapter, re.I)
+                and distinctive_match_tokens(chapter) - {"chapter", "branch", "affiliate", "division"}
+                and len(entered) + len(chapter) <= 495):
+            return chapter
+    return ""
+
+
 def discovery_affiliate_name(entered, ein, sources, names):
     """Prefer a current, same-EIN registered affiliate when the entered name is its family name."""
     family = identity_name_key(entered)
@@ -4745,6 +4760,14 @@ def discover_organization_names(organization_name: str, ein: str) -> dict:
         legal = discovery_affiliate_name(organization_name, canonical_ein_digits(ein), results, names)
         if legal:
             answer["affiliate_legal_name"] = legal
+        else:
+            chapter = discovery_chapter_scope(organization_name, canonical_ein_digits(ein), results)
+            if chapter:
+                scope_name = f"{organization_name} - {chapter}"
+                if separator_entity_scope_gap(scope_name, organization_name, ein):
+                    answer["irs_chapter_scope"] = chapter
+                else:
+                    answer["affiliate_name_needed"] = True
     answer["ny_office_evidence"] = ny_pack_offices(ein, results, key=NY_CONNECTOR_SIGNING_KEY, version=APP_VERSION, now=time.time())
     return answer
 

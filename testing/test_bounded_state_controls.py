@@ -30,6 +30,14 @@ class BoundedControls(TestCase):
             current = dict(name=legal, verified=True, evidence=[dict(source="Colorado",type="Registered name")])
             with self.subTest(ein=ein):
                 self.assertEqual(cc.discovery_affiliate_name(family,ein,[source],[current]),legal)
+                group = dict(source="IRS",complete=False,group_identity=dict(ein=ein,group=family,subordinate="Denver Chapter"))
+                self.assertEqual(cc.discovery_chapter_scope(family,ein,[group]),"Denver Chapter")
+                self.assertEqual(cc.discovery_chapter_scope(family,"000000001",[group]),"")
+                self.assertEqual(cc.discovery_chapter_scope(legal,ein,[group]),"")
+                if "D/B/A" in family:
+                    self.assertFalse(cc.separator_entity_scope_gap(family+" - Denver Chapter", family, ein))
+                else:
+                    self.assertTrue(cc.separator_entity_scope_gap(family+" - Denver Chapter", family, ein))
                 for wrong in [dict(source, complete=False),dict(source,organization_records=[dict(office,ein="999999999")])]:
                     self.assertEqual(cc.discovery_affiliate_name(family,ein,[wrong],[current]),"")
                 self.assertEqual(cc.discovery_affiliate_name(family,ein,[source],[dict(current,identity_conflict=True)]),"")
