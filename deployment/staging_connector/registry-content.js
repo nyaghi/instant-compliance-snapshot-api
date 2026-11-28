@@ -677,7 +677,13 @@
       if(m.phase==='ready'){state.ready=true;clearTimeout(timer);resolveReady();}
       else if(m.phase==='unavailable'){clearTimeout(timer);resolveReady();}
       else if(state.ready&&m.phase==='started'){state.started=true;nvTrace('http-search-started');}
-      else if(state.ready&&state.started&&m.phase==='finished'&&Number.isInteger(m.http_status)&&m.http_status>=0&&m.http_status<=599){
+      else if(state.ready&&state.started&&m.phase==='headers'&&Number.isInteger(m.http_status)){
+        state.headers=m.http_status;onPhase('response-headers',{http_status:m.http_status});
+      }
+      else if(state.ready&&state.started&&['load','error','abort','timeout'].includes(m.phase)){
+        state.terminal=m.phase;onPhase('response-'+m.phase);
+      }
+      else if(state.ready&&state.started&&m.phase==='finished' &&Number.isInteger(m.http_status)&&m.http_status>=0&&m.http_status<=599){
         state.finished=true;state.http_status=m.http_status;nvTrace('http-search-finished',{http_status:m.http_status});
       }
     };
@@ -1157,7 +1163,13 @@
       else if(m.phase==='unavailable'){clearTimeout(timer);resolveReady();}
       else if(state.ready&&m.phase==='opening-configured')onPhase('opening-configured');
       else if(state.ready&&m.phase==='started'){state.started=true;onPhase('request-started');}
-      else if(state.ready&&state.started&&m.phase==='finished'&&Number.isInteger(m.http_status)&&m.http_status>=0&&m.http_status<=599){
+      else if(state.ready&&state.started&&m.phase==='headers'&&Number.isInteger(m.http_status)){
+        state.headers=m.http_status;onPhase('response-headers',{http_status:m.http_status});
+      }
+      else if(state.ready&&state.started&&['load','error','abort','timeout'].includes(m.phase)){
+        state.terminal=m.phase;onPhase('response-'+m.phase);
+      }
+      else if(state.ready&&state.started&&m.phase==='finished' &&Number.isInteger(m.http_status)&&m.http_status>=0&&m.http_status<=599){
         state.finished=true;state.http_status=m.http_status;
         if(Number.isSafeInteger(m.retry_after_ms)&&m.retry_after_ms>=0)state.retry_after_ms=m.retry_after_ms;
         onPhase('request-finished',{http_status:m.http_status,...(state.retry_after_ms!==null?{retry_after_ms:state.retry_after_ms}:{})});
@@ -1355,7 +1367,7 @@
     return !!strip && strip.children.length===0 && !text(strip)
       && !dialog.querySelector('[aria-busy="true"],.k-loading-mask,.k-loading-image');
   }
-  async function tnDetail(query,deadline,quietDetail=false) {
+  async function tnDetail(query,deadline,quietDetail=false,allowRecovery=true) {
     if(query?.state!=='TN'||query.operation!=='detail'||!/^CO\d+$/.test(query.identifier)
         ||Object.keys(query).sort().join(',')!=='identifier,operation,state')throw new Error('REGISTRY_COMMAND_INVALID');
     tnAbsentDetailProof=null;
@@ -1386,7 +1398,18 @@
       if(request.finished&&request.http_status===429){
         const error=new Error('REGISTRY_TN_RATE_LIMITED');error.retryAfterMs=request.retry_after_ms;throw error;
       }
-      if(request.ready&&(!request.finished||request.http_status!==200))return null;
+      if(request.finished&&([502,503,504].includes(request.http_status)
+          || request.http_status===0&&['abort','timeout','error'].includes(request.terminal))){
+        throw new Error('REGISTRY_TN_DETAIL_TRANSFER_FAILED');
+      }
+      if(request.ready&&(!request.finished||request.http_status!==200)){
+        // Headers and a freshly populated, record-bound dialog independently
+        // identify a successful response when loadend delivery is delayed.
+        if(request.finished||request.headers!==200||!request.started||loading()
+            || ['error','timeout','abort'].includes(request.terminal))return null;
+        const fields=tnFields(selected);
+        return fields&&fields.Name===selected.name?fields:null;
+      }
       return tnFields(selected);
     };
     let fields;
@@ -1406,7 +1429,7 @@
         // Kendo can hide the prior modal before binding the next Details
         // action. Repeat only an unstarted click against the unchanged,
         // fully observed public row, within this original detail deadline.
-        if(detailEnd-Date.now()>1500)retryTimer=setTimeout(()=>{
+        if(allowRecovery&&detailEnd-Date.now()>1500)retryTimer=setTimeout(()=>{
           if(Date.now()>=detailEnd || !request.ready || request.started || detailStarted || loading()
               || visible(document.querySelector('#KendoWindowLevel1')))return;
           try {
@@ -1427,6 +1450,15 @@
       }})));
     } catch(error) {
       tnTrace('detail-incomplete',started,{request_observed:detailStarted,retried:retryUsed});
+      if(error.message==='REGISTRY_TN_DETAIL_TRANSFER_FAILED'&&allowRecovery&&!retryUsed
+          &&detailEnd-Date.now()>=1500&&!loading()&&tnObserved.get(selected.identifier)===selected
+          &&document.querySelector('input[id^="Name_"]')?.value===selected.search_name){
+        request.stop();window.removeEventListener?.('error',publicError);clearTimeout(retryTimer);
+        tnTrace('transfer-retry',started);
+        return tnDetail(query,detailEnd,quietDetail,false);
+      }
+      if(error.message==='REGISTRY_RESPONSE_INCOMPLETE'&&request.started&&!request.finished)
+        throw new Error('REGISTRY_TN_DETAIL_RESPONSE_PENDING');
       if(error.message==='REGISTRY_RESPONSE_INCOMPLETE' && !detailStarted)
         throw new Error(retryUsed?'REGISTRY_TN_DETAIL_RETRY_NOT_STARTED':'REGISTRY_TN_DETAIL_NOT_STARTED');
       throw error;

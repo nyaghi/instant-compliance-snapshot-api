@@ -60,6 +60,8 @@ def classify(data):
     if any(_NOT_SOURCE.search(code) for code in codes):
         return None
     for code in codes:
+        if code == 'AR_SOURCE_ACCESS_BLOCKED' and data.get('state') == 'AR':
+            return {'kind': 'source_error', 'signal': code, 'terminal': True}
         if code in _DEADLINES:
             return {'kind': 'deadline_exhausted', 'signal': code, 'terminal': True}
         if code in _RATE_LIMITS:
@@ -121,6 +123,8 @@ def apply(data):
     }[fact['kind']]
     if data.get('status_reason') == 'AR_SOURCE_MAINTENANCE':
         explanation = 'Arkansas reports scheduled registry maintenance. CharityClarity stopped searching.'
+    elif fact['signal'] == 'AR_SOURCE_ACCESS_BLOCKED':
+        explanation = "The Arkansas registry blocked this lookup before it returned a usable result."
     elif data.get('status_reason') == 'NY_CONNECTOR_REGISTRY_MS_HOST_ERROR':
         explanation = "Mississippi's public search page displayed a host error (520)."
     elif data.get('status_reason') == 'NH_DATASET_UNAVAILABLE':

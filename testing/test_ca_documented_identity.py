@@ -98,7 +98,7 @@ class ReviewedCaliforniaIdentityTests(TestCase):
                 entity = dict(template, id=f"88000{i}", entityName=name, fein="99-1234567")
                 result, calls = self.replay(entity, ein, [])
                 self.assertEqual(calls, 0)
-                self.assertEqual(result.status_reason, "CA_REGISTRY_EIN_CONFLICT")
+                self.assertEqual(result.status_reason, "CA_OTHER_ENTITY_EIN")
                 self.assertEqual(cc.ca_master_name_identity(
                     cc.checker.Organization(name, ein), dict(entity, fein=ein)), "accepted")
 

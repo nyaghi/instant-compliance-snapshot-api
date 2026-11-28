@@ -88,7 +88,7 @@ def capture_kansas_review_or_selected(master,result,run,deadline,root=None):
     for row in rows:
         if (not isinstance(row,dict) or not isinstance(row.get('name'),str) or not row['name'].strip()
             or not re.fullmatch(r'\d{2}-\d{6}',str(row.get('identifier','')))
-            or row['identifier'] in seen or row.get('url')!='https://www.ag.ks.gov/divisions/public-protection/resources/registration-directory-for-charitable-organizations'
+            or row['identifier'] in seen or row.get('url') not in {module.SNAPSHOT_SOURCE_URL, 'https://www.ag.ks.gov/divisions/public-protection/resources/registration-directory-for-charitable-organizations'}
             or row.get('status') in {None,'Not Registered','Unable to Confirm','Unable to Verify','Site Not Reachable','Needs Review'}
             or not isinstance(row.get('raw_status'),str) or not row['raw_status']
             or (row.get('ein') and re.sub(r'\D','',str(row['ein']))!=run.ein)):
@@ -106,7 +106,9 @@ def capture_kansas_review_or_selected(master,result,run,deadline,root=None):
         visual={**result,'success':True,'confirmation_required':False,
                 'status':row['status'],'matched_registry_name':row['name'],
                 'matched_registry_identifier':row['identifier'],
-                'raw_status_text':row['raw_status']+(' | Expiration Date: '+row['expiration'] if row.get('expiration') else '')}
+                'raw_status_text':row['raw_status']}
+        if row.get('expiration') and ' | Expiration Date: ' not in visual['raw_status_text']:
+            visual['raw_status_text'] += ' | Expiration Date: '+row['expiration']
         local=copy.copy(run);local.ks_original_row_attempted=False
         capture_selected_kansas(master,visual,local,deadline,root)
 

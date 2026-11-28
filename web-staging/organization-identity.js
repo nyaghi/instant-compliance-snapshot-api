@@ -13,7 +13,7 @@
   const summary = document.getElementById("identitySummary");
   const elapsed = document.getElementById("identityElapsed");
   const addressList = document.getElementById("identityAddressList");
-  let addresses = [], officeEvidence = "";
+  let addresses = [], officeEvidence = "", affiliateLegalName = "";
   let revision = 0, reviewedIdentity = "", rows = [], busy = false, controller;
   let discoveryStartedAt = 0, discoveryInterval;
   const identity = () => `${einInput.value.replace(/\D/g, "")}|${nameInput.value.trim()}`;
@@ -30,7 +30,7 @@
     discoveryInterval = setInterval(() => { elapsed.textContent = `Finding names… ${discoveryTime()}`; }, 1000);
   }
   function invalidate() {
-    revision++; controller?.abort(); reviewedIdentity = ""; rows = []; addresses = []; officeEvidence = "";
+    revision++; controller?.abort(); reviewedIdentity = ""; rows = []; addresses = []; affiliateLegalName = ""; officeEvidence = "";
     addressList?.replaceChildren();
     clearInterval(discoveryInterval);
     if (elapsed) { elapsed.hidden = true; elapsed.textContent = ""; }
@@ -119,7 +119,7 @@
     const requestIdentity = identity(), requestRevision = ++revision;
     let discoveryCompleted = false;
     startDiscoveryTimer();
-    reviewedIdentity = ""; officeEvidence = ""; find.disabled = true; find.textContent = "Finding alternate names…";
+    reviewedIdentity = ""; affiliateLegalName = ""; officeEvidence = ""; find.disabled = true; find.textContent = "Finding alternate names…";
     nameInput.disabled = true; einInput.disabled = true;
     message.textContent = "Checking EIN-linked records in 14 states and the IRS…"; changed();
     controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 70000);
@@ -141,6 +141,7 @@
 
       if (requestRevision !== revision || requestIdentity !== identity()) return;
       rows = (data.names || []).slice(0, 7).map(row => ({...row, original: row.name, selected: !row.identity_conflict}));
+      affiliateLegalName = typeof data.affiliate_legal_name === "string" ? data.affiliate_legal_name : "";
       addresses = Array.isArray(data.addresses) ? data.addresses : [];
       officeEvidence = typeof data.ny_office_evidence === "string" && data.ny_office_evidence.length <= 16000 ? data.ny_office_evidence : "";
       const limitations = (data.sources || []).filter(source => !source.complete).map(source => `${source.source}: ${source.limitation || "Some records were unavailable."}`);
@@ -151,7 +152,7 @@
       discoveryCompleted = true;
     } catch (error) {
       if (requestRevision !== revision || requestIdentity !== identity()) return;
-      rows = []; addresses = []; officeEvidence = ""; reviewedIdentity = requestIdentity;
+      rows = []; addresses = []; affiliateLegalName = ""; officeEvidence = ""; reviewedIdentity = requestIdentity;
       message.textContent = "Alternate-name discovery could not finish. You can enter names manually or continue with your entered name. Registration checks have not started.";
     } finally {
       clearTimeout(timeout);
@@ -161,12 +162,14 @@
         if (elapsed) elapsed.textContent = discoveryCompleted ? `Name discovery completed in ${discoveryTime()}` : `Name discovery stopped after ${discoveryTime()}`;
         find.disabled = busy; find.textContent = "Find names again"; review.hidden = !reviewedIdentity;
         summary.textContent = `${nameInput.value.trim()} · EIN ${einInput.value.trim()}`;
+        if (affiliateLegalName) summary.textContent += " · EIN-linked registration name: " + affiliateLegalName;
         render(); changed();
       }
     }
   });
   window.CCIdentity = Object.freeze({
     ready: () => !!reviewedIdentity && reviewedIdentity === identity(),
+    matchingName: () => reviewedIdentity === identity() && affiliateLegalName ? affiliateLegalName : nameInput.value.trim(),
     officeEvidence: () => reviewedIdentity && reviewedIdentity === identity() ? officeEvidence : "",
     names: () => rows.filter(row => row.selected && row.name.trim()).map(row => row.name.trim()),
     setBusy(value) {

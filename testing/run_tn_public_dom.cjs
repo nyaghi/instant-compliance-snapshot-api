@@ -6,7 +6,7 @@ const source=fs.readFileSync(process.env.CC_TEST_TRIAL_DIR?path.join(process.env
 const columns=[null,'Id','Id','FileNumber','DisplayName','OtherNames','Status','City','StateName','StateCode','RegistrationDate'];
 const national=['Details','unused summary','2162','CO2559','YWCA USA, INC.',"YOUNG WOMEN'S CHRISTIAN ASSOCIATION OF THE UNITED STATES OF AMERICA, INC.\nYWCA OF THE U.S.A.",'Active','WASHINGTON','DC','DC','5/12/1995'];
 const local=['Details','unused summary','3596572','CO224','YWCA NASHVILLE & MIDDLE TENNESSEE','','Active','NASHVILLE','TN','TN','11/14/1985'];
-function fixture({rows=[local,national],activity=true,ready=true,responseDelay=100,detailId='CO2559',targetId='CO2559',detailName='YWCA USA, INC.',queryName='YWCA',address='1400 I STREET NW, SUITE 540 WASHINGTON DC 20005',expiration='12/31/2026',periods=['06/30/2024','06/30/2025'],count=2,financialTab=true,officersTab=true,closeDelay=0,closedInitially=true,ignoredDetailClicks=0,detailDelay=50,detailLoading=false,changedQueryOnClick=false,changedRowOnClick=false,pageErrorOnClick=null,watchAvailable=true,requestStatus=200,wrongPageStart=false,pageSizes=true}={}) {
+function fixture({rows=[local,national],activity=true,ready=true,responseDelay=100,detailId='CO2559',targetId='CO2559',detailName='YWCA USA, INC.',queryName='YWCA',address='1400 I STREET NW, SUITE 540 WASHINGTON DC 20005',expiration='12/31/2026',periods=['06/30/2024','06/30/2025'],count=2,financialTab=true,officersTab=true,closeDelay=0,closedInitially=true,ignoredDetailClicks=0,detailDelay=50,detailLoading=false,changedQueryOnClick=false,changedRowOnClick=false,pageErrorOnClick=null,watchAvailable=true,requestStatus=200,headerStatus=null,omitCompletion=false,firstTransferError=false,wrongPageStart=false,pageSizes=true}={}) {
  let clock=1000,serial=0,loading=false,doneRows=[],dialogVisible=!closedInitially,opened=[],detailClicks=0;
  let pageNumber=1,pageSize=10,sizeMenu=false;
  const events=new Map(),observers=new Set(),root={},errorListeners=new Set(),messageListeners=new Set();let watchId=null;
@@ -33,7 +33,12 @@ function fixture({rows=[local,national],activity=true,ready=true,responseDelay=1
    if(changedRowOnClick)later(()=>{doneRows=doneRows.map(r=>r[3]===targetId?r.map((v,i)=>i===6?'Changed':v):r);mutate();},100);
    return;}
    opened.push(cells[3]);if(watchId)phase('started');if(detailLoading){loading=true;mutate([mask]);}
-   later(()=>{loading=false;dialogVisible=true;mutate();if(watchId)phase('finished',{http_status:requestStatus,retry_after_ms:7000});},detailDelay);}}]:[]}))};
+   if(firstTransferError&&detailClicks===1){
+     later(()=>{loading=false;phase('abort');phase('finished',{http_status:0});},100);
+     return;
+   }
+   if(headerStatus!==null&&watchId)phase('headers',{http_status:headerStatus});
+   later(()=>{loading=false;dialogVisible=true;mutate();if(watchId&&!omitCompletion)phase('finished',{http_status:requestStatus,retry_after_ms:7000});},detailDelay);}}]:[]}))};
  function renderPage(number, size) {
   loading=true;mutate([mask]);
   later(()=>{pageNumber=number;pageSize=size;doneRows=rows.slice((number-1)*size,number*size);
@@ -186,3 +191,38 @@ test('observer readiness cannot start a detail after the existing command deadli
  await assert.rejects(f.drive(f.api.tnDetail({state:'TN',operation:'detail',identifier:'CO2559'},f.time+100)),/RESPONSE_INCOMPLETE/);
  assert.equal(f.clicks,0);
 });
+
+test('observed headers and newly rendered exact detail survive delayed completion delivery',async()=>{
+ const f=fixture({headerStatus:200,omitCompletion:true});
+ await f.search();const result=await f.detail();
+ assert.equal(result.fields['CO Number'],'CO2559');assert.equal(f.clicks,1);
+});
+test('absent response, wrong identity and failed headers cannot supply a status',async()=>{
+ for(const variant of [{},{headerStatus:503},{headerStatus:200,detailName:'OTHER ENTITY'},{headerStatus:200,detailId:'CO101'}]){
+   const f=fixture({omitCompletion:true,...variant});
+   await f.search();const start=f.time;await assert.rejects(f.detail(),/DETAIL_RESPONSE_PENDING/);
+   assert.equal(f.clicks,1);assert.equal(f.time-start,25000);
+ }
+});
+test('one confirmed abort can recover the identical observed row within its original deadline',async()=>{
+ const f=fixture({firstTransferError:true});
+ await f.search();const start=f.time;const result=await f.detail();
+ assert.equal(f.clicks,2);assert.equal(result.fields['CO Number'],'CO2559');assert.ok(f.time-start<25000);
+});
+if(process.env.CC_TN_ROSTER){
+ test('recorded organization names keep exact CO and reject foreign detail during missed completion',async()=>{
+  const orgs=JSON.parse(fs.readFileSync(process.env.CC_TN_ROSTER,'utf8')).slice(0,100);
+  assert.equal(new Set(orgs.map(o=>o.ein)).size,100);
+  for(const [i,o] of orgs.entries()){
+   const id='CO'+(100000+i),row=['Details','','',id,o.name,'','Active','BOSTON','Massachusetts','MA','1/1/2025'];
+   for(const foreign of [false,true]){
+    const f=fixture({queryName:o.name,targetId:id,rows:[row],detailId:foreign?'CO999999':id,
+      detailName:o.name,headerStatus:200,omitCompletion:true});
+    await f.search();
+    if(foreign)await assert.rejects(f.detail(),/DETAIL_RESPONSE_PENDING/);
+    else assert.equal((await f.detail()).fields['CO Number'],id);
+    assert.equal(f.clicks,1);
+   }
+  }
+ });
+}

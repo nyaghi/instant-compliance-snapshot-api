@@ -2653,6 +2653,16 @@ def search_ca_master(page, org):
             entities.extend(found)
             if any(ca_master_name_identity(org, candidate) != 'rejected' for candidate in found):
                 break
+        # California may return the same directory ID for multiple name probes.
+        # Conflicting identity fields cannot establish a completed exclusion.
+        if trial_identity():
+            identities_by_id = {}
+            for candidate in entities:
+                identifier = str(candidate.get("id") or "")
+                identity = (complete_name_identity_key(checker.ca_evoke_display_name(candidate)),
+                            canonical_ein_digits(str(candidate.get("fein") or "")))
+                if not identifier or identities_by_id.setdefault(identifier, identity) != identity:
+                    raise ValueError("California returned an incomplete or inconsistent directory identity")
         entities = list({str(candidate.get('id')): candidate for candidate in entities}.values())
         plausible = [(entity, ca_master_name_identity(org, entity)) for entity in entities]
         plausible = [(entity, outcome) for entity, outcome in plausible if outcome != "rejected"]
@@ -2671,6 +2681,17 @@ def search_ca_master(page, org):
             conflicts = {ein for ein in conflicts if len(ein) == 9 and ein != canonical_ein_digits(org.ein)}
             if conflicts:
                 displayed = ", ".join(format_ein(ein) for ein in sorted(conflicts))
+                # A known documented identity with changed evidence stays open for review.
+                from deployment.ca_documented_identity import PEPPERDINE, SAINT_FRANCIS
+                requested = canonical_ein_digits(org.ein)
+                same_name = [e for e in entities if complete_name_identity_key(checker.ca_evoke_display_name(e)) == entered_name]
+                if (trial_identity() and requested not in {PEPPERDINE[0], SAINT_FRANCIS[0]}
+                        and "000000000" not in conflicts
+                        and all(canonical_ein_digits(str(e.get("fein") or "")) in conflicts for e in same_name)):
+                    result.status_reason = "CA_OTHER_ENTITY_EIN"
+                    result.source_note = (f"California returned no registration for EIN {format_ein(org.ein)}. "
+                                          f"The completed name search found a different entity under EIN {displayed}.")
+                    return result
                 result.status = "Unable to Confirm"
                 result.success = False
                 result.status_reason = "CA_REGISTRY_EIN_CONFLICT"
@@ -4579,6 +4600,32 @@ def discovery_non_name(value: str) -> bool:
     ))
 
 
+def discovery_affiliate_name(entered, ein, sources, names):
+    """Prefer a current, same-EIN registered affiliate when the entered name is its family name."""
+    family = identity_name_key(entered)
+    if len(family.split()) < 2:
+        return ""
+    qualified = {}
+    for source in sources:
+        if source.get("source") != "CO" or source.get("complete") is not True:
+            continue
+        for row in source.get("organization_records", []):
+            if (row.get("address_role") != "organization" or not row.get("filing_id") or canonical_ein_digits(row.get("ein", "")) != ein):
+                continue
+            for name in row.get("names", []):
+                parts = re.fullmatch(r"(.+?)\s+[-\u2013\u2014]\s+(.+?),?\s+(?:LLC|INC\.?|CORPORATION)", name.strip(), re.I)
+                if parts and identity_name_key(parts[1]) == family and identity_name_key(parts[2]):
+                    qualified[identity_name_key(name)] = name
+    if len(qualified) != 1:
+        return ""
+    key, legal = next(iter(qualified.items()))
+    if any(identity_name_key(n["name"]) == key and n.get("verified") and not n.get("identity_conflict") and not n.get("historical")
+           and any(e.get("source") == "Colorado" and e.get("type") == "Registered name" for e in n.get("evidence", []))
+           for n in names):
+        return legal
+    return ""
+
+
 def discover_organization_names(organization_name: str, ein: str) -> dict:
     start = time.monotonic(); deadline = start + IDENTITY_DEADLINE_SECONDS
     if not isinstance(ein, str) or not re.fullmatch(r"\d{2}-?\d{7}", ein.strip()):
@@ -4694,6 +4741,10 @@ def discover_organization_names(organization_name: str, ein: str) -> dict:
             "names_omitted": len(names) - len(selected_names),
             "partial": any(not r.get("complete") for r in results) or len(names) > IDENTITY_DISCOVERED_NAME_LIMIT,
             "seconds": round(time.monotonic() - start, 3), "app_version": APP_VERSION}
+    if trial_identity():
+        legal = discovery_affiliate_name(organization_name, canonical_ein_digits(ein), results, names)
+        if legal:
+            answer["affiliate_legal_name"] = legal
     answer["ny_office_evidence"] = ny_pack_offices(ein, results, key=NY_CONNECTOR_SIGNING_KEY, version=APP_VERSION, now=time.time())
     return answer
 
@@ -10205,6 +10256,10 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
                               "No registration status was established; retry when the registry is available.")
     else:
         result.source_note = f"{why} CharityClarity reports Unable to Confirm. This incomplete lookup does not establish non-registration or delinquency."
+    if state == "TN" and reason in {"NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING", "NY_CONNECTOR_REGISTRY_TN_DETAIL_TRANSFER_FAILED"}:
+        key = ((record.get("pending") or {}).get("query") or {}).get("identifier", "")
+        if re.fullmatch(r"CO\d+", key):
+            result.source_note += f" The selected Tennessee registration was {key}. Use that CO number in the public registry to review the detail."
     candidates = (al_completed_candidates_for_review(record) if state == "AL"
                   else (tn_completed_headquarters(record) if tn_candidates is None else tn_candidates) if state == "TN"
                   else nv_completed_candidates_for_review(record) if state == "NV"
@@ -10217,6 +10272,7 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
             " Complete Alabama records were retrieved before the later search failed. "
             "Their identity remains unconfirmed; use Accept or Reject match to review them. "
             "Rejecting them does not establish non-registration because the search is incomplete.")
+    tn_failure_note = result.source_note if state == "TN" and validation_note else ""
     started = time.perf_counter() - max(0, time.time() - record["issued"])
     # An incomplete later AL query can return before the continuation installs
     # its evidence context. Preserve already validated candidate images in the
@@ -10236,7 +10292,9 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
     data["reviewed_alternate_names"] = list(record.get("alternate_names", []))
     # NY transport codes are shared internally; their generic comment fallback
     # must not erase the actual verification/timeout cause for these sources.
-    data["comments"] = result.source_note
+    data["comments"] = tn_failure_note or result.source_note
+    if tn_failure_note:
+        data["source_note"] = tn_failure_note
     if state == "AL":
         data["lab_diagnostic"] = {"verification_attempts": attempts,
                                   "failure_reason": result.status_reason,
@@ -10268,7 +10326,8 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
         data = attach_links(data, record.get("source_snapshots", []))
         data = attach_search_history(record, data)
         data = bind_review_evidence(sys.modules[__name__], data)
-    elif state == "NC" and reason == "NY_CONNECTOR_NC_RATE_LIMITED" and record.get("search_failed_receipts"):
+    elif ((state == "NC" and reason == "NY_CONNECTOR_NC_RATE_LIMITED" and record.get("search_failed_receipts"))
+          or (tn_failure_note and (record.get("completed") or record.get("search_failed_receipts")))):
         from deployment.search_history import attach as attach_search_history
         data = attach_search_history(record, data)
     data = preserve_nc_identity_retry(data, record)
@@ -14436,6 +14495,8 @@ def sc_official_detail_lookup(org) -> object | None:
         result = scope_identity_review_result(org, "SC", list(scope_candidates.values()), not lookup_incomplete, url)
         if len(scope_candidates) == 1 and getattr(result, "_cc_identity_review", None):
             candidate = next(iter(scope_candidates.values()))
+            if candidate.get("_identity_outcome") == "possible" and candidate.get("url") == url:
+                result.reason_code = "SC_SCOPE_CANDIDATE_REVIEW"
             if candidate.get("sc_exempt_office"):
                 result.reason_code = "SC_EXEMPT_OFFICE_IDENTITY_REVIEW"
                 result.source_note += " South Carolina lists this office as Exempt and says it need not file annual financial reports. A filing EIN was unavailable."
@@ -28222,7 +28283,8 @@ def response_data_for_lookup(result, body: str, org, organization_name: str, ein
             result.matched_registry_name = ""
             result.matched_registry_identifier = ""
             body = result.raw_status_text
-    result.source_note = source_note_for_result(result)
+    ca_conflict_note = result.source_note if state == "CA" and getattr(result, "status_reason", "") == "CA_OTHER_ENTITY_EIN" else ""
+    result.source_note = ca_conflict_note or source_note_for_result(result)
     data = checker.asdict(result)
     if state == "MI" and trial_identity() and getattr(result, "mi_name_failure_stage", ""):
         result.lab_diagnostic = {"phase": result.mi_name_failure_stage,
@@ -28248,6 +28310,8 @@ def response_data_for_lookup(result, body: str, org, organization_name: str, ein
         data.update(checker.asdict(result))
         data["status"] = "Unable to Confirm"
         data["comments"] = result.source_note
+    if ca_conflict_note and data["status"] == "Not Registered":
+        data["comments"] = ca_conflict_note
     alias_evidence = mn_confirmed_alias_evidence(result)
     if alias_evidence and result.success:
         data["comments"] += (f" Minnesota explicitly lists {alias_evidence['confirmed_alias']} as an alternate name under "
@@ -37078,11 +37142,28 @@ def ar_candidate_identity(row: dict, original_name: str, targets: list[str], ein
             and longer.startswith(shorter + " ")
             and distinctive_match_tokens(longer[len(shorter):])):
         return "unconfirmed"
+    if ar_terminal_initials_match(name, [original_name, *targets]):
+        return "unconfirmed_scope"
     if ar_full_name_typo_reviewable(row, original_name, ein):
         return "unconfirmed_scope"
     if ar_institution_name_reviewable(name, original_name, ein):
         return "unconfirmed_scope"
     return "reject"
+
+
+def ar_terminal_initials_match(name, targets):
+    """An intact substantial legal-name prefix plus abbreviated final words merits review."""
+    words = re.findall(r"[a-z0-9]+", name.casefold())
+    if len(words) < 5 or not 3 <= len(words[-1]) <= 5:
+        return False
+    prefix, initials = words[:-1], words[-1]
+    for target in targets:
+        full = re.findall(r"[a-z0-9]+", target.casefold())
+        tail = full[len(prefix):]
+        if (full[:len(prefix)] == prefix and len(tail) == len(initials)
+                and "".join(w[0] for w in tail) == initials):
+            return True
+    return False
 
 
 def ar_institution_name_reviewable(candidate_name: str, original_name: str, ein: str) -> bool:
@@ -37117,6 +37198,14 @@ def ar_maintenance_notice(body: str) -> bool:
     return bool(re.search(r"Maintenance\s+Alert\s*:", body, re.I)
                 and re.search(r"temporarily\s+unavailable.*scheduled\s+maintenance", body, re.I | re.S)
                 and re.search(r"Normal\s+operations\s+will\s+resume", body, re.I))
+
+
+def ar_blocked_source_page(body):
+    if not re.search(r"403\s+ERROR|request could not be satisfied|access denied|human verification|verify you are human|captcha", body, re.I):
+        return False
+    visible = re.split(r"<!doctype\s|<html\b", body, maxsplit=1, flags=re.I)[0]
+    return bool(re.search(r"403\s+ERROR|request could not be satisfied|access denied|human verification|verify you are human|complete the captcha", visible, re.I)
+                and not re.search(r"Registration\s+Date|No\s+Results\s+Found", visible, re.I))
 
 
 def ar_record_maintenance(result, body: str) -> bool:
@@ -37402,6 +37491,18 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             f"Arkansas completed name queries: {', '.join(completed_variants) or 'none'}."
         ]
 
+    def blocked_result():
+        if scope_candidates:
+            return scope_identity_review_result(org, "AR", list(scope_candidates.values()), False, AR_SEARCH_URL,
+                                                foundation_scope_name=identity_name)
+        result.status = "Site Not Reachable"
+        result.status_reason = "AR_SOURCE_ACCESS_BLOCKED"
+        result.raw_status_text = "Arkansas displayed an access-block page."
+        result.source_note = "The Arkansas registry blocked this lookup before it returned a usable result."
+        result.error = "AR registry access blocked"
+        result.success = False
+        return result
+
     if _completed_empty_queries:
         record_progress()
     bounded_dotted_plan = (len(planned_variants) > AR_NAME_SEARCH_MAX_VARIANTS and not reviewed_names
@@ -37441,25 +37542,15 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                 body = registry_page_body(page)
                 if ar_record_maintenance(result, body):
                     return result
-                if re.search(r"403\s+ERROR|request could not be satisfied|cloudfront|human verification|verify you are human|captcha", body, re.I):
-                    result.status = "Site Not Reachable"
-                    result.raw_status_text = "Arkansas public charity search returned a bot-verification or block page"
-                    result.source_note = "Arkansas public charity search could not be reached from this runtime; no no-record determination was made."
-                    result.error = "AR registry returned bot-verification or block page"
-                    result.success = False
-                    return result
+                if ar_blocked_source_page(body):
+                    return blocked_result()
                 raise RuntimeError("Arkansas search form did not become visible")
             body = registry_page_body(page)
             if (ar_maintenance_notice(body) and not page.locator('input[name="name"]').count()
                     and ar_record_maintenance(result, body)):
                 return result
-            if re.search(r"403\s+ERROR|request could not be satisfied|cloudfront|human verification|verify you are human|captcha", body, re.I):
-                result.status = "Site Not Reachable"
-                result.raw_status_text = "Arkansas public charity search returned a bot-verification or block page"
-                result.source_note = "Arkansas public charity search could not be reached from this runtime; no no-record determination was made."
-                result.error = "AR registry returned bot-verification or block page"
-                result.success = False
-                return result
+            if ar_blocked_source_page(body):
+                return blocked_result()
             page.locator('input[name="name"]').fill("")
             page.locator('input[name="name"]').fill(variant)
             if len(variant)>50:
@@ -37489,13 +37580,8 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             if (ar_maintenance_notice(body) and not re.search(r"Registration\s+Date|No\s+Results\s+Found", body, re.I)
                     and ar_record_maintenance(result, body)):
                 return result
-            if re.search(r"403\s+ERROR|request could not be satisfied|cloudfront|human verification|verify you are human|captcha", body, re.I):
-                result.status = "Site Not Reachable"
-                result.raw_status_text = "Arkansas public charity search returned a bot-verification or block page after submit"
-                result.source_note = "Arkansas public charity search could not be reached from this runtime after submitting the search; no no-record determination was made."
-                result.error = "AR registry returned bot-verification or block page after submit"
-                result.success = False
-                return result
+            if ar_blocked_source_page(body):
+                return blocked_result()
             bound = ar_results_bound(page.url, variant)
             explicit_no_results = bound and bool(re.search(r"\bNo\s+Results\s+Found\b", body, re.I))
             result_shell_seen = bound and bool(re.search(r"Back\s+to\s+Search\s+Form|Registration\s+Date|No\s+Results\s+Found", body, re.I))
@@ -40886,6 +40972,7 @@ Object.defineProperty(navigator, 'languages', {get: () => ['en-US', 'en']});
                         'matched_registry_name':result.matched_registry_name,
                         'matched_registry_identifier':result.matched_registry_identifier,
                         'source_url':result.source_url,'reason_code':getattr(result,'reason_code',''),
+                        'status_reason':getattr(result,'status_reason',''),
                         '_worker_identity_review':getattr(result,'_cc_identity_review',None)}),page,context,workflow_call('registry_snapshot_server.py:_run_state_lookup_source:34733:69:get',DEADLINE.get,locals()))
                 except Exception:pass
             elif state == "ND":

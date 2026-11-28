@@ -61,8 +61,12 @@
       const candidates = historyOnly ? [] : (r.identity_review?.candidates || [])
         .filter(candidate => candidate.decision !== 'reject' && snapshotPath.test(candidate.evidence_url || ''));
       for (const candidate of candidates) {
+        const appliedGeorgiaRecord = r.state === 'GA' && r.success === true && !r.confirmation_required
+          && r.matched_registry_identifier && candidate.identifier === r.matched_registry_identifier
+          && candidate.name === r.matched_registry_name;
         candidateRows.push([r.state, candidate.name, candidate.identifier,
-          candidate.decision === 'accept' ? 'Identity accepted' : 'Awaiting identity confirmation',
+          candidate.decision === 'accept' ? 'Identity accepted' : appliedGeorgiaRecord
+            ? 'Registry match used in State Results' : 'Awaiting identity confirmation',
           new URL(candidate.evidence_url, location.origin).href]);
       }
       const path = historyOnly ? historyPath : original || historyPath

@@ -10,6 +10,7 @@ function fixture({duplicates=false,missing=false,offsite=false,subframe=false,re
   open(...args){calls.push({method:'open',args});return 'opened';}
   send(...args){calls.push({method:'send',args});return 'sent';}
   addEventListener(type,fn){this.events[type]=fn;}
+  removeEventListener(type,fn){if(this.events[type]===fn)delete this.events[type];}
   finish(status=200){this.status=status;this.events.loadend?.();}
   getResponseHeader(name){headerReads.push(name);return retryHeader;}
   get responseText(){throw Error('response bodies must never be read');}

@@ -1689,7 +1689,7 @@
 
       const states = selectedStates();
 
-      const organizationNameValue = organizationName.value.trim();
+      const organizationNameValue = window.CCIdentity?.matchingName?.() || organizationName.value.trim();
 
       const einValue = ein.value.trim();
 

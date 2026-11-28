@@ -106,6 +106,12 @@ def reportable_result(result):
 
 
 TN_INCOMPLETE_NOTES = {
+    'NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING':
+        'Tennessee returned a search row. Its detail request started but did not finish in time.',
+    'NY_CONNECTOR_REGISTRY_TN_DETAIL_TRANSFER_FAILED':
+        'Tennessee returned a search row, but the transfer of its registration detail failed.',
+    'NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING':
+        'The Tennessee search form did not become ready. No completed search was available.',
     'NY_CONNECTOR_TN_OPTIONAL_CAPTURE_CLEANUP_TIMEOUT':
         'Chrome did not release an optional Tennessee search screenshot in time to continue safely.',
     'NY_CONNECTOR_TN_SEARCH_DELIVERY_TIMEOUT':

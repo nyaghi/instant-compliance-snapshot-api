@@ -797,9 +797,12 @@ def sc_visual_search_values(master, result, run, identifier):
 
 def capture_selected_sc_source(master,result,run,deadline):
  """One visual selected-name query and the actual bound SC public-ID link."""
- if result.get('reason_code')=='SC_EXEMPT_OFFICE_IDENTITY_REVIEW':
+ if result.get('reason_code') in {'SC_EXEMPT_OFFICE_IDENTITY_REVIEW', 'SC_SCOPE_CANDIDATE_REVIEW'}:
   candidates=(result.get('_worker_identity_review') or {}).get('records',[])
-  if len(candidates)==1 and candidates[0].get('sc_exempt_office') is True:
+  if len(candidates)==1 and (candidates[0].get('sc_exempt_office') is True or (
+      result.get('reason_code')=='SC_SCOPE_CANDIDATE_REVIEW'
+      and candidates[0].get('_identity_outcome')=='possible'
+      and candidates[0].get('url')==result.get('source_url') and not candidates[0].get('ein'))):
    candidate=candidates[0]
    # Scope the capture to the candidate. The caller's result stays unsigned
    # until the existing identity workflow records the user's choice.

@@ -100,7 +100,17 @@
     const job=active;
     if(job&&Date.now()<=job.expires&&!job.xhr&&requests.get(this)===job.recordId){
       job.xhr=this;emit(job,'started');
+      const phase=(name,extra={})=>{if(active===job)emit(job,name,extra);};
+      const headers=()=>{
+        if(this.readyState===2)phase('headers',{http_status:this.status});
+      };
+      this.addEventListener('readystatechange',headers);
+      const transferPhase=event=>phase(event.type);
+      const transferEvents=['load','error','abort','timeout'];
+      for(const type of transferEvents)this.addEventListener(type,transferPhase);
       this.addEventListener('loadend',()=>{
+        this.removeEventListener('readystatechange',headers);
+        for(const type of transferEvents)this.removeEventListener(type,transferPhase);
         if(active!==job||Date.now()>job.expires)return;
         const http_status=Number.isInteger(this.status)&&this.status>=0&&this.status<=599?this.status:0;
         const retry_after_ms=http_status===429?retryAfter(this):null;
