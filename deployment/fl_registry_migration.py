@@ -263,6 +263,11 @@ class MigrationCheck:
             recovered = self.recover_verified_license(result, org)
             if recovered is not None:
                 return recovered
+            if (getattr(result, "reason_code", "") == "FL_SOURCE_NOT_RESPONDING"
+                    and result.raw_status_text == "Florida reported a charity search application error"
+                    and self.names and pages.keys() == set(self.names)
+                    and all(not cards for cards, _ in pages.values())):
+                result.fl_modern_empty_legacy_error = True
             if pages:
                 result.source_note += " The new Florida portal was checked. The legacy search still needs a usable response."
             return result

@@ -28449,6 +28449,7 @@ def response_data_for_lookup(result, body: str, org, organization_name: str, ein
         "source_truth_conflict",
         "verified_registry_ein",
         "ak_ein_year_evidence",
+        "fl_modern_empty_legacy_error",
     ]:
         evidence_value = getattr(result, evidence_key, None)
         if evidence_value is not None:

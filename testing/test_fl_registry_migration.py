@@ -86,6 +86,25 @@ class FloridaMigration(unittest.TestCase):
         self.assertEqual(self.merge(self.old("Site Not Reachable"), {name: document(name)})[0].status,
                          "Site Not Reachable")
 
+    def test_empty_modern_result_on_legacy_application_error(self):
+        from deployment.source_availability import apply
+
+        name = self.org.organization_name
+        for pages, raw, expected in [
+            ({name: document(name)}, "Florida reported a charity search application error", True),
+            ({}, "Florida reported a charity search application error", False),
+            ({name: document(name, [self.row(ein="99-9999999")])}, "Florida reported a charity search application error", False),
+            ({name: document(name)}, "Florida registry did not respond", False),
+        ]:
+            result = self.old("Site Not Reachable")
+            result.reason_code = "FL_SOURCE_NOT_RESPONDING"
+            result.raw_status_text = raw
+            result, _ = self.merge(result, pages, legacy_complete=False)
+            data = apply(vars(result).copy())
+            self.assertEqual(data["status"], "Site Not Reachable")
+            self.assertEqual("new registry returned no matches" in data["comments"], expected)
+            self.assertEqual(apply(data.copy())["comments"], data["comments"])
+
     def test_verified_modern_statuses_recover_old_failure(self):
         name = self.org.organization_name
         for label, expiration, expected in (

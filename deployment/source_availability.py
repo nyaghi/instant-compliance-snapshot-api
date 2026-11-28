@@ -121,6 +121,11 @@ def apply(data):
         'source_error': 'The registry returned an error or its search could not be opened.',
         'transport_error': 'The registry connection failed or did not respond in time.',
     }[fact['kind']]
+    if (data.get('state') == 'FL' and fact['signal'] == 'FL_SOURCE_NOT_RESPONDING'
+            and data.get('fl_modern_empty_legacy_error') is True):
+        data['comments'] = ("Florida's new registry returned no matches for the names searched. "
+                            "The legacy registry returned an application error. Retry Florida to finish the check.")
+        return data
     if data.get('status_reason') == 'AR_SOURCE_MAINTENANCE':
         explanation = 'Arkansas reports scheduled registry maintenance. CharityClarity stopped searching.'
     elif fact['signal'] == 'AR_SOURCE_ACCESS_BLOCKED':
