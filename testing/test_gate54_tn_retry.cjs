@@ -20,7 +20,42 @@ async function run(source,org,{elapsed=50000,recovery=63000,quiet=true,mode='sta
     }});
   return {result,published,calls,now,timeouts:timeouts.map(x=>({ms:x.ms,deadline:x.deadline}))};
 }
+async function checkTabStartupRecovery(cases, previous, current) {
+  const first = {...pending, lab_diagnostic: {...pending.lab_diagnostic, code: 'NY_CONNECTOR_TAB_READY_TIMEOUT'}};
+  for (const [index, org] of cases.entries()) {
+    const elapsed = 45000 + 1000 * (index % 20);
+    const options = {first, elapsed, recovery: 5000};
+    const before = await run(previous, org, options);
+    const after = await run(current, org, options);
+    assert.equal(before.calls.length, 1);
+    assert.equal(after.calls.length, 2);
+    assert.deepEqual(after.calls[0], after.calls[1]);
+    assert.equal(after.published.length, 1);
+    assert.equal(after.result[0].success, true);
+    assert.equal(after.timeouts[0].deadline, 120000);
+    const failed = await run(current, org, {...options, fail:true});
+    assert.equal(failed.calls.length, 2);
+    assert.deepEqual(failed.result[0], first);
+    const late = await run(current, org, {...options, recovery: 120001 - elapsed - 3000});
+    assert.deepEqual(late.result[0], first);
+    const stopped = await run(current, org, {...options, stop:true});
+    assert.equal(stopped.published.length, 0);
+    for (const patch of [{elapsed:80000}, {mode:'sales'}, {quiet:false},
+      {first:{...first,lab_diagnostic:{...first.lab_diagnostic,completed_count:1}}},
+      {first:{...first,lab_diagnostic:{...first.lab_diagnostic,pending_operation:'detail'}}},
+      {first:{...first,lab_diagnostic:{...first.lab_diagnostic,code:'NY_CONNECTOR_TN_RATE_LIMITED'}}},
+      {first:{state:'TN',success:true,status:'Current'}}]) {
+      const unaffected = await run(current, org, {...options,...patch});
+      assert.equal(unaffected.calls.length, 1);
+    }
+  }
+  assert.equal(new Set(cases.map(org=>org.ein)).size,cases.length);
+  console.log(JSON.stringify({passed:true,distinct_recorded_organizations:cases.length,
+    conditions:'simulated startup, recovery, deadline, cancellation, healthy path and guard failures'}));
+}
+
 (async()=>{
+ if(input.tabStartup)return checkTabStartupRecovery(input.cases,input.previous,input.current);
  const rows=[];
  for(const [i,org] of input.cases.entries()){
    const elapsed=48000+i%7*1000,remaining=120000-elapsed-3000;

@@ -383,7 +383,8 @@ def final_four_asset(name, text):
         replace('          let result=await externalLookup(state,names,signal);', '''          let result=await externalLookup(state,names,signal);
           const diagnostic=result?.lab_diagnostic;
           if(quietTennessee && state==='TN' && result?.state==='TN' && result.success===false &&
-              ['NY_CONNECTOR_TN_VERIFICATION_PENDING','NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING'].includes(diagnostic?.code) &&
+              ['NY_CONNECTOR_TAB_READY_TIMEOUT','NY_CONNECTOR_TN_VERIFICATION_PENDING',
+               'NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING'].includes(diagnostic?.code) &&
               diagnostic.completed_count===0 && diagnostic.pending_operation==='search' &&
               tennesseeRetryDeadline-performance.now()>=43000 && !signal?.aborted) {
             // The first search never completed. Retry the normal source check
