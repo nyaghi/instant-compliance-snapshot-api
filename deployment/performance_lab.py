@@ -175,6 +175,8 @@ def final_four_asset(name, text):
     if name == 'index.html':
         import re
         if os.environ.get('CE_PERMANENT_STAGING') == '1':
+            access_script = (ROOT / 'deployment' / 'staging-access.js').read_text(encoding='utf-8')
+            replace('</head>', '<script>' + access_script + '</script></head>')
             replace('</body>', '<link rel="stylesheet" href="/tn-extensions-demo.css?v=29.2RZ"><script src="/tn-extension-portal-rehearsal.js?v=29.2RZ"></script><script src="/tn-extensions-demo.js?v=29.2TJ"></script></body>')
             replace('      resultPanel.classList.remove("hidden");', '      resultPanel.classList.remove("hidden");\n      window.CCTennesseeExtensions?.render(results);')
         replace('id="errorBox" class=', 'id="errorBox" role="alert" class=')
@@ -816,6 +818,12 @@ def build_handler(master, key, capacity=None, durable=None, alerts=None):
                     pass
                 finally:
                     self.connection.settimeout(previous_timeout)
+            if (browser_sign_in and self.command == 'POST' and self.path.startswith('/api/')
+                    and self.headers.get('Origin') == LAB_ORIGIN
+                    and self.headers.get('Sec-Fetch-Site') == 'same-origin'):
+                self._send_json(403, {'error': 'Staging sign-in required.'},
+                                {'Cache-Control': 'no-store', 'X-CC-Staging-Access': 'required'})
+                return False
             self._send_json(401, {'error': 'Private performance lab access required.'},
                             {'WWW-Authenticate': 'Basic realm="CharityClarity performance lab"', 'Cache-Control': 'no-store'})
             return False
@@ -961,6 +969,8 @@ def build_handler(master, key, capacity=None, durable=None, alerts=None):
         def do_HEAD(self): return self._get(False)
 
         def do_POST(self):
+            if browser_sign_in and self.path == staging_browser_sign_in.VERIFY_PATH:
+                return staging_browser_sign_in.verify_unlock(self, key, LAB_ORIGIN, master.is_verified_internal_passcode)
             if browser_sign_in and self.path == staging_browser_sign_in.PATH:
                 return staging_browser_sign_in.sign_in(self, key, LAB_ORIGIN)
             if alerts is not None and os.environ.get('CE_PERMANENT_STAGING') == '1' and trial_identity() and self.path == '/api/tn-extension-source':

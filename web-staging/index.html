@@ -728,7 +728,19 @@
 
 
 
-    function unlockStaging() {
+    window.addEventListener("cc-staging-sign-in-required", () => {
+      internalUnlocked = false;
+      runController?.abort();
+      stagingEmail.value = email.value.trim();
+      stagingPasscode.value = "";
+      appShell.classList.add("hidden");
+      appShell.classList.remove("flex");
+      stagingGate.classList.remove("hidden");
+      showStagingGateError("Staging access needs verification. Sign in here before running another check.");
+      stagingPasscode.focus();
+    });
+
+    async function unlockStaging() {
 
       const gateEmail = (stagingEmail.value || "").trim();
 
@@ -750,6 +762,22 @@
 
       }
 
+      if (window.CCStagingAccess) {
+        if (stagingUnlockButton.disabled) return;
+        stagingUnlockButton.disabled = true;
+        stagingEmail.readOnly = stagingPasscode.readOnly = true;
+        try {
+          if (!await window.CCStagingAccess.verify(gateEmail, gatePasscode)) {
+            return showStagingGateError("The staging email or passcode was rejected. Check your staging credentials and try again.");
+          }
+        } catch {
+          return showStagingGateError("Aurora could not verify staging access. Please try again.");
+        } finally {
+          stagingUnlockButton.disabled = false;
+          stagingEmail.readOnly = stagingPasscode.readOnly = false;
+        }
+        stagingGateError.classList.add("hidden");
+      }
       email.value = gateEmail;
 
       adminPasscode.value = gatePasscode;
@@ -818,6 +846,8 @@
 
         internalUnlocked = false;
 
+      } else if (window.CCStagingAccess) {
+        internalUnlocked = window.CCStagingAccess.matches(email.value.trim(), adminPasscode.value.trim());
       } else if (adminPasscode.value.trim()) {
 
         internalUnlocked = true;
@@ -1571,6 +1601,10 @@
     adminPasscode.addEventListener("input", updatePasscodeVisibility);
 
     unlockButton.addEventListener("click", () => {
+      if (window.CCStagingAccess) {
+        if (!internalUnlocked) window.CCStagingAccess.required();
+        return;
+      }
 
       if (!isComplianceExpressEmail(email.value)) {
 
@@ -1646,6 +1680,10 @@
 
       event.preventDefault();
       if (nyResultRefresh) return;
+      if (window.CCStagingAccess && !window.CCStagingAccess.matches(email.value.trim(), adminPasscode.value.trim())) {
+        window.CCStagingAccess.required();
+        return;
+      }
 
       clearError();
 

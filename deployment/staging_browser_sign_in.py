@@ -11,6 +11,7 @@ import time
 from urllib.parse import parse_qs
 
 PATH = '/staging-sign-in'
+VERIFY_PATH = '/api/staging-access'
 # Aurora refers to these optional icons, which are absent from the staging assets.
 EMPTY_ICONS = frozenset({'/favicon.ico', '/favicon-16x16.png',
                          '/favicon-32x32.png', '/favicon-192x192.png'})
@@ -60,6 +61,23 @@ def new_session(key, now=None):
     now = time.time() if now is None else now
     value = f'{int(now) + SESSION_SECONDS}.{secrets.token_hex(16)}'
     return f'{COOKIE}={value}.{signature(key, value)}; Path=/; Secure; HttpOnly; SameSite=Strict'
+
+
+def verify_unlock(handler, key, origin, verify_account):
+    """Check the same account and key used by the workflow, before showing Unlocked."""
+    auth = handler.headers.get('Authorization', '')
+    same_site = (handler.headers.get('Origin') == origin
+                 and handler.headers.get('Sec-Fetch-Site') == 'same-origin')
+    email = handler.headers.get('X-CC-Staging-Email', '')
+    headers = {'Cache-Control': 'no-store'}
+    if (not same_site or handler.headers.get('Content-Length', '0') != '0'
+            or handler.headers.get('Transfer-Encoding') or not auth.startswith('Bearer ')
+            or not hmac.compare_digest(auth[7:].encode(), key.encode())
+            or not verify_account(email, auth[7:])):
+        handler.close_connection = True
+        return handler._send_json(403, {'error': 'Staging sign-in required.'}, headers)
+    headers['Set-Cookie'] = new_session(key)
+    return handler._send_json(200, {'verified': True}, headers)
 
 
 def form(handler, status=200, include_body=True):
