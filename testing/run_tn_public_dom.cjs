@@ -254,13 +254,13 @@ if(process.env.CC_TN_ROSTER)test('100 recorded organizations recover delayed mat
  }
 });
 
-if(process.env.CC_TN_ROSTER)test('quiet TN waits for a bound detail after the dialog opens before headers',async()=>{
+if(process.env.CC_TN_ROSTER)test('quiet TN waits for a bound detail with and without a dialog before headers',async()=>{
  const orgs=JSON.parse(fs.readFileSync(process.env.CC_TN_ROSTER,'utf8')).slice(0,100);
  assert.equal(new Set(orgs.map(o=>o.ein)).size,100);
  for(const [i,{name}] of orgs.entries()){
   const id='CO'+(100000+i),row=['Details','','',id,name,'','Active','BOSTON','Massachusetts','MA','1/1/2025'];
-  for(const mode of ['matched','wrong CO','never received']){
-   const f=fixture({queryName:name,targetId:id,rows:[row],detailId:mode==='wrong CO'?'CO999999':id,earlyDialog:true,
+  for(const earlyDialog of [true,false]) for(const mode of ['matched','wrong CO','never received']){
+   const f=fixture({queryName:name,targetId:id,rows:[row],detailId:mode==='wrong CO'?'CO999999':id,earlyDialog,
     detailName:name,detailDelay:mode==='never received'?45000:27000});
    await f.search();const start=f.time;
    const detail=f.drive(f.api.tnDetail({state:'TN',operation:'detail',identifier:id},start+45000,true));

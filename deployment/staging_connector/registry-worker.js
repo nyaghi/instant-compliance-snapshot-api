@@ -1051,6 +1051,34 @@ async function registryNorthCarolinaVisibility(job,stillPending=()=>true,onActiv
     return wfReturn(job,"registry-worker.js:registryNorthCarolinaVisibility:808:4:return",({id:prior.id,windowId:prior.windowId}));
   } catch { return wfReturn(job,"registry-worker.js:registryNorthCarolinaVisibility:809:12:return",(null)); }
 }
+// An owned Chrome tab may have only pendingUrl until its first document
+// commits. Wait for that transition before asking the content script for its
+// form. Only the exact committed public route can authorize a search.
+async function registryTnFirstCommit(job, url, deadline) {
+  const id=job.tab;
+  let wake, timer;
+  const changed=new Promise(resolve=>{wake=resolve;});
+  const onUpdate=(tabId,change,tab)=>{
+    if(tabId===id && tab.url===url)wake(true);
+  };
+  const onRemove=tabId=>{if(tabId===id)wake(false);};
+  chrome.tabs.onUpdated.addListener(onUpdate);
+  chrome.tabs.onRemoved.addListener(onRemove);
+  try {
+    const tab=await chrome.tabs.get(id);
+    if(tab.url===url)return;
+    diagnostic('tn-navigation',job,JSON.stringify({phase:'awaiting-commit',
+      exact_pending:tab.pendingUrl===url,committed_url_present:!!tab.url}));
+    timer=setTimeout(()=>wake(false),Math.max(0,deadline-Date.now()));
+    const committed=await changed;
+    if(job.closed || !committed || job.tab!==id || !owned.has(id) || Date.now()>=deadline)
+      throw new Error('NY_CONNECTOR_TAB_READY_TIMEOUT');
+  } finally {
+    clearTimeout(timer);
+    chrome.tabs.onUpdated.removeListener(onUpdate);
+    chrome.tabs.onRemoved.removeListener(onRemove);
+  }
+}
 async function registryNavigate(job, url, budgetMs = 45000, freshNvRecovery = false) {
   if (new URL(url).origin !== registryOrigin(job.registryState)) throw new Error("NY_CONNECTOR_INCOMPLETE");
   if (freshNvRecovery && (job.registryState!=='NV' || url!==registryStart('NV')
@@ -1102,10 +1130,14 @@ async function registryNavigate(job, url, budgetMs = 45000, freshNvRecovery = fa
       await wfAwait(job,"registry-worker.js:registryNavigate:857:6:await",()=>(registryCreateOwnedTab(job,url,origin)));
     })();
     await wfAwait(job,"registry-worker.js:registryNavigate:859:4:await",()=>(job.creating));job.creating=null;
+    if(P.TRIAL_ORIGIN && job.registryState==='TN' && registryQuietAlerts(job) && url===registryStart('TN')) {
+      job.tnInitialTab=job.tab;
+      await registryTnFirstCommit(job,url,deadline);
+    }
     if(P.TRIAL_ORIGIN && job.registryState==='MS')
       diagnostic('ms-tab-created',job,`ms=${Date.now()-navigationStarted}`);
   }
-    const ready=await wfAwait(job,"registry-worker.js:registryNavigate:863:16:await",()=>(registryReady(job,previous,new URL(url).pathname,(freshNvRecovery||nvStartup)?Math.max(1,deadline-Date.now()):budgetMs,null,false,nvStartup)));
+    const ready=await wfAwait(job,"registry-worker.js:registryNavigate:863:16:await",()=>(registryReady(job,previous,new URL(url).pathname,(freshNvRecovery||nvStartup||job.tnInitialTab===job.tab)?Math.max(1,deadline-Date.now()):budgetMs,null,false,nvStartup)));
     if(P.TRIAL_ORIGIN && job.registryState==='MS')
       diagnostic('ms-page-ready',job,`ms=${Date.now()-navigationStarted} tab=${job.tab}`);
     return wfReturn(job,"registry-worker.js:registryNavigate:866:4:return",(ready));

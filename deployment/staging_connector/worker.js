@@ -253,17 +253,22 @@ function awaitReconnect(job) {
 }
 async function saveRepair(value) { await chrome.storage.local.set({ ccnyRepair: value }); repair = value; }
 const ownedCleanupRetries = new Map();
-async function removeOwned(tabId, persist = true) {
+async function removeOwned(tabId, persist = true, pendingTn = false) {
   if (tabId === null || !owned.has(tabId)) return;
   try {
-    const tab = await chrome.tabs.get(tabId), url = new URL(tab.url);
+    const tab = await chrome.tabs.get(tabId);
+    // A failed first navigation can leave url empty while Chrome still owns
+    // the pending public page. Do not remove a different pending destination.
+    const pending = pendingTn && P.TRIAL_ORIGIN && !tab.active && tab.status==='loading'
+      && (!tab.url || tab.url==='about:blank') && tab.pendingUrl===registryStart('TN');
+    const url = new URL(pending ? tab.pendingUrl : tab.url);
     const trialRegistry = P.TRIAL_ORIGIN && ((url.origin === "https://orion.nv.gov" && url.pathname === "/portal/public/")
       || (url.origin === "https://ago.igovsolution.net" && url.pathname === "/online/Lookups/Business.aspx")
       || (url.origin === "https://tncab.tnsos.gov" && url.pathname === "/portal/registered-charities-search")
       || (url.origin === "https://secure.nmdoj.gov" && /^\/CharitySearch\/(?:CharityDetail\.aspx|GenericError\.htm)?$/i.test(url.pathname))
       || (url.origin === "https://charities.sos.ms.gov" && (url.pathname === "/online/portal/ch/page/charities-search/Portal.aspx" || CCMsOriginalDocument.validUrl(url.href)))
       || (url.origin === "https://www.sosnc.gov" && /^\/online_services\/search\/(?:by_title\/search_charities|Charities_Results|charities_(?:profile|filings)\/\d+)$/.test(url.pathname)));
-    if (trialRegistry || (["https://charitable.illinoisattorneygeneral.gov", "https://verify.sos.ga.gov"].includes(url.origin)) || url.origin === P.NY && /^\/RegistrySearch(?:\/[0-9]{2}-[0-9]{2}-[0-9]{2})?\/?$/.test(url.pathname)) await chrome.tabs.remove(tabId);
+    if (pending || trialRegistry || (["https://charitable.illinoisattorneygeneral.gov", "https://verify.sos.ga.gov"].includes(url.origin)) || url.origin === P.NY && /^\/RegistrySearch(?:\/[0-9]{2}-[0-9]{2}-[0-9]{2})?\/?$/.test(url.pathname)) await chrome.tabs.remove(tabId);
     owned.delete(tabId);
     ownedCleanupRetries.delete(tabId);
   } catch (error) {
@@ -471,12 +476,12 @@ async function close(job, reason, finishId) {
     if (job.registryState==='NV') try {await registryNevadaBackgroundEnd(job);}catch{}
     if (P.TRIAL_ORIGIN && job.registryState==='NV') try { await wfAwait(job,"worker.js:close:294:52:await",()=>(registryRestoreNevadaVisibility(job))); } catch { diagnostic('visibility-restore-failed',job,'Continuing owned-page cleanup'); }
     const tabId = job.tab; job.tab = null;
-    if (tabId !== null) await wfAwait(job,"worker.js:close:321:31:await",()=>(removeOwned(tabId, !P.TRIAL_ORIGIN)));
+    if (tabId !== null) await wfAwait(job,"worker.js:close:321:31:await",()=>(removeOwned(tabId, !P.TRIAL_ORIGIN, job.registryState==='TN' && job.tnInitialTab===tabId)));
     // A failed Chrome remove acknowledgement retains ownership. Keep the slot
     // reserved while retrying only that same owned tab; never open a replacement.
     while (P.TRIAL_ORIGIN && tabId !== null && owned.has(tabId)) {
       await new Promise(resolve=>setTimeout(resolve,1000));
-      await removeOwned(tabId, !P.TRIAL_ORIGIN);
+      await removeOwned(tabId, !P.TRIAL_ORIGIN, job.registryState==='TN' && job.tnInitialTab===tabId);
     }
   })();
   // Returning from finish and releasing a physical slot are separate events.

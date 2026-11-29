@@ -1466,10 +1466,10 @@
       }})));
     } catch(error) {
       tnTrace('detail-incomplete',started,{request_observed:detailStarted,retried:retryUsed});
-      // The state can open an empty dialog while the selected request is still
-      // waiting for headers. Keep observing it inside the existing transfer budget.
-      const awaitingHeaders=quietDetail && request.ready && request.headers==null
-        && visible(document.querySelector('#KendoWindowLevel1'));
+      // The public record request can precede the dialog itself. Its watcher
+      // is bound to the selected CO and the current document. The same-record
+      // checks below still require the actual detail to arrive.
+      const awaitingHeaders=quietDetail && request.ready && request.headers==null;
       if(error.message==='REGISTRY_RESPONSE_INCOMPLETE' && request.started && !request.finished
           && !request.terminal && transferEnd>Date.now() && tnObserved.get(selected.identifier)===selected
           && ((request.headers===200 && loading()) || awaitingHeaders)) {
