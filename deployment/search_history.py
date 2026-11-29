@@ -106,6 +106,10 @@ def reportable_result(result):
 
 
 TN_INCOMPLETE_NOTES = {
+    'NY_CONNECTOR_REGISTRY_TN_RESPONSE_INCOMPLETE':
+        'The Tennessee search started, but its results could not be verified before the search ended.',
+    'NY_CONNECTOR_TN_RETRY_INCOMPLETE':
+        'The Tennessee retry completed some searches before its time limit. Search coverage is incomplete.',
     'NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING':
         'Tennessee returned a search row. Its detail request started but did not finish in time.',
     'NY_CONNECTOR_REGISTRY_TN_DETAIL_TRANSFER_FAILED':

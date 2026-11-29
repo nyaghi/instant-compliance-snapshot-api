@@ -260,10 +260,10 @@ def final_four_asset(name, text):
         text = text[:choices[0].start()] + '\n\n                  '.join(labels) + text[choices[-1].end():]
         replace('!["IL", "GA"].includes(state)', '!["NY", "IL", "GA", "AL", "NC", "NV", "TN", "NM", "MS"].includes(state)')
         replace('["NY", "IL", "GA"].includes(state)', '["NY", "IL", "GA", "AL", "NC", "NV", "TN", "NM", "MS"].includes(state)')
-        replace('alternateNames = runAlternateNames, {signal} = {}', 'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission} = {}')
-        replace('alternate_names: alternateNames, signal,', 'alternate_names: alternateNames, signal, mode, onTennesseeAdmission,')
+        replace('alternateNames = runAlternateNames, {signal} = {}', 'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress} = {}')
+        replace('alternate_names: alternateNames, signal,', 'alternate_names: alternateNames, signal, mode, onTennesseeAdmission, onTennesseeProgress,')
         replace('externalLookup:(state,names,signal)=>requestSingleState(API_BASE,einValue,emailValue,state,organizationNameValue,false,names,{signal})',
-                'externalLookup:(state,names,signal,onTennesseeAdmission)=>requestSingleState(API_BASE,einValue,emailValue,state,organizationNameValue,false,names,{signal,onTennesseeAdmission})')
+                'externalLookup:(state,names,signal,onTennesseeAdmission,onTennesseeProgress)=>requestSingleState(API_BASE,einValue,emailValue,state,organizationNameValue,false,names,{signal,onTennesseeAdmission,onTennesseeProgress})')
         # Trial-only, in-memory diagnostics for incomplete public browser
         # lookups. This does not change registry requests or results.
         replace('            onProgress: (message) => {', '''            onProgress: (message, detail) => {
@@ -414,6 +414,7 @@ def final_four_asset(name, text):
               // Spend only the surplus waiting for a slot. Never preempt other states.
               const admissionDeadline=tennesseeRetryDeadline-40000;
               let admitted=false;
+              const completedNames=new Set();
               const expireAdmission=()=>{
                 if(!admitted && !queue.signal.aborted)queue.abort(new DOMException('Tennessee retry admission expired','TimeoutError'));
               };
@@ -425,7 +426,7 @@ def final_four_asset(name, text):
                 clearTimeout(watch);
               }:undefined;
               try {
-                const retry=await externalLookup(state,names,retrySignal,onAdmission);
+                const retry=await externalLookup(state,names,retrySignal,onAdmission,name=>completedNames.add(name));
                 if(!queue?.signal.aborted && retry?.state===state && (!retrySignal.aborted || (!signal?.aborted &&
                     retrySignal.reason?.name==='TimeoutError' && retry.identity_review?.candidates?.length &&
                     retry.lab_diagnostic?.code==='NY_CONNECTOR_TIMEOUT'))) {
@@ -440,6 +441,14 @@ def final_four_asset(name, text):
                 if(error?.stopCleanupFailed)throw error;
                 signal?.throwIfAborted();
               } finally {
+                if(timeout.aborted && !signal?.aborted && completedNames.size && result.success===false &&
+                    !result.identity_review?.candidates?.length) {
+                  const note="Tennessee returned complete results for "+completedNames.size+
+                    " search(es) on retry. The remaining search coverage was incomplete when the time limit expired.";
+                  result={...result,status_reason:"NY_CONNECTOR_TN_RETRY_INCOMPLETE",comments:note,source_note:note,
+                    queries_attempted:[...completedNames].map(name=>({query:{state:"TN",operation:"search",name},completed:true})),
+                    lab_diagnostic:{...result.lab_diagnostic,code:"NY_CONNECTOR_TN_RETRY_INCOMPLETE",completed_count:completedNames.size}};
+                }
                 if(queue)clearTimeout(watch);
                 if(queue?.signal.aborted && !signal?.aborted) {
                   trace("Tennessee retry admission expired",{state,reason:diagnostic.code});
@@ -521,7 +530,7 @@ def final_four_asset(name, text):
         replace('...(Array.isArray(alternate_names) ? {alternate_names} : {})', '...(mode==="sales" ? {alternate_names:[]} : (Array.isArray(alternate_names) ? {alternate_names} : {}))')
         replace('{NY:"New York",IL:"Illinois",GA:"Georgia"}', '{NY:"New York",IL:"Illinois",GA:"Georgia",AL:"Alabama",NC:"North Carolina",NV:"Nevada",TN:"Tennessee",NM:"New Mexico",MS:"Mississippi"}')
         replace('    const supported = c =>', '    const finalFour = ["AL","NC","NV","TN","NM","MS"].includes(registryState);\n    const supported = c => (!finalFour || c.capabilities?.includes("final-four-public-v1")) &&')
-        replace('mode = "standard", sales_cutoff_seconds })', 'mode = "standard", sales_cutoff_seconds, alertLease, extensionRefresh, onTennesseeAdmission })')
+        replace('mode = "standard", sales_cutoff_seconds })', 'mode = "standard", sales_cutoff_seconds, alertLease, extensionRefresh, onTennesseeAdmission, onTennesseeProgress })')
         replace('JSON.stringify({ ...credentials, ...fields })',
                 'JSON.stringify({ ...credentials, ...fields, ...(alertLease ? {alert_lease:alertLease,alert_state:registryState} : {}), ...(extensionRefresh && registryState === "TN" ? {extension_refresh:extensionRefresh,extension_ein:ein.replace(/\\D/g,"")} : {}) })')
         replace('API + "/api/ny-connector"', 'API + (extensionRefresh && registryState === "TN" ? "/api/tn-extension-source" : alertLease ? "/api/alerts/runner/lookup" : finalFour ? "/api/final-four-connector" : "/api/ny-connector")')
@@ -570,6 +579,7 @@ def final_four_asset(name, text):
                 '      if(registryState==="TN" && acquired.ok)onTennesseeAdmission?.();\n      trace("connector queue returned",null,{ok:acquired.ok===true,reason:acquired.reason||""});\n      // Start the signed continuation only after queue admission.')
         replace('          if (!recoveryUsed && !finalFour) throw error;',
                 '          trace("browser query exception",state.query,{name:error?.name||"Error",reason:error?.message||""});\n          if (!recoveryUsed && !finalFour) throw error;')
+        replace('      return payload;', '      if(registryState==="TN" && fields.action==="advance" && fields.evidence?.complete===true && fields.evidence.query?.operation==="search" && typeof fields.evidence.query.name==="string" && ["search","complete"].includes(payload.phase))onTennesseeProgress?.(fields.evidence.query.name);\n      return payload;')
         replace('      const payload = await response.json();', '      const payload = await response.json();\n      if (!cleanup) trace("master response", null, {action:fields.action,http_status:response.status,phase:payload.phase,diagnostic:payload.result?.lab_diagnostic||null});')
         replace('        let completed;', '''        const nvFollowup = registryState === "NV" && state.query?.operation === "detail"
           && Number.isInteger(state.nv_followup_ms) && state.nv_followup_ms >= 0 && state.nv_followup_ms <= 45000

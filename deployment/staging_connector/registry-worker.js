@@ -623,7 +623,11 @@ async function registryMessage(job, message) {
       throw new Error('NY_CONNECTOR_REGISTRY_MS_HOST_ERROR');
     const response = await wfAwait(job,"registry-worker.js:registryMessage:492:21:await",()=>(chrome.tabs.sendMessage(job.tab, {...message,...(tnTimed?{tnTiming:true}:{}),...(P.TRIAL_ORIGIN && job.registryState==='NV' && message.action==='registry-nv'?{diagnosticId:job.pending,includeSnapshotMetadata:message.query?.operation==='detail',captureDeadline:job.activeExpiresAt,skipHistory:message.query?.operation==='detail' && !/^E\d{7,14}-\d$/.test(message.query.identifier)}:{})}, {frameId:0})));
     if(tnTimed){
-      const at=Date.now(),t=response?.tn_transport;
+      const at=Date.now(),trace=response?.wf_content;
+      const t=response?.tn_transport || (trace?.action===message.action &&
+        Number.isFinite(trace.received_epoch_seconds) && Number.isFinite(trace.finished_epoch_seconds)
+        ? {started_at:Math.round(trace.received_epoch_seconds*1000),finished_at:Math.round(trace.finished_epoch_seconds*1000),
+           visibility:trace.visibility_at_receive} : null);
       if((message.action==='registry-tn'||at-tnTabAt>=1000)&&(job.tnTransportCount||0)<32){
         job.tnTransportCount=(job.tnTransportCount||0)+1;
         diagnostic('tn-transport',job,JSON.stringify({action:message.action,operation:message.query?.operation||'',
@@ -1056,25 +1060,47 @@ async function registryNorthCarolinaVisibility(job,stillPending=()=>true,onActiv
 // form. Only the exact committed public route can authorize a search.
 async function registryTnFirstCommit(job, url, deadline) {
   const id=job.tab;
-  let wake, timer;
-  const changed=new Promise(resolve=>{wake=resolve;});
-  const onUpdate=(tabId,change,tab)=>{
-    if(tabId===id && tab.url===url)wake(true);
-  };
-  const onRemove=tabId=>{if(tabId===id)wake(false);};
+  let finish, timeout, poll, finished=false, reads=0, last='unobserved';
+  const result=new Promise(resolve=>{finish=resolve;});
+  const inScope=()=>!job.closed && job.tab===id && owned.has(id) && Date.now()<deadline;
+  function settle(ok) {
+    if(finished)return;
+    finished=true;
+    finish(ok);
+  }
+  function observe(tab) {
+    if(!inScope()){settle(false);return;}
+    if(tab.url===url){last='official-route';settle(true);return;}
+    last=tab.pendingUrl===url?'pending-official':tab.url && tab.url!=='about:blank'?'other-route':'blank';
+  }
+  const onUpdate=(tabId,change,tab)=>{if(tabId===id)observe(tab);};
+  const onRemove=tabId=>{if(tabId===id){last='removed';settle(false);}};
+  async function sample() {
+    if(finished)return;
+    if(!inScope()){settle(false);return;}
+    try {
+      const tab=await chrome.tabs.get(id);
+      if(finished)return;
+      reads++;
+      observe(tab);
+    } catch {
+      if(finished)return;
+      last='tab-read-failed';
+    }
+    if(!finished)poll=setTimeout(sample,Math.min(2000,Math.max(1,deadline-Date.now())));
+  }
   chrome.tabs.onUpdated.addListener(onUpdate);
   chrome.tabs.onRemoved.addListener(onRemove);
   try {
-    const tab=await chrome.tabs.get(id);
-    if(tab.url===url)return;
-    diagnostic('tn-navigation',job,JSON.stringify({phase:'awaiting-commit',
-      exact_pending:tab.pendingUrl===url,committed_url_present:!!tab.url}));
-    timer=setTimeout(()=>wake(false),Math.max(0,deadline-Date.now()));
-    const committed=await changed;
-    if(job.closed || !committed || job.tab!==id || !owned.has(id) || Date.now()>=deadline)
-      throw new Error('NY_CONNECTOR_TAB_READY_TIMEOUT');
+    timeout=setTimeout(()=>settle(false),Math.max(0,deadline-Date.now()));
+    void sample();
+    const committed=await result;
+    diagnostic('tn-navigation',job,JSON.stringify({phase:committed?'committed':'ended',last,reads}));
+    if(!committed || !inScope())throw new Error('NY_CONNECTOR_TAB_READY_TIMEOUT');
   } finally {
-    clearTimeout(timer);
+    finished=true;
+    clearTimeout(timeout);
+    clearTimeout(poll);
     chrome.tabs.onUpdated.removeListener(onUpdate);
     chrome.tabs.onRemoved.removeListener(onRemove);
   }

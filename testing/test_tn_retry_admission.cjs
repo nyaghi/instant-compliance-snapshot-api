@@ -40,7 +40,7 @@ async function lookup(org, scenario) {
   const first={state:'TN',status:'Review required',success:false,source_note:'First search incomplete.',
     lab_diagnostic:{code:scenario==='verification'?'NY_CONNECTOR_TN_VERIFICATION_PENDING':'NY_CONNECTOR_TAB_READY_TIMEOUT',pending_operation:'search',completed_count:0}};
   const out = await window.CCOptimized.run({name:org.name,ein:org.ein,aliases:[org.name],mode:'standard',
-    states:['TN'],signal:controller.signal,apiBase:location.origin,credentials:{},externalLookup: async(state,names,signal,admit)=>{
+    states:['TN'],signal:controller.signal,apiBase:location.origin,credentials:{},externalLookup: async(state,names,signal,admit,reportSearch)=>{
       calls++;
       if(calls===1){advance(55000);return scenario==='healthy'?ready:first;}
       if(scenario==='cancel'){controller.abort();signal.throwIfAborted();}
@@ -51,6 +51,10 @@ async function lookup(org, scenario) {
         stopped=signal.aborted;signal.throwIfAborted();
       } else if(scenario==='late-callback'){now+=delay;} else advance(delay);
       admit?.(); signal.throwIfAborted();started++;
+      if(scenario==='partial'){
+        for(const name of [org.name,org.name,org.name+' INC'])reportSearch(name);
+        advance(120000);signal.throwIfAborted();
+      }
       advance(scenario==='slow-admitted'?50000:3000);
       signal.throwIfAborted();return ready;
     }});
@@ -69,9 +73,15 @@ async function lookup(org, scenario) {
         assert.equal(r.calls,kind==='healthy'?1:2);
       }
     }
+    const partial=await lookup(row,'partial');
+    assert.equal(partial.row.success,false);
+    assert.equal(partial.row.status_reason,'NY_CONNECTOR_TN_RETRY_INCOMPLETE');
+    assert.equal(partial.row.lab_diagnostic.completed_count,2);
+    assert.equal(partial.row.queries_attempted[0].query.name,row.name);
+    assert.doesNotMatch(partial.row.comments,/did not open/);
     const cancelled=await lookup(row,'cancel'); assert.equal(cancelled.row,undefined);
   }
-  console.log('PASS: 100 distinct recorded organizations, 700 scenarios');
+  console.log('PASS: 100 distinct recorded organizations, 800 scenarios');
 })().catch(err=>{console.error(err);process.exitCode=1});
 
 

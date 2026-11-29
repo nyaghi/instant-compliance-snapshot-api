@@ -10137,7 +10137,14 @@ def tn_completed_headquarters(record):
     from deployment.state_snapshots import matching_reference
     org = checker.Organization(record["organization_name"], record["ein"])
     primary = complete_name_identity_key(org.organization_name)
+    def legal_spelling(name):
+        return re.sub(r"[^a-z0-9]+", " ", canonical_name_punctuation(name).casefold()).strip()
+    entered = legal_spelling(org.organization_name)
     def eligible(row):
+        # A complete legal suffix distinguishes a two-word exact title from a shorter alias.
+        if (len(primary.split()) == 2 and entered != primary
+                and legal_spelling(row.get("name", "")) == entered):
+            return True
         return (tn_national_headquarters_name(org.organization_name, row)
                 or len(primary.split()) >= 3 and complete_name_identity_key(row.get("name", "")) == primary)
     blocked = set(record.get("identity_context", {}).get("rejected", []))
