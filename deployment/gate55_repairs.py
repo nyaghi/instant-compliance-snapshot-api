@@ -52,6 +52,20 @@ def tn_contains_coverage_order(names):
     return [names[0], *sorted(names[1:],key=lambda name: bool(re.fullmatch(r'[a-zA-Z]{1,2}',name.strip())))]
 
 
+def tn_order_chapter_aliases(names):
+    # Run a reviewed acronym before its hyphenated chapter name. Both were
+    # already required. Only a complete Contains response proves coverage.
+    for acronym in names[1:]:
+        if not re.fullmatch(r"[A-Z]{3,6}", acronym):
+            continue
+        position = names.index(acronym)
+        for i in range(1, position):
+            if names[i].casefold().startswith(acronym.casefold() + "-"):
+                names = [*names[:i], acronym, *names[i:position], *names[position+1:]]
+                break
+    return names
+
+
 def ak_completed_recent_ein_years(master,result):
     proof=result.get('ak_ein_year_evidence')
     if not isinstance(proof,dict) or not result.get('success') or not master.ak_confirmed_identity_result(result):return False

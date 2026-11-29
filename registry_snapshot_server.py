@@ -8691,7 +8691,16 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
     nv_empty_phrase = ""
     primary_region = ""
     nc_confirmed_selection = None
-    for index, name in enumerate(required + generated):
+    planned_names = required + generated
+    for index, name in enumerate(planned_names):
+        if (index == 1 and state == "TN" and trial_identity() and not tn_deferred_detail
+                and records and not unreviewed_scope
+                and all(record.get("status") == "Delinquent" for record in records)):
+            # The adverse primary still requires a complete alias search.
+            # Move an existing covering alias ahead of the chapter it covers.
+            from deployment.gate55_repairs import tn_order_chapter_aliases
+            planned_names[:len(required)] = tn_order_chapter_aliases(required)
+            name = planned_names[index]
         if nv_empty_phrase and name.isascii() and nv_empty_phrase.lower() in name.lower():
             if index < len(required) and name not in nv_promoted:
                 covered_reviewed_names.append({"name": name, "completed_contains": nv_empty_phrase})
@@ -21271,7 +21280,11 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
     business_attempted = (not completed_queries and fl_business_lookup_enabled()
                           and bool(search_variants) and not getattr(org, "evidence_mode", False)
                           and not CAPTURE_EVIDENCE_SCREENSHOTS and not CAPTURE_LIGHTWEIGHT_SOURCE_SNAPSHOT)
-    if business_attempted:
+    reuse_business_empty = False
+    if business_attempted and getattr(shared_run, "fl_legacy_error_recovery", False):
+        from deployment.fl_initial_recovery import completed_empty_business_query
+        reuse_business_empty = completed_empty_business_query(shared_run, business_query)
+    if business_attempted and not reuse_business_empty:
         confirmed = confirmed_business_result(
             fl_business_public_rows(business_query, deadline))
         if confirmed is not None:
@@ -41789,6 +41802,7 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
     mi_progress = {"identity": (organization_name, canonical_ein_digits(ein))} if state == "MI" else None
     me_progress = {"deadline": time.perf_counter() + 265, "completed": set()} if state == "ME" else None
     wi_progress = {"attempted": [], "completed": set()} if state == "WI" else None
+    fl_final_recovery = False
     for attempt in range(1, attempts + 1):
         from deployment.initial_source_access import mark_semantic_attempt
         mark_semantic_attempt(state, attempt)
@@ -41804,6 +41818,24 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
                   if state == "ME" else run_state_lookup(organization_name, ein, state, wi_progress=wi_progress)
                   if state == "WI" else run_state_lookup(organization_name, ein, state))
         result["semantic_attempts"] = attempt
+        if (state == "FL" and attempt == 1 and attempts > 1
+                and result.get("fl_modern_empty_legacy_error") is True
+                and result.get("reason_code") == "FL_SOURCE_NOT_RESPONDING"
+                and result.get("success") is False
+                and not result.get("matched_registry_identifier")):
+            # The modern queries finished, but the legacy site explicitly
+            # returned its application-error page. Resume the unfinished
+            # legacy work once in a fresh session, within this lookup's clock.
+            remaining = fl_shared_lookup_deadline(organization_name, ein) - time.monotonic()
+            if 9 <= remaining < float("inf"):
+                from deployment.state_snapshots import CURRENT
+                capture = CURRENT.get()
+                if capture is not None:
+                    capture.fl_legacy_error_recovery = True
+                fl_final_recovery = True
+                continue
+        if fl_final_recovery:
+            return result
         if trial_identity():
             from deployment.source_availability import classify, apply as apply_source_availability
             availability = classify(result)
