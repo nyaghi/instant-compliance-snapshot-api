@@ -6,7 +6,7 @@
       "record_count": 6110,
       "source_url": "https://www.ag.ky.gov/Resources/Consumer-Resources/charity/Documents/charity.pdf",
       "source_date": "11/16/2026",
-      "downloaded_at": "2026-11-23T13:58:40.972673+00:00",
+      "downloaded_at": "2026-11-29T11:13:28.113619+00:00",
       "assets": [
         {
           "path": "downloadable-data/KY.pdf",
@@ -20,22 +20,22 @@
     },
     "LA": {
       "state": "LA",
-      "record_count": 417,
+      "record_count": 420,
       "source_url": "https://www.ag.state.la.us/Charity/Registration/Listing",
       "source_date": "",
-      "downloaded_at": "2026-11-23T14:02:01.642386+00:00",
+      "downloaded_at": "2026-11-29T11:15:40.066098+00:00",
       "assets": [
         {
           "path": "downloadable-data/LA.xlsx",
-          "sha256": "af6699c369999bdcfab62888f3125d3798e769fa7ea60f44a4e60241f2c12726"
+          "sha256": "007842a065b28f49f541a9d43066c188873768c6d36f9bf9b4ff0bf8e7bbf9a2"
         },
         {
           "path": "downloadable-data/LA-original-row-images.json",
-          "sha256": "a19246324a48d5b671c7d04755eb5e6204e1ebde6debce135b7b77097da870ab"
+          "sha256": "761be960b2b94aa8d9f796aa35580abc4cd80776def77f02abd5a5a8a3b1ccfd"
         },
         {
           "path": "downloadable-data/LA-original-row-images.zip",
-          "sha256": "3c69cd4f806f0389eef630e8baa501dad199e920244ce0ba7394d49a11d229f7"
+          "sha256": "a75b93f808a6c6094260bb4b9890c996e0276aef5e61264b7390fee174158629"
         }
       ]
     },
@@ -44,40 +44,40 @@
       "status": "changed",
       "record_count": 14132,
       "updated_label": "November 23, 2026",
-      "checksum": "28579823bf7ceffb2d185f86b5701f501033c93a6ef985aed27a5d28552c2aed",
+      "checksum": "fe66bd7afd18f61f865941ef1e4bfd6c2fcf8cd256c6105326a280d3b3d51ed1",
       "source_url": "https://mm.nh.gov/files/uploads/doj/remote-docs/registered-charities.pdf",
       "source_date": "November 23, 2026",
-      "downloaded_at": "2026-11-23T14:00:16.577211+00:00",
+      "downloaded_at": "2026-11-29T11:14:30.749854+00:00",
       "assets": [
         {
           "path": "registered-charities.pdf",
-          "sha256": "28579823bf7ceffb2d185f86b5701f501033c93a6ef985aed27a5d28552c2aed"
+          "sha256": "fe66bd7afd18f61f865941ef1e4bfd6c2fcf8cd256c6105326a280d3b3d51ed1"
         },
         {
           "path": "downloadable-data/NH-records.json",
-          "sha256": "e141e6e8184ba2039f2ded11545394bd0ddd26759055efe96be18bcbf889963d"
+          "sha256": "3f308dc4b04371050c3a002a6bb773cf03c667a19dea6f06f3324149ebd8c3fb"
         }
       ]
     },
     "KS": {
       "state": "KS",
       "record_count": 6984,
-      "source_url": "https://www.ag.ks.gov/home/showpublisheddocument/24722/639306962007983796",
+      "source_url": "https://www.ag.ks.gov/home/showpublisheddocument/24722/639306962008000000",
       "source_date": "",
       "content_last_changed_at": "2026-11-23T09:12:18",
-      "downloaded_at": "2026-11-23T14:12:18.699224+00:00",
+      "downloaded_at": "2026-11-29T11:12:41.483492+00:00",
       "assets": [
         {
           "path": "KS_weekly_checker.py",
-          "sha256": "ed11d137be1b20806610f1a28e2f7311b2b84aefb2a9cebb13038f6a7d0d144d"
+          "sha256": "4cb496e1000478836803d7ecd438a5ac365e9b8262ae7c22b3a44fc7689f168b"
         },
         {
           "path": "downloadable-data/KS-original-row-images.json",
-          "sha256": "7b21cc4f3cb48f5fb1ef98da48ebd9d6b9194096148c83330f25868e1145574b"
+          "sha256": "916275677f9742df0f6adef4380709922418e33adae36bf1ad8cdc772a2107d9"
         },
         {
           "path": "downloadable-data/KS-original-row-images.zip",
-          "sha256": "8312c35ee7b0de1f64f824a3619357fa7df598eb381ba044a219207c49255fb2"
+          "sha256": "2408ebfcf1dfde6e74c3ec0daa2665cbee16d41faff119cc96f6c37b28731481"
         }
       ]
     },
@@ -86,7 +86,7 @@
       "record_count": 24115,
       "source_url": "https://justice.oregon.gov/Charities/Charity/GetZip",
       "source_date": "",
-      "downloaded_at": "2026-11-23T14:00:27.025412+00:00",
+      "downloaded_at": "2026-11-29T11:14:37.639347+00:00",
       "assets": [
         {
           "path": "Charity_OR.txt",
@@ -96,7 +96,7 @@
     }
   },
   "last_run": {
-    "at": "2026-11-23T14:12:18.790192+00:00",
+    "at": "2026-11-29T11:15:40.071887+00:00",
     "errors": []
   }
 }
