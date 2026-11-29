@@ -754,6 +754,7 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
                 &&typeof CCOwnedSourcePixels!=='undefined'){
               try{return await CCOwnedSourcePixels.capture(tabId,options,{
                 deadline:started+captureBudgetMs-500,alive:()=>!cancelled&&alive(),
+                verifyFrameSize:tnModal,
                 observe:value=>{observed.pixel_method=value.method;observed.pixel_ms=value.milliseconds;}
               });}catch(error){
                 observed.pixel_recovery=String(error.message||'unavailable').slice(0,70);

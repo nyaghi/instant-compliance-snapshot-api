@@ -17,7 +17,16 @@ const CCOwnedSourcePixels=(()=>{
     return c.scale===1&&Math.abs(c.x-v.pageX)<=1&&Math.abs(c.y-v.pageY)<=1
       &&Math.abs(c.width-v.clientWidth)<=1&&Math.abs(c.height-v.clientHeight)<=1;
   }
-  async function capture(tabId,options,{deadline,alive=()=>true,observe=()=>{}}){
+  // Chrome can describe the new viewport while delivering pixels from the
+  // previous search grid. Check the encoded frame before publishing TN detail.
+  async function frameFitsViewport(data,expected) {
+    const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+    const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}));
+    try {
+      return Math.abs(bitmap.width-expected.width)<=1 && Math.abs(bitmap.height-expected.height)<=1;
+    } finally { bitmap.close(); }
+  }
+  async function capture(tabId,options,{deadline,alive=()=>true,observe=()=>{},verifyFrameSize=false}){
     if(!Number.isInteger(tabId)||lanes.has(tabId)||!alive())throw Error('pixel_capture_not_owned');
     const stop=Math.min(deadline-500,Date.now()+2500);
     if(stop-Date.now()<250)throw Error('pixel_capture_deadline');
@@ -77,6 +86,7 @@ const CCOwnedSourcePixels=(()=>{
       await invoke('Page.startScreencast',{format:'jpeg',quality:options.quality||75,
         maxWidth:Math.ceil(expected.width),maxHeight:Math.ceil(expected.height),everyNthFrame:1});
       const result=await frame;
+      if(verifyFrameSize&&!await frameFitsViewport(result.data,expected))throw Error('pixel_capture_wrong_frame_size');
       if(!alive()||Date.now()>=deadline)throw Error('pixel_capture_stale');
       observe({method:'original-frame',milliseconds:Date.now()-began});
       return result;
