@@ -126,13 +126,36 @@ def capture_dc(master,org,result,rows,deadline):
                             run.dc_validated_empty_images.add(hashlib.sha256(item['bytes']).hexdigest());fact['records_captured']+=1
                 else:
                     fact['record_phases']=[]
-                    for row in targets:
+                    for index, row in enumerate(targets):
                         if stop-time.monotonic()<3:break
-                        def query_started():
+                        def query_started(source_url=VIEWER):
                             nonlocal receipt
-                            receipt=begin_source_query('DC',str(row['identifier']),'Exact Customer Number for original visual evidence',VIEWER)
+                            receipt=begin_source_query('DC',str(row['identifier']),'Exact Customer Number for original visual evidence',source_url)
                         detail={'identifier':str(row['identifier']),'captured':False};fact['record_phases'].append(detail)
-                        phase=time.perf_counter();item=navigate_and_capture(page,row,stop,on_query=query_started,metrics=detail)
+                        phase=time.perf_counter()
+                        item=None
+                        feature=None
+                        if len(targets)>1:
+                            from deployment.dc_candidate_feature import retained_feature, capture_feature
+                            feature=retained_feature(row,hint)
+                            if feature:
+                                query_started(feature[0])
+                                # Share the original visual budget across the remaining candidates.
+                                now=time.monotonic()
+                                candidate_stop=now+(stop-now)/(len(targets)-index)
+                                item=capture_feature(page,feature,candidate_stop)
+                                detail['feature_captured']=bool(item)
+                                if not item:
+                                    if receipt:receipt.incomplete()
+                                    receipt=None
+                        if not feature:
+                            item=navigate_and_capture(page,row,stop,on_query=query_started,metrics=detail)
+                        elif not item and candidate_stop-time.monotonic()>=3:
+                            from playwright.sync_api import Error as BrowserError
+                            try:
+                                item=navigate_and_capture(page,row,candidate_stop,on_query=query_started,metrics=detail)
+                            except BrowserError as exc:
+                                detail['viewer_error']=type(exc).__name__
                         detail.update(visual_ms=round((time.perf_counter()-phase)*1000,2),captured=bool(item))
                         if item:
                             fact['capture_ms']+=item['capture_ms'];run.capture_ms+=item['capture_ms']
