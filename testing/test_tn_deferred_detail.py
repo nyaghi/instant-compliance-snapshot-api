@@ -1,0 +1,73 @@
+"""A stalled CO detail may resume on a different, already reviewed literal."""
+from unittest.mock import patch
+import unittest
+
+import registry_snapshot_server as app
+from testing import run_final_four_continuation_guardrails as fixtures
+
+
+class TennesseeDeferredDetail(unittest.TestCase):
+    def setUp(self):
+        self.fixture = fixtures.ContinuationControls()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.name = "United Service Organizations Inc."
+        self.alias = "UNITED SERVICE ORGANIZATIONS, INC"
+        self.identifier = "CO106"
+        self.card = dict(name=self.alias + ".", identifier=self.identifier, city="ARLINGTON",
+                         region="VA", aliases=[], raw_status="Expired", registration_date="12/16/1991")
+        self.reason = "NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING"
+        self.enterContext(patch.object(app, "licensed_charity_names", return_value=([self.name, self.alias], [])))
+        self.enterContext(patch.object(app, "identity_source_result", return_value={
+            "filer_address": {"ein": "131610451", "city": "Arlington", "state": "VA"}}))
+
+    def start(self, protocol):
+        code, response = self.fixture.request(dict(action="start", state="TN", organization_name=self.name,
+            ein="13-1610451", alternate_names=[self.alias], mode="standard", recovery_protocol=protocol))
+        self.assertEqual(code, 200)
+        return response
+
+    def grid(self, previous, cards):
+        code, response = self.fixture.advance(previous, dict(state="TN", query=previous["query"],
+            rows=cards, total=len(cards), complete=True, verification_pending=False))
+        self.assertEqual(code, 200)
+        return response
+
+    def fail(self, previous):
+        code, response = self.fixture.request(dict(action="fail", reason=self.reason,
+            query_id=previous["query_id"], check_token=previous["check_token"]))
+        self.assertEqual(code, 200)
+        return response
+
+    def recover(self):
+        first = self.grid(self.start("tn-reviewed-detail-v1"), [self.card])
+        self.assertEqual(first["query"]["identifier"], self.identifier)
+        second = self.fail(first)
+        self.assertEqual(second["recovery"]["action"], "fresh_browser")
+        self.assertEqual(second["query"]["name"], self.alias)
+        self.assertLessEqual(second["lookup_remaining_ms"], 120000)
+        return second
+
+    def test_matching_detail_after_recovery(self):
+        detail = self.grid(self.recover(), [self.card])
+        fields = {"Name": self.card["name"], "CO Number": self.identifier, "Status": "Expired",
+                  "Registration Date": "12/16/1991", "Expiration Date": "11/27/2026",
+                  "Address": "2111 WILSON BOULEVARD ARLINGTON VA 22201",
+                  "financial_count": 0, "financial_periods": []}
+        code, response = self.fixture.advance(detail, dict(query=detail["query"], complete=True, fields=fields))
+        self.assertEqual(code, 200)
+        self.assertEqual(response["result"]["matched_registry_identifier"], self.identifier)
+        self.assertEqual(response["result"]["status"], "Delinquent")
+
+    def test_second_failure_and_missing_or_changed_record_stay_incomplete(self):
+        retry = self.recover()
+        for result in (self.fail(self.grid(retry, [self.card])), self.grid(retry, []),
+                       self.grid(retry, [dict(self.card, city="ATLANTA")])):
+            self.assertEqual(result["phase"], "complete")
+            self.assertFalse(result["result"]["success"])
+
+    def test_old_client_finishes_safely(self):
+        final = self.fail(self.grid(self.start("il-fresh-page-v1"), [self.card]))
+        self.assertEqual(final["phase"], "complete")
+        self.assertFalse(final["result"]["success"])
+
