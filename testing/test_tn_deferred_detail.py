@@ -71,3 +71,27 @@ class TennesseeDeferredDetail(unittest.TestCase):
         self.assertEqual(final["phase"], "complete")
         self.assertFalse(final["result"]["success"])
 
+
+    def test_suffix_free_literal_when_reviewed_names_are_other_brands(self):
+        name = "U.S. Committee for Refugees and Immigrants, Inc."
+        card = dict(self.card, name=name, identifier="CO2877")
+        with patch.object(app, "licensed_charity_names", return_value=([name, "Other Historical Brand"], [])):
+            code, response = self.fixture.request(dict(action="start", state="TN", organization_name=name,
+                ein="13-1878704", alternate_names=["Other Historical Brand"], mode="standard",
+                recovery_protocol="tn-reviewed-detail-v1"))
+            self.assertEqual(code, 200)
+            detail = self.grid(response, [card])
+            recovery = self.fail(detail)
+            self.assertEqual(recovery["query"]["name"], "U.S. Committee for Refugees and Immigrants")
+            self.assertEqual(recovery["recovery"]["attempt"], 1)
+            changed = self.grid(recovery, [dict(card, identifier="CO2878")])
+            self.assertFalse(changed["result"]["success"])
+
+    def test_only_observed_primary_spellings_can_end_adverse_search(self):
+        primary = "Matthew 25: Ministries"
+        record = dict(name="MATTHEW 25 MINISTRIES, INC", identifier="CO42993",
+                      expiration=app.date(2026, 6, 30), raw_status="Expired")
+        self.assertTrue(app.tn_primary_search_settled(primary, record, primary, ["Matthew 25 Ministries"]))
+        for alias in ("Matthew 25 Ministries Foundation", "M25M", "Matthew-25 Ministries"):
+            self.assertFalse(app.tn_primary_search_settled(primary, record, primary, [alias]))
+        self.assertFalse(app.tn_primary_search_settled(primary, dict(record, expiration=None), primary, []))

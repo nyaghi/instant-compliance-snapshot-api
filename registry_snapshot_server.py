@@ -8617,9 +8617,14 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
             nc_all_words_probes[required[0]] = primary_probe
     if state == "TN":
         generated = tn_browser_generated_queries(required, generated)
-        if trial_identity():
+        if required and trial_identity():
             from deployment.gate55_repairs import tn_contains_coverage_order
-            required = tn_contains_coverage_order(required)
+            primary = required[0]
+            required = [primary, *(alias for alias in tn_contains_coverage_order(required) if alias != primary)]
+            if tn_deferred_detail and tn_deferred_detail.get("recovery_name"):
+                followup = tn_deferred_detail["recovery_name"]
+                at = required.index(tn_deferred_detail["search"]) + 1 if tn_deferred_detail["search"] in required else len(required)
+                required = required[:at] + [followup] + [alias for alias in required[at:] if alias != followup]
     if (state in {"AL", "NV"} or state == "NC" and trial_identity()) and all(
             len(distinctive_match_tokens(name)) >= 2 for name in required):
         # Keep every reviewed name and punctuation form. A generated generic
@@ -8690,7 +8695,7 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
             required, nv_promoted = nv_order_covering_searches(required, generated)
     nv_empty_phrase = ""
     primary_region = ""
-    nc_confirmed_selection = None
+    confirmed_selection = None
     planned_names = required + generated
     for index, name in enumerate(planned_names):
         if (index == 1 and state == "TN" and trial_identity() and not tn_deferred_detail
@@ -8805,6 +8810,9 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
             if payload.get("search_mode") not in expected_modes:
                 raise ValueError("North Carolina covering evidence must use its requested public mode")
         rows = final_four_search_evidence(payload, state, query)
+        if (state == "TN" and tn_deferred_detail and name == tn_deferred_detail.get("recovery_name")
+                and (len(rows) != 1 or rows[0]["identifier"] != tn_deferred_detail["identifier"])):
+            raise ValueError("Tennessee deferred detail was not confirmed")
         if state == "NV":
             nv_submitted_names.add(name)
             if index == 0 and nv_contains and trial_identity() and not rows and payload.get("search_mode") == "STARTS_WITH":
@@ -9075,6 +9083,14 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                     and record["status"] in {"Current", "Upcoming Filing", "Exempt"}
                     and licensed_charity_street_evidence(org, record, deadline).get("decision") == "corroborated"):
                 primary_region = record["region"]
+        if (state == "TN" and trial_identity() and not unreviewed_scope and len(records) == len(rows) == 1
+                and rows[0]["identifier"] == records[0]["identifier"]
+                and (not tn_deferred_detail or tn_detail_recovered)
+                and tn_primary_search_settled(org.organization_name, records[0], name, required[index+1:])):
+            selected, review = select_licensed_charity(org, records, state, deadline)
+            if selected or review:
+                confirmed_selection = selected, review
+                break
         if state == "NC" and trial_identity() and records:
             selected, review = select_licensed_charity(org, records, state, deadline)
             uncovered = [target for target in nc_reviewed_identity_names
@@ -9083,7 +9099,7 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                 and target.casefold() not in {probe.casefold() for probe in narrowed_searches}]
             if nc_reliable_match_complete(org, selected, records, review, unreviewed_scope, uncovered):
                 # The same accepted rows immediately feed the final result.
-                nc_confirmed_selection = selected, review
+                confirmed_selection = selected, review
                 break
         # Avoid re-running address reconciliation for each alias unless there
         # is a primary positive candidate that could safely finish this lookup.
@@ -9115,7 +9131,10 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
     if state == "TN" and tn_deferred_detail and not tn_detail_recovered:
         raise ValueError("Tennessee deferred detail was not confirmed")
     result = final_four_license_result(org, state, records, deadline, sources[state],
-                                      selection=nc_confirmed_selection)
+                                      selection=confirmed_selection)
+    if state == "TN" and confirmed_selection and getattr(result, "_cc_identity_review", None):
+        # A rejected primary cannot prove absence without finishing the remaining names.
+        result._cc_identity_review["search_complete"] = False
     if state == "NC" and trial_identity() and nc_selected_history:
         from deployment.nc_selected_history import enrich
         enrich(sys.modules[__name__],result,collect)
@@ -10420,8 +10439,24 @@ def nc_specific_name_recovery(record, payload, now):
     return True
 
 
+def tn_primary_search_settled(primary, record, term, remaining):
+    """One complete, identified filing with only equivalent reviewed spellings left."""
+    key = complete_name_identity_key(primary)
+    words = key.split()
+    if (len(distinctive_match_tokens(primary)) < 2 or len(words) < 2
+            or complete_name_identity_key(term) != key or complete_name_identity_key(record["name"]) != key
+            or not record.get("expiration") or not record.get("raw_status")
+            or not re.fullmatch(r"CO[0-9]+", record.get("identifier", ""))):
+        return False
+    def legal_spelling(value):
+        return re.sub(r"(?:,?\s+(?:inc|incorporated|corp|corporation|llc|ltd|limited)\.?)+$", "",
+                      value.strip().casefold())
+    observed = {legal_spelling(term), legal_spelling(record["name"])}
+    return all(legal_spelling(alias) in observed for alias in remaining)
+
+
 def tn_defer_unanswered_detail(record, payload, now):
-    """Use one *different, already reviewed* search only if it can return this exact row."""
+    """Reacquire a single exact CO record once, using a different literal for the same full name."""
     if (record.get("state") != "TN" or record.get("mode") != "standard"
             or record.get("recovery_protocol") != "tn-reviewed-detail-v1" or record.get("tn_deferred_detail")
             or payload.get("reason") != "NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING"):
@@ -10453,11 +10488,20 @@ def tn_defer_unanswered_detail(record, payload, now):
     primary = complete_name_identity_key(row["name"])
     if len(primary.split()) < 2:
         return False
-    if not any(complete_name_identity_key(alias) == primary and alias.casefold() in row["name"].casefold()
-               and not any(term in alias.casefold() for term in searched) for alias in record.get("alternate_names", [])):
+    # A suffix-free full name still leads to the selected record when every
+    # reviewed alternate is a different brand or a nonliteral spelling.
+    core = re.sub(r"(?:,?\s+(?:inc|incorporated|corp|corporation|ltd|llc)\.?)$", "", row["name"].strip(), flags=re.I)
+    options = list(record.get("alternate_names", []))
+    if complete_name_identity_key(previous["name"]) == primary:
+        options.append(core)
+    followup = next((alias for alias in options if complete_name_identity_key(alias) == primary
+                     and alias.casefold() in row["name"].casefold()
+                     and not any(term in alias.casefold() for term in searched)), None)
+    if not followup:
         return False
     record["tn_deferred_detail"] = {k: row[k] for k in ("name","identifier","raw_status","city","region")}
     record["tn_deferred_detail"]["search"] = previous["name"]
+    record["tn_deferred_detail"]["recovery_name"] = followup
     record["pending"] = None
     record["expires"] = stop
     return True
@@ -10927,7 +10971,7 @@ def final_four_connector_request(payload, origin):
             target = record["tn_deferred_detail"]
             if (query.get("operation") != "search" or not term or term not in target["name"].casefold()
                     or complete_name_identity_key(term) != complete_name_identity_key(target["name"])
-                    or term not in {alias.casefold() for alias in record["alternate_names"]}
+                    or term != target["recovery_name"].casefold()
                     or any(item["query"].get("name", "").casefold() == term for item in record["completed"])):
                 return 200, {"phase": "complete", "result": final_four_connector_failure(record, reason)}
             response["recovery"] = {"action": "fresh_browser", "attempt": 1, "reason": reason}
