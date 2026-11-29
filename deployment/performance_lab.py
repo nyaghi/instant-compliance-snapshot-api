@@ -545,8 +545,8 @@ def final_four_asset(name, text):
                 '{state:registryState,stage:"master response retry",action:"advance",http_status:response.status}')
         replace('headers: { "Content-Type": "application/json" }', 'headers: { "Content-Type": "application/json", "Authorization": "Bearer " + admin_passcode }')
         replace('action: "start", state: registryState,', 'action: "start", mode, ...(finalFour && sales_cutoff_seconds!==undefined ? {sales_cutoff_seconds}:{}), state: registryState,')
-        replace('recovery_protocol: "il-fresh-page-v1"', 'recovery_protocol: registryState === "AL" ? "al-unread-image-v1" : registryState === "NC" ? "nc-fresh-search-v1" : "il-fresh-page-v1"')
-        replace('registryState !== "IL" || recoveryUsed', '!["IL", "NC", "AL", "MS"].includes(registryState) || recoveryUsed')
+        replace('recovery_protocol: "il-fresh-page-v1"', 'recovery_protocol: registryState === "AL" ? "al-unread-image-v1" : registryState === "NC" ? "nc-fresh-search-v1" : registryState === "TN" && mode==="standard" && !alertLease && !extensionRefresh && ["/","/instant-compliance-snapshot","/instant-compliance-snapshot/"].includes(location.pathname) && new URLSearchParams(location.search).get("aurora_connector_test")!=="popup" ? "tn-reviewed-detail-v1" : "il-fresh-page-v1"')
+        replace('registryState !== "IL" || recoveryUsed', '(!["IL", "NC", "AL", "MS"].includes(registryState) && !(registryState==="TN" && state.recovery.reason==="NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING" && state.query?.operation==="search")) || recoveryUsed')
         replace('onProgress?.("Illinois: verification stalled. Reopening the state page once and resuming this check.");',
                 'onProgress?.(`${label}: the search stalled. Reopening the state page once and resuming this check.`);')
         replace('() => onProgress?.("Illinois: waiting to resume after verification recovery."), "IL", recoverySignal',

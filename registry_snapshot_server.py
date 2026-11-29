@@ -8525,7 +8525,7 @@ def nv_empty_contains_probe(required, generated):
 
 
 def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specific_names=False, nc_selected_history=False,
-                              nv_contains=False):
+                              nv_contains=False, tn_deferred_detail=None):
     """Master-owned name plan and identity selection for the four new sources.
 
     The evidence callback collects public UI fields only. It cannot choose a
@@ -8655,6 +8655,7 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
         required = exact_primary + [name for name in required if name.casefold() not in exact_keys]
         generated = [name for name in generated if name.casefold() not in exact_keys]
     records, seen = [], set()
+    tn_detail_recovered = False
     unreviewed_scope = False
     missing_nv_business_id = False
     scope_reviews = []
@@ -8853,6 +8854,11 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
         for row in rows:
             if row["identifier"] in seen:
                 continue
+            if state == "TN" and tn_deferred_detail and row["identifier"] == tn_deferred_detail["identifier"]:
+                if name == tn_deferred_detail["search"]:
+                    continue
+                if any(row.get(k) != tn_deferred_detail[k] for k in ("name", "city", "region", "raw_status")):
+                    raise ValueError("Tennessee recovery row changed")
             if (state == "NV" and row.get("entity_type") == "Name Reservation"
                     and row.get("raw_status", "").strip().casefold() == "expired"
                     and re.fullmatch(r"(?:NR|C)\d{8}-\d+", row["identifier"])
@@ -9052,6 +9058,8 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                         seen.add(row["identifier"])
                         continue
             records.append(record); seen.add(row["identifier"])
+            if state == "TN" and tn_deferred_detail and row["identifier"] == tn_deferred_detail["identifier"]:
+                tn_detail_recovered = True
             if (state == "TN" and not primary_region and trial_identity()
                     and len(distinctive_match_tokens(org.organization_name)) < 2
                     and normalized_match_name(record["name"]) == normalized_match_name(org.organization_name)
@@ -9095,6 +9103,8 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                         org, selected, records, unreviewed_scope=unreviewed_scope, state=state,
                         completed_searches=completed_searches):
                     break
+    if state == "TN" and tn_deferred_detail and not tn_detail_recovered:
+        raise ValueError("Tennessee deferred detail was not confirmed")
     result = final_four_license_result(org, state, records, deadline, sources[state],
                                       selection=nc_confirmed_selection)
     if state == "NC" and trial_identity() and nc_selected_history:
@@ -10288,6 +10298,7 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
         result.source_note = f"{why} CharityClarity reports Unable to Confirm. This incomplete lookup does not establish non-registration or delinquency."
     if state == "TN" and reason in {"NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING", "NY_CONNECTOR_REGISTRY_TN_DETAIL_TRANSFER_FAILED"}:
         key = ((record.get("pending") or {}).get("query") or {}).get("identifier", "")
+        key = key or (record.get("tn_deferred_detail") or {}).get("identifier", "")
         if re.fullmatch(r"CO\d+", key):
             result.source_note += f" The selected Tennessee registration was {key}. Use that CO number in the public registry to review the detail."
     candidates = (al_completed_candidates_for_review(record) if state == "AL"
@@ -10400,6 +10411,49 @@ def nc_specific_name_recovery(record, payload, now):
     return True
 
 
+def tn_defer_unanswered_detail(record, payload, now):
+    """Use one *different, already reviewed* search only if it can return this exact row."""
+    if (record.get("state") != "TN" or record.get("mode") != "standard"
+            or record.get("recovery_protocol") != "tn-reviewed-detail-v1" or record.get("tn_deferred_detail")
+            or payload.get("reason") != "NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING"):
+        return False
+    pending = record.get("pending") or {}
+    query = pending.get("query", {})
+    if (not pending.get("query_id") or payload.get("query_id") != pending["query_id"]
+            or query.get("operation") != "detail" or not re.fullmatch(r"CO[0-9]+", query.get("identifier", ""))):
+        return False
+    stop = min(record["expires"], record["issued"] + 120)
+    if stop - now < 40:
+        return False
+    done = record.get("completed", [])
+    if not done or done[-1]["query"].get("operation") != "search":
+        return False
+    previous = done[-1]["query"]
+    try:
+        rows = final_four_search_evidence(done[-1]["evidence"], "TN", previous)
+    except (ValueError, TypeError, KeyError):
+        return False
+    if len(rows) != 1:
+        return False
+    row = rows[0]
+    if (row.get("identifier") != query["identifier"] or not row.get("raw_status")
+            or not row.get("city") or not row.get("region")
+            or complete_name_identity_key(row["name"]) != complete_name_identity_key(record["organization_name"])):
+        return False
+    searched = [item["query"]["name"].casefold() for item in done if item["query"].get("operation") == "search"]
+    primary = complete_name_identity_key(row["name"])
+    if len(primary.split()) < 2:
+        return False
+    if not any(complete_name_identity_key(alias) == primary and alias.casefold() in row["name"].casefold()
+               and not any(term in alias.casefold() for term in searched) for alias in record.get("alternate_names", [])):
+        return False
+    record["tn_deferred_detail"] = {k: row[k] for k in ("name","identifier","raw_status","city","region")}
+    record["tn_deferred_detail"]["search"] = previous["name"]
+    record["pending"] = None
+    record["expires"] = stop
+    return True
+
+
 def final_four_connector_advance(record):
     """Replay only this organization's signed, query-bound source evidence."""
     remaining = record["expires"] - time.time()
@@ -10424,7 +10478,7 @@ def final_four_connector_advance(record):
                   final_four_browser_lookup(org, record["state"], evidence, time.monotonic()+remaining,
                       nc_specific_names=bool(record.get("nc_specific_name_recovery")),
                       nc_selected_history=record.get("nc_selected_history") is True,
-                      nv_contains=record.get("nv_contains") is True))
+                      nv_contains=record.get("nv_contains") is True, tn_deferred_detail=record.get("tn_deferred_detail")))
     except NYConnectorQueryNeeded as pending:
         required, generated = licensed_charity_names(org)
         if len(record["completed"]) >= len(required) + len(generated) + 100:
@@ -10447,6 +10501,9 @@ def final_four_connector_advance(record):
             response["nv_followup_ms"] = followup_ms
         return response
     except (ValueError, TimeoutError) as exc:
+        if (record.get("state") == "TN" and record.get("tn_deferred_detail")
+                and str(exc) in {"Tennessee recovery row changed","Tennessee deferred detail was not confirmed"}):
+            return {"phase": "complete", "result": final_four_connector_failure(record,"NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING")}
         log_event(f"{record['state']} final-four public evidence incomplete: {type(exc).__name__}")
         safe_errors = {
             'Incomplete New Mexico evidence', 'New Mexico evidence exceeded its bound',
@@ -10616,6 +10673,7 @@ def final_four_connector_request(payload, origin):
     action = payload.get("action")
     now = time.time()
     specific_nc_fresh_transport = False
+    tn_fresh_transport = False
     ms_fresh_transport = False
     if action == "start":
         state, name, ein = payload.get("state"), payload.get("organization_name"), payload.get("ein")
@@ -10666,6 +10724,8 @@ def final_four_connector_request(payload, origin):
                 record["identity_retry_review"] = prior
             except (ValueError, KeyError, TypeError):
                 return 400, {"error": "This identity retry changed or expired. Rerun the state check."}
+        if state == "TN" and mode == "standard" and payload.get("recovery_protocol") == "tn-reviewed-detail-v1":
+            record["recovery_protocol"] = "tn-reviewed-detail-v1"
         if payload.get("recovery_protocol") == "nc-fresh-search-v1":
             record["recovery_protocol"] = "nc-fresh-search-v1"
         elif (state == 'AL' and mode == 'standard'
@@ -10736,7 +10796,9 @@ def final_four_connector_request(payload, origin):
                 and record["expires"] - now >= 18 and pending["query"].get("operation") == "search"
                 and pending["query"].get("name") == ms_personal_foundation_probe(
                     record["organization_name"], record.get("alternate_names", ())))
-            if ms_probe_failed:
+            if tn_defer_unanswered_detail(record, payload, now):
+                tn_fresh_transport = True
+            elif ms_probe_failed:
                 record["ms_skip_probe"] = True
                 record["pending"] = None
                 ms_fresh_transport = True
@@ -10850,6 +10912,16 @@ def final_four_connector_request(payload, origin):
             # recovery protocol must admit the replacement before its query.
             response["recovery"] = {"action": "fresh_browser", "attempt": 1,
                                     "reason": record["nc_specific_name_recovery"]["reason"]}
+        if tn_fresh_transport:
+            query = response["query"]
+            term = query.get("name", "").casefold()
+            target = record["tn_deferred_detail"]
+            if (query.get("operation") != "search" or not term or term not in target["name"].casefold()
+                    or complete_name_identity_key(term) != complete_name_identity_key(target["name"])
+                    or term not in {alias.casefold() for alias in record["alternate_names"]}
+                    or any(item["query"].get("name", "").casefold() == term for item in record["completed"])):
+                return 200, {"phase": "complete", "result": final_four_connector_failure(record, reason)}
+            response["recovery"] = {"action": "fresh_browser", "attempt": 1, "reason": reason}
         if ms_fresh_transport:
             # A failed MS worker closes its transport. Admit a replacement as
             # Mississippi before sending the existing signed continuation.
