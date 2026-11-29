@@ -1466,11 +1466,13 @@
       }})));
     } catch(error) {
       tnTrace('detail-incomplete',started,{request_observed:detailStarted,retried:retryUsed});
-      // A proved 200 response can still be transferring. Observe that same
-      // modal without another click, reserving the existing financial-read time.
+      // The state can open an empty dialog while the selected request is still
+      // waiting for headers. Keep observing it inside the existing transfer budget.
+      const awaitingHeaders=quietDetail && request.ready && request.headers==null
+        && visible(document.querySelector('#KendoWindowLevel1'));
       if(error.message==='REGISTRY_RESPONSE_INCOMPLETE' && request.started && !request.finished
-          && request.headers===200 && !request.terminal && transferEnd>Date.now()
-          && loading() && tnObserved.get(selected.identifier)===selected) {
+          && !request.terminal && transferEnd>Date.now() && tnObserved.get(selected.identifier)===selected
+          && ((request.headers===200 && loading()) || awaitingHeaders)) {
         try {
           const sameRecord=()=>tnObserved.get(selected.identifier)===selected
             && document.querySelector('input[id^="Name_"]')?.value===selected.search_name

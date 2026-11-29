@@ -356,7 +356,8 @@ const sameBrowserDocument = (a,b) => tnOwner(a) && tnOwner(a) === tnOwner(b);
 function allowTnRetry(job, query, response) {
   if (!P.TRIAL_ORIGIN || job.registryState !== 'TN' || query.operation !== 'search'
       || job.tnSearchCompleted || job.tnRetryAttempt || response.ok !== false
-      || !['NY_CONNECTOR_TN_VERIFICATION_PENDING','NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING'].includes(response.reason))
+      || !(['NY_CONNECTOR_TN_VERIFICATION_PENDING','NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING'].includes(response.reason)
+        || (response.reason === 'NY_CONNECTOR_TAB_READY_TIMEOUT' && auroraBackgroundTrial(job.sender))))
     return;
   const owner = tnOwner(job);
   if (owner) {

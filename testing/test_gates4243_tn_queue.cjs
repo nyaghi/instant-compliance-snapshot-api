@@ -78,3 +78,20 @@ test('a bounded retry reserves only the released slot during cleanup and page ha
   expired.pump();
   assert.equal(expired.activeLanes.get('GA').duoSlot,0);
 });
+
+test('a quiet startup timeout reserves one same-document retry before the first completed search', () => {
+  const m = model(), startup = {ok:false,reason:'NY_CONNECTOR_TAB_READY_TIMEOUT'};
+  for (let i=1;i<=100;i++) {
+    const first=job('TN',i);
+    m.allow(first,{operation:'search'},startup);
+    assert.equal(m.take(job('TN',i,'other')),false);
+    assert.equal(m.take(first),true);
+    assert.equal(m.take(first),false);
+    for (const invalid of [{...first,tnSearchCompleted:true},{...first,tnRetryAttempt:true},job('IL',i)]) {
+      m.allow(invalid,{operation:'search'},startup);
+      assert.equal(m.take(first),false);
+    }
+    m.allow(first,{operation:'detail'},startup);
+    assert.equal(m.take(first),false);
+  }
+});

@@ -6,7 +6,7 @@ const source=fs.readFileSync(process.env.CC_TEST_TRIAL_DIR?path.join(process.env
 const columns=[null,'Id','Id','FileNumber','DisplayName','OtherNames','Status','City','StateName','StateCode','RegistrationDate'];
 const national=['Details','unused summary','2162','CO2559','YWCA USA, INC.',"YOUNG WOMEN'S CHRISTIAN ASSOCIATION OF THE UNITED STATES OF AMERICA, INC.\nYWCA OF THE U.S.A.",'Active','WASHINGTON','DC','DC','5/12/1995'];
 const local=['Details','unused summary','3596572','CO224','YWCA NASHVILLE & MIDDLE TENNESSEE','','Active','NASHVILLE','TN','TN','11/14/1985'];
-function fixture({rows=[local,national],activity=true,ready=true,responseDelay=100,detailId='CO2559',targetId='CO2559',detailName='YWCA USA, INC.',queryName='YWCA',address='1400 I STREET NW, SUITE 540 WASHINGTON DC 20005',expiration='12/31/2026',periods=['06/30/2024','06/30/2025'],count=2,financialTab=true,officersTab=true,closeDelay=0,closedInitially=true,ignoredDetailClicks=0,detailDelay=50,detailLoading=false,changedQueryOnClick=false,changedRowOnClick=false,pageErrorOnClick=null,watchAvailable=true,requestStatus=200,headerStatus=null,omitCompletion=false,firstTransferError=false,wrongPageStart=false,pageSizes=true}={}) {
+function fixture({rows=[local,national],activity=true,ready=true,responseDelay=100,detailId='CO2559',targetId='CO2559',detailName='YWCA USA, INC.',queryName='YWCA',address='1400 I STREET NW, SUITE 540 WASHINGTON DC 20005',expiration='12/31/2026',periods=['06/30/2024','06/30/2025'],count=2,financialTab=true,officersTab=true,closeDelay=0,closedInitially=true,earlyDialog=false,ignoredDetailClicks=0,detailDelay=50,detailLoading=false,changedQueryOnClick=false,changedRowOnClick=false,pageErrorOnClick=null,watchAvailable=true,requestStatus=200,headerStatus=null,omitCompletion=false,firstTransferError=false,wrongPageStart=false,pageSizes=true}={}) {
  let clock=1000,serial=0,loading=false,doneRows=[],dialogVisible=!closedInitially,opened=[],detailClicks=0;
  let pageNumber=1,pageSize=10,sizeMenu=false;
  const events=new Map(),observers=new Set(),root={},errorListeners=new Set(),messageListeners=new Set();let watchId=null;
@@ -32,7 +32,7 @@ function fixture({rows=[local,national],activity=true,ready=true,responseDelay=1
    if(changedQueryOnClick)later(()=>{inputs.Name.value='DIFFERENT QUERY';mutate();},100);
    if(changedRowOnClick)later(()=>{doneRows=doneRows.map(r=>r[3]===targetId?r.map((v,i)=>i===6?'Changed':v):r);mutate();},100);
    return;}
-   opened.push(cells[3]);if(watchId)phase('started');if(detailLoading){loading=true;mutate([mask]);}
+   opened.push(cells[3]);if(earlyDialog){dialogVisible=true;mutate();}if(watchId)phase('started');if(detailLoading){loading=true;mutate([mask]);}
    if(firstTransferError&&detailClicks===1){
      later(()=>{loading=false;phase('abort');phase('finished',{http_status:0});},100);
      return;
@@ -251,5 +251,22 @@ if(process.env.CC_TN_ROSTER)test('100 recorded organizations recover delayed mat
   const f=fixture({queryName:name,targetId:id,rows:[row],detailId:id,detailName:name,
    responseDelay:37000,headerStatus:200,detailLoading:true,detailDelay:27000});
   assert.equal((await f.search()).total,1);assert.equal((await f.detail()).fields.Name,name);assert.equal(f.clicks,1);
+ }
+});
+
+if(process.env.CC_TN_ROSTER)test('quiet TN waits for a bound detail after the dialog opens before headers',async()=>{
+ const orgs=JSON.parse(fs.readFileSync(process.env.CC_TN_ROSTER,'utf8')).slice(0,100);
+ assert.equal(new Set(orgs.map(o=>o.ein)).size,100);
+ for(const [i,{name}] of orgs.entries()){
+  const id='CO'+(100000+i),row=['Details','','',id,name,'','Active','BOSTON','Massachusetts','MA','1/1/2025'];
+  for(const mode of ['matched','wrong CO','never received']){
+   const f=fixture({queryName:name,targetId:id,rows:[row],detailId:mode==='wrong CO'?'CO999999':id,earlyDialog:true,
+    detailName:name,detailDelay:mode==='never received'?45000:27000});
+   await f.search();const start=f.time;
+   const detail=f.drive(f.api.tnDetail({state:'TN',operation:'detail',identifier:id},start+45000,true));
+   if(mode==='matched')assert.equal((await detail).fields['CO Number'],id);
+   else await assert.rejects(detail,/RESPONSE_(?:PENDING|INCOMPLETE)/);
+   assert.equal(f.clicks,1);assert.ok(f.time-start<=33000);
+  }
  }
 });
