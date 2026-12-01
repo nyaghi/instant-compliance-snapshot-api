@@ -16,16 +16,19 @@ class SearchProgress:
         self.response_timing = []
         self.lookup_deadline = None
 
-    def skip(self, query, legal, reviewed):
+    def skip(self, query):
         if query in self.finished:
             return True
-        # Only generated article/suffix variants of the entire entered name.
-        # A reviewed legal name or alias always gets its own state response.
-        base = key(legal)
-        if key(query) in reviewed or key(query) not in {'the ' + base, base + ' inc'}:
-            return False
+        # The actual unfiltered Contains response must prove zero rows. Adding
+        # only an article or legal suffix cannot produce a row that it omitted.
+        narrow = key(query)
         for prior, empty_contains in self.finished.items():
-            if empty_contains and key(prior) == base:
+            if not empty_contains:
+                continue
+            base = key(prior)
+            wrappers = {base, 'the ' + base, base + ' inc', base + ' the',
+                        'the ' + base + ' inc'}
+            if base and narrow in wrappers:
                 self.covered[query] = prior
                 return True
         return False

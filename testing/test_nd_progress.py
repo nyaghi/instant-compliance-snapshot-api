@@ -28,11 +28,18 @@ class NorthDakotaRecovery(unittest.TestCase):
                 self.assertFalse(result.success)
                 self.assertFalse(progress.finished)
 
-    def test_reviewed_name_is_searched_even_after_empty_contains(self):
+    def test_reviewed_form_is_covered_only_by_exhaustive_broader_source(self):
         progress=SearchProgress()
         result,names=run(self.org,['The MARIST UNIVERSITY'],lambda name:{},progress)
         self.assertTrue(result.success)
-        self.assertIn('The MARIST UNIVERSITY', names)
+        self.assertNotIn('The MARIST UNIVERSITY', names)
+        self.assertEqual(progress.covered['The MARIST UNIVERSITY'],'MARIST UNIVERSITY')
+        unrelated={'1':{'TITLE':['Unrelated entity'],'ID':1,'STATUS':'Active'}}
+        positive, actual=run(self.org,['The MARIST UNIVERSITY'],lambda n:unrelated,SearchProgress())
+        self.assertIn('The MARIST UNIVERSITY',actual)
+        for alias in ('MARIST COLLEGE','MARIST UNIVERSITY FOUNDATION'):
+            verified,names=run(self.org,[alias],lambda n:{},SearchProgress())
+            self.assertIn(alias,names)
 
     def test_slow_responses_use_the_existing_attempt_deadline(self):
         progress = SearchProgress()
@@ -72,3 +79,26 @@ class NorthDakotaRecovery(unittest.TestCase):
                 self.assertFalse(result.success)
         self.assertEqual(clock[0],170)
         self.assertFalse(progress.finished)
+
+    def test_expired_source_budget_remains_unreachable_in_aurora(self):
+        from unittest.mock import patch
+        from deployment.source_availability import apply
+        progress=SearchProgress()
+        progress.lookup_deadline=100
+        with patch.object(cc.time, 'perf_counter', return_value=101):
+            result,_=self.search(progress)
+        data=dict(state='ND',success=result.success,status=result.status,
+                  raw_status_text=result.raw_status_text,source_note=result.source_note,
+                  reason_code=cc.reason_code_for_result(result,result.status))
+        apply(data)
+        self.assertEqual(data['status'],'Site Not Reachable')
+        self.assertEqual(data['source_availability']['kind'],'deadline_exhausted')
+
+    def test_casey_article_and_suffix_are_covered_only_by_a_proven_empty(self):
+        progress=SearchProgress()
+        progress.finished['Annie E Casey Foundation']=True
+        self.assertTrue(progress.skip('THE ANNIE E CASEY FOUNDATION INC'))
+        self.assertFalse(progress.skip('CASEY ANNIE E FOUNDATION INC'))
+        self.assertFalse(progress.skip('ANNIE E CASEY FOUNDATION OF NEW YORK'))
+        progress.finished['Annie E Casey Foundation']=False
+        self.assertFalse(progress.skip('THE ANNIE E CASEY FOUNDATION INC'))

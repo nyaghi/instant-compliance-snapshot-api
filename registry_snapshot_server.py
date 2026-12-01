@@ -22127,11 +22127,10 @@ def search_nd_completed(page, org):
     targets = organization_match_target_variants(org.organization_name, org.ein)
     queries = nd_search_queries(org)
     from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
-    from deployment.nd_search_progress import bound_search, exhaustive_empty, incomplete_page, key
+    from deployment.nd_search_progress import bound_search, exhaustive_empty, incomplete_page
     from deployment.state_snapshots import CURRENT
     capture = CURRENT.get()
     progress = getattr(capture, 'nd_progress', None)
-    reviewed = {key(n) for n in [org.organization_name, *known_names_for_ein(org.ein)]} if progress else set()
     if progress:
         if progress.lookup_deadline is None:
             progress.lookup_deadline = deadline + 35.0
@@ -22141,7 +22140,7 @@ def search_nd_completed(page, org):
     scope_candidates, review_truncated = {}, False
     try:
         if deadline <= time.perf_counter():
-            raise TimeoutError("North Dakota lookup deadline reached")
+            raise TimeoutError("North Dakota registry lookup time limit reached")
         # A stalled initial navigation keeps its original bounded recovery.
         # A failed navigation never supplies a no-registration conclusion.
         for navigation_attempt in range(2):
@@ -22158,7 +22157,7 @@ def search_nd_completed(page, org):
             def request(path, payload=None):
                 remaining = deadline - time.perf_counter()
                 if remaining <= 0:
-                    raise TimeoutError("North Dakota lookup deadline reached")
+                    raise TimeoutError("North Dakota registry lookup time limit reached")
                 request_key = (query, path)
                 # A healthy FirstStop response can take longer than 12 seconds.
                 # Wait for the submitted request inside the shared lookup budget.
@@ -22203,7 +22202,7 @@ def search_nd_completed(page, org):
             for query in queries:
                 query = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 ]", " ", query)).strip()
                 if progress:
-                    if progress.skip(query, org.organization_name, reviewed):
+                    if progress.skip(query):
                         continue
                     progress.pending = query
                     progress.submitted.append(query)
@@ -22317,6 +22316,8 @@ def search_nd_completed(page, org):
         transport = isinstance(exc, (TimeoutError, OSError)) or type(exc).__name__ == "TimeoutError" or getattr(exc, "code", None) in {6, 7, 28, 35, 52, 55, 56}
         result.status = "Site Not Reachable" if transport else "Unable to Confirm"
         result.raw_status_text = "North Dakota registry lookup incomplete"
+        if isinstance(exc, TimeoutError) and str(exc) == "North Dakota registry lookup time limit reached":
+            result.raw_status_text = "North Dakota registry reached its source time limit"
         result.source_note = "North Dakota did not return a completed, confirmed registration result. " + str(exc)
         if scope_candidates:
             return scope_identity_review_result(org, "ND", list(scope_candidates.values()), False, base + "/search/charitable")
@@ -42061,6 +42062,12 @@ def run_single_state_lookup_reliably(organization_name: str, ein: str, state: st
         data=_run_single_state_lookup_reliably_source(organization_name,ein,state)
         if state.upper() == 'ND':
             data['nd_query_completion'] = capture.nd_progress.summary(data.get('success') is True)
+            if str(data.get('status', '')).lower() == 'not registered' and capture.nd_progress.covered:
+                coverage = '; '.join(f'{term} (covered by {prior})'
+                                     for term, prior in capture.nd_progress.covered.items())
+                data['comments'] = ((data.get('comments') or '').rstrip()
+                                    + ' North Dakota returned zero records for the broader Contains searches. '
+                                    + 'Name variants covered: ' + coverage + '.').strip()
         if state.upper() == 'FL':
             progress = getattr(capture, 'fl_query_progress', {})
             data['fl_query_completion'] = {
