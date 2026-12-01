@@ -22133,11 +22133,16 @@ def search_nd_completed(page, org):
     progress = getattr(capture, 'nd_progress', None)
     reviewed = {key(n) for n in [org.organization_name, *known_names_for_ein(org.ein)]} if progress else set()
     if progress:
+        if progress.lookup_deadline is None:
+            progress.lookup_deadline = deadline + 35.0
+        deadline = min(deadline, progress.lookup_deadline)
         result.queries_attempted = list(progress.finished)
     entered_legal_key = nd_full_legal_key(org.organization_name)
     scope_candidates, review_truncated = {}, False
     try:
-        # One recovery navigation, sharing the original 35-second budget.
+        if deadline <= time.perf_counter():
+            raise TimeoutError("North Dakota lookup deadline reached")
+        # A stalled initial navigation keeps its original bounded recovery.
         # A failed navigation never supplies a no-registration conclusion.
         for navigation_attempt in range(2):
             try:
@@ -22155,10 +22160,10 @@ def search_nd_completed(page, org):
                 if remaining <= 0:
                     raise TimeoutError("North Dakota lookup deadline reached")
                 request_key = (query, path)
-                # On recovery only, a previously timed-out response may consume
-                # two normal response allowances inside the original deadline.
+                # A healthy FirstStop response can take longer than 12 seconds.
+                # Wait for the submitted request inside the shared lookup budget.
                 recovering = progress and progress.timed_out_request == request_key
-                timeout_ms = min(24000 if recovering else 12000, remaining * 1000)
+                timeout_ms = min(35000 if progress else 12000, remaining * 1000)
                 started = time.perf_counter()
                 try:
                     if payload is not None:
@@ -22206,8 +22211,12 @@ def search_nd_completed(page, org):
                                "STARTS_WITH_YN": False, "ACTIVE_ONLY_YN": False})
                 if not isinstance(data, dict) or not isinstance(data.get("rows"), dict) or not isinstance(data.get("template"), list):
                     raise ValueError("North Dakota search response incomplete")
-                if progress and incomplete_page(data):
-                    raise ValueError("North Dakota search response incomplete")
+                if progress:
+                    if incomplete_page(data):
+                        raise ValueError("North Dakota search response incomplete")
+                    # Once the registry answers, keep its live page for remaining
+                    # names and the selected detail. Both attempts share 70s.
+                    deadline = progress.lookup_deadline
                 result.queries_attempted.append(query)
                 candidates = []
                 for row in data["rows"].values():

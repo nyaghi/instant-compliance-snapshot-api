@@ -14,6 +14,7 @@ class SearchProgress:
         self.pending = None
         self.timed_out_request = None
         self.response_timing = []
+        self.lookup_deadline = None
 
     def skip(self, query, legal, reviewed):
         if query in self.finished:
