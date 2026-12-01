@@ -22126,6 +22126,7 @@ def search_nd_completed(page, org):
     deadline = time.perf_counter() + 35.0
     targets = organization_match_target_variants(org.organization_name, org.ein)
     queries = nd_search_queries(org)
+    from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
     from deployment.nd_search_progress import bound_search, exhaustive_empty, incomplete_page, key
     from deployment.state_snapshots import CURRENT
     capture = CURRENT.get()
@@ -22153,22 +22154,41 @@ def search_nd_completed(page, org):
                 remaining = deadline - time.perf_counter()
                 if remaining <= 0:
                     raise TimeoutError("North Dakota lookup deadline reached")
-                timeout_ms = min(12000, remaining * 1000)
-                if payload is not None:
-                    search_input.fill(payload["SEARCH_VALUE"])
-                    def matches(response):
-                        if progress:
-                            return bound_search(response, base + path, payload)
-                        return response.url.endswith(path) and response.request.method == "POST"
-                    with page.expect_response(matches, timeout=timeout_ms) as pending:
-                        page.locator('button[aria-label="Execute search"]').click(timeout=timeout_ms)
-                    response = pending.value
-                else:
-                    with page.expect_response(lambda r: r.url.endswith(path), timeout=timeout_ms) as pending:
-                        # Names can be identical across historical and active records.
-                        # Open the scored registration, not the first matching label.
-                        page.get_by_role("row").filter(has=page.get_by_role("cell", name=str(selected["RECORD_NUM"]), exact=True)).get_by_role("button").click(timeout=timeout_ms)
-                    response = pending.value
+                request_key = (query, path)
+                # On recovery only, a previously timed-out response may consume
+                # two normal response allowances inside the original deadline.
+                recovering = progress and progress.timed_out_request == request_key
+                timeout_ms = min(24000 if recovering else 12000, remaining * 1000)
+                started = time.perf_counter()
+                try:
+                    if payload is not None:
+                        search_input.fill(payload["SEARCH_VALUE"])
+                        def matches(response):
+                            if progress:
+                                return bound_search(response, base + path, payload)
+                            return response.url.endswith(path) and response.request.method == "POST"
+                        with page.expect_response(matches, timeout=timeout_ms) as pending:
+                            page.locator('button[aria-label="Execute search"]').click(timeout=timeout_ms)
+                        response = pending.value
+                    else:
+                        with page.expect_response(lambda r: r.url.endswith(path), timeout=timeout_ms) as pending:
+                            # Names can be identical across historical and active records.
+                            # Open the scored registration, not the first matching label.
+                            page.get_by_role("row").filter(has=page.get_by_role("cell", name=str(selected["RECORD_NUM"]), exact=True)).get_by_role("button").click(timeout=timeout_ms)
+                        response = pending.value
+                except (TimeoutError, PlaywrightTimeoutError):
+                    if progress:
+                        progress.timed_out_request = request_key
+                    raise
+                finally:
+                    if progress:
+                        progress.response_timing.append({
+                            'query': query, 'phase': 'search' if payload is not None else 'detail',
+                            'recovery': bool(recovering), 'limit_ms': round(timeout_ms),
+                            'elapsed_ms': round((time.perf_counter()-started)*1000),
+                        })
+                if recovering:
+                    progress.timed_out_request = None
                 if response.status >= 400:
                     raise OSError(f"North Dakota registry HTTP {response.status}")
                 parsed_response = response.json()

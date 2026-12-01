@@ -12,6 +12,8 @@ class SearchProgress:
         self.submitted = []
         self.covered = {}
         self.pending = None
+        self.timed_out_request = None
+        self.response_timing = []
 
     def skip(self, query, legal, reviewed):
         if query in self.finished:
@@ -29,7 +31,8 @@ class SearchProgress:
 
     def summary(self, success=False):
         return dict(submitted=self.submitted, completed=list(self.finished),
-                    covered=dict(self.covered), pending=None if success else self.pending)
+                    covered=dict(self.covered), pending=None if success else self.pending,
+                    response_timing=list(self.response_timing))
 
 
 def bound_search(response, url, payload):

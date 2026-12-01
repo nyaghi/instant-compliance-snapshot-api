@@ -6,7 +6,7 @@ from deployment.nd_search_progress import SearchProgress, bound_search
 from deployment.state_snapshots import CURRENT
 import registry_snapshot_server as cc
 
-def run(org, aliases, rows_for, progress, failed=None, detail=None, extra=None):
+def run(org, aliases, rows_for, progress, failed=None, detail=None, extra=None, latency=None):
     page = MagicMock()
     field = page.locator.return_value.first
     filled = []
@@ -23,6 +23,8 @@ def run(org, aliases, rows_for, progress, failed=None, detail=None, extra=None):
         else:
             if failed==name:raise TimeoutError('waiting for state response')
             data={'template':['Name','Status'],'rows':rows_for(name),**(extra or {})}
+        if latency and latency(name, response.url, timeout) > timeout:
+            raise TimeoutError("simulated slow state response")
         response.json.return_value=data
         ctx=MagicMock();ctx.__enter__.return_value.value=response
         return ctx

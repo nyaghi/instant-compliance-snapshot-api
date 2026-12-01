@@ -33,3 +33,17 @@ class NorthDakotaRecovery(unittest.TestCase):
         result,names=run(self.org,['The MARIST UNIVERSITY'],lambda name:{},progress)
         self.assertTrue(result.success)
         self.assertIn('The MARIST UNIVERSITY', names)
+
+    def test_only_the_timed_out_request_receives_the_recovery_allowance(self):
+        progress = SearchProgress()
+        waits = []
+        def latency(term, url, timeout):
+            waits.append((term, timeout))
+            return 15000 if term == 'MARIST COLLEGE' else 0
+        first,_ = self.search(progress, latency=latency)
+        second,_ = self.search(progress, latency=latency)
+        self.assertFalse(first.success)
+        self.assertTrue(second.success)
+        self.assertEqual([n for term,n in waits if term=='MARIST COLLEGE'], [12000,24000])
+        self.assertTrue(all(n==12000 for term,n in waits if term!='MARIST COLLEGE'))
+        self.assertIsNone(progress.timed_out_request)
