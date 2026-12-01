@@ -22126,6 +22126,13 @@ def search_nd_completed(page, org):
     deadline = time.perf_counter() + 35.0
     targets = organization_match_target_variants(org.organization_name, org.ein)
     queries = nd_search_queries(org)
+    from deployment.nd_search_progress import bound_search, exhaustive_empty, incomplete_page, key
+    from deployment.state_snapshots import CURRENT
+    capture = CURRENT.get()
+    progress = getattr(capture, 'nd_progress', None)
+    reviewed = {key(n) for n in [org.organization_name, *known_names_for_ein(org.ein)]} if progress else set()
+    if progress:
+        result.queries_attempted = list(progress.finished)
     entered_legal_key = nd_full_legal_key(org.organization_name)
     scope_candidates, review_truncated = {}, False
     try:
@@ -22149,7 +22156,11 @@ def search_nd_completed(page, org):
                 timeout_ms = min(12000, remaining * 1000)
                 if payload is not None:
                     search_input.fill(payload["SEARCH_VALUE"])
-                    with page.expect_response(lambda r: r.url.endswith(path) and r.request.method == "POST", timeout=timeout_ms) as pending:
+                    def matches(response):
+                        if progress:
+                            return bound_search(response, base + path, payload)
+                        return response.url.endswith(path) and response.request.method == "POST"
+                    with page.expect_response(matches, timeout=timeout_ms) as pending:
                         page.locator('button[aria-label="Execute search"]').click(timeout=timeout_ms)
                     response = pending.value
                 else:
@@ -22166,9 +22177,16 @@ def search_nd_completed(page, org):
                 return parsed_response
             for query in queries:
                 query = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 ]", " ", query)).strip()
+                if progress:
+                    if progress.skip(query, org.organization_name, reviewed):
+                        continue
+                    progress.pending = query
+                    progress.submitted.append(query)
                 data = request("/api/Records/charitablesearch", {"SEARCH_VALUE": query,
                                "STARTS_WITH_YN": False, "ACTIVE_ONLY_YN": False})
                 if not isinstance(data, dict) or not isinstance(data.get("rows"), dict) or not isinstance(data.get("template"), list):
+                    raise ValueError("North Dakota search response incomplete")
+                if progress and incomplete_page(data):
                     raise ValueError("North Dakota search response incomplete")
                 result.queries_attempted.append(query)
                 candidates = []
@@ -22185,6 +22203,9 @@ def search_nd_completed(page, org):
                         rank = checker.candidate_selection_score_for_targets(name, targets, str(row.get("STATUS", "")))
                         candidates.append(((not scope_review, exact_entered_legal, rank), dict(row, _scope_review=scope_review)))
                 if not candidates:
+                    if progress:
+                        progress.finished[query] = exhaustive_empty(data)
+                        progress.pending = None
                     continue
                 candidates.sort(key=lambda item: item[0], reverse=True)
                 if len(candidates) > 1 and candidates[0][0] == candidates[1][0]:
@@ -41990,7 +42011,7 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
 def run_single_state_lookup_reliably(organization_name: str, ein: str, state: str) -> dict:
     # Preserve completed searches and original history within a single state run.
     # MI retries retain first-attempt receipts; all scopes remain name/EIN/state bound.
-    if (state or '').upper() not in {'WI','FL','MI'} or not trial_identity():
+    if (state or '').upper() not in {'WI','FL','MI','ND'} or not trial_identity():
         data = _run_single_state_lookup_reliably_source(organization_name,ein,state)
         if trial_identity() and LAB_LOOKUP_MODE_CONTEXT.get() == 'standard':
             from deployment.group_identity_review import recover
@@ -42002,10 +42023,15 @@ def run_single_state_lookup_reliably(organization_name: str, ein: str, state: st
     from deployment.state_snapshots import CaptureRun
     with CaptureRun(organization_name,ein,(state or '').upper()) as capture:
         capture.semantic_history_scope=True
+        if state.upper() == 'ND':
+            from deployment.nd_search_progress import SearchProgress
+            capture.nd_progress = SearchProgress()
         if state.upper() == 'FL' and LAB_LOOKUP_MODE_CONTEXT.get() == 'standard':
             capture.fl_lookup_deadline=time.monotonic()+FL_LOOKUP_MAX_SECONDS
         capture.known_names=[organization_name,*known_names_for_ein(ein)]
         data=_run_single_state_lookup_reliably_source(organization_name,ein,state)
+        if state.upper() == 'ND':
+            data['nd_query_completion'] = capture.nd_progress.summary(data.get('success') is True)
         if state.upper() == 'FL':
             progress = getattr(capture, 'fl_query_progress', {})
             data['fl_query_completion'] = {
@@ -42026,6 +42052,12 @@ def run_single_state_lookup_reliably(organization_name: str, ein: str, state: st
         data = recover(sys.modules[__name__], data, run_state_lookup)
     from deployment.source_availability import apply as apply_source_availability
     apply_source_availability(data)
+    if state.upper() == 'ND' and data.get('status') == 'Site Not Reachable':
+        progress = data.get('nd_query_completion') or {}
+        if progress.get('completed') and progress.get('pending'):
+            data['comments'] = ('North Dakota responded to: ' + ', '.join(progress['completed'])
+                                + '. The lookup did not finish for ' + progress['pending']
+                                + '. Registration status remains unconfirmed.')
     return data
 
 

@@ -1,0 +1,54 @@
+"""Progress for one North Dakota lookup, including its automatic recovery."""
+import re
+
+
+def key(value):
+    return ' '.join(re.findall(r'[a-z0-9]+', str(value).lower()))
+
+
+class SearchProgress:
+    def __init__(self):
+        self.finished = {}
+        self.submitted = []
+        self.covered = {}
+        self.pending = None
+
+    def skip(self, query, legal, reviewed):
+        if query in self.finished:
+            return True
+        # Only generated article/suffix variants of the entire entered name.
+        # A reviewed legal name or alias always gets its own state response.
+        base = key(legal)
+        if key(query) in reviewed or key(query) not in {'the ' + base, base + ' inc'}:
+            return False
+        for prior, empty_contains in self.finished.items():
+            if empty_contains and key(prior) == base:
+                self.covered[query] = prior
+                return True
+        return False
+
+    def summary(self, success=False):
+        return dict(submitted=self.submitted, completed=list(self.finished),
+                    covered=dict(self.covered), pending=None if success else self.pending)
+
+
+def bound_search(response, url, payload):
+    if response.url != url or response.request.method != 'POST':
+        return False
+    actual = response.request.post_data_json
+    return (isinstance(actual, dict) and actual == payload
+            and actual.get('STARTS_WITH_YN') is False and actual.get('ACTIVE_ONLY_YN') is False)
+
+
+def exhaustive_empty(data):
+    # FirstStop's full empty response has just the displayed column definitions
+    # and an empty row map. An unfamiliar shape cannot cover a different term.
+    return (set(data) == {'template', 'rows'} and isinstance(data['template'], list)
+            and bool(data['template']) and data['rows'] == {})
+
+
+def incomplete_page(data):
+    if any(data.get(k) for k in ('error', 'errors', 'truncated', 'hasMore', 'nextPage', 'errorMessage')):
+        return True
+    return any(isinstance(data.get(k), int) and data[k] > len(data['rows'])
+               for k in ('total', 'totalCount', 'rowCount'))
