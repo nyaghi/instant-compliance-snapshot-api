@@ -63,13 +63,21 @@
       drawer().querySelector('button[aria-label="Close"]').click();
       await until(() => !drawer(),deadline);
     }
-    const field = input();
     if (!findButton('Search')) findButton('Advanced')?.click();
     const submit = await until(() => findButton('Search'),deadline);
     if (!checkedFilters()) throw Error('FirstStop search filters changed');
+    const field = input();
+    field.focus();
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(field,q.name);
-    field.dispatchEvent(new Event('input',{bubbles:true}));
-    if (field.value !== q.name || submit.disabled) throw Error('Search unavailable');
+    field.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true,inputType:'insertText',data:q.name}));
+    // FirstStop exposes validation through ARIA. The native button can still
+    // accept a click when the portal considers the search criteria invalid.
+    const accepted = () => field.isConnected && field.value === q.name && !field.disabled &&
+      !submit.disabled && submit.getAttribute('aria-disabled') === 'false' &&
+      submit.getAttribute('aria-invalid') !== 'true' && submit.getAttribute('aria-busy') !== 'true';
+    await until(accepted,deadline);
+    submit.focus();
+    await until(accepted,deadline);
     // A prior grid or a newly edited textbox cannot prove a completed search.
     const old = document.querySelector('main [role=status],main h3');
     let acknowledged = false;

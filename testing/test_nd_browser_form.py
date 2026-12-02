@@ -6,10 +6,20 @@ from deployment.nd_browser import SOURCE
 
 HTML = """<main><h1>Charitable Organizations Search</h1><input placeholder="Search by name">
 <label><input type=radio checked>Contains</label><label><input type=radio>Starts with</label>
-<label><input type=checkbox>Active entities only</label><button>Search</button><section></section>
+<label><input type=checkbox>Active entities only</label><button aria-disabled="true" aria-invalid="true">Search</button><section></section>
 <script>
 const input=document.querySelector('main input'), output=document.querySelector('section');
+const button=document.querySelector('button');
+input.addEventListener('input',()=>{
+  button.setAttribute('aria-disabled','true');
+  button.setAttribute('aria-invalid','true');
+  if(document.activeElement!==input)return;
+  setTimeout(()=>{button.setAttribute('aria-disabled','false');button.setAttribute('aria-invalid','false');},15);
+});
 document.querySelector('button').onclick=()=>{
+  if(button.getAttribute('aria-disabled')!=='false'||document.activeElement!==button){
+    input.value='';output.textContent='Please provide valid search criteria to perform a search.';return;
+  }
   input.disabled=true;output.replaceChildren();
   setTimeout(()=>{
     input.disabled=false;
