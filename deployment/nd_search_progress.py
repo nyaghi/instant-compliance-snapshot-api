@@ -15,6 +15,7 @@ class SearchProgress:
         self.timed_out_request = None
         self.response_timing = []
         self.lookup_deadline = None
+        self.verification_required = False
 
     def skip(self, query):
         if query in self.finished:
@@ -37,6 +38,19 @@ class SearchProgress:
         return dict(submitted=self.submitted, completed=list(self.finished),
                     covered=dict(self.covered), pending=None if success else self.pending,
                     response_timing=list(self.response_timing))
+
+
+def verification_page(response, url):
+    # FirstStop's document response explicitly identifies a challenge. A plain
+    # 403, a slow form, and an unrelated redirect are separate conditions.
+    return (response is not None and response.url == url
+            and response.headers.get('cf-mitigated') == 'challenge')
+
+
+def verification_message(progress):
+    if progress.submitted:
+        return "North Dakota requires browser verification. Aurora could not finish the search."
+    return "North Dakota requires browser verification. Aurora could not submit a search."
 
 
 def bound_search(response, url, payload):

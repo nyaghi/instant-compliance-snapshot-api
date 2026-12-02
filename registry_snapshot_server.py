@@ -22127,7 +22127,7 @@ def search_nd_completed(page, org):
     targets = organization_match_target_variants(org.organization_name, org.ein)
     queries = nd_search_queries(org)
     from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
-    from deployment.nd_search_progress import bound_search, exhaustive_empty, incomplete_page
+    from deployment.nd_search_progress import bound_search, exhaustive_empty, incomplete_page, verification_page, verification_message
     from deployment.state_snapshots import CURRENT
     capture = CURRENT.get()
     progress = getattr(capture, 'nd_progress', None)
@@ -22145,8 +22145,14 @@ def search_nd_completed(page, org):
         # A failed navigation never supplies a no-registration conclusion.
         for navigation_attempt in range(2):
             try:
-                page.goto(base + "/search/charitable", wait_until="domcontentloaded",
-                          timeout=min(12000, max(1, int((deadline-time.perf_counter())*1000))))
+                navigation = page.goto(base + "/search/charitable", wait_until="domcontentloaded",
+                                       timeout=min(12000, max(1, int((deadline-time.perf_counter())*1000))))
+                if progress and verification_page(navigation, result.source_url):
+                    progress.verification_required = True
+                    result.status_reason = "ND_BROWSER_VERIFICATION_REQUIRED"
+                    result.raw_status_text = "FirstStop browser verification required"
+                    result.source_note = verification_message(progress)
+                    return result
                 break
             except Exception:
                 if navigation_attempt or deadline-time.perf_counter() < 10:
@@ -41913,6 +41919,16 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
                   if state == "ME" else run_state_lookup(organization_name, ein, state, wi_progress=wi_progress)
                   if state == "WI" else run_state_lookup(organization_name, ein, state))
         result["semantic_attempts"] = attempt
+        if state == "ND":
+            from deployment.state_snapshots import CURRENT
+            progress = getattr(CURRENT.get(), 'nd_progress', None)
+            if progress and progress.verification_required:
+                from deployment.nd_search_progress import verification_message
+                message = verification_message(progress)
+                result.update(success=False, status="Unable to Confirm",
+                              reason_code="ND_BROWSER_VERIFICATION_REQUIRED",
+                              source_note=message, comments=message)
+                return result
         if (state == "FL" and attempt == 1 and attempts > 1
                 and result.get("fl_modern_empty_legacy_error") is True
                 and result.get("reason_code") == "FL_SOURCE_NOT_RESPONDING"

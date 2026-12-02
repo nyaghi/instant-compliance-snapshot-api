@@ -2,6 +2,10 @@
 (() => {
   'use strict';
   const unresolvedStatuses = new Set(['Needs Review', 'Unable to Confirm', 'Unable to Verify', 'Site Not Reachable', 'No Confirmed Match', 'Unknown']);
+  function ndVerificationRequired(result) {
+    return result.state === 'ND' && result.success === false
+      && result.reason_code === 'ND_BROWSER_VERIFICATION_REQUIRED';
+  }
   function selectedCANonregistration(result) {
     const raw = result.raw_status_text || '';
     return result.state === 'CA' && result.success === true && result.status === 'Not Registered'
@@ -70,6 +74,7 @@
       log.href = '/evidence-preview.html?document=' + encodeURIComponent(result.search_history_url); log.target = '_blank'; log.rel = 'noopener noreferrer';
     }
     // A completed absence is documented by actual queries, not an empty image.
+    if (ndVerificationRequired(result)) return;
     if (usesSearchHistoryOnly(result)) {
       if (!validHistory) add(parent,'p','Names searched unavailable for this check.','mt-2 text-xs text-slate-500 whitespace-normal');
       if (source && result.state === 'NV' && result.status_reason === 'NV_NON_SOLICITING_BUSINESS_ONLY') {
@@ -130,14 +135,21 @@
       const fallback = confirmedMAFilingConflict
         ? 'The Massachusetts filing attachment shows a different EIN. Confirm the filing directly with the state.'
         : 'The state lookup did not provide enough confirmed information to establish a status. Review the explanation and available evidence, then retry this state or check its official lookup.';
-      if (statusLabel(result) !== 'Review required') add(box, 'p', result.source_note || fallback, 'mt-1 text-xs text-slate-600');
+      if (!ndVerificationRequired(result) && statusLabel(result) !== 'Review required') add(box, 'p', result.source_note || fallback, 'mt-1 text-xs text-slate-600');
       try {
         const url = new URL(result.source_url);
         if (url.protocol === 'https:' && !url.username && !url.password) {
-          const link = add(box, 'a', 'Open state lookup', 'mt-2 block text-xs underline');
+          const link = add(box, 'a', ndVerificationRequired(result) ? 'Open North Dakota search' : 'Open state lookup', 'mt-2 block text-xs underline');
           link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
         }
       } catch { /* No unverified replacement URL. */ }
+      if (ndVerificationRequired(result) && result.organization_name) {
+        const label = add(box, 'label', 'Organization name to copy', 'mt-2 block text-xs');
+        const name = add(label, 'input', '', 'mt-1 block w-full rounded border px-2 py-1');
+        name.readOnly = true;
+        name.value = result.organization_name;
+        name.addEventListener('focus', () => name.select());
+      }
     }
     let busy = false;
     function action(parent, label, run, selected = false) {
@@ -186,6 +198,7 @@
     }
   }
   function statusLabel(result) {
+    if (ndVerificationRequired(result)) return 'Browser verification required';
     if (result.status === 'Closed / Withdrawn / Canceled') return 'Closed / Withdrawn / Canceled / Inactive';
     if (boundedSourceFailure(result)) return result.status;
     if (maActivityOnly(result)) return 'Not Doing Business in Massachusetts';
