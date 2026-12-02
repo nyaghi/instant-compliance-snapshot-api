@@ -923,6 +923,7 @@ async function performSearch(job, query, id) {
     &&typeof response.evidence.rows[0].identifier==='string'
     &&/^CO[0-9]+$/.test(response.evidence.rows[0].identifier);
   const selectedDetailOnly=P.TRIAL_ORIGIN && (tnSingleDetail ||
+    (job.registryState==='ND'&&query.operation==='search') ||
     (job.registryState==='NC'&&query.operation==='detail'&&query.history==='selected') ||
     (job.registryState==='IL'&&!Object.hasOwn(query,'identifier')) ||
     (job.registryState==='NY'&&!Object.hasOwn(query,'orgID')) ||

@@ -27,6 +27,16 @@ def exercise(name, ein, found):
 
 
 class FirstStopConnector(unittest.TestCase):
+    def test_long_names_preserve_identity_and_report_the_entered_terms(self):
+        name='American Institutes for Research in the Behavioral Sciences'
+        for positive in (True,False):
+            calls=exercise(name,'53-0196578',positive)
+            terms=[q['name'] for q in calls if q['operation']=='search']
+            self.assertEqual(terms[0],name[:49].rstrip())
+            self.assertTrue(all(len(t)<=49 for t in terms))
+            self.assertEqual(len(terms),len(set(t.casefold() for t in terms)))
+            if positive:self.assertEqual(calls[-1]['name'],name)
+
     def test_existing_matcher_and_empty_search(self):
         for found in (True,False):
             exercise("Your Hometown Heroes", "88-2672191", found)

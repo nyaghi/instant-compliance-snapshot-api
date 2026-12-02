@@ -77,6 +77,8 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
     observed.phase='required-capture-budget-exhausted';trace();return null;
   }
   let captureBudgetMs=state==='NV'&&query.operation==='detail'?2500:1500;
+  const ndDetail=state==='ND'&&query.operation==='detail';
+  if(ndDetail)captureBudgetMs=Math.min(8000,job.activeExpiresAt-started-500);
   // A previously bound NV detail needs its existing completion allowance from
   // entry: the first tab lookup itself can exceed the old 2.5-second setup cap.
   // Fresh metadata and image binding below remain mandatory for publication.
@@ -266,6 +268,7 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
       }
 
       const boundNvDetail=state==='NV'&&query.operation==='detail'&&validBinding(meta);
+      if(ndDetail&&(!validBinding(meta)||meta.source_detail!==true))return null;
 
       observed.phase='identity';if((ilDetail||['TN','NV'].includes(state)&&query.operation==='detail')&&meta.source_detail!==true)return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:167:130:return",(null));
 
@@ -1020,6 +1023,8 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
 
           )return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:517:11:return",(null));
 
+      if(ndDetail&&(afterMeta?.source_detail!==true||afterMeta.document_id!==meta.document_id||
+            afterMeta.source_binding!==meta.source_binding))return null;
       observed.phase='image-validated';
 
       // Keep the original command for all ownership/freshness checks above.

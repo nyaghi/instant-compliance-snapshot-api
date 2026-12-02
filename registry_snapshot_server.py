@@ -22236,8 +22236,16 @@ def search_nd_completed(page, org, *, browser_evidence=None):
                     from deployment.completed_response_history import finish as _history_finish
                     _history_finish(response, parsed_response)
                     return parsed_response
+        submitted_form_terms = set()
         for query in queries:
             query = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 ]", " ", query)).strip()
+            if browser_evidence is not None:
+                # FirstStop's public textbox trims at 49 characters. Search
+                # that literal once and continue scoring against the full names.
+                query = query[:49].rstrip()
+                if not query or query.casefold() in submitted_form_terms:
+                    continue
+                submitted_form_terms.add(query.casefold())
             if progress:
                 if progress.skip(query):
                     continue

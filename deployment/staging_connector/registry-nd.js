@@ -7,7 +7,6 @@
   const input = () => document.querySelector('input[placeholder*="Search by name"],input[aria-label*="Search by name"]');
   const visible = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
   const text = e => e?.innerText.trim() || '';
-  const findButton = name => [...document.querySelectorAll('main button')].find(b => visible(b) && text(b) === name);
   const rows = () => [...document.querySelectorAll('main tr.div-table-row')].filter(visible);
   const rowData = r => ({name:text(r.cells[0]?.querySelector('span.cell')), identifier:text(r.cells[1]), raw_status:text(r.cells[2])});
   const drawer = () => [...document.querySelectorAll('[role="complementary"]')].find(visible);
@@ -21,15 +20,6 @@
       await new Promise(resolve => setTimeout(resolve, 75));
     }
     throw Error('North Dakota did not return a completed search');
-  }
-  function checkedFilters() {
-    const labeled = (e, label) => [...e.labels || []].some(l => text(l) === label)
-      || e.getAttribute('aria-label') === label || text(e.parentElement) === label;
-    const radios = [...document.querySelectorAll('input[type=radio]')];
-    const contains = radios.find(e => labeled(e,'Contains'));
-    const starts = radios.find(e => labeled(e,'Starts with'));
-    const active = [...document.querySelectorAll('input[type=checkbox]')].find(e => labeled(e,'Active entities only'));
-    return contains?.checked === true && starts?.checked === false && active?.checked === false;
   }
   function detailData(q) {
     const open = drawer(), r = rows().find(r => r.classList.contains('selected') && rowData(r).identifier === q.identifier);
@@ -63,9 +53,10 @@
       drawer().querySelector('button[aria-label="Close"]').click();
       await until(() => !drawer(),deadline);
     }
-    if (!findButton('Search')) findButton('Advanced')?.click();
-    const submit = await until(() => findButton('Search'),deadline);
-    if (!checkedFilters()) throw Error('FirstStop search filters changed');
+    const submit = await until(() => {
+      const button=document.querySelector('main button[aria-label="Execute search"]');
+      return visible(button) && button.getAttribute('aria-hidden') !== 'true' && button;
+    },deadline);
     const field = input();
     field.focus();
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(field,q.name);
@@ -93,13 +84,13 @@
         if (!acknowledged || field.disabled || field.value !== q.name) return null;
         const empty = text(document.querySelector('main h3')).match(/^No results were found for\s+"([\s\S]+)"$/i);
         if (empty?.[1].trim() === q.name && !rows().length)
-          return {term:q.name, contains:true, active_only:false, empty_term:q.name, total:0, rows:[]};
+          return {term:q.name, empty_term:q.name, total:0, rows:[]};
         const total = text(document.querySelector('main [role=status]')).match(/^Results:\s*([\d,]+)$/);
         if (!total) return null;
         const found = rows().map(rowData);
         if (!found.length || found.length !== Number(total[1].replaceAll(',','')) || found.length > 250 ||
             !found.every(r => /^\d{10}$/.test(r.identifier) && r.name && r.raw_status)) return null;
-        return {term:q.name, contains:true, active_only:false, total:found.length, rows:found};
+        return {term:q.name, total:found.length, rows:found};
       },deadline);
       completed = evidence.rows;
       return evidence;

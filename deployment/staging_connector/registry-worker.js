@@ -1264,6 +1264,51 @@ async function performRegistryQuery(job, query) {
     catch {diagnostic('nv-background-cleanup-pending',job,'status response retained; screenshot waits for owned attachment cleanup');}
   }
 }
+// Observe the public compact form's own submission. Do not send a state
+// request, collect headers, or accept a grid from an unverified filter set.
+async function firststopSearch(job, query) {
+  const target={tabId:job.tab}, command=job.pending;
+  const isCurrent=()=>!job.closed && isActive(job) && owned.has(target.tabId) &&
+    job.tab===target.tabId && job.pending===command && Date.now()<job.activeExpiresAt;
+  const endpoint=registryOrigin('ND')+'/api/Records/charitablesearch';
+  const form=registryStart('ND');
+  let requestId=null, completed=false, ambiguous=false, attached=false;
+  let phase='attach';
+  const observe=(source,event,p)=>{
+    if(source.tabId!==target.tabId || source.sessionId || !isCurrent())return;
+    if(event==='Network.requestWillBeSent' && p.request?.url===endpoint && p.request.method==='POST'){
+      if(requestId!==null){ambiguous=true;return;}
+      let data;
+      try{data=JSON.parse(p.request.postData);}catch{return;}
+      if(p.documentURL!==form || data?.SEARCH_VALUE!==query.name || data.STARTS_WITH_YN!==false ||
+         data.ACTIVE_ONLY_YN!==false || Object.keys(data).length!==3){ambiguous=true;return;}
+      requestId=p.requestId;
+    }else if(requestId!==null && p.requestId===requestId && event==='Network.responseReceived'){
+      completed=p.response?.url===endpoint && p.response.status===200 &&
+        /json/i.test(p.response.mimeType||'');
+    }
+  };
+  try {
+    if(!isCurrent())throw Error('NY_CONNECTOR_ND_SOURCE_INCOMPLETE');
+    await chrome.debugger.attach(target,'1.3');
+    attached=true;
+    chrome.debugger.onEvent.addListener(observe);
+    await chrome.debugger.sendCommand(target,'Network.enable',{maxPostDataSize:4096});
+    if(!isCurrent() || (await chrome.tabs.get(target.tabId)).url!==form)throw Error('NY_CONNECTOR_ND_SOURCE_INCOMPLETE');
+    phase='public form';
+    const reply=await registryMessage(job,{action:'registry-nd',query,
+      budgetMs:Math.max(1,Math.min(20000,job.activeExpiresAt-Date.now()))});
+    if(!reply?.ok || !isCurrent() || ambiguous || !completed || reply.evidence?.term!==query.name)
+      throw Error('NY_CONNECTOR_ND_SOURCE_INCOMPLETE');
+    phase='completed result';
+    return {...reply,evidence:{...reply.evidence,contains:true,active_only:false}};
+  }finally{
+    chrome.debugger.onEvent.removeListener(observe);
+    if(attached)await chrome.debugger.detach(target).catch(()=>{});
+    if(typeof diagnostic==='function')diagnostic('nd-public-search',job,JSON.stringify({
+      phase,submitted:requestId!==null,confirmed_response:completed,ambiguous}));
+  }
+}
 async function performRegistryQueryInner(job, query) {
   if (!P.validQuery(query) || query.state !== job.registryState || !P.registryAllowed(query.state,new URL(job.sender.url).origin)) throw registrySequenceError(job,query,"registry-query-contract");
   if (query.state === 'ND') {
@@ -1271,6 +1316,7 @@ async function performRegistryQueryInner(job, query) {
       if (query.operation !== 'search') throw Error('NY_CONNECTOR_ND_SOURCE_INCOMPLETE');
       await registryNavigate(job,registryStart('ND'),12000);
     }
+    if(query.operation==='search')return firststopSearch(job,query);
     return registryMessage(job,{action:'registry-nd',query,
       budgetMs:Math.max(1,Math.min(20000,job.activeExpiresAt-Date.now()))});
   }

@@ -6,7 +6,7 @@ from deployment.nd_browser import SOURCE
 
 HTML = """<main><h1>Charitable Organizations Search</h1><input placeholder="Search by name">
 <label><input type=radio checked>Contains</label><label><input type=radio>Starts with</label>
-<label><input type=checkbox>Active entities only</label><button aria-disabled="true" aria-invalid="true">Search</button><section></section>
+<label><input type=checkbox>Active entities only</label><button aria-label="Execute search" aria-disabled="true" aria-invalid="true">Search</button><section></section>
 <script>
 const input=document.querySelector('main input'), output=document.querySelector('section');
 const button=document.querySelector('button');
@@ -57,7 +57,9 @@ class SourceForm(unittest.TestCase):
                 detail=send("detail","Registered Control","0000123456")
                 self.assertEqual(detail['evidence']['fields']['Status'],'Active')
                 self.assertFalse(send("detail","Different Organization","0000123456")['ok'])
-                page.locator('input[type=checkbox]').check()
-                self.assertFalse(send('search','Marist University')['ok'])
+                # The worker verifies the actual request filters before it
+                # attaches them to evidence. The DOM cannot attest to them.
+                self.assertNotIn('contains',empty['evidence'])
+                self.assertNotIn('active_only',empty['evidence'])
             finally:
                 browser.close()
