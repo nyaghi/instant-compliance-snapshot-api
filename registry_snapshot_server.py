@@ -9784,6 +9784,9 @@ def final_four_clean_evidence(payload, query):
     Full source interpretation remains in the master replay, not the browser.
     """
     state = query.get("state")
+    if state == 'ND':
+        from deployment.nd_browser import clean
+        return clean(payload, query)
     if state == 'NM':
         return nm_browser_clean_evidence(payload, query)
     if state == 'MS':
@@ -10239,7 +10242,7 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
                "NV": "https://orion.nv.gov/portal/public/",
                "TN": "https://tncab.tnsos.gov/portal/registered-charities-search",
                "NM": "https://secure.nmdoj.gov/CharitySearch/",
-               "MS": MS_BROWSER_SOURCE}
+               "MS": MS_BROWSER_SOURCE, "ND": "https://firststop.sos.nd.gov/search/charitable"}
     org = checker.Organization(record["organization_name"], record["ein"])
     result = licensed_charity_failure(org, state, sources[state], ValueError("Browser evidence incomplete"))
     # Public query stages only: never export the signed continuation, device,
@@ -10525,7 +10528,8 @@ def final_four_connector_advance(record):
         {"checks": record.setdefault("nc_foreign_ein_checks", {}), "pending": None}
         if record["state"] == "NC" else None)
     try:
-        result = (ms_browser_lookup(org, evidence, record.get('alternate_names', ()), ms_recovery=record.get('ms_search_recovery', ''),
+        result = (search_nd_completed(None, org, browser_evidence=evidence) if record["state"] == "ND" else
+                  ms_browser_lookup(org, evidence, record.get('alternate_names', ()), ms_recovery=record.get('ms_search_recovery', ''),
                             ms_skip_probe=record.get('ms_skip_probe', False)) if record['state'] == 'MS' else
                   nm_browser_lookup(org, evidence) if record['state'] == 'NM' else
                   final_four_browser_lookup(org, record["state"], evidence, time.monotonic()+remaining,
@@ -10588,7 +10592,8 @@ def final_four_connector_advance(record):
             item for item in getattr(result, "queries_attempted", [])
             if item.get("query", {}).get("operation") != "search"]
     started = time.perf_counter() - max(0, time.time() - record["issued"])
-    data = response_data_for_lookup(result, "", org, org.organization_name, org.ein, record["state"], started)
+    body = getattr(result, "_cc_detail_body", "") if record["state"] == "ND" else ""
+    data = response_data_for_lookup(result, body, org, org.organization_name, org.ein, record["state"], started)
     if getattr(result, "_al_scope_row", None) and (
             result.status == "Needs Review" or result.status_reason == "AL_CONFIRMED_ACTIVE_PRIVATE_FOUNDATION"):
         record["_al_scope_row"] = result._al_scope_row
@@ -10731,7 +10736,7 @@ def final_four_connector_request(payload, origin):
     if action == "start":
         state, name, ein = payload.get("state"), payload.get("organization_name"), payload.get("ein")
         mode = payload.get("mode", "standard")
-        if (state not in {"AL", "NC", "NV", "TN", "NM", "MS"} or mode not in {"sales", "standard"}
+        if (state not in {"AL", "NC", "NV", "TN", "NM", "MS", "ND"} or mode not in {"sales", "standard"}
                 or payload.get("purpose", "registration") != "registration"
                 or not isinstance(name, str) or not 1 <= len(name.strip()) <= 500
                 or not isinstance(ein, str) or not re.fullmatch(r"[0-9]{2}-?[0-9]{7}", ein)
@@ -10751,6 +10756,8 @@ def final_four_connector_request(payload, origin):
                   "issued": now, "expires": now + (cutoff if mode == "sales" else NY_CONNECTOR_TTL_SECONDS),
                   "version": APP_VERSION, "completed": [], "pending": None,
                   "alternate_names": alternate_names, "protocol": "final-four-public-v1"}
+        if state == "ND":
+            record["expires"] = min(record["expires"], now + 70)
         if (state == "NC" and mode == "standard" and trial_identity()
                 and payload.get("evidence_protocol") == "nc-selected-history-v1"):
             record["nc_selected_history"] = True
@@ -10790,7 +10797,7 @@ def final_four_connector_request(payload, origin):
         try:
             record = ny_connector_unpack(payload.get("check_token"), email, device)
             if (record.get("origin") != origin or record.get("protocol") != "final-four-public-v1"
-                    or record.get("state") not in {"AL", "NC", "NV", "TN", "NM", "MS"}):
+                    or record.get("state") not in {"AL", "NC", "NV", "TN", "NM", "MS", "ND"}):
                 raise ValueError("Wrong continuation scope")
         except (ValueError, TypeError, KeyError, UnicodeError):
             return 410, {"error": "This registry check expired or changed. Run the state check again."}
@@ -22113,7 +22120,7 @@ def nd_added_medical_entity_review(original, registry, ein):
     return bool(left and right == left + ' medical center')
 
 
-def search_nd_completed(page, org):
+def search_nd_completed(page, org, *, browser_evidence=None):
     """Read the same public JSON as FirstStop, after the search has completed.
 
     This avoids treating the initial zero-count UI or an exhausted DOM scan as
@@ -22141,196 +22148,209 @@ def search_nd_completed(page, org):
     try:
         if deadline <= time.perf_counter():
             raise TimeoutError("North Dakota registry lookup time limit reached")
-        # A stalled initial navigation keeps its original bounded recovery.
-        # A failed navigation never supplies a no-registration conclusion.
-        for navigation_attempt in range(2):
-            try:
-                navigation = page.goto(base + "/search/charitable", wait_until="domcontentloaded",
-                                       timeout=min(12000, max(1, int((deadline-time.perf_counter())*1000))))
-                challenged = bool(progress and verification_page(navigation, result.source_url))
-                break
-            except Exception:
-                if navigation_attempt or deadline-time.perf_counter() < 10:
-                    raise
-        search_selector = 'input[placeholder*="Search by name"], input[aria-label*="Search by name"]'
-        if not challenged:
-            search_selector += ', input[type="text"]'
-        search_input = page.locator(search_selector).first
-        try:
-            ready_by = min(deadline, time.perf_counter() + 8)
-            search_input.wait_for(state="visible", timeout=max(1, int((ready_by-time.perf_counter())*1000)))
-            if challenged:
-                page.locator('button[aria-label="Execute search"]').wait_for(
-                    state="visible", timeout=max(1, int((ready_by-time.perf_counter())*1000)))
-                if page.url != result.source_url:
-                    raise PlaywrightTimeoutError("FirstStop charitable search did not open")
-        except PlaywrightTimeoutError:
-            if not challenged:
-                raise
-            progress.verification_required = True
-            result.status_reason = "ND_BROWSER_VERIFICATION_REQUIRED"
-            result.raw_status_text = "FirstStop browser verification required"
-            result.source_note = verification_message(progress)
-            return result
-        if search_input:
+        if browser_evidence is not None:
+            from deployment.nd_browser import firststop_response
+            from deployment.nd_search_progress import SearchProgress
+            progress = SearchProgress()
+            progress.lookup_deadline = deadline
             def request(path, payload=None):
-                remaining = deadline - time.perf_counter()
-                if remaining <= 0:
-                    raise TimeoutError("North Dakota registry lookup time limit reached")
-                request_key = (query, path)
-                # A healthy FirstStop response can take longer than 12 seconds.
-                # Wait for the submitted request inside the shared lookup budget.
-                recovering = progress and progress.timed_out_request == request_key
-                timeout_ms = min(35000 if progress else 12000, remaining * 1000)
-                started = time.perf_counter()
+                if payload is not None:
+                    return firststop_response(browser_evidence, name=payload["SEARCH_VALUE"])
+                return firststop_response(browser_evidence, name=selected["TITLE"][0],
+                                          identifier=str(selected["RECORD_NUM"]))
+        else:
+            # A stalled initial navigation keeps its original bounded recovery.
+            # A failed navigation never supplies a no-registration conclusion.
+            for navigation_attempt in range(2):
                 try:
-                    if payload is not None:
-                        search_input.fill(payload["SEARCH_VALUE"])
-                        def matches(response):
-                            if progress:
-                                return bound_search(response, base + path, payload)
-                            return response.url.endswith(path) and response.request.method == "POST"
-                        with page.expect_response(matches, timeout=timeout_ms) as pending:
-                            page.locator('button[aria-label="Execute search"]').click(timeout=timeout_ms)
-                        response = pending.value
-                    else:
-                        with page.expect_response(lambda r: r.url.endswith(path), timeout=timeout_ms) as pending:
-                            # Names can be identical across historical and active records.
-                            # Open the scored registration, not the first matching label.
-                            page.get_by_role("row").filter(has=page.get_by_role("cell", name=str(selected["RECORD_NUM"]), exact=True)).get_by_role("button").click(timeout=timeout_ms)
-                        response = pending.value
-                except (TimeoutError, PlaywrightTimeoutError):
-                    if progress:
-                        progress.timed_out_request = request_key
+                    navigation = page.goto(base + "/search/charitable", wait_until="domcontentloaded",
+                                           timeout=min(12000, max(1, int((deadline-time.perf_counter())*1000))))
+                    challenged = bool(progress and verification_page(navigation, result.source_url))
+                    break
+                except Exception:
+                    if navigation_attempt or deadline-time.perf_counter() < 10:
+                        raise
+            search_selector = 'input[placeholder*="Search by name"], input[aria-label*="Search by name"]'
+            if not challenged:
+                search_selector += ', input[type="text"]'
+            search_input = page.locator(search_selector).first
+            try:
+                ready_by = min(deadline, time.perf_counter() + 8)
+                search_input.wait_for(state="visible", timeout=max(1, int((ready_by-time.perf_counter())*1000)))
+                if challenged:
+                    page.locator('button[aria-label="Execute search"]').wait_for(
+                        state="visible", timeout=max(1, int((ready_by-time.perf_counter())*1000)))
+                    if page.url != result.source_url:
+                        raise PlaywrightTimeoutError("FirstStop charitable search did not open")
+            except PlaywrightTimeoutError:
+                if not challenged:
                     raise
-                finally:
-                    if progress:
-                        progress.response_timing.append({
-                            'query': query, 'phase': 'search' if payload is not None else 'detail',
-                            'recovery': bool(recovering), 'limit_ms': round(timeout_ms),
-                            'elapsed_ms': round((time.perf_counter()-started)*1000),
-                        })
-                if recovering:
-                    progress.timed_out_request = None
-                if response.status >= 400:
-                    raise OSError(f"North Dakota registry HTTP {response.status}")
-                parsed_response = response.json()
-                from deployment.completed_response_history import finish as _history_finish
-                _history_finish(response, parsed_response)
-                return parsed_response
-            for query in queries:
-                query = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 ]", " ", query)).strip()
-                if progress:
-                    if progress.skip(query):
-                        continue
-                    progress.pending = query
-                    progress.submitted.append(query)
-                data = request("/api/Records/charitablesearch", {"SEARCH_VALUE": query,
-                               "STARTS_WITH_YN": False, "ACTIVE_ONLY_YN": False})
-                if not isinstance(data, dict) or not isinstance(data.get("rows"), dict) or not isinstance(data.get("template"), list):
-                    raise ValueError("North Dakota search response incomplete")
-                if progress:
-                    if incomplete_page(data):
-                        raise ValueError("North Dakota search response incomplete")
-                    # Once the registry answers, keep its live page for remaining
-                    # names and the selected detail. Both attempts share 70s.
-                    deadline = progress.lookup_deadline
-                result.queries_attempted.append(query)
-                candidates = []
-                for row in data["rows"].values():
-                    if not isinstance(row, dict) or not isinstance(row.get("TITLE"), list) or not row["TITLE"] or not row.get("ID"):
-                        raise ValueError("North Dakota returned an incomplete search row")
-                    name = str(row["TITLE"][0]).strip()
-                    exact_entered_legal = bool(entered_legal_key and nd_full_legal_key(name) == entered_legal_key)
-                    scope_review = not exact_entered_legal and (
-                        separator_entity_scope_gap(org.organization_name, name, org.ein)
-                        or institutional_entity_extension_requires_review(org.organization_name, name, org.ein)
-                        or nd_added_medical_entity_review(org.organization_name, name, org.ein))
-                    if exact_entered_legal or scope_review or registry_name_is_safe_against_targets(name, targets, org.organization_name, org.ein):
-                        rank = checker.candidate_selection_score_for_targets(name, targets, str(row.get("STATUS", "")))
-                        candidates.append(((not scope_review, exact_entered_legal, rank), dict(row, _scope_review=scope_review)))
-                if not candidates:
-                    if progress:
-                        progress.finished[query] = exhaustive_empty(data)
-                        progress.pending = None
+                progress.verification_required = True
+                result.status_reason = "ND_BROWSER_VERIFICATION_REQUIRED"
+                result.raw_status_text = "FirstStop browser verification required"
+                result.source_note = verification_message(progress)
+                return result
+            if search_input:
+                def request(path, payload=None):
+                    remaining = deadline - time.perf_counter()
+                    if remaining <= 0:
+                        raise TimeoutError("North Dakota registry lookup time limit reached")
+                    request_key = (query, path)
+                    # A healthy FirstStop response can take longer than 12 seconds.
+                    # Wait for the submitted request inside the shared lookup budget.
+                    recovering = progress and progress.timed_out_request == request_key
+                    timeout_ms = min(35000 if progress else 12000, remaining * 1000)
+                    started = time.perf_counter()
+                    try:
+                        if payload is not None:
+                            search_input.fill(payload["SEARCH_VALUE"])
+                            def matches(response):
+                                if progress:
+                                    return bound_search(response, base + path, payload)
+                                return response.url.endswith(path) and response.request.method == "POST"
+                            with page.expect_response(matches, timeout=timeout_ms) as pending:
+                                page.locator('button[aria-label="Execute search"]').click(timeout=timeout_ms)
+                            response = pending.value
+                        else:
+                            with page.expect_response(lambda r: r.url.endswith(path), timeout=timeout_ms) as pending:
+                                # Names can be identical across historical and active records.
+                                # Open the scored registration, not the first matching label.
+                                page.get_by_role("row").filter(has=page.get_by_role("cell", name=str(selected["RECORD_NUM"]), exact=True)).get_by_role("button").click(timeout=timeout_ms)
+                            response = pending.value
+                    except (TimeoutError, PlaywrightTimeoutError):
+                        if progress:
+                            progress.timed_out_request = request_key
+                        raise
+                    finally:
+                        if progress:
+                            progress.response_timing.append({
+                                'query': query, 'phase': 'search' if payload is not None else 'detail',
+                                'recovery': bool(recovering), 'limit_ms': round(timeout_ms),
+                                'elapsed_ms': round((time.perf_counter()-started)*1000),
+                            })
+                    if recovering:
+                        progress.timed_out_request = None
+                    if response.status >= 400:
+                        raise OSError(f"North Dakota registry HTTP {response.status}")
+                    parsed_response = response.json()
+                    from deployment.completed_response_history import finish as _history_finish
+                    _history_finish(response, parsed_response)
+                    return parsed_response
+        for query in queries:
+            query = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 ]", " ", query)).strip()
+            if progress:
+                if progress.skip(query):
                     continue
-                candidates.sort(key=lambda item: item[0], reverse=True)
-                if len(candidates) > 1 and candidates[0][0] == candidates[1][0]:
-                    identity_rank = checker.candidate_selection_score_for_targets(candidates[0][1]["TITLE"][0], targets, "")
-                    tied = [row for _, row in candidates if
-                            checker.candidate_selection_score_for_targets(row["TITLE"][0], targets, "") == identity_rank]
-                    # A completed search exposes each record's current status.
-                    # Consensus needs full-name equality as well as the existing
-                    # identity guards; a shared fuzzy score is not sufficient.
-                    exact_targets = {normalized_match_name(name) for name in targets}
-                    if all(
-                        normalized_match_name(row["TITLE"][0]) in exact_targets
-                        and re.fullmatch(r"inactive(?:\s*[-\u2013\u2014]\s*(?:involuntary|voluntary))?",
-                                         str(row.get("STATUS") or "").strip(), re.I)
-                        for row in tied
-                    ):
-                        records = sorted(tied, key=lambda row: str(row.get("RECORD_NUM") or row["ID"]))
-                        result.matched_registry_name = records[0]["TITLE"][0]
-                        result.matched_registry_identifier = ", ".join(
-                            str(row.get("RECORD_NUM") or row["ID"]) for row in records)
-                        result.raw_status_text = "; ".join(
-                            f"{row.get('RECORD_NUM') or row['ID']}: {row['STATUS']}" for row in records)
-                        result.status = "Closed / Withdrawn / Canceled"
-                        result.status_reason = "ND_MATCHING_RECORDS_INACTIVE"
-                        result.source_note = (
-                            f"North Dakota's completed public search returned {len(records)} equally strong "
-                            f"full-name matches, all explicitly inactive ({result.raw_status_text}). "
-                            "CharityClarity reports Closed / Withdrawn / Canceled from their shared state status."
-                        )
-                        result._cc_detail_body = ""  # No single record's filing dates are selected.
-                        result.success = True
-                        from deployment.nd_consensus_evidence import capture as capture_nd_consensus
-                        capture_nd_consensus(page, records, result, deadline)
-                        return result
-                    for _, row in candidates:
-                        row["_scope_review"] = True
-                selected_rows = [row for _, row in candidates] if any(row.get("_scope_review") for _, row in candidates) else [candidates[0][1]]
-                review_truncated |= len(selected_rows) > 10
-                selected_rows = selected_rows[:10]
-                for selected in selected_rows:
-                    if selected.get("_scope_review") and str(selected["ID"]) in scope_candidates:
-                        continue
-                    detail = request("/api/FilingDetail/charitable/" + quote(str(selected["ID"]), safe="") + "/false")
-                    if not isinstance(detail, dict) or not isinstance(detail.get("DRAWER_DETAIL_LIST"), list):
-                        raise ValueError("North Dakota detail response incomplete")
-                    fields = {str(row.get("LABEL", "")).strip(): str(row.get("VALUE") or "").strip()
-                              for row in detail["DRAWER_DETAIL_LIST"] if isinstance(row, dict)}
-                    if not fields.get("Status"):
-                        raise ValueError("North Dakota detail did not contain a registration status")
-                    if selected.get("_scope_review"):
-                        from deployment.nd_candidate_evidence import capture as capture_nd_candidate
-                        capture_nd_candidate(page, selected, fields, deadline)
-                        detail_body = "\n".join(f"{key}: {value}" for key, value in fields.items())
-                        source_result = checker.StateResult(org.organization_name, org.ein, "ND", fields["Status"], base,
-                            raw_status_text=fields["Status"], matched_registry_name=selected["TITLE"][0],
-                            matched_registry_identifier=str(selected.get("RECORD_NUM") or selected["ID"]))
-                        interpreted = true_status_from_body(source_result, detail_body)
-                        scope_candidates[str(selected["ID"])] = dict(name=selected["TITLE"][0],
-                            identifier=str(selected.get("RECORD_NUM") or selected["ID"]), ein="", aliases=[],
-                            location=fields.get("Principal Address", ""), url=base + "/search/charitable",
-                            raw_status=fields["Status"], status=interpreted,
-                            expiration=parse_due_date(getattr(source_result, "computed_due_date", "")),
-                            initial=None, _identity_outcome="possible")
-                        continue
-                    result.matched_registry_name = selected["TITLE"][0]
-                    result.matched_registry_identifier = str(selected.get("RECORD_NUM") or selected["ID"])
-                    result.raw_status_text = fields["Status"]
-                    result.status = fields["Status"]
-                    result.source_note = "North Dakota's completed public search and selected registration detail supplied the status."
-                    result._cc_detail_body = "\n".join(f"{key}: {value}" for key, value in fields.items())
+                progress.pending = query
+                progress.submitted.append(query)
+            data = request("/api/Records/charitablesearch", {"SEARCH_VALUE": query,
+                           "STARTS_WITH_YN": False, "ACTIVE_ONLY_YN": False})
+            if not isinstance(data, dict) or not isinstance(data.get("rows"), dict) or not isinstance(data.get("template"), list):
+                raise ValueError("North Dakota search response incomplete")
+            if progress:
+                if incomplete_page(data):
+                    raise ValueError("North Dakota search response incomplete")
+                # Once the registry answers, keep its live page for remaining
+                # names and the selected detail. Both attempts share 70s.
+                deadline = progress.lookup_deadline
+            result.queries_attempted.append(query)
+            candidates = []
+            for row in data["rows"].values():
+                if not isinstance(row, dict) or not isinstance(row.get("TITLE"), list) or not row["TITLE"] or not row.get("ID"):
+                    raise ValueError("North Dakota returned an incomplete search row")
+                name = str(row["TITLE"][0]).strip()
+                exact_entered_legal = bool(entered_legal_key and nd_full_legal_key(name) == entered_legal_key)
+                scope_review = not exact_entered_legal and (
+                    separator_entity_scope_gap(org.organization_name, name, org.ein)
+                    or institutional_entity_extension_requires_review(org.organization_name, name, org.ein)
+                    or nd_added_medical_entity_review(org.organization_name, name, org.ein))
+                if exact_entered_legal or scope_review or registry_name_is_safe_against_targets(name, targets, org.organization_name, org.ein):
+                    rank = checker.candidate_selection_score_for_targets(name, targets, str(row.get("STATUS", "")))
+                    candidates.append(((not scope_review, exact_entered_legal, rank), dict(row, _scope_review=scope_review)))
+            if not candidates:
+                if progress:
+                    progress.finished[query] = exhaustive_empty(data)
+                    progress.pending = None
+                continue
+            candidates.sort(key=lambda item: item[0], reverse=True)
+            if len(candidates) > 1 and candidates[0][0] == candidates[1][0]:
+                identity_rank = checker.candidate_selection_score_for_targets(candidates[0][1]["TITLE"][0], targets, "")
+                tied = [row for _, row in candidates if
+                        checker.candidate_selection_score_for_targets(row["TITLE"][0], targets, "") == identity_rank]
+                # A completed search exposes each record's current status.
+                # Consensus needs full-name equality as well as the existing
+                # identity guards; a shared fuzzy score is not sufficient.
+                exact_targets = {normalized_match_name(name) for name in targets}
+                if all(
+                    normalized_match_name(row["TITLE"][0]) in exact_targets
+                    and re.fullmatch(r"inactive(?:\s*[-\u2013\u2014]\s*(?:involuntary|voluntary))?",
+                                     str(row.get("STATUS") or "").strip(), re.I)
+                    for row in tied
+                ):
+                    records = sorted(tied, key=lambda row: str(row.get("RECORD_NUM") or row["ID"]))
+                    result.matched_registry_name = records[0]["TITLE"][0]
+                    result.matched_registry_identifier = ", ".join(
+                        str(row.get("RECORD_NUM") or row["ID"]) for row in records)
+                    result.raw_status_text = "; ".join(
+                        f"{row.get('RECORD_NUM') or row['ID']}: {row['STATUS']}" for row in records)
+                    result.status = "Closed / Withdrawn / Canceled"
+                    result.status_reason = "ND_MATCHING_RECORDS_INACTIVE"
+                    result.source_note = (
+                        f"North Dakota's completed public search returned {len(records)} equally strong "
+                        f"full-name matches, all explicitly inactive ({result.raw_status_text}). "
+                        "CharityClarity reports Closed / Withdrawn / Canceled from their shared state status."
+                    )
+                    result._cc_detail_body = ""  # No single record's filing dates are selected.
                     result.success = True
+                    from deployment.nd_consensus_evidence import capture as capture_nd_consensus
+                    capture_nd_consensus(page, records, result, deadline)
                     return result
-            if scope_candidates:
-                return scope_identity_review_result(org, "ND", list(scope_candidates.values()), not review_truncated, base + "/search/charitable")
-            result.status = checker.STATUS_NOT_REGISTERED
-            result.raw_status_text = "No qualifying North Dakota registration record found"
-            result.source_note = "North Dakota completed the bounded name searches without a safely matching registration record."
-            result.success = True
+                for _, row in candidates:
+                    row["_scope_review"] = True
+            selected_rows = [row for _, row in candidates] if any(row.get("_scope_review") for _, row in candidates) else [candidates[0][1]]
+            review_truncated |= len(selected_rows) > 10
+            selected_rows = selected_rows[:10]
+            for selected in selected_rows:
+                if selected.get("_scope_review") and str(selected["ID"]) in scope_candidates:
+                    continue
+                detail = request("/api/FilingDetail/charitable/" + quote(str(selected["ID"]), safe="") + "/false")
+                if not isinstance(detail, dict) or not isinstance(detail.get("DRAWER_DETAIL_LIST"), list):
+                    raise ValueError("North Dakota detail response incomplete")
+                fields = {str(row.get("LABEL", "")).strip(): str(row.get("VALUE") or "").strip()
+                          for row in detail["DRAWER_DETAIL_LIST"] if isinstance(row, dict)}
+                if not fields.get("Status"):
+                    raise ValueError("North Dakota detail did not contain a registration status")
+                if selected.get("_scope_review"):
+                    from deployment.nd_candidate_evidence import capture as capture_nd_candidate
+                    capture_nd_candidate(page, selected, fields, deadline)
+                    detail_body = "\n".join(f"{key}: {value}" for key, value in fields.items())
+                    source_result = checker.StateResult(org.organization_name, org.ein, "ND", fields["Status"], base,
+                        raw_status_text=fields["Status"], matched_registry_name=selected["TITLE"][0],
+                        matched_registry_identifier=str(selected.get("RECORD_NUM") or selected["ID"]))
+                    interpreted = true_status_from_body(source_result, detail_body)
+                    scope_candidates[str(selected["ID"])] = dict(name=selected["TITLE"][0],
+                        identifier=str(selected.get("RECORD_NUM") or selected["ID"]), ein="", aliases=[],
+                        location=fields.get("Principal Address", ""), url=base + "/search/charitable",
+                        raw_status=fields["Status"], status=interpreted,
+                        expiration=parse_due_date(getattr(source_result, "computed_due_date", "")),
+                        initial=None, _identity_outcome="possible")
+                    continue
+                result.matched_registry_name = selected["TITLE"][0]
+                result.matched_registry_identifier = str(selected.get("RECORD_NUM") or selected["ID"])
+                result.raw_status_text = fields["Status"]
+                result.status = fields["Status"]
+                result.source_note = "North Dakota's completed public search and selected registration detail supplied the status."
+                result._cc_detail_body = "\n".join(f"{key}: {value}" for key, value in fields.items())
+                result.success = True
+                return result
+        if scope_candidates:
+            return scope_identity_review_result(org, "ND", list(scope_candidates.values()), not review_truncated, base + "/search/charitable")
+        result.status = checker.STATUS_NOT_REGISTERED
+        result.raw_status_text = "No qualifying North Dakota registration record found"
+        result.source_note = "North Dakota completed the bounded name searches without a safely matching registration record."
+        result.success = True
+    except NYConnectorQueryNeeded:
+        raise
     except Exception as exc:
         transport = isinstance(exc, (TimeoutError, OSError)) or type(exc).__name__ == "TimeoutError" or getattr(exc, "code", None) in {6, 7, 28, 35, 52, 55, 56}
         result.status = "Site Not Reachable" if transport else "Unable to Confirm"

@@ -260,6 +260,10 @@ def final_four_asset(name, text):
         text = text[:choices[0].start()] + '\n\n                  '.join(labels) + text[choices[-1].end():]
         replace('!["IL", "GA"].includes(state)', '!["NY", "IL", "GA", "AL", "NC", "NV", "TN", "NM", "MS"].includes(state)')
         replace('["NY", "IL", "GA"].includes(state)', '["NY", "IL", "GA", "AL", "NC", "NV", "TN", "NM", "MS"].includes(state)')
+        replace('!["NY", "IL", "GA", "AL", "NC", "NV", "TN", "NM", "MS"].includes(state)',
+                '!["NY", "IL", "GA", "AL", "NC", "NV", "TN", "NM", "MS"].includes(state) && !(state === "ND" && mode === "standard" && window.CCNYConnector?.firststopReady?.())')
+        replace('if (["NY", "IL", "GA", "AL", "NC", "NV", "TN", "NM", "MS"].includes(state) && window.location.origin',
+                'if ((["NY", "IL", "GA", "AL", "NC", "NV", "TN", "NM", "MS"].includes(state) || state === "ND" && mode === "standard" && window.CCNYConnector?.firststopReady?.()) && window.location.origin')
         replace('alternateNames = runAlternateNames, {signal} = {}', 'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress} = {}')
         replace('alternate_names: alternateNames, signal,', 'alternate_names: alternateNames, signal, mode, onTennesseeAdmission, onTennesseeProgress,')
         replace('externalLookup:(state,names,signal)=>requestSingleState(API_BASE,einValue,emailValue,state,organizationNameValue,false,names,{signal})',
@@ -502,6 +506,9 @@ def final_four_asset(name, text):
             for(const result of progress.results)record(result);''')
         replace("states.filter(s=>s==='IL'||s==='GA')", "states.filter(s=>['NY','IL','GA','AL','NC','NV','TN','NM','MS'].includes(s))")
         replace("headers:{'Content-Type':'application/json'}", "headers:{'Content-Type':'application/json','Authorization':'Bearer '+credentials.admin_passcode}")
+        replace("external=states.filter(s=>['NY','IL','GA','AL','NC','NV','TN','NM','MS'].includes(s))",
+                "external=states.filter(s=>['NY','IL','GA','AL','NC','NV','TN','NM','MS'].includes(s) || s==='ND' && mode==='standard' && typeof externalLookup==='function' && window.CCNYConnector?.firststopReady?.())")
+        replace('consent:true,request_id:requestId','consent:true,request_id:requestId,...(external.includes("ND")?{nd_firststop:true}:{})')
     elif name == 'sales-mode.js':
         replace("const VERSION = '2026.09.29.1-sales';", "const VERSION = '2026.09."+TRIAL_RELEASE_LABEL+"-sales-trial';")
         replace('const NAMES = {', 'const NAMES = {"AL":"Alabama","NC":"North Carolina","NV":"Nevada","TN":"Tennessee",')
@@ -629,9 +636,11 @@ def final_four_asset(name, text):
         support_test = support[1].replace('!finalFour', '!["AL","NC","NV","TN","NM","MS"].includes(registryState)')
         replace(support[0], '    const supported = c => supportsRegistry(c, registryState);')
         replace('  async function setup() {', '''  const supportsRegistry = (c, registryState) => ''' + support_test + ''';
+  let firststopAvailable = false;
   let foregroundHolders = 0;
   async function preflight(states) {
     const response = await connectorReadiness();
+    firststopAvailable = response?.ok === true && response.capabilities?.includes('nd-firststop-v1') === true;
     if (!response.ok || !response.capabilities?.includes("aurora-alerts-exclusive-v1") || !response.capabilities?.includes("ein-light-name-20s-v1") || !states.every(state => supportsRegistry(response, state)))
       return {ok:false, reason:response.ok ? "NY_CONNECTOR_UPDATE_REQUIRED" : "NY_CONNECTOR_UNAVAILABLE"};
     const admitted = await bridge("foreground-start");
@@ -645,7 +654,7 @@ def final_four_asset(name, text):
   }
   async function setup() {''')
         replace('action === "ping" ? 5000', '["ping","foreground-start","foreground-end"].includes(action) ? 5000')
-        replace('Object.freeze({ setup, lookup, refresh })', 'Object.freeze({ setup, lookup, refresh, preflight, release })')
+        replace('Object.freeze({ setup, lookup, refresh })', 'Object.freeze({ setup, lookup, refresh, preflight, release, firststopReady:()=>firststopAvailable })')
     return insight_asset(name, text)
 
 
@@ -766,6 +775,13 @@ def lab_asset(path):
         text = final_four_asset(file.name, text)
         if file.name == "ny-connector.js" and trial_identity():
             text = shared_readiness_asset(text)
+            # ND can use the signed browser continuation from the state retry button.
+            text = (text.replace('"NM","MS"]', '"NM","MS","ND"]')
+                    .replace("'NM','MS']", "'NM','MS','ND']")
+                    .replace('MS:"Mississippi"}', 'MS:"Mississippi",ND:"North Dakota"}')
+                    .replace('const supportsRegistry = (c, registryState) => ',
+                             'const supportsRegistry = (c, registryState) => (registryState !== "ND" || c?.capabilities?.includes("nd-firststop-v1")) && '))
+
         for origin in ('https://instant-compliance-snapshot-api-staging-8dnk.onrender.com',
                        'https://instant-compliance-snapshot-api-staging.onrender.com',
                        'https://staging.compliance-express.com'):

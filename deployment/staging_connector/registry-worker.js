@@ -1,6 +1,6 @@
 /* Public-registry transport in the existing connector; no independent runtime. */
-const registryOrigin = state => ({IL:"https://charitable.illinoisattorneygeneral.gov",GA:"https://verify.sos.ga.gov",AL:"https://ago.igovsolution.net",NC:"https://www.sosnc.gov",NV:"https://orion.nv.gov",TN:"https://tncab.tnsos.gov",NM:"https://secure.nmdoj.gov",MS:"https://charities.sos.ms.gov"})[state];
-const registryStart = state => registryOrigin(state) + ({IL:"/search",GA:"/verification/Search.aspx?facility=Y",AL:"/online/Lookups/Business.aspx",NC:"/online_services/search/by_title/search_charities",NV:"/portal/public/#/public/nvsos/en/CaseXscreen?screen=external-GenericFilingsSearch&tabRoute=business",TN:"/portal/registered-charities-search",NM:"/CharitySearch/",MS:"/online/portal/ch/page/charities-search/Portal.aspx"})[state];
+const registryOrigin = state => ({IL:"https://charitable.illinoisattorneygeneral.gov",GA:"https://verify.sos.ga.gov",AL:"https://ago.igovsolution.net",NC:"https://www.sosnc.gov",NV:"https://orion.nv.gov",TN:"https://tncab.tnsos.gov",NM:"https://secure.nmdoj.gov",MS:"https://charities.sos.ms.gov",ND:"https://firststop.sos.nd.gov"})[state];
+const registryStart = state => registryOrigin(state) + ({IL:"/search",GA:"/verification/Search.aspx?facility=Y",AL:"/online/Lookups/Business.aspx",NC:"/online_services/search/by_title/search_charities",NV:"/portal/public/#/public/nvsos/en/CaseXscreen?screen=external-GenericFilingsSearch&tabRoute=business",TN:"/portal/registered-charities-search",NM:"/CharitySearch/",MS:"/online/portal/ch/page/charities-search/Portal.aspx",ND:"/search/charitable"})[state];
 const registryTnTraffic={nextAt:0,cooldownUntil:0};
 function registryTnCheckboxFrame(url){
   try{const u=new URL(url);return u.origin==='https://challenges.cloudflare.com'
@@ -1266,6 +1266,14 @@ async function performRegistryQuery(job, query) {
 }
 async function performRegistryQueryInner(job, query) {
   if (!P.validQuery(query) || query.state !== job.registryState || !P.registryAllowed(query.state,new URL(job.sender.url).origin)) throw registrySequenceError(job,query,"registry-query-contract");
+  if (query.state === 'ND') {
+    if (job.tab === null) {
+      if (query.operation !== 'search') throw Error('NY_CONNECTOR_ND_SOURCE_INCOMPLETE');
+      await registryNavigate(job,registryStart('ND'),12000);
+    }
+    return registryMessage(job,{action:'registry-nd',query,
+      budgetMs:Math.max(1,Math.min(20000,job.activeExpiresAt-Date.now()))});
+  }
   if(query.state==='MS') {
     if(query.operation==='search') {
       // Reuse a completed search form within this owned trial job. The page

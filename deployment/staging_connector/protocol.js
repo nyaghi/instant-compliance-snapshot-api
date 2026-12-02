@@ -9,7 +9,7 @@
   function allowedOrigin(origin) { return APP_ORIGINS.includes(origin); }
   function registryAllowed(state, origin) {
     if (origin !== TRIAL_ORIGIN) return false;
-    if (["AL", "NC", "NV", "TN", "NM", "MS"].includes(state)) return !!TRIAL_ORIGIN && origin === TRIAL_ORIGIN;
+    if (["AL", "NC", "NV", "TN", "NM", "MS", "ND"].includes(state)) return !!TRIAL_ORIGIN && origin === TRIAL_ORIGIN;
     if (["IL", "GA"].includes(state)) return origin === STAGING || (!!TRIAL_ORIGIN && origin === TRIAL_ORIGIN);
     return state === "NY" && allowedOrigin(origin);
   }
@@ -17,6 +17,12 @@
   const FIELDS = ["ein", "orgName", "orgID", "regtype", "city", "state"];
   function validId(value) { return typeof value === "string" && /^[a-zA-Z0-9_-]{16,80}$/.test(value); }
   function validQuery(value) {
+    if (value?.state === 'ND') {
+      const keys = Object.keys(value).sort().join(',');
+      return !!TRIAL_ORIGIN && typeof value.name === 'string' && value.name.trim().length > 0 && value.name.length <= 500 &&
+        (value.operation === 'search' && keys === 'name,operation,state' ||
+         value.operation === 'detail' && keys === 'identifier,name,operation,state' && /^[0-9]{10}$/.test(value.identifier));
+    }
     if(value?.state==='MS') {
       if(!TRIAL_ORIGIN)return false;
       const keys=Object.keys(value).sort().join(',');

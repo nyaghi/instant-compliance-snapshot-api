@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "CharityClarity — Tennessee Navigation Observation",
+  "name": "CharityClarity — FirstStop Search",
   "version": "0.6.135",
   "minimum_chrome_version": "132",
   "description": "Existing quiet registry collectors plus explicitly requested, read-only Tennessee account history checks.",
@@ -21,7 +21,8 @@
     "https://charitable.illinoisattorneygeneral.gov/search*",
     "https://verify.sos.ga.gov/verification/*",
     "https://charities-search.ag.ny.gov/RegistrySearch*",
-    "https://charities.sos.ms.gov/online/portal/ch/page/charities-search/Portal.aspx*"
+    "https://charities.sos.ms.gov/online/portal/ch/page/charities-search/Portal.aspx*",
+    "https://firststop.sos.nd.gov/search/charitable"
   ],
   "incognito": "not_allowed",
   "background": {
@@ -141,6 +142,15 @@
         "desktop-source-bridge.js"
       ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://firststop.sos.nd.gov/search/charitable"
+      ],
+      "js": [
+        "registry-nd.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "version_name": "0.6.135 Quiet Alerts"

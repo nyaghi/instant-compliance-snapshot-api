@@ -194,7 +194,7 @@
         || result.state === 'NC' && review.search_complete === false
           && review.candidates.some(candidate => candidate.decision === 'reject'))) {
       const controls = add(box, 'div', '', 'mt-3');
-      action(controls, `Retry ${result.state}`, retry);
+      action(controls, ndVerificationRequired(result) ? "Retry North Dakota in Chrome" : `Retry ${result.state}`, retry);
     }
   }
   function statusLabel(result) {

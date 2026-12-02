@@ -1107,6 +1107,15 @@
 
     async function retryStateResult(original) {
       const rejected = original.identity_review?.candidates?.find(c => c.decision === 'reject');
+      if (original.state === 'ND' && !rejected && location.origin === 'https://charityclarity-final-four-29-2.onrender.com') {
+        const result = await window.CCNYConnector.lookup({state:'ND',organization_name:original.organization_name,
+          ein:original.ein,email:email.value.trim(),admin_passcode:adminPasscode.value.trim(),device_id:getDeviceId(),
+          alternate_names:original.reviewed_alternate_names || []});
+        if (result?.state !== 'ND' || result.ein?.replace(/\\D/g,'') !== original.ein.replace(/\\D/g,''))
+          throw Error('FirstStop did not return a result for this organization.');
+        if (latestResults.includes(original)) renderResults(latestResults.map(r => r === original ? {...result, _request_id:original._request_id} : r), true);
+        return;
+      }
       if (rejected && original.state === 'NC' && original.identity_review.search_complete === false) {
         const result = await window.CCNYConnector.lookup({state:'NC', organization_name:original.organization_name,
           ein:original.ein, email:email.value.trim(), admin_passcode:adminPasscode.value.trim(), device_id:getDeviceId(),
