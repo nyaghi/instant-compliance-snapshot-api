@@ -22147,18 +22147,31 @@ def search_nd_completed(page, org):
             try:
                 navigation = page.goto(base + "/search/charitable", wait_until="domcontentloaded",
                                        timeout=min(12000, max(1, int((deadline-time.perf_counter())*1000))))
-                if progress and verification_page(navigation, result.source_url):
-                    progress.verification_required = True
-                    result.status_reason = "ND_BROWSER_VERIFICATION_REQUIRED"
-                    result.raw_status_text = "FirstStop browser verification required"
-                    result.source_note = verification_message(progress)
-                    return result
+                challenged = bool(progress and verification_page(navigation, result.source_url))
                 break
             except Exception:
                 if navigation_attempt or deadline-time.perf_counter() < 10:
                     raise
-        search_input = page.locator('input[placeholder*="Search by name"], input[aria-label*="Search by name"], input[type="text"]').first
-        search_input.wait_for(state="visible", timeout=8000)
+        search_selector = 'input[placeholder*="Search by name"], input[aria-label*="Search by name"]'
+        if not challenged:
+            search_selector += ', input[type="text"]'
+        search_input = page.locator(search_selector).first
+        try:
+            ready_by = min(deadline, time.perf_counter() + 8)
+            search_input.wait_for(state="visible", timeout=max(1, int((ready_by-time.perf_counter())*1000)))
+            if challenged:
+                page.locator('button[aria-label="Execute search"]').wait_for(
+                    state="visible", timeout=max(1, int((ready_by-time.perf_counter())*1000)))
+                if page.url != result.source_url:
+                    raise PlaywrightTimeoutError("FirstStop charitable search did not open")
+        except PlaywrightTimeoutError:
+            if not challenged:
+                raise
+            progress.verification_required = True
+            result.status_reason = "ND_BROWSER_VERIFICATION_REQUIRED"
+            result.raw_status_text = "FirstStop browser verification required"
+            result.source_note = verification_message(progress)
+            return result
         if search_input:
             def request(path, payload=None):
                 remaining = deadline - time.perf_counter()

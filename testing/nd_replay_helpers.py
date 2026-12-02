@@ -6,8 +6,11 @@ from deployment.nd_search_progress import SearchProgress, bound_search
 from deployment.state_snapshots import CURRENT
 import registry_snapshot_server as cc
 
-def run(org, aliases, rows_for, progress, failed=None, detail=None, extra=None, latency=None):
+def run(org, aliases, rows_for, progress, failed=None, detail=None, extra=None, latency=None, navigation=None):
     page = MagicMock()
+    if navigation is not None:
+        page.goto.return_value = navigation
+        page.url = navigation.url
     field = page.locator.return_value.first
     filled = []
     field.fill.side_effect = filled.append

@@ -12,6 +12,8 @@ def challenged_lookup(name, ein, previous=None):
     progress.submitted.extend(previous or [])
     page = MagicMock()
     page.goto.return_value = NS(url=URL, headers={'cf-mitigated':'challenge'}, status=403)
+    from playwright.sync_api import TimeoutError as FormTimeout
+    page.locator.return_value.first.wait_for.side_effect = FormTimeout("form unavailable")
     org = cc.checker.Organization(name, ein)
     def lookup(*args):
         result = cc.search_nd_completed(page, org)
@@ -24,7 +26,7 @@ def challenged_lookup(name, ein, previous=None):
             result = cc._run_single_state_lookup_reliably_core(name, ein, 'ND')
             runner.assert_called_once()
         page.goto.assert_called_once()
-        page.locator.assert_not_called()
+        page.locator.return_value.first.wait_for.assert_called_once()
         page.expect_response.assert_not_called()
         return result
     finally:
@@ -36,6 +38,17 @@ class Verification(unittest.TestCase):
         for res in (None, NS(url=URL,headers={}), NS(url=URL,headers={'server':'cloudflare'}),
                     NS(url=URL+'/other',headers={'cf-mitigated':'challenge'})):
             self.assertFalse(verification_page(res,URL))
+    def test_registry_grants_access_in_same_tab(self):
+        from testing.nd_replay_helpers import run
+        org = cc.checker.Organization("Marist University", "14-1442493")
+        navigation = NS(url=URL, headers={'cf-mitigated':'challenge'})
+        progress = SearchProgress()
+        result, terms = run(org, [], lambda query: {}, progress, navigation=navigation)
+        self.assertTrue(result.success)
+        self.assertEqual(result.status, cc.checker.STATUS_NOT_REGISTERED)
+        self.assertTrue(terms)
+        self.assertFalse(progress.verification_required)
+
     def test_first_or_subsequent_navigation(self):
         for previous, phrase in (([], 'could not submit'), (['Earlier alias'], 'could not finish')):
             with self.subTest(previous=previous):
