@@ -263,6 +263,7 @@ async function removeOwned(tabId, persist = true, pendingTn = false) {
       && (!tab.url || tab.url==='about:blank') && tab.pendingUrl===registryStart('TN');
     const url = new URL(pending ? tab.pendingUrl : tab.url);
     const trialRegistry = P.TRIAL_ORIGIN && ((url.origin === "https://orion.nv.gov" && url.pathname === "/portal/public/")
+      || url.href === "https://firststop.sos.nd.gov/search/charitable"
       || (url.origin === "https://ago.igovsolution.net" && url.pathname === "/online/Lookups/Business.aspx")
       || (url.origin === "https://tncab.tnsos.gov" && url.pathname === "/portal/registered-charities-search")
       || (url.origin === "https://secure.nmdoj.gov" && /^\/CharitySearch\/(?:CharityDetail\.aspx|GenericError\.htm)?$/i.test(url.pathname))
