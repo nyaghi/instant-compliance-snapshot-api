@@ -15,6 +15,38 @@ from testing import run_ar_completion_guardrails
 
 
 class OpenIssueRepairs(TestCase):
+    def test_arkansas_single_distinctive_query_can_offer_literal_clipped_row(self):
+        name = "National Organization for Albinism and Hypopigmentation"
+        alias = "NATIONAL ORGANIZATION FOR ALBINISM & HYPOPIGMENTATION"
+        prefix = "National Organization for Albinism and"
+        row = dict(name=name[:50], type="Charity", status="Current", registration_date="2014-04-16")
+        fixture = run_ar_completion_guardrails.ArkansasCompletionTests()
+        fixture.setUp()
+        self.addCleanup(fixture.tearDown)
+        def lookup(rows, stale=False):
+            return fixture.lookup({
+                prefix: {"body": "Back to Search Form Registration Date", "rows": rows},
+                name: {"body": "Back to Search Form", "rows": []},
+            }, name=name, aliases=[name, alias], stale=stale)
+        with patch.object(run_ar_completion_guardrails, "EIN", "23-2265173"), \
+                patch.object(source_visual_adapters, "capture_ar_review_page") as capture:
+            result, queries = lookup([row])
+            self.assertEqual(queries, [prefix])
+            self.assertFalse(result.success)
+            self.assertEqual(result.status_reason, "AR_NAME_LENGTH_IDENTITY_REVIEW")
+            candidate, = result._cc_identity_review["records"]
+            self.assertEqual((candidate["name"], candidate["status"]), (name[:50], "Current"))
+            self.assertFalse(result._cc_identity_review["search_complete"])
+            capture.assert_called_once()
+            for rows, stale in [([dict(row, ein="990000001")], False),
+                                ([dict(row, name=name[:49]+"X")], False),
+                                ([row, dict(row, name="Albinism Chapter")], False),
+                                ([row], True)]:
+                with self.subTest(rows=rows, stale=stale):
+                    result, _ = lookup(rows, stale)
+                    self.assertNotEqual(getattr(result, "status_reason", ""), "AR_NAME_LENGTH_IDENTITY_REVIEW")
+                    self.assertFalse(result.status == "Current")
+
     def test_arkansas_exact_source_rows_are_held_for_confirmation(self):
         cases = [
             ("NATIONAL COUNCIL OF YOUNG MEN'S CHRISTIAN ASSOCIATIONS OF THE USA",

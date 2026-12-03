@@ -38030,7 +38030,10 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                     limit_candidate_name = row_name
                 elif (not unusable_read and len(parsed_rows) == 1
                         and canonical_name_punctuation(identity_name).casefold().startswith(variant.casefold() + " ")
-                        and 21 <= len(variant) <= 45 and len(distinctive_match_tokens(variant)) >= 2
+                        and 21 <= len(variant) <= 45
+                        and (len(distinctive_match_tokens(variant)) >= 2
+                             or (distinctive_match_tokens(variant)
+                                 and row_name.casefold() == identity_name[:50].casefold()))
                         and ar_truncated_legal_name(row_name, identity_name)
                         and row.get("type", "").casefold() in {"charity", "charity registration"}
                         and ar_status_from_text(row.get("status", "")) != checker.STATUS_UNKNOWN
