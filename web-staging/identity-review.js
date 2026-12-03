@@ -165,6 +165,9 @@
     }
     if (review?.candidates?.length) {
       add(box, 'p', 'Confirm the organization', 'font-semibold text-slate-900');
+      if (result.state === 'AR' && result.status_reason === 'AR_NAME_LENGTH_IDENTITY_REVIEW' && result.source_note) {
+        add(box, 'p', result.source_note, 'mt-1 text-xs text-slate-600');
+      }
       add(box, 'p', review.exclusive
         ? (review.candidates.length > 1
           ? 'The registry returned multiple possible organization records. Choose the record that belongs to your organization. No status is applied until you confirm its identity.'

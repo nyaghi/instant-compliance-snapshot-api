@@ -38087,6 +38087,9 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                         "but its displayed name omits the final character."
                     ) + (" The public row has no EIN. Confirm the original state record before applying its status. "
                          "Rejecting this result does not establish non-registration.")
+                    registered = scope_candidates[limit_candidate_name].get("initial")
+                    if registered:
+                        pending.source_note += f" The candidate's Arkansas registration date is {registered}."
                     return pending
             if best:
                 break

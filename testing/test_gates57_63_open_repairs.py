@@ -34,6 +34,7 @@ class OpenIssueRepairs(TestCase):
             self.assertEqual(queries, [prefix])
             self.assertFalse(result.success)
             self.assertEqual(result.status_reason, "AR_NAME_LENGTH_IDENTITY_REVIEW")
+            self.assertIn("Arkansas registration date is 2014-04-16", result.source_note)
             candidate, = result._cc_identity_review["records"]
             self.assertEqual((candidate["name"], candidate["status"]), (name[:50], "Current"))
             self.assertFalse(result._cc_identity_review["search_complete"])
