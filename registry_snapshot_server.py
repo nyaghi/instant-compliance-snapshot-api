@@ -9486,6 +9486,22 @@ def ms_duplicate_exempt_detail_fallback(record, payload):
         return None
     row=rows[0]
     name, identifier = row["name"], row["identifier"]
+    from deployment.state_snapshots import ms_reviewed_current_grid
+    if identifier == query.get("identifier") and ms_reviewed_current_grid(record, search["query"], evidence):
+        org = checker.Organization(record["organization_name"], record["ein"])
+        result = checker.StateResult(org.organization_name, org.ein, "MS", "Current", MS_BROWSER_SOURCE)
+        result.success = True
+        result.matched_registry_name = name
+        result.matched_registry_identifier = identifier
+        result.raw_status_text = row["raw_status"]
+        result.status_reason = "MS_REVIEWED_CURRENT_GRID"
+        result.source_note = (f"Mississippi's search results list {name}, filing {identifier}, as "
+                              f"{row['raw_status']}. The state returned a blank detail panel. "
+                              "An expiration date could not be verified.")
+        started = time.perf_counter() - max(0, time.time() - record["issued"])
+        data = response_data_for_lookup(result, "", org, org.organization_name, org.ein, "MS", started)
+        data["comments"] = result.source_note
+        return data
     single=len(rows)==1
     if single and (evidence.get("complete") is not True or not re.fullmatch(r"\d+",identifier)
             or name.strip().casefold()!=record["organization_name"].strip().casefold()
@@ -10284,7 +10300,14 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
     nv_search_timeout = (state == "NV" and reason == "NY_CONNECTOR_REGISTRY_NV_SEARCH_RESPONSE_TIMEOUT"
                          and ((record.get("pending") or {}).get("query") or {}).get("operation") == "search")
     nm_http_error = state == 'NM' and reason == 'NY_CONNECTOR_REGISTRY_NM_HTTP_ERROR'
-    if state == "MS" and reason == "NY_CONNECTOR_REGISTRY_MS_HOST_ERROR":
+    if state == "MS" and reason in {"NY_CONNECTOR_MS_SEARCH_UNAVAILABLE", "NY_CONNECTOR_MS_SEARCH_REJECTED"}:
+        result.success = False
+        if reason == "NY_CONNECTOR_MS_SEARCH_UNAVAILABLE":
+            result.status = "Site Not Reachable"
+            result.source_note = "Mississippi's search service did not complete the submitted request. No registration status was established."
+        else:
+            result.source_note = "Mississippi rejected the submitted search request. No registration status was established."
+    elif state == "MS" and reason == "NY_CONNECTOR_REGISTRY_MS_HOST_ERROR":
         result.status = "Site Not Reachable"
         result.success = False
         result.source_note = "Mississippi's public search page displayed a host error (520). No registration status was established."
@@ -10429,16 +10452,43 @@ def nc_specific_name_recovery(record, payload, now):
     if (record.get("state") != "NC" or record.get("mode") != "standard"
             or record.get("recovery_protocol") != "nc-fresh-search-v1"
             or record.get("nc_search_recovery")
-            or payload.get("reason") not in {"NY_CONNECTOR_REGISTRY_NC_RESULT_COUNT_MISMATCH", "NY_CONNECTOR_REGISTRY_NC_CARD_CHANGED"}
             or record.get("nc_specific_name_recovery") or not pending
             or payload.get("query_id") != pending.get("query_id")
             or pending["query"].get("state") != "NC"
-            or pending["query"].get("operation") != "search"
-            or pending["query"].get("search_mode") != "ALL_WORDS"
             or record["expires"] - now <= 20):
         return False
+    query, reason = pending["query"], payload.get("reason")
+    expected_license = ""
+    if reason == "NY_CONNECTOR_REGISTRY_NC_PROFILE_SOURCE_ERROR" and query.get("operation") == "detail":
+        # The state sometimes errors on an unissued application returned by a
+        # broad search ahead of a separately issued exact-name license.
+        if not re.fullmatch(r"NCAPP-\d+", query.get("identifier", "")):
+            return False
+        search = next((item for item in reversed(record.get("completed", []))
+                       if item["query"].get("search_mode") == "ALL_WORDS"), {})
+        evidence = search.get("evidence", {})
+        if evidence.get("complete") is not True:
+            return False
+        cards = evidence.get("rows", [])
+        names = {n.strip().casefold() for n in [record["organization_name"], *record.get("alternate_names", [])]}
+        failed = [card for card in cards if card.get("profile_url") == query.get("url")]
+        if (len(failed) != 1 or failed[0].get("License") or failed[0].get("CSL Type") != "In-Process"
+                or any(str(failed[0].get(key, "")).strip().casefold() in names
+                       for key in ("CSL Legal Name", "display_name"))):
+            return False
+        exact = {card["License"] for card in cards if card.get("CSL Type") == "Charitable Organization"
+                 and re.fullmatch(r"SL\d+", card.get("License", ""))
+                 and card.get("CSL Legal Name", "").strip().casefold() == record["organization_name"].strip().casefold()}
+        if len(exact) != 1:
+            return False
+        expected_license = exact.pop()
+    elif (reason not in {"NY_CONNECTOR_REGISTRY_NC_RESULT_COUNT_MISMATCH", "NY_CONNECTOR_REGISTRY_NC_CARD_CHANGED"}
+          or query.get("operation") != "search" or query.get("search_mode") != "ALL_WORDS"):
+        return False
     record["nc_specific_name_recovery"] = {"attempt": 1,
-        "failed_query": dict(pending["query"]), "reason": payload["reason"]}
+        "failed_query": dict(query), "reason": reason}
+    if expected_license:
+        record["nc_specific_name_recovery"]["expected_license"] = expected_license
     return True
 
 
@@ -10586,7 +10636,13 @@ def final_four_connector_advance(record):
     if record.get("nc_search_recovery"):
         result.source_note = result.source_note.rstrip() + " One stalled North Carolina search completed after a fresh-page retry within the original lookup time limit."
     if record.get("nc_specific_name_recovery"):
-        result.source_note = result.source_note.rstrip() + " An incomplete broad North Carolina search was followed by specific reviewed-name searches within the original lookup time limit; the incomplete search did not establish absence."
+        recovery = record["nc_specific_name_recovery"]
+        if recovery.get("expected_license"):
+            if getattr(result, "matched_registry_identifier", "") != recovery["expected_license"]:
+                return {"phase": "complete", "result": final_four_connector_failure(record, recovery["reason"])}
+            result.source_note += " A different application's profile returned a state error. A separate full-name search retrieved the issued license shown here."
+        else:
+            result.source_note = result.source_note.rstrip() + " An incomplete broad North Carolina search was followed by specific reviewed-name searches within the original lookup time limit; the incomplete search did not establish absence."
     if record["state"] == "NM":
         result.queries_attempted = record.get("nm_search_audits", []) + [
             item for item in getattr(result, "queries_attempted", [])
@@ -31700,6 +31756,29 @@ def ny_name_search_term(name):
     return re.sub(r'\s+', ' ', name).strip()
 
 
+def ny_registry_names(name, ein):
+    planned = build_search_queries(name, ein, max_queries=4)
+    parts = re.fullmatch(r"([^()]+?)\s+\(([^()]+)\)", name.strip())
+    if parts and parts[2].strip().casefold() not in {"the", "a", "an"}:
+        primary = parts[1].strip()
+        alias = re.sub(r"^(?:(?:also\s+)?known as|d/b/a|aka)\s+", "", parts[2], flags=re.I)
+        # The combined display label is invalid at the registry. Preserve the
+        # original identity for adjudication and use its components for retrieval.
+        terms = [primary]
+        if distinctive_match_tokens(alias):
+            terms.append(alias)
+        combined = complete_name_identity_key(name)
+        terms.extend(term for term in planned if not re.search(r"[()]", term)
+                     and complete_name_identity_key(term) != combined)
+        planned = terms
+    names = {}
+    for item in planned:
+        term = ny_name_search_term(item)
+        if term:
+            names.setdefault(term.casefold(), term)
+    return list(names.values())[:4]
+
+
 def search_ny_direct(org, browser_page=None, registry_search_provider=None, registry_detail_provider=None):
     """Read the official site's completed JSON responses, never its loading table."""
     from deployment.search_observation import observed_http_call as _history_http_call
@@ -31768,11 +31847,7 @@ def search_ny_direct(org, browser_page=None, registry_search_provider=None, regi
         # NY's public form rejects apostrophes with HTTP 400. Submit the same
         # bounded name variants without that punctuation; keep the original
         # organization identity for every candidate and detail comparison.
-        names = {}
-        for name in build_search_queries(org.organization_name, requested_ein, max_queries=4):
-            term = ny_name_search_term(name)
-            names.setdefault(term.casefold(), term)
-        queries.extend({"orgName": name} for name in names.values() if name.strip())
+        queries.extend({"orgName": name} for name in ny_registry_names(org.organization_name, requested_ein))
         if not queries:
             raise ValueError("Organization identity was not provided")
         with curl_requests.Session(impersonate="chrome136") as session:

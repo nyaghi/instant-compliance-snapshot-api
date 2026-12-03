@@ -906,6 +906,15 @@ async function performSearch(job, query, id) {
     &&response.evidence.total===0&&Array.isArray(response.evidence.rows)&&response.evidence.rows.length===0;
   const alRepeatedEmpty=alEmptySource&&(job.alEmptySnapshotSaved===true||job.alFinalEmptyProtocol===true);
   const msRows=response.evidence?.rows;
+  if(job.registryState==='MS' && query.operation==='search' && !job.msDeclaredAlias) {
+    const declared=query.name.match(/\s\((?:(?:also\s+)?known as|d\/b\/a|aka)\s+([^()]+)\)$/i);
+    if(declared)job.msDeclaredAlias=declared[1].trim().toLowerCase();
+  }
+  const msDeclaredCurrentGrid=job.registryState==='MS' && query.operation==='search'
+    && response.ok===true && response.evidence?.complete===true && response.evidence.total===1
+    && msRows?.length===1 && msRows[0].raw_status?.trim().toLowerCase()==='current - registered'
+    && msRows[0].name?.trim().toLowerCase()===query.name.trim().toLowerCase()
+    && job.msDeclaredAlias===query.name.trim().toLowerCase();
   const msDuplicateExemptGrid=job.registryState==='MS'&&query.operation==='search'
     &&response.ok===true&&response.evidence?.complete===true
     &&Array.isArray(msRows)&&msRows.length===response.evidence.total
@@ -928,7 +937,7 @@ async function performSearch(job, query, id) {
     (job.registryState==='NC'&&query.operation==='detail'&&query.history==='selected') ||
     (job.registryState==='IL'&&!Object.hasOwn(query,'identifier')) ||
     (job.registryState==='NY'&&!Object.hasOwn(query,'orgID')) ||
-    (job.registryState==='MS'&&query.operation==='search'&&!msDuplicateExemptGrid));
+    (job.registryState==='MS'&&query.operation==='search'&&!msDuplicateExemptGrid&&!msDeclaredCurrentGrid));
   // Completed empty searches publish the actual names-searched report. Do not
   // spend a capture slot or attach a debugger to an empty source grid. A found
   // record (including Unregistered/Exempt), detail, or incomplete result keeps

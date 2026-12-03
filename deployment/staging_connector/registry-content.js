@@ -2041,7 +2041,7 @@
     if(!field||!visible(field)||!button||!visible(button)||button.disabled)throw new Error('REGISTRY_FORM_CHANGED');
     set(field,query.name);
     const id=crypto.randomUUID();
-    let armed=false, response=null, resolveArm, clickStartedAt=0;
+    let armed=false, response=null, httpFailure='', resolveArm, clickStartedAt=0;
     const armPromise=new Promise(resolve=>{resolveArm=resolve;});
     const onMessage=event=>{
       const message=event.data;
@@ -2063,6 +2063,12 @@
       } else if(armed && ['error','invalid'].includes(message.kind)) {
         msLastDiagnostic.response_error=typeof message.reason==='string'
           ? message.reason:message.kind;
+        if(message.reason==='http' && msLastDiagnostic.request_started && Number.isInteger(message.status)) {
+          msLastDiagnostic.http_status=message.status;
+          httpFailure=(message.status===0 || message.status===408 || message.status===429 || message.status>=500)
+            ? 'NY_CONNECTOR_MS_SEARCH_UNAVAILABLE' : 'NY_CONNECTOR_MS_SEARCH_REJECTED';
+          document.dispatchEvent(new Event(msSignal));
+        }
         if(message.reason==='missing-table' && message.shape && typeof message.shape==='object')
           msLastDiagnostic.response_shape=message.shape;
       }
@@ -2076,6 +2082,7 @@
     let gridRebound=!requireFreshGrid;
     try {
     const found=await wfcAwait("content:msSearch:1667:16",()=>(wait(()=>{
+      if(httpFailure)throw new Error(httpFailure);
       const grid=(gridRebound||response)?msGrid(query):null;
       if(!grid || !response || !requireFreshGrid)return grid;
       // A successful request for this exact name must agree with the visible
@@ -2156,6 +2163,15 @@
     msDocumentRequest={identifier:query.identifier,start:performance.now()};
     const observation={phase:'before-click',click_dispatched:false,checks:0};
     msLastDiagnostic={...msLastDiagnostic,detail:observation};
+    const emptyDetail = new PerformanceObserver(list=>{
+      const request=list.getEntries().find(entry=>entry.startTime>=msDocumentRequest.start
+        && entry.initiatorType==='xmlhttprequest' && entry.responseStatus===200
+        && entry.transferSize>0 && entry.decodedBodySize===0 && entry.encodedBodySize===0
+        && entry.name.startsWith(location.origin+'/online/portal/ch/page/charities-search/~/ViewXSLTFileByName.aspx?providerName=CH_EntityBasedFilingDetails&FilingId='));
+      if(request){observation.empty_response=true;document.dispatchEvent(new Event(msSignal));}
+    });
+    emptyDetail.observe({entryTypes:['resource']});
+    try {
     const result=await wfcAwait("content:msDetail:1726:17",()=>(wait(()=>{
       observation.checks++;observation.elapsed_seconds=(Date.now()-detailStart)/1000;
       observation.visibility=document.visibilityState;
@@ -2163,6 +2179,7 @@
       observation.panel_present=!!panel;observation.panel_visible=!!panel&&visible(panel);
       const modal=document.querySelector('#modalwindow');
       observation.empty_dialog=!panel&&!!modal&&visible(modal)&&!text(modal);
+      if(observation.empty_dialog && observation.empty_response)throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
       if(!panel||!visible(panel)){observation.phase=panel?'panel-hidden':'panel-absent';return null;}
       const fields={};
       for(const tr of panel.querySelectorAll('tr')) {
@@ -2185,8 +2202,9 @@
         'Registered Name':fields['Registered Name']||'',
         'Public Text':String(panel.innerText||'').slice(0,12000)},
         source_url:'https://charities.sos.ms.gov/online/portal/ch/page/charities-search/Portal.aspx'};
-    },Math.max(1,deadline-Date.now()),{action:()=>{observation.click_dispatched=true;link.click();}})));
+    },Math.max(1,deadline-Date.now()),{signal:{target:document,type:msSignal},action:()=>{observation.click_dispatched=true;link.click();}})));
     return result;
+    } finally {emptyDetail.disconnect();}
   }
   function ncPublishedProfileError() {
     if(!NC || document.readyState!=='complete'
@@ -3141,7 +3159,9 @@ try {
         reason:/^(?:REGISTRY|NY_CONNECTOR)_[A-Z_]+$/.test(code)?code:'UNEXPECTED_ERROR',
         ...(m.action==='registry-ga-detail'&&error.ga_detail?{detail:error.ga_detail}:{})});
       if (NV) nvTrace('command-failed',{code:/^REGISTRY_[A-Z_]+$/.test(code)?code:'UNEXPECTED_ERROR'});
-      const trialReason=(NC||NV||TN) && /^REGISTRY_(?:(?:NC|NV|TN)_[A-Z_]+|WRONG_ORIGIN|COMMAND_INVALID|RESPONSE_INCOMPLETE)$/.test(code)
+      const msSearchError=MS&&m.action==='registry-ms'&&m.query?.operation==='search'
+        && ['NY_CONNECTOR_MS_SEARCH_UNAVAILABLE','NY_CONNECTOR_MS_SEARCH_REJECTED'].includes(code);
+      const trialReason=msSearchError ? code : (NC||NV||TN) && /^REGISTRY_(?:(?:NC|NV|TN)_[A-Z_]+|WRONG_ORIGIN|COMMAND_INVALID|RESPONSE_INCOMPLETE)$/.test(code)
         ? 'NY_CONNECTOR_'+code : null;
       const ilReasons={REGISTRY_RESPONSE_INCOMPLETE:'NY_CONNECTOR_IL_RESPONSE_TIMEOUT',REGISTRY_RESULTS_INCOMPLETE:'NY_CONNECTOR_IL_RESULTS_INCOMPLETE',REGISTRY_TOTAL_CHANGED:'NY_CONNECTOR_IL_TOTAL_CHANGED',REGISTRY_RESULT_LIMIT:'NY_CONNECTOR_IL_RESULT_LIMIT',REGISTRY_PAGINATION_INCOMPLETE:'NY_CONNECTOR_IL_PAGINATION_INCOMPLETE'};
       const msDetailUnavailable=MS&&m.action==='registry-ms'&&m.query?.operation==='detail'

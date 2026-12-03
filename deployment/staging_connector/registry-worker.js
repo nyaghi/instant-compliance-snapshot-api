@@ -1341,7 +1341,8 @@ async function performRegistryQueryInner(job, query) {
       diagnostic('ms-command',job,`reuse=${reuse} ms=${Date.now()-started} ${result?.ok?'complete':result?.reason||'incomplete'}`);
       if(P.TRIAL_ORIGIN && result?.ms_diagnostic)
         diagnostic('ms-page',job,JSON.stringify(result.ms_diagnostic));
-      if(reuse && !result?.ok && job.activeExpiresAt-Date.now()>35000) {
+      if(reuse && !result?.ok && !['NY_CONNECTOR_MS_SEARCH_UNAVAILABLE','NY_CONNECTOR_MS_SEARCH_REJECTED'].includes(result?.reason)
+          && job.activeExpiresAt-Date.now()>35000) {
         diagnostic('ms-fresh-recovery',job,'repeating identical signed query on new public form');
         await wfAwait(job,"registry-worker.js:performRegistryQuery:976:8:await",()=>(registryNavigate(job,registryStart('MS'),Math.min(30000,job.activeExpiresAt-Date.now()))));
         result=await wfAwait(job,"registry-worker.js:performRegistryQuery:977:15:await",()=>(registryMessage(job,{action:'registry-ms',query,

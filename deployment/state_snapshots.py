@@ -256,6 +256,22 @@ def completed_negative_result(result):
             and (result.get('status')=='Not Registered'
                  or result.get('state')=='IL' and result.get('status')=='Not Registered / Non-Compliant'))
 
+def ms_reviewed_current_grid(record, query, evidence):
+    """Single explicit DBA, reviewed for the entered EIN and returned verbatim."""
+    alias = re.fullmatch(r"[^()]+\s+\((?:(?:also\s+)?known as|d/b/a|aka)\s+([^()]+)\)",
+                         record.get("organization_name", "").strip(), re.I)
+    rows = evidence.get("rows", [])
+    if (not alias or evidence.get("complete") is not True or evidence.get("total") != 1
+            or len(rows) != 1 or query.get("operation") != "search"):
+        return False
+    name = alias[1].strip().casefold()
+    row = rows[0]
+    return (name in {value.strip().casefold() for value in record.get("alternate_names", [])}
+            and name == query.get("name", "").strip().casefold() == row.get("name", "").strip().casefold()
+            and re.fullmatch(r"\d{5,15}", row.get("identifier", "")) is not None
+            and row.get("raw_status", "").strip().casefold() == "current - registered")
+
+
 def matching_reference(result, refs):
     """Never offer another candidate's screenshot for a selected registration."""
     ident=str(workflow_call('deployment/state_snapshots.py:matching_reference:175:14:get',result.get,locals(), 'matched_registry_identifier') or workflow_call('deployment/state_snapshots.py:matching_reference:175:59:get',result.get,locals(), 'identifier') or '')
@@ -271,9 +287,9 @@ def matching_reference(result, refs):
                         and r.get('identifier')!='@completed-search']
         else:
             candidates=sorted(candidates,key=lambda r:r.get('operation')=='detail')
-    if state=='MS' and result.get('status_reason') not in {'MS_DUPLICATE_EXEMPT_DETAIL_UNAVAILABLE','MS_EXACT_EXEMPT_DETAIL_UNAVAILABLE'}:
+    if state=='MS' and result.get('status_reason') not in {'MS_DUPLICATE_EXEMPT_DETAIL_UNAVAILABLE','MS_EXACT_EXEMPT_DETAIL_UNAVAILABLE','MS_REVIEWED_CURRENT_GRID'}:
         candidates=[r for r in candidates if r.get('operation')=='detail']
-    if state=='MS' and result.get('status_reason')=='MS_EXACT_EXEMPT_DETAIL_UNAVAILABLE' and ident and name:
+    if state=='MS' and result.get('status_reason') in {'MS_EXACT_EXEMPT_DETAIL_UNAVAILABLE','MS_REVIEWED_CURRENT_GRID'} and ident and name:
         return next((r for r in reversed(candidates) if r.get('operation')=='search' and r.get('identifier')==ident
                      and (key(r.get('record_name'))==key(name) or source_dba_legal_name_matches(r.get('record_name'),name))),None)
     if state=='NC':
@@ -1382,7 +1398,9 @@ def _connector_archive(record,payload,query,evidence):
             exact_single=(len(ms_rows)==1 and evidence.get('complete') is True and evidence.get('total')==1
                 and ms_rows[0].get('name','').strip().casefold()==query.get('name','').strip().casefold()==record['organization_name'].strip().casefold()
                 and re.fullmatch(r'(?:Current\s*[-–—]\s*)?Exempt(?:ed)?',ms_rows[0].get('raw_status','').strip(),re.I))
-            if ((not exact_single and (len(ms_rows)!=2 or ms_rows[0]!=ms_rows[1]))
+            current_grid = (ms_reviewed_current_grid(record, query, evidence)
+                            and ms_rows[0]["raw_status"].casefold() in text.casefold())
+            if not current_grid and ((not exact_single and (len(ms_rows)!=2 or ms_rows[0]!=ms_rows[1]))
                     or not re.search(r'\bExempt(?:ed)?\b',text,re.I)):
                 return
         rows=[]

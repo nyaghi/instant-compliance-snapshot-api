@@ -65,7 +65,7 @@
           const reason = this.status !== 200 ? 'http'
             : ['missing table', 'invalid table', 'invalid row'].includes(error?.message)
               ? error.message.replaceAll(' ', '-') : 'invalid-json';
-          send('error', transaction, {reason, shape: reason === 'missing-table' ? responseShape : undefined});
+          send('error', transaction, {reason, status: this.status, shape: reason === 'missing-table' ? responseShape : undefined});
         }
         active = null;
       }, {once:true});
