@@ -52,7 +52,7 @@ class Borrowed:
             return page
         context.new_page=new_page;return context
 
-def replay(browser,pw,state,org,*,wrong_id=False,answered_dependency=False,seconds=100,selected_object=None,blocked=False,other_object=False,stays_pending=False,widget=False):
+def replay(browser,pw,state,org,*,wrong_id=False,answered_dependency=False,seconds=100,selected_object=None,object_suffix='/object',blocked=False,other_object=False,stays_pending=False,widget=False):
     name=org['name'];ein=s.digits(org['ein']);clock=[0.0];requests=[];documents=[]
     identifier='117962'if state=='CA'else'677523'
     url=('https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/1006488'if state=='CA'else'https://vdacs.evokeplatform.com/app/publicPortal/registration/677523')
@@ -60,7 +60,7 @@ def replay(browser,pw,state,org,*,wrong_id=False,answered_dependency=False,secon
     shell=''
     if selected_object:
         url=origin+'/app/publicPortal/registrationDetails/'+selected_object
-        boot=origin+'/api/data/objects/registrations/instances/'+('1' if other_object else selected_object)+'/object'
+        boot=origin+'/api/data/objects/registrations/instances/'+('1' if other_object else selected_object)+object_suffix
         shell='<h1>Registration</h1><h2>Initial Applications</h2>'
         if blocked:shell+='<p>Access denied</p>'
     if state=='CA':
@@ -132,9 +132,9 @@ class BrowserRecovery(unittest.TestCase):
                 r=replay(self.browser,self.p,state,CONTEXTS[0],**kwargs);self.assertEqual(r['run'].documents,[],r['fact'])
                 if kwargs!={'wrong_id':True}:self.assertEqual(len(r['documents']),1)
     def test_ca_selected_object_stall_reloads_only_the_same_registration(self):
-        for detail_id in ['1451199','1011132']:
+        for detail_id,suffix in [('1451199','/object'),('1011132','/object'),('1587071','')]:
             with self.subTest(detail_id=detail_id):
-                r=replay(self.browser,self.p,'CA',CONTEXTS[0],selected_object=detail_id)
+                r=replay(self.browser,self.p,'CA',CONTEXTS[0],selected_object=detail_id,object_suffix=suffix)
                 self.assertEqual(r['fact']['outcome'],'captured',r['fact'])
                 self.assertEqual(len(r['run'].documents),1)
                 self.assertEqual(len(r['documents']),2)
@@ -147,6 +147,15 @@ class BrowserRecovery(unittest.TestCase):
             with self.subTest(opts=opts):
                 r=replay(self.browser,self.p,'CA',CONTEXTS[0],selected_object='1451199',**opts)
                 self.assertEqual(len(r['documents']),count,r['fact'])
+                self.assertEqual(r['run'].documents,[],r['fact'])
+
+    def test_ca_instance_retry_rejects_other_records_and_subresources(self):
+        for opts,visits in [({'other_object':True},1),({'object_suffix':'/filings'},1),
+                            ({'seconds':36},1),({'wrong_id':True},2),({'stays_pending':True},2)]:
+            with self.subTest(opts=opts):
+                r=replay(self.browser,self.p,'CA',CONTEXTS[0],selected_object='1587071',
+                         **{'object_suffix':'',**opts})
+                self.assertEqual(len(r['documents']),visits,r['fact'])
                 self.assertEqual(r['run'].documents,[],r['fact'])
 
 if __name__=='__main__':unittest.main()

@@ -642,9 +642,9 @@ def ca_selected_object_retry_stop(fact,url,old_stop,state_deadline,now):
  # other errors do not qualify for this narrow recovery.
  errors=[(e.get('kind'),e.get('sha256')) for e in obs.get('errors',[])]
  if errors not in ([],[('page_error','4eae459f9f1c3b7d')]):return None
- path=f'/api/data/objects/registrations/instances/{route[1]}/object'
+ instance=f'/api/data/objects/registrations/instances/{route[1]}'
  matching=[p for p in obs.get('pending',[]) if p.get('host')=='ca-rcf.evokeplatform.com'
-           and p.get('path')==path and p.get('type') in {'xhr','fetch'}]
+           and p.get('path') in (instance,instance+'/object') and p.get('type') in {'xhr','fetch'}]
  if len(matching)!=1 or 'status' in matching[0]:return None
  age=matching[0].get('age_seconds');elapsed=obs.get('elapsed_seconds')
  if type(age) not in (int,float) or type(elapsed) not in (int,float) or not 5<=age<=elapsed+.01<float('inf'):return None
