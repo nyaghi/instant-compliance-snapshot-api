@@ -1276,7 +1276,15 @@
       }
     }
   }
-  async function tnSearch(query,deadline) {
+  let tnPendingGrid=null;
+  function tnGridLoadingFor(command) {
+    return !!tnPendingGrid && tnPendingGrid.command===command &&
+      document.querySelector('input[id^="Name_"]')?.value===tnPendingGrid.name &&
+      document.querySelector('input[id^="Filenumber_"]')?.value==='' &&
+      document.querySelector('input[id^="City_"]')?.value==='' &&
+      [...document.querySelectorAll('[id^="SearchResults_"] .k-loading-mask')].some(visible);
+  }
+  async function tnSearch(query,deadline,pendingGrid=null) {
     if (query?.state!=='TN'||query.operation!=='search'||typeof query.name!=='string'||!query.name.trim()||query.name.length>500
         ||Object.keys(query).sort().join(',')!=='name,operation,state') throw new Error('REGISTRY_COMMAND_INVALID');
     await wfcAwait("content:tnSearch:981:4",()=>(tnCloseDetail(deadline)));
@@ -1291,8 +1299,22 @@
     set(document.querySelector('input[id^="City_"]'),'');
     tnObserved.clear();
     tnAbsentDetailProof=null;
-    let page=await wfcAwait("content:tnSearch:991:13",()=>(tnChanged(()=>search.click(),deadline,null,query.name))),total=page.total;
+    let page;
+    try {
+      page=await wfcAwait("content:tnSearch:991:13",()=>tnChanged(()=>{
+        search.click();
+        if(pendingGrid)tnPendingGrid=pendingGrid;
+      },pendingGrid?.deadline??deadline,null,query.name));
+    } finally {
+      if(tnPendingGrid===pendingGrid)tnPendingGrid=null;
+    }
+    const total=page.total;
+    // Only an already submitted, complete single page can finish late.
+    // Never start pagination or another search with this additional time.
+    if(pendingGrid && page.page===1 && page.values.length===total)
+      deadline=pendingGrid.deadline;
     if (total > 1000) throw new Error('REGISTRY_TN_RESULT_LIMIT');
+    if (Date.now()>=deadline) throw new Error('REGISTRY_TN_PAGINATION_INCOMPLETE');
     const nextPage=async(action,previous)=>{
       if(Date.now()>=deadline)throw new Error('REGISTRY_TN_PAGINATION_INCOMPLETE');
       try {return await tnChanged(action,deadline,previous);}
@@ -2406,7 +2428,10 @@
       const deadline=m.query?.operation==='search'&&Number.isFinite(m.searchDeadline)
         ?Math.min(allowance,m.searchDeadline):allowance;
       tnLastDiagnostics=[];
-      const evidence=m.query?.operation==='search'?await wfcAwait("content:handle:1902:51",()=>(tnSearch(m.query,deadline))):await wfcAwait("content:handle:1902:84",()=>(tnDetail(m.query,deadline,m.quietDetail===true)));
+      const pendingGrid=m.query?.operation==='search' && typeof m.gridCommand==='string' && m.gridCommand
+        && Number.isFinite(m.gridDeadline) && m.gridDeadline>deadline
+        ?{name:m.query.name,command:m.gridCommand,deadline:Math.min(m.gridDeadline,deadline+15000)}:null;
+      const evidence=m.query?.operation==='search'?await wfcAwait("content:handle:1902:51",()=>(tnSearch(m.query,deadline,pendingGrid))):await wfcAwait("content:handle:1902:84",()=>(tnDetail(m.query,deadline,m.quietDetail===true)));
       return {ok:true,evidence,tn_diagnostics:tnLastDiagnostics};
     }
     if (NV && m.action === 'registry-nv') {
@@ -3142,6 +3167,9 @@ try {
   chrome.runtime.onMessage.addListener((m,sender,originalReply)=>{
     if(sender.id!==chrome.runtime.id || !m?.action?.startsWith('registry-')) return false;
     const contentTrace=wfcBegin(m.action),reply=value=>wfcReply(contentTrace,originalReply,value);
+    if(TN && m.action==='registry-tn-grid-progress') {
+      reply({loading:tnGridLoadingFor(m.gridCommand)});return false;
+    }
     if(m.action==='registry-snapshot-metadata') {
       if(m.settle===true&&(TN||NV||IL)) {
         // Nevada's original panel has a 0.2s height transition after resize.

@@ -585,6 +585,37 @@ async function registryTnPendingDelivery(job,message,send) {
   finally {pending=false;clearTimeout(timer);}
 }
 
+async function registryTnGridReply(job,message,send) {
+  const tabId=job.tab, command=message.gridCommand;
+  const current=()=>!job.closed && job.tab===tabId && job.pending===command && isActive(job) && owned.has(tabId);
+  const hard=Math.min(job.activeExpiresAt,message.gridDeadline,message.searchDeadline+15000);
+  let pending=true, loading=false, probeTimer, deadlineTimer;
+  const timeout={ok:false,reason:'NY_CONNECTOR_TN_SEARCH_DELIVERY_TIMEOUT'};
+  const watchdog=new Promise(resolve=>{
+    // Inspect only our original document while its original command is active.
+    // This local observation never clicks Search or contacts the registry.
+    probeTimer=setTimeout(async()=>{
+      if(!pending || !current() || Date.now()>=message.searchDeadline)return;
+      try {
+        const state=await chrome.tabs.sendMessage(tabId,{action:'registry-tn-grid-progress',gridCommand:command},{frameId:0});
+        loading=state?.loading===true && pending && current() && Date.now()<=message.searchDeadline;
+      } catch { /* No confirmed pending grid keeps the original timeout. */ }
+    },Math.max(0,message.searchDeadline-Date.now()-2000));
+    deadlineTimer=setTimeout(()=>{
+      if(!loading || !current() || Date.now()>=hard){resolve(timeout);return;}
+      diagnostic('tn-pending-grid',job,'Waiting for the submitted search; no additional registry request.');
+      deadlineTimer=setTimeout(()=>resolve(timeout),Math.max(0,hard-Date.now()));
+    },Math.max(0,message.searchDeadline-Date.now()));
+  });
+  try {
+    const reply=await Promise.race([send(),watchdog]);
+    const now=Date.now();
+    if(!current() || now>=hard || (now>=message.searchDeadline && !loading))return timeout;
+    return reply;
+  }
+  finally { pending=false;clearTimeout(probeTimer);clearTimeout(deadlineTimer); }
+}
+
 async function registryMessage(job, message) {
   if (job.closed || Date.now() >= job.activeExpiresAt) throw new Error("NY_CONNECTOR_TIMEOUT");
   // Search and detail are separate hydration steps. Another owned collector
@@ -696,6 +727,8 @@ async function registryMessage(job, message) {
     try {
       // A hidden tab can report its own timeout late. Cut off only this
       // search, without replaying the command or counting it as an empty grid.
+      if(message.gridCommand && message.gridDeadline>message.searchDeadline && remaining>2000)
+        return await registryTnGridReply(job,message,send);
       return await Promise.race([send(),new Promise(resolve=>{
         timer=setTimeout(()=>resolve({ok:false,reason:'NY_CONNECTOR_TN_SEARCH_DELIVERY_TIMEOUT'}),remaining);
       })]);
@@ -1492,6 +1525,8 @@ async function performRegistryQueryInner(job, query) {
       return {ok:false,reason:'NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING'};
     let response = await wfAwait(job,"registry-worker.js:performRegistryQuery:1106:19:await",()=>(registryMessage(job,{action:`registry-${query.state.toLowerCase()}`,query,budgetMs:Math.max(1,Math.min(allowance,commandDeadline-Date.now())),
       ...(tnSearchDeadline!==null?{searchDeadline:tnSearchDeadline}:{}),
+      ...(tnSearchDeadline!==null && typeof job.pending==='string' && job.pending && job.activeExpiresAt>tnSearchDeadline
+        ?{gridCommand:job.pending,gridDeadline:Math.min(job.activeExpiresAt,tnSearchDeadline+15000)}:{}),
       ...(query.state==='TN'&&query.operation==='detail'&&auroraBackgroundTrial(job.sender)?{quietDetail:true}:{})})));
     if(query.state==='TN')await wfAwait(job,"registry-worker.js:performRegistryQuery:1107:26:await",()=>(registryTnAfterCommand(response)));
     if(P.TRIAL_ORIGIN && query.state==='TN') {

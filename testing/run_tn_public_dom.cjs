@@ -77,6 +77,8 @@ function fixture({rows=[local,national],activity=true,ready=true,responseDelay=1
  }
  return {api:context.testTN,drive,h4s,dialog,grid,table,opened,get clicks(){return detailClicks;},get time(){return clock;},
   search:()=>drive(context.testTN.tnSearch({state:'TN',operation:'search',name:queryName},clock+45000)),
+  observedSearch:()=>drive(context.testTN.tnSearch({state:'TN',operation:'search',name:queryName},clock+45000,
+    {command:'submitted',name:queryName,deadline:clock+60000})),
   detail:()=>drive(context.testTN.tnDetail({state:'TN',operation:'detail',identifier:targetId},clock+45000))};
 }
 test('Tennessee retains national and local candidates with separate CO identifiers',async()=>{const f=fixture(),r=await f.search();assert.equal(r.total,2);assert.deepEqual(Array.from(r.rows,x=>x.identifier),['CO224','CO2559']);assert.equal(r.rows[1].aliases.length,2);assert.ok(!JSON.stringify(r).includes('unused summary'));});
@@ -99,6 +101,17 @@ test('initial zero grid cannot become Not Registered before source completion',a
 test('completed zero results require the count, zero page, and explicit empty marker',async()=>{const f=fixture({rows:[]});assert.equal((await f.search()).total,0);});
 test('verification/form readiness failure is distinct from no records',async()=>{const f=fixture({ready:false});await assert.rejects(f.search(),/VERIFICATION_OR_FORM_PENDING/);});
 test('response after the original command deadline is not accepted',async()=>{const f=fixture({responseDelay:47000});await assert.rejects(f.search(),/RESPONSE_PENDING/);});
+test('late submitted Tennessee search requires a complete source grid within its outer deadline',async()=>{
+ const names=process.env.CC_GATE_REPAIR_ROSTER?JSON.parse(fs.readFileSync(process.env.CC_GATE_REPAIR_ROSTER,'utf8')):[{name:'SONGS OF LOVE'}];
+ for(const {name} of names){
+  const empty=fixture({queryName:name,rows:[],responseDelay:51926});
+  assert.equal((await empty.observedSearch()).total,0);
+  const positive=fixture({queryName:name,rows:[national],responseDelay:51926});
+  assert.equal((await positive.observedSearch()).rows[0].identifier,'CO2559');
+ }
+ await assert.rejects(fixture({rows:[],responseDelay:61000}).observedSearch(),/RESPONSE_PENDING/);
+ await assert.rejects(fixture({rows:Array(11).fill(local),responseDelay:51926}).observedSearch(),/PAGINATION_INCOMPLETE/);
+});
 test('the next alias waits for the prior detail modal to finish closing',async()=>{const f=fixture({closedInitially:false,closeDelay:350});assert.equal((await f.search()).total,2);});
 test('a normal delayed modal close can complete inside the original command budget',async()=>{const f=fixture({closedInitially:false,closeDelay:5000});assert.equal((await f.search()).total,2);});
 test('a modal that never closes cannot submit or accept a new search',async()=>{const f=fixture({closedInitially:false,closeDelay:50000});await assert.rejects(f.search(),/DETAIL_CLOSE_PENDING/);});
