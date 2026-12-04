@@ -6,6 +6,12 @@
     return result.state === 'ND' && result.success === false
       && result.reason_code === 'ND_BROWSER_VERIFICATION_REQUIRED';
   }
+  function tnVerificationPending(result) {
+    return result.state === 'TN' && result.success === false && !result.identity_review?.candidates?.length
+      && result.lab_diagnostic?.completed_count === 0
+      && result.lab_diagnostic.code === 'NY_CONNECTOR_TN_VERIFICATION_PENDING'
+      && result.lab_diagnostic.prior_readiness_code === result.lab_diagnostic.code;
+  }
   function selectedCANonregistration(result) {
     const raw = result.raw_status_text || '';
     return result.state === 'CA' && result.success === true && result.status === 'Not Registered'
@@ -135,15 +141,17 @@
       const fallback = confirmedMAFilingConflict
         ? 'The Massachusetts filing attachment shows a different EIN. Confirm the filing directly with the state.'
         : 'The state lookup did not provide enough confirmed information to establish a status. Review the explanation and available evidence, then retry this state or check its official lookup.';
-      if (!ndVerificationRequired(result) && statusLabel(result) !== 'Review required') add(box, 'p', result.source_note || fallback, 'mt-1 text-xs text-slate-600');
+      if (tnVerificationPending(result)) {
+        add(box, 'p', 'Tennessee kept Search disabled on both attempts. Open the official search and complete any verification it shows, then retry Tennessee here.', 'mt-1 text-xs text-slate-600');
+      } else if (!ndVerificationRequired(result) && statusLabel(result) !== 'Review required') add(box, 'p', result.source_note || fallback, 'mt-1 text-xs text-slate-600');
       try {
-        const url = new URL(result.source_url);
+        const url = new URL(tnVerificationPending(result) ? 'https://tncab.tnsos.gov/portal/registered-charities-search' : result.source_url);
         if (url.protocol === 'https:' && !url.username && !url.password) {
           const link = add(box, 'a', ndVerificationRequired(result) ? 'Open North Dakota search' : 'Open state lookup', 'mt-2 block text-xs underline');
           link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
         }
       } catch { /* No unverified replacement URL. */ }
-      if (ndVerificationRequired(result) && result.organization_name) {
+      if ((ndVerificationRequired(result) || tnVerificationPending(result)) && result.organization_name) {
         const label = add(box, 'label', 'Organization name to copy', 'mt-2 block text-xs');
         const name = add(label, 'input', '', 'mt-1 block w-full rounded border px-2 py-1');
         name.readOnly = true;
@@ -201,7 +209,7 @@
     }
   }
   function statusLabel(result) {
-    if (ndVerificationRequired(result)) return 'Browser verification required';
+    if (ndVerificationRequired(result) || tnVerificationPending(result)) return 'Browser verification required';
     if (result.status === 'Closed / Withdrawn / Canceled') return 'Closed / Withdrawn / Canceled / Inactive';
     if (boundedSourceFailure(result)) return result.status;
     if (maActivityOnly(result)) return 'Not Doing Business in Massachusetts';

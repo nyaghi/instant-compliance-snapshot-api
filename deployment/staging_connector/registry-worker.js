@@ -1091,11 +1091,12 @@ async function registryNorthCarolinaVisibility(job,stillPending=()=>true,onActiv
 // An owned Chrome tab may have only pendingUrl until its first document
 // commits. Wait for that transition before asking the content script for its
 // form. Only the exact committed public route can authorize a search.
-async function registryTnFirstCommit(job, url, deadline) {
+async function registryTnFirstCommit(job, url, deadline, continuationDeadline=deadline) {
   const id=job.tab;
   let finish, timeout, poll, finished=false, reads=0, last='unobserved';
   const result=new Promise(resolve=>{finish=resolve;});
-  const inScope=()=>!job.closed && job.tab===id && owned.has(id) && Date.now()<deadline;
+  let stop=deadline;
+  const inScope=()=>!job.closed && job.tab===id && owned.has(id) && Date.now()<stop;
   function settle(ok) {
     if(finished)return;
     finished=true;
@@ -1120,16 +1121,23 @@ async function registryTnFirstCommit(job, url, deadline) {
       if(finished)return;
       last='tab-read-failed';
     }
-    if(!finished)poll=setTimeout(sample,Math.min(2000,Math.max(1,deadline-Date.now())));
+    if(!finished)poll=setTimeout(sample,Math.min(2000,Math.max(1,stop-Date.now())));
   }
   chrome.tabs.onUpdated.addListener(onUpdate);
   chrome.tabs.onRemoved.addListener(onRemove);
   try {
-    timeout=setTimeout(()=>settle(false),Math.max(0,deadline-Date.now()));
+    timeout=setTimeout(()=>{
+      if(last!=='pending-official' || job.closed || job.tab!==id || !owned.has(id)
+          || continuationDeadline<=Date.now()){settle(false);return;}
+      stop=continuationDeadline;
+      diagnostic('tn-navigation',job,'Waiting for the original public page to finish navigation.');
+      timeout=setTimeout(()=>settle(false),Math.max(0,stop-Date.now()));
+    },Math.max(0,deadline-Date.now()));
     void sample();
     const committed=await result;
     diagnostic('tn-navigation',job,JSON.stringify({phase:committed?'committed':'ended',last,reads}));
     if(!committed || !inScope())throw new Error('NY_CONNECTOR_TAB_READY_TIMEOUT');
+    return stop;
   } finally {
     finished=true;
     clearTimeout(timeout);
@@ -1145,7 +1153,7 @@ async function registryNavigate(job, url, budgetMs = 45000, freshNvRecovery = fa
     const navigationStarted=Date.now();
     const nvStartup=Boolean(P.TRIAL_ORIGIN && job.registryState==='NV' && job.tab===null
       && !freshNvRecovery && !job.finalFourSearchComplete && url===registryStart('NV'));
-    const deadline=Math.min(job.activeExpiresAt,Date.now()+Math.max(1,Math.min(nvStartup?30000:45000,budgetMs)));
+    let deadline=Math.min(job.activeExpiresAt,Date.now()+Math.max(1,Math.min(nvStartup?30000:45000,budgetMs)));
     let previous;
   if (job.tab !== null) {
     try { previous=(await wfAwait(job,"registry-worker.js:registryNavigate:819:20:await",()=>(registryMessage(job,{action:"registry-ready"})))).documentId; } catch {}
@@ -1191,7 +1199,9 @@ async function registryNavigate(job, url, budgetMs = 45000, freshNvRecovery = fa
     await wfAwait(job,"registry-worker.js:registryNavigate:859:4:await",()=>(job.creating));job.creating=null;
     if(P.TRIAL_ORIGIN && job.registryState==='TN' && registryQuietAlerts(job) && url===registryStart('TN')) {
       job.tnInitialTab=job.tab;
-      await registryTnFirstCommit(job,url,deadline);
+      const continuation=auroraBackgroundTrial(job.sender) && !job.tnRetryAttempt && budgetMs===45000
+        ?Math.min(deadline+15000,job.activeExpiresAt-12000):deadline;
+      deadline=await registryTnFirstCommit(job,url,deadline,continuation);
     }
     if(P.TRIAL_ORIGIN && job.registryState==='MS')
       diagnostic('ms-tab-created',job,`ms=${Date.now()-navigationStarted}`);
@@ -1511,7 +1521,8 @@ async function performRegistryQueryInner(job, query) {
     // A short reviewed alias can legitimately return thousands of entities.
     // Give that complete paged search margin inside this job's existing
     // deadline; never borrow another state's time or reset Sales' one minute.
-    const allowance=query.state==='NV'&&query.operation==='search'?150000:45000;
+    const quietTnDetail=query.state==='TN'&&query.operation==='detail'&&auroraBackgroundTrial(job.sender);
+    const allowance=query.state==='NV'&&query.operation==='search'?150000:quietTnDetail?55000:45000;
     if(query.state==='TN'){
       const blocked=await wfAwait(job,"registry-worker.js:performRegistryQuery:1104:20:await",()=>(registryTnBeforeCommand(job)));if(blocked)return wfReturn(job,"registry-worker.js:performRegistryQuery:1104:66:return",(blocked));
     }

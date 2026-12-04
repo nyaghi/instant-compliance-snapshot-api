@@ -22,6 +22,25 @@ function setup(id,tab){
   worker.slice(worker.indexOf('const ownedCleanupRetries ='),worker.indexOf('async function',worker.indexOf('async function removeOwned(')+10)),ctx);
  return {ctx,updated,removed,owned,deletions,timers,tab};
 }
+test('only an outstanding navigation to the official page receives one continuation',async()=>{
+ for(const [i] of roster.entries()){
+  for(const outcome of ['arrives','still pending','wrong route','owner lost']){
+   const id=i+1,now=Date.now(),v=setup(id,{url:'',pendingUrl:outcome==='wrong route'?'https://example.org/':route});
+   const job={tab:id};
+   const pending=v.ctx.registryTnFirstCommit(job,route,now+45000,now+60000);
+   await new Promise(setImmediate);
+   if(outcome==='owner lost')v.owned.delete(id);
+   const [timer,fire]=[...v.timers][0];v.timers.delete(timer);fire();
+   if(outcome==='arrives'){
+    v.updated.fire(id,{}, {url:route});assert.equal(await pending,now+60000);
+   }else{
+    if(outcome==='still pending')[...v.timers.values()].at(-1)();
+    await assert.rejects(pending,/TAB_READY_TIMEOUT/);
+   }
+   assert.equal(v.updated.listeners.size+v.removed.listeners.size+v.timers.size,0);
+  }
+ }
+});
 test('real roster, bounded first commitment and ownership for each public lookup',async()=>{
  for(const [i] of roster.entries()){
   const id=i+1;

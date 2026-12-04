@@ -52,7 +52,7 @@ class Borrowed:
             return page
         context.new_page=new_page;return context
 
-def replay(browser,pw,state,org,*,wrong_id=False,answered_dependency=False,seconds=100,selected_object=None,object_suffix='/object',blocked=False,other_object=False,stays_pending=False,widget=False):
+def replay(browser,pw,state,org,*,wrong_id=False,answered_dependency=False,seconds=100,selected_object=None,object_suffix='/object',blocked=False,other_object=False,stays_pending=False,widget=False,ca_core_html=None):
     name=org['name'];ein=s.digits(org['ein']);clock=[0.0];requests=[];documents=[]
     identifier='117962'if state=='CA'else'677523'
     url=('https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/1006488'if state=='CA'else'https://vdacs.evokeplatform.com/app/publicPortal/registration/677523')
@@ -65,7 +65,7 @@ def replay(browser,pw,state,org,*,wrong_id=False,answered_dependency=False,secon
         if blocked:shell+='<p>Access denied</p>'
     if state=='CA':
         core='<p>Entity Related</p><p>'+html.escape(name)+'</p><p class="formio-component-registrationNumber">Registration Number</p><p>'+('999999'if wrong_id else identifier)+'</p><p>Registration Type</p><p>Charitable Organization</p><p>Registration Status</p><p>Registered</p><p>Initial Registration Date</p><p>06/30/2006</p><p>Current Expiration Date</p><p>11/15/2025</p><h2>CHARITABLE ORGANIZATION DETAILS</h2>'
-        body='<div class="formio-form">'+core+'</div>';hint={'name':name,'url':url}
+        body='<div class="formio-form">'+(core if ca_core_html is None else ca_core_html)+'</div>';hint={'name':name,'url':url}
     else:
         fields=[('calculatedRegistrationStatusLabel','Status','Registered'),('renewalStatus','Renewal Status','Eligible'),('initialIssueDate','Initial Registration Date','05/07/2020'),('dateOfLastRenewal','Date of Last Renewal','04/20/2026'),('issueDate','Current Registration Date','04/20/2026'),('expirationDate','Expiration Date','11/15/2026'),('extensionDate','Extension Date','')]
         body='<p>'+html.escape(name)+'</p><p>Registration ID: '+('999999'if wrong_id else identifier)+'</p><div class="formio-form"><h3>Registration Information</h3><p>Registration ID</p>'+''.join('<div class="formio-component-'+key+'"><label>'+label+'</label><p>'+value+'</p></div>'for key,label,value in fields)+'</div>'
@@ -110,6 +110,17 @@ class BrowserRecovery(unittest.TestCase):
     def setUpClass(cls):cls.p=sync_playwright().start();cls.browser=cls.p.chromium.launch(headless=True)
     @classmethod
     def tearDownClass(cls):cls.browser.close();cls.p.stop()
+    def test_ca_selected_panel_without_visible_expiration(self):
+        org=CONTEXTS[0]
+        core=''.join('<p'+(' class="formio-component-registrationNumber"' if key=='Registration Number' else '')+'>'+html.escape(key)+'</p>'
+            for key in ['Entity Related',org['name']+' - 5301462','Registration Number','117962',
+                        'Registration Type','Charitable Organization','Registration Status','Registered',
+                        'Initial Registration Date','08/31/2005','Reporting Status','In Review',
+                        'Current Registration Year','Compliance Status','CHARITABLE ORGANIZATION DETAILS'])
+        r=replay(self.browser,self.p,'CA',org,ca_core_html=core)
+        self.assertTrue(r['fact']['expiration_field_omitted'])
+        self.assertEqual(r['fact']['outcome'],'captured')
+        self.assertEqual(len(r['run'].documents),1)
     def test_va_selected_widget_stall_recovers_original_without_extending_budget(self):
         r=replay(self.browser,self.p,'VA',CONTEXTS[0],widget=True)
         self.assertEqual(r['fact']['outcome'],'captured',r['fact'])

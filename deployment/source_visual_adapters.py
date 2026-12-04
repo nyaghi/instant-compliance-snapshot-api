@@ -472,6 +472,25 @@ def ca_registration_core(text):
  parts=re.findall(r'\bEntity Related\b[\s\S]*?\bCHARITABLE ORGANIZATION DETAILS\b',text)
  return parts[0] if len(parts)==1 else None
 
+def ca_registration_without_expiration(text, name, number):
+ """Recognize the dated registry's alternate public layout on the selected record."""
+ core=ca_registration_core(text)
+ if not core or 'Current Expiration Date' in core:
+  return False
+ lines=[line.strip() for line in core.splitlines() if line.strip()]
+ def value(label):
+  if lines.count(label)!=1:return ''
+  i=lines.index(label)+1
+  return lines[i] if i<len(lines) else ''
+ entity=value('Entity Related')
+ return (bool(re.fullmatch(re.escape(name)+r'\s+-\s+\d+',entity,re.I))
+         and value('Registration Number')==number
+         and value('Registration Type')=='Charitable Organization'
+         and value('Registration Status')=='Registered'
+         and re.fullmatch(r'\d{2}/\d{2}/\d{4}',value('Initial Registration Date')) is not None
+         and 'Reporting Status' in lines and 'Current Registration Year' in lines
+         and 'Compliance Status' in lines)
+
 def observe_selected_readiness(page, fact, expected_url, expected_name, expected_id, stop):
  """Passive dependency metadata and one bounded failure-state read; no source requests."""
  from urllib.parse import urlsplit
@@ -703,6 +722,11 @@ def capture_selected_ca_source(master,result,run,deadline):
     # Source CSP disallows wait_for_function's eval. Visible source locators
     # preserve that policy; no CSP bypass or security setting is used.
     for label in ['Registration Number','Registration Type','Registration Status','Initial Registration Date','Current Expiration Date']:
+     if label=='Current Expiration Date' and not proof and not page.get_by_text(label,exact=True).count():
+      rendered=page.inner_text('body',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
+      if ca_registration_without_expiration(rendered,result['matched_registry_name'],identifier):
+       fact['expiration_field_omitted']=True
+       continue
      fact['waiting_for_label']=label
      label_started=time.perf_counter()
      try:
@@ -767,7 +791,10 @@ def capture_selected_ca_source(master,result,run,deadline):
      if im.width*im.height>20000000:fact['outcome']='source_size_rejected';return trace_return('deployment/source_visual_adapters.py:capture_selected_ca_source:297:75:return',None)
     if page.url!=hint['url'] or source_core(workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:298:53:inner_text',page.inner_text,locals(), 'body',timeout=max(1,int((stop-time.monotonic()-1)*1000))))!=core:fact['outcome']='source_changed_during_capture';return trace_return('deployment/source_visual_adapters.py:capture_selected_ca_source:298:144:return',None)
     if time.monotonic()+.5>=stop:fact['outcome']='capture_completed_too_late';return trace_return('deployment/source_visual_adapters.py:capture_selected_ca_source:299:78:return',None)
-    before=len(run.documents);workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:300:30:document',run.document,locals(), hint['url'],raw,'image',core[:20000],note='Original selected registration panel and state header. Optional lower filing grids are outside this captured view.');fact['outcome']='captured' if len(run.documents)>before else 'capture_failed'
+    note='Original selected registration panel and state header. Optional lower filing grids are outside this captured view.'
+    if fact.get('expiration_field_omitted'):
+     note+=' The state does not display Current Expiration Date on this panel.'
+    before=len(run.documents);workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:300:30:document',run.document,locals(), hint['url'],raw,'image',core[:20000],note=note);fact['outcome']='captured' if len(run.documents)>before else 'capture_failed'
     if hint.get('accepted_renewal'):
      from deployment.ca_accepted_renewal import capture_renewal
      capture_renewal(page,run,hint['accepted_renewal'],stop,fact)

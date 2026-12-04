@@ -283,3 +283,20 @@ if(process.env.CC_TN_ROSTER)test('quiet TN waits for a bound detail with and wit
   }
  }
 });
+
+if(process.env.CC_TN_ROSTER)test('late quiet detail completes once within its own job and retains the matching CO',async()=>{
+ const roster=JSON.parse(fs.readFileSync(process.env.CC_TN_ROSTER,'utf8')).slice(0,100);
+ assert.equal(new Set(roster.map(r=>r.ein)).size,100);
+ for(const [i,{name}] of roster.entries()){
+  const id='CO'+(100000+i),row=['Details','','',id,name,'','Active','BOSTON','Massachusetts','MA','1/1/2025'];
+  for(const outcome of ['matching','wrong CO','late']){
+   const f=fixture({queryName:name,targetId:id,rows:[row],detailId:outcome==='wrong CO'?'CO999999':id,
+    detailName:name,detailDelay:outcome==='late'?48000:38000});
+   await f.search();const start=f.time;
+   const detail=f.drive(f.api.tnDetail({state:'TN',operation:'detail',identifier:id},start+55000,true));
+   if(outcome==='matching')assert.equal((await detail).fields['CO Number'],id);
+   else await assert.rejects(detail,/RESPONSE_(?:PENDING|INCOMPLETE)/);
+   assert.equal(f.clicks,1);assert.ok(f.time-start<=43000);
+  }
+ }
+});

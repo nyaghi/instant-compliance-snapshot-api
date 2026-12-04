@@ -436,9 +436,13 @@ def final_four_asset(name, text):
                     retry.lab_diagnostic?.code==='NY_CONNECTOR_TIMEOUT'))) {
                   result=retry;
                   if(retry.success===false && diagnostic.code==='NY_CONNECTOR_TN_VERIFICATION_PENDING' &&
-                      retry.lab_diagnostic?.code==='NY_CONNECTOR_TAB_READY_TIMEOUT' &&
+                      ['NY_CONNECTOR_TAB_READY_TIMEOUT','NY_CONNECTOR_TN_VERIFICATION_PENDING'].includes(retry.lab_diagnostic?.code) &&
                       retry.lab_diagnostic.completed_count===0) {
                     result={...retry,lab_diagnostic:{...retry.lab_diagnostic,prior_readiness_code:diagnostic.code}};
+                    if(retry.lab_diagnostic.code===diagnostic.code){
+                      const note="Tennessee kept its Search button unavailable pending browser verification on both attempts. No organization search completed. Open Tennessee's public registry and complete any verification it displays before retrying.";
+                      result={...result,comments:note,source_note:note};
+                    }
                   }
                 }
               } catch(error) {

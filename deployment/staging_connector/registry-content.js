@@ -1426,7 +1426,7 @@
     const buttons=[...page.rows[indexes[0].index].querySelectorAll('button')].filter(el=>text(el)==='Details');
     if(buttons.length!==1)throw new Error('REGISTRY_TN_DETAIL_NOT_OBSERVED');
     const detailEnd=Math.min(deadline,Date.now()+25000);
-    const transferEnd=Math.min(deadline-12000,detailEnd+8000);
+    const transferEnd=Math.min(deadline-12000,detailEnd+(quietDetail?18000:8000));
     const request=await wfcAwait("content:tnDetail:1071:18",()=>(tnRequestWatch(selected.identifier,Math.max(detailEnd,transferEnd),(phase,extra)=>tnTrace(phase,started,extra),quietDetail)));
     if(Date.now()>=detailEnd){request.stop();throw new Error('REGISTRY_RESPONSE_INCOMPLETE');}
     let retryTimer,detailStarted=false,retryUsed=false;
@@ -2424,7 +2424,8 @@
     if (NV && m.action==='registry-nv-return')
       return nvReturnSearch(Date.now()+Math.min(45000,Number.isFinite(m.budgetMs)&&m.budgetMs>0?m.budgetMs:45000));
     if (TN && m.action === 'registry-tn') {
-      const allowance=Date.now()+Math.min(45000,Number.isFinite(m.budgetMs)&&m.budgetMs>0?m.budgetMs:45000);
+      const cap=m.quietDetail===true && m.query?.operation==='detail'?55000:45000;
+      const allowance=Date.now()+Math.min(cap,Number.isFinite(m.budgetMs)&&m.budgetMs>0?m.budgetMs:45000);
       const deadline=m.query?.operation==='search'&&Number.isFinite(m.searchDeadline)
         ?Math.min(allowance,m.searchDeadline):allowance;
       tnLastDiagnostics=[];
