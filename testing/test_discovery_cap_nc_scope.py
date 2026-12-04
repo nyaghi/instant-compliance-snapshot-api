@@ -1,5 +1,6 @@
 """Discovery selection and mixed NC source-category controls; no live I/O."""
 import copy
+from datetime import date, timedelta
 import time
 import unittest
 from unittest.mock import patch
@@ -133,13 +134,13 @@ class NorthCarolinaScope(unittest.TestCase):
             if query['operation'] == 'detail':
                 return {'query': query, 'complete': True, 'fields': {
                     **NC_PROFILE, 'Name': 'Independent Education Foundation', 'Status': 'Current Active',
-                    'Expiration Date': '5/15/2027', 'Extension End Date': ''}}
+                    'Expiration Date': (date.today()+timedelta(days=365)).strftime('%m/%d/%Y'), 'Extension End Date': ''}}
             if query['name'] == 'Later Full Alias' and later_failure:
                 raise TimeoutError('Fixture source became unavailable')
             rows = [CONSULTANT] if query['name'] == 'REAL ESTATE' else []
             if query['name'] == 'Later Full Alias' and later_positive:
                 rows = [{**NC, 'CSL Legal Name': 'Independent Education Foundation', 'Status': 'Current Active',
-                         'Expiration Date': '5/15/2027', 'Extension End Date': ''}]
+                         'Expiration Date': (date.today()+timedelta(days=365)).strftime('%m/%d/%Y'), 'Extension End Date': ''}]
             return {'state': 'NC', 'query': query, 'complete': True, 'verification_pending': False,
                     'search_mode': query.get('search_mode', 'STARTS_WITH'), 'rows': rows, 'total': len(rows)}
         aliases = ('Independent Education Foundation',) if mode == 'standard' else ()

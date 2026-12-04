@@ -6,6 +6,24 @@ from testing.run_dc_ri_guardrails import row
 
 
 class RhodeIslandMississippiRepair(unittest.TestCase):
+    def test_completed_repeated_phrase_covers_only_literal_substrings(self):
+        searched = []
+        def evidence(q):
+            searched.append(q["name"])
+            return dict(state="MS", query=q, complete=True, verification_pending=False, rows=[], total=0)
+        org = cc.checker.Organization("Project Night Night", "20-2877016")
+        with patch.object(cc, "trial_identity", return_value={"permanent_staging": True}):
+            result = cc.ms_browser_lookup(org, evidence)
+        self.assertEqual(result.status, "Not Registered")
+        self.assertIn("night night", searched)
+        self.assertNotIn("Project-Night Night", searched)
+        self.assertIn("Project Night-Night", searched)
+
+    def test_schedule_o_instruction_is_removed_from_discovery_and_review(self):
+        self.assertTrue(cc.discovery_non_name("See Schedule O"))
+        self.assertEqual(cc.normalize_reviewed_names(["ISSA FOUNDATION", "See Schedule O.", "See Schedule O Project"]),
+                         ["ISSA FOUNDATION", "See Schedule O Project"])
+
     def test_mississippi_reviewed_literal_precedes_generated_probes(self):
         org = cc.checker.Organization("Beacon Learning Foundation, Inc.", "12-3456789")
         alias = "Beacon Education Society"

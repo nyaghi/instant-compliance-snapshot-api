@@ -1,6 +1,7 @@
 """FDACS Check-A-Charity migration coverage for Aurora staging."""
 
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
+from copy import copy
 from datetime import date, datetime
 from html import unescape
 from html.parser import HTMLParser
@@ -8,6 +9,8 @@ import hashlib
 import re
 from threading import Event
 import time
+from http.client import HTTPException
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, build_opener
 
@@ -172,6 +175,7 @@ class MigrationCheck:
         self.stop = Event()
         self.pool = None
         self.future = None
+        self.query_failures = {}
 
     def start(self, names, deadline):
         self.names = tuple(dict.fromkeys(names))
@@ -182,17 +186,32 @@ class MigrationCheck:
 
     def search(self, deadline):
         pages = {name: self.prior_pages[name] for name in self.names if name in self.prior_pages}
-        for name in self.names:
-            if name in pages:
-                continue
-            if self.stop.is_set() or time.monotonic() >= deadline:
-                break
+        def read(name):
             try:
                 source = fetch(self.master, name, deadline)
                 pages[name] = parse(source, name), source
-            except (OSError, ValueError):
-                # An unreadable or unavailable response supplies no coverage.
-                continue
+                self.query_failures.pop(name, None)
+            except (OSError, ValueError, HTTPException) as exc:
+                cause = getattr(exc, "reason", exc)
+                if isinstance(cause, (TimeoutError, ConnectionResetError)):
+                    self.query_failures[name] = "request timed out" if isinstance(cause, TimeoutError) else "connection reset"
+                    return True
+                self.query_failures[name] = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+                if isinstance(exc, HTTPError):
+                    exc.close()
+            return False
+
+        interrupted = []
+        for name in self.names:
+            if self.stop.is_set() or time.monotonic() >= deadline:
+                break
+            if name not in pages and read(name):
+                interrupted.append(name)
+        # Recover one interrupted request only if it can finish the outstanding
+        # coverage. Never replay validated pages or extend the companion budget.
+        if (len(interrupted) == 1 and len(pages) + 1 == len(self.names)
+                and not self.stop.is_set() and deadline - time.monotonic() >= 3):
+            read(interrupted[0])
         return pages
 
     def close(self):
@@ -204,6 +223,9 @@ class MigrationCheck:
         legacy_negative = result.success and result.status.casefold() == "not registered"
         if self.future is None or (result.success and result.matched_registry_identifier and not legacy_negative):
             return result
+        # Legacy keeps this object as a completed query receipt for the next
+        # attempt. Merging the two sources must leave that receipt reusable.
+        result = copy(result)
         try:
             pages = self.future.result(timeout=max(0, self.deadline - time.monotonic()))
         except TimeoutError:
@@ -277,11 +299,17 @@ class MigrationCheck:
         result.status_reason = result.reason_code
         result.raw_status_text = "Florida migration coverage incomplete"
         candidates = sorted(set(matching) | suspect)
+        missing = [f"{name} ({self.query_failures.get(name, 'no completed response before deadline')})"
+                   for name in self.names if name not in pages]
+        if candidates:
+            reason = f"The new portal returned {', '.join(candidates[:5])}, but the available fields did not establish one verified status."
+        elif missing:
+            reason = "The new portal did not confirm these searches: " + ", ".join(missing) + "."
+        else:
+            reason = "The legacy portal did not confirm all planned searches."
         result.source_note = (
             "Florida is migrating charity records. Both databases are used to check for a registration. "
-            + (f"The new portal returned {', '.join(candidates[:5])}, but the available fields did not establish one verified status. "
-               if candidates else "The search could not confirm coverage in both databases. ")
-            + "Use the state lookup to review the registration before relying on a negative result."
+            + reason + " Use the state lookup to review the registration before relying on a negative result."
         )
         return result
 

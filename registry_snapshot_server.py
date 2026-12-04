@@ -2069,7 +2069,7 @@ def plain_registry_query(value: str) -> str:
 
 
 def is_attachment_instruction(value: str) -> bool:
-    return bool(re.fullmatch(r"see\s+(?:the\s+)?(?:attachment|attached)\.?", value.strip(), re.I))
+    return bool(re.fullmatch(r"see\s+(?:the\s+)?(?:attachment|attached|schedule\s+o)\.?", value.strip(), re.I))
 
 
 def normalize_reviewed_names(value, ein="") -> list[str]:
@@ -9597,7 +9597,12 @@ def ms_browser_lookup(org, evidence, alternate_names=(), *, ms_recovery='', ms_s
             continue
         query = {'state': 'MS', 'operation': 'search', 'name': name}
         source_rows = ms_browser_clean_evidence(evidence(query), query)['rows']
-        if (re.fullmatch(r'[A-Za-z ]+', name) and len(distinctive_match_tokens(name)) >= 2):
+        # A completed empty Contains search also covers its exact repeated
+        # phrase inside a longer name. A dash *within* the phrase still needs
+        # a separate search, as do reviewed aliases without that phrase.
+        repeated_empty = (not source_rows and re.fullmatch(r'([A-Za-z]+) \1', name, re.I)
+                          and bool(distinctive_match_tokens(name)))
+        if repeated_empty or (re.fullmatch(r'[A-Za-z ]+', name) and len(distinctive_match_tokens(name)) >= 2):
             completed_phrases.append(name)
         # Complete source rows remain intact in evidence. Identical repeated
         # filings are one candidate, not competing identity matches.
