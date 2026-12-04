@@ -1096,7 +1096,19 @@ async function registryTnFirstCommit(job, url, deadline, continuationDeadline=de
   let finish, timeout, poll, finished=false, reads=0, last='unobserved';
   const result=new Promise(resolve=>{finish=resolve;});
   let stop=deadline;
-  const inScope=()=>!job.closed && job.tab===id && owned.has(id) && Date.now()<stop;
+  const stillOwned=()=>!job.closed && job.tab===id && owned.has(id);
+  function continuePending() {
+    if(finished || !stillOwned() || last!=='pending-official' || stop!==deadline
+        || continuationDeadline<=deadline || Date.now()>=continuationDeadline)return false;
+    stop=continuationDeadline;
+    clearTimeout(timeout);
+    timeout=setTimeout(()=>settle(false),Math.max(0,stop-Date.now()));
+    diagnostic('tn-navigation',job,'Waiting for the original public page to finish navigation.');
+    return true;
+  }
+  // Chrome may deliver a poll or tab event before the timer at the same
+  // deadline. All three must make the same decision about the pending request.
+  const inScope=()=>stillOwned() && (Date.now()<stop || continuePending());
   function settle(ok) {
     if(finished)return;
     finished=true;
@@ -1127,11 +1139,7 @@ async function registryTnFirstCommit(job, url, deadline, continuationDeadline=de
   chrome.tabs.onRemoved.addListener(onRemove);
   try {
     timeout=setTimeout(()=>{
-      if(last!=='pending-official' || job.closed || job.tab!==id || !owned.has(id)
-          || continuationDeadline<=Date.now()){settle(false);return;}
-      stop=continuationDeadline;
-      diagnostic('tn-navigation',job,'Waiting for the original public page to finish navigation.');
-      timeout=setTimeout(()=>settle(false),Math.max(0,stop-Date.now()));
+      if(!continuePending())settle(false);
     },Math.max(0,deadline-Date.now()));
     void sample();
     const committed=await result;
@@ -1201,6 +1209,8 @@ async function registryNavigate(job, url, budgetMs = 45000, freshNvRecovery = fa
       job.tnInitialTab=job.tab;
       const continuation=auroraBackgroundTrial(job.sender) && !job.tnRetryAttempt && budgetMs===45000
         ?Math.min(deadline+15000,job.activeExpiresAt-12000):deadline;
+      diagnostic('tn-navigation-budget',job,JSON.stringify({retry:!!job.tnRetryAttempt,
+        initial_ms:Math.max(0,deadline-Date.now()),extra_ms:Math.max(0,continuation-deadline)}));
       deadline=await registryTnFirstCommit(job,url,deadline,continuation);
     }
     if(P.TRIAL_ORIGIN && job.registryState==='MS')

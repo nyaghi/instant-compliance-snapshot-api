@@ -73,3 +73,38 @@ test('real roster, bounded first commitment and ownership for each public lookup
   }
  }
 });
+const expiryOrderTest = async function() {
+ for(const [i] of roster.entries()){
+  for(const trigger of ['poll','updated']){
+   const id=i+1, first=45000, final=60000, v=setup(id,{url:'',pendingUrl:route});
+   let clock=0;v.ctx.Date={now:()=>clock};
+   const pending=v.ctx.registryTnFirstCommit({tab:id},route,first,final);
+   await new Promise(setImmediate);
+   clock=first;
+   if(trigger==='poll'){const [key,cb]=[...v.timers].at(-1);v.timers.delete(key);await cb();}
+   else v.updated.fire(id,{},v.tab);
+   clock=first+123;
+   v.updated.fire(id,{}, {url:route});
+   assert.equal(await pending,final);
+   assert.equal(v.updated.listeners.size+v.removed.listeners.size+v.timers.size,0);
+  }
+ }
+};
+test('a Chrome poll or update at the initial deadline preserves the eligible navigation',expiryOrderTest);
+test('a permanently pending source stops at the existing hard cap for either callback order',async()=>{
+ for(const [i] of roster.entries()){
+  for(const trigger of ['poll','updated']){
+   const id=i+1,v=setup(id,{url:'',pendingUrl:route});
+   let clock=0;v.ctx.Date={now:()=>clock};
+   const pending=v.ctx.registryTnFirstCommit({tab:id},route,45000,60000);
+   await new Promise(setImmediate);
+   clock=45000;
+   if(trigger==='updated')v.updated.fire(id,{},v.tab);
+   else {const [k,f]=[...v.timers].at(-1);v.timers.delete(k);await f();}
+   clock=60000;
+   v.updated.fire(id,{}, {url:route});
+   await assert.rejects(pending,/TAB_READY_TIMEOUT/);
+   assert.equal(v.updated.listeners.size+v.removed.listeners.size+v.timers.size,0);
+  }
+ }
+});
