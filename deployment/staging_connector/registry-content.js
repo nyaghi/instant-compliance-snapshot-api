@@ -71,7 +71,7 @@
         // only attributes. Those are inputs to registryDocumentReady; missing
         // their mutation leaves a complete form waiting until the watchdog.
         attributeFilter:["style", "class", "aria-busy", "disabled", "aria-disabled", "hidden",
-          ...(NV ? ["aria-selected", "data-value"] : [])]});
+          ...(NV ? ["aria-selected", "data-value"] : []), ...(TN ? ["aria-current"] : [])]});
       if (signal) signal.target.addEventListener(signal.type, inspect);
       timer = setTimeout(() => candidateAt === null ? incomplete() : settleCandidate(), ms);
       try { action?.(); inspect(); } catch (error) { finish(null, error); }
@@ -1226,6 +1226,7 @@
     // Completion requires the observed loading cycle to finish and tnPage
     // to validate every column, row and pager count. An additional page timer
     // can be suspended while hidden and discard that completed grid later.
+    const started=Date.now();
     let loadingSeen=false,lastParseError='';
     const loading=()=>[...document.querySelectorAll('[id^="SearchResults_"] .k-loading-mask')].some(visible);
     const completePage=()=>{
@@ -1255,6 +1256,12 @@
             if(pendingError.message!=='REGISTRY_RESPONSE_INCOMPLETE')throw pendingError;
           }
         }
+      }
+      if(lastParseError==='REGISTRY_TN_EMPTY_INCOMPLETE'){
+        const grid=document.querySelector('[id^="SearchResults_"] .k-grid');
+        tnTrace('empty-grid-incomplete',started,{zero_page:text(grid?.querySelector('[aria-current="page"]'))==='0',
+          empty_pager:text(grid?.querySelector('.k-pager-info'))==='No items to display',
+          empty_marker:text(grid).includes('No Records Available'),loading_seen:loadingSeen});
       }
       throw new Error(lastParseError || (!loadingSeen ? 'REGISTRY_TN_SEARCH_NOT_STARTED' : loading() ? 'REGISTRY_TN_RESPONSE_PENDING' : 'REGISTRY_TN_RESPONSE_INCOMPLETE'));
     }

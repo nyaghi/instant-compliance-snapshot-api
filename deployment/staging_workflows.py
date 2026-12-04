@@ -150,8 +150,22 @@ def poll_results(master, jobs, record, received):
             not isinstance(state, str) or state not in record['states'] for state in received):
         raise ValueError('Invalid received states')
     wanted = set(record['states']).difference(received)
-    return [row for job in jobs if job['state'] in wanted
-            and (row := public_result(master, job, record)) is not None]
+    rows = []
+    for job in jobs:
+        if job['state'] not in wanted:
+            continue
+        if (job['state'] == 'KY' and record['mode'] == 'standard' and 'HI' in record['states']
+                and job['phase'] == 'done' and (job.get('result') or {}).get('status_reason') == 'KY_MATCHED_FILING_PERIOD_UNVERIFIED'):
+            hi = next((other for other in jobs if other['state'] == 'HI'), None)
+            if hi and hi['phase'] in {'queued','running'}:
+                continue
+            if hi and hi['phase'] == 'done' and isinstance(hi.get('result'), dict) and not hi.get('error'):
+                updated = master.reconcile_ky_workflow_period(job['result'], hi['result'], record['ein'])
+                job = dict(job, result=updated)
+        row = public_result(master, job, record)
+        if row is not None:
+            rows.append(row)
+    return rows
 
 
 def connector_identity(status, record):

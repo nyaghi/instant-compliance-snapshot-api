@@ -670,6 +670,25 @@ def ca_selected_object_retry_stop(fact,url,old_stop,state_deadline,now):
  new_stop=min(old_stop+15,state_deadline-1)
  return new_stop if new_stop-now>=8 else None
 
+def ca_widget_shell_stalled(fact, url):
+ """Recognize the empty selected detail shell with both widget modules stalled."""
+ if not re.fullmatch(r'https://ca-rcf\.evokeplatform\.com/app/publicPortal/registrationDetails/\d+',url):return False
+ obs=fact.get('selected_readiness_observation',{})
+ terminal=obs.get('terminal',{})
+ if (obs.get('route_matches') is not True or obs.get('terminal_read')!='completed'
+     or obs.get('failed')!=0 or obs.get('pending_overflow')!=0 or obs.get('observer_error') or obs.get('errors')
+     or terminal.get('document_state')!='complete' or terminal.get('form_count')!=0
+     or terminal.get('headings')!=[] or not 0<(terminal.get('body_text_chars') or 0)<=100
+     or any(terminal.get(key) is not False for key in ('expected_name_present','expected_id_present','verification_present','error_present'))):
+  return False
+ fields=terminal.get('required',[])
+ if len(fields)!=5 or any(field.get('count')!=0 or field.get('visible') is not False for field in fields):return False
+ paths={item.get('path','') for item in obs.get('pending',[]) if item.get('host')=='ca-rcf.evokeplatform.com'
+        and item.get('type')=='script' and 'status' not in item and isinstance(item.get('age_seconds'),(int,float))
+        and 5<=item['age_seconds']<=obs.get('elapsed_seconds',0)+.01}
+ return ('/api/webContent/plugins/tabs/files/remoteEntry.js' in paths
+         and any(re.fullmatch(r'/api/webContent/plugins/out-of-the-box-widgets/files/\d+\.js',path) for path in paths))
+
 def capture_selected_ca_source(master,result,run,deadline):
  """Photograph the selected actual registration, never the entity Listed label."""
  if (workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:224:5:get',result.get,locals(), 'state')!='CA' or re.sub(r'\D','',str(workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:224:54:get',result.get,locals(), 'ein','')))!=run.ein
@@ -731,9 +750,24 @@ def capture_selected_ca_source(master,result,run,deadline):
      label_started=time.perf_counter()
      try:
       try:
+       locator=page.get_by_text(label,exact=True)
+       if (label=='Registration Number' and master.trial_identity() and master.LAB_LOOKUP_MODE_CONTEXT.get()=='standard'
+           and stop-time.monotonic()>24 and hasattr(finish_readiness,'checkpoint')):
+        try:
+         locator.wait_for(state='visible',timeout=14500)
+         continue
+        except Exception as early_error:
+         if type(early_error).__name__!="TimeoutError":raise
+         if stop-time.monotonic()<=2:raise
+         finish_readiness.checkpoint()
+         if page.url==hint['url'] and stop-time.monotonic()>10 and ca_widget_shell_stalled(fact,hint['url']):
+          fact['widget_shell_reload']={'count':1,'within_original_deadline':True,'observation':json.loads(json.dumps(fact['selected_readiness_observation']))}
+          refreshed=page.reload(wait_until='commit',timeout=min(4000,int((stop-time.monotonic()-6)*1000)))
+          if refreshed is None or refreshed.status!=200 or page.url!=hint['url']:
+           raise ValueError('Selected California detail reload could not be confirmed')
        workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:266:6:wait_for',page.get_by_text(label,exact=True).wait_for,locals(), state='visible',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
       except Exception as ready_error:
-       if label!='Registration Number' or type(ready_error).__name__!='TimeoutError':raise
+       if label!='Registration Number' or fact.get('widget_shell_reload') or type(ready_error).__name__!='TimeoutError':raise
        getattr(finish_readiness,'checkpoint',finish_readiness)()
        proposed_stop=initialization_completion_stop(fact,stop,deadline,time.monotonic())
        blank_boot=proposed_stop is not None

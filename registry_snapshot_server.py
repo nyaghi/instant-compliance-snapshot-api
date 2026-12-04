@@ -4531,6 +4531,55 @@ def annotate_irs_based_state_period(result, evidence: dict):
     return result
 
 
+def reconcile_ky_workflow_period(ky, hi, ein):
+    """Use a settled Hawaii worker's verified federal return for Kentucky's own listed year."""
+    if (ky.get("status_reason") != "KY_MATCHED_FILING_PERIOD_UNVERIFIED" or ky.get("state") != "KY"
+            or hi.get("state") != "HI" or hi.get("status_reason") != "HI_CONFIRMED_TAX_PERIOD"
+            or hi.get("reason_code") != "MATCH_EIN_EXACT" or not ky.get("matched_registry_name")
+            or ky.get("success") is not True or hi.get("success") is not True
+            or ky.get("app_version") != hi.get("app_version") or not re.fullmatch(r"\d{9}", ein)
+            or any(canonical_ein_digits(row.get("ein","")) != ein for row in (ky,hi))):
+        return ky
+    listing = re.fullmatch(r"Yr Last Filed: (20\d{2}) \| KY ID: (\d+) \| Corresponding fiscal period not confirmed",
+                           ky.get("raw_status_text",""))
+    proof = hi.get("tax_period_evidence") or {}
+    if (not listing or listing[2] != str(ky.get("matched_registry_identifier")) or not isinstance(proof,dict)
+            or proof.get("ein") != ein or proof.get("tax_year_label") != int(listing[1])
+            or proof.get("extension_applied") is not False or proof.get("period_assumed") or proof.get("period_unconfirmed")
+            or not re.fullmatch(r"https://projects\.propublica\.org/nonprofits/full_text/\d+/IRS990",str(proof.get("source_url","")))):
+        return ky
+    begin = parse_due_date(proof.get("period_begin",""))
+    end = parse_due_date(proof.get("period_end",""))
+    if not irs_form_period_is_valid(begin,end,proof["tax_year_label"]) or (end-begin).days < 350:
+        return ky
+    result = checker.StateResult(ky["organization_name"],ky["ein"],"KY",ky["status"],ky.get("source_url",""))
+    vars(result).update(ky)
+    result.raw_status_text = ky["raw_status_text"].rsplit(" | ",1)[0]
+    result.source_note = ky.get("source_note","").partition(" The matched state listing shows a filing year.")[0]
+    evidence = {k:proof[k] for k in ("ein","period_begin","period_end","tax_year_label","source_url")}
+    evidence.update(period_basis="IRS return with the same tax-year label shown by Kentucky",
+                    state_source_url=downloadable_data_info("KY").get("source_url",""))
+    annotate_irs_based_state_period(result,evidence)
+    if result.status_reason != "KY_CONFIRMED_TAX_PERIOD":
+        return ky
+    result.period_read_failure = ""
+    state_status = public_status(result)
+    data = dict(ky,status=state_status)
+    for field in ("status_reason","last_year_on_record","fiscal_year_end","next_required_period","computed_due_date",
+                  "raw_status_text","tax_period_evidence","source_note"):
+        data[field] = getattr(result,field)
+    data.pop("period_read_failure",None)
+    data.update(renewal_filing_metadata(result,data,state_status,""))
+    comments = comments_for_result(result,"",state_status)
+    _,sep,freshness = ky.get("comments","").partition("\n\nData freshness note:")
+    data["comments"] = comments + sep + freshness
+    org = checker.Organization(result.organization_name,result.ein)
+    trace = debug_trace_for_result(result,org,"KY",state_status)
+    trace["period_evidence_origin"] = "Same-workflow Hawaii lookup of the same EIN and IRS reporting year"
+    data["debug_trace"] = json.dumps(trace,sort_keys=True)
+    return data
+
+
 def prioritized_discovery_names(organization_name: str, names: list[dict]) -> list[dict]:
     """Bound suggestions, preserving entered identity and the strongest names.
 
@@ -7266,6 +7315,10 @@ def il_ga_connector_failure(record, reason=""):
         }
         if reason in detail_reasons:
             result.source_note = detail_reasons[reason] + " CharityClarity reports Unable to Confirm. This incomplete lookup does not establish non-registration or delinquency."
+        pending = (record.get("pending") or {}).get("query") or {}
+        if (reason == "NY_CONNECTOR_IL_VERIFICATION_PENDING" and not record.get("completed") and pending.get("ein")
+                and canonical_ein_digits(pending["ein"]) == canonical_ein_digits(record["ein"])):
+            result.source_note += f" Search Illinois by EIN {format_ein(record['ein'])} when the registry enables Search."
         if record.get("il_verification_recovery"):
             result.source_note += " One automatic fresh-page recovery was attempted after the initial verification stall."
     if record.get("purpose") == "identity":
@@ -20728,12 +20781,13 @@ def fl_reviewed_alias_address(org, row_name, row_text, deadline):
     return {**evidence, "registry_location": place}
 
 
-def fl_completed_search_form_available(page):
+def fl_completed_search_form_available(page, *, timeout_ms=None):
     """Reuse only the completed same-origin ASP.NET search form and its new viewstate."""
     try:
         if page.url.split("?", 1)[0] != FL_CHECK_A_CHARITY_URL:
             return False
-        return page.evaluate("""() => {
+        evaluate = page.evaluate if timeout_ms is None else lambda js: page.locator("html").evaluate(js, timeout=timeout_ms)
+        return evaluate("""() => {
             const input = document.querySelector('input[name="ctl00$cpMainContent$BusinessNameTb"]');
             const form = input && input.form;
             const button = form && form.querySelector('input[name="ctl00$cpMainContent$SingleSearchBt"]');
@@ -21120,6 +21174,10 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                     transport.enable()
                 elif (attempt == 0 and not transport.enabled and remaining_seconds() > 0
                       and initial_transport_failure(exc)):
+                    # A commit timeout can arrive after the requested document has
+                    # become usable. Read the exact form before discarding its session.
+                    if patient_entry and page.url == url and fl_completed_search_form_available(page, timeout_ms=remaining_ms(250)):
+                        return
                     recovered = recover_fl_business_after_entry_timeout()
                     if recovered is not None:
                         return recovered
@@ -21279,6 +21337,8 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
     fl_ein_checks = {}
     rejected_eins = {}
     search_variants = reviewed_queries_first(original_name, org.ein, variants, limit=8)
+    if not search_variants and (original_name or "").strip():
+        search_variants = [original_name.strip()]
     if migration is not None:
         migration.start(search_variants, deadline)
     failed_queries = {}
@@ -21614,7 +21674,7 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                 best_result.rejected_candidates = [{"name": name, "identifier": identifier, **proof}
                                                    for (name, identifier), proof in rejected_eins.items()]
             return best_result
-    if last_error or deadline_expired():
+    if last_error or deadline_expired() or not completed_queries:
         incomplete = checker.StateResult(
             original_name,
             org.ein,
@@ -21624,7 +21684,7 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
             raw_status_text="No usable Florida Check-A-Charity result within bounded lookup window",
             source_note="Florida Check-A-Charity did not return a usable search result within CharityClarity's bounded lookup window; no safely matching Florida registration record was confirmed.",
             success=False,
-            error=str(last_error or "Florida lookup deadline reached"),
+            error=str(last_error or ("Florida lookup deadline reached" if deadline_expired() else "No Florida searches completed")),
         )
         incomplete.reason_code = "FL_INCOMPLETE_SEARCH"
         return incomplete

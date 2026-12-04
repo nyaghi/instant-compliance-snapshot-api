@@ -22,9 +22,12 @@ class Borrowed:
         def new_page():
             page=original();by_text=page.get_by_text;by_role=page.get_by_role
             real_reload=page.reload
+            reloaded=False
             def reload(**kwargs):
                 # Complete the held fixture interceptor before native navigation
                 # aborts it, so no orphan callback survives fixture teardown.
+                nonlocal reloaded
+                reloaded=True
                 finish_interceptors();return real_reload(**kwargs)
             page.reload=reload
             real_pause=page.wait_for_timeout
@@ -43,7 +46,7 @@ class Borrowed:
                         try:return real_wait(**{**kwargs,'timeout':80})
                         except BrowserTimeout:
                             self.clock[0]=15 if self.widget else 29;raise
-                    try:return real_wait(**{**kwargs,'timeout':80})
+                    try:return real_wait(**{**kwargs,'timeout':min(kwargs['timeout'],2000) if reloaded else 80})
                     except BrowserTimeout:
                         self.clock[0]=40;raise
                 return SimpleNamespace(wait_for=wait)
@@ -74,6 +77,7 @@ def replay(browser,pw,state,org,*,wrong_id=False,answered_dependency=False,secon
     if widget:
         boot=origin+'/api/webContent/plugins/out-of-the-box-widgets/files/558.js'
         shell='<p>'+html.escape(name)+'</p><p>Registration ID: '+identifier+'</p>'
+        if state=='CA':shell='<p>Public registry</p>'
         if blocked:shell+='<p>Verify you are human</p>'
     def route(r):
         requests.append(r.request.url)
@@ -83,8 +87,11 @@ def replay(browser,pw,state,org,*,wrong_id=False,answered_dependency=False,secon
                  if len(documents)==1 or stays_pending else loaded)
             if widget and (len(documents)==1 or stays_pending):
                 raw=f'<html><head><script>addEventListener("load",()=>{{let s=document.createElement("script");s.src={json.dumps(boot)};document.head.append(s)}})</script></head><body>{shell}</body></html>'
+                if state=='CA':
+                    tabs=origin+'/api/webContent/plugins/tabs/files/remoteEntry.js'
+                    raw=raw.replace('document.head.append(s)',f'document.head.append(s);let t=document.createElement("script");t.src={json.dumps(tabs)};document.head.append(t)')
             r.fulfill(status=200,content_type='text/html; charset=utf-8',body=raw)
-        elif r.request.url==boot:
+        elif r.request.url==boot or (state=='CA' and widget and r.request.url==origin+'/api/webContent/plugins/tabs/files/remoteEntry.js'):
             if answered_dependency:r.fulfill(status=200,content_type='application/json',body='{}')
             else:route.pending.append(r)
             # Otherwise leave this one modeled bootstrap response pending.
