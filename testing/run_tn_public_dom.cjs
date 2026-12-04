@@ -75,7 +75,7 @@ function fixture({rows=[local,national],activity=true,ready=true,responseDelay=1
   for(let n=0;!done&&n<1000;n++){for(let i=0;i<20;i++)await Promise.resolve();if(done)break;const next=[...events].sort((a,b)=>a[1].at-b[1].at)[0];assert.ok(next);events.delete(next[0]);clock=next[1].at;next[1].fn();}
   assert.ok(done);assert.equal(observers.size,0);assert.equal(errorListeners.size,0);assert.equal(messageListeners.size,0);if(error)throw error;return value;
  }
- return {api:context.testTN,drive,h4s,dialog,grid,table,opened,get clicks(){return detailClicks;},get time(){return clock;},
+ return {api:context.testTN,drive,inputs,h4s,dialog,grid,table,opened,get clicks(){return detailClicks;},get time(){return clock;},
   search:()=>drive(context.testTN.tnSearch({state:'TN',operation:'search',name:queryName},clock+45000)),
   observedSearch:()=>drive(context.testTN.tnSearch({state:'TN',operation:'search',name:queryName},clock+45000,
     {command:'submitted',name:queryName,deadline:clock+60000})),
@@ -299,4 +299,22 @@ if(process.env.CC_TN_ROSTER)test('late quiet detail completes once within its ow
    assert.equal(f.clicks,1);assert.ok(f.time-start<=43000);
   }
  }
+});
+
+test('CO recovery uses only the official number field and rejects changed, empty or ambiguous results',
+ {skip:!process.env.CC_TEST_TRIAL_DIR},async()=>{
+  const orgs=process.env.CC_TN_ROSTER?JSON.parse(fs.readFileSync(process.env.CC_TN_ROSTER,'utf8')):[{name:"Children's Hunger Fund"}];
+  for(const [i,org] of orgs.entries()){
+    const id='CO'+(100000+i),row=[...national];row[3]=id;row[4]=org.name;
+    const lookup={state:'TN',operation:'search',identifier:id};
+    for(const rows of [[row],[],[row,local],[local]]){
+      const f=fixture({rows,detailId:id,targetId:id,detailName:org.name});
+      const search=f.drive(f.api.tnSearch(lookup,f.time+45000));
+      if(rows.length===1&&rows[0]===row){
+        assert.equal((await search).rows[0].identifier,id);
+        assert.equal(f.inputs.Name.value,'');assert.equal(f.inputs.Filenumber.value,id);
+        const detail=await f.detail();assert.equal(detail.fields['CO Number'],id);assert.equal(detail.fields.Name,org.name);
+      }else await assert.rejects(search,/REGISTRY_TN_DETAIL_CHANGED/);
+    }
+  }
 });

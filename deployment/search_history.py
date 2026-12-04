@@ -261,6 +261,8 @@ def stamp(value):
     return datetime.fromtimestamp(value,ZoneInfo('America/New_York')).strftime('%Y-%m-%d %I:%M:%S %p %Z') if value is not None else 'Not recorded'
 
 def query_label(q,receipt=None):
+    if q.get('state')=='TN' and q.get('operation')=='search' and q.get('identifier'):
+        return 'CO number: '+q['identifier']
     if q.get('operation')=='detail' or 'identifier' in q or q.get('orgID'):return 'Selected detail: '+(q.get('identifier') or q.get('orgID') or q.get('url',''))
     if q.get('ein'):return 'EIN: '+q['ein']+(' | Name: '+(q.get('name') or q.get('orgName')) if q.get('name') or q.get('orgName') else '')+(' | '+q['filter_label'] if q.get('filter_label') else '')
     name=q.get('orgName') or q.get('name','')

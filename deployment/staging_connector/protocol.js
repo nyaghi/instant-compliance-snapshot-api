@@ -42,6 +42,8 @@
     if (["AL", "NC", "NV", "TN"].includes(value?.state)) {
       const keys = Object.keys(value).sort().join(",");
       if (value.operation === "search") {
+        if (TRIAL_ORIGIN && value.state === "TN" && keys === "identifier,operation,state")
+          return typeof value.identifier === "string" && /^CO[0-9]+$/.test(value.identifier);
         const ordinary = keys === "name,operation,state";
         const ncMode = !!TRIAL_ORIGIN && value.state === "NC"
           && keys === "name,operation,search_mode,state"

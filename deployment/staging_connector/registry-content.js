@@ -1222,7 +1222,7 @@
       throw new Error('REGISTRY_TN_PAGINATION_INCOMPLETE');
     return {grid,rows,values,total:Number(count[3]),page:Number(current),first:Number(count[1]),last:Number(count[2])};
   }
-  async function tnChanged(action, deadline, previous=null, submittedName=null) {
+  async function tnChanged(action, deadline, previous=null, submittedName=null, submittedNumber='') {
     // Completion requires the observed loading cycle to finish and tnPage
     // to validate every column, row and pager count. An additional page timer
     // can be suspended while hidden and discard that completed grid later.
@@ -1247,9 +1247,7 @@
       Math.max(1,Math.min(35000,deadline-Date.now())),{action,relevant:gridChanged})); } catch (error) {
       if(error.message!=='REGISTRY_RESPONSE_INCOMPLETE')throw error;
       if(submittedName!==null && loadingSeen && loading() && Date.now()<deadline){
-        const sameForm=()=>document.querySelector('input[id^="Name_"]')?.value===submittedName
-          && document.querySelector('input[id^="Filenumber_"]')?.value===''
-          && document.querySelector('input[id^="City_"]')?.value==='';
+        const sameForm=()=>tnSearchFieldsMatch(submittedName,submittedNumber);
         if(sameForm()){
           try {
             return await wait(()=>sameForm()?completePage():null,deadline-Date.now(),{relevant:gridChanged});
@@ -1277,16 +1275,23 @@
     }
   }
   let tnPendingGrid=null;
+  function tnSearchFieldsMatch(name,number='') {
+    return document.querySelector('input[id^="Name_"]')?.value===name
+      && document.querySelector('input[id^="Filenumber_"]')?.value===number
+      && document.querySelector('input[id^="City_"]')?.value==='';
+  }
+
   function tnGridLoadingFor(command) {
     return !!tnPendingGrid && tnPendingGrid.command===command &&
-      document.querySelector('input[id^="Name_"]')?.value===tnPendingGrid.name &&
-      document.querySelector('input[id^="Filenumber_"]')?.value==='' &&
-      document.querySelector('input[id^="City_"]')?.value==='' &&
+      tnSearchFieldsMatch(tnPendingGrid.name,tnPendingGrid.number) &&
       [...document.querySelectorAll('[id^="SearchResults_"] .k-loading-mask')].some(visible);
   }
   async function tnSearch(query,deadline,pendingGrid=null) {
-    if (query?.state!=='TN'||query.operation!=='search'||typeof query.name!=='string'||!query.name.trim()||query.name.length>500
-        ||Object.keys(query).sort().join(',')!=='name,operation,state') throw new Error('REGISTRY_COMMAND_INVALID');
+    const keys=Object.keys(query||{}).sort().join(',');
+    const byNumber=keys==='identifier,operation,state' && typeof query.identifier==='string' && /^CO[0-9]+$/.test(query.identifier);
+    const byName=keys==='name,operation,state' && typeof query.name==='string' && query.name.trim() && query.name.length<=500;
+    if(query?.state!=='TN'||query.operation!=='search'||!(byNumber||byName)) throw new Error('REGISTRY_COMMAND_INVALID');
+    const name=byNumber?'':query.name, number=byNumber?query.identifier:'';
     await wfcAwait("content:tnSearch:981:4",()=>(tnCloseDetail(deadline)));
     const button=()=>[...document.querySelectorAll('button[id^="Search_"]')].find(el=>visible(el)&&!el.disabled&&text(el)==='Search');
     let search;
@@ -1294,8 +1299,8 @@
     catch { throw new Error('NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING'); }
     // Normal page readiness only: never click verification or read its token.
     if(Date.now()>=deadline)throw new Error('NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING');
-    set(document.querySelector('input[id^="Name_"]'),query.name);
-    set(document.querySelector('input[id^="Filenumber_"]'),'');
+    set(document.querySelector('input[id^="Name_"]'),name);
+    set(document.querySelector('input[id^="Filenumber_"]'),number);
     set(document.querySelector('input[id^="City_"]'),'');
     tnObserved.clear();
     tnAbsentDetailProof=null;
@@ -1304,10 +1309,12 @@
       page=await wfcAwait("content:tnSearch:991:13",()=>tnChanged(()=>{
         search.click();
         if(pendingGrid)tnPendingGrid=pendingGrid;
-      },pendingGrid?.deadline??deadline,null,query.name));
+      },pendingGrid?.deadline??deadline,null,name,number));
     } finally {
       if(tnPendingGrid===pendingGrid)tnPendingGrid=null;
     }
+    if(byNumber && (!tnSearchFieldsMatch(name,number) || page.total!==1 || page.values.length!==1
+        || page.values[0].identifier!==number))throw new Error('REGISTRY_TN_DETAIL_CHANGED');
     const total=page.total;
     // Only an already submitted, complete single page can finish late.
     // Never start pagination or another search with this additional time.
@@ -1341,7 +1348,7 @@
       for(let i=0;i<page.values.length;i++) {
         const row=page.values[i];
         if(tnObserved.has(row.identifier))throw new Error('REGISTRY_TN_PAGINATION_INCOMPLETE');
-        tnObserved.set(row.identifier,{...row,page:expected,search_name:query.name,signature:JSON.stringify(row)});rows.push(row);
+        tnObserved.set(row.identifier,{...row,page:expected,search_name:name,search_number:number,signature:JSON.stringify(row)});rows.push(row);
       }
       if(rows.length===total)return {query,state:'TN',complete:true,verification_pending:false,total,rows};
       const next=page.grid.querySelector('button[aria-label="Go to the next page"]');
@@ -1471,9 +1478,7 @@
           if(Date.now()>=detailEnd || !request.ready || request.started || detailStarted || loading()
               || visible(document.querySelector('#KendoWindowLevel1')))return;
           try {
-            if(document.querySelector('input[id^="Name_"]')?.value!==selected.search_name
-                || document.querySelector('input[id^="Filenumber_"]')?.value!==''
-                || document.querySelector('input[id^="City_"]')?.value!=='')return;
+            if(!tnSearchFieldsMatch(selected.search_name,selected.search_number||''))return;
             const fresh=tnPage();
             const matches=fresh.values.map((row,index)=>({row,index}))
               .filter(({row})=>row.identifier===selected.identifier);
@@ -1497,9 +1502,7 @@
           && ((request.headers===200 && loading()) || awaitingHeaders)) {
         try {
           const sameRecord=()=>tnObserved.get(selected.identifier)===selected
-            && document.querySelector('input[id^="Name_"]')?.value===selected.search_name
-            && !document.querySelector('input[id^="Filenumber_"]')?.value
-            && !document.querySelector('input[id^="City_"]')?.value;
+            && tnSearchFieldsMatch(selected.search_name,selected.search_number||'');
           fields=await wait(()=>{
             if(!sameRecord())return null;
             const value=readDetail();
@@ -1510,7 +1513,7 @@
       if(!fields) {
         if(error.message==='REGISTRY_TN_DETAIL_TRANSFER_FAILED'&&allowRecovery&&!retryUsed
             &&detailEnd-Date.now()>=1500&&!loading()&&tnObserved.get(selected.identifier)===selected
-            &&document.querySelector('input[id^="Name_"]')?.value===selected.search_name){
+            &&tnSearchFieldsMatch(selected.search_name,selected.search_number||'')){
           request.stop();window.removeEventListener?.('error',publicError);clearTimeout(retryTimer);
           tnTrace('transfer-retry',started);
           return tnDetail(query,detailEnd,quietDetail,false);
@@ -2431,7 +2434,7 @@
       tnLastDiagnostics=[];
       const pendingGrid=m.query?.operation==='search' && typeof m.gridCommand==='string' && m.gridCommand
         && Number.isFinite(m.gridDeadline) && m.gridDeadline>deadline
-        ?{name:m.query.name,command:m.gridCommand,deadline:Math.min(m.gridDeadline,deadline+15000)}:null;
+        ?{name:m.query.name||'',number:m.query.identifier||'',command:m.gridCommand,deadline:Math.min(m.gridDeadline,deadline+15000)}:null;
       const evidence=m.query?.operation==='search'?await wfcAwait("content:handle:1902:51",()=>(tnSearch(m.query,deadline,pendingGrid))):await wfcAwait("content:handle:1902:84",()=>(tnDetail(m.query,deadline,m.quietDetail===true)));
       return {ok:true,evidence,tn_diagnostics:tnLastDiagnostics};
     }

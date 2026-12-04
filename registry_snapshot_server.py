@@ -8873,7 +8873,13 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                 continue
             if state == "TN" and tn_deferred_detail and row["identifier"] == tn_deferred_detail["identifier"]:
                 if name == tn_deferred_detail["search"]:
-                    continue
+                    if not tn_deferred_detail.get("by_co"):
+                        continue
+                    lookup = {"state": "TN", "operation": "search", "identifier": row["identifier"]}
+                    recovered = final_four_search_evidence(collect(lookup), "TN", lookup)
+                    if len(recovered) != 1 or recovered[0]["identifier"] != row["identifier"]:
+                        raise ValueError("Tennessee CO number search did not confirm the selected record")
+                    row = recovered[0]
                 if any(row.get(k) != tn_deferred_detail[k] for k in ("name", "city", "region", "raw_status")):
                     raise ValueError("Tennessee recovery row changed")
             if (state == "NV" and row.get("entity_type") == "Name Reservation"
@@ -10516,7 +10522,7 @@ def tn_primary_search_settled(primary, record, term, remaining):
 def tn_defer_unanswered_detail(record, payload, now):
     """Reacquire a single exact CO record once, using a different literal for the same full name."""
     if (record.get("state") != "TN" or record.get("mode") != "standard"
-            or record.get("recovery_protocol") != "tn-reviewed-detail-v1" or record.get("tn_deferred_detail")
+            or record.get("recovery_protocol") not in {"tn-reviewed-detail-v1", "tn-co-detail-v1"} or record.get("tn_deferred_detail")
             or payload.get("reason") != "NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING"):
         return False
     pending = record.get("pending") or {}
@@ -10555,11 +10561,15 @@ def tn_defer_unanswered_detail(record, payload, now):
     followup = next((alias for alias in options if complete_name_identity_key(alias) == primary
                      and alias.casefold() in row["name"].casefold()
                      and not any(term in alias.casefold() for term in searched)), None)
-    if not followup:
+    by_co = record["recovery_protocol"] == "tn-co-detail-v1" and not followup
+    if not (followup or by_co):
         return False
     record["tn_deferred_detail"] = {k: row[k] for k in ("name","identifier","raw_status","city","region")}
     record["tn_deferred_detail"]["search"] = previous["name"]
-    record["tn_deferred_detail"]["recovery_name"] = followup
+    if by_co:
+        record["tn_deferred_detail"]["by_co"] = True
+    else:
+        record["tn_deferred_detail"]["recovery_name"] = followup
     record["pending"] = None
     record["expires"] = stop
     return True
@@ -10845,8 +10855,8 @@ def final_four_connector_request(payload, origin):
                 record["identity_retry_review"] = prior
             except (ValueError, KeyError, TypeError):
                 return 400, {"error": "This identity retry changed or expired. Rerun the state check."}
-        if state == "TN" and mode == "standard" and payload.get("recovery_protocol") == "tn-reviewed-detail-v1":
-            record["recovery_protocol"] = "tn-reviewed-detail-v1"
+        if state == "TN" and mode == "standard" and payload.get("recovery_protocol") in ("tn-reviewed-detail-v1", "tn-co-detail-v1"):
+            record["recovery_protocol"] = payload["recovery_protocol"]
         if payload.get("recovery_protocol") == "nc-fresh-search-v1":
             record["recovery_protocol"] = "nc-fresh-search-v1"
         elif (state == 'AL' and mode == 'standard'
@@ -11037,7 +11047,10 @@ def final_four_connector_request(payload, origin):
             query = response["query"]
             term = query.get("name", "").casefold()
             target = record["tn_deferred_detail"]
-            if (query.get("operation") != "search" or not term or term not in target["name"].casefold()
+            if target.get("by_co"):
+                if query != {"state": "TN", "operation": "search", "identifier": target["identifier"]}:
+                    return 200, {"phase": "complete", "result": final_four_connector_failure(record, reason)}
+            elif (query.get("operation") != "search" or not term or term not in target["name"].casefold()
                     or complete_name_identity_key(term) != complete_name_identity_key(target["name"])
                     or term != target["recovery_name"].casefold()
                     or any(item["query"].get("name", "").casefold() == term for item in record["completed"])):

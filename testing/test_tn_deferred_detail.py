@@ -95,3 +95,33 @@ class TennesseeDeferredDetail(unittest.TestCase):
         for alias in ("Matthew 25 Ministries Foundation", "M25M", "Matthew-25 Ministries"):
             self.assertFalse(app.tn_primary_search_settled(primary, record, primary, [alias]))
         self.assertFalse(app.tn_primary_search_settled(primary, dict(record, expiration=None), primary, []))
+
+
+    def test_exact_co_recovery_needs_no_alternate_and_binds_both_records(self):
+        name = "Children's Hunger Fund"
+        card = dict(self.card, name=name, identifier="CO15327", city="SYLMAR", region="CA", raw_status="Active")
+        with patch.object(app, "licensed_charity_names", return_value=([name], [])):
+            code, first = self.fixture.request(dict(action="start", state="TN", organization_name=name,
+                ein="95-4335462", alternate_names=[], mode="standard", recovery_protocol="tn-co-detail-v1"))
+            self.assertEqual(code, 200)
+            detail = self.grid(first, [card])
+            again = self.fail(detail)
+            self.assertEqual(again["query"], {"state":"TN", "operation":"search", "identifier":"CO15327"})
+            self.assertEqual(again["recovery"]["attempt"], 1)
+            self.assertLessEqual(again["lookup_remaining_ms"], 120000)
+            for cards in ([], [dict(card, identifier="CO123")], [dict(card, city="OTHER")],
+                          [dict(card, name="Another Charity")], [dict(card,raw_status="Expired")],
+                          [card,dict(card,identifier="CO123")]):
+                with self.subTest(cards=cards):
+                    self.assertFalse(self.grid(again, cards)["result"]["success"])
+            selected = self.grid(again, [card])
+            self.assertEqual(selected["query"], detail["query"])
+            self.assertFalse(self.fail(selected)["result"]["success"])
+            fields={"Name":name, "CO Number":"CO15327", "Status":"Active", "Registration Date":"07/16/2010",
+                    "Expiration Date":"09/30/2027","Address":"13931 BALBOA BLVD. SYLMAR CA 91342",
+                    "financial_count":1,"financial_periods":["06/30/2025"]}
+            for query in (detail,selected):
+                code, final=self.fixture.advance(query,dict(query=query["query"],complete=True,fields=fields))
+                self.assertEqual(code,200)
+                self.assertEqual(final["result"]["matched_registry_identifier"],"CO15327")
+                self.assertEqual(final["result"]["status"],"Current")

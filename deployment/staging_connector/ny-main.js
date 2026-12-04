@@ -29,6 +29,8 @@ const CCNYProtocol = /* Public search evidence only. No cookies, credentials, or
     if (["AL", "NC", "NV", "TN"].includes(value?.state)) {
       const keys = Object.keys(value).sort().join(",");
       if (value.operation === "search") {
+        if (TRIAL_ORIGIN && value.state === "TN" && keys === "identifier,operation,state")
+          return typeof value.identifier === "string" && /^CO[0-9]+$/.test(value.identifier);
         const ordinary = keys === "name,operation,state";
         const narrowed = !!TRIAL_ORIGIN && value.state === "NV" && keys === "exact_above,name,operation,state" && value.exact_above === 20;
         const verification = !!TRIAL_ORIGIN && value.state === "AL" && keys === "name,operation,state,verification"
