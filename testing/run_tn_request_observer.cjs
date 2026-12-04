@@ -3,7 +3,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const root=process.env.CC_TEST_TRIAL_DIR||path.join(__dirname,'../browser-connector');
 const source=fs.readFileSync(path.join(root,'registry-tn-main.js'),'utf8');
 const origin='https://tncab.tnsos.gov',channel='cc-final-four-tn-phase-v1',id='12345678-1234-1234-1234-123456789abc';
-function fixture({duplicates=false,missing=false,offsite=false,subframe=false,retryHeader=null}={}){
+function fixture({duplicates=false,missing=false,offsite=false,subframe=false,retryHeader=null,name='EXAMPLE CLINIC, INC.'}={}){
  let now=1000;const messages=[],listeners=[],calls=[],headerReads=[];
  class XHR{
   constructor(){this.events={};this.status=200;}
@@ -17,7 +17,7 @@ function fixture({duplicates=false,missing=false,offsite=false,subframe=false,re
  }
  const oldOpen=XHR.prototype.open,oldSend=XHR.prototype.send;
  const headers=['(command)','(summary-mobile)','Id','FileNumber','DisplayName'].map(key=>({getAttribute:k=>k==='data-colkey'?key:null}));
- const row={children:['Details','summary','39953','CO50375','EXAMPLE CLINIC, INC.'].map(innerText=>({innerText}))};
+ const row={children:['Details','summary','39953','CO50375',name].map(innerText=>({innerText}))};
  const table={querySelectorAll:s=>s==='thead th'?headers:s==='tbody > tr'?(missing?[]:duplicates?[row,row]:[row]):[]};
  const window={addEventListener:(type,fn)=>{if(type==='message')listeners.push(fn);},postMessage:(m,target)=>messages.push({m,target})};window.top=subframe?{}:window;
  const location={origin:offsite?'https://example.org':origin,pathname:'/portal/registered-charities-search',href:origin+'/portal/registered-charities-search'};
@@ -69,4 +69,22 @@ test('only HTTP429 reads the single public Retry-After header and emits a numeri
   assert.ok(!JSON.stringify(f.messages).includes('SECRET'));
  }
  const ok=fixture({retryHeader:'7'});ok.command();ok.request().finish(200);assert.equal(ok.headerReads.length,0);
+});
+
+test('quiet detail observes a bound completion through its requested 43-second window',()=>{
+ const names=process.env.CC_TN_ROSTER
+  ? JSON.parse(fs.readFileSync(process.env.CC_TN_ROSTER,'utf8')).map(r=>r.name)
+  : ["CHILDREN'S HUNGER FUND"];
+ for(const name of names){
+  for(const [quiet,budget,elapsed,expected] of [
+    [true,43000,38000,true],[true,34000,35000,false],
+    [true,60000,43001,false],[false,43000,35000,false]
+  ]){
+   const f=fixture({name});
+   f.command({quiet_detail:quiet,budget_ms:budget});
+   const xhr=f.request();f.advance(elapsed);xhr.finish(200);
+   assert.equal(f.messages.some(e=>e.m.phase==='finished'),expected);
+   assert.equal(f.calls.length,2);
+  }
+ }
 });

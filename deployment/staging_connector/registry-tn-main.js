@@ -77,7 +77,8 @@
     const id=observedId(m.identifier);
     if(!id){emit({id:m.id},'unavailable');return;}
     stop();
-    const budget=Math.min(33000,m.budget_ms);
+    // Keep observing the selected response for the interval tnDetail already waits.
+    const budget=Math.min(m.quiet_detail===true?43000:33000,m.budget_ms);
     active={id:m.id,recordId:id,expires:Date.now()+budget,xhr:null};
     if(m.quiet_detail===true) {
       try { active.restoreOpening=quietOpening(active); } catch { /* Preserve normal behavior if the widget changed. */ }
