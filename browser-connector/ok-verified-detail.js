@@ -11,10 +11,16 @@
       if (value?.matches('.entity-value')) fields[label.innerText.trim().replace(/:$/, '')] = value.innerText.trim();
     }
     if (fields['Filing Number'] !== selected[1] || !fields['Entity Name'] || !fields.Status) return null;
-    const grid = document.querySelector('[id$="_grdFilingList"]');
-    if (!grid || grid.querySelector('a[href*="Page$"], [aria-label*="Next page" i]')) return null;
+    const container = document.querySelector('[id$="_grdFilingList"]');
+    if (!container || container.querySelector('a[href*="Page$"], [aria-label*="Next page" i]')) return null;
+    const tables = container.matches('table') ? [container] : container.querySelectorAll('table');
+    if (tables.length !== 1) return null;
+    const grid = tables[0];
+    const headers = Array.from(grid.rows[0]?.cells || [], cell => cell.innerText.trim());
+    const expected = ['View PDF', 'Document Number', 'Filing Type', 'Filing Date', 'Page Count'];
+    if (headers.length !== expected.length || headers.some((header, i) => header !== expected[i])) return null;
     const rows = [];
-    for (const row of grid?.rows || []) {
+    for (const row of grid.rows) {
       if (row.querySelector('th')) continue;
       const cells = Array.from(row.cells, cell => cell.innerText.trim());
       if (cells.length !== 5 || !/^\d+$/.test(cells[1])) return null;

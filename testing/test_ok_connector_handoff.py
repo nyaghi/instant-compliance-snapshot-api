@@ -46,7 +46,18 @@ class VerifiedTabHandoff(unittest.TestCase):
                 self.assertIn("result",response,response)
                 self.assertEqual(response["result"]["rows"][0]["document"],"58523820002")
                 self.assertGreater(len(response["result"]["image"]),500)
+                wrapped = source.replace('<table id="test_grdFilingList">', '<div id="test_grdFilingList"><table>').replace('</table>', '</table></div>')
+                source_tab.set_content(wrapped)
+                response = request("Northeast Hospital Corporation")
+                self.assertIn("result", response, response)
+                self.assertEqual(response["result"]["rows"][0]["document"], "58523820002")
+                self.assertGreater(len(response["result"]["image"]), 500)
                 self.assertIn("error",request("Different Hospital"))
+                for invalid in (wrapped.replace('</table>', '</table><table></table>'),
+                                wrapped.replace('Filing Date', 'Effective Date'),
+                                wrapped.replace('</table>', '</table><a aria-label="Next page">Next</a>')):
+                    source_tab.set_content(invalid)
+                    self.assertIn("error", request("Northeast Hospital Corporation"))
                 source_tab.set_content("<p>Security Verification</p>")
                 self.assertIn("error",request("Northeast Hospital Corporation"))
             finally:
