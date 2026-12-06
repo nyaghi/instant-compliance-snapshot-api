@@ -16655,6 +16655,11 @@ def copy_external_result(org, state: str, external_result):
         result.identity_anchor = "EIN"
     # Preserve the master-created Oklahoma suffix review through the external
     # result adapter; otherwise its signed candidate and original PDF disappear.
+    if state_upper == "OK" and getattr(external_result, "reason_code", "") == "OK_SEARCH_VERIFICATION_PENDING":
+        result.status, result.success = "Unable to Confirm", False
+        result.matched_registry_name = result.matched_registry_identifier = ""
+        result.status_reason = result.reason_code = external_result.reason_code
+        return result
     review = getattr(external_result, "_cc_identity_review", None)
     if ((state_upper == "OK" and getattr(external_result, "reason_code", "") == "OK_FOUNDATION_SUFFIX_IDENTITY_REVIEW"
              or state_upper == 'WA' and getattr(external_result,'reason_code','')=='WA_CORROBORATED_EIN_CONFLICT_REVIEW')
@@ -21380,8 +21385,8 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                  and row["business_evidence"]["identifier"] not in excluded_credentials]
         # A single matched historical card cannot displace a current result.
         # Retain the official label and credential on the existing negative.
-        if (completed_negative is not None and len(exact) == 1
-                and exact[0]["business_evidence"]["status"].casefold() == "not operating in fl"):
+        if (len(exact) == 1 and exact[0]["business_evidence"]["status"].casefold()
+                in {"not operating in fl", "not soliciting"}):
             candidate = select_fl_candidate(exact)
             if candidate is not None:
                 evidence = exact[0]["business_evidence"]
@@ -21392,7 +21397,7 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                         f'for {evidence["name"]} says "{evidence["status"]}" '
                         f'and shows expiration {format_date(expiration)}.'
                     )
-                    if note not in completed_negative.source_note:
+                    if completed_negative is not None and note not in completed_negative.source_note:
                         completed_negative.source_note += note
                     progress['historical_business_note'] = note
         # Multiple exact credentials remain on the existing browser path.
@@ -21674,6 +21679,10 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                     confirmed = confirmed_business_result(rows, completed_negative=best_result)
                     if confirmed is not None:
                         return confirmed
+            note = progress.get('historical_business_note')
+            if (note and best_result.success and best_result.status == checker.STATUS_NOT_REGISTERED
+                    and note not in best_result.source_note):
+                best_result.source_note += note
             if rejected_eins and best_result.success and best_result.status == checker.STATUS_NOT_REGISTERED:
                 best_result.source_note += " Candidates verified under a different EIN were excluded."
                 best_result.rejected_candidates = [{"name": name, "identifier": identifier, **proof}
@@ -33623,6 +33632,9 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
                 f"charities in compliance with annual reporting requirements. Based on the submitted prior report, "
                 f"CharityClarity infers that this extension applies and uses {format_date(due)}. "
                 f"{comment_date_conclusion(due, status)} Extension eligibility is inferred, not separately confirmed by the state.")
+    if state == "OK" and getattr(result, "reason_code", "") == "OK_SEARCH_VERIFICATION_PENDING":
+        return note
+
     if state == "NY" and reason == "NY_STATUS_FROM_LATEST_FYE_NEXT_CYCLE" and status in {"Current", "Upcoming Filing", "Delinquent"}:
         evidence = getattr(result, "ny_filing_evidence", {})
         due = parsed_result_date(getattr(result, "computed_due_date", ""))
@@ -33675,6 +33687,11 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
             return ('California explicitly lists this selected charitable-organization record as Not Registered, '
                     'without a registration number or filing dates. Corporate entity standing is retained as context; '
                     'it does not override the charity-registration status.')
+        if state == "FL" and " The matched historical FDACS Business Lookup card " in note:
+            history = note.split(" The matched historical FDACS Business Lookup card ", 1)[1]
+            history = history.split(" The new and legacy Florida", 1)[0].strip()
+            return ("The completed Florida searches found no current qualifying registration. "
+                    "The matched historical FDACS Business Lookup card " + history)
         if state == "NM" and re.search(r"detail shell|did not expose a charity name|no .*charity registration name", combined, re.I):
             return "The state search returned a page for the EIN, but it did not identify a charitable registration for this organization. CharityClarity classifies the result as Not Registered because no qualifying charity record was confirmed."
         if re.search(r"first rejected|rejected .*candidate|none safely matched|no safely matching|no safe confirmed|no safe matching", combined, re.I):
@@ -36251,7 +36268,8 @@ def search_ok_with_variants(page, org, module):
                     "A bounded Oklahoma retry replaced an initial Ok-button interaction failure.",
                 ]).strip()
                 result = retry_result
-        if public_status(result) == "Site Not Reachable":
+        if (public_status(result) == "Site Not Reachable"
+                or getattr(result, "reason_code", "") == "OK_SEARCH_VERIFICATION_PENDING"):
             return result
         if (getattr(result, "reason_code", "") == "OK_FOUNDATION_SUFFIX_IDENTITY_REVIEW"
                 and getattr(result, "status", "") == "Needs Review"
@@ -37184,26 +37202,43 @@ def search_ok_precise(page, org, module):
 
         from deployment.validated_search_history import begin_query, finish_ok
         _cc_history = begin_query('OK',search_name,OK_SEARCH_URL)
-        clicked = False
-        for candidate in [
-            page.locator("#ctl00_DefaultContent_CharityNameSearch1_SearchNameButton").first,
-            page.get_by_role("button", name=re.compile(r"^Search$", re.I)),
-            page.locator('input[type="submit"][value="Search"]').first,
-        ]:
-            try:
-                workflow_call('source.step:search_ok_precise:click:31085',candidate.click,locals(), timeout=ok_action_timeout(org, 5000))
-                clicked = True
-                break
-            except Exception:
-                continue
-        if not clicked:
-            result.error = "Could not click the Oklahoma Search button."
-            return ok_attach_foundation_review(result, org, page)
+        from deployment.ok_source import SearchSubmission
+        submission = SearchSubmission(page)
+        page.on("request", submission.observe)
+        try:
+            clicked = False
+            for candidate in [
+                page.locator("#ctl00_DefaultContent_CharityNameSearch1_SearchNameButton").first,
+                page.get_by_role("button", name=re.compile(r"^Search$", re.I)),
+                page.locator('input[type="submit"][value="Search"]').first,
+            ]:
+                try:
+                    workflow_call('source.step:search_ok_precise:click:31085',candidate.click,locals(), timeout=ok_action_timeout(org, 5000))
+                    clicked = True
+                    break
+                except Exception:
+                    continue
+            if not clicked:
+                result.error = "Could not click the Oklahoma Search button."
+                return ok_attach_foundation_review(result, org, page)
 
-        workflow_call('source.step:search_ok_precise:wait_for_function:31094',page.wait_for_function,locals(),
-            """() => Boolean(document.querySelector('#ctl00_DefaultContent_CharityNameSearch1_EntityGridView span[id$="_lblName"]'))
-                || /no records found|no matching|no result/i.test(document.body?.innerText || '')""",
-            timeout=ok_action_timeout(org, 12000))
+            workflow_call('source.step:search_ok_precise:wait_for_function:31094',page.wait_for_function,locals(),
+                """() => Boolean(document.querySelector('#ctl00_DefaultContent_CharityNameSearch1_EntityGridView span[id$="_lblName"]'))
+                    || /no records found|no matching|no result/i.test(document.body?.innerText || '')""",
+                timeout=ok_action_timeout(org, 12000))
+        except checker.PlaywrightTimeoutError:
+            if not submission.verification_without_search or page.url != OK_SEARCH_URL:
+                raise
+            result.status = "Unable to Confirm"
+            result.success = False
+            result.reason_code = "OK_SEARCH_VERIFICATION_PENDING"
+            result.raw_status_text = "Oklahoma search form remained in verification"
+            result.source_note = ("Oklahoma's search form was still in browser verification. "
+                                  f"No results were received for {search_name}. Open the official Oklahoma charity "
+                                  "search, complete verification if prompted, and search this name.")
+            return result
+        finally:
+            page.remove_listener("request", submission.observe)
 
         text = workflow_call('source.step:search_ok_precise:body_text:31099',module.body_text,locals(), page, timeout=ok_action_timeout(org, 4000))
         if re.search(r"no records found|no matching|no result", text, re.I):
@@ -42156,6 +42191,12 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
                 fl_final_recovery = True
                 continue
         if fl_final_recovery:
+            if (result.get("success") is False and result.get("reason_code") == "FL_INCOMPLETE_SEARCH"
+                    and not result.get("matched_registry_identifier") and not result.get("confirmation_required")):
+                result["comments"] = ("Florida's legacy registry returned an application error on the first attempt. "
+                                      "The retry did not finish before the deadline. Retry Florida to confirm registration.")
+                result["fl_retry_after_application_error"] = True
+                result["source_note"] = result["comments"]
             return result
         if trial_identity():
             from deployment.source_availability import classify, apply as apply_source_availability

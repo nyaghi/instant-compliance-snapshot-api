@@ -115,7 +115,11 @@ class ReadinessTests(unittest.TestCase):
     def setUpClass(cls):
         tree=ast.parse(Path(cc.__file__).read_text(encoding='utf-8'))
         fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='search_ok_precise')
-        cls.predicate=next(n.args[0].value for n in ast.walk(fn) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='wait_for_function' and n.args and isinstance(n.args[0],ast.Constant))
+        cls.predicate = next(n.args[3].value for n in ast.walk(fn)
+                             if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+                             and n.func.id == "workflow_call" and len(n.args) >= 4
+                             and isinstance(n.args[1], ast.Attribute) and n.args[1].attr == "wait_for_function"
+                             and isinstance(n.args[3], ast.Constant))
         cls.playwright=cc.checker.sync_playwright().start();cls.browser=cls.playwright.chromium.launch(headless=True)
     @classmethod
     def tearDownClass(cls):cls.browser.close();cls.playwright.stop()

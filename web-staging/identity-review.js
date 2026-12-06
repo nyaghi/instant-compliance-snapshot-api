@@ -209,6 +209,7 @@
     }
   }
   function statusLabel(result) {
+    if (result.state === 'OK' && result.success === false && result.reason_code === 'OK_SEARCH_VERIFICATION_PENDING') return 'Browser verification required';
     if (ndVerificationRequired(result) || tnVerificationPending(result)) return 'Browser verification required';
     if (result.status === 'Closed / Withdrawn / Canceled') return 'Closed / Withdrawn / Canceled / Inactive';
     if (boundedSourceFailure(result)) return result.status;
