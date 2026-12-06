@@ -851,7 +851,25 @@ async function registryNmHttpFailure(job, deadline) {
     timer=setTimeout(()=>{cancelled=true;resolve(false);},Math.min(2500,Math.max(1,deadline-Date.now())));
   })]);}finally{clearTimeout(timer);}
 }
-async function registryReady(job, oldDocument = null, path = null, budgetMs = 45000, ncSubmittedQuery = null, nvRouteOnly = false, nvStartup = false) {
+async function retryNcOpeningForm(job,value,started,deadline) {
+  // A completed verification document can stay in place for the whole wait.
+  // Reopen the same public form once, before any search is submitted.
+  if(!job.ncOpeningRetried && value?.verification_pending === true
+      && value.nc_source_observation?.source_status === 403
+      && value.nc_source_observation?.document_state === 'complete'
+      && value.nc_source_observation?.route === 'search' && !value.ready
+      && Date.now()-started >= 20000 && deadline-Date.now() >= 5000) {
+    const tab=await chrome.tabs.get(job.tab);
+    if(!job.closed && job.tab===tab.id && owned.has(tab.id) && deadline-Date.now()>=5000 && tab.url===registryStart('NC')) {
+      job.ncOpeningRetried=true;
+      diagnostic('nc-search-form-retry',job,'same tab; query not submitted; original deadline');
+      await chrome.tabs.reload(tab.id);
+      return true;
+    }
+  }
+  return false;
+}
+async function registryReady(job, oldDocument = null, path = null, budgetMs = 45000, ncSubmittedQuery = null, nvRouteOnly = false, nvStartup = false, ncOpeningSearch = false) {
   if (nvRouteOnly && (job.registryState!=='NV' || oldDocument!==null
       || path!==new URL(registryStart('NV')).pathname)) throw registrySequenceError(job,null,'readiness-route-contract');
   const started = Date.now();
@@ -884,6 +902,10 @@ async function registryReady(job, oldDocument = null, path = null, budgetMs = 45
           job.ncSourceSignature=signature;job.ncSourceObservationCount=(job.ncSourceObservationCount||0)+1;
           diagnostic('nc-source-observation',job,JSON.stringify({ready:value.ready===true,...source}));
         }
+      }
+      if(ncOpeningSearch && await retryNcOpeningForm(job,value,started,deadline)) {
+        oldDocument=value.documentId || oldDocument;
+        continue;
       }
       if(P.TRIAL_ORIGIN && job.registryState==='NC' && !ncSubmittedQuery) {
         const observed={phase:'readiness',ready:value?.ready===true,
@@ -1216,7 +1238,7 @@ async function registryNavigate(job, url, budgetMs = 45000, freshNvRecovery = fa
     if(P.TRIAL_ORIGIN && job.registryState==='MS')
       diagnostic('ms-tab-created',job,`ms=${Date.now()-navigationStarted}`);
   }
-    const ready=await wfAwait(job,"registry-worker.js:registryNavigate:863:16:await",()=>(registryReady(job,previous,new URL(url).pathname,(freshNvRecovery||nvStartup||job.tnInitialTab===job.tab)?Math.max(1,deadline-Date.now()):budgetMs,null,false,nvStartup)));
+    const ready=await wfAwait(job,"registry-worker.js:registryNavigate:863:16:await",()=>(registryReady(job,previous,new URL(url).pathname,(freshNvRecovery||nvStartup||job.tnInitialTab===job.tab)?Math.max(1,deadline-Date.now()):budgetMs,null,false,nvStartup,Boolean(P.TRIAL_ORIGIN && job.registryState==='NC' && url===registryStart('NC')))));
     if(P.TRIAL_ORIGIN && job.registryState==='MS')
       diagnostic('ms-page-ready',job,`ms=${Date.now()-navigationStarted} tab=${job.tab}`);
     return wfReturn(job,"registry-worker.js:registryNavigate:866:4:return",(ready));

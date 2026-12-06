@@ -22,6 +22,19 @@
   // The public page loads more than one jQuery bundle; a prefilter attached
   // to one instance can miss later searches. Observe the native XHR used by
   // either instance; pass every request and response to the page unchanged.
+  const detailEvent='cc-ms-selected-detail-transport';
+  let detailPending=0;
+  document.addEventListener(detailEvent+'-probe',()=>{
+    document.dispatchEvent(new CustomEvent(detailEvent,{detail:detailPending ? 'pending' : 'idle'}));
+  });
+  function isFilingDetail(request) {
+    if(!request)return false;
+    try {
+      const url=new URL(request.url,location.href);
+      return url.origin===origin && url.pathname.toLowerCase()==='/online/portal/ch/page/charities-search/~/viewxsltfilebyname.aspx'
+          && url.searchParams.get('providerName')==='CH_EntityBasedFilingDetails' && Boolean(url.searchParams.get('FilingId'));
+    } catch {return false;}
+  }
   const open = XMLHttpRequest.prototype.open;
   const transmit = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open = function(method, url, ...args) {
@@ -30,6 +43,17 @@
   };
   XMLHttpRequest.prototype.send = function(data) {
     const request = requests.get(this);
+    if(isFilingDetail(request)) {
+      detailPending++;
+      document.dispatchEvent(new CustomEvent(detailEvent,{detail:'started'}));
+      const settled=()=>{
+        detailPending--;
+        document.dispatchEvent(new CustomEvent(detailEvent,{detail:'settled'}));
+      };
+      this.addEventListener('loadend',settled,{once:true});
+      try {return transmit.call(this,data);}
+      catch(error){this.removeEventListener('loadend',settled);settled();throw error;}
+    }
     const transaction = active;
     if (transaction && Date.now() <= transaction.expires && !transaction.xhr
         && searchRequest(request?.method, request?.url, data) === transaction.name) {

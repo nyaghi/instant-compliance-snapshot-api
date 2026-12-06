@@ -33631,6 +33631,11 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
                     f"{extension}{comment_date_conclusion(due, status)}{historical_note}")
 
     if status == "Site Not Reachable":
+        if state == "FL" and getattr(result, "reason_code", "") in {"FL_SOURCE_NOT_RESPONDING", "FL_INCOMPLETE_SEARCH"}:
+            if getattr(result, "fl_modern_empty_legacy_error", False):
+                return "Florida's new registry returned no matches for the searches completed. Its legacy registry returned an application error. Retry Florida to finish the check."
+            if "The new Florida portal was checked." in note:
+                return "Aurora checked Florida's new registry. The legacy registry did not return a usable result before the deadline. Retry Florida to confirm the registration."
         if state == "CT" and getattr(result, "reason_code", "") == "CT_SEARCH_FORM_UNAVAILABLE":
             return note
         if state == "OK" and "certificate" in combined.lower() and matched:
@@ -42112,7 +42117,7 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
             if time.monotonic()+1 >= STOP.get():break
         if state == 'WI' and result is not None and time.perf_counter() >= wi_progress.get('deadline', float('inf')):
             break
-        if state == 'FL' and result is not None and time.monotonic()+1 >= fl_shared_lookup_deadline(organization_name, ein):
+        if state == 'FL' and result is not None and time.monotonic()+3 >= fl_shared_lookup_deadline(organization_name, ein):
             break
         result = (run_state_lookup(organization_name, ein, state, mi_progress=mi_progress)
                   if state == "MI" else run_me_lookup_with_lane(organization_name, ein, me_progress)

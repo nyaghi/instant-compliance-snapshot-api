@@ -472,7 +472,7 @@ def ca_registration_core(text):
  parts=re.findall(r'\bEntity Related\b[\s\S]*?\bCHARITABLE ORGANIZATION DETAILS\b',text)
  return parts[0] if len(parts)==1 else None
 
-def ca_registration_without_expiration(text, name, number):
+def ca_registration_without_expiration(text, name, number, *, revoked=False):
  """Recognize the dated registry's alternate public layout on the selected record."""
  core=ca_registration_core(text)
  if not core or 'Current Expiration Date' in core:
@@ -486,7 +486,7 @@ def ca_registration_without_expiration(text, name, number):
  return (bool(re.fullmatch(re.escape(name)+r'\s+-\s+\d+',entity,re.I))
          and value('Registration Number')==number
          and value('Registration Type')=='Charitable Organization'
-         and value('Registration Status')=='Registered'
+         and value('Registration Status')==('Revoked' if revoked else 'Registered')
          and re.fullmatch(r'\d{2}/\d{2}/\d{4}',value('Initial Registration Date')) is not None
          and 'Reporting Status' in lines and 'Current Registration Year' in lines
          and 'Compliance Status' in lines)
@@ -743,7 +743,8 @@ def capture_selected_ca_source(master,result,run,deadline):
     for label in ['Registration Number','Registration Type','Registration Status','Initial Registration Date','Current Expiration Date']:
      if label=='Current Expiration Date' and not proof and not page.get_by_text(label,exact=True).count():
       rendered=page.inner_text('body',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
-      if ca_registration_without_expiration(rendered,result['matched_registry_name'],identifier):
+      if ca_registration_without_expiration(rendered,result['matched_registry_name'],identifier,
+                                            revoked=result.get('status')=='Revoked' and result.get('reason_code')=='STATUS_RAW_REVOKED'):
        fact['expiration_field_omitted']=True
        continue
      fact['waiting_for_label']=label
@@ -798,6 +799,9 @@ def capture_selected_ca_source(master,result,run,deadline):
     fact['selected_fields_ready_ms']=round((time.perf_counter()-begin)*1000,2)
     text=workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:271:9:inner_text',page.inner_text,locals(), 'body',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     core=source_core(text)
+    if fact.get('expiration_field_omitted') and not ca_registration_without_expiration(
+        text,result['matched_registry_name'],identifier,revoked=result.get('status')=='Revoked' and result.get('reason_code')=='STATUS_RAW_REVOKED'):
+     fact['outcome']='selected_registration_changed';return
     # Validate source labels and selected values, not merely a sidebar/list hit.
     if (not core or not proof and not re.search(r'Registration Number\s+'+re.escape(identifier)+r'(?!\d)',core)
         or norm(result['matched_registry_name']) not in norm(text)

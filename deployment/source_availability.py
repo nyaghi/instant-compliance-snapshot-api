@@ -126,6 +126,10 @@ def apply(data):
         data['comments'] = ("Florida's new registry returned no matches for the names searched. "
                             "The legacy registry returned an application error. Retry Florida to finish the check.")
         return data
+    if (data.get('state') == 'FL' and data.get('reason_code') in {'FL_SOURCE_NOT_RESPONDING', 'FL_INCOMPLETE_SEARCH'}
+            and 'The new Florida portal was checked.' in (data.get('source_note') or '')):
+        data['comments'] = "Aurora checked Florida's new registry. The legacy registry did not return a usable result before the deadline. Retry Florida to confirm the registration."
+        return data
     if data.get('status_reason') == 'AR_SOURCE_MAINTENANCE':
         explanation = 'Arkansas reports scheduled registry maintenance. CharityClarity stopped searching.'
     elif fact['signal'] == 'AR_SOURCE_ACCESS_BLOCKED':

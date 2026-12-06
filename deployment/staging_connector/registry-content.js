@@ -2195,6 +2195,36 @@
     msDocumentRequest={identifier:query.identifier,start:performance.now()};
     const observation={phase:'before-click',click_dispatched:false,checks:0};
     msLastDiagnostic={...msLastDiagnostic,detail:observation};
+    const transportEvent='cc-ms-selected-detail-transport';
+    let transport=null, retryTimer, waitingForTransfer=false;
+    const transportChanged=event=>{
+      if(event.detail==='started')observation.request_started=true;
+      if(event.detail==='settled'){
+        observation.response_finished=true;
+        if(waitingForTransfer && !observation.retried){
+          waitingForTransfer=false;
+          clearTimeout(retryTimer);
+          retryTimer=setTimeout(retryMissingDetail,300);
+        }
+      }
+      if(event.detail==='pending'||event.detail==='idle')transport=event.detail;
+    };
+    document.addEventListener(transportEvent,transportChanged);
+    function retryMissingDetail() {
+      if(observation.retried || Date.now()+1000>=deadline || msDocumentRequest?.identifier!==query.identifier)return false;
+      const panel=document.querySelector('#printDiv1');
+      if(panel && visible(panel))return false;
+      if(!link.isConnected || !visible(link) || text(row.cells[1])!==query.identifier)return false;
+      transport=null;
+      document.dispatchEvent(new Event(transportEvent+'-probe'));
+      waitingForTransfer=transport==='pending';
+      if(transport!=='idle')return false;
+      observation.retried=true;
+      observation.retry_elapsed_ms=Date.now()-detailStart;
+      observation.empty_response=false;
+      link.click();
+      return true;
+    }
     const emptyDetail = new PerformanceObserver(list=>{
       const request=list.getEntries().find(entry=>entry.startTime>=msDocumentRequest.start
         && entry.initiatorType==='xmlhttprequest' && entry.responseStatus===200
@@ -2211,7 +2241,7 @@
       observation.panel_present=!!panel;observation.panel_visible=!!panel&&visible(panel);
       const modal=document.querySelector('#modalwindow');
       observation.empty_dialog=!panel&&!!modal&&visible(modal)&&!text(modal);
-      if(observation.empty_dialog && observation.empty_response)throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
+      if(observation.empty_dialog && observation.empty_response && !retryMissingDetail())throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
       if(!panel||!visible(panel)){observation.phase=panel?'panel-hidden':'panel-absent';return null;}
       const fields={};
       for(const tr of panel.querySelectorAll('tr')) {
@@ -2234,9 +2264,15 @@
         'Registered Name':fields['Registered Name']||'',
         'Public Text':String(panel.innerText||'').slice(0,12000)},
         source_url:'https://charities.sos.ms.gov/online/portal/ch/page/charities-search/Portal.aspx'};
-    },Math.max(1,deadline-Date.now()),{signal:{target:document,type:msSignal},action:()=>{observation.click_dispatched=true;link.click();}})));
+    },Math.max(1,deadline-Date.now()),{signal:{target:document,type:msSignal},action:()=>{
+      observation.click_dispatched=true;
+      link.click();
+      retryTimer=setTimeout(()=>{
+        if(retryMissingDetail())document.dispatchEvent(new Event(msSignal));
+      },Math.max(1,(deadline-Date.now())/2));
+    }})));
     return result;
-    } finally {emptyDetail.disconnect();}
+    } finally {clearTimeout(retryTimer);emptyDetail.disconnect();document.removeEventListener(transportEvent,transportChanged);}
   }
   function ncPublishedProfileError() {
     if(!NC || document.readyState!=='complete'
