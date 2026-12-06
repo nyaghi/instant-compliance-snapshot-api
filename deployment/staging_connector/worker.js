@@ -92,10 +92,12 @@ function collectNyDiagnostics(job, response) {
 }
 const runtimeState = () => ({ schema: 2, nextStart, laneStarts: Object.fromEntries(laneStarts), ...(P.TRIAL_ORIGIN?{tnTraffic:registryTnTrafficSnapshot()}:{}), ownedTabs: [...owned], diagnostics: [...diagnostics], queue: allJobs().filter(j => j && !j.closed).map(j => ({ id: j.lookupId, registryState: j.registryState || "NY", tabId: j.sender.tab.id, documentId: j.sender.documentId || "", enqueuedAt: j.enqueuedAt, trialDisplay: j.trialDisplay, expiresAt: j.expiresAt, active: isActive(j), activeExpiresAt: j.activeExpiresAt, duoSlot: j.duoSlot, tab: j.tab, refreshOnly: j.refreshOnly, generation: j.generation, rateRetries: j.rateRetries, timeoutRetries: j.timeoutRetries, einLightNameStop: j.einLightNameStop, ...(P.TRIAL_ORIGIN && j.registryState === "TN" ? {tnCheckboxAttempted:j.tnCheckboxAttempted===true,tnRetryAttempt:j.tnRetryAttempt===true,tnSearchCompleted:j.tnSearchCompleted===true} : {}), detailRetryUsed: j.detailRetryUsed, detailAuthRetryUsed: j.detailAuthRetryUsed, nyLastSearchQuery: j.nyLastSearchQuery, nyDiagnostics: P.nyDiagnostics(j.nyDiagnostics), retryNotBefore: j.retryNotBefore, reloadAfterRateLimit: j.reloadAfterRateLimit, verificationRetryUsed: j.verificationRetryUsed, command: j.registryState === "AL" ? null : j.command, lastResponse: j.registryState === "AL" ? null : withoutSourcePixels(j.lastResponse), snapshotCaptures: j.snapshotCaptures || 0, ...(P.TRIAL_ORIGIN?{ilSnapshotSpentMs:j.ilSnapshotSpentMs,tnSnapshotSpentMs:j.tnSnapshotSpentMs,nmSnapshotSpentMs:j.nmSnapshotSpentMs,ncSnapshotSpentMs:j.ncSnapshotSpentMs,nySnapshotSpentMs:j.nySnapshotSpentMs,msSnapshotSpentMs:j.msSnapshotSpentMs,gaDetailSnapshotSpentByRecord:j.gaDetailSnapshotSpentByRecord,requiredCaptureSpentByState:j.requiredCaptureSpentByState}:{}), ...(P.TRIAL_ORIGIN&&j.registryState==='AL'?{alEmptySnapshotSaved:j.alEmptySnapshotSaved===true}:{}), queryRepaired: j.queryRepaired, nyFreshPageRecoveryOnly: j.nyFreshPageRecoveryOnly, nvReturnRecoveryUsed: j.nvReturnRecoveryUsed, nvPrimaryCaptureUsed: j.nvPrimaryCaptureUsed===true, ...(P.TRIAL_ORIGIN && j.registryState === "AL" ? {alFinalEmptyProtocol:j.alFinalEmptyProtocol,alFinalEmptyUsed:j.alFinalEmptyUsed,alSnapshotSpentMs:j.alSnapshotSpentMs,snapshotCaptures:j.snapshotCaptures}:{}), ...(P.TRIAL_ORIGIN && j.registryState === "NV" ? {nvVisibilityAttempted:j.nvVisibilityAttempted,nvDetailVisibilityChecked:j.nvDetailVisibilityChecked,nvPreviousVisible:j.nvPreviousVisible} : {}) })) });
 /* Capture the last completed empty AL page in place; no search or verification. */
-async function performAlFinalEmpty(job,query,id) {
+async function performAlFinalEmpty(job,query,id,action='capture_empty') {
+  const selected = action === 'capture_selected';
+  if (selected && !job.alSelectedCaptureProtocol) {post(job,{id,ok:false,reason:'NY_CONNECTOR_INVALID_SEQUENCE'});return;}
   const admitted=P.TRIAL_ORIGIN&&job.registryState==='AL'&&job.alFinalEmptyProtocol===true
     &&!job.closed&&isActive(job)&&owned.has(job.tab)&&Date.now()<job.activeExpiresAt&&P.validId(id);
-  if(admitted&&job.command?.action==='capture_empty'&&job.command.id===id&&P.sameQuery(job.command.query,query)) {
+  if(admitted&&job.command?.action===action&&job.command.id===id&&P.sameQuery(job.command.query,query)) {
     if(job.lastResponse?.id===id){post(job,job.lastResponse);return wfReturn(job,"worker.js:performAlFinalEmpty:97:61:return",undefined);}
     if(job.pending===id){post(job,{id,progress:true,reconnecting:true});return wfReturn(job,"worker.js:performAlFinalEmpty:98:72:return",undefined);}
   }
@@ -106,12 +108,13 @@ async function performAlFinalEmpty(job,query,id) {
     &&P.validQuery(query)&&Object.keys(query).sort().join(',')==='name,operation,state'
     &&query.state==='AL'&&query.operation==='search'&&prior?.ok===true
     &&prior.evidence?.complete===true&&prior.evidence.verification_pending===false
-    &&prior.evidence.total===0&&Array.isArray(prior.evidence.rows)&&prior.evidence.rows.length===0
+    &&Array.isArray(prior.evidence.rows)&&prior.evidence.rows.length===prior.evidence.total
+    &&(selected ? prior.evidence.total>0 : prior.evidence.total===0)
     &&P.sameQuery(prior.evidence.query,query);
   if(!valid){post(job,{id,ok:false,reason:'NY_CONNECTOR_INVALID_SEQUENCE'});return wfReturn(job,"worker.js:performAlFinalEmpty:109:76:return",undefined);}
-  job.alFinalEmptyUsed=true;job.command={id,action:'capture_empty',query};job.pending=id;
+  job.alFinalEmptyUsed=true;job.command={id,action,query};job.pending=id;
   let snapshot=null;
-  try{snapshot=await wfAwait(job,"worker.js:performAlFinalEmpty:112:15:await",()=>(captureStateSnapshot(job,query,id,{kind:'al-final-empty',command_id:id,query})));}
+  try{snapshot=await wfAwait(job,"worker.js:performAlFinalEmpty:112:15:await",()=>(captureStateSnapshot(job,query,id,{kind:selected?'al-completed-record':'al-final-empty',command_id:id,query})));}
   catch{} // Optional evidence failure must not alter the settled registration result.
   if(job.closed)return wfReturn(job,"worker.js:performAlFinalEmpty:114:16:return",undefined);
   job.pending=null;job.lastResponse={id,ok:true,...(snapshot?{state_snapshot:snapshot}:{})};
@@ -1130,7 +1133,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     return false;
   }
   if (!allowedSender(sender) || !P.validId(message?.id) || message.action !== "ping") return false;
-  boot.then(() => respond({ ok: true, version: chrome.runtime.getManifest().version, capabilities: ["lookup-tab-v1", "verification-retry-v1", "search-verification-retry-v1", "search-schema-errors-v1", "nullable-ein-v1", "queue-v1", "origin-window-v1", "connection-recovery-v1", "recovery-causes-v1", "cleanup-ack-v1", "timeout-recovery-v1", "resume-v1", "verified-detail-v1", "detail-navigation-v1", "il-ga-public-dom-v1", "ga-exempt-record-v1", "ga-legacy-rows-v1", "il-ga-complete-search-v2", "il-session-reuse-v1", "il-large-pages-v1", "il-dom-events-v1", "il-verification-visibility-v1", "aurora-alerts-exclusive-v1", "ein-light-name-20s-v1", ...(P.TRIAL_ORIGIN ? ["final-four-public-v1","al-final-empty-v1","owned-source-frame-v1","nc-selected-history-v1","nd-firststop-v1","tn-co-detail-v1","tn-grid-readiness-v1"] : [])], recovery: { phase: repair.phase || "idle", nextAllowedAt: repair.nextAllowedAt || 0, verifiedAt: repair.finishedAt || 0 } }), () => respond({ ok: false, reason: "NY_CONNECTOR_INTERRUPTED" }));
+  boot.then(() => respond({ ok: true, version: chrome.runtime.getManifest().version, capabilities: ["lookup-tab-v1", "verification-retry-v1", "search-verification-retry-v1", "search-schema-errors-v1", "nullable-ein-v1", "queue-v1", "origin-window-v1", "connection-recovery-v1", "recovery-causes-v1", "cleanup-ack-v1", "timeout-recovery-v1", "resume-v1", "verified-detail-v1", "detail-navigation-v1", "il-ga-public-dom-v1", "ga-exempt-record-v1", "ga-legacy-rows-v1", "il-ga-complete-search-v2", "il-session-reuse-v1", "il-large-pages-v1", "il-dom-events-v1", "il-verification-visibility-v1", "aurora-alerts-exclusive-v1", "ein-light-name-20s-v1", ...(P.TRIAL_ORIGIN ? ["final-four-public-v1","al-final-empty-v1","al-selected-capture-v1","owned-source-frame-v1","nc-selected-history-v1","nd-firststop-v1","tn-co-detail-v1","tn-grid-readiness-v1"] : [])], recovery: { phase: repair.phase || "idle", nextAllowedAt: repair.nextAllowedAt || 0, verifiedAt: repair.finishedAt || 0 } }), () => respond({ ok: false, reason: "NY_CONNECTOR_INTERRUPTED" }));
   return true;
 });
 chrome.runtime.onConnect.addListener(port => {
@@ -1186,7 +1189,10 @@ chrome.runtime.onConnect.addListener(port => {
     if (message?.action === "finish" && P.validId(message.id)) { close(job, null, message.id); return wfReturn(job,"worker.js:null:834:95:return",undefined); }
     if (message?.action === "acquire" && P.validId(message.id)) {
       job.acquireId = message.id;
-      if(P.TRIAL_ORIGIN && job.registryState === "AL" && message.evidence_protocol === "al-final-empty-v1")job.alFinalEmptyProtocol=true;
+      if(P.TRIAL_ORIGIN && job.registryState === "AL" && ["al-final-empty-v1","al-selected-capture-v1"].includes(message.evidence_protocol)) {
+        job.alFinalEmptyProtocol=true;
+        job.alSelectedCaptureProtocol=message.evidence_protocol === "al-selected-capture-v1";
+      }
       if(P.TRIAL_ORIGIN && !job.trialDisplay && message.display
           && [message.display.viewportWidth,message.display.outerWidth,message.display.outerHeight,
               message.display.chromeInsetTop].every(Number.isFinite)
@@ -1198,7 +1204,7 @@ chrome.runtime.onConnect.addListener(port => {
       if (isActive(job)) saveRuntime().then(() => { if (!job.closed) post(job, { id: message.id, ok: true }); }).catch(() => close(job, "NY_CONNECTOR_INTERRUPTED")); else notifyQueue();
       return wfReturn(job,"worker.js:null:847:6:return",undefined);
     }
-    if (message?.action === "capture_empty" && !job.refreshOnly)performAlFinalEmpty(job,message.query,message.id);
+    if (["capture_empty","capture_selected"].includes(message?.action) && !job.refreshOnly)performAlFinalEmpty(job,message.query,message.id,message.action);
     if (message?.action === "search" && !job.refreshOnly && P.validId(message.id) && P.validQuery(message.query)) performSearch(job, message.query, message.id);
     if (message?.action === "refresh" && job.refreshOnly && P.validId(message.id)) performRefresh(job, message.id);
     // Heartbeats keep the transport alive without extending either deadline.

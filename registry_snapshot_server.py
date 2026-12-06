@@ -10888,8 +10888,8 @@ def final_four_connector_request(payload, origin):
         if (state == "NV" and mode == "standard" and trial_identity()
                 and payload.get("evidence_protocol") == "nv-contains-empty-v1"):
             record["nv_contains"] = True
-        if state == "AL" and payload.get("evidence_protocol") == "al-final-empty-v1":
-            record["al_evidence_protocol"] = "al-final-empty-v1"
+        if state == "AL" and payload.get("evidence_protocol") in ("al-final-empty-v1", "al-selected-capture-v1"):
+            record["al_evidence_protocol"] = payload["evidence_protocol"]
         if payload.get("identity_review_token"):
             try:
                 prior = identity_review_unpack(payload["identity_review_token"], email, device)
@@ -10925,6 +10925,11 @@ def final_four_connector_request(payload, origin):
                 raise ValueError("Wrong continuation scope")
         except (ValueError, TypeError, KeyError, UnicodeError):
             return 410, {"error": "This registry check expired or changed. Run the state check again."}
+        if action == "capture_selected":
+            from deployment.al_final_empty import complete_selected
+            return complete_selected(record, payload)
+        if record.get("al_selected_capture") and action != "cancel":
+            return 409, {"error": "This continuation is reserved for capture of the selected Alabama record."}
         if action == "capture_empty":
             from deployment.al_final_empty import complete
             return complete(sys.modules[__name__],record,payload)

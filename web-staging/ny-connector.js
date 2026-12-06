@@ -38,11 +38,11 @@
       const abort = () => { waiting.delete(id); clearTimeout(timer); reject(signal.reason); };
       const complete = value => { signal?.removeEventListener('abort', abort); resolve(value); };
       // Allow a delayed readiness reply before declaring the connector unavailable.
-      const duration = action === "ping" ? 5000 : action === "acquire" ? 1205000 : ["search", "refresh"].includes(action) ? 290000 : ["finish","capture_empty"].includes(action) ? 15000 : 1500;
+      const duration = action === "ping" ? 5000 : action === "acquire" ? 1205000 : ["search", "refresh"].includes(action) ? 290000 : ["finish","capture_empty","capture_selected"].includes(action) ? 15000 : 1500;
       const timer = setTimeout(() => { waiting.delete(id); complete({ ok: false, reason: action === "ping" ? "NY_CONNECTOR_UNAVAILABLE" : action === "acquire" ? "NY_CONNECTOR_QUEUE_TIMEOUT" : "NY_CONNECTOR_TIMEOUT" }); }, duration);
       waiting.set(id, { resolve: complete, timer, onProgress });
       signal?.addEventListener('abort', abort, {once:true});
-      window.postMessage({ channel: "cc-ny-staging-v1", direction: "request", id, action, ...(query ? { query } : {}), ...(lookupId ? { lookup_id: lookupId } : {}), ...(intent ? { intent } : {}), ...(action === "acquire" && evidenceProtocol === "al-final-empty-v1" ? {evidence_protocol:evidenceProtocol}: {}) }, ORIGIN);
+      window.postMessage({ channel: "cc-ny-staging-v1", direction: "request", id, action, ...(query ? { query } : {}), ...(lookupId ? { lookup_id: lookupId } : {}), ...(intent ? { intent } : {}), ...(action === "acquire" && ["al-final-empty-v1","al-selected-capture-v1"].includes(evidenceProtocol) ? {evidence_protocol:evidenceProtocol}: {}) }, ORIGIN);
     });
   }
   async function setup() {
@@ -131,7 +131,7 @@
       const endpoint = API + "/api/ny-connector";
       const requestOptions = {
         method: "POST", headers: { "Content-Type": "application/json" },
-        signal: fields.action === "capture_empty" ? AbortSignal.any([...(signal ? [signal] : []),timeout,AbortSignal.timeout(Math.max(1,alEvidenceDeadline-Date.now()))]) : signal && !cleanup ? AbortSignal.any([signal, timeout]) : timeout, body: requestBody
+        signal: ["capture_empty","capture_selected"].includes(fields.action) ? AbortSignal.any([...(signal ? [signal] : []),timeout,AbortSignal.timeout(Math.max(1,alEvidenceDeadline-Date.now()))]) : signal && !cleanup ? AbortSignal.any([signal, timeout]) : timeout, body: requestBody
       };
       // Small, image-free GA advances contain completed public evidence, not
       // a state lookup. A stalled delivery may replay once; the original 45s
@@ -197,7 +197,7 @@
       if (!connection.ok && connection.reason === "NY_CONNECTOR_UNAVAILABLE") {
         connection = await bridge("ping", null, null, null, null, signal);
       }
-      const alEvidenceProtocol = registryState === "AL" && connection.capabilities?.includes("al-final-empty-v1") ? "al-final-empty-v1" : null;
+      const alEvidenceProtocol = registryState === "AL" ? ["al-selected-capture-v1","al-final-empty-v1"].find(cap => connection.capabilities?.includes(cap)) : null;
       let acquired = connection;
       if (supported(connection)) {
         connected = true;
@@ -283,7 +283,7 @@
           ? await api({ action: "advance", check_token: checkToken, query_id: state.query_id, evidence: completed.evidence, state_snapshot: completed.state_snapshot })
           : await api({ action: "fail", check_token: checkToken, query_id: state.query_id, reason: completed.reason });
       }
-      if (registryState === "AL" && alEvidenceProtocol && state.phase === "capture_empty" && state.result?.state === "AL") {
+      if (registryState === "AL" && alEvidenceProtocol && ["capture_empty","capture_selected"].includes(state.phase) && state.result?.state === "AL") {
         const settled = state.result;
         alEvidenceDeadline = lookupDeadline;
         checkToken = state.check_token;
@@ -292,9 +292,9 @@
         try {
           const left = Math.max(1,Math.min(15000,lookupDeadline-Date.now(),Number(state.lookup_remaining_ms)||1));
           const captureSignal = AbortSignal.any([...(signal ? [signal] : []),AbortSignal.timeout(left)]);
-          const captured = await bridge("capture_empty",state.query,lookupId,null,null,captureSignal);
+          const captured = await bridge(state.phase,state.query,lookupId,null,null,captureSignal);
           onProgress?.("Alabama: state evidence capture returned.",{state:registryState,stage:"evidence capture returned",elapsed_ms:Date.now()-captureStarted,ok:captured.ok===true,has_snapshot:!!captured.state_snapshot,...(Array.isArray(captured.trial_diagnostics)?{trial_diagnostics:captured.trial_diagnostics}:{})});
-          state = await api({action:"capture_empty",check_token:checkToken,query_id:state.query_id,...(captured.ok && captured.state_snapshot ? {state_snapshot:captured.state_snapshot}:{})});
+          state = await api({action:state.phase,check_token:checkToken,query_id:state.query_id,...(captured.ok && captured.state_snapshot ? {state_snapshot:captured.state_snapshot}:{})});
         } catch(error) {
           signal?.throwIfAborted();
           onProgress?.("Alabama: original result retained; optional evidence unavailable.",{state:registryState,stage:"evidence capture incomplete",elapsed_ms:Date.now()-captureStarted});

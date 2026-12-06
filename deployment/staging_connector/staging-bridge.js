@@ -163,7 +163,7 @@
       }
       reply(m.id, { ok: true }); return;
     }
-    if (!["acquire", "refresh"].includes(m.action) && (!["search","capture_empty"].includes(m.action) || !P.validQuery(m.query) || m.action === "capture_empty" && active?.registryState !== "AL")) {
+    if (!["acquire", "refresh"].includes(m.action) && (!["search","capture_empty","capture_selected"].includes(m.action) || !P.validQuery(m.query) || m.action !== "search" && active?.registryState !== "AL")) {
       // A rejected command in an admitted trial lookup must not disappear and
       // consume its entire time budget. Keep unrelated unsolicited messages
       // and the mature connector's existing behavior unchanged.
@@ -186,7 +186,7 @@
            chromeInsetTop:Math.max(0,Math.min(200,window.outerHeight-window.innerHeight))}
         : null;
       const request = { action: m.action, id: m.id, ...(m.query ? { query: m.query } : {}),
-        ...(display ? {display} : {}), ...(m.action === "acquire" && state === "AL" && m.evidence_protocol === "al-final-empty-v1" ? {evidence_protocol:m.evidence_protocol}: {}) };
+        ...(display ? {display} : {}), ...(m.action === "acquire" && state === "AL" && ["al-final-empty-v1","al-selected-capture-v1"].includes(m.evidence_protocol) ? {evidence_protocol:m.evidence_protocol}: {}) };
       job.pending.set(m.id, request);
       try { if (!job.reconnecting) job.port.postMessage(request); } catch { reopen(job); }
     } catch {

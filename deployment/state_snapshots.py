@@ -1424,6 +1424,9 @@ def _connector_archive(record,payload,query,evidence):
                 return
             rows=[selected]
         if record['state']=='AL' and isinstance(evidence,dict):
+            if (evidence.get('complete') is not True or evidence.get('verification_pending') is not False
+                    or not isinstance(evidence.get('rows'), list) or len(evidence['rows']) != evidence.get('total')):
+                return 'incomplete_grid'
             scoped = al_scope_rows(record, query, evidence, url, text)
             headers=evidence.get('headers',[])
             for cells in evidence.get('rows',[]):
@@ -1503,7 +1506,13 @@ def _connector_archive(record,payload,query,evidence):
             refs = sorted(refs, key=lambda ref: str(ref.get('identifier', '')).startswith('ALROW-'))
         record['source_snapshots']=refs[-24:]
         return disposition
-    except Exception:
+    except Exception as exc:
+        if record.get('state') == 'AL' and isinstance(exc, ValueError):
+            reason = {'Blank source screenshot': 'blank_frame', 'Invalid source image': 'invalid_image',
+                      'Source archive exceeds bound': 'archive_size'}.get(str(exc))
+            if reason:
+                record['snapshot_capture_unavailable'] = True
+                return reason
         record['snapshot_capture_unavailable']=True
         return 'archive_error'
     finally:
@@ -1512,6 +1521,10 @@ def _connector_archive(record,payload,query,evidence):
 
 def connector_archive(record,payload,query,evidence):
     """Record bounded diagnostics for Nevada details and Illinois empty searches."""
+    if record.get('state') == 'AL' and record.get('al_evidence_protocol') == 'al-selected-capture-v1':
+        disposition = _connector_archive(record, payload, query, evidence)
+        record['al_archive_disposition'] = disposition or 'unbound'
+        return disposition
     if record.get('state')=='NV' and query.get('operation')=='detail':
         disposition=_connector_archive(record,payload,query,evidence)
         audit=record.setdefault('nv_capture_audit',[])
