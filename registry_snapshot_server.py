@@ -141,6 +141,7 @@ ARTIFACTS_DIR = Path(os.environ.get("CE_ARTIFACTS_DIR", str(BASE_DIR / "artifact
 PORT = int(os.environ.get("PORT", "8765"))
 HOST = os.environ.get("HOST") or ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
 PUBLIC_BASE_URL = (os.environ.get("PUBLIC_BASE_URL", f"http://127.0.0.1:{PORT}").splitlines()[0]).strip().rstrip("/")
+from deployment.ok_source import DetailVerificationPending, read_detail as ok_read_verified_detail
 from deployment.ok_source import DETAIL_URL as OK_DETAIL_URL, HOST as OK_HOST, SEARCH_URL as OK_SEARCH_URL
 
 APP_VERSION = os.environ.get("CE_APP_VERSION", "2026.09.29.1-staging").strip() or "2026.09.29.1-staging"
@@ -10853,6 +10854,15 @@ def final_four_connector_request(payload, origin):
     if not isinstance(device, str) or not 8 <= len(device) <= 200:
         return 400, {"error": "A valid browser session identifier is required."}
     action = payload.get("action")
+    if action == "ok-verified-filing":
+        from deployment.ok_verified_filing import recover
+        scope = identity_review_unpack(payload.get("token"), email, device)
+        if scope.get("kind") != "ok-verified-filing-v1" or not isinstance(payload.get("detail"), dict):
+            raise ValueError("Invalid Oklahoma recovery request.")
+        try:
+            return 200, recover(sys.modules[__name__], scope, payload["detail"])
+        except ValueError as exc:
+            return 422, {"error": str(exc)}
     now = time.time()
     specific_nc_fresh_transport = False
     tn_fresh_transport = False
@@ -16655,7 +16665,7 @@ def copy_external_result(org, state: str, external_result):
         result.identity_anchor = "EIN"
     # Preserve the master-created Oklahoma suffix review through the external
     # result adapter; otherwise its signed candidate and original PDF disappear.
-    if state_upper == "OK" and getattr(external_result, "reason_code", "") == "OK_SEARCH_VERIFICATION_PENDING":
+    if state_upper == "OK" and getattr(external_result, "reason_code", "") in {"OK_SEARCH_VERIFICATION_PENDING", "OK_DETAIL_VERIFICATION_PENDING"}:
         result.status, result.success = "Unable to Confirm", False
         result.matched_registry_name = result.matched_registry_identifier = ""
         result.status_reason = result.reason_code = external_result.reason_code
@@ -33632,7 +33642,7 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
                 f"charities in compliance with annual reporting requirements. Based on the submitted prior report, "
                 f"CharityClarity infers that this extension applies and uses {format_date(due)}. "
                 f"{comment_date_conclusion(due, status)} Extension eligibility is inferred, not separately confirmed by the state.")
-    if state == "OK" and getattr(result, "reason_code", "") == "OK_SEARCH_VERIFICATION_PENDING":
+    if state == "OK" and getattr(result, "reason_code", "") in {"OK_SEARCH_VERIFICATION_PENDING", "OK_DETAIL_VERIFICATION_PENDING"}:
         return note
 
     if state == "NY" and reason == "NY_STATUS_FROM_LATEST_FYE_NEXT_CYCLE" and status in {"Current", "Upcoming Filing", "Delinquent"}:
@@ -36269,7 +36279,7 @@ def search_ok_with_variants(page, org, module):
                 ]).strip()
                 result = retry_result
         if (public_status(result) == "Site Not Reachable"
-                or getattr(result, "reason_code", "") == "OK_SEARCH_VERIFICATION_PENDING"):
+                or getattr(result, "reason_code", "") in {"OK_SEARCH_VERIFICATION_PENDING", "OK_DETAIL_VERIFICATION_PENDING"}):
             return result
         if (getattr(result, "reason_code", "") == "OK_FOUNDATION_SUFFIX_IDENTITY_REVIEW"
                 and getattr(result, "status", "") == "Needs Review"
@@ -37070,7 +37080,8 @@ def ok_open_latest_equivalent_detail(page, org, module, selected):
         response = page.goto(target, wait_until="domcontentloaded", timeout=ok_action_timeout(org, 12000))
         if response is None or response.status != 200 or page.url != target:
             raise TimeoutError("Oklahoma equivalent detail did not complete")
-        text = module.body_text(page, timeout=ok_action_timeout(org, 4000))
+        read_body = lambda: module.body_text(page, timeout=ok_action_timeout(org, 4000))
+        text = ok_read_verified_detail(page, identifier, read_body(), read_body, lambda: ok_action_timeout(org, 8000))
         displayed = module.extract_labeled_value_from_text(text, ["Entity Name"])
         if (complete_name_identity_key(displayed) != complete_name_identity_key(name)
                 or not module.extract_labeled_value_from_text(text, ["Status"])):
@@ -37266,8 +37277,12 @@ def search_ok_precise(page, org, module):
 
         matched_name, filing_number = ok_open_latest_equivalent_detail(page, org, module, selected)
 
-        detail_text = ok_detail_record_text(workflow_call(
-            'source.step:search_ok_precise:body_text:31124', module.body_text, locals(), page, timeout=15000))
+        first_read = workflow_call('source.step:search_ok_precise:body_text:31124',
+                                   module.body_text, locals(), page, timeout=15000)
+        detail_text = ok_detail_record_text(ok_read_verified_detail(
+            page, str(filing_number), first_read,
+            lambda: module.body_text(page, timeout=ok_action_timeout(org, 4000)),
+            lambda: ok_action_timeout(org, 8000)))
         tentative_name = getattr(org, "ok_tentative_candidate_name", "")
         if tentative_name:
             if not ok_tentative_detail_corroborated(detail_text, tentative_name, org.ein, module):
@@ -37428,6 +37443,14 @@ def search_ok_precise(page, org, module):
         result.raw_status_text = latest_filing
         result.success = True
         return ok_attach_foundation_review(result, org, page)
+    except DetailVerificationPending as exc:
+        result.status, result.success = "Unable to Confirm", False
+        result.reason_code = "OK_DETAIL_VERIFICATION_PENDING"
+        result.source_url = OK_DETAIL_URL + exc.identifier
+        result.raw_status_text = "Oklahoma requires verification to display the filing"
+        result.source_note = (f"Oklahoma returned filing {exc.identifier} in its search results. "
+                              "Open this filing to complete the state's verification and inspect its status and history.")
+        return result
     except Exception as exc:
         result.error = f"OK error: {exc}"
         if isinstance(exc, TimeoutError):

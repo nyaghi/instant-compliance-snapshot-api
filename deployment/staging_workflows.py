@@ -129,6 +129,16 @@ def public_result(master, job, record):
     data = {key: value for key, value in result.items() if not key.startswith(('lab_', '_worker_'))}
     data['execution_version'] = data['app_version']
     data['app_version'] = master.APP_VERSION
+    if (job['state'] == 'OK' and record['mode'] == 'standard' and data.get('success') is False
+            and data.get('reason_code') in {'OK_SEARCH_VERIFICATION_PENDING', 'OK_DETAIL_VERIFICATION_PENDING'}
+            and master.trial_identity()):
+        from deployment.ok_source import DETAIL_URL
+        source = str(data.get('source_url') or '')
+        identifier = source.removeprefix(DETAIL_URL) if source.startswith(DETAIL_URL) else ''
+        if identifier == '' or re.fullmatch(r'[0-9]{1,20}', identifier):
+            scope = {k:record[k] for k in ('id','owner','ein','name','issued','expires','version')}
+            data['ok_verified_filing'] = master.identity_review_pack(
+                dict(scope, kind='ok-verified-filing-v1', identifier=identifier))
     context = result.get('_worker_identity_review')
     if context:
         master.attach_identity_review(data, context)

@@ -125,7 +125,7 @@
       && source?.ago_account === result.matched_registry_identifier
       && source.registry_status?.trim().toLowerCase() === 'not doing business in mass';
   }
-  function render(parent, result, decide, retry) {
+  function render(parent, result, decide, retry, useOklahomaFiling) {
     const review = result.identity_review;
     const inconclusive = unresolvedStatuses.has(result.status);
     const confirmedMAFilingConflict = result.state === 'MA'
@@ -147,7 +147,7 @@
       try {
         const url = new URL(tnVerificationPending(result) ? 'https://tncab.tnsos.gov/portal/registered-charities-search' : result.source_url);
         if (url.protocol === 'https:' && !url.username && !url.password) {
-          const link = add(box, 'a', ndVerificationRequired(result) ? 'Open North Dakota search' : 'Open state lookup', 'mt-2 block text-xs underline');
+          const link = add(box, 'a', result.state === 'OK' && result.reason_code === 'OK_DETAIL_VERIFICATION_PENDING' ? 'Open selected Oklahoma filing' : ndVerificationRequired(result) ? 'Open North Dakota search' : 'Open state lookup', 'mt-2 block text-xs underline');
           link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer';
         }
       } catch { /* No unverified replacement URL. */ }
@@ -205,11 +205,16 @@
         || result.state === 'NC' && review.search_complete === false
           && review.candidates.some(candidate => candidate.decision === 'reject'))) {
       const controls = add(box, 'div', '', 'mt-3');
+      if (result.state === 'OK' && result.ok_verified_filing && useOklahomaFiling
+          && document.documentElement.dataset.ccOkVerifiedFiling === '1') {
+        add(controls, 'p', 'Open the Oklahoma filing in this window and check its name. Once its filing history is visible, use that record here.', 'mb-2 text-xs text-slate-600');
+        action(controls, 'Use verified Oklahoma filing', useOklahomaFiling);
+      }
       action(controls, ndVerificationRequired(result) ? "Retry North Dakota in Chrome" : `Retry ${result.state}`, retry);
     }
   }
   function statusLabel(result) {
-    if (result.state === 'OK' && result.success === false && result.reason_code === 'OK_SEARCH_VERIFICATION_PENDING') return 'Browser verification required';
+    if (result.state === 'OK' && result.success === false && ['OK_SEARCH_VERIFICATION_PENDING', 'OK_DETAIL_VERIFICATION_PENDING'].includes(result.reason_code)) return 'Browser verification required';
     if (ndVerificationRequired(result) || tnVerificationPending(result)) return 'Browser verification required';
     if (result.status === 'Closed / Withdrawn / Canceled') return 'Closed / Withdrawn / Canceled / Inactive';
     if (boundedSourceFailure(result)) return result.status;
@@ -277,5 +282,24 @@
         ? 'Start with the recorded search terms.' : '';
     return [description, anchor, inProgress, 'Next step: ' + [evidence, action].filter(Boolean).join(' ')].filter(Boolean).join('\n');
   }
-  window.CCIdentityReview = Object.freeze({render, renderEvidence, statusLabel, reviewHandoff, usesSearchHistoryOnly, usesIncompleteSearchHistory});
+  async function readOklahomaFiling(original) {
+      const identifier = /^https:\/\/business\.sos\.ok\.gov\/corp\/charityDetail\.aspx\?id=(\d+)$/.exec(original.source_url)?.[1] || '';
+      const id = crypto.randomUUID();
+      return new Promise((resolve, reject) => {
+        function finish() { window.removeEventListener('message', receive); clearTimeout(timer); }
+        function receive(event) {
+          if (event.source !== window || event.origin !== location.origin || event.data?.channel !== 'cc-ok-verified-response'
+              || event.data.id !== id) return;
+          finish();
+          const response = event.data.response;
+          if (response?.result) resolve(response.result);
+          else reject(Error(response?.error || 'The verified Oklahoma filing could not be read.'));
+        }
+        const timer = setTimeout(() => { finish(); reject(Error('The Oklahoma connector did not respond.')); }, 10000);
+        window.addEventListener('message', receive);
+        window.postMessage({channel:'cc-ok-verified-request', id, name:original.organization_name, identifier}, location.origin);
+      });
+  }
+
+  window.CCIdentityReview = Object.freeze({readOklahomaFiling, render, renderEvidence, statusLabel, reviewHandoff, usesSearchHistoryOnly, usesIncompleteSearchHistory});
 })();

@@ -1,0 +1,106 @@
+"""Recover a manually selected public Oklahoma filing using its issued certificate."""
+import io
+import http.client
+import base64
+import re
+import time
+from datetime import datetime, date
+
+from pypdf import PdfReader, PdfWriter
+
+from deployment.ok_source import DETAIL_URL
+from deployment import state_snapshots
+
+
+def certificate_document(rows):
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 200:
+        raise ValueError("The complete filing history is required.")
+    dated = []
+    for row in rows:
+        if not isinstance(row, dict) or not re.fullmatch(r"[0-9]{1,16}", str(row.get("document", ""))):
+            raise ValueError("Invalid filing history.")
+        kind = row.get("type")
+        if kind not in {"Renewal Registration", "Application for Registration"}:
+            raise ValueError("This history includes another filing type and needs comparison with the full record.")
+        when = datetime.strptime(row["date"], "%B %d, %Y").date()
+        if when > date.today():
+            raise ValueError("Unexpected future filing date.")
+        dated.append((when, row))
+    latest = max(when for when, _ in dated)
+    choices = [row for when, row in dated if when == latest]
+    if len(choices) != 1:
+        raise ValueError("The newest filing period contains competing records.")
+    return choices[0]
+
+
+def public_document(number):
+    # Only the document the operator's verified detail linked, on the state's public filing host.
+    if not re.fullmatch(r"[0-9]{1,16}", number):
+        raise ValueError("Invalid state document number.")
+    stop = time.monotonic() + 8
+    connection = http.client.HTTPSConnection("business.sos.ok.gov", timeout=4)
+    try:
+        connection.request("GET", f"/CharityDocs/{number}.pdf")
+        response = connection.getresponse()
+        if response.status != 200:
+            raise ValueError("Oklahoma did not supply the linked certificate.")
+        raw = bytearray()
+        while part := response.read1(65536):
+            raw.extend(part)
+            if len(raw) > 8_000_000 or time.monotonic() >= stop:
+                raise ValueError("The certificate exceeded the document allowance.")
+        if not raw.startswith(b"%PDF-"):
+            raise ValueError("The state did not return a PDF certificate.")
+        return bytes(raw)
+    finally:
+        connection.close()
+
+
+def recover(master, scope, detail, *, fetch=public_document, store=None):
+    name = scope["name"]
+    visible_ein = str(detail.get("ein") or "").strip()
+    if visible_ein and re.sub(r"[^0-9]", "", visible_ein) != re.sub(r"[^0-9]", "", scope["ein"]):
+        raise ValueError("The state tax ID does not confirm the entered EIN.")
+    identifier = detail.get("identifier")
+    if (not isinstance(identifier, str) or not re.fullmatch(r"[0-9]{1,20}", identifier)
+            or detail.get("url") != DETAIL_URL + identifier
+            or scope["identifier"] and identifier != scope["identifier"]
+            or not isinstance(detail.get("name"), str)
+            or re.sub(r"[^a-z0-9]", "", detail["name"].lower()) != re.sub(r"[^a-z0-9]", "", name.lower())):
+        raise ValueError("The selected filing does not match this Oklahoma check.")
+    status = detail.get("status")
+    if status not in {"Active", "Expired"}:
+        raise ValueError("This registry status needs the complete Oklahoma classification.")
+    latest = certificate_document(detail.get("rows"))
+    image = detail.get("image")
+    if not isinstance(image, str) or not 0 < len(image) <= 3_000_000:
+        raise ValueError("The verified Oklahoma detail image is missing.")
+    capture = state_snapshots.asset_for(base64.b64decode(image, validate=True), kind="image", state="OK",
+                                        ein=scope["ein"], run_id=scope["id"], source_url=detail["url"],
+                                        identifier=identifier, record_name=detail["name"])
+    meta, pixels = state_snapshots.validate_asset(capture, state="OK", ein=scope["ein"], run_id=scope["id"])
+    raw = fetch(latest["document"])
+    reader = PdfReader(io.BytesIO(raw))
+    if reader.is_encrypted or str(len(reader.pages)) != latest.get("pages"):
+        raise ValueError("The document page count differs from the filing history.")
+    # This explicit post-run action can afford a cold start of the existing OCR reader.
+    due, _ = master.ok_certificate_expiration(raw, detail["name"], deadline=time.monotonic()+20, first_page_only=True)
+    if not due or status == "Expired" and due >= date.today():
+        raise ValueError("The filing does not establish a consistent certificate expiration for this organization.")
+    writer = PdfWriter()
+    writer.add_page(PdfReader(io.BytesIO(state_snapshots.render_pdf(meta,pixels))).pages[0])
+    writer.add_page(reader.pages[0])
+    first = io.BytesIO()
+    writer.write(first)
+    note = (f"Oklahoma filing {identifier} was selected by the user and lists {detail['name']} as {status}. "
+            f"The latest registration certificate, document {latest['document']}, gives an expiration of {due.isoformat()}.")
+    asset = state_snapshots.asset_for(first.getvalue(), kind="source_pdf", state="OK", ein=scope["ein"],
+                                      run_id=scope["id"], source_url=detail["url"], identifier=identifier,
+                                      record_name=detail["name"], organization_name=name, public_text=note,
+                                      capture_note="Verified entity detail followed by the original first page of its registration certificate.")
+    ref = state_snapshots.archive(asset, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
+    return dict(state="OK", ein=scope["ein"], organization_name=name, status=master.status_from_calendar_date(due),
+                reason_code="OK_USER_SELECTED_VERIFIED_CERTIFICATE", success=True, comments=note, source_note=note,
+                source_url=detail["url"], matched_registry_identifier=identifier, matched_registry_name=detail["name"],
+                raw_status_text=f"{status} | {latest['document']} | Certificate Expiration Date: {due.isoformat()}",
+                evidence_url=ref["url"], evidence_capture="captured")

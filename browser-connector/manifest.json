@@ -11,6 +11,7 @@
     "debugger"
   ],
   "host_permissions": [
+    "https://business.sos.ok.gov/corp/charityDetail.aspx*",
     "https://charityclarity-final-four-29-2.onrender.com/*",
     "https://secure.nmdoj.gov/CharitySearch/*",
     "https://ago.igovsolution.net/online/Lookups/Business.aspx*",
@@ -27,6 +28,16 @@
     "service_worker": "worker.js"
   },
   "content_scripts": [
+    {
+      "matches": ["https://business.sos.ok.gov/corp/charityDetail.aspx*"],
+      "js": ["ok-verified-detail.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://charityclarity-final-four-29-2.onrender.com/*"],
+      "js": ["ok-recovery-bridge.js"],
+      "run_at": "document_idle"
+    },
     {
       "matches": [
         "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/*"

@@ -1,0 +1,105 @@
+"""Per-organization replay through the real classifier and original-PDF archive."""
+import io
+import base64
+import json
+import os
+from pathlib import Path
+import tempfile
+import time
+import unittest
+from unittest.mock import Mock, patch
+from reportlab.pdfgen import canvas
+from PIL import Image, ImageDraw
+
+import registry_snapshot_server as master
+from deployment import ok_verified_filing as ok
+from deployment.state_snapshots import SQLiteStore, saved_pdf
+from deployment.staging_workflows import public_result
+
+
+def certificate(name):
+    buffer = io.BytesIO()
+    doc = canvas.Canvas(buffer)
+    for i, line in enumerate(["CERTIFICATE OF REGISTRATION", "Registration of", name,
+                              "has been filed", "will expire on February 14, 2024"]):
+        doc.drawString(12, 750 - 18*i, line)
+    doc.save()
+    return buffer.getvalue()
+
+
+def case(name, ein, number="4313036918"):
+    row = dict(document="58523820002", type="Renewal Registration", date="February 14, 2023", pages="1")
+    visual = Image.new("RGB", (680,390), "white")
+    ImageDraw.Draw(visual).text((25,25), name+" "+number+" Expired", fill="black")
+    pixels = io.BytesIO()
+    visual.save(pixels, format="JPEG")
+    detail = dict(url=ok.DETAIL_URL+number, identifier=number, name=name, status="Expired", rows=[row],
+                  image=base64.b64encode(pixels.getvalue()).decode())
+    scope = dict(id="test-ok-run-000000000000", name=name, ein=ein, identifier=number)
+    return scope, detail
+
+
+class VerifiedFiling(unittest.TestCase):
+    def test_recovery_is_bound_to_the_failed_check_and_its_owner(self):
+        scope, detail = case("Northeast Hospital Corporation","042121317")
+        account = "operator@example.com"
+        origin = "https://charityclarity-final-four-29-2.onrender.com"
+        record = dict(scope,version=master.APP_VERSION,owner=[account,"device-001"],issued=int(time.time()),
+                      expires=int(time.time())+900,mode="standard",states=["OK"])
+        original = dict(state="OK",ein=scope["ein"],app_version=master.APP_VERSION,status="Unable to Confirm",
+                        success=False,reason_code="OK_DETAIL_VERIFICATION_PENDING",source_url=detail["url"])
+        with patch.dict(os.environ,{"CE_STAGING_WORKFLOW_VERSION":master.APP_VERSION}), \
+                patch.object(master,"trial_identity",return_value={"origin":origin}), \
+                patch.object(master,"NY_CONNECTOR_SIGNING_KEY","T"*36), \
+                patch.object(master,"is_verified_internal_passcode",return_value=True):
+            publish = lambda result: public_result(master,dict(phase="done",state="OK",result=result),record)
+            token = publish(original)["ok_verified_filing"]
+            self.assertNotIn("ok_verified_filing",publish(dict(original,success=True,status="Current")))
+            self.assertNotIn("ok_verified_filing",publish(dict(original,reason_code="NO_CANDIDATES")))
+            request = dict(action="ok-verified-filing",device_id="device-001",email=account,token=token,detail=detail)
+            expected = dict(state="OK",status="Delinquent")
+            with patch.object(ok,"recover",return_value=expected) as recover:
+                self.assertEqual(master.final_four_connector_request(request,origin),(200,expected))
+                bound = recover.call_args.args[1]
+                self.assertEqual((bound["ein"],bound["identifier"]),(scope["ein"],scope["identifier"]))
+                with self.assertRaises(ValueError):
+                    master.final_four_connector_request(dict(request,device_id="device-002"),origin)
+                self.assertEqual(master.final_four_connector_request(request,"https://example.org")[0],404)
+                self.assertEqual(recover.call_count,1)
+
+    def test_issued_certificate_reaches_exportable_result(self):
+        roster = os.getenv("CC_OK_TEST_ROSTER")
+        cases = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [dict(name="Northeast Hospital Corporation", ein="04-2121317")]
+        with tempfile.TemporaryDirectory() as folder:
+            store = SQLiteStore(str(Path(folder)/"proof.sqlite"))
+            for c in cases:
+                with self.subTest(ein=c["ein"]):
+                    scope, detail = case(c["name"], c["ein"])
+                    result = ok.recover(master, scope, detail, fetch=lambda _:certificate(c["name"]), store=store)
+                    self.assertEqual(result["status"], "Delinquent")
+                    self.assertEqual(result["matched_registry_identifier"], scope["identifier"])
+                    doc_id = Path(result["evidence_url"]).stem
+                    meta, raw = saved_pdf(doc_id,store)
+                    self.assertEqual(meta["ein"], c["ein"].replace("-",""))
+                    self.assertEqual(meta["source_url"], detail["url"])
+                    pages = ok.PdfReader(io.BytesIO(raw)).pages
+                    self.assertEqual(len(pages), 2)
+                    self.assertIn(c["name"],pages[1].extract_text())
+
+    def test_conflicts_never_start_document_retrieval(self):
+        scope, detail = case("Northeast Hospital Corporation","04-2121317")
+        for changes in [dict(identifier="1111111111"),dict(name="Northeast Hospital Foundation"),
+                        dict(url="https://example.com/"),dict(status="Canceled"),
+                        dict(rows=detail["rows"]*2), dict(rows=[]),
+                        dict(rows=[dict(detail["rows"][0],type="Notice of Registration Exemption")])]:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                ok.recover(master,scope,dict(detail,**changes),fetch=self.fail)
+
+    def test_wrong_certificate_name_or_page_count_never_archived(self):
+        scope, detail = case("Northeast Hospital Corporation","04-2121317")
+        store = Mock()
+        for pdf in [certificate("Different Organization"),certificate(scope["name"])]:
+            with self.assertRaises(ValueError):
+                ok.recover(master,scope,detail,fetch=lambda _: pdf,store=store)
+            detail["rows"][0]["pages"]="4"
+        store.save.assert_not_called()
