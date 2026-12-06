@@ -3,59 +3,59 @@
   "states": {
     "KY": {
       "state": "KY",
-      "record_count": 6110,
+      "record_count": 6792,
       "source_url": "https://www.ag.ky.gov/Resources/Consumer-Resources/charity/Documents/charity.pdf",
-      "source_date": "11/16/2026",
-      "downloaded_at": "2026-11-29T11:13:28.113619+00:00",
+      "source_date": "11/30/2026",
+      "downloaded_at": "2026-12-06T11:08:45.056283+00:00",
       "assets": [
         {
           "path": "downloadable-data/KY.pdf",
-          "sha256": "3fae84cbfa2d9cdbb957762f7ab62f1e8f97a88a5e7213d3b68e41484aff8d91"
+          "sha256": "1a49b1d1a48b1888a61baf8c76869f4a59b1420fca3a51a9c53c2b0fce36789f"
         },
         {
           "path": "downloadable-data/KY-records.json",
-          "sha256": "beb2fe3c060323903e5c74f0df4d37486649777c0d6554261a29cfaab89d1448"
+          "sha256": "ba12d397c124cf3082bcb11bc587c8097ce71c5b1dd2fe79bd8bd1977c5d4f40"
         }
       ]
     },
     "LA": {
       "state": "LA",
-      "record_count": 420,
+      "record_count": 437,
       "source_url": "https://www.ag.state.la.us/Charity/Registration/Listing",
       "source_date": "",
-      "downloaded_at": "2026-11-29T11:15:40.066098+00:00",
+      "downloaded_at": "2026-12-06T11:12:35.239710+00:00",
       "assets": [
         {
           "path": "downloadable-data/LA.xlsx",
-          "sha256": "007842a065b28f49f541a9d43066c188873768c6d36f9bf9b4ff0bf8e7bbf9a2"
+          "sha256": "fb745d73aaef0c0cfb3773c1def34be02ddc65f1a1c040732e5b8dd30730f089"
         },
         {
           "path": "downloadable-data/LA-original-row-images.json",
-          "sha256": "761be960b2b94aa8d9f796aa35580abc4cd80776def77f02abd5a5a8a3b1ccfd"
+          "sha256": "64c0e37f4b51a4f2ced6be7856c417cab6248dd01bfb808625718536871b885a"
         },
         {
           "path": "downloadable-data/LA-original-row-images.zip",
-          "sha256": "a75b93f808a6c6094260bb4b9890c996e0276aef5e61264b7390fee174158629"
+          "sha256": "73af05cdbef45b7671a014f5b6a0c508103a557ec3720d9f0227731b608f601c"
         }
       ]
     },
     "NH": {
       "state": "NH",
       "status": "changed",
-      "record_count": 14132,
-      "updated_label": "November 23, 2026",
-      "checksum": "fe66bd7afd18f61f865941ef1e4bfd6c2fcf8cd256c6105326a280d3b3d51ed1",
+      "record_count": 14144,
+      "updated_label": "December 4, 2026",
+      "checksum": "0f7036f1fbaafc3fa2ac6e78e2747bc8efe878beb8681531d31a255eeeb70f19",
       "source_url": "https://mm.nh.gov/files/uploads/doj/remote-docs/registered-charities.pdf",
-      "source_date": "November 23, 2026",
-      "downloaded_at": "2026-11-29T11:14:30.749854+00:00",
+      "source_date": "December 4, 2026",
+      "downloaded_at": "2026-12-06T11:10:41.331701+00:00",
       "assets": [
         {
           "path": "registered-charities.pdf",
-          "sha256": "fe66bd7afd18f61f865941ef1e4bfd6c2fcf8cd256c6105326a280d3b3d51ed1"
+          "sha256": "0f7036f1fbaafc3fa2ac6e78e2747bc8efe878beb8681531d31a255eeeb70f19"
         },
         {
           "path": "downloadable-data/NH-records.json",
-          "sha256": "3f308dc4b04371050c3a002a6bb773cf03c667a19dea6f06f3324149ebd8c3fb"
+          "sha256": "331200998e7730a6c3d62715e83f5f34a2183f2fa1f973f2ac9872912d68d0b9"
         }
       ]
     },
@@ -65,11 +65,11 @@
       "source_url": "https://www.ag.ks.gov/home/showpublisheddocument/24722/639306962008000000",
       "source_date": "",
       "content_last_changed_at": "2026-11-23T09:12:18",
-      "downloaded_at": "2026-11-29T11:12:41.483492+00:00",
+      "downloaded_at": "2026-12-06T11:06:44.829111+00:00",
       "assets": [
         {
           "path": "KS_weekly_checker.py",
-          "sha256": "4cb496e1000478836803d7ecd438a5ac365e9b8262ae7c22b3a44fc7689f168b"
+          "sha256": "6426a3aaec807a05148ae34099ff9f4cea3a55eb8b60ad4e917cbb7c4de38cb7"
         },
         {
           "path": "downloadable-data/KS-original-row-images.json",
@@ -83,20 +83,20 @@
     },
     "OR": {
       "state": "OR",
-      "record_count": 24115,
+      "record_count": 24217,
       "source_url": "https://justice.oregon.gov/Charities/Charity/GetZip",
       "source_date": "",
-      "downloaded_at": "2026-11-29T11:14:37.639347+00:00",
+      "downloaded_at": "2026-12-06T11:10:50.040004+00:00",
       "assets": [
         {
           "path": "Charity_OR.txt",
-          "sha256": "d06574ad98bb3cfce9da88c417cf7d9d19797c1dbdf428b040fb96602a11c74a"
+          "sha256": "84cc89190b1f240472d85b0d1abd9d64b83aeeacbabd8aa8da3affb66e9eb278"
         }
       ]
     }
   },
   "last_run": {
-    "at": "2026-11-29T11:15:40.071887+00:00",
+    "at": "2026-12-06T11:12:35.256105+00:00",
     "errors": []
   }
 }
