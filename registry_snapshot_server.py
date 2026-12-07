@@ -10854,6 +10854,16 @@ def final_four_connector_request(payload, origin):
     if not isinstance(device, str) or not 8 <= len(device) <= 200:
         return 400, {"error": "A valid browser session identifier is required."}
     action = payload.get("action")
+    if action in {"ok-first-start", "ok-first-finish"} and identity.get("permanent_staging"):
+        from deployment import ok_first_pass
+        try:
+            if action == "ok-first-start":
+                return 200, ok_first_pass.start(sys.modules[__name__], payload, [email,device])
+            scope = identity_review_unpack(payload.get("token"), email, device)
+            result = ok_first_pass.finish(sys.modules[__name__], scope, payload.get("outcome"))
+            return 200, dict(result, app_version=APP_VERSION, execution_version=APP_VERSION)
+        except ValueError as exc:
+            return 422, {"error": str(exc)}
     if action == "ok-verified-filing":
         from deployment.ok_verified_filing import recover
         scope = identity_review_unpack(payload.get("token"), email, device)
@@ -36164,7 +36174,7 @@ def ok_tentative_detail_corroborated(detail_text: str, tentative_name: str, ein:
     )
 
 
-def search_ok_with_variants(page, org, module):
+def ok_search_plan(org):
     original_name = getattr(org, "organization_name", "") or ""
     variants = workflow_call('source.step:search_ok_with_variants:build_search_queries:30231',build_search_queries,locals(),
         original_name,
@@ -36228,12 +36238,17 @@ def search_ok_with_variants(page, org, module):
     initialism = ok_reviewed_initialism_probe(original_name, org.ein)
     variants = list(dict.fromkeys([*([initialism] if initialism else []),
                                    *specific[:phrase_slots], *probes, *specific[phrase_slots:]]))
+    return (workflow_call('source.step:search_ok_with_variants:reviewed_queries_first:30297',reviewed_queries_first,locals(), original_name, org.ein, variants, limit=OK_QUERY_LIMIT,
+        transform=lambda value: ok_search_name_for_org(org_with_name(org, value))) or [original_name])
+
+
+def search_ok_with_variants(page, org, module):
+    original_name = getattr(org, "organization_name", "") or ""
     best_result = None
     started = time.perf_counter()
     attempted_variants: list[str] = []
     completed_no_match_variants: list[str] = []
-    planned_variants = (workflow_call('source.step:search_ok_with_variants:reviewed_queries_first:30297',reviewed_queries_first,locals(), original_name, org.ein, variants, limit=OK_QUERY_LIMIT,
-        transform=lambda value: ok_search_name_for_org(org_with_name(org, value))) or [original_name])
+    planned_variants = ok_search_plan(org)
     # Reviewed identities can extend the old four-query plan. Give those
     # additional queries bounded time without changing query order or matching.
     # Keep headroom below the existing 110/115-second outer request limits.

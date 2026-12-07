@@ -247,6 +247,7 @@ def handle(master, handler, *, trial_queue=None):
             cutoff = trial_sales_cutoff(payload, trial)
             data = prepare(master, payload, owner, transport=transport,
                            external_states=({'NY', 'IL', 'GA', 'AL', 'NC', 'NV', 'TN', 'NM', 'MS'} |
+                               ({'OK'} if trial.get('permanent_staging') and payload.get('ok_firstpass') is True and payload.get('mode')=='standard' else set()) |
                                ({'ND'} if payload.get('nd_firststop') is True and payload.get('mode') == 'standard' else set())) if trial else None,
                            external_slots=TRIAL_BROWSER_RESERVED_SLOTS if trial else None,
                            sales_cutoff_seconds=cutoff if 'sales_cutoff_seconds' in payload else None)

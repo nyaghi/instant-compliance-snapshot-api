@@ -92,7 +92,8 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
     writer.add_page(reader.pages[0])
     first = io.BytesIO()
     writer.write(first)
-    note = (f"Oklahoma filing {identifier} was selected by the user and lists {detail['name']} as {status}. "
+    selected = "matched the completed registry search" if scope.get("kind") == "ok-first-pass-v1" else "was selected by the user"
+    note = (f"Oklahoma filing {identifier} {selected} and lists {detail['name']} as {status}. "
             f"The latest registration certificate, document {latest['document']}, gives an expiration of {due.isoformat()}.")
     asset = state_snapshots.asset_for(first.getvalue(), kind="source_pdf", state="OK", ein=scope["ein"],
                                       run_id=scope["id"], source_url=detail["url"], identifier=identifier,
@@ -100,7 +101,7 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
                                       capture_note="Verified entity detail followed by the original first page of its registration certificate.")
     ref = state_snapshots.archive(asset, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
     return dict(state="OK", ein=scope["ein"], organization_name=name, status=master.status_from_calendar_date(due),
-                reason_code="OK_USER_SELECTED_VERIFIED_CERTIFICATE", success=True, comments=note, source_note=note,
+                reason_code="OK_VERIFIED_CERTIFICATE" if scope.get("kind") == "ok-first-pass-v1" else "OK_USER_SELECTED_VERIFIED_CERTIFICATE", success=True, comments=note, source_note=note,
                 source_url=detail["url"], matched_registry_identifier=identifier, matched_registry_name=detail["name"],
                 raw_status_text=f"{status} | {latest['document']} | Certificate Expiration Date: {due.isoformat()}",
                 evidence_url=ref["url"], evidence_capture="captured")

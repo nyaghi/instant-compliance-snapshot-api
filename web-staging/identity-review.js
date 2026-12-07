@@ -205,6 +205,11 @@
         || result.state === 'NC' && review.search_complete === false
           && review.candidates.some(candidate => candidate.decision === 'reject'))) {
       const controls = add(box, 'div', '', 'mt-3');
+      if (result.state === 'OK' && result.ok_first_pass && useOklahomaFiling) {
+        action(controls, 'Open Oklahoma verification', () => useOklahomaFiling('open'));
+        action(controls, 'Resume Oklahoma search', () => useOklahomaFiling('resume'));
+        return;
+      }
       if (result.state === 'OK' && result.ok_verified_filing && useOklahomaFiling
           && document.documentElement.dataset.ccOkVerifiedFiling === '1') {
         add(controls, 'p', 'Open the Oklahoma filing in this window and check its name. Once its filing history is visible, use that record here.', 'mb-2 text-xs text-slate-600');

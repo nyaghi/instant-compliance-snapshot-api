@@ -514,6 +514,14 @@ def final_four_asset(name, text):
         replace("external=states.filter(s=>['NY','IL','GA','AL','NC','NV','TN','NM','MS'].includes(s))",
                 "external=states.filter(s=>['NY','IL','GA','AL','NC','NV','TN','NM','MS'].includes(s) || s==='ND' && mode==='standard' && typeof externalLookup==='function' && window.CCNYConnector?.firststopReady?.())")
         replace('consent:true,request_id:requestId','consent:true,request_id:requestId,...(external.includes("ND")?{nd_firststop:true}:{})')
+        if identity.get('permanent_staging'):
+            # Enable only for the staged comparison until the regular Chrome controls pass.
+            enabled = "mode==='standard' && document.documentElement.dataset.ccOkFirstPass==='1' && new URLSearchParams(location.search).get('ok_firstpass')==='1'"
+            replace("s==='ND' && mode==='standard' && typeof externalLookup", "s==='OK' && ("+enabled+") || s==='ND' && mode==='standard' && typeof externalLookup")
+            replace('...(external.includes("ND")?', '...(external.includes("OK")?{ok_firstpass:true}:{}),...(external.includes("ND")?')
+            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal}):await externalLookup(state,names,signal);")
+            code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')
+            replace('  window.CCOptimized=Object.freeze({run,', code+"\n  window.CCOptimized=Object.freeze({oklahomaLookup,oklahomaMessage,run,")
     elif name == 'sales-mode.js':
         replace("const VERSION = '2026.09.29.1-sales';", "const VERSION = '2026.09."+TRIAL_RELEASE_LABEL+"-sales-trial';")
         replace('const NAMES = {', 'const NAMES = {"AL":"Alabama","NC":"North Carolina","NV":"Nevada","TN":"Tennessee",')

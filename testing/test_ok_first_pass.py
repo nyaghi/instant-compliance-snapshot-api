@@ -1,0 +1,121 @@
+"""Exercise Oklahoma on the actual extension message path with registry fixtures."""
+import html
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1] / "browser-connector"
+SITE = "https://charityclarity-final-four-29-2.onrender.com"
+STATE = "https://business.sos.ok.gov"
+FORM = STATE + "/corp/charityInquiryFind.aspx"
+DETAIL = STATE + "/corp/charityDetail.aspx?id=4313036918"
+
+
+class OklahomaFirstPass(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(tmp.cleanup)
+        ext = Path(tmp.name) / "connector"
+        ext.mkdir()
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8-sig"))
+        scripts = [s for s in manifest["content_scripts"] if any(f.startswith("ok-") for f in s["js"])]
+        for file in ROOT.glob("ok-*.js"):
+            shutil.copy(file, ext / file.name)
+        (ext/"main.js").write_text("importScripts('ok-recovery-worker.js','ok-first-pass-worker.js');")
+        (ext/"manifest.json").write_text(json.dumps(dict(manifest_version=3,name="OK QA",version="1.0",
+            permissions=["storage","debugger"],host_permissions=[SITE+"/*",STATE+"/*"],
+            content_scripts=scripts,background={"service_worker":"main.js"})))
+        pw = sync_playwright().start()
+        self.addCleanup(pw.stop)
+        self.ctx = pw.chromium.launch_persistent_context(str(Path(tmp.name)/"profile"), channel="chromium",headless=True,
+            args=["--disable-extensions-except="+str(ext),"--load-extension="+str(ext)])
+        self.addCleanup(self.ctx.close)
+        self.ctx.route(SITE+"/**", lambda r:r.fulfill(content_type="text/html; charset=utf-8",body="<main>Oklahoma connector QA</main>"))
+        self.page = self.ctx.new_page()
+        self.page.goto(SITE)
+        self.page.wait_for_function("document.documentElement.dataset.ccOkFirstPass==='1'")
+        self.posts = []
+        self.mode = "exact"
+        self.name = "Northeast Hospital Corporation"
+
+    def fixture(self,route):
+        req = route.request
+        if req.url == DETAIL:
+            body = f'''<div id="charityDetailCard" style="width:650px;height:300px"><div class="entity-info-grid">
+            <label class="entity-label">Entity Name:</label><b class="entity-value">{html.escape(self.name)}</b>
+            <label class="entity-label">Status:</label><b class="entity-value">Expired</b>
+            <label class="entity-label">Filing Number:</label><b class="entity-value">4313036918</b></div>
+            <div id="a_grdFilingList"><table><tr><th>View PDF</th><th>Document Number</th><th>Filing Type</th>
+            <th>Filing Date</th><th>Page Count</th></tr><tr><td><a onclick='window.open("../CharityDocs/58523820002.pdf"); return false;'>View</a></td>
+            <td>58523820002</td><td>Renewal Registration</td><td>February 14, 2023</td><td>4</td></tr></table></div></div>'''
+        elif req.url != FORM:
+            return route.abort()
+        elif req.method == "POST" and "singlename=" in (req.post_data or ""):
+            self.posts.append(req.post_data)
+            if self.mode == "verify":
+                body = "<p>Please wait for security verification to complete and try again.</p>"
+            elif self.mode == "recover" and len(self.posts) == 1:
+                body = ('<p>Please wait for security verification to complete and try again.</p>'
+                        '<form method="post"><input name="singlename" value="'+html.escape(self.name,quote=True)+'">'
+                        '<input type="submit" id="q_SearchNameButton" value="Search"></form>')
+            elif self.mode == "empty":
+                body = "<p>No records found.</p>"
+            else:
+                body = f'<table id="x_EntityGridView"><tr><td><a href="{DETAIL}">4313036918</a></td><td>{html.escape(self.name)}</td></tr></table>'
+                if self.mode=="duplicate":body=body.replace("</table>",body[body.index("<tr>"):body.index("</table>")]+"</table>")
+                if self.mode=="paged":body+='<a href="#Page$2">2</a>'
+        elif req.method == "POST":
+            body = '<form method="post"><input name="singlename"><input type="submit" id="q_SearchNameButton" value="Search"></form>'
+        else:
+            body = '<form method="post"><label><input type="radio" id="q_RadioButtonList1_0" name="kind" value="name" required>Search by Name</label><input id="q_buttonOk" type="submit" value="Search"></form>'
+        route.fulfill(content_type="text/html; charset=utf-8",body="<main>"+body+"</main>")
+
+    def request(self, command="start", request_id=None):
+        import uuid
+        ident = request_id or str(uuid.uuid4())
+        msg = dict(channel="cc-ok-first-request",command=command,id=ident,callId=str(uuid.uuid4()),name=self.name,terms=[self.name])
+        result = self.page.evaluate("""msg=>new Promise((resolve,reject)=>{
+          const timer=setTimeout(()=>reject(Error('No extension response')),36000);
+          const done=e=>{if(e.source===window && e.data?.channel==='cc-ok-first-response' && e.data.callId===msg.callId){
+            clearTimeout(timer);removeEventListener('message',done);resolve(e.data.response);}};
+          addEventListener('message',done);postMessage(msg,location.origin);})""",msg)
+        return ident,result
+
+    def test_explicitly_declined_submission_recovers_once(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode="recover"
+        _,out=self.request()
+        self.assertEqual(out.get("phase"),"detail",out.get("error"))
+        self.assertEqual(len(self.posts),2)
+        self.assertEqual(self.posts[0],self.posts[1])
+        self.assertEqual(len(out["receipts"]),1)
+
+    def test_first_pass_and_guardrails(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        for mode,expected in [("exact","detail"),("empty","complete"),("paged","detail"),("duplicate",None),("verify","verification")]:
+            self.mode=mode
+            count=len(self.posts)
+            ident,out=self.request()
+            self.assertEqual(out.get("phase"),expected,out)
+            self.assertEqual(len(self.posts),count+1)
+            if mode=="exact":
+                self.assertEqual(out["detail"]["rows"][0]["document"],"58523820002")
+                self.assertGreater(len(out["detail"]["image"]),500)
+            if mode=="duplicate":self.assertIn("error",out)
+            if mode=="verify":self.assertEqual(self.request("cancel",ident)[1]["phase"],"stopped")
+        roster=os.getenv("CC_OK_TEST_ROSTER")
+        if roster:
+            cases=json.loads(Path(roster).read_text(encoding="utf-8-sig"))
+            self.assertEqual(len({c["ein"] for c in cases}),len(cases))
+            self.mode="exact"
+            for case in cases:
+                with self.subTest(ein=case["ein"]):
+                    self.name=case["name"]
+                    _,out=self.request()
+                    self.assertEqual(out.get("phase"),"detail",out)
+                    self.assertEqual(out["detail"]["name"],self.name)

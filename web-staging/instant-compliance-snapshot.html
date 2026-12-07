@@ -1057,7 +1057,20 @@
       if (latestResults.includes(original)) renderResults(latestResults.map(r => r === original ? {...result, _request_id: original._request_id} : r), true);
     }
 
-    async function useOklahomaFiling(original) {
+    async function useOklahomaFiling(original, command) {
+      if (original.ok_first_pass && window.CCOptimized?.oklahomaLookup) {
+        const pending = original.ok_first_pass;
+        if (command === 'open') {
+          await window.CCOptimized.oklahomaMessage('open',{id:pending.id});
+          return;
+        }
+        const result = await window.CCOptimized.oklahomaLookup({apiBase:API_BASE, name:original.organization_name,
+          ein:original.ein, credentials:{email:email.value.trim(),admin_passcode:adminPasscode.value.trim(),device_id:getDeviceId()}},pending);
+        if (latestResults.includes(original)) renderResults(latestResults.map(r => r === original
+          ? {...result, _request_id:original._request_id, app_version:original.app_version,
+            reviewed_alternate_names:original.reviewed_alternate_names} : r), true);
+        return;
+      }
       const detail = await window.CCIdentityReview.readOklahomaFiling(original);
       if (!latestResults.includes(original)) return;
       const response = await fetch(API_BASE+'/api/final-four-connector', {method:'POST', headers:{'Content-Type':'application/json'},
@@ -1124,7 +1137,7 @@
 
         resultRows.appendChild(row);
         window.CCIdentityReview?.render(row.lastElementChild, result,
-          (candidateId, action) => reviewIdentity(result, candidateId, action), () => retryStateResult(result), () => useOklahomaFiling(result));
+          (candidateId, action) => reviewIdentity(result, candidateId, action), () => retryStateResult(result), command => useOklahomaFiling(result, command));
 
       });
 

@@ -26,7 +26,7 @@ class VerifiedTabHandoff(unittest.TestCase):
         <td>58523820002</td><td>Renewal Registration</td><td>February 14, 2023</td><td>4</td></tr></table></div>"""
         with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
             extension = Path(folder)/"extension"; extension.mkdir()
-            for filename in ("ok-recovery-bridge.js", "ok-verified-detail.js", "ok-recovery-worker.js"):
+            for filename in ("ok-recovery-bridge.js", "ok-verified-detail.js", "ok-recovery-worker.js", "ok-search-page.js"):
                 shutil.copy(root/filename, extension/filename)
             (extension/"manifest.json").write_text(json.dumps(dict(manifest_version=3, name="OK test", version="1.0",
                     permissions=["debugger"], host_permissions=[host+"/*", "https://business.sos.ok.gov/corp/charityDetail.aspx*"],
@@ -34,9 +34,10 @@ class VerifiedTabHandoff(unittest.TestCase):
             context = pw.chromium.launch_persistent_context(str(Path(folder)/"profile"), channel="chromium", headless=True,
                     args=[f"--disable-extensions-except={extension}",f"--load-extension={extension}"])
             try:
-                context.route("**/*", lambda r: r.fulfill(content_type="text/html",body=source if r.request.url==official else "<main>Staging fixture</main>"))
+                context.route("**/*", lambda r: r.fulfill(content_type="text/html; charset=utf-8",body=source if r.request.url==official else "<main>Staging fixture</main>"))
                 source_tab = context.new_page(); source_tab.goto(official)
                 page = context.new_page(); page.goto(host)
+                page.wait_for_function("document.documentElement.dataset.ccOkVerifiedFiling==='1'")
                 def request(name):
                     return page.evaluate("""name => new Promise((resolve,reject)=>{
                       const timer=setTimeout(()=>reject(Error('No connector reply')),9000);

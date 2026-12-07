@@ -29,6 +29,11 @@
   },
   "content_scripts": [
     {
+      "matches": ["https://business.sos.ok.gov/corp/charityInquiryFind.aspx"],
+      "js": ["ok-search-page.js"],
+      "run_at": "document_idle"
+    },
+    {
       "matches": ["https://business.sos.ok.gov/corp/charityDetail.aspx*"],
       "js": ["ok-verified-detail.js"],
       "run_at": "document_idle"

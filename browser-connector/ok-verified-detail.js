@@ -39,6 +39,7 @@
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (message?.action !== 'ok-read-verified-detail' || sender.id !== chrome.runtime.id || sender.tab) return;
     const result = read();
-    reply(result ? {result} : {error:'Open the verified Oklahoma entity detail and its filing history.'});
+    reply(result ? {result} : {verification:/complete the verification below to view entity detail/i.test(document.body.innerText),
+      error:'Open the verified Oklahoma entity detail and its filing history.'});
   });
 })();

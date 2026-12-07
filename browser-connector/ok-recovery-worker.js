@@ -17,25 +17,45 @@ chrome.runtime.onMessage.addListener((request, sender, reply) => {
     const row = response.result;
     if (row.url !== tab.url || normalized(row.name) !== normalized(request.expectedName))
       throw Error('The verified filing name differs from the organization on this Aurora row.');
-    const target = {tabId:tab.id};
-    await chrome.debugger.attach(target,'1.3');
-    let timer;
-    try {
-      if ((await chrome.tabs.get(tab.id)).url !== tab.url) throw Error('The Oklahoma tab changed during capture.');
-      const capture = chrome.debugger.sendCommand(target, 'Page.captureScreenshot',
-        {format:'jpeg',quality:85,clip:row.clip,captureBeyondViewport:true});
-      const {data} = await Promise.race([capture, new Promise((_, reject) => {
-        timer = setTimeout(() => reject(Error('The Oklahoma detail capture timed out.')), 6000);
-      })]);
-      const after = await chrome.tabs.sendMessage(tab.id, {action:'ok-read-verified-detail'}, {frameId:0});
-      if (!data || data.length > 3000000 || JSON.stringify(after?.result) !== JSON.stringify(row))
-        throw Error('The Oklahoma record changed during capture. Check the open filing.');
-      return {result:{...row,image:data}};
-    } finally {
-      clearTimeout(timer);
-      await chrome.debugger.detach(target).catch(() => {});
-    }
+    return captureOklahomaDetail(tab.id, row);
   }
   read().then(reply, error => reply({error:error.message || 'Oklahoma source unavailable.'}));
   return true;
 });
+
+async function captureOklahomaDetail(tabId, row) {
+    const target = {tabId};
+    const {clip: originalClip, ...expected} = row;
+    async function current() {
+      if ((await chrome.tabs.get(tabId)).url !== row.url) throw Error('The Oklahoma tab navigated away from the selected filing.');
+      const response = await chrome.tabs.sendMessage(tabId, {action:'ok-read-verified-detail'}, {frameId:0});
+      if (!response?.result) throw Error('The Oklahoma filing history is no longer available.');
+      const {clip, ...identity} = response.result;
+      if (JSON.stringify(identity) !== JSON.stringify(expected)) throw Error('The Oklahoma filing fields changed during capture.');
+      return clip;
+    }
+    await chrome.debugger.attach(target,'1.3');
+    const deadline = Date.now() + 6000;
+    try {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const clip = await current();
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) throw Error('The Oklahoma detail capture timed out.');
+        let timer;
+        let data;
+        try {
+          ({data} = await Promise.race([chrome.debugger.sendCommand(target, 'Page.captureScreenshot',
+            {format:'jpeg',quality:85,clip,captureBeyondViewport:true}), new Promise((_, reject) => {
+              timer = setTimeout(() => reject(Error('The Oklahoma detail capture timed out.')), remaining);
+            })]));
+        } finally { clearTimeout(timer); }
+        const after = await current();
+        if (data && data.length <= 3000000 && JSON.stringify(after) === JSON.stringify(clip))
+          return {result:{...row,clip,image:data}};
+        if (attempt) throw Error(!data ? 'Oklahoma returned an empty image.' : data.length > 3000000 ?
+          'The Oklahoma image exceeded the evidence size limit.' : 'The Oklahoma page layout moved during both captures.');
+      }
+    } finally {
+      await chrome.debugger.detach(target).catch(() => {});
+    }
+}

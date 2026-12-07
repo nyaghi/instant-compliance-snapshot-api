@@ -1,4 +1,5 @@
 importScripts("protocol.js", "recovery.js", "registry-worker.js", "state-snapshot-worker.js", "ok-recovery-worker.js");
+importScripts("ok-first-pass-worker.js");
 const P = CCNYProtocol;
 // Public diagnostic correlation only; never a credential or authorization key.
 const nvHandoffWorkerTag=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
