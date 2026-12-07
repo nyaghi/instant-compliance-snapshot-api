@@ -80,11 +80,15 @@
             page=await observe(run) || page;
           }
           if(run.stopped)throw Error('Oklahoma check stopped.');
-          if(page?.rejected && Date.now()<deadline-1000) {
+          if((page?.rejected || page?.phase==='name') && Date.now()<deadline-1000) {
             const retry=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'retry-rejected',term},{frameId:0});
             if(retry?.phase==='dispatched') {
               run.retried=true;
               page=await wait(run,['rows','empty'],deadline);
+            } else if (retry?.phase==='name') {
+              throw Error('Oklahoma cleared its notice but the original search could not be resubmitted.');
+            } else if (retry?.phase==='rows' || retry?.phase==='empty') {
+              page=retry;
             }
           }
         }

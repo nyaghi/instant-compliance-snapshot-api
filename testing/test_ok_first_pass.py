@@ -59,10 +59,13 @@ class OklahomaFirstPass(unittest.TestCase):
             self.posts.append(req.post_data)
             if self.mode == "verify":
                 body = "<p>Please wait for security verification to complete and try again.</p>"
-            elif self.mode == "recover" and len(self.posts) == 1:
+            elif self.mode in ("recover", "cleared", "edited") and len(self.posts) == 1:
                 body = ('<p>Please wait for security verification to complete and try again.</p>'
                         '<form method="post"><input name="singlename" value="'+html.escape(self.name,quote=True)+'">'
                         '<input type="submit" id="q_SearchNameButton" value="Search"></form>')
+                if self.mode in ("cleared", "edited"):
+                    edit = "document.querySelector('input').value='Another organization';" if self.mode == "edited" else ""
+                    body += "<script>setTimeout(()=>{document.querySelector('p').remove();" + edit + "},1000)</script>"
             elif self.mode == "empty":
                 body = "<p>No records found.</p>"
             else:
@@ -119,3 +122,22 @@ class OklahomaFirstPass(unittest.TestCase):
                     _,out=self.request()
                     self.assertEqual(out.get("phase"),"detail",out)
                     self.assertEqual(out["detail"]["name"],self.name)
+
+    def test_rejection_disappears_with_filled_form(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode="edited"
+        _,out=self.request()
+        self.assertIn("original search", out.get("error", ""))
+        self.assertEqual(len(self.posts),1)
+        roster=os.getenv("CC_OK_TEST_ROSTER")
+        cases=json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [{"name":self.name}]
+        for case in cases:
+            with self.subTest(name=case["name"]):
+                self.mode="cleared"
+                self.name=case["name"]
+                self.posts.clear()
+                _,out=self.request()
+                self.assertEqual(out.get("phase"),"detail",out.get("error"))
+                self.assertEqual(len(self.posts),2)
+                self.assertEqual(self.posts[0],self.posts[1])
+                self.assertEqual(out["detail"]["name"],self.name)

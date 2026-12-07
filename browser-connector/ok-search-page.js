@@ -33,7 +33,9 @@
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
     if (sender.id!==chrome.runtime.id || sender.tab || m?.action!=='ok-public-form') return;
     const state=inspect();
-    if (m.command==='retry-rejected' && state.rejected === true) {
+    // The site can remove its rejection message and leave the original form filled.
+    // The worker sends this command only after observing the explicit rejection.
+    if (m.command==='retry-rejected' && (state.rejected === true || state.phase==='name')) {
       const field=document.querySelector('input[name*="singlename" i]');
       const submit=document.querySelector('input[id$="_SearchNameButton" i],button[id$="_SearchNameButton" i]');
       if (field?.value === m.term && submit && !submit.disabled && submit.getClientRects().length) {
