@@ -82,8 +82,16 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, pre
     }
     if(response.phase==='source-unavailable'){
       const stage=['search form','name form','search results','filing detail'].includes(response.at)?response.at:'registry lookup';
-      const comments='Oklahoma continued to display its verification notice at the '+stage+
-        '. Aurora reached its automatic lookup deadline before the state released a result. Registration remains unconfirmed.';
+      const progress=response.progress;
+      const entries=Array.isArray(progress?.completed)?progress.completed:[];
+      const summary=entries.filter(r=>r && plan.terms.includes(r.term) && Number.isInteger(r.count) && r.count>=0)
+        .map(r=>r.term+' ('+r.count+' rows'+(Number.isFinite(r.elapsedMs)?', '+(r.elapsedMs/1000).toFixed(1)+'s':'')+')');
+      let comments='Oklahoma displayed its verification notice at the '+stage+' when the lookup deadline expired. Registration remains unconfirmed.';
+      if(progress && plan.terms.includes(progress.term)){
+        comments+=' Completed result pages: '+(summary.join(' / ')||'none')+'.';
+        if(stage==='filing detail' && /^\d{1,20}$/.test(progress.filing))comments+=' Selected filing: '+progress.filing+'.';
+        else comments+=(progress.submitted?' Search submitted: ':' Awaiting search: ')+progress.term+'.';
+      }
       return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_DEADLINE',
         source_availability:{schema:1,kind:'deadline_exhausted'}};
     }

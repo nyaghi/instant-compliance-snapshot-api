@@ -77,11 +77,19 @@ async function run(org, mode) {
   }else if(mode==='late-blocked'){
     assert.equal(result.phase,'source-unavailable');
     assert.equal(result.at,'filing detail');
+    assert.equal(result.progress.completed[0].term,org.name);
+    assert.equal(result.progress.completed[0].count,1);
+    assert.equal(result.progress.completed[0].elapsedMs,20800);
+    assert.equal(result.progress.filing,id);
     assert.equal(clock,42800);
     assert.equal(result.detail,undefined);
   }else if(['blocked','persistent-notice'].includes(mode)){
     assert.equal(result.phase,'source-unavailable');
     assert.equal(result.at,'search results');
+    assert.equal(result.progress.term,org.name);
+    assert.equal(result.progress.submitted,true);
+    assert.equal(result.progress.completed.length,0);
+    assert.equal(result.progress.elapsedMs,25000);
     assert.equal(clock,25000);
     assert.equal(result.requestId,undefined);
   }else{
@@ -166,5 +174,25 @@ test('only the first selected-filing signal for this call can extend its watchdo
     const result=await env.oklahomaMessage(command,{id:'run-id'});
     assert.equal(result.phase,'complete');
     assert.deepEqual(timers,command==='start'?[35000,30000]:[35000]);
+  }
+});
+
+test('a later interrupted term retains prior page counts in the result without finalizing a negative',async()=>{
+  const ui=fs.readFileSync(path.join(__dirname,'../deployment/ok-first-pass-ui.js'),'utf8');
+  for(const org of roster){
+    const terms=[org.name,org.name+' Foundation'];
+    const env=vm.createContext({AbortSignal,performance:{now:()=>0},fetch:async(_,options)=>{
+      assert.equal(JSON.parse(options.body).action,'ok-first-start');
+      return {ok:true,json:async()=>({id:'case',terms})};
+    }});
+    vm.runInContext(ui,env);
+    env.oklahomaMessage=async()=>({phase:'source-unavailable',at:'search results',progress:{
+      completed:[{term:terms[0],count:15,elapsedMs:8200}],term:terms[1],submitted:true
+    }});
+    const result=await env.oklahomaLookup({apiBase:'',credentials:{},name:org.name,ein:org.ein,aliases:[]});
+    assert.equal(result.status,'Site Not Reachable');
+    assert.ok(result.comments.includes(terms[0]+' (15 rows, 8.2s)'));
+    assert.ok(result.comments.includes('Search submitted: '+terms[1]+'.'));
+    assert.equal(result.evidence_url,undefined);
   }
 });

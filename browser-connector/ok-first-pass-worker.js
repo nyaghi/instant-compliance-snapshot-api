@@ -61,16 +61,24 @@
     if(result?.phase!=='dispatched')throw Error('Oklahoma did not accept the '+command+' action.');
   }
   async function perform(run,resume) {
-    const deadline=Date.now()+25000;
+    const started=Date.now();
+    const deadline=started+25000;
+    const completed=run.receipts.map(r=>({term:r.term,count:r.rows.length}));
+    function unavailable(at) {
+      return {phase:'source-unavailable',at,progress:{
+        completed,term:run.terms[run.index],submitted:run.submitted===true,
+        filing:run.selected||null,elapsedMs:Date.now()-started
+      }};
+    }
     for(;run.index<run.terms.length;run.index++) {
       const term=run.terms[run.index];
       let responseDeadline=deadline;
       if(!run.selected){
         if(!resume && run.index)await chrome.tabs.update(run.tabId,{url:search});
         let page=await wait(run,resume?['choose','name','rows','empty']:['choose','name'],deadline);
-        if(page.phase==='verification')return {phase:'source-unavailable',at:'search form'};
+        if(page.phase==='verification')return unavailable('search form');
         if(page.phase==='choose'){await act(run,'choose');page=await wait(run,['name'],deadline);}
-        if(page.phase==='verification')return {phase:'source-unavailable',at:'name form'};
+        if(page.phase==='verification')return unavailable('name form');
         let submittedHere=false;
         if(page.phase==='name'){
           if(run.submitted && !run.rejected)throw Error('The original Oklahoma submission is unconfirmed.');
@@ -106,11 +114,12 @@
         }
         if(page.phase==='verification' && Date.now()<deadline)
           page=await wait(run,['rows','empty'],deadline);
-        if(page.phase==='verification')return {phase:'source-unavailable',at:'search results'};
+        if(page.phase==='verification')return unavailable('search results');
         if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
         const rows=page.rows||[];
         const matches=rows.filter(row=>filingNameKey(row.name)===filingNameKey(run.name));
         run.receipts.push({term,phase:page.phase,paged:!!page.paged,rows,assisted:resume && !submittedHere});
+        completed.push({term,count:rows.length,elapsedMs:Date.now()-started});
         resume=false;run.submitted=false;run.rejected=false;run.retried=false;
         if(!matches.length)continue;
         if(matches.length!==1)throw Error('Oklahoma returned competing records with the same name. Confirm the filing identity.');
@@ -126,7 +135,7 @@
       // Start the allowance once per selected filing, never once per observation.
       const verificationDeadline=Math.min(deadline+27000,openedAt+22000);
       const page=await wait(run,['detail'],detailDeadline,false,verificationDeadline);
-      if(page.phase==='verification')return {phase:'source-unavailable',at:'filing detail'};
+      if(page.phase==='verification')return unavailable('filing detail');
       if(!page.record || page.record.identifier!==run.selected || normalize(page.record.name)!==normalize(run.selectedName||run.name))
         throw Error('The Oklahoma detail differs from the selected result.');
       const captured=await captureOklahomaDetail(run.tabId,page.record);
