@@ -196,3 +196,33 @@ test('a later interrupted term retains prior page counts in the result without f
     assert.equal(result.evidence_url,undefined);
   }
 });
+
+test('two completed pages allow only the submitted third query a bounded response window',async()=>{
+  for(const org of roster){
+    for(const arrival of [24000,31000,Infinity]){
+      let clock=0,listener,submitted=false,clicks=0,url='';
+      const terms=[org.name,org.name+' short',org.name+' keyword'];
+      const tabs={
+        create:async info=>{url=info.url;return {id:9};},get:async()=>({id:9,url,status:'complete'}),
+        update:async()=>{submitted=false;},remove:async()=>{},
+        sendMessage:async(id,msg)=>{
+          if(msg.command==='submit'){assert.equal(msg.term,terms[clicks++]);submitted=true;return {phase:'dispatched'};}
+          assert.equal(msg.command,'inspect');
+          if(!submitted)return {phase:'name'};
+          if(clock<[10600,21400,arrival][clicks-1])return {phase:'waiting'};
+          return {phase:'rows',rows:[{id:'789',name:'Unrelated Record'}]};
+        }
+      };
+      const chrome={tabs,runtime:{id:'test',onMessage:{addListener:f=>{listener=f;}}},storage:{session:{get:async()=>({}),remove:async()=>{}}}};
+      vm.runInNewContext(script,{chrome,URL,Date:{now:()=>clock},setTimeout:f=>{clock+=200;queueMicrotask(f);}});
+      const result=await new Promise(done=>listener({action:'ok-first-pass',command:'start',id:'a'.repeat(36),name:org.name,terms},
+        {id:'test',frameId:0,url:'https://charityclarity-final-four-29-2.onrender.com',tab:{id:42,windowId:2}},done));
+      assert.equal(clicks,3);
+      if(Number.isFinite(arrival)){
+        assert.equal(result.phase,'complete');assert.equal(result.receipts.length,3);assert.equal(clock,arrival);
+      }else{
+        assert.ok(result.error);assert.equal(clock,32400);
+      }
+    }
+  }
+});

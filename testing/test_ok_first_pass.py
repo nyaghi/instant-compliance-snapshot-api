@@ -49,6 +49,8 @@ class OklahomaFirstPass(unittest.TestCase):
             body = f'''<div id="charityDetailCard" style="width:650px;height:300px"><div class="entity-info-grid">
             <label class="entity-label">Entity Name:</label><b class="entity-value">{html.escape(self.name)}</b>
             <label class="entity-label">Status:</label><b class="entity-value">Expired</b>
+            <label class="entity-label">Entity Address:</label><b class="entity-value">123 Main St, Boston, MA 02108</b>
+            <label class="entity-label">Registered Agent Address:</label><b class="entity-value">456 Other St</b>
             <label class="entity-label">Filing Number:</label><b class="entity-value">4313036918</b></div>
             <div id="a_grdFilingList"><table><tr><th>View PDF</th><th>Document Number</th><th>Filing Type</th>
             <th>Filing Date</th><th>Page Count</th></tr><tr><td><a onclick='window.open("../CharityDocs/58523820002.pdf"); return false;'>View</a></td>
@@ -134,6 +136,7 @@ class OklahomaFirstPass(unittest.TestCase):
             self.assertEqual(out.get("phase"),expected,out)
             self.assertEqual(len(self.posts),count+1)
             if mode=="exact":
+                self.assertEqual(out["detail"]["address"],"123 Main St, Boston, MA 02108")
                 self.assertEqual(out["detail"]["rows"][0]["document"],"58523820002")
                 self.assertGreater(len(out["detail"]["image"]),500)
             if mode=="duplicate":self.assertIn("error",out)

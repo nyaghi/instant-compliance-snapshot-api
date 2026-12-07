@@ -34,7 +34,7 @@
     const clip = {x:rect.x + scrollX, y:rect.y + scrollY, width:rect.width, height:rect.height, scale:1};
     if (clip.x < 0 || clip.y < 0 || clip.width < 150 || clip.height < 80 || clip.width * clip.height > 7000000) return null;
     return {url:location.href, identifier:selected[1], name:fields['Entity Name'], status:fields.Status,
-      ein:fields.EIN || fields.FEIN || fields['Federal Tax ID'] || '', rows, clip};
+      address:fields['Entity Address'] || '', ein:fields.EIN || fields.FEIN || fields['Federal Tax ID'] || '', rows, clip};
   }
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (message?.action !== 'ok-read-verified-detail' || sender.id !== chrome.runtime.id || sender.tab) return;

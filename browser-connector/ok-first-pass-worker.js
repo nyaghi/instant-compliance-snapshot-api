@@ -85,9 +85,14 @@
           if(run.retried && run.submitted)throw Error('Oklahoma did not accept the retried search.');
           if(run.submitted)run.retried=true;
           await act(run,'submit',term);submittedHere=true;run.submitted=true;run.rejected=false;
-          page=await wait(run,['rows','empty'],deadline,true);
+          // Two complete result pages can use most of the shared 25 seconds.
+          // Only observe the already-submitted final query during this allowance.
+          if(run.terms.length===3 && run.index===2 && run.receipts.length===2){
+            responseDeadline=Math.min(deadline+8000,Math.max(deadline,Date.now()+11000));
+          }
+          page=await wait(run,['rows','empty'],responseDeadline,true);
         }
-        if(page.phase==='verification' && page.rejected && !run.retried && submittedHere) {
+        if(page.phase==='verification' && page.rejected && !run.retried && submittedHere && Date.now()<deadline) {
           run.rejected=true;
           // Wait for the state's ordinary form or its results. The wait notice
           // can outlast ten seconds, and the state may deliver rows on its own.
@@ -112,8 +117,8 @@
             }
           }
         }
-        if(page.phase==='verification' && Date.now()<deadline)
-          page=await wait(run,['rows','empty'],deadline);
+        if(page.phase==='verification' && Date.now()<responseDeadline)
+          page=await wait(run,['rows','empty'],responseDeadline);
         if(page.phase==='verification')return unavailable('search results');
         if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
         const rows=page.rows||[];
