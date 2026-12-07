@@ -16,6 +16,23 @@ def empty(term):
 
 
 class FirstPassRoute(unittest.TestCase):
+    def test_suffix_candidate_reuses_identity_guards(self):
+        name="YWCA USA, Inc"
+        identifier="4312591660"
+        scope=dict(kind="ok-first-pass-v1",name=name,ein="131624103",terms=[name],alternate_names=["YWCA OF THE U.S.A. NATIONAL BOARD"])
+        record=dict(id=identifier,name="YWCA USA")
+        receipt=dict(term=name,phase="rows",paged=True,assisted=False,rows=[record,dict(id="4300600155",name="YWCA TULSA INC.")])
+        packet=dict(phase="detail",receipts=[receipt],detail=dict(identifier=identifier,name="YWCA USA"))
+        with patch("deployment.ok_verified_filing.recover",return_value={"verified":True}) as recover:
+            self.assertTrue(ok_first_pass.finish(master,scope,packet)["verified"])
+            self.assertEqual(recover.call_args.args[1]["verified_record_name"],"YWCA USA")
+            for rival in ["YWCA USA INCORPORATED","YWCA OF THE U.S.A. NATIONAL BOARD"]:
+                with self.assertRaises(ValueError):
+                    ok_first_pass.finish(master,scope,dict(packet,receipts=[dict(receipt,rows=[record,dict(id="4300597359",name=rival)])]))
+            with self.assertRaises(ValueError):
+                ok_first_pass.finish(master,scope,dict(packet,detail=dict(identifier=identifier,name="YWCA TULSA INC.")))
+            self.assertEqual(recover.call_count,1)
+
     def test_complete_empty_and_incomplete_searches(self):
         roster=os.environ.get("CC_OK_TEST_ROSTER")
         cases=json.loads(Path(roster).read_bytes()) if roster else [dict(name="Augustana College",ein="36-2167002")]

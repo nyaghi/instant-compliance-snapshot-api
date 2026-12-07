@@ -62,11 +62,12 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
     if visible_ein and re.sub(r"[^0-9]", "", visible_ein) != re.sub(r"[^0-9]", "", scope["ein"]):
         raise ValueError("The state tax ID does not confirm the entered EIN.")
     identifier = detail.get("identifier")
+    expected_name = scope.get("verified_record_name", name) if scope.get("kind") == "ok-first-pass-v1" else name
     if (not isinstance(identifier, str) or not re.fullmatch(r"[0-9]{1,20}", identifier)
             or detail.get("url") != DETAIL_URL + identifier
             or scope["identifier"] and identifier != scope["identifier"]
             or not isinstance(detail.get("name"), str)
-            or re.sub(r"[^a-z0-9]", "", detail["name"].lower()) != re.sub(r"[^a-z0-9]", "", name.lower())):
+            or re.sub(r"[^a-z0-9]", "", detail["name"].lower()) != re.sub(r"[^a-z0-9]", "", expected_name.lower())):
         raise ValueError("The selected filing does not match this Oklahoma check.")
     status = detail.get("status")
     if status not in {"Active", "In Existence", "Expired"}:

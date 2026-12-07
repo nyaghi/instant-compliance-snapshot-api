@@ -7,6 +7,11 @@
   const busy=new Map();
   const admission=new Map();
   const normalize=s=>s.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  function filingNameKey(name){
+    const words=name.toLowerCase().match(/[a-z0-9]+/g)||[];
+    if(words.length>=3 && ['inc','incorporated'].includes(words[words.length-1]))words.pop();
+    return words.join('');
+  }
   async function cleanup(run) {
     if (chrome.alarms) await chrome.alarms.clear(key(run.id));
     await chrome.storage.session.remove(key(run.id));
@@ -91,17 +96,18 @@
         if(page.phase==='verification')return {phase:'source-unavailable',at:'search results'};
         if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
         const rows=page.rows||[];
-        const matches=rows.filter(row=>normalize(row.name)===normalize(run.name));
+        const matches=rows.filter(row=>filingNameKey(row.name)===filingNameKey(run.name));
         run.receipts.push({term,phase:page.phase,paged:!!page.paged,rows,assisted:resume && !submittedHere});
         resume=false;run.submitted=false;run.rejected=false;run.retried=false;
         if(!matches.length)continue;
         if(matches.length!==1)throw Error('Oklahoma returned competing records with the same name. Confirm the filing identity.');
         run.selected=matches[0].id;
+        run.selectedName=matches[0].name;
         await chrome.tabs.update(run.tabId,{url:detail+run.selected});
       }
       const page=await wait(run,['detail'],deadline);
       if(page.phase==='verification')return {phase:'source-unavailable',at:'filing detail'};
-      if(!page.record || page.record.identifier!==run.selected || normalize(page.record.name)!==normalize(run.name))
+      if(!page.record || page.record.identifier!==run.selected || normalize(page.record.name)!==normalize(run.selectedName||run.name))
         throw Error('The Oklahoma detail differs from the selected result.');
       const captured=await captureOklahomaDetail(run.tabId,page.record);
       return {phase:'detail',detail:captured.result,receipts:run.receipts};

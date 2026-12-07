@@ -10,6 +10,7 @@ async function run(org, mode) {
   let clock = 0, submitted = 0, closed = 0, seenAt = 0, listener;
   let url, selected = false;
   const id = org.ein.replace(/\D/g,'');
+  const submittedName = mode==='suffix' ? org.name+', Inc.' : org.name;
   const origin = 'https://charityclarity-final-four-29-2.onrender.com';
   const tabs = {
     create: async info => {url=info.url; assert.equal(info.active,false); return {id:9};},
@@ -33,12 +34,16 @@ async function run(org, mode) {
   vm.runInNewContext(script,{chrome,URL,Date:{now:()=>clock},
     setTimeout:fn=>{clock+=200;queueMicrotask(fn);},
     captureOklahomaDetail:async (_,record)=>({result:{...record,image:'fixture'}})});
-  const result=await new Promise(resolve=>listener({action:'ok-first-pass',command:'start',id:'a'.repeat(36),name:org.name,terms:[org.name]},
+  const result=await new Promise(resolve=>listener({action:'ok-first-pass',command:'start',id:'a'.repeat(36),name:submittedName,terms:[org.name]},
     {id:'test',frameId:0,url:origin,tab:{id:42,windowId:2}},resolve));
   assert.equal(submitted,1);
   assert.equal(closed,1);
   assert.ok(clock<=25000);
-  if(mode==='blocked'){
+  if(mode==='suffix' && (org.name.toLowerCase().match(/[a-z0-9]+/g)||[]).length<2){
+    assert.equal(result.phase,'complete');
+    assert.equal(result.receipts[0].phase,'rows');
+    assert.equal(result.receipts[0].rows.length,1);
+  }else if(mode==='blocked'){
     assert.equal(result.phase,'source-unavailable');
     assert.equal(result.at,'search results');
     assert.equal(clock,25000);
@@ -56,6 +61,14 @@ test('Oklahoma waits on the same page for delayed results and detail, then close
     for(const mode of ['ordinary','results','detail','blocked']) await run(org,mode);
   }
   console.log(roster.length+' distinct organizations, four timing conditions each');
+});
+
+test('a filing-name suffix difference still binds the detail to the actual returned name',async()=>{
+  for(const org of roster){
+    const name=org.name.replace(/[,\s]+(?:inc\.?|incorporated)$/i,'').trim();
+    await run({...org,name},'suffix');
+  }
+  await run({name:'YWCA USA',ein:'13-1624103'},'suffix');
 });
 
 test('already-loaded connectors finish from the same search, or release it without a verification prompt',async()=>{

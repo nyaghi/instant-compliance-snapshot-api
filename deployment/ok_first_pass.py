@@ -7,6 +7,13 @@ from deployment import ok_verified_filing, search_history
 from deployment.ok_source import SEARCH_URL
 
 
+def filing_name_key(name):
+    words = re.findall(r"[a-z0-9]+", name.lower())
+    if len(words) >= 3 and words[-1] in {"inc", "incorporated"}:
+        words.pop()
+    return "".join(words)
+
+
 def start(master, payload, owner):
     name = payload.get("organization_name")
     ein = payload.get("ein")
@@ -47,12 +54,15 @@ def finish(master, scope, outcome, *, store=None):
         for item in rows:
             if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not 1<=len(item["name"].strip())<=500 or not re.fullmatch(r"\d{1,20}", str(item.get("id",""))):
                 raise ValueError("An Oklahoma result row is incomplete.")
-            if norm(item["name"])==norm(scope["name"]):
+            if filing_name_key(item["name"])==filing_name_key(scope["name"]):
                 matched.append((i,item["id"]))
     if outcome.get("phase") == "detail":
         detail = outcome.get("detail")
         if not isinstance(detail, dict) or not isinstance(detail.get("name"),str) or matched != [(len(receipts)-1,detail.get("identifier"))]:
             raise ValueError("The filing is not the unique matching record in the completed Oklahoma search.")
+        selected = next(item for item in receipts[-1]["rows"] if item["id"] == detail["identifier"])
+        if norm(selected["name"]) != norm(detail["name"]):
+            raise ValueError("The filing detail name differs from the selected Oklahoma search row.")
         # Oklahoma's established matching policy inspects page one. A unique full name
         # can identify a candidate there. Nearby identities still require review.
         ctx = master.REVIEWED_NAME_CONTEXT.set({scope["ein"]: tuple(scope["alternate_names"])})
@@ -65,7 +75,8 @@ def finish(master, scope, outcome, *, store=None):
                         raise ValueError("Oklahoma returned another plausible filing for this organization.")
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
-        return ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"]), detail, store=store)
+        return ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
+                                                      verified_record_name=selected["name"]), detail, store=store)
     if (outcome.get("phase")!="complete" or len(receipts)!=len(scope["terms"])
             or any(r["phase"]!="empty" or r["paged"] or r["assisted"] for r in receipts)):
         raise ValueError("Oklahoma returned candidates or incomplete search coverage. Registration remains unconfirmed.")
