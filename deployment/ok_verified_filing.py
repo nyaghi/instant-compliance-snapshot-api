@@ -20,7 +20,7 @@ def certificate_document(rows):
         if not isinstance(row, dict) or not re.fullmatch(r"[0-9]{1,16}", str(row.get("document", ""))):
             raise ValueError("Invalid filing history.")
         kind = row.get("type")
-        if kind not in {"Renewal Registration", "Application for Registration"}:
+        if kind not in {"Renewal Registration", "Renewal Registration - EZ", "Application for Registration"}:
             raise ValueError("This history includes another filing type and needs comparison with the full record.")
         when = datetime.strptime(row["date"], "%B %d, %Y").date()
         if when > date.today():
@@ -69,9 +69,8 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
             or re.sub(r"[^a-z0-9]", "", detail["name"].lower()) != re.sub(r"[^a-z0-9]", "", name.lower())):
         raise ValueError("The selected filing does not match this Oklahoma check.")
     status = detail.get("status")
-    if status not in {"Active", "Expired"}:
+    if status not in {"Active", "In Existence", "Expired"}:
         raise ValueError("This registry status needs the complete Oklahoma classification.")
-    latest = certificate_document(detail.get("rows"))
     image = detail.get("image")
     if not isinstance(image, str) or not 0 < len(image) <= 3_000_000:
         raise ValueError("The verified Oklahoma detail image is missing.")
@@ -79,6 +78,19 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
                                         ein=scope["ein"], run_id=scope["id"], source_url=detail["url"],
                                         identifier=identifier, record_name=detail["name"])
     meta, pixels = state_snapshots.validate_asset(capture, state="OK", ein=scope["ein"], run_id=scope["id"])
+    rows = detail.get("rows")
+    if (status == "Expired" and isinstance(rows, list) and len(rows) == 1
+            and isinstance(rows[0], dict) and rows[0].get("type") == "Notice of Registration Exemption"
+            and re.fullmatch(r"[0-9]{1,16}", str(rows[0].get("document", "")))
+            and datetime.strptime(str(rows[0].get("date", "")), "%B %d, %Y").date() <= date.today()):
+        note = (f"Oklahoma lists {detail['name']} (filing {identifier}) as Expired. "
+                f"Its sole filing is a Notice of Registration Exemption dated {rows[0]['date']}.")
+        ref = state_snapshots.archive(capture, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
+        return dict(state="OK", ein=scope["ein"], organization_name=name, status="Delinquent",
+                    reason_code="OK_EXPIRED_WITH_HISTORICAL_NOTICE", success=True, comments=note, source_note=note,
+                    source_url=detail["url"], matched_registry_identifier=identifier, matched_registry_name=detail["name"],
+                    raw_status_text=status, evidence_url=ref["url"], evidence_capture="captured")
+    latest = certificate_document(rows)
     raw = fetch(latest["document"])
     reader = PdfReader(io.BytesIO(raw))
     if reader.is_encrypted or str(len(reader.pages)) != latest.get("pages"):

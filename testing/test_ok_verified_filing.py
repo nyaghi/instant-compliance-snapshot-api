@@ -91,9 +91,35 @@ class VerifiedFiling(unittest.TestCase):
         for changes in [dict(identifier="1111111111"),dict(name="Northeast Hospital Foundation"),
                         dict(url="https://example.com/"),dict(status="Canceled"),
                         dict(rows=detail["rows"]*2), dict(rows=[]),
-                        dict(rows=[dict(detail["rows"][0],type="Notice of Registration Exemption")])]:
+                        dict(status="In Existence", rows=[dict(detail["rows"][0],type="Notice of Registration Exemption")])]:
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 ok.recover(master,scope,dict(detail,**changes),fetch=self.fail)
+
+    def test_in_existence_with_a_historical_ez_renewal_uses_newest_certificate(self):
+        roster = os.getenv("CC_OK_TEST_ROSTER")
+        cases = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [
+            dict(name="Partnership for Civil Justice Fund", ein="26-2851211")]
+        with tempfile.TemporaryDirectory() as folder:
+            store = SQLiteStore(str(Path(folder)/"proof.sqlite"))
+            for org in cases:
+                with self.subTest(org=org["name"]):
+                    scope, detail = case(org["name"], org["ein"])
+                    newest = detail["rows"][0]
+                    older = dict(newest, document="56690870002", type="Renewal Registration - EZ",
+                                 date="October 7, 2022")
+                    detail.update(status="In Existence", rows=[older, newest])
+                    fetch = Mock(return_value=certificate(org["name"]))
+                    result = ok.recover(master, scope, detail, fetch=fetch, store=store)
+                    fetch.assert_called_once_with(newest["document"])
+                    self.assertEqual(result["status"], "Delinquent")
+                    self.assertEqual(result["evidence_capture"], "captured")
+                    detail.update(status="Expired", rows=[dict(older, type="Notice of Registration Exemption")])
+                    expired = ok.recover(master, scope, detail, fetch=self.fail, store=store)
+                    self.assertEqual(expired["status"], "Delinquent")
+                    self.assertEqual(expired["raw_status_text"], "Expired")
+                    self.assertEqual(expired["matched_registry_identifier"], detail["identifier"])
+                    _, raw = saved_pdf(Path(expired["evidence_url"]).stem, store)
+                    self.assertEqual(len(ok.PdfReader(io.BytesIO(raw)).pages), 1)
 
     def test_wrong_certificate_name_or_page_count_never_archived(self):
         scope, detail = case("Northeast Hospital Corporation","04-2121317")
