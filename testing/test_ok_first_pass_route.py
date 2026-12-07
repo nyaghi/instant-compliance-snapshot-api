@@ -16,6 +16,30 @@ def empty(term):
 
 
 class FirstPassRoute(unittest.TestCase):
+    def test_competing_name_requires_independent_identity(self):
+        roster = os.environ.get("CC_OK_TEST_ROSTER")
+        cases = json.loads(Path(roster).read_bytes()) if roster else [dict(name="Children's Hospital Medical Center", ein="31-0833936")]
+        for case in cases:
+            ein = case['ein'].replace('-', '')
+            name = case['name']
+            rival = dict(name="Different Legal Corporation", id="4300000000")
+            scope = dict(name=name, ein=ein, alternate_names=[])
+            detail = dict(name=name, address="3333 Burnet Avenue, Cincinnati, OH, 45229, USA")
+            office = dict(ein=ein, name=name, address="3333 BURNET AVE", city="Cincinnati", state="OH", zipcode="45229-3026")
+            with self.subTest(ein=ein), patch.dict(master.PUBLIC_PROFILE_CACHE,{ein:{'organization':office}}):
+                def check(scope=scope,detail=detail):
+                    return ok_first_pass.confirms_competing_name(master,scope,detail,[rival])
+                self.assertTrue(check())
+                for field,value in [('ein','bad'),('city','Oakland'),('zipcode','94612'),('address','3333 Burnet Ave STE 4'),
+                                    ('name','Other Foundation'),('state','CA')]:
+                    self.assertFalse(check(dict(scope,office=dict(office,**{field:value}))))
+                for value in ['','Cincinnati, OH','PO Box 10, Cincinnati, OH 45229','3333 Burnet Ave, Cincinnati, OH 45228']:
+                    self.assertFalse(check(detail=dict(detail,address=value)))
+                for value in ['other'+ein,'00-0000000']:
+                    self.assertFalse(check(detail=dict(detail,ein=value)))
+                self.assertTrue(check(detail=dict(detail,address='',ein=ein)))
+                self.assertFalse(check(dict(scope,alternate_names=[rival['name']]),dict(detail,ein=ein)))
+
     def test_suffix_candidate_reuses_identity_guards(self):
         name="YWCA USA, Inc"
         identifier="4312591660"
@@ -47,14 +71,45 @@ class FirstPassRoute(unittest.TestCase):
                     self.assertEqual(result["status"],"Not Registered")
                     doc=search_history.loaded(result["search_history_url"].split("/")[2],store)[1]
                     self.assertEqual([r["query"]["name"] for r in doc["queries"]],start["terms"])
+                    self.assertLessEqual(len(rows),3)
                     for override in (dict(paged=True),dict(assisted=True),dict(term="changed"),dict(phase="waiting"),
-                                     dict(phase="rows",rows=[dict(name="Unrelated charity",id="1234")])):
+                                     dict(phase="rows",rows=[dict(name=item["name"],id="1234")])):
                         with self.assertRaises(ValueError):
                             ok_first_pass.finish(master,scope,dict(phase="complete",receipts=[dict(rows[0],**override),*rows[1:]]),store=store)
                     with self.assertRaises(ValueError):
                         ok_first_pass.finish(master,scope,dict(phase="complete",receipts=rows[:-1]),store=store)
                     with self.assertRaises(ValueError):
                         master.identity_review_unpack(start["token"],"another","device-001")
+
+    def test_three_first_pages_with_candidates(self):
+        roster = os.environ.get("CC_OK_TEST_ROSTER")
+        cases = json.loads(Path(roster).read_bytes()) if roster else [dict(name="Augustana College",ein="362166962")]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(master,"NY_CONNECTOR_SIGNING_KEY","k"*40):
+            store = state_snapshots.SQLiteStore(Path(tmp)/"ok.db")
+            for case in cases:
+                name = case["name"]
+                alias = "Qzv Distinctive Reviewed Alias"
+                terms = [name, alias, "Second Distinctive Term"]
+                with self.subTest(name=name), patch.object(master,"ok_search_plan",return_value=[
+                        name,name.upper(),*terms[1:],"Unused Fourth Term"]):
+                    start = ok_first_pass.start(master,dict(organization_name=name,ein=case["ein"],alternate_names=[alias]),["qa","device-001"])
+                    self.assertEqual(start["terms"],terms)
+                    scope = master.identity_review_unpack(start["token"],"qa","device-001")
+                    rows = [dict(empty(t),phase="rows",paged=True,rows=[dict(name="Zzqv Unrelated Glassworks Ltd",id="7311")]) for t in terms]
+                    packet = dict(phase="complete",receipts=rows)
+                    result = ok_first_pass.finish(master,scope,packet,store=store)
+                    self.assertEqual(result["status"],"Not Registered")
+                    doc = search_history.loaded(result["search_history_url"].split("/")[2],store)[1]
+                    self.assertEqual([r["returned_rows"] for r in doc["queries"]],[1,1,1])
+                    for invalid in [dict(packet,phase="source-unavailable"),dict(packet,receipts=rows[:2]),
+                                    dict(packet,receipts=[*rows[:2],dict(rows[2],assisted=True)])]:
+                        with self.assertRaises(ValueError):
+                            ok_first_pass.finish(master,scope,invalid,store=store)
+                    with self.assertRaises(ValueError):
+                        ok_first_pass.finish(master,dict(scope,first_page_limit=None),packet,store=store)
+                    rows[-1]["rows"] = [dict(name=alias,id="7312")]
+                    with self.assertRaisesRegex(ValueError,"7312"):
+                        ok_first_pass.finish(master,scope,packet,store=store)
 
     def test_exact_paged_match_still_requires_verified_certificate(self):
         from testing.test_ok_verified_filing import case, certificate

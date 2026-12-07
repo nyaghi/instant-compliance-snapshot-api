@@ -14,6 +14,37 @@ def filing_name_key(name):
     return "".join(words)
 
 
+def cached_office(master, ein):
+    packet = master.PUBLIC_PROFILE_CACHE.get(ein) or master.SALES_PROFILE_CONTEXT.get().get(ein) or {}
+    org = packet.get("organization") or {}
+    if str(org.get("ein", "")) != ein:
+        return {}
+    return {key: str(org.get(key) or "") for key in ("ein", "name", "address", "city", "state", "zipcode")}
+
+
+def confirms_competing_name(master, scope, detail, rivals):
+    # A second exact reviewed name requires comparing both records.
+    keys = {filing_name_key(n) for n in [scope["name"], *scope["alternate_names"]]}
+    if any(filing_name_key(item["name"]) in keys for item in rivals):
+        return False
+    visible_ein = str(detail.get("ein") or "").strip()
+    if visible_ein:
+        return bool(re.fullmatch(r"[0-9]{2}-?[0-9]{7}", visible_ein) and visible_ein.replace("-", "") == scope["ein"])
+    office = scope.get("office") or cached_office(master, scope["ein"])
+    if office.get("ein") != scope["ein"] or filing_name_key(office.get("name", "")) != filing_name_key(detail["name"]):
+        return False
+    # Accept only the complete organization address, including unit if present.
+    addr = str(detail.get("address") or "").strip()
+    match = re.fullmatch(r"(.+?),\s*([^,]+?),\s*([A-Z]{2})[ ,]+(\d{5})(?:-\d{4})?(?:,\s*USA)?", addr, re.I)
+    if not match or not re.fullmatch(r"\d{5}(?:-\d{4})?", office["zipcode"]):
+        return False
+    street, city, state, postal = match.groups()
+    return (bool(re.match(r"\d+\s+\S", street)) and
+            master.registry_street_key(street) == master.registry_street_key(office["address"]) and
+            city.strip().casefold() == office["city"].strip().casefold() and
+            state.upper() == office["state"].upper() and postal == office["zipcode"][:5])
+
+
 def start(master, payload, owner):
     name = payload.get("organization_name")
     ein = payload.get("ein")
@@ -26,12 +57,23 @@ def start(master, payload, owner):
         plan = master.ok_search_plan(master.checker.Organization(name.strip(), ein))
     finally:
         master.REVIEWED_NAME_CONTEXT.reset(ctx)
-    terms = list({term.casefold(): term for term in plan}.values())
+    # Keep the established query ranking. Spacing and punctuation variants
+    # of the same name do not earn another first-page search.
+    distinct = {}
+    for term in plan:
+        key = "".join(char for char in term.casefold() if char.isalnum())
+        if key:
+            distinct.setdefault(key, term)
+    terms = list(distinct.values())[:3]
     if not 1 <= len(terms) <= 40 or any(not term.strip() or len(term) > 300 for term in terms):
         raise ValueError("The Oklahoma search terms exceed the supported form limits.")
     ident, now = str(uuid.uuid4()), time.time()
     scope = dict(kind="ok-first-pass-v1", id=ident, owner=owner, ein=ein, name=name.strip(),
-                 terms=terms, alternate_names=names, issued=now, expires=now+600, version=master.APP_VERSION)
+                 terms=terms, alternate_names=names, issued=now, expires=now+600, version=master.APP_VERSION,
+                 first_page_limit=3)
+    office = cached_office(master, ein)
+    if office:
+        scope["office"] = office
     return dict(id=ident, terms=terms, token=master.identity_review_pack(scope),
                 recovery_token=master.identity_review_pack(dict(scope,kind="ok-verified-filing-v1",identifier="")))
 
@@ -69,24 +111,48 @@ def finish(master, scope, outcome, *, store=None):
         try:
             if not norm(scope["name"]) or not master.registry_name_is_safe_for_org(detail["name"],scope["name"],scope["ein"]):
                 raise ValueError("The Oklahoma name does not establish this filing identity.")
-            for receipt in receipts:
-                for item in receipt["rows"]:
-                    if item["id"] != detail["identifier"] and master.registry_name_is_safe_for_org(item["name"],scope["name"],scope["ein"]):
-                        raise ValueError("Oklahoma returned another plausible filing for this organization.")
+            rivals = [item for receipt in receipts for item in receipt["rows"]
+                      if item["id"] != detail["identifier"] and master.registry_name_is_safe_for_org(item["name"],scope["name"],scope["ein"])]
+            if rivals and not confirms_competing_name(master, scope, detail, rivals):
+                options = list(dict.fromkeys(f"{item['name']} ({item['id']})" for item in [selected, *rivals]))
+                raise ValueError("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
+                                 + "; ".join(options[:5]) + (f" and {len(options)-5} more" if len(options)>5 else "") + ".")
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
-        return ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
+        result = ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
                                                       verified_record_name=selected["name"]), detail, store=store)
+        if rivals:
+            basis = "the EIN displayed on the filing" if detail.get("ein") else "the legal name and full office address in the same-EIN organization profile"
+            note = f" A similarly named filing was also found. Filing {detail['identifier']} matched {basis}."
+            for field in ("comments", "source_note"):
+                result[field] = result.get(field, "") + note
+        return result
     if (outcome.get("phase")!="complete" or len(receipts)!=len(scope["terms"])
-            or any(r["phase"]!="empty" or r["paged"] or r["assisted"] for r in receipts)):
+            or any(r["assisted"] or (r["paged"] and not r["rows"]) for r in receipts)):
         raise ValueError("Oklahoma returned candidates or incomplete search coverage. Registration remains unconfirmed.")
+    filings = {item["name"]:item["id"] for receipt in receipts for item in receipt["rows"]}
+    if filings:
+        if scope.get("first_page_limit") != 3 or len(receipts) != 3:
+            raise ValueError("Oklahoma returned candidates without three completed first-page searches.")
+        targets = {filing_name_key(name) for name in [scope["name"], *scope["alternate_names"]]}
+        ctx = master.REVIEWED_NAME_CONTEXT.set({scope["ein"]: tuple(scope["alternate_names"])})
+        try:
+            for name, identifier in filings.items():
+                if (filing_name_key(name) in targets or
+                        master.registry_name_is_safe_for_org(name, scope["name"], scope["ein"])):
+                    raise ValueError(f"Oklahoma returned a plausible filing: {name} ({identifier}). Confirm its identity.")
+        finally:
+            master.REVIEWED_NAME_CONTEXT.reset(ctx)
     now=time.time()
     result=dict(state="OK", ein=scope["ein"], organization_name=scope["name"], status="Not Registered",
                 success=True, reason_code="OK_COMPLETED_EMPTY_SEARCHES", source_url=SEARCH_URL,
                 comments="Oklahoma returned no records for each completed search. The search history lists the terms used.")
+    if filings:
+        result["reason_code"] = "OK_NO_MATCH_ON_THREE_FIRST_PAGES"
+        result["comments"] = "No matching Oklahoma filing appeared on the first page for these three searches: " + " / ".join(scope["terms"]) + "."
     record=dict(state="OK",purpose="registration",organization_name=scope["name"],ein=scope["ein"],issued=scope["issued"],
                 alternate_names=scope["alternate_names"],source_archive_run_id=scope["id"].replace("-",""),completed=[])
     for i, receipt in enumerate(receipts):
         pending=dict(query_id=str(i+1),query=dict(state="OK",operation="search",name=receipt["term"]))
-        record["completed"].append({**pending,**search_history.complete_receipt(record,pending,{"rows":[]},now)})
+        record["completed"].append({**pending,**search_history.complete_receipt(record,pending,{"rows":receipt["rows"]},now)})
     return search_history.attach(record,result,store=store,now=now)
