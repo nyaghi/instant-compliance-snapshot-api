@@ -64,13 +64,15 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, pre
       // an owned, paused tab. Release it before reporting the incomplete check.
       await oklahomaMessage('cancel',{id:plan.id},signal);
       const comments='Oklahoma returned a verification notice before the search completed. Registration remains unconfirmed.';
-      return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_INTERRUPTED'};
+      return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_INTERRUPTED',
+        source_availability:{schema:1,kind:'source_error'}};
     }
     if(response.phase==='source-unavailable'){
       const stage=['search form','name form','search results','filing detail'].includes(response.at)?response.at:'registry lookup';
       const comments='Oklahoma continued to display its verification notice at the '+stage+
         '. Aurora reached its automatic lookup deadline before the state released a result. Registration remains unconfirmed.';
-      return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_DEADLINE'};
+      return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_DEADLINE',
+        source_availability:{schema:1,kind:'deadline_exhausted'}};
     }
     const result=await api('ok-first-finish',{token:plan.token,outcome:response});
     if(result.state!=='OK' || String(result.ein).replace(/\D/g,'')!==ein.replace(/\D/g,''))throw Error('Oklahoma filing identity changed.');

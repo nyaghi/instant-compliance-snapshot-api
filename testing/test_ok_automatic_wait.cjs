@@ -84,6 +84,10 @@ test('already-loaded connectors finish from the same search, or release it witho
       assert.equal(finishesPosted,Number(finishes));
       assert.equal(result.status,finishes?'Current':'Site Not Reachable');
       assert.equal(result.ok_first_pass,undefined);
+      const display=vm.createContext({window:{}});
+      vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-staging/identity-review.js'),'utf8'),display);
+      assert.equal(display.window.CCIdentityReview.statusLabel(result),result.status);
+      assert.equal(display.window.CCIdentityReview.reviewHandoff(result),'');
     }
   }
 });
