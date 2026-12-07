@@ -1,5 +1,7 @@
 """Run the three extension components together in an isolated Chromium profile."""
+import html
 import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -53,6 +55,17 @@ class VerifiedTabHandoff(unittest.TestCase):
                 self.assertEqual(response["result"]["rows"][0]["document"], "58523820002")
                 self.assertGreater(len(response["result"]["image"]), 500)
                 self.assertIn("error",request("Different Hospital"))
+                roster = os.environ.get("CC_OK_TEST_ROSTER")
+                if roster:
+                    cases = json.loads(Path(roster).read_text(encoding="utf-8-sig"))
+                    self.assertEqual(len(cases), len({case["ein"] for case in cases}))
+                    for case in cases:
+                        with self.subTest(ein=case["ein"]):
+                            source_tab.set_content(wrapped.replace("NORTHEAST HOSPITAL CORPORATION", html.escape(case["name"])))
+                            result = request(case["name"])
+                            self.assertIn("result", result, result)
+                            self.assertEqual(result["result"]["rows"][0]["document"], "58523820002")
+                            self.assertGreater(len(result["result"]["image"]), 500)
                 for invalid in (wrapped.replace('</table>', '</table><table></table>'),
                                 wrapped.replace('Filing Date', 'Effective Date'),
                                 wrapped.replace('</table>', '</table><a aria-label="Next page">Next</a>')):
