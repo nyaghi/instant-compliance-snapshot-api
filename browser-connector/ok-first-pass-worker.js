@@ -26,16 +26,15 @@
     return null;
   }
   async function wait(run, phases, deadline, quickRejection=false) {
-    let challengeSince=null;
     let last=null;
     while(Date.now()<deadline && !run.stopped) {
       const page=await observe(run);
       last=page;
       if(page?.phase==='verification') {
-        challengeSince??=Date.now();
-        if((quickRejection && page.rejected) || Date.now()-challengeSince>=(phases.includes('detail')?12000:4000))return page;
+        // A wait notice may clear in this same tab. Only an explicitly
+        // declined submission takes the existing single-retry branch.
+        if(quickRejection && page.rejected)return page;
       } else {
-        challengeSince=null;
         if(page && (phases.includes(page.phase) || page.phase==='incomplete'))return page;
       }
       await new Promise(resolve=>setTimeout(resolve,200));
@@ -49,19 +48,14 @@
   }
   async function perform(run,resume) {
     const deadline=Date.now()+25000;
-    async function paused(){
-      await chrome.storage.session.set({[key(run.id)]:run});
-      if (chrome.alarms) await chrome.alarms.create(key(run.id),{when:run.expires});
-      return {phase:'verification',requestId:run.id};
-    }
     for(;run.index<run.terms.length;run.index++) {
       const term=run.terms[run.index];
       if(!run.selected){
         if(!resume && run.index)await chrome.tabs.update(run.tabId,{url:search});
         let page=await wait(run,resume?['choose','name','rows','empty']:['choose','name'],deadline);
-        if(page.phase==='verification')return paused();
+        if(page.phase==='verification')return {phase:'source-unavailable',at:'search form'};
         if(page.phase==='choose'){await act(run,'choose');page=await wait(run,['name'],deadline);}
-        if(page.phase==='verification')return paused();
+        if(page.phase==='verification')return {phase:'source-unavailable',at:'name form'};
         let submittedHere=false;
         if(page.phase==='name'){
           if(run.submitted && !run.rejected)throw Error('The original Oklahoma submission is unconfirmed.');
@@ -92,7 +86,9 @@
             }
           }
         }
-        if(page.phase==='verification'){run.rejected=page.rejected===true;return paused();}
+        if(page.phase==='verification' && Date.now()<deadline)
+          page=await wait(run,['rows','empty'],deadline);
+        if(page.phase==='verification')return {phase:'source-unavailable',at:'search results'};
         if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
         const rows=page.rows||[];
         const matches=rows.filter(row=>normalize(row.name)===normalize(run.name));
@@ -104,7 +100,7 @@
         await chrome.tabs.update(run.tabId,{url:detail+run.selected});
       }
       const page=await wait(run,['detail'],deadline);
-      if(page.phase==='verification')return paused();
+      if(page.phase==='verification')return {phase:'source-unavailable',at:'filing detail'};
       if(!page.record || page.record.identifier!==run.selected || normalize(page.record.name)!==normalize(run.name))
         throw Error('The Oklahoma detail differs from the selected result.');
       const captured=await captureOklahomaDetail(run.tabId,page.record);

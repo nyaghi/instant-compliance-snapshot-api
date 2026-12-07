@@ -42,16 +42,41 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, pre
   let plan=previous;
   try {
     plan=previous || await api('ok-first-start',{organization_name:name,ein,alternate_names:aliases});
-    const response=await oklahomaMessage(previous?'resume':'start',{id:plan.id,name,terms:plan.terms},signal);
+    const request={id:plan.id,name,terms:plan.terms};
+    const lookupEnds=performance.now()+25000;
+    let response=await oklahomaMessage(previous?'resume':'start',request,signal);
+    // Earlier connectors pause after a short notice. Observe the same opened
+    // search once more, sharing the original allowance with the first attempt.
+    if(response.phase==='verification' && !previous){
+      const remaining=Math.floor(lookupEnds-performance.now());
+      if(remaining>0){
+        const expiry=AbortSignal.timeout(remaining);
+        try{
+          response=await oklahomaMessage('resume',request,signal?AbortSignal.any([signal,expiry]):expiry);
+        }catch(error){
+          if(signal?.aborted || !expiry.aborted)throw error;
+          response={phase:'source-unavailable',at:'registry lookup'};
+        }
+      }
+    }
     if(response.phase==='verification'){
-      const comments='Oklahoma requested browser verification. Open this search, complete the state prompt, then resume here.';
-      return {...base,comments,source_note:comments,reason_code:'OK_SEARCH_VERIFICATION_PENDING',ok_first_pass:{id:plan.id,token:plan.token,recovery_token:plan.recovery_token}};
+      // A connector loaded before the automatic-wait update can still return
+      // an owned, paused tab. Release it before reporting the incomplete check.
+      await oklahomaMessage('cancel',{id:plan.id},signal);
+      const comments='Oklahoma returned a verification notice before the search completed. Registration remains unconfirmed.';
+      return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_INTERRUPTED'};
+    }
+    if(response.phase==='source-unavailable'){
+      const stage=['search form','name form','search results','filing detail'].includes(response.at)?response.at:'registry lookup';
+      const comments='Oklahoma continued to display its verification notice at the '+stage+
+        '. Aurora reached its automatic lookup deadline before the state released a result. Registration remains unconfirmed.';
+      return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_DEADLINE'};
     }
     const result=await api('ok-first-finish',{token:plan.token,outcome:response});
     if(result.state!=='OK' || String(result.ein).replace(/\D/g,'')!==ein.replace(/\D/g,''))throw Error('Oklahoma filing identity changed.');
     return result;
   } catch(error) {
     if(signal?.aborted)throw error;
-    return {...base,reason_code:'OK_SOURCE_INCOMPLETE',ok_verified_filing:plan?.recovery_token,comments:error.message,source_note:error.message};
+    return {...base,reason_code:'OK_SOURCE_INCOMPLETE',comments:error.message,source_note:error.message};
   }
 }

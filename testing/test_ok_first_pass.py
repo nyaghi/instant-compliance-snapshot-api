@@ -100,7 +100,7 @@ class OklahomaFirstPass(unittest.TestCase):
 
     def test_first_pass_and_guardrails(self):
         self.ctx.route(STATE+"/**", self.fixture)
-        for mode,expected in [("exact","detail"),("empty","complete"),("paged","detail"),("duplicate",None),("verify","verification")]:
+        for mode,expected in [("exact","detail"),("empty","complete"),("paged","detail"),("duplicate",None),("verify","source-unavailable")]:
             self.mode=mode
             count=len(self.posts)
             ident,out=self.request()
@@ -110,7 +110,7 @@ class OklahomaFirstPass(unittest.TestCase):
                 self.assertEqual(out["detail"]["rows"][0]["document"],"58523820002")
                 self.assertGreater(len(out["detail"]["image"]),500)
             if mode=="duplicate":self.assertIn("error",out)
-            if mode=="verify":self.assertEqual(self.request("cancel",ident)[1]["phase"],"stopped")
+            if mode=="verify":self.assertNotIn("requestId",out)
         roster=os.getenv("CC_OK_TEST_ROSTER")
         if roster:
             cases=json.loads(Path(roster).read_text(encoding="utf-8-sig"))

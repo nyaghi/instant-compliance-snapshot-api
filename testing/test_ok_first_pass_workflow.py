@@ -54,3 +54,12 @@ class LocalWorkflow(unittest.TestCase):
             self.assertEqual(rows[0]["matched_registry_identifier"],"4313036918")
             self.assertEqual(rows[0]["status"],"Delinquent")
             self.assertTrue(rows[0]["evidence_url"])
+            t.mode="verify"
+            blocked=t.page.evaluate("""name=>CCOptimized.run({name,ein:'04-2121317',apiBase:location.origin,
+                states:['OK'],credentials:{email:'qa@example.com',device_id:'local-test-device',admin_passcode:'fixture'},
+                externalLookup:()=>{throw Error('Unexpected fallback.')}})""",t.name)
+            self.assertEqual(blocked[0]["status"],"Site Not Reachable")
+            self.assertEqual(blocked[0]["reason_code"],"OK_VERIFICATION_DEADLINE")
+            self.assertFalse(blocked[0]["success"])
+            self.assertNotIn("ok_first_pass",blocked[0])
+            self.assertFalse(blocked[0].get("evidence_url"))
