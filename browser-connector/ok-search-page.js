@@ -3,6 +3,13 @@
   const searchUrl = 'https://business.sos.ok.gov/corp/charityInquiryFind.aspx';
   if (location.href !== searchUrl || window !== top) return;
   const normalize = value => value.trim().replace(/\s+/g, ' ');
+  function nameForm() {
+    const field = document.querySelector('input[name*="singlename" i]');
+    const button = document.querySelector('input[id$="_SearchNameButton" i],button[id$="_SearchNameButton" i]');
+    if ([field, button].every(el => el && !el.disabled && el.getClientRects().length) && !field.readOnly)
+      return {field, button};
+    return null;
+  }
   function inspect() {
     const main = document.querySelector('main') || document.body;
     const text = main.innerText;
@@ -26,7 +33,7 @@
     }
     if (!grid && /^(?:no records found|no matching records(?: found)?|no results found)(?: with your search criteria)?[.!]?$/im.test(text))
       return {phase:'empty'};
-    if (main.querySelector('input[name*="singlename" i]')) return {phase:'name'};
+    if (nameForm()) return {phase:'name'};
     if (main.querySelector('input[id$="_buttonOk" i]') && /search by name/i.test(text)) return {phase:'choose'};
     return {phase:'waiting'};
   }
@@ -35,7 +42,7 @@
     const state=inspect();
     // The site can remove its rejection message and leave the original form filled.
     // The worker sends this command only after observing the explicit rejection.
-    if (m.command==='retry-rejected' && (state.rejected === true || state.phase==='name')) {
+    if (m.command==='retry-rejected' && state.phase==='name') {
       const field=document.querySelector('input[name*="singlename" i]');
       const submit=document.querySelector('input[id$="_SearchNameButton" i],button[id$="_SearchNameButton" i]');
       if (field?.value === m.term && submit && !submit.disabled && submit.getClientRects().length) {
@@ -43,7 +50,13 @@
       }
       reply(state); return;
     }
-    if (m.command==='inspect') { reply(state); return; }
+    if (m.command==='inspect') {
+      const value=state.phase==='name' ? nameForm()?.field.value : '';
+      if(typeof m.term==='string' && value?.trim() && value!==m.term){
+        reply({phase:'changed-name'});return;
+      }
+      reply(state);return;
+    }
     if (m.command==='choose' && state.phase==='choose') {
       const choose=document.querySelector('input[id$="_buttonOk" i]');
       const radio=document.querySelector('input[type="radio"][id$="_RadioButtonList1_0"]');

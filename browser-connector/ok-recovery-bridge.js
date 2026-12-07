@@ -5,13 +5,22 @@
   if (location.origin !== origin || self !== top) return;
   document.documentElement.dataset.ccOkVerifiedFiling = '1';
   document.documentElement.dataset.ccOkFirstPass = '1';
+  const firstPassCalls=new Map();
+  chrome.runtime.onMessage.addListener((message,sender)=>{
+    if(sender.id!==chrome.runtime.id || sender.tab || message?.action!=='ok-filing-opened')return;
+    const callId=firstPassCalls.get(message.id);
+    if(callId)window.postMessage({channel:'cc-ok-filing-opened',callId},origin);
+  });
   window.addEventListener('message', async event => {
     const m=event.data;
     if(event.source!==window || event.origin!==origin || m?.channel!=='cc-ok-first-request' ||
        !['start','resume','open','cancel'].includes(m.command) || typeof m.callId!=='string' || m.callId.length>64)return;
+    const track=m.command==='start' && !firstPassCalls.has(m.id);
+    if(track)firstPassCalls.set(m.id,m.callId);
     let response;
     try {response=await chrome.runtime.sendMessage({action:'ok-first-pass',command:m.command,id:m.id,name:m.name,terms:m.terms});}
     catch {response={error:'The Oklahoma connector disconnected.'};}
+    finally {if(track)firstPassCalls.delete(m.id);}
     window.postMessage({channel:'cc-ok-first-response',callId:m.callId,response},origin);
   });
   window.addEventListener('message', async event => {

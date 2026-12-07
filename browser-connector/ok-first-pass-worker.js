@@ -21,8 +21,12 @@
   }
   async function observe(run) {
     const tab=await chrome.tabs.get(run.tabId);
-    if(tab.status==='loading')return null;
-    if(tab.url===search)return chrome.tabs.sendMessage(tab.id,{action:'ok-public-form',command:'inspect'},{frameId:0}).catch(()=>null);
+    // On the selected detail only, the complete filing card may already be
+    // readable while unrelated resources are loading. Its reader checks the
+    // exact URL, filing number, name and full history again during capture.
+    if(tab.pendingUrl && tab.pendingUrl!==tab.url)return null;
+    if(tab.status==='loading' && !(run.selected && tab.url===detail+run.selected))return null;
+    if(tab.url===search)return chrome.tabs.sendMessage(tab.id,{action:'ok-public-form',command:'inspect',term:run.submitted?run.terms[run.index]:undefined},{frameId:0}).catch(()=>null);
     if(run.selected && tab.url===detail+run.selected) {
       const read=await chrome.tabs.sendMessage(tab.id,{action:'ok-read-verified-detail'},{frameId:0}).catch(()=>null);
       if(read?.result)return {phase:'detail',record:read.result};
@@ -30,22 +34,27 @@
     } else if(tab.url && tab.url!=='about:blank')throw Error('The Oklahoma tab left the selected search.');
     return null;
   }
-  async function wait(run, phases, deadline, quickRejection=false) {
+  async function wait(run, phases, deadline, quickRejection=false, verificationDeadline=deadline) {
     let last=null;
     while(Date.now()<deadline && !run.stopped) {
       const page=await observe(run);
       last=page;
+      if(page?.phase==='changed-name')throw Error('The Oklahoma name field changed after submission. The original search could not be verified.');
       if(page?.phase==='verification') {
         // A wait notice may clear in this same tab. Only an explicitly
         // declined submission takes the existing single-retry branch.
         if(quickRejection && page.rejected)return page;
+        deadline=Math.max(deadline,verificationDeadline);
       } else {
         if(page && (phases.includes(page.phase) || page.phase==='incomplete'))return page;
       }
       await new Promise(resolve=>setTimeout(resolve,200));
     }
     if(!run.stopped && last?.phase==='verification')return last;
-    throw Error(run.stopped?'Oklahoma check stopped.':'Oklahoma did not return a completed response within the lookup deadline.');
+    if(run.stopped)throw Error('Oklahoma check stopped.');
+    const stage=phases.includes('detail')?'filing '+run.selected:
+      phases.includes('choose')?'search form':phases.includes('rows')?'search results':'name form';
+    throw Error('Oklahoma did not finish loading the '+stage+' within the lookup deadline.');
   }
   async function act(run,command,term) {
     const result=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command,term},{frameId:0});
@@ -55,6 +64,7 @@
     const deadline=Date.now()+25000;
     for(;run.index<run.terms.length;run.index++) {
       const term=run.terms[run.index];
+      let responseDeadline=deadline;
       if(!run.selected){
         if(!resume && run.index)await chrome.tabs.update(run.tabId,{url:search});
         let page=await wait(run,resume?['choose','name','rows','empty']:['choose','name'],deadline);
@@ -71,23 +81,26 @@
         }
         if(page.phase==='verification' && page.rejected && !run.retried && submittedHere) {
           run.rejected=true;
-          // The source explicitly declined this submission and invited another attempt.
-          // Give the normal form time, then recheck its state before a single submit.
-          const until=Math.min(deadline-2000,Date.now()+10000);
-          while(Date.now()<until && page?.phase==='verification' && !run.stopped) {
-            await new Promise(resolve=>setTimeout(resolve,250));
-            page=await observe(run) || page;
-          }
-          if(run.stopped)throw Error('Oklahoma check stopped.');
-          if((page?.rejected || page?.phase==='name') && Date.now()<deadline-1000) {
+          // Wait for the state's ordinary form or its results. The wait notice
+          // can outlast ten seconds, and the state may deliver rows on its own.
+          page=await wait(run,['name','rows','empty'],deadline);
+          if(page.phase==='name'){
+            if(Date.now()>=deadline)throw Error('The Oklahoma name form returned after the lookup deadline.');
             const retry=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'retry-rejected',term},{frameId:0});
-            if(retry?.phase==='dispatched') {
+            if(retry?.phase==='dispatched'){
               run.retried=true;
-              page=await wait(run,['rows','empty'],deadline);
-            } else if (retry?.phase==='name') {
+              // The state cleared its notice and accepted the ordinary form again.
+              // Allow that response five seconds, without extending other searches.
+              responseDeadline=Math.min(deadline+5000,Math.max(deadline,Date.now()+5000));
+              page=await wait(run,['rows','empty'],responseDeadline);
+            }else if(retry?.phase==='name'){
               throw Error('Oklahoma cleared its notice but the original search could not be resubmitted.');
-            } else if (retry?.phase==='rows' || retry?.phase==='empty') {
+            }else if(retry?.phase==='rows' || retry?.phase==='empty' || retry?.phase==='incomplete'){
               page=retry;
+            }else{
+              // The form changed between observation and dispatch. Watch the
+              // original request without submitting a second time.
+              page=await wait(run,['rows','empty'],deadline);
             }
           }
         }
@@ -105,7 +118,14 @@
         run.selectedName=matches[0].name;
         await chrome.tabs.update(run.tabId,{url:detail+run.selected});
       }
-      const page=await wait(run,['detail'],deadline);
+      const openedAt=Date.now();
+      // Only a selected public result can extend the staging page's watchdog.
+      chrome.tabs.sendMessage(run.owner,{action:'ok-filing-opened',id:run.id},{frameId:0}).catch(()=>{});
+      const detailDeadline=Math.min(responseDeadline+3000,Math.max(responseDeadline,openedAt+12000));
+      // The official detail can release its filing history without any user action.
+      // Start the allowance once per selected filing, never once per observation.
+      const verificationDeadline=Math.min(deadline+27000,openedAt+22000);
+      const page=await wait(run,['detail'],detailDeadline,false,verificationDeadline);
       if(page.phase==='verification')return {phase:'source-unavailable',at:'filing detail'};
       if(!page.record || page.record.identifier!==run.selected || normalize(page.record.name)!==normalize(run.selectedName||run.name))
         throw Error('The Oklahoma detail differs from the selected result.');

@@ -15,16 +15,40 @@ async function run(org, mode) {
   const tabs = {
     create: async info => {url=info.url; assert.equal(info.active,false); return {id:9};},
     update: async (_,info) => {url=info.url; selected=true; seenAt=clock;},
-    get: async () => ({id:9,url,status:'complete'}),
+    get: async () => ({id:9,url,status:selected && mode==='detail-loading'?'loading':'complete'}),
     remove: async () => {closed++;},
     sendMessage: async (_,message) => {
+      if(message.action==='ok-filing-opened'){assert.equal(_,42);return;}
       if (selected) {
+        if (mode==='late-detail' && clock-seenAt<6500) return {};
+        if (mode==='ywca-detail' && clock-seenAt<19600) return {verification:true};
+        if (mode==='unreadable-detail') return {};
+        if(mode==='late-blocked') return {verification:true};
         if (mode==='detail' && clock-seenAt<14500) return {verification:true};
         return {result:{identifier:id,name:org.name}};
       }
       if (message.command==='submit') {assert.equal(message.term,org.name); submitted++; seenAt=clock; return {phase:'dispatched'};}
+      if(message.command==='retry-rejected'){
+        if(mode==='form-changed') return {phase:'waiting'};
+        assert.ok(['late-ready','late-resubmit'].includes(mode));
+        assert.equal(message.term,org.name);
+        assert.equal(submitted,1);
+        assert.equal(clock,mode==='late-resubmit'?24400:14400);
+        submitted++;
+        return {phase:'dispatched'};
+      }
       assert.equal(message.command,'inspect');
       if (!submitted) return {phase:'name'};
+      if (mode==='changed-before-notice') {assert.equal(message.term,org.name);return {phase:'changed-name'};}
+      if (mode==='late-resubmit') {
+        if (clock<24400) return {phase:'verification',rejected:true};
+        if (submitted===1) return {phase:'name'};
+        if (clock<27800) return {phase:'waiting'};
+      }
+      if (mode==='persistent-notice' || (['late-ready','automatic-grid','form-changed'].includes(mode) && clock<14400))
+        return {phase:'verification',rejected:true};
+      if (mode==='late-ready' && submitted===1 || mode==='form-changed' && clock===14400) return {phase:'name'};
+      if (['late-detail','late-blocked','ywca-detail','unreadable-detail'].includes(mode) && clock<20800) return {phase:'waiting'};
       if (mode==='blocked' || (mode==='results' && clock-seenAt<6000)) return {phase:'verification',rejected:false};
       return {phase:'rows',rows:[{id,name:org.name}]};
     }
@@ -36,14 +60,26 @@ async function run(org, mode) {
     captureOklahomaDetail:async (_,record)=>({result:{...record,image:'fixture'}})});
   const result=await new Promise(resolve=>listener({action:'ok-first-pass',command:'start',id:'a'.repeat(36),name:submittedName,terms:[org.name]},
     {id:'test',frameId:0,url:origin,tab:{id:42,windowId:2}},resolve));
-  assert.equal(submitted,1);
+  assert.equal(submitted,['late-ready','late-resubmit'].includes(mode)?2:1);
   assert.equal(closed,1);
-  assert.ok(clock<=25000);
+  assert.ok(clock <= 52000);
+  const expectedTime = {ordinary:0, results:6000, detail:14600, 'detail-loading':0, 'late-ready':14400, 'automatic-grid':14400, 'late-detail':27400, 'ywca-detail':40400, 'late-resubmit':27800};
+  if (Object.hasOwn(expectedTime,mode)) assert.equal(clock,expectedTime[mode]);
   if(mode==='suffix' && (org.name.toLowerCase().match(/[a-z0-9]+/g)||[]).length<2){
     assert.equal(result.phase,'complete');
     assert.equal(result.receipts[0].phase,'rows');
     assert.equal(result.receipts[0].rows.length,1);
-  }else if(mode==='blocked'){
+  }else if(mode==='changed-before-notice'){
+    assert.match(result.error,/original search/);assert.equal(clock,0);
+  }else if(mode==='unreadable-detail'){
+    assert.match(result.error,/did not finish loading/);
+    assert.equal(clock,28000);
+  }else if(mode==='late-blocked'){
+    assert.equal(result.phase,'source-unavailable');
+    assert.equal(result.at,'filing detail');
+    assert.equal(clock,42800);
+    assert.equal(result.detail,undefined);
+  }else if(['blocked','persistent-notice'].includes(mode)){
     assert.equal(result.phase,'source-unavailable');
     assert.equal(result.at,'search results');
     assert.equal(clock,25000);
@@ -58,9 +94,9 @@ async function run(org, mode) {
 test('Oklahoma waits on the same page for delayed results and detail, then closes any unresolved check',async()=>{
   assert.equal(new Set(roster.map(x=>x.ein)).size,roster.length);
   for(const org of roster){
-    for(const mode of ['ordinary','results','detail','blocked']) await run(org,mode);
+    for(const mode of ['ordinary','results','detail','blocked','late-detail','detail-loading','late-blocked','late-ready','automatic-grid','persistent-notice','form-changed','ywca-detail','late-resubmit','unreadable-detail','changed-before-notice']) await run(org,mode);
   }
-  console.log(roster.length+' distinct organizations, four timing conditions each');
+  console.log(roster.length+' distinct organizations, fifteen timing conditions each');
 });
 
 test('a filing-name suffix difference still binds the detail to the actual returned name',async()=>{
@@ -102,5 +138,33 @@ test('already-loaded connectors finish from the same search, or release it witho
       assert.equal(display.window.CCIdentityReview.statusLabel(result),result.status);
       assert.equal(display.window.CCIdentityReview.reviewHandoff(result),'');
     }
+  }
+});
+
+test('only the first selected-filing signal for this call can extend its watchdog', async () => {
+  const ui=fs.readFileSync(path.join(__dirname,'../deployment/ok-first-pass-ui.js'),'utf8');
+  const origin='https://charityclarity-final-four-29-2.onrender.com';
+  for(const command of ['start','cancel','open','resume']){
+    let receive,clock=0;
+    const timers=[];
+    const window={
+      addEventListener:(_,fn)=>{receive=fn;},removeEventListener:()=>{},
+      postMessage(message){
+        const send=(channel,callId)=>receive({source:window,origin,data:{channel,callId,response:{phase:'complete'}}});
+        clock=24000;
+        send('cc-ok-filing-opened','different-call');
+        assert.deepEqual(timers,[35000]);
+        send('cc-ok-filing-opened',message.callId);
+        clock=28000;
+        send('cc-ok-filing-opened',message.callId);
+        send('cc-ok-first-response',message.callId);
+      }
+    };
+    const env=vm.createContext({window,location:{origin},performance:{now:()=>clock},
+      crypto:{randomUUID:()=>'message-id'},setTimeout:(_,ms)=>{timers.push(ms);return 1;},clearTimeout:()=>{}});
+    vm.runInContext(ui,env);
+    const result=await env.oklahomaMessage(command,{id:'run-id'});
+    assert.equal(result.phase,'complete');
+    assert.deepEqual(timers,command==='start'?[35000,30000]:[35000]);
   }
 });

@@ -53,6 +53,11 @@ class OklahomaFirstPass(unittest.TestCase):
             <div id="a_grdFilingList"><table><tr><th>View PDF</th><th>Document Number</th><th>Filing Type</th>
             <th>Filing Date</th><th>Page Count</th></tr><tr><td><a onclick='window.open("../CharityDocs/58523820002.pdf"); return false;'>View</a></td>
             <td>58523820002</td><td>Renewal Registration</td><td>February 14, 2023</td><td>4</td></tr></table></div></div>'''
+            if self.mode == "slow-filing":
+                body = ('<p>Please complete the verification below to view entity detail.</p>'
+                        '<template id="released">' + body + '</template>'
+                        '<script>setTimeout(()=>document.querySelector("main").replaceChildren('
+                        'document.querySelector("#released").content.cloneNode(true)),19500)</script>')
         elif req.url != FORM:
             return route.abort()
         elif req.method == "POST" and "singlename=" in (req.post_data or ""):
@@ -70,10 +75,17 @@ class OklahomaFirstPass(unittest.TestCase):
                 body = "<p>No records found.</p>"
             else:
                 body = f'<table id="x_EntityGridView"><tr><td><a href="{DETAIL}">4313036918</a></td><td>{html.escape(self.name)}</td></tr></table>'
+                if self.mode == "slow-filing":
+                    body = ('<template id="results">' + body + '</template>'
+                            '<script>setTimeout(()=>document.querySelector("main").replaceChildren('
+                            'document.querySelector("#results").content.cloneNode(true)),16000)</script>')
                 if self.mode=="duplicate":body=body.replace("</table>",body[body.index("<tr>"):body.index("</table>")]+"</table>")
                 if self.mode=="paged":body+='<a href="#Page$2">2</a>'
         elif req.method == "POST":
             body = '<form method="post"><input name="singlename"><input type="submit" id="q_SearchNameButton" value="Search"></form>'
+            if self.mode == "button-delayed":
+                body = body.replace('id="q_SearchNameButton"', 'disabled id="q_SearchNameButton"')
+                body += '<script>setTimeout(()=>document.querySelector("input[type=submit]").disabled=false,1000)</script>'
         else:
             body = '<form method="post"><label><input type="radio" id="q_RadioButtonList1_0" name="kind" value="name" required>Search by Name</label><input id="q_buttonOk" type="submit" value="Search"></form>'
         route.fulfill(content_type="text/html; charset=utf-8",body="<main>"+body+"</main>")
@@ -83,20 +95,35 @@ class OklahomaFirstPass(unittest.TestCase):
         ident = request_id or str(uuid.uuid4())
         msg = dict(channel="cc-ok-first-request",command=command,id=ident,callId=str(uuid.uuid4()),name=self.name,terms=[self.name])
         result = self.page.evaluate("""msg=>new Promise((resolve,reject)=>{
-          const timer=setTimeout(()=>reject(Error('No extension response')),36000);
+          const timer=setTimeout(()=>reject(Error('No extension response')),60000);
           const done=e=>{if(e.source===window && e.data?.channel==='cc-ok-first-response' && e.data.callId===msg.callId){
             clearTimeout(timer);removeEventListener('message',done);resolve(e.data.response);}};
           addEventListener('message',done);postMessage(msg,location.origin);})""",msg)
         return ident,result
 
-    def test_explicitly_declined_submission_recovers_once(self):
+    def test_slow_search_and_naturally_released_filing(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode = "slow-filing"
+        _,out = self.request()
+        self.assertEqual(out.get("phase"), "detail", out.get("error"))
+        self.assertEqual(len(self.posts), 1)
+        self.assertEqual(out["detail"]["identifier"], "4313036918")
+        self.assertGreater(len(out["detail"]["image"]), 500)
+
+    def test_waits_for_enabled_ordinary_search_button(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode="button-delayed"
+        _,out=self.request()
+        self.assertEqual(out.get("phase"),"detail",out.get("error"))
+        self.assertEqual(len(self.posts),1)
+
+    def test_persistent_rejection_prevents_second_submission(self):
         self.ctx.route(STATE+"/**", self.fixture)
         self.mode="recover"
         _,out=self.request()
-        self.assertEqual(out.get("phase"),"detail",out.get("error"))
-        self.assertEqual(len(self.posts),2)
-        self.assertEqual(self.posts[0],self.posts[1])
-        self.assertEqual(len(out["receipts"]),1)
+        self.assertEqual(out.get("phase"),"source-unavailable",out.get("error"))
+        self.assertEqual(len(self.posts),1)
+        self.assertNotIn("detail",out)
 
     def test_first_pass_and_guardrails(self):
         self.ctx.route(STATE+"/**", self.fixture)

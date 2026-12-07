@@ -36,7 +36,7 @@
     {
       "matches": ["https://business.sos.ok.gov/corp/charityDetail.aspx*"],
       "js": ["ok-verified-detail.js"],
-      "run_at": "document_idle"
+      "run_at": "document_end"
     },
     {
       "matches": ["https://charityclarity-final-four-29-2.onrender.com/*"],

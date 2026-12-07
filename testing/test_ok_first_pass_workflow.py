@@ -38,6 +38,7 @@ class LocalWorkflow(unittest.TestCase):
             source=(browser_fixture.ROOT.parent/"web-staging"/"optimized-workflows.js").read_text(encoding="utf-8")
             code=final_four_asset("optimized-workflows.js",source).replace("https://staging.compliance-express.com",site)
             t.page.add_script_tag(content=code)
+            t.mode="slow-filing"
             writer=PdfWriter()
             writer.add_page(PdfReader(io.BytesIO(certificate(t.name))).pages[0])
             for _ in range(3):writer.add_blank_page(width=612,height=792)
@@ -50,7 +51,7 @@ class LocalWorkflow(unittest.TestCase):
                 rows=t.page.evaluate("""name=>CCOptimized.run({name,ein:'04-2121317',apiBase:location.origin,
                     states:['OK'],credentials:{email:'qa@example.com',device_id:'local-test-device',admin_passcode:'fixture'},
                     externalLookup:()=>{throw Error('Unexpected fallback.')}})""",t.name)
-            self.assertEqual(actions,["ok-first-start","ok-first-finish"])
+            self.assertEqual(actions,["ok-first-start","ok-first-finish"], [(row.get("reason_code"),row.get("comments")) for row in rows])
             self.assertEqual(rows[0]["matched_registry_identifier"],"4313036918")
             self.assertEqual(rows[0]["status"],"Delinquent")
             self.assertTrue(rows[0]["evidence_url"])

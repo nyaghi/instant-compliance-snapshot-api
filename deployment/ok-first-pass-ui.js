@@ -1,5 +1,7 @@
 function oklahomaMessage(command, request, signal) {
   const callId = crypto.randomUUID();
+  const started=performance.now();
+  let filingOpened=false;
   return new Promise((resolve, reject) => {
     const clean = () => {
       clearTimeout(timer);
@@ -12,13 +14,24 @@ function oklahomaMessage(command, request, signal) {
       reject(Error('Oklahoma check stopped.'));
     };
     const receive = event => {
-      if(event.source!==window || event.origin!==location.origin || event.data?.channel!=='cc-ok-first-response' || event.data.callId!==callId)return;
+      if(event.source!==window || event.origin!==location.origin || event.data?.callId!==callId)return;
+      if(event.data.channel==='cc-ok-filing-opened' && command==='start' && !filingOpened){
+        filingOpened=true;
+        // Retain the original 35 seconds unless a selected filing needs longer.
+        // Leave room for 22 seconds of observation, six for capture, and delivery.
+        const elapsed=performance.now()-started;
+        const remaining=Math.min(60000-elapsed,Math.max(35000-elapsed,30000));
+        clearTimeout(timer);
+        timer=setTimeout(abort,Math.max(0,remaining));
+        return;
+      }
+      if(event.data.channel!=='cc-ok-first-response')return;
       clean();
       const response=event.data.response;
       if(!response || response.error)reject(Error(response?.error || 'No Oklahoma connector response.'));
       else resolve(response);
     };
-    const timer=setTimeout(abort,35000);
+    let timer=setTimeout(abort,35000);
     if(signal?.aborted){abort();return;}
     window.addEventListener('message',receive);
     signal?.addEventListener('abort',abort,{once:true});
