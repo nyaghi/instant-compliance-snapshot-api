@@ -75,7 +75,7 @@ class OklahomaFirstPass(unittest.TestCase):
                     if self.mode == "reset-name":
                         edit = "document.querySelector('input').value='';"
                     body += "<script>setTimeout(()=>{document.querySelector('p').remove();" + edit + "},1000)</script>"
-            elif self.mode == "empty":
+            elif self.mode in ("empty","later-refusals"):
                 body = "<p>No records found.</p>"
             else:
                 body = f'<table id="x_EntityGridView"><tr><td><a href="{DETAIL}">4313036918</a></td><td>{html.escape(self.name)}</td></tr></table>'
@@ -87,10 +87,10 @@ class OklahomaFirstPass(unittest.TestCase):
                 if self.mode=="paged":body+='<a href="#Page$2">2</a>'
         elif req.method == "POST":
             body = '<form method="post"><input name="singlename"><input type="submit" id="q_SearchNameButton" value="Search"></form>'
-            if self.mode in ("brief-refusal","cancel-only","short-notice-only"):
+            if self.mode in ("brief-refusal","cancel-only","short-notice-only","later-refusals"):
                 body += """<p id="notice"></p><script>
                   document.querySelector('form').addEventListener('submit',event=>{
-                    if(window.testClicked)return;
+                    if(window.testClicked || (MODE==='later-refusals' && document.querySelector('[name=singlename]').value==='First published alias'))return;
                     window.testClicked=true;
                     if(MODE!=='short-notice-only')event.preventDefault();
                     if(MODE!=='cancel-only') {
@@ -106,10 +106,10 @@ class OklahomaFirstPass(unittest.TestCase):
             body = '<form method="post"><label><input type="radio" id="q_RadioButtonList1_0" name="kind" value="name" required>Search by Name</label><input id="q_buttonOk" type="submit" value="Search"></form>'
         route.fulfill(content_type="text/html; charset=utf-8",body="<main>"+body+"</main>")
 
-    def request(self, command="start", request_id=None):
+    def request(self, command="start", request_id=None,terms=None):
         import uuid
         ident = request_id or str(uuid.uuid4())
-        msg = dict(channel="cc-ok-first-request",command=command,id=ident,callId=str(uuid.uuid4()),name=self.name,terms=[self.name])
+        msg = dict(channel="cc-ok-first-request",command=command,id=ident,callId=str(uuid.uuid4()),name=self.name,terms=terms or [self.name])
         result = self.page.evaluate("""msg=>new Promise((resolve,reject)=>{
           const timer=setTimeout(()=>reject(Error('No extension response')),60000);
           const done=e=>{if(e.source===window && e.data?.channel==='cc-ok-first-response' && e.data.callId===msg.callId){
@@ -177,6 +177,16 @@ class OklahomaFirstPass(unittest.TestCase):
         self.assertIn("clickEvent",result["firstSearch"])
         self.assertIn("retryClickEvent",result["firstSearch"])
         self.assertGreaterEqual(result["firstSearch"]["retried"],result["firstSearch"]["cleared"])
+
+    def test_each_later_term_recovers_only_its_own_refused_action(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode="later-refusals"
+        terms=["First published alias","Second published alias","Third published alias"]
+        _,out=self.request(terms=terms)
+        self.assertEqual(out.get("phase"),"complete",out)
+        self.assertEqual([r["term"] for r in out["receipts"]],terms)
+        self.assertEqual(len(self.posts),3)
+        self.assertEqual([t["clicks"] for t in out["firstSearch"]["following"]],[2,2])
 
     def test_cancelled_form_without_registry_refusal_does_not_repeat(self):
         self.ctx.route(STATE+"/**", self.fixture)

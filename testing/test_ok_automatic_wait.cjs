@@ -375,6 +375,10 @@ test('two completed pages allow only the submitted third query a bounded respons
       const result=await new Promise(done=>listener({action:'ok-first-pass',command:'start',id:'a'.repeat(36),name:org.name,terms},
         {id:'test',frameId:0,url:'https://charityclarity-final-four-29-2.onrender.com',tab:{id:42,windowId:2}},done));
       assert.equal(clicks,3);
+      assert.equal(result.firstSearch.following.length,2);
+      assert.equal(result.firstSearch.following[0].clicks,1);
+      assert.equal(result.firstSearch.following[1].clicks,noticeClears===28000?2:1);
+      assert.ok(result.firstSearch.following[1].opened>=result.firstSearch.following[0].opened);
       assert.equal(retryClicks,noticeClears===28000?1:0);
       if(noticeClears===Infinity){
         assert.equal(result.phase,'source-unavailable');assert.equal(result.progress.completed.length,2);assert.equal(clock,32400);

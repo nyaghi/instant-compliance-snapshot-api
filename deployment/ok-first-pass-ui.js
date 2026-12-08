@@ -48,17 +48,23 @@ function oklahomaMessage(command, request, signal, trace) {
       clean();
       const response=event.data.response;
       if(trace && response?.firstSearch){
-        const t=response.firstSearch, detail={state:'OK'};
-        if(Number.isFinite(t.clicked)){
-          detail.clicked_at=t.clicked;
-          if(t.clicks===1 || t.clicks===2)detail.search_clicks=t.clicks;
+        const first=response.firstSearch;
+        const observations=[first,...(Array.isArray(first.following)?first.following.slice(0,39):[])];
+        observations.forEach((t,index)=>{
+          const detail={state:'OK',term_number:index+1};
+          if(request.terms?.[index])detail.term=request.terms[index];
+          if(!t)return;
+          if(Number.isFinite(t.opened))detail.term_opened_at=t.opened;
+          if(Number.isFinite(t.ready))detail.form_ready_at=t.ready;
+          if(Number.isFinite(t.clicked))detail.clicked_at=t.clicked;
+          if([0,1,2].includes(t.clicks))detail.search_clicks=t.clicks;
           for(const key of ['attached','notice','cleared','visible','read','last','refused','cancelled','postNavigation','retried','clickEvent','retryClickEvent']){
             const ms=t[key]-t.clicked;
             if(Number.isFinite(ms) && ms>=0 && ms<=60000)detail[key+'_ms']=ms;
           }
           if(['waiting','verification','rows','empty','name','incomplete','changed-name'].includes(t.lastPhase))detail.last_phase=t.lastPhase;
-          trace('Oklahoma first search observed',detail);
-        }
+          trace(index===0?'Oklahoma first search observed':'Oklahoma later search observed',detail);
+        });
       }
       if(response?.firstSearch)delete response.firstSearch;
       if(response?.error && /^Oklahoma did not finish loading the (search form|name form|search results) within the lookup deadline\.$/.test(response.error)){
