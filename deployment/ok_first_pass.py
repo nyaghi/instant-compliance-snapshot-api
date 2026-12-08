@@ -125,12 +125,22 @@ def finish(master, scope, outcome, *, store=None):
             if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not 1<=len(item["name"].strip())<=500 or not re.fullmatch(r"\d{1,20}", str(item.get("id",""))):
                 raise ValueError("An Oklahoma result row is incomplete.")
             if filing_name_key(item["name"])==filing_name_key(scope["name"]):
-                matched.append((i,item["id"]))
+                matched.append((i,item))
     if outcome.get("phase") == "detail":
         detail = outcome.get("detail")
-        if not isinstance(detail, dict) or not isinstance(detail.get("name"),str) or matched != [(len(receipts)-1,detail.get("identifier"))]:
+        if not isinstance(detail, dict) or not isinstance(detail.get("name"), str):
+            raise ValueError("The selected Oklahoma detail is incomplete.")
+        former_ids = set()
+        if len(matched) > 1 and all(index == len(receipts)-1 for index, _ in matched):
+            current_names = [item for _, item in matched if item.get("legalNameStatus") == "legal in use"]
+            former = [item for _, item in matched if item.get("legalNameStatus") == "legal former"]
+            if (len(current_names) == 1 and len(former) + 1 == len(matched)
+                    and len({item["id"] for _, item in matched}) == len(matched)):
+                former_ids = {item["id"] for item in former}
+                matched = [(len(receipts)-1, current_names[0])]
+        if len(matched) != 1 or (matched[0][0], matched[0][1]["id"]) != (len(receipts)-1, detail.get("identifier")):
             raise ValueError("The filing is not the unique matching record in the completed Oklahoma search.")
-        selected = next(item for item in receipts[-1]["rows"] if item["id"] == detail["identifier"])
+        selected = matched[0][1]
         if norm(selected["name"]) != norm(detail["name"]):
             raise ValueError("The filing detail name differs from the selected Oklahoma search row.")
         # Oklahoma's established matching policy inspects page one. A unique full name
@@ -140,7 +150,10 @@ def finish(master, scope, outcome, *, store=None):
             if not norm(scope["name"]) or not master.registry_name_is_safe_for_org(detail["name"],scope["name"],scope["ein"]):
                 raise ValueError("The Oklahoma name does not establish this filing identity.")
             rivals = [item for receipt in receipts for item in receipt["rows"]
-                      if item["id"] != detail["identifier"] and master.registry_name_is_safe_for_org(item["name"],scope["name"],scope["ein"])]
+                      if item["id"] != detail["identifier"]
+                      and not (item["id"] in former_ids and item.get("legalNameStatus") == "legal former"
+                               and filing_name_key(item["name"]) == filing_name_key(scope["name"]))
+                      and master.registry_name_is_safe_for_org(item["name"],scope["name"],scope["ein"])]
             if rivals and not confirms_competing_name(master, scope, detail, rivals):
                 options = list(dict.fromkeys(f"{item['name']} ({item['id']})" for item in [selected, *rivals]))
                 raise ValueError("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
@@ -149,6 +162,10 @@ def finish(master, scope, outcome, *, store=None):
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
         result = ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
                                                       verified_record_name=selected["name"]), detail, store=store)
+        if former_ids:
+            note = " Oklahoma lists the matching legal name as In use on this filing and Former on filing " + ", ".join(sorted(former_ids)) + "."
+            for field in ("comments", "source_note"):
+                result[field] = result.get(field, "") + note
         if rivals:
             basis = "the EIN displayed on the filing" if detail.get("ein") else "the legal name and full office address in the same-EIN organization profile"
             note = f" A similarly named filing was also found. Filing {detail['identifier']} matched {basis}."

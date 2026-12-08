@@ -30403,6 +30403,11 @@ def nj_result_from_body(page, org, result, body, ein_digits):
             registry_name = useful_registry_name(re.split(r"\b(?:Federal\s+EIN|EIN|Status|Registration)\b", line_text, maxsplit=1, flags=re.I)[0])
             if registry_name:
                 break
+    if selected_fields and canonical_ein_digits(selected_fields["crsm_federalein"]) == ein_digits:
+        source_name = selected_fields["name"]
+        legal_name = re.split(r"\s+(?:dba|d/b/a|doing business as)\s+", source_name, maxsplit=1, flags=re.I)[0]
+        if legal_name != source_name and legal_name.strip().casefold() == (registry_name or "").strip().casefold():
+            registry_name = source_name
     result.matched_registry_name = registry_name
     result._cc_nj_completed_future_detail = nj_completed_future_detail(body,ein_digits)
     nj_context = nj_filing_context_from_body(body)

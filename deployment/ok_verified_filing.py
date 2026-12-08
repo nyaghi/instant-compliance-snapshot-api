@@ -20,7 +20,8 @@ def certificate_document(rows):
         if not isinstance(row, dict) or not re.fullmatch(r"[0-9]{1,16}", str(row.get("document", ""))):
             raise ValueError("Invalid filing history.")
         kind = row.get("type")
-        if kind not in {"Renewal Registration", "Renewal Registration - EZ", "Application for Registration"}:
+        if kind not in {"Renewal Registration", "Renewal Registration - EZ", "Application for Registration",
+                        "Application for Registration - EZ"}:
             raise ValueError("This history includes another filing type and needs comparison with the full record.")
         when = datetime.strptime(row["date"], "%B %d, %Y").date()
         if when > date.today():
@@ -30,6 +31,8 @@ def certificate_document(rows):
     choices = [row for when, row in dated if when == latest]
     if len(choices) != 1:
         raise ValueError("The newest filing period contains competing records.")
+    if choices[0]["type"] == "Application for Registration - EZ":
+        raise ValueError("The newest filing is an EZ application and needs comparison with the full record.")
     return choices[0]
 
 
