@@ -111,3 +111,15 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, pre
     return {...base,reason_code:'OK_SOURCE_INCOMPLETE',comments:error.message,source_note:error.message};
   }
 }
+  async function collectOklahomaFirst(states, collect, signal, trace) {
+    trace('Oklahoma isolated collector started', {state: 'OK'});
+    try {
+      await collect('OK');
+    } finally {
+      if (!signal?.aborted) {
+        const remaining = states.filter(state => state !== 'OK');
+        trace('Oklahoma isolated collector released', {states: remaining});
+        await Promise.all(remaining.map(collect));
+      }
+    }
+  }

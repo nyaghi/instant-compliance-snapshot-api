@@ -521,6 +521,13 @@ def final_four_asset(name, text):
             replace('...(external.includes("ND")?', '...(external.includes("OK")?{ok_firstpass:true}:{}),...(external.includes("ND")?')
             replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal}):await externalLookup(state,names,signal);")
             code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')
+            replace('connector=Promise.all(dispatchOrder.map(async state=>{',
+                    'const collectState=async state=>{')
+            replace('      })).then(()=>{externalDone=true;});', '''      };
+      const isolate = external.includes('OK') && dispatchOrder.length > 1 &&
+        new URLSearchParams(location.search).get('ok_browser_order') === 'isolated';
+      connector = (isolate ? collectOklahomaFirst(dispatchOrder, collectState, signal, trace)
+        : Promise.all(dispatchOrder.map(collectState))).then(()=>{externalDone=true;});''')
             replace('  window.CCOptimized=Object.freeze({run,', code+"\n  window.CCOptimized=Object.freeze({oklahomaLookup,oklahomaMessage,run,")
     elif name == 'sales-mode.js':
         replace("const VERSION = '2026.09.29.1-sales';", "const VERSION = '2026.09."+TRIAL_RELEASE_LABEL+"-sales-trial';")
