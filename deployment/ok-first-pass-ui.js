@@ -2,27 +2,46 @@ function oklahomaMessage(command, request, signal) {
   const callId = crypto.randomUUID();
   const started=performance.now();
   let filingOpened=false;
+  let filing='',stage='';
   return new Promise((resolve, reject) => {
     const clean = () => {
       clearTimeout(timer);
       window.removeEventListener('message',receive);
       signal?.removeEventListener('abort',abort);
     };
-    const abort = () => {
+    const cancel = () => {
       window.postMessage({channel:'cc-ok-first-request', callId:crypto.randomUUID(), command:'cancel',id:request.id},location.origin);
       clean();
+    };
+    const abort = () => {
+      cancel();
       reject(Error('Oklahoma check stopped.'));
+    };
+    const expired = () => {
+      cancel();
+      resolve({phase:'connector-deadline',filing,stage});
+    };
+    const allowDetail = () => {
+      const elapsed=performance.now()-started;
+      clearTimeout(timer);
+      timer=setTimeout(expired,Math.max(0,Math.min(60000-elapsed,Math.max(35000-elapsed,30000))));
     };
     const receive = event => {
       if(event.source!==window || event.origin!==location.origin || event.data?.callId!==callId)return;
       if(event.data.channel==='cc-ok-filing-opened' && command==='start' && !filingOpened){
         filingOpened=true;
-        // Retain the original 35 seconds unless a selected filing needs longer.
-        // Leave room for 22 seconds of observation, six for capture, and delivery.
-        const elapsed=performance.now()-started;
-        const remaining=Math.min(60000-elapsed,Math.max(35000-elapsed,30000));
-        clearTimeout(timer);
-        timer=setTimeout(abort,Math.max(0,remaining));
+        if(typeof event.data.filing==='string' && /^\d{1,20}$/.test(event.data.filing))filing=event.data.filing;
+        stage='navigation';
+        allowDetail();
+        return;
+      }
+      if(event.data.channel==='cc-ok-detail-stage' && command==='start' && filing && event.data.filing===filing){
+        if(stage==='navigation' && event.data.stage==='reading'){
+          stage='reading';
+          allowDetail();
+        }else if(event.data.stage==='capture' && (stage==='navigation' || stage==='reading')){
+          stage='capture';
+        }
         return;
       }
       if(event.data.channel!=='cc-ok-first-response')return;
@@ -34,7 +53,7 @@ function oklahomaMessage(command, request, signal) {
         reject(Error(response?.error || 'No Oklahoma connector response.'));
       }else resolve(response);
     };
-    let timer=setTimeout(abort,35000);
+    let timer=setTimeout(expired,35000);
     if(signal?.aborted){abort();return;}
     window.addEventListener('message',receive);
     signal?.addEventListener('abort',abort,{once:true});
@@ -82,6 +101,14 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, pre
       const comments='Oklahoma returned a verification notice before the search completed. Registration remains unconfirmed.';
       return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_INTERRUPTED',
         source_availability:{schema:1,kind:'source_error'}};
+    }
+    if(response.phase==='connector-deadline'){
+      const step={navigation:'its detail page was opening',reading:'Aurora was waiting for its filing details',capture:'Aurora was capturing the verified filing details'}[response.stage];
+      const comments=response.filing && step
+        ? 'Aurora selected Oklahoma filing '+response.filing+' and reached its time limit while '+step+'. Registration remains unconfirmed.'
+        : 'Aurora reached its Oklahoma connector time limit before it received a verified result. Registration remains unconfirmed.';
+      return {...base,comments,source_note:comments,reason_code:'OK_CONNECTOR_DEADLINE',
+        ...(response.filing && step?{source_url:'https://business.sos.ok.gov/corp/charityDetail.aspx?id='+response.filing}:{})};
     }
     if(response.phase==='search-timeout'){
       const comments=response.message+' Registration remains unconfirmed.';

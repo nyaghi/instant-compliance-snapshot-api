@@ -36,7 +36,11 @@
   }
   async function wait(run, phases, deadline, quickRejection=false, verificationDeadline=deadline) {
     let last=null;
-    while(Date.now()<deadline && !run.stopped) {
+    // Navigation can finish after the polling deadline with the actual filing
+    // already on screen. Inspect that selected document once before timing out.
+    let firstDetail=phases.includes('detail');
+    while(!run.stopped && (firstDetail || Date.now()<deadline)) {
+      firstDetail=false;
       const page=await observe(run);
       last=page;
       if(page?.phase==='changed-name')throw Error('The Oklahoma name field changed after submission. The original search could not be verified.');
@@ -48,7 +52,7 @@
       } else {
         if(page && (phases.includes(page.phase) || page.phase==='incomplete'))return page;
       }
-      await new Promise(resolve=>setTimeout(resolve,200));
+      if(Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,200));
     }
     if(!run.stopped && last?.phase==='verification')return last;
     if(run.stopped)throw Error('Oklahoma check stopped.');
@@ -137,11 +141,15 @@
         if(matches.length!==1)throw Error('Oklahoma returned competing records with the same name. Confirm the filing identity.');
         run.selected=matches[0].id;
         run.selectedName=matches[0].name;
+        // Notify the owner before navigation, which can itself stall.
+        chrome.tabs.sendMessage(run.owner,{action:'ok-filing-opened',id:run.id,filing:run.selected},{frameId:0}).catch(()=>{});
         await chrome.tabs.update(run.tabId,{url:detail+run.selected});
       }
       const openedAt=Date.now();
-      // Only a selected public result can extend the staging page's watchdog.
-      chrome.tabs.sendMessage(run.owner,{action:'ok-filing-opened',id:run.id},{frameId:0}).catch(()=>{});
+      function reportStage(stage){
+        chrome.tabs.sendMessage(run.owner,{action:'ok-detail-stage',id:run.id,filing:run.selected,stage},{frameId:0}).catch(()=>{});
+      }
+      reportStage('reading');
       const detailDeadline=Math.min(responseDeadline+3000,Math.max(responseDeadline,openedAt+12000));
       // The official detail can release its filing history without any user action.
       // Start the allowance once per selected filing, never once per observation.
@@ -150,6 +158,7 @@
       if(page.phase==='verification')return unavailable('filing detail');
       if(!page.record || page.record.identifier!==run.selected || normalize(page.record.name)!==normalize(run.selectedName||run.name))
         throw Error('The Oklahoma detail differs from the selected result.');
+      reportStage('capture');
       const captured=await captureOklahomaDetail(run.tabId,page.record);
       return {phase:'detail',detail:captured.result,receipts:run.receipts};
     }

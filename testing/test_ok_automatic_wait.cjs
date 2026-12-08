@@ -8,18 +8,25 @@ const roster = process.env.CC_OK_TEST_ROSTER ? JSON.parse(fs.readFileSync(proces
 
 async function run(org, mode) {
   let clock = 0, submitted = 0, closed = 0, seenAt = 0, listener;
-  let url, selected = false, reloads = 0;
+  let url, selected = false, reloads = 0, announced = false;
   const id = org.ein.replace(/\D/g,'');
   const submittedName = mode==='suffix' ? org.name+', Inc.' : org.name;
   const origin = 'https://charityclarity-final-four-29-2.onrender.com';
   const tabs = {
     create: async info => {url=info.url; assert.equal(info.active,false); return {id:9};},
-    update: async (_,info) => {url=info.url; selected=true; seenAt=clock;},
+    update: async (_,info) => {
+      if(mode==='navigation-handoff'){
+        assert.ok(announced,'filing selection must reach the owner before a slow navigation');
+        clock+=15200;
+      }
+      url=info.url; selected=true; seenAt=clock;
+    },
     get: async () => ({id:9,url,status:selected && mode==='detail-loading'?'loading':'complete'}),
     remove: async () => {closed++;},
     reload: async tabId => {assert.equal(tabId,9); assert.equal(submitted,0); reloads++;},
     sendMessage: async (_,message) => {
-      if(message.action==='ok-filing-opened'){assert.equal(_,42);return;}
+      if(message.action==='ok-filing-opened'){assert.equal(_,42);announced=true;return;}
+      if(message.action==='ok-detail-stage'){assert.equal(_,42);assert.equal(message.filing,id);return;}
       if (selected) {
         if (mode==='late-detail' && clock-seenAt<6500) return {};
         if (mode==='ywca-detail' && clock-seenAt<19600) return {verification:true};
@@ -50,7 +57,7 @@ async function run(org, mode) {
       if (mode==='persistent-notice' || (['late-ready','automatic-grid','form-changed'].includes(mode) && clock<14400))
         return {phase:'verification',rejected:true};
       if (mode==='late-ready' && submitted===1 || mode==='form-changed' && clock===14400) return {phase:'name'};
-      if (['late-detail','late-blocked','ywca-detail','unreadable-detail'].includes(mode) && clock<20800) return {phase:'waiting'};
+      if (['navigation-handoff','late-detail','late-blocked','ywca-detail','unreadable-detail'].includes(mode) && clock<20800) return {phase:'waiting'};
       if (mode==='blocked' || (mode==='results' && clock-seenAt<6000)) return {phase:'verification',rejected:false};
       return {phase:'rows',rows:[{id,name:org.name}]};
     }
@@ -66,6 +73,7 @@ async function run(org, mode) {
   assert.equal(reloads,['opening-gateway','persistent-gateway'].includes(mode)?1:0);
   assert.equal(closed,1);
   assert.ok(clock <= 52000);
+  if(mode==='navigation-handoff')assert.equal(clock,36000);
   const expectedTime = {ordinary:0, results:6000, detail:14600, 'detail-loading':0, 'late-ready':14400, 'automatic-grid':14400, 'late-detail':27400, 'ywca-detail':40400, 'late-resubmit':27800};
   if (Object.hasOwn(expectedTime,mode)) assert.equal(clock,expectedTime[mode]);
   if(mode==='suffix' && (org.name.toLowerCase().match(/[a-z0-9]+/g)||[]).length<2){
@@ -117,6 +125,47 @@ test('refresh an initial gateway failure only once within the original deadline'
   for(const org of roster){
     await run(org,'opening-gateway');
     await run(org,'persistent-gateway');
+  }
+});
+
+test('announce the matched filing before waiting for detail navigation',async()=>{
+  for(const org of roster)await run(org,'navigation-handoff');
+});
+
+test('an Oklahoma deadline keeps the last filing stage and a user stop stays a cancellation',async()=>{
+  const ui=fs.readFileSync(path.join(__dirname,'../deployment/ok-first-pass-ui.js'),'utf8');
+  const origin='https://charityclarity-final-four-29-2.onrender.com';
+  for(const org of roster)for(const stage of ['search','navigation','reading','capture','user-stop']){
+    let receive,expire,clock=0,cancelled=0;
+    const controller=new AbortController();
+    const filing=org.ein.replace(/\D/g,'');
+    const window={addEventListener:(_,f)=>{receive=f;},removeEventListener:()=>{},postMessage(m){
+      if(m.command==='cancel'){cancelled++;return;}
+      const emit=(channel,extra={})=>receive({source:window,origin,data:{channel,callId:m.callId,filing,...extra}});
+      clock=20000;
+      if(stage!=='search')emit('cc-ok-filing-opened');
+      if(stage==='reading'||stage==='capture')emit('cc-ok-detail-stage',{stage:'reading'});
+      if(stage==='capture')emit('cc-ok-detail-stage',{stage:'capture'});
+      emit('cc-ok-detail-stage',{filing:'different',stage:'capture'});
+      if(stage==='user-stop')controller.abort();else expire();
+    }};
+    const env=vm.createContext({window,location:{origin},crypto:{randomUUID:()=>'request'},performance:{now:()=>clock},
+      clearTimeout:()=>{},setTimeout:(fn,ms)=>{expire=fn;assert.ok(clock+ms<=60000);return 1;},AbortSignal,
+      fetch:async(_,opts)=>{assert.equal(JSON.parse(opts.body).action,'ok-first-start');return {ok:true,json:async()=>({id:'test',terms:[org.name]})};}});
+    vm.runInContext(ui,env);
+    const pending=env.oklahomaLookup({apiBase:'',name:org.name,ein:org.ein,aliases:[],credentials:{},signal:controller.signal});
+    if(stage==='user-stop')await assert.rejects(pending,/stopped/);
+    else{
+      const result=await pending;
+      assert.equal(result.reason_code,'OK_CONNECTOR_DEADLINE');
+      assert.equal(result.success,false);
+      assert.equal(result.evidence_url,undefined);
+      if(stage!=='search'){
+        assert.ok(result.source_url.endsWith('id='+filing));
+        assert.ok(result.comments.includes({navigation:'page was opening',reading:'waiting for its filing details',capture:'capturing the verified filing details'}[stage]));
+      }else assert.ok(result.source_url.endsWith('charityInquiryFind.aspx'));
+    }
+    assert.equal(cancelled,1);
   }
 });
 

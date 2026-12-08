@@ -7,9 +7,9 @@
   document.documentElement.dataset.ccOkFirstPass = '1';
   const firstPassCalls=new Map();
   chrome.runtime.onMessage.addListener((message,sender)=>{
-    if(sender.id!==chrome.runtime.id || sender.tab || message?.action!=='ok-filing-opened')return;
+    if(sender.id!==chrome.runtime.id || sender.tab || !['ok-filing-opened','ok-detail-stage'].includes(message?.action))return;
     const callId=firstPassCalls.get(message.id);
-    if(callId)window.postMessage({channel:'cc-ok-filing-opened',callId},origin);
+    if(callId)window.postMessage({channel:'cc-'+message.action,callId,filing:message.filing,stage:message.stage},origin);
   });
   window.addEventListener('message', async event => {
     const m=event.data;
