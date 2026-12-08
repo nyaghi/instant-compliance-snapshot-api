@@ -48,20 +48,50 @@
     const times={attached:Date.now()};
     let sawNotice=false;
     function sample() {
-      const phase=inspect().phase;
+      const state=inspect(),phase=state.phase;
       const now=Date.now();
-      if(phase==='verification') {times.notice ??= now;sawNotice=true;}
+      if(phase==='verification') {times.notice ??= now;if(state.rejected)times.refused=now;sawNotice=true;}
       else if(sawNotice){times.cleared ??= now;sawNotice=false;}
       const grid=(document.querySelector('main')||document.body).querySelector('[id$="_EntityGridView"]');
       if((phase==='rows' && grid?.getClientRects().length) || phase==='empty') {times.visible ??= now;close();}
     }
     const observer=new MutationObserver(sample);
     const timeout=setTimeout(close,35000);
-    function close(){observer.disconnect();clearTimeout(timeout);}
+    function onNavigate(event){
+      if(event.formData && event.destination.url===searchUrl)times.postNavigation ??= Date.now();
+    }
+    window.navigation?.addEventListener('navigate',onNavigate);
+    function close(){observer.disconnect();clearTimeout(timeout);window.navigation?.removeEventListener('navigate',onNavigate);}
     firstProbe={times,close};
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden']});
     sample();
     return times;
+  }
+  function retryReady(term){
+    const p=firstProbe,t=p?.times,form=nameForm();
+    return !!(p && form && p.button===form.button && p.term===term &&
+      form.field.value===term && t.cancelled && t.refused && t.cleared>=t.refused &&
+      !t.postNavigation && !t.retried && window.navigation);
+  }
+  // Capture the page's decision on the native form action. A click and an
+  // accepted navigation are distinct, and neither proves receipt by the registry.
+  function dispatchSearch(button,term,first,retry){
+    const at=Date.now();
+    if(!first){button.click();return {phase:'dispatched',clicked:at};}
+    const times=observeFirstSearch(!retry);
+    firstProbe.button=button;firstProbe.term=term;
+    if(retry)times.retried=at;
+    let click,submission;
+    const onClick=e=>{if(e.target===button){click=e;times[retry?'retryClickEvent':'clickEvent']=Date.now();}};
+    const onSubmit=e=>{if(e.target===button.form)submission=e;};
+    window.addEventListener('click',onClick,true);
+    window.addEventListener('submit',onSubmit,true);
+    try{button.click();}finally{
+      window.removeEventListener('click',onClick,true);
+      window.removeEventListener('submit',onSubmit,true);
+    }
+    if(click?.defaultPrevented || submission?.defaultPrevented)times.cancelled ??= at;
+    return {phase:'dispatched',clicked:at,clickEvent:times[retry?'retryClickEvent':'clickEvent'],postNavigation:times.postNavigation};
   }
   // A form POST may replace the document. Start observing the replacement
   // at content-script attachment, before the worker's next read.
@@ -73,6 +103,9 @@
     const state=inspect();
     // The worker sends this command only after observing the explicit rejection.
     if (m.command==='retry-rejected' && state.phase==='name') {
+      if((m.requireRefusal && !retryReady(m.term)) || (m.firstSearch && (firstProbe?.times.postNavigation || firstProbe?.times.retried))){
+        reply({phase:'waiting'});return;
+      }
       const form=nameForm();
       if (!form || typeof m.term!=='string' || !m.term.trim() || m.term.length>300) {
         reply({phase:'waiting'}); return;
@@ -84,7 +117,7 @@
       }
       const current=inspect();
       if (current.phase==='name' && nameForm()?.button===form.button && form.field.isConnected && form.field.value===m.term) {
-        reply({phase:'dispatched'}); form.button.click(); return;
+        reply(dispatchSearch(form.button,m.term,m.firstSearch,true)); return;
       }
       reply(current); return;
     }
@@ -93,7 +126,7 @@
       if(typeof m.term==='string' && value?.trim() && value!==m.term){
         reply({phase:'changed-name'});return;
       }
-      if(m.firstSearch)state.firstDom=observeFirstSearch();
+      if(m.firstSearch){state.firstDom=observeFirstSearch();state.retryReady=state.phase==='name' && retryReady(m.term);}
       reply(state);return;
     }
     if (m.command==='choose' && state.phase==='choose') {
@@ -109,8 +142,8 @@
       if (!submit || submit.disabled) {reply({phase:'waiting'});return;}
       field.value=m.term;field.dispatchEvent(new Event('input',{bubbles:true}));
       field.dispatchEvent(new Event('change',{bubbles:true}));
-      if(m.firstSearch)observeFirstSearch(true);
-      reply({phase:'dispatched',clicked:Date.now()}); submit.click(); return;
+      if(!submit.isConnected || nameForm()?.button!==submit || nameForm()?.field!==field || field.value!==m.term){reply({phase:'waiting'});return;}
+      reply(dispatchSearch(submit,m.term,m.firstSearch,false));return;
     }
     reply(state);
   });

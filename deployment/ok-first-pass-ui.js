@@ -51,7 +51,8 @@ function oklahomaMessage(command, request, signal, trace) {
         const t=response.firstSearch, detail={state:'OK'};
         if(Number.isFinite(t.clicked)){
           detail.clicked_at=t.clicked;
-          for(const key of ['attached','notice','cleared','visible','read','last']){
+          if(t.clicks===1 || t.clicks===2)detail.search_clicks=t.clicks;
+          for(const key of ['attached','notice','cleared','visible','read','last','refused','cancelled','postNavigation','retried','clickEvent','retryClickEvent']){
             const ms=t[key]-t.clicked;
             if(Number.isFinite(ms) && ms>=0 && ms<=60000)detail[key+'_ms']=ms;
           }
@@ -122,6 +123,11 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal,trace
         : 'Aurora reached its Oklahoma connector time limit before it received a verified result. Registration remains unconfirmed.';
       return {...base,comments,source_note:comments,reason_code:'OK_CONNECTOR_DEADLINE',
         ...(response.filing && step?{source_url:'https://business.sos.ok.gov/corp/charityDetail.aspx?id='+response.filing}:{})};
+    }
+    if(response.phase==='form-no-result' && plan.terms.includes(response.term)){
+      const count=response.clicks===2?'twice':'once';
+      const comments='Oklahoma returned to the enabled name form. Aurora attempted Search '+count+' for “'+response.term+'” and received no result list. Registration remains unconfirmed.';
+      return {...base,reason_code:'OK_FORM_NO_RESULT',comments,source_note:comments};
     }
     if(response.phase==='search-timeout'){
       const comments=response.message+' Registration remains unconfirmed.';

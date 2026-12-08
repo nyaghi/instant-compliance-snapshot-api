@@ -87,6 +87,18 @@ class OklahomaFirstPass(unittest.TestCase):
                 if self.mode=="paged":body+='<a href="#Page$2">2</a>'
         elif req.method == "POST":
             body = '<form method="post"><input name="singlename"><input type="submit" id="q_SearchNameButton" value="Search"></form>'
+            if self.mode in ("brief-refusal","cancel-only","short-notice-only"):
+                body += """<p id="notice"></p><script>
+                  document.querySelector('form').addEventListener('submit',event=>{
+                    if(window.testClicked)return;
+                    window.testClicked=true;
+                    if(MODE!=='short-notice-only')event.preventDefault();
+                    if(MODE!=='cancel-only') {
+                      setTimeout(()=>document.querySelector('#notice').textContent='Please wait for security verification to complete and try again.',35);
+                      setTimeout(()=>document.querySelector('#notice').textContent='',55);
+                    }
+                  });
+                  </script>""".replace("MODE",repr(self.mode))
             if self.mode == "button-delayed":
                 body = body.replace('id="q_SearchNameButton"', 'disabled id="q_SearchNameButton"')
                 body += '<script>setTimeout(()=>document.querySelector("input[type=submit]").disabled=false,1000)</script>'
@@ -154,6 +166,34 @@ class OklahomaFirstPass(unittest.TestCase):
                     _,out=self.request()
                     self.assertEqual(out.get("phase"),"detail",out)
                     self.assertEqual(out["detail"]["name"],self.name)
+
+    def test_short_refusal_rearms_one_ordinary_click(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode="brief-refusal"
+        _,result=self.request()
+        self.assertEqual(result.get("phase"),"detail",result)
+        self.assertEqual(len(self.posts),1)
+        self.assertEqual(result["firstSearch"]["clicks"],2)
+        self.assertIn("clickEvent",result["firstSearch"])
+        self.assertIn("retryClickEvent",result["firstSearch"])
+        self.assertGreaterEqual(result["firstSearch"]["retried"],result["firstSearch"]["cleared"])
+
+    def test_cancelled_form_without_registry_refusal_does_not_repeat(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode="cancel-only"
+        _,result=self.request()
+        self.assertEqual(result.get("phase"),"form-no-result",result)
+        self.assertEqual(result["firstSearch"]["clicks"],1)
+        self.assertEqual(len(self.posts),0)
+        self.assertNotIn("retryClickEvent",result["firstSearch"])
+
+    def test_accepted_form_is_not_sent_twice(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode="short-notice-only"
+        _,result=self.request()
+        self.assertEqual(result.get("phase"),"detail",result)
+        self.assertEqual(result["firstSearch"]["clicks"],1)
+        self.assertEqual(len(self.posts),1)
 
     def test_first_search_trace_tracks_dom_and_worker_read(self):
         self.ctx.route(STATE+"/**", self.fixture)

@@ -49,7 +49,7 @@
       last=page;
       if(firstResults && page && run.firstSearch){
         const timing=run.firstSearch,dom=page.firstDom||{};
-        for(const field of ['attached','notice','cleared','visible']){
+        for(const field of ['attached','notice','cleared','visible','refused','cancelled','postNavigation','retried','clickEvent','retryClickEvent']){
           const t=dom[field];
           if(Number.isFinite(t) && t>=timing.clicked && t<=Date.now())timing[field] ??= t;
         }
@@ -59,6 +59,7 @@
         timing.last=Date.now();
         timing.lastPhase=page.phase;
       }
+      if(quickRejection && firstResults && page?.phase==='name' && page.retryReady && !run.retried)return {...page,phase:'retry-ready'};
       if(page?.phase==='changed-name')throw Error('The Oklahoma name field changed after submission. The original search could not be verified.');
       if(page?.phase==='verification') {
         // A wait notice may clear in this same tab. Only an explicitly
@@ -72,6 +73,7 @@
       if(Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,firstResults?Math.min(200,deadline-Date.now()):200));
     }
     if(!run.stopped && last?.phase==='verification')return last;
+    if(!run.stopped && firstResults && last?.phase==='name')return {phase:'form-no-result'};
     if(run.stopped)throw Error('Oklahoma check stopped.');
     const stage=phases.includes('detail')?'filing '+run.selected:
       phases.includes('choose')?'search form':phases.includes('rows')?'search results':'name form';
@@ -80,7 +82,7 @@
   async function act(run,command,term) {
     const result=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command,term,firstSearch:command==='submit' && run.index===0},{frameId:0});
     if(result?.phase!=='dispatched')throw Error('Oklahoma did not accept the '+command+' action.');
-    if(command==='submit' && run.index===0)run.firstSearch={clicked:result.clicked||Date.now()};
+    if(command==='submit' && run.index===0)run.firstSearch={clicked:result.clicked||Date.now(),clicks:1,...(result.clickEvent?{clickEvent:result.clickEvent}:{}),...(result.postNavigation?{postNavigation:result.postNavigation}:{})};
   }
   async function perform(run,resume) {
     const started=Date.now();
@@ -121,16 +123,22 @@
           }
           page=await wait(run,['rows','empty'],responseDeadline,true);
         }
-        if(page.phase==='verification' && page.rejected && !run.retried && submittedHere && Date.now()<responseDeadline) {
+        const briefRefusal=page.phase==='retry-ready';
+        if((briefRefusal || page.phase==='verification' && page.rejected) && !run.retried && submittedHere && Date.now()<responseDeadline) {
           run.rejected=true;
           // Wait for the state's ordinary form or its results. The wait notice
           // can outlast ten seconds, and the state may deliver rows on its own.
-          page=await wait(run,['name','rows','empty'],responseDeadline);
+          page=briefRefusal?{phase:'name'}:await wait(run,['name','rows','empty'],responseDeadline);
           if(page.phase==='name'){
             if(Date.now()>=responseDeadline)throw Error('The Oklahoma name form returned after the lookup deadline.');
-            const retry=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'retry-rejected',term},{frameId:0});
+            const retry=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'retry-rejected',term,firstSearch:run.index===0,requireRefusal:briefRefusal},{frameId:0});
             if(retry?.phase==='dispatched'){
               run.retried=true;
+              if(run.index===0 && run.firstSearch){
+                run.firstSearch.clicks=2;run.firstSearch.retried=retry.clicked||Date.now();
+                if(retry.clickEvent)run.firstSearch.retryClickEvent=retry.clickEvent;
+                if(retry.postNavigation)run.firstSearch.postNavigation=retry.postNavigation;
+              }
               // The state cleared its notice and accepted the ordinary form again.
               // Keep the final term within its existing window. Other terms retain their five-second grace.
               if(responseDeadline===deadline)responseDeadline=Math.min(deadline+5000,Math.max(deadline,Date.now()+5000));
@@ -149,6 +157,7 @@
         if(page.phase==='verification' && Date.now()<responseDeadline)
           page=await wait(run,['rows','empty'],responseDeadline);
         if(page.phase==='verification')return unavailable('search results');
+        if(page.phase==='form-no-result')return {phase:'form-no-result',term,clicks:run.firstSearch?.clicks||1};
         if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
         const rows=page.rows||[];
         const matches=rows.filter(row=>filingNameKey(row.name)===filingNameKey(run.name));

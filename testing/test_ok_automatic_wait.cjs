@@ -38,16 +38,21 @@ async function run(org, mode) {
       if (message.command==='submit') {assert.equal(message.term,org.name); submitted++; seenAt=clock; return {phase:'dispatched'};}
       if(message.command==='retry-rejected'){
         if(mode==='form-changed') return {phase:'waiting'};
-        assert.ok(['late-ready','late-resubmit'].includes(mode));
+        assert.ok(['late-ready','late-resubmit','brief-refusal'].includes(mode));
+        if(mode==='brief-refusal')assert.equal(message.requireRefusal,true);
         assert.equal(message.term,org.name);
         assert.equal(submitted,1);
-        assert.equal(clock,mode==='late-resubmit'?24400:14400);
+        assert.equal(clock,mode==='brief-refusal'?800:mode==='late-resubmit'?24400:14400);
         submitted++;
         return {phase:'dispatched'};
       }
       assert.equal(message.command,'inspect');
       if (mode==='opening-gateway' && !reloads || mode==='persistent-gateway') return {phase:'gateway-error'};
       if (!submitted) return {phase:'name'};
+      if(mode==='brief-refusal' && submitted===1)
+        return clock<800?{phase:'waiting'}:{phase:'name',retryReady:true,firstDom:{notice:5,cleared:621,refused:5,cancelled:1}};
+      if(mode==='ordinary-pending' && clock<1600)return {phase:'name',retryReady:false};
+      if(mode==='stuck-form')return {phase:'name',retryReady:false};
       if (mode==='changed-before-notice') {assert.equal(message.term,org.name);return {phase:'changed-name'};}
       if (mode==='late-resubmit') {
         if (clock<24400) return {phase:'verification',rejected:true};
@@ -70,7 +75,7 @@ async function run(org, mode) {
     captureOklahomaDetail:async (_,record)=>({result:{...record,image:'fixture'}})});
   const result=await new Promise(resolve=>listener({action:'ok-first-pass',command:'start',id:'a'.repeat(36),name:submittedName,terms:[org.name]},
     {id:'test',frameId:0,url:origin,tab:{id:42,windowId:2}},resolve));
-  assert.equal(submitted,mode==='persistent-gateway'?0:['late-ready','late-resubmit'].includes(mode)?2:1);
+  assert.equal(submitted,mode==='persistent-gateway'?0:['late-ready','late-resubmit','brief-refusal'].includes(mode)?2:1);
   assert.equal(reloads,['opening-gateway','persistent-gateway'].includes(mode)?1:0);
   assert.equal(closed,1);
   assert.ok(clock <= 52000);
@@ -88,6 +93,8 @@ async function run(org, mode) {
     assert.equal(result.phase,'complete');
     assert.equal(result.receipts[0].phase,'rows');
     assert.equal(result.receipts[0].rows.length,1);
+  }else if(mode==='stuck-form'){
+    assert.equal(result.phase,'form-no-result');assert.equal(result.clicks,1);assert.equal(clock,25000);
   }else if(mode==='persistent-gateway'){
     assert.match(result.error,/search form/);
     assert.equal(clock,25000);
@@ -155,6 +162,10 @@ test('export only bounded first-search timing, independently of filing decisions
     assert.equal(fields.visible_ms,outcome==='complete'?24950:undefined);
     assert.equal(fields.read_ms,outcome==='complete'?24997:undefined);
   }
+});
+
+test('act once on verified first-click rejection, keep waiting on an accepted form',async()=>{
+  for(const org of roster)for(const mode of ['brief-refusal','ordinary-pending','stuck-form'])await run(org,mode);
 });
 
 test('refresh an initial gateway failure only once within the original deadline',async()=>{
