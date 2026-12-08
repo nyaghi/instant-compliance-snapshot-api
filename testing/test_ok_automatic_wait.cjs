@@ -177,6 +177,45 @@ test('only the first selected-filing signal for this call can extend its watchdo
   }
 });
 
+test('classify only Oklahoma search deadlines as unavailable at the connector boundary',async()=>{
+  const ui=fs.readFileSync(path.join(__dirname,'../deployment/ok-first-pass-ui.js'),'utf8');
+  const display=vm.createContext({window:{}});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../web-staging/identity-review.js'),'utf8'),display);
+  for(const org of roster){
+    for(const [error,unavailable] of [
+      ...['search form','name form','search results'].map(stage=>[
+        'Oklahoma did not finish loading the '+stage+' within the lookup deadline.',true]),
+      ['Oklahoma did not finish loading the filing 123456789 within the lookup deadline.',false],
+      ['Oklahoma returned competing records with the same name. Confirm the filing identity.',false],
+      ['Oklahoma returned an unreadable result grid.',false],
+      ['No Oklahoma connector response.',false]
+    ]){
+      let receive,starts=0;
+      const origin='https://charityclarity-final-four-29-2.onrender.com';
+      const window={
+        addEventListener:(_,fn)=>{receive=fn;},removeEventListener:()=>{},
+        postMessage(message){
+          assert.equal(message.command,'start');starts++;
+          receive({source:window,origin,data:{callId:message.callId,channel:'cc-ok-first-response',response:{error}}});
+        }
+      };
+      const env=vm.createContext({window,location:{origin},performance:{now:()=>0},AbortSignal,
+        crypto:{randomUUID:()=>'fixture'},setTimeout,clearTimeout,fetch:async(_,opts)=>{
+          assert.equal(JSON.parse(opts.body).action,'ok-first-start');
+          return {ok:true,json:async()=>({terms:[org.name],id:'case'})};
+        }});
+      vm.runInContext(ui,env);
+      const result=await env.oklahomaLookup({apiBase:'',credentials:{},name:org.name,ein:org.ein,aliases:[]});
+      assert.equal(starts,1);
+      assert.equal(result.reason_code,unavailable?'OK_SEARCH_DEADLINE':'OK_SOURCE_INCOMPLETE');
+      assert.equal(display.window.CCIdentityReview.statusLabel(result),unavailable?'Site Not Reachable':'Review required');
+      assert.equal(result.success,false);
+      assert.ok(result.comments.includes(error));
+      assert.equal(result.evidence_url,undefined);
+    }
+  }
+});
+
 test('a later interrupted term retains prior page counts in the result without finalizing a negative',async()=>{
   const ui=fs.readFileSync(path.join(__dirname,'../deployment/ok-first-pass-ui.js'),'utf8');
   for(const org of roster){

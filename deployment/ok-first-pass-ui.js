@@ -28,8 +28,11 @@ function oklahomaMessage(command, request, signal) {
       if(event.data.channel!=='cc-ok-first-response')return;
       clean();
       const response=event.data.response;
-      if(!response || response.error)reject(Error(response?.error || 'No Oklahoma connector response.'));
-      else resolve(response);
+      if(response?.error && /^Oklahoma did not finish loading the (search form|name form|search results) within the lookup deadline\.$/.test(response.error)){
+        resolve({phase:'search-timeout',message:response.error});
+      }else if(!response || response.error){
+        reject(Error(response?.error || 'No Oklahoma connector response.'));
+      }else resolve(response);
     };
     let timer=setTimeout(abort,35000);
     if(signal?.aborted){abort();return;}
@@ -79,6 +82,11 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, pre
       const comments='Oklahoma returned a verification notice before the search completed. Registration remains unconfirmed.';
       return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_INTERRUPTED',
         source_availability:{schema:1,kind:'source_error'}};
+    }
+    if(response.phase==='search-timeout'){
+      const comments=response.message+' Registration remains unconfirmed.';
+      return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_SEARCH_DEADLINE',
+        source_availability:{schema:1,kind:'deadline_exhausted'}};
     }
     if(response.phase==='source-unavailable'){
       const stage=['search form','name form','search results','filing detail'].includes(response.at)?response.at:'registry lookup';
