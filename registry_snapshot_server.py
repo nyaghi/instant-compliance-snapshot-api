@@ -37260,8 +37260,7 @@ def search_ok_precise(page, org, module):
             result.reason_code = "OK_SEARCH_VERIFICATION_PENDING"
             result.raw_status_text = "Oklahoma search form remained in verification"
             result.source_note = ("Oklahoma's search form was still in browser verification. "
-                                  f"No results were received for {search_name}. Open the official Oklahoma charity "
-                                  "search, complete verification if prompted, and search this name.")
+                                  f"No results were received for {search_name}. Registration remains unconfirmed.")
             return result
         finally:
             page.remove_listener("request", submission.observe)
@@ -37464,7 +37463,7 @@ def search_ok_precise(page, org, module):
         result.source_url = OK_DETAIL_URL + exc.identifier
         result.raw_status_text = "Oklahoma requires verification to display the filing"
         result.source_note = (f"Oklahoma returned filing {exc.identifier} in its search results. "
-                              "Open this filing to complete the state's verification and inspect its status and history.")
+                              "The state did not return the filing details needed to confirm its registration status.")
         return result
     except Exception as exc:
         result.error = f"OK error: {exc}"

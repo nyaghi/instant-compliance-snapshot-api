@@ -33,7 +33,7 @@ class LocalWorkflow(unittest.TestCase):
                 status,result=master.final_four_connector_request(packet,site)
                 route.fulfill(status=status,content_type="application/json",body=json.dumps(result))
             t.ctx.route(site+"/api/final-four-connector",reply)
-            t.page.goto(site+"/?ok_firstpass=1")
+            t.page.goto(site+"/?collector_layout=duo&aurora_connector_test=background")
             t.page.wait_for_function("document.documentElement.dataset.ccOkFirstPass==='1'")
             source=(browser_fixture.ROOT.parent/"web-staging"/"optimized-workflows.js").read_text(encoding="utf-8")
             code=final_four_asset("optimized-workflows.js",source).replace("https://staging.compliance-express.com",site)

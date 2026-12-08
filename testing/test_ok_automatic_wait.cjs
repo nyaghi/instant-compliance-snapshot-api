@@ -231,7 +231,7 @@ test('a later interrupted term retains prior page counts in the result without f
     const result=await env.oklahomaLookup({apiBase:'',credentials:{},name:org.name,ein:org.ein,aliases:[]});
     assert.equal(result.status,'Site Not Reachable');
     assert.ok(result.comments.includes(terms[0]+' (15 rows, 8.2s)'));
-    assert.ok(result.comments.includes('Search submitted: '+terms[1]+'.'));
+    assert.ok(result.comments.includes('Aurora clicked Search for “'+terms[1]+'”. No result page was confirmed for that term.'));
     assert.equal(result.evidence_url,undefined);
   }
 });

@@ -132,6 +132,7 @@ def public_result(master, job, record):
     if (job['state'] == 'OK' and record['mode'] == 'standard' and data.get('success') is False
             and data.get('reason_code') in {'OK_SEARCH_VERIFICATION_PENDING', 'OK_DETAIL_VERIFICATION_PENDING'}
             and master.trial_identity()):
+        data.update(status='Site Not Reachable', source_availability={'schema':1, 'kind':'source_error'})
         from deployment.ok_source import DETAIL_URL
         source = str(data.get('source_url') or '')
         identifier = source.removeprefix(DETAIL_URL) if source.startswith(DETAIL_URL) else ''

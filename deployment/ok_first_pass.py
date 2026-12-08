@@ -14,6 +14,39 @@ def filing_name_key(name):
     return "".join(words)
 
 
+def first_page_terms(plan, legal_name, reviewed_names):
+    """Spend the three existing searches on specific, distinct terms where available."""
+    generic = {"college", "university", "school", "foundation", "fund", "institute",
+               "institution", "hospital", "ministries", "association", "society",
+               "corporation", "incorporated", "inc"}
+    distinct = {}
+    for term in plan:
+        key = "".join(char for char in term.casefold() if char.isalnum())
+        if key:
+            distinct.setdefault(key, term)
+    terms = list(distinct.values())
+    selected, remaining = terms[:3], terms[3:]
+    # Some reviewed directory names begin with a surname followed by a comma.
+    # Use that existing planned keyword ahead of a second spelling differing
+    # only in the legal suffix. Preserve the original legal-name search.
+    legal_words = set(re.findall(r"[a-z0-9]+", legal_name.casefold()))
+    leading = {name.partition(",")[0].strip().casefold() for name in reviewed_names if "," in name}
+    for i in range(1, len(selected)):
+        term = selected[i]
+        if term.casefold() in generic:
+            replacement = next((v for v in remaining if v.casefold() not in generic
+                                and legal_words.intersection(re.findall(r"[a-z0-9]+", v.casefold())) - generic), None)
+        elif filing_name_key(term) in {filing_name_key(v) for v in selected[:i]}:
+            replacement = next((v for v in remaining if len(v) >= 4
+                                and v.casefold() in (leading & legal_words) - generic), None)
+        else:
+            continue
+        if replacement:
+            selected[i] = replacement
+            remaining.remove(replacement)
+    return selected
+
+
 def cached_office(master, ein):
     packet = master.PUBLIC_PROFILE_CACHE.get(ein) or master.SALES_PROFILE_CONTEXT.get().get(ein) or {}
     org = packet.get("organization") or {}
@@ -59,12 +92,7 @@ def start(master, payload, owner):
         master.REVIEWED_NAME_CONTEXT.reset(ctx)
     # Keep the established query ranking. Spacing and punctuation variants
     # of the same name do not earn another first-page search.
-    distinct = {}
-    for term in plan:
-        key = "".join(char for char in term.casefold() if char.isalnum())
-        if key:
-            distinct.setdefault(key, term)
-    terms = list(distinct.values())[:3]
+    terms = first_page_terms(plan, name, names)
     if not 1 <= len(terms) <= 40 or any(not term.strip() or len(term) > 300 for term in terms):
         raise ValueError("The Oklahoma search terms exceed the supported form limits.")
     ident, now = str(uuid.uuid4()), time.time()

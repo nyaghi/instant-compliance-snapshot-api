@@ -98,7 +98,9 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, pre
       if(progress && plan.terms.includes(progress.term)){
         comments+=' Completed result pages: '+(summary.join(' / ')||'none')+'.';
         if(stage==='filing detail' && /^\d{1,20}$/.test(progress.filing))comments+=' Selected filing: '+progress.filing+'.';
-        else comments+=(progress.submitted?' Search submitted: ':' Awaiting search: ')+progress.term+'.';
+        else comments+=progress.submitted
+          ? ' Aurora clicked Search for “'+progress.term+'”. No result page was confirmed for that term.'
+          : ' Awaiting search: '+progress.term+'.';
       }
       return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_DEADLINE',
         source_availability:{schema:1,kind:'deadline_exhausted'}};

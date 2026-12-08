@@ -15,6 +15,22 @@ def empty(term):
     return dict(term=term, phase="empty", rows=[], assisted=False, paged=False)
 
 
+class SearchTermOrder(unittest.TestCase):
+    def test_prefer_specific_existing_fallback_without_adding_searches(self):
+        choose = ok_first_pass.first_page_terms
+        name = "Augustana College"
+        plan = [name, "Augustana", "college", "Augustana College Inc", "Augustanas College"]
+        self.assertEqual(choose(plan, name, ["Augustana-College"]), [name, "Augustana", "Augustana College Inc"])
+        self.assertEqual(choose(plan[:3], name, []), plan[:3])
+        self.assertEqual(choose([name, "college", "fund", "Other Society"], name, []),
+                         [name, "college", "fund"])
+        name = "Annie E. Casey Foundation"
+        alias = "Casey, Annie E. Foundation, Inc"
+        plan = [name, alias, "Annie E Casey Foundation Inc", "annie", "casey"]
+        self.assertEqual(choose(plan, name, [alias]), [name, alias, "casey"])
+        self.assertEqual(choose(plan, name, []), plan[:3])
+
+
 class FirstPassRoute(unittest.TestCase):
     def test_competing_name_requires_independent_identity(self):
         roster = os.environ.get("CC_OK_TEST_ROSTER")
@@ -134,11 +150,12 @@ class FirstPassRoute(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ok_first_pass.finish(master, scope, packet,store=store)
 
-    def test_asset_is_opt_in_and_staging_only(self):
+    def test_standard_staging_uses_installed_connector_on_ordinary_url(self):
         source=(Path(master.__file__).parent/"web-staging"/"optimized-workflows.js").read_text(encoding="utf-8")
         with patch("deployment.performance_lab.trial_identity",return_value={"permanent_staging":True}):
             staged=final_four_asset("optimized-workflows.js",source)
-        self.assertIn("ok_firstpass",staged)
+        self.assertIn("ok_firstpass:true",staged)
+        self.assertNotIn("get('ok_firstpass')",staged)
         self.assertIn("ccOkFirstPass==='1'",staged)
         with patch("deployment.performance_lab.trial_identity",return_value=None):
             self.assertEqual(source,final_four_asset("optimized-workflows.js",source))

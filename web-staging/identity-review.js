@@ -219,7 +219,7 @@
     }
   }
   function statusLabel(result) {
-    if (result.state === 'OK' && result.success === false && ['OK_SEARCH_VERIFICATION_PENDING', 'OK_DETAIL_VERIFICATION_PENDING'].includes(result.reason_code)) return 'Browser verification required';
+    if (result.state === 'OK' && result.success === false && ['OK_SEARCH_VERIFICATION_PENDING', 'OK_DETAIL_VERIFICATION_PENDING'].includes(result.reason_code)) return 'Site Not Reachable';
     if (ndVerificationRequired(result) || tnVerificationPending(result)) return 'Browser verification required';
     if (result.status === 'Closed / Withdrawn / Canceled') return 'Closed / Withdrawn / Canceled / Inactive';
     if (boundedSourceFailure(result)) return result.status;

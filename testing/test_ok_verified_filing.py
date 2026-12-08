@@ -53,6 +53,12 @@ class VerifiedFiling(unittest.TestCase):
                 patch.object(master,"NY_CONNECTOR_SIGNING_KEY","T"*36), \
                 patch.object(master,"is_verified_internal_passcode",return_value=True):
             publish = lambda result: public_result(master,dict(phase="done",state="OK",result=result),record)
+            for reason in ("OK_SEARCH_VERIFICATION_PENDING", "OK_DETAIL_VERIFICATION_PENDING"):
+                blocked = publish(dict(original, reason_code=reason))
+                self.assertEqual(blocked["status"], "Site Not Reachable")
+                self.assertFalse(blocked["success"])
+                self.assertEqual(blocked["reason_code"], reason)
+            self.assertEqual(publish(dict(original, success=True, status="Current"))["status"], "Current")
             token = publish(original)["ok_verified_filing"]
             self.assertNotIn("ok_verified_filing",publish(dict(original,success=True,status="Current")))
             self.assertNotIn("ok_verified_filing",publish(dict(original,reason_code="NO_CANDIDATES")))
