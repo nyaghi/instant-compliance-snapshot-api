@@ -58,6 +58,7 @@ async function run(org, mode) {
         return {phase:'verification',rejected:true};
       if (mode==='late-ready' && submitted===1 || mode==='form-changed' && clock===14400) return {phase:'name'};
       if (['navigation-handoff','late-detail','late-blocked','ywca-detail','unreadable-detail'].includes(mode) && clock<20800) return {phase:'waiting'};
+      if (mode==='edge-grid' && clock<24950)return {phase:'verification',rejected:false};
       if (mode==='blocked' || (mode==='results' && clock-seenAt<6000)) return {phase:'verification',rejected:false};
       return {phase:'rows',rows:[{id,name:org.name}]};
     }
@@ -73,6 +74,13 @@ async function run(org, mode) {
   assert.equal(reloads,['opening-gateway','persistent-gateway'].includes(mode)?1:0);
   assert.equal(closed,1);
   assert.ok(clock <= 52000);
+  if(mode==='edge-grid'||mode==='blocked'){
+    assert.equal(clock,25000);
+    assert.equal(result.firstSearch.clicked,0);
+    assert.equal(result.firstSearch.notice,0);
+    assert.equal(result.firstSearch.last,25000);
+    assert.equal(result.firstSearch.read,mode==='edge-grid'?25000:undefined);
+  }
   if(mode==='navigation-handoff')assert.equal(clock,36000);
   const expectedTime = {ordinary:0, results:6000, detail:14600, 'detail-loading':0, 'late-ready':14400, 'automatic-grid':14400, 'late-detail':27400, 'ywca-detail':40400, 'late-resubmit':27800};
   if (Object.hasOwn(expectedTime,mode)) assert.equal(clock,expectedTime[mode]);
@@ -119,6 +127,34 @@ test('Oklahoma waits on the same page for delayed results and detail, then close
     for(const mode of ['ordinary','results','detail','blocked','late-detail','detail-loading','late-blocked','late-ready','automatic-grid','persistent-notice','form-changed','ywca-detail','late-resubmit','unreadable-detail','changed-before-notice']) await run(org,mode);
   }
   console.log(roster.length+' distinct organizations, fifteen timing conditions each');
+});
+
+test('read a first result that becomes visible in the last polling interval',async()=>{
+  for(const org of roster)await run(org,'edge-grid');
+});
+
+test('export only bounded first-search timing, independently of filing decisions',async()=>{
+  const source=fs.readFileSync(path.join(__dirname,'../deployment/ok-first-pass-ui.js'),'utf8');
+  const origin='https://charityclarity-final-four-29-2.onrender.com';
+  for(const outcome of ['complete','source-unavailable']){
+    let receive;
+    const firstSearch={clicked:1000,attached:1001,notice:1100,ignored:'unexpected',last:25999,
+      ...(outcome==='complete'?{cleared:25800,visible:25950,read:25997,lastPhase:'rows'}:{lastPhase:'verification'})};
+    const window={addEventListener:(_,fn)=>{receive=fn;},removeEventListener(){},postMessage(m){
+      receive({source:window,origin,data:{callId:m.callId,channel:'cc-ok-first-response',
+        response:{phase:outcome,firstSearch,at:'search results'}}});
+    }};
+    const env=vm.createContext({window,location:{origin},crypto:{randomUUID:()=>'qa'},performance:{now:()=>0},setTimeout,clearTimeout});
+    vm.runInContext(source,env);
+    const events=[];
+    const result=await env.oklahomaMessage('start',{id:'qa'},null,(stage,values)=>events.push({stage,values}));
+    assert.equal(result.phase,outcome);assert.equal(result.firstSearch,undefined);
+    assert.equal(events.length,1);assert.equal(events[0].stage,'Oklahoma first search observed');
+    const fields=events[0].values;
+    assert.equal(fields.state,'OK');assert.equal(fields.notice_ms,100);assert.equal(fields.ignored,undefined);
+    assert.equal(fields.visible_ms,outcome==='complete'?24950:undefined);
+    assert.equal(fields.read_ms,outcome==='complete'?24997:undefined);
+  }
 });
 
 test('refresh an initial gateway failure only once within the original deadline',async()=>{

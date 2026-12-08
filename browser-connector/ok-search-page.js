@@ -39,6 +39,35 @@
       return {phase:'gateway-error'};
     return {phase:'waiting'};
   }
+  // Observe only a connector-owned first search. Times describe DOM observations,
+  // not network responses. A new document can already contain results at attachment.
+  let firstProbe;
+  function observeFirstSearch(reset=false) {
+    if (reset && firstProbe) firstProbe.close();
+    if (firstProbe && !reset) return firstProbe.times;
+    const times={attached:Date.now()};
+    let sawNotice=false;
+    function sample() {
+      const phase=inspect().phase;
+      const now=Date.now();
+      if(phase==='verification') {times.notice ??= now;sawNotice=true;}
+      else if(sawNotice){times.cleared ??= now;sawNotice=false;}
+      const grid=(document.querySelector('main')||document.body).querySelector('[id$="_EntityGridView"]');
+      if((phase==='rows' && grid?.getClientRects().length) || phase==='empty') {times.visible ??= now;close();}
+    }
+    const observer=new MutationObserver(sample);
+    const timeout=setTimeout(close,35000);
+    function close(){observer.disconnect();clearTimeout(timeout);}
+    firstProbe={times,close};
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden']});
+    sample();
+    return times;
+  }
+  // A form POST may replace the document. Start observing the replacement
+  // at content-script attachment, before the worker's next read.
+  chrome.runtime.sendMessage({action:'ok-first-observer-ready'}).then(active=>{
+    if(active===true)observeFirstSearch();
+  }).catch(()=>{});
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
     if (sender.id!==chrome.runtime.id || sender.tab || m?.action!=='ok-public-form') return;
     const state=inspect();
@@ -64,6 +93,7 @@
       if(typeof m.term==='string' && value?.trim() && value!==m.term){
         reply({phase:'changed-name'});return;
       }
+      if(m.firstSearch)state.firstDom=observeFirstSearch();
       reply(state);return;
     }
     if (m.command==='choose' && state.phase==='choose') {
@@ -79,7 +109,8 @@
       if (!submit || submit.disabled) {reply({phase:'waiting'});return;}
       field.value=m.term;field.dispatchEvent(new Event('input',{bubbles:true}));
       field.dispatchEvent(new Event('change',{bubbles:true}));
-      reply({phase:'dispatched'}); submit.click(); return;
+      if(m.firstSearch)observeFirstSearch(true);
+      reply({phase:'dispatched',clicked:Date.now()}); submit.click(); return;
     }
     reply(state);
   });

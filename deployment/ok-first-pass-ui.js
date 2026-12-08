@@ -1,4 +1,4 @@
-function oklahomaMessage(command, request, signal) {
+function oklahomaMessage(command, request, signal, trace) {
   const callId = crypto.randomUUID();
   const started=performance.now();
   let filingOpened=false;
@@ -47,6 +47,19 @@ function oklahomaMessage(command, request, signal) {
       if(event.data.channel!=='cc-ok-first-response')return;
       clean();
       const response=event.data.response;
+      if(trace && response?.firstSearch){
+        const t=response.firstSearch, detail={state:'OK'};
+        if(Number.isFinite(t.clicked)){
+          detail.clicked_at=t.clicked;
+          for(const key of ['attached','notice','cleared','visible','read','last']){
+            const ms=t[key]-t.clicked;
+            if(Number.isFinite(ms) && ms>=0 && ms<=60000)detail[key+'_ms']=ms;
+          }
+          if(['waiting','verification','rows','empty','name','incomplete','changed-name'].includes(t.lastPhase))detail.last_phase=t.lastPhase;
+          trace('Oklahoma first search observed',detail);
+        }
+      }
+      if(response?.firstSearch)delete response.firstSearch;
       if(response?.error && /^Oklahoma did not finish loading the (search form|name form|search results) within the lookup deadline\.$/.test(response.error)){
         resolve({phase:'search-timeout',message:response.error});
       }else if(!response || response.error){
@@ -61,7 +74,7 @@ function oklahomaMessage(command, request, signal) {
   });
 }
 
-async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, previous) {
+async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal,trace}, previous) {
   async function api(action, payload) {
     const timeout=AbortSignal.timeout(40000);
     const response=await fetch(apiBase+'/api/final-four-connector',{method:'POST',
@@ -79,7 +92,7 @@ async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal}, pre
     plan=previous || await api('ok-first-start',{organization_name:name,ein,alternate_names:aliases});
     const request={id:plan.id,name,terms:plan.terms};
     const lookupEnds=performance.now()+25000;
-    let response=await oklahomaMessage(previous?'resume':'start',request,signal);
+    let response=await oklahomaMessage(previous?'resume':'start',request,signal,trace);
     // Earlier connectors pause after a short notice. Observe the same opened
     // search once more, sharing the original allowance with the first attempt.
     if(response.phase==='verification' && !previous){

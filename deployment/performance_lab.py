@@ -519,7 +519,7 @@ def final_four_asset(name, text):
             enabled = "mode==='standard' && document.documentElement.dataset.ccOkFirstPass==='1'"
             replace("s==='ND' && mode==='standard' && typeof externalLookup", "s==='OK' && ("+enabled+") || s==='ND' && mode==='standard' && typeof externalLookup")
             replace('...(external.includes("ND")?', '...(external.includes("OK")?{ok_firstpass:true}:{}),...(external.includes("ND")?')
-            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal}):await externalLookup(state,names,signal);")
+            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace}):await externalLookup(state,names,signal);")
             code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')
             replace('connector=Promise.all(dispatchOrder.map(async state=>{',
                     'const collectState=async state=>{')

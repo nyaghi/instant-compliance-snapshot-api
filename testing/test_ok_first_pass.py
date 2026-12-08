@@ -155,6 +155,17 @@ class OklahomaFirstPass(unittest.TestCase):
                     self.assertEqual(out.get("phase"),"detail",out)
                     self.assertEqual(out["detail"]["name"],self.name)
 
+    def test_first_search_trace_tracks_dom_and_worker_read(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode="slow-filing"
+        _,out=self.request()
+        self.assertEqual(out.get("phase"),"detail",out.get("error"))
+        timing=out["firstSearch"]
+        self.assertLessEqual(timing["clicked"],timing["visible"])
+        self.assertLessEqual(timing["visible"],timing["read"])
+        self.assertEqual(timing["lastPhase"],"rows")
+        self.assertEqual(len(self.posts),1)
+
     def test_rejection_disappears_with_filled_form(self):
         self.ctx.route(STATE+"/**", self.fixture)
         self.mode="edited"

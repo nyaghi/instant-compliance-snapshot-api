@@ -26,7 +26,7 @@
     // exact URL, filing number, name and full history again during capture.
     if(tab.pendingUrl && tab.pendingUrl!==tab.url)return null;
     if(tab.status==='loading' && !(run.selected && tab.url===detail+run.selected))return null;
-    if(tab.url===search)return chrome.tabs.sendMessage(tab.id,{action:'ok-public-form',command:'inspect',term:run.submitted?run.terms[run.index]:undefined},{frameId:0}).catch(()=>null);
+    if(tab.url===search)return chrome.tabs.sendMessage(tab.id,{action:'ok-public-form',command:'inspect',firstSearch:run.index===0 && run.submitted===true,term:run.submitted?run.terms[run.index]:undefined},{frameId:0}).catch(()=>null);
     if(run.selected && tab.url===detail+run.selected) {
       const read=await chrome.tabs.sendMessage(tab.id,{action:'ok-read-verified-detail'},{frameId:0}).catch(()=>null);
       if(read?.result)return {phase:'detail',record:read.result};
@@ -39,10 +39,26 @@
     // Navigation can finish after the polling deadline with the actual filing
     // already on screen. Inspect that selected document once before timing out.
     let firstDetail=phases.includes('detail');
-    while(!run.stopped && (firstDetail || Date.now()<deadline)) {
+    const firstResults=run.index===0 && run.submitted && phases.includes('rows');
+    let finalRead=false;
+    while(!run.stopped && (firstDetail || Date.now()<deadline || finalRead)) {
+      const atLimit=Date.now()>=deadline;
+      finalRead=false;
       firstDetail=false;
       const page=await observe(run);
       last=page;
+      if(firstResults && page && run.firstSearch){
+        const timing=run.firstSearch,dom=page.firstDom||{};
+        for(const field of ['attached','notice','cleared','visible']){
+          const t=dom[field];
+          if(Number.isFinite(t) && t>=timing.clicked && t<=Date.now())timing[field] ??= t;
+        }
+        if(page.phase==='verification')timing.notice ??= Date.now();
+        if(timing.notice && page.phase!=='verification')timing.cleared ??= Date.now();
+        if(page.phase==='rows'||page.phase==='empty')timing.read ??= Date.now();
+        timing.last=Date.now();
+        timing.lastPhase=page.phase;
+      }
       if(page?.phase==='changed-name')throw Error('The Oklahoma name field changed after submission. The original search could not be verified.');
       if(page?.phase==='verification') {
         // A wait notice may clear in this same tab. Only an explicitly
@@ -52,7 +68,8 @@
       } else {
         if(page && (phases.includes(page.phase) || page.phase==='incomplete'))return page;
       }
-      if(Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,200));
+      if(firstResults && !atLimit)finalRead=true;
+      if(Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,firstResults?Math.min(200,deadline-Date.now()):200));
     }
     if(!run.stopped && last?.phase==='verification')return last;
     if(run.stopped)throw Error('Oklahoma check stopped.');
@@ -61,8 +78,9 @@
     throw Error('Oklahoma did not finish loading the '+stage+' within the lookup deadline.');
   }
   async function act(run,command,term) {
-    const result=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command,term},{frameId:0});
+    const result=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command,term,firstSearch:command==='submit' && run.index===0},{frameId:0});
     if(result?.phase!=='dispatched')throw Error('Oklahoma did not accept the '+command+' action.');
+    if(command==='submit' && run.index===0)run.firstSearch={clicked:result.clicked||Date.now()};
   }
   async function perform(run,resume) {
     const started=Date.now();
@@ -170,6 +188,11 @@
     if(run && run.expires<=Date.now() && !busy.has(run.id))await cleanup(run);
   });
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
+    if(m?.action==='ok-first-observer-ready'){
+      if(sender.id===chrome.runtime.id && sender.frameId===0 && sender.url===search)
+        reply([...busy.values()].some(run=>run.tabId===sender.tab?.id && run.index===0 && run.submitted && !run.stopped));
+      return;
+    }
     if(m?.action!=='ok-first-pass'||sender.id!==chrome.runtime.id||!sender.tab||sender.frameId!==0||new URL(sender.url).origin!==origin)return;
     const claiming=m.command==='start' || m.command==='resume';
     if(claiming && admission.has(m.id)){reply({error:'This Oklahoma search is already running.'});return;}
@@ -197,8 +220,8 @@
       try{
         const out=await perform(run,m.command==='resume');
         if(out.phase!=='verification')await cleanup(run);
-        return out;
-      }catch(err){await cleanup(run);throw err;}finally{busy.delete(m.id);}
+        return run.firstSearch?{...out,firstSearch:run.firstSearch}:out;
+      }catch(err){await cleanup(run);if(run.firstSearch)return {error:err.message,firstSearch:run.firstSearch};throw err;}finally{busy.delete(m.id);}
     }
     handle().then(reply,err=>reply({error:err.message||'Oklahoma check failed.'})).finally(()=>{if(claiming)admission.delete(m.id);});return true;
   });
