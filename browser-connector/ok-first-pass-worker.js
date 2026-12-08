@@ -75,7 +75,14 @@
       let responseDeadline=deadline;
       if(!run.selected){
         if(!resume && run.index)await chrome.tabs.update(run.tabId,{url:search});
-        let page=await wait(run,resume?['choose','name','rows','empty']:['choose','name'],deadline);
+        const firstOpening=!resume && run.index===0 && !run.submitted && !run.receipts.length;
+        let page=await wait(run,resume?['choose','name','rows','empty']:
+          firstOpening?['choose','name','gateway-error']:['choose','name'],deadline);
+        // The initial GET can return a gateway error before there is any form to submit.
+        if(firstOpening && page.phase==='gateway-error'){
+          await chrome.tabs.reload(run.tabId);
+          page=await wait(run,['choose','name'],deadline);
+        }
         if(page.phase==='verification')return unavailable('search form');
         if(page.phase==='choose'){await act(run,'choose');page=await wait(run,['name'],deadline);}
         if(page.phase==='verification')return unavailable('name form');
@@ -92,19 +99,19 @@
           }
           page=await wait(run,['rows','empty'],responseDeadline,true);
         }
-        if(page.phase==='verification' && page.rejected && !run.retried && submittedHere && Date.now()<deadline) {
+        if(page.phase==='verification' && page.rejected && !run.retried && submittedHere && Date.now()<responseDeadline) {
           run.rejected=true;
           // Wait for the state's ordinary form or its results. The wait notice
           // can outlast ten seconds, and the state may deliver rows on its own.
-          page=await wait(run,['name','rows','empty'],deadline);
+          page=await wait(run,['name','rows','empty'],responseDeadline);
           if(page.phase==='name'){
-            if(Date.now()>=deadline)throw Error('The Oklahoma name form returned after the lookup deadline.');
+            if(Date.now()>=responseDeadline)throw Error('The Oklahoma name form returned after the lookup deadline.');
             const retry=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'retry-rejected',term},{frameId:0});
             if(retry?.phase==='dispatched'){
               run.retried=true;
               // The state cleared its notice and accepted the ordinary form again.
-              // Allow that response five seconds, without extending other searches.
-              responseDeadline=Math.min(deadline+5000,Math.max(deadline,Date.now()+5000));
+              // Keep the final term within its existing window. Other terms retain their five-second grace.
+              if(responseDeadline===deadline)responseDeadline=Math.min(deadline+5000,Math.max(deadline,Date.now()+5000));
               page=await wait(run,['rows','empty'],responseDeadline);
             }else if(retry?.phase==='name'){
               throw Error('Oklahoma cleared its notice but the original search could not be resubmitted.');
@@ -113,7 +120,7 @@
             }else{
               // The form changed between observation and dispatch. Watch the
               // original request without submitting a second time.
-              page=await wait(run,['rows','empty'],deadline);
+              page=await wait(run,['rows','empty'],responseDeadline);
             }
           }
         }

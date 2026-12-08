@@ -35,20 +35,29 @@
       return {phase:'empty'};
     if (nameForm()) return {phase:'name'};
     if (main.querySelector('input[id$="_buttonOk" i]') && /search by name/i.test(text)) return {phase:'choose'};
+    if (/^(?:502\s+bad gateway|503\s+service (?:temporarily )?unavailable|504\s+gateway (?:timeout|time-out))$/im.test(text.trim()))
+      return {phase:'gateway-error'};
     return {phase:'waiting'};
   }
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
     if (sender.id!==chrome.runtime.id || sender.tab || m?.action!=='ok-public-form') return;
     const state=inspect();
-    // The site can remove its rejection message and leave the original form filled.
     // The worker sends this command only after observing the explicit rejection.
     if (m.command==='retry-rejected' && state.phase==='name') {
-      const field=document.querySelector('input[name*="singlename" i]');
-      const submit=document.querySelector('input[id$="_SearchNameButton" i],button[id$="_SearchNameButton" i]');
-      if (field?.value === m.term && submit && !submit.disabled && submit.getClientRects().length) {
-        reply({phase:'dispatched'}); submit.click(); return;
+      const form=nameForm();
+      if (!form || typeof m.term!=='string' || !m.term.trim() || m.term.length>300) {
+        reply({phase:'waiting'}); return;
       }
-      reply(state); return;
+      if (!form.field.value.trim()) {
+        form.field.value=m.term;
+        form.field.dispatchEvent(new Event('input',{bubbles:true}));
+        form.field.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      const current=inspect();
+      if (current.phase==='name' && nameForm()?.button===form.button && form.field.isConnected && form.field.value===m.term) {
+        reply({phase:'dispatched'}); form.button.click(); return;
+      }
+      reply(current); return;
     }
     if (m.command==='inspect') {
       const value=state.phase==='name' ? nameForm()?.field.value : '';

@@ -66,12 +66,14 @@ class OklahomaFirstPass(unittest.TestCase):
             self.posts.append(req.post_data)
             if self.mode == "verify":
                 body = "<p>Please wait for security verification to complete and try again.</p>"
-            elif self.mode in ("recover", "cleared", "edited") and len(self.posts) == 1:
+            elif self.mode in ("recover", "cleared", "edited", "reset-name") and len(self.posts) == 1:
                 body = ('<p>Please wait for security verification to complete and try again.</p>'
                         '<form method="post"><input name="singlename" value="'+html.escape(self.name,quote=True)+'">'
                         '<input type="submit" id="q_SearchNameButton" value="Search"></form>')
-                if self.mode in ("cleared", "edited"):
+                if self.mode in ("cleared", "edited", "reset-name"):
                     edit = "document.querySelector('input').value='Another organization';" if self.mode == "edited" else ""
+                    if self.mode == "reset-name":
+                        edit = "document.querySelector('input').value='';"
                     body += "<script>setTimeout(()=>{document.querySelector('p').remove();" + edit + "},1000)</script>"
             elif self.mode == "empty":
                 body = "<p>No records found.</p>"
@@ -171,3 +173,11 @@ class OklahomaFirstPass(unittest.TestCase):
                 self.assertEqual(len(self.posts),2)
                 self.assertEqual(self.posts[0],self.posts[1])
                 self.assertEqual(out["detail"]["name"],self.name)
+
+    def test_rejected_search_returns_to_empty_name_form(self):
+        self.ctx.route(STATE+"/**", self.fixture)
+        self.mode = "reset-name"
+        _, out = self.request()
+        self.assertEqual(out.get("phase"), "detail", out.get("error"))
+        self.assertEqual(len(self.posts), 2)
+        self.assertEqual(self.posts[0], self.posts[1])

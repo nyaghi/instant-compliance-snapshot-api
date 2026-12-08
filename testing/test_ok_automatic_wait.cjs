@@ -8,7 +8,7 @@ const roster = process.env.CC_OK_TEST_ROSTER ? JSON.parse(fs.readFileSync(proces
 
 async function run(org, mode) {
   let clock = 0, submitted = 0, closed = 0, seenAt = 0, listener;
-  let url, selected = false;
+  let url, selected = false, reloads = 0;
   const id = org.ein.replace(/\D/g,'');
   const submittedName = mode==='suffix' ? org.name+', Inc.' : org.name;
   const origin = 'https://charityclarity-final-four-29-2.onrender.com';
@@ -17,6 +17,7 @@ async function run(org, mode) {
     update: async (_,info) => {url=info.url; selected=true; seenAt=clock;},
     get: async () => ({id:9,url,status:selected && mode==='detail-loading'?'loading':'complete'}),
     remove: async () => {closed++;},
+    reload: async tabId => {assert.equal(tabId,9); assert.equal(submitted,0); reloads++;},
     sendMessage: async (_,message) => {
       if(message.action==='ok-filing-opened'){assert.equal(_,42);return;}
       if (selected) {
@@ -38,6 +39,7 @@ async function run(org, mode) {
         return {phase:'dispatched'};
       }
       assert.equal(message.command,'inspect');
+      if (mode==='opening-gateway' && !reloads || mode==='persistent-gateway') return {phase:'gateway-error'};
       if (!submitted) return {phase:'name'};
       if (mode==='changed-before-notice') {assert.equal(message.term,org.name);return {phase:'changed-name'};}
       if (mode==='late-resubmit') {
@@ -60,7 +62,8 @@ async function run(org, mode) {
     captureOklahomaDetail:async (_,record)=>({result:{...record,image:'fixture'}})});
   const result=await new Promise(resolve=>listener({action:'ok-first-pass',command:'start',id:'a'.repeat(36),name:submittedName,terms:[org.name]},
     {id:'test',frameId:0,url:origin,tab:{id:42,windowId:2}},resolve));
-  assert.equal(submitted,['late-ready','late-resubmit'].includes(mode)?2:1);
+  assert.equal(submitted,mode==='persistent-gateway'?0:['late-ready','late-resubmit'].includes(mode)?2:1);
+  assert.equal(reloads,['opening-gateway','persistent-gateway'].includes(mode)?1:0);
   assert.equal(closed,1);
   assert.ok(clock <= 52000);
   const expectedTime = {ordinary:0, results:6000, detail:14600, 'detail-loading':0, 'late-ready':14400, 'automatic-grid':14400, 'late-detail':27400, 'ywca-detail':40400, 'late-resubmit':27800};
@@ -69,6 +72,9 @@ async function run(org, mode) {
     assert.equal(result.phase,'complete');
     assert.equal(result.receipts[0].phase,'rows');
     assert.equal(result.receipts[0].rows.length,1);
+  }else if(mode==='persistent-gateway'){
+    assert.match(result.error,/search form/);
+    assert.equal(clock,25000);
   }else if(mode==='changed-before-notice'){
     assert.match(result.error,/original search/);assert.equal(clock,0);
   }else if(mode==='unreadable-detail'){
@@ -105,6 +111,13 @@ test('Oklahoma waits on the same page for delayed results and detail, then close
     for(const mode of ['ordinary','results','detail','blocked','late-detail','detail-loading','late-blocked','late-ready','automatic-grid','persistent-notice','form-changed','ywca-detail','late-resubmit','unreadable-detail','changed-before-notice']) await run(org,mode);
   }
   console.log(roster.length+' distinct organizations, fifteen timing conditions each');
+});
+
+test('refresh an initial gateway failure only once within the original deadline',async()=>{
+  for(const org of roster){
+    await run(org,'opening-gateway');
+    await run(org,'persistent-gateway');
+  }
 });
 
 test('a filing-name suffix difference still binds the detail to the actual returned name',async()=>{
@@ -238,7 +251,9 @@ test('a later interrupted term retains prior page counts in the result without f
 
 test('two completed pages allow only the submitted third query a bounded response window',async()=>{
   for(const org of roster){
-    for(const arrival of [24000,31000,Infinity]){
+    for(const [arrival,noticeClears] of [[24000,null],[31000,null],[Infinity,null],
+                                          [31000,28000],[Infinity,Infinity],[Infinity,28000]]){
+      let retryClicks=0;
       let clock=0,listener,submitted=false,clicks=0,url='';
       const terms=[org.name,org.name+' short',org.name+' keyword'];
       const tabs={
@@ -246,8 +261,15 @@ test('two completed pages allow only the submitted third query a bounded respons
         update:async()=>{submitted=false;},remove:async()=>{},
         sendMessage:async(id,msg)=>{
           if(msg.command==='submit'){assert.equal(msg.term,terms[clicks++]);submitted=true;return {phase:'dispatched'};}
+          if(msg.command==='retry-rejected'){
+            assert.equal(clicks,3);assert.ok(clock>=noticeClears);assert.equal(retryClicks++,0);
+            return {phase:'dispatched'};
+          }
           assert.equal(msg.command,'inspect');
           if(!submitted)return {phase:'name'};
+          if(clicks===3 && noticeClears!==null && !retryClicks){
+            return clock<noticeClears?{phase:'verification',rejected:true}:{phase:'name'};
+          }
           if(clock<[10600,21400,arrival][clicks-1])return {phase:'waiting'};
           return {phase:'rows',rows:[{id:'789',name:'Unrelated Record'}]};
         }
@@ -257,7 +279,10 @@ test('two completed pages allow only the submitted third query a bounded respons
       const result=await new Promise(done=>listener({action:'ok-first-pass',command:'start',id:'a'.repeat(36),name:org.name,terms},
         {id:'test',frameId:0,url:'https://charityclarity-final-four-29-2.onrender.com',tab:{id:42,windowId:2}},done));
       assert.equal(clicks,3);
-      if(Number.isFinite(arrival)){
+      assert.equal(retryClicks,noticeClears===28000?1:0);
+      if(noticeClears===Infinity){
+        assert.equal(result.phase,'source-unavailable');assert.equal(result.progress.completed.length,2);assert.equal(clock,32400);
+      }else if(Number.isFinite(arrival)){
         assert.equal(result.phase,'complete');assert.equal(result.receipts.length,3);assert.equal(clock,arrival);
       }else{
         assert.ok(result.error);assert.equal(clock,32400);
