@@ -7,12 +7,33 @@ import tempfile
 import time
 import unittest
 import uuid
+from unittest.mock import patch
 
 from deployment import ok_first_pass, search_history
 from deployment.state_snapshots import SQLiteStore
 
 
 class PartialCoverage(unittest.TestCase):
+    def test_current_and_former_labels_on_same_filing(self):
+        import registry_snapshot_server as master
+        scope = dict(kind="ok-first-pass-v1", terms=["Easter Seals"], name="Easter Seals",
+                     alternate_names=[], ein="362171729", issued=time.time(), id=str(uuid.uuid4()))
+        current = dict(name="EASTER SEALS, INC.", id="4300594455", legalNameStatus="legal in use")
+        former = dict(current, legalNameStatus="legal former")
+        rows = [current, former, dict(former, name="NATIONAL EASTER SEAL SOCIETY, INC."),
+                dict(name="EASTER SEALS FOUNDATION", id="4312400968"),
+                dict(name="EASTER SEALS OKLAHOMA, INC.", id="4300599460")]
+        detail = dict(name=current["name"], identifier=current["id"], ein=scope["ein"])
+        outcome = dict(phase="detail", detail=detail, receipts=[
+            dict(term="Easter Seals", phase="rows", rows=rows, paged=False, assisted=False)])
+        with patch.object(ok_first_pass.ok_verified_filing, "recover", return_value={}) as recover:
+            ok_first_pass.finish(master, scope, outcome)
+            self.assertEqual(recover.call_args.args[1]["identifier"], current["id"])
+            rows.append(dict(current, id="4300000000"))
+            with self.assertRaisesRegex(ValueError, "unique matching record"):
+                ok_first_pass.finish(master, scope, outcome)
+            recover.assert_called_once()
+
     def test_observed_terms_and_missing_receipts(self):
         roster_path = os.environ.get("CC_OK_TEST_ROSTER")
         roster = json.loads(Path(roster_path).read_text(encoding="utf-8-sig")) if roster_path else [

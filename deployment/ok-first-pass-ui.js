@@ -129,7 +129,12 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       signal:signal?AbortSignal.any([timeout,signal]):timeout,
       body:JSON.stringify({...credentials,...payload,action})});
     const value=await response.json();
-    if(!response.ok)throw Error(value.error || 'Oklahoma filing could not be verified.');
+    if (!response.ok) {
+      const error = Error(value.error || 'Oklahoma filing could not be verified.');
+      if (response.status === 422 && value.reason_code === 'OK_FILING_IDENTITY_REVIEW')
+        error.reasonCode = value.reason_code;
+      throw error;
+    }
     return value;
   }
   const base={state:'OK',ein,organization_name:name,status:'Unable to Confirm',success:false,
@@ -202,7 +207,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
     return result;
   } catch(error) {
     if(signal?.aborted)throw error;
-    return {...base,reason_code:'OK_SOURCE_INCOMPLETE',comments:error.message,source_note:error.message};
+    return {...base,reason_code:error.reasonCode || 'OK_SOURCE_INCOMPLETE',comments:error.message,source_note:error.message};
   }
 }
   async function collectOklahomaFirst(states, collect, signal, trace) {

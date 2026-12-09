@@ -2113,6 +2113,10 @@
           msLastDiagnostic.http_status=message.status;
           httpFailure=(message.status===0 || message.status===408 || message.status===429 || message.status>=500)
             ? 'NY_CONNECTOR_MS_SEARCH_UNAVAILABLE' : 'NY_CONNECTOR_MS_SEARCH_REJECTED';
+          if (message.status === 401 || message.status === 403) httpFailure = 'NY_CONNECTOR_MS_SEARCH_DENIED';
+          if (!message.retryDirected && (message.status === 0 || message.status === 408 || message.status === 504))
+            httpFailure = 'NY_CONNECTOR_MS_SEARCH_INTERRUPTED';
+          if (message.retryDirected || message.status === 429) httpFailure = 'NY_CONNECTOR_MS_SEARCH_COOLDOWN';
           document.dispatchEvent(new Event(msSignal));
         }
         if(message.reason==='missing-table' && message.shape && typeof message.shape==='object')
@@ -3251,7 +3255,8 @@ try {
         ...(m.action==='registry-ga-detail'&&error.ga_detail?{detail:error.ga_detail}:{})});
       if (NV) nvTrace('command-failed',{code:/^REGISTRY_[A-Z_]+$/.test(code)?code:'UNEXPECTED_ERROR'});
       const msSearchError=MS&&m.action==='registry-ms'&&m.query?.operation==='search'
-        && ['NY_CONNECTOR_MS_SEARCH_UNAVAILABLE','NY_CONNECTOR_MS_SEARCH_REJECTED'].includes(code);
+        && ['NY_CONNECTOR_MS_SEARCH_UNAVAILABLE','NY_CONNECTOR_MS_SEARCH_REJECTED',
+            'NY_CONNECTOR_MS_SEARCH_DENIED','NY_CONNECTOR_MS_SEARCH_INTERRUPTED','NY_CONNECTOR_MS_SEARCH_COOLDOWN'].includes(code);
       const trialReason=msSearchError ? code : (NC||NV||TN) && /^REGISTRY_(?:(?:NC|NV|TN)_[A-Z_]+|WRONG_ORIGIN|COMMAND_INVALID|RESPONSE_INCOMPLETE)$/.test(code)
         ? 'NY_CONNECTOR_'+code : null;
       const ilReasons={REGISTRY_RESPONSE_INCOMPLETE:'NY_CONNECTOR_IL_RESPONSE_TIMEOUT',REGISTRY_RESULTS_INCOMPLETE:'NY_CONNECTOR_IL_RESULTS_INCOMPLETE',REGISTRY_TOTAL_CHANGED:'NY_CONNECTOR_IL_TOTAL_CHANGED',REGISTRY_RESULT_LIMIT:'NY_CONNECTOR_IL_RESULT_LIMIT',REGISTRY_PAGINATION_INCOMPLETE:'NY_CONNECTOR_IL_PAGINATION_INCOMPLETE'};

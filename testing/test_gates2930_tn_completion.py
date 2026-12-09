@@ -15,8 +15,8 @@ class TNReplay(unittest.TestCase):
   def select(org,rows,state,deadline):
    selections.append(status)
    return (None,'identity review')if possible else (rows[0],'')
-  def final(org,state,rows,deadline,url):
-   selected,review=select(org,rows,state,deadline)
+  def final(org,state,rows,deadline,url,*,selection=None):
+   selected,review=selection if selection is not None else select(org,rows,state,deadline)
    return NS(status='Needs Review'if review else selected['status'],success=not bool(review),source_note=review,matched_registry_identifier=''if review else selected['identifier'])
   def collect(q):
    key=json.dumps(q,sort_keys=True)

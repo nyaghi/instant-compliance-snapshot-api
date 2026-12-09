@@ -9,7 +9,9 @@
   const text = e => e?.innerText.trim() || '';
   const rows = () => [...document.querySelectorAll('main tr.div-table-row')].filter(visible);
   const rowData = r => ({name:text(r.cells[0]?.querySelector('span.cell')), identifier:text(r.cells[1]), raw_status:text(r.cells[2])});
-  const drawer = () => [...document.querySelectorAll('[role="complementary"]')].find(visible);
+  // FirstStop marks the drawer aria-hidden as soon as Close succeeds. In a
+  // background tab its exit animation can leave the old element in layout.
+  const drawer = () => [...document.querySelectorAll('[role="complementary"]:not([aria-hidden="true"])')].find(visible);
   const rootReady = () => location.href === source && visible(input()) &&
     text(document.querySelector('main h1')) === 'Charitable Organizations Search';
   let completed = null, busy = false;

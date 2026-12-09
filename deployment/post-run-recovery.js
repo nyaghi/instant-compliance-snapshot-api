@@ -9,6 +9,9 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   }
   function protectedRow(row) {
     return !!(row.identity_review?.candidates?.length || row.identity_review_decision || row.confirmation_required ||
+      (row.state === 'OK' && row.reason_code === 'OK_FILING_IDENTITY_REVIEW') ||
+      (row.state === 'MA' && [row.reason_code, row.status_reason].includes('MA_SELECTED_ACCOUNT_MISSING_EIN')) ||
+      (row.state === 'MS' && ['MS_SEARCH_ACCESS_DENIED', 'MS_SEARCH_COOLDOWN'].includes(row.reason_code)) ||
       row.identity_review_evidence_final || /maintenance/i.test(row.reason_code || '') ||
       /\b(?:under maintenance|temporarily unavailable due to (?:system |scheduled )?maintenance)\b/i.test(row.raw_status_text || ''));
   }
@@ -42,17 +45,31 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       evidence_metrics:next.evidence_metrics};
   }
   async function run(rows, context, job) {
-    for (const row of rows) {
+    const queue = rows.map(row => ({row}));
+    for (const {row, retryAt} of queue) {
+      if (job.signal.aborted) break;
+      if (retryAt && retryAt > performance.now()) {
+        await new Promise(resolve => {
+          const done = () => {
+            clearTimeout(timer);
+            job.signal.removeEventListener('abort', done);
+            resolve();
+          };
+          const timer = setTimeout(done, retryAt - performance.now());
+          job.signal.addEventListener('abort', done, {once:true});
+        });
+      }
       if (job.signal.aborted) break;
       const kind = plan(row);
       if (!kind || !contains(row)) continue;
       const started = performance.now();
       const audit = {state:row.state, kind, first_status:row.status, first_reason:row.reason_code || row.status_reason || '',
         first_evidence:row.evidence_url || row.search_history_url || '', first_comments:row.comments || row.source_note || ''};
+      if (retryAt) audit.retry_number = 2;
       let outcome = 'unresolved';
       job.row = row;
       rowBusy(row, true);
-      display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + '…');
+      display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + (retryAt ? ' (2 of 2)…' : '…'));
       try {
         const attempt = async () => {
           const at = performance.now();
@@ -75,6 +92,20 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
         if (update && !job.signal.aborted && contains(row)) {
           commit(row, update);
           outcome = 'recovered';
+        } else if (!retryAt && kind === 'status' && row.state === 'MS' && next?.state === 'MS' &&
+                   next.reason_code === 'MS_SEARCH_INTERRUPTED' && plan(next) === 'status' &&
+                   /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
+                   !job.signal.aborted && !next.source_availability?.terminal && contains(row)) {
+          queue.push({row, retryAt:performance.now() + 10000});
+          audit.second_retry_queued = true;
+        } else if (kind === 'status' && row.state === 'OK' && next?.state === row.state &&
+                   next.reason_code === 'OK_FILING_IDENTITY_REVIEW' && next.comments &&
+                   /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
+                   !job.signal.aborted && contains(row)) {
+          // Preserve the original evidence. The completed retry identified
+          // specific filings, which is a more useful handoff than a timeout.
+          commit(row, {...row, reason_code:next.reason_code, status_reason:next.reason_code,
+            comments:next.comments, source_note:next.comments, raw_status_text:next.comments});
         }
       } catch (error) {
         audit.error = error?.name || 'Error';

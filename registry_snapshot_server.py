@@ -8930,6 +8930,11 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                     for reviewed in nc_retrieval_coverage.get(name, []))
         # A verified primary office can disqualify weak Tennessee candidates
         # with visibly different origins. Keep every reviewed name and EIN.
+        tn_parent = None
+        if state == "TN" and trial_identity() and not records and not tn_deferred_detail and len(rows) > 1:
+            tn_parent = tn_parent_among_affiliates(org, name, rows, required[index+1:])
+            if tn_parent:
+                rows = [tn_parent, *(row for row in rows if row is not tn_parent)]
         for row in rows:
             if row["identifier"] in seen:
                 continue
@@ -9143,6 +9148,14 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                         seen.add(row["identifier"])
                         continue
             records.append(record); seen.add(row["identifier"])
+            if (tn_parent is row and record.get("expiration")
+                    and record.get("status") in {"Current", "Upcoming Filing", "Exempt"}
+                    and (record.get("ein") == canonical_ein_digits(org.ein)
+                         or (not record.get("ein") and licensed_charity_street_evidence(org, record, deadline).get("decision") == "corroborated"))):
+                selected, review = select_licensed_charity(org, records, state, deadline)
+                if selected and not review:
+                    confirmed_selection = selected, review
+                    break
             if state == "TN" and tn_deferred_detail and row["identifier"] == tn_deferred_detail["identifier"]:
                 tn_detail_recovered = True
             if (state == "TN" and not primary_region and trial_identity()
@@ -9151,6 +9164,8 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                     and record["status"] in {"Current", "Upcoming Filing", "Exempt"}
                     and licensed_charity_street_evidence(org, record, deadline).get("decision") == "corroborated"):
                 primary_region = record["region"]
+        if confirmed_selection:
+            break
         if (state == "TN" and trial_identity() and not unreviewed_scope and len(records) == len(rows) == 1
                 and rows[0]["identifier"] == records[0]["identifier"]
                 and (not tn_deferred_detail or tn_detail_recovered)
@@ -9646,6 +9661,21 @@ def ms_browser_lookup(org, evidence, alternate_names=(), *, ms_recovery='', ms_s
                            if re.fullmatch(r'[A-Za-z ]+', name)
                            and len(distinctive_match_tokens(name)) >= 2], key=len)
         planned = required_queries + promoted + [name for name in fallback if name not in promoted]
+        # The state uses Contains. For these two generated patterns a single
+        # complete grid covers the longer spellings, including punctuation.
+        # A different reviewed alias still gets its own lookup.
+        academic = re.fullmatch(r"(?:the\s+)?([a-z]{6,})\s+(?:university|college)", org.organization_name, re.I)
+        friends = re.fullmatch(r"friends of (?:the )?([a-z]+(?: [a-z]+)+)(?:,? inc\.?)?", org.organization_name, re.I)
+        coverage_term = ""
+        if academic and distinctive_match_tokens(academic[1]) and any("-" in q for q in planned):
+            coverage_term = academic[1]
+        elif friends and distinctive_match_tokens(friends[1]):
+            coverage_term = friends[1]
+            planned = [q for q in planned if q.casefold() in literal or q.casefold() not in {"friends of", "friends of the"}]
+        if coverage_term:
+            planned.insert(len(required_queries), coverage_term)
+    else:
+        coverage_term = ""
     if not planned:
         raise ValueError('No safe Mississippi name search')
     from deployment.casey_state_repairs import ms_personal_foundation_probe
@@ -9670,7 +9700,7 @@ def ms_browser_lookup(org, evidence, alternate_names=(), *, ms_recovery='', ms_s
         # a separate search, as do reviewed aliases without that phrase.
         repeated_empty = (not source_rows and re.fullmatch(r'([A-Za-z]+) \1', name, re.I)
                           and bool(distinctive_match_tokens(name)))
-        if repeated_empty or (re.fullmatch(r'[A-Za-z ]+', name) and len(distinctive_match_tokens(name)) >= 2):
+        if repeated_empty or (coverage_term and name == coverage_term) or (re.fullmatch(r'[A-Za-z ]+', name) and len(distinctive_match_tokens(name)) >= 2):
             completed_phrases.append(name)
         # Complete source rows remain intact in evidence. Identical repeated
         # filings are one candidate, not competing identity matches.
@@ -10373,9 +10403,21 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
     nv_search_timeout = (state == "NV" and reason == "NY_CONNECTOR_REGISTRY_NV_SEARCH_RESPONSE_TIMEOUT"
                          and ((record.get("pending") or {}).get("query") or {}).get("operation") == "search")
     nm_http_error = state == 'NM' and reason == 'NY_CONNECTOR_REGISTRY_NM_HTTP_ERROR'
-    if state == "MS" and reason in {"NY_CONNECTOR_MS_SEARCH_UNAVAILABLE", "NY_CONNECTOR_MS_SEARCH_REJECTED"}:
+    if state == "MS" and reason in {"NY_CONNECTOR_MS_SEARCH_UNAVAILABLE", "NY_CONNECTOR_MS_SEARCH_REJECTED",
+                                     "NY_CONNECTOR_MS_SEARCH_DENIED", "NY_CONNECTOR_MS_SEARCH_INTERRUPTED",
+                                     "NY_CONNECTOR_MS_SEARCH_COOLDOWN"}:
         result.success = False
-        if reason == "NY_CONNECTOR_MS_SEARCH_UNAVAILABLE":
+        if reason == "NY_CONNECTOR_MS_SEARCH_DENIED":
+            result.status = "Site Not Reachable"
+            result.reason_code = "MS_SEARCH_ACCESS_DENIED"
+            result.source_note = "Mississippi refused access to the submitted search. Its registration result could not be read."
+        elif reason == "NY_CONNECTOR_MS_SEARCH_COOLDOWN":
+            result.status = "Site Not Reachable"
+            result.reason_code = "MS_SEARCH_COOLDOWN"
+            result.source_note = "Mississippi asked that searches be deferred. Retry later to check this registration."
+        elif reason in {"NY_CONNECTOR_MS_SEARCH_UNAVAILABLE", "NY_CONNECTOR_MS_SEARCH_INTERRUPTED"}:
+            if reason == "NY_CONNECTOR_MS_SEARCH_INTERRUPTED":
+                result.reason_code = "MS_SEARCH_INTERRUPTED"
             result.status = "Site Not Reachable"
             result.source_note = "Mississippi's search service did not complete the submitted request. No registration status was established."
         else:
@@ -10563,6 +10605,33 @@ def nc_specific_name_recovery(record, payload, now):
     if expected_license:
         record["nc_specific_name_recovery"]["expected_license"] = expected_license
     return True
+
+
+def tn_parent_among_affiliates(org, term, rows, remaining):
+    primary = complete_name_identity_key(org.organization_name)
+    if primary != complete_name_identity_key(term) or len(primary.split()) < 2:
+        return None
+    acronym = "".join(word[0] for word in primary.split())
+    equivalents = {primary, acronym, primary + " national headquarters", acronym + " " + primary}
+    if any(complete_name_identity_key(alias) not in equivalents for alias in remaining):
+        return None
+    exact = [row for row in rows if complete_name_identity_key(row["name"]) == primary]
+    if len(exact) != 1:
+        return None
+    for row in rows:
+        if row is exact[0]:
+            continue
+        key = complete_name_identity_key(row["name"])
+        if (row.get("ein") == canonical_ein_digits(org.ein) or not key.startswith(primary + " ")
+                or any(complete_name_identity_key(alias) in equivalents for alias in row.get("aliases", []))):
+            return None
+        suffix = key[len(primary)+1:]
+        if not (re.search(r"\bchapter\s+\d+\b", suffix)
+                or ("memorial" in suffix.split() and re.search(r"\b\d+\b", suffix))
+                or suffix.startswith("department of ")
+                or suffix in {"auxiliary", "charitable service trust", "national service foundation"}):
+            return None
+    return exact[0]
 
 
 def tn_primary_search_settled(primary, record, term, remaining):
@@ -10870,6 +10939,8 @@ def final_four_connector_request(payload, origin):
             scope = identity_review_unpack(payload.get("token"), email, device)
             result = ok_first_pass.finish(sys.modules[__name__], scope, payload.get("outcome"))
             return 200, dict(result, app_version=APP_VERSION, execution_version=APP_VERSION)
+        except ok_first_pass.FilingIdentityReview as exc:
+            return 422, {"error": str(exc), "reason_code": "OK_FILING_IDENTITY_REVIEW"}
         except ValueError as exc:
             return 422, {"error": str(exc)}
     if action == "ok-verified-filing":
@@ -21279,6 +21350,12 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
             if explicit and canonical_ein_digits(explicit[1]) != canonical_ein_digits(org.ein):
                 rejected_eins[candidate_key] = {"ein": canonical_ein_digits(explicit[1]), "source_url": url}
                 continue
+            # A parent's name also prefixes its separately incorporated trust.
+            # Require a same-EIN row or an independently supplied trust name.
+            if (not explicit and normalized_match_name(row_name).endswith(" charitable service trust")
+                    and not any(complete_name_identity_key(row_name) == complete_name_identity_key(target)
+                                for target in safe_targets)):
+                continue
             address = fl_reviewed_alias_address(org, row_name, row_text, deadline)
             if address and address.get("decision") != "corroborated":
                 city, separator, region = address.get("registry_location", "").rpartition(",")
@@ -24258,6 +24335,18 @@ def search_ma_master(page, org, completed):
                     pass
                 return result, body
             observed_conflict = completed.get("tax_id_conflict", {})
+            missing_tax_id = completed.get("missing_tax_id", {})
+            if missing_tax_id.get("record_id") == candidate["value"]:
+                account = missing_tax_id["ago_account"]
+                filings = completed.get("filings", {}).get(account, {})
+                docs = completed.get("registration_documents", {}).get(account, {})
+                if filings.get("complete") and docs.get("complete"):
+                    body = registry_page_body(page)
+                    result.reason_code = "MA_SELECTED_ACCOUNT_MISSING_EIN"
+                    return incomplete("MA_SELECTED_ACCOUNT_MISSING_EIN",
+                        f"Massachusetts returned {missing_tax_id['name']} (AGO account {account}) and "
+                        f"{filings['row_count']} filing entries. The account displays no EIN. "
+                        f"Compare the account's filing documents with EIN {format_ein(requested_ein)} before accepting it.")
             if observed_conflict.get("record_id") == candidate["value"]:
                 conflict = observed_conflict
                 account = conflict["ago_account"]
@@ -24679,6 +24768,10 @@ def ma_capture_completed_response(response, org, evidence: dict) -> None:
                 expected_ein = re.sub(r"\D", "", org.ein or "")
                 source_name = str(row.get("Organization_Name__c") or "")
                 account = str(row.get("AGO_Charity_Number__c") or "")
+                if (row.get("Id") == query["recID"] and not source_tax_id
+                        and re.fullmatch(r"[0-9]{1,12}", account) and source_name):
+                    evidence["missing_tax_id"] = {"record_id": row["Id"], "ago_account": account,
+                                                  "name": source_name}
                 if (row.get("Id") == query["recID"] and expected_ein and actual_ein != expected_ein
                         and re.fullmatch(r"[0-9-]{9,16}", source_tax_id) and re.fullmatch(r"[0-9]{1,12}", account)
                         and source_name and complete_name_identity_key(source_name) == complete_name_identity_key(org.organization_name)):

@@ -7,9 +7,26 @@ from deployment import ok_verified_filing, search_history
 from deployment.ok_source import SEARCH_URL
 
 
+class FilingIdentityReview(ValueError):
+    """Completed state searches produced plausible identities requiring review."""
+
+
 def filing_name_key(name):
     words = re.findall(r"[a-z0-9]+", name.lower())
     if len(words) >= 3 and words[-1] in {"inc", "incorporated"}:
+        words.pop()
+    return "".join(words)
+
+
+def filing_identity_key(name):
+    # Ignore a detachable article on multiword legal names only. Keep the
+    # original terms for searching, and bind detail to the exact returned row.
+    words = re.findall(r"[a-z0-9]+", name.lower())
+    if len(words) >= 3 and words[-1] in {"inc", "incorporated"}:
+        words.pop()
+    if len(words) >= 3 and words[0] == "the":
+        words.pop(0)
+    elif len(words) >= 3 and words[-1] == "the":
         words.pop()
     return "".join(words)
 
@@ -165,7 +182,7 @@ def finish(master, scope, outcome, *, store=None):
         for item in rows:
             if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not 1<=len(item["name"].strip())<=500 or not re.fullmatch(r"\d{1,20}", str(item.get("id",""))):
                 raise ValueError("An Oklahoma result row is incomplete.")
-            if filing_name_key(item["name"])==filing_name_key(scope["name"]):
+            if filing_identity_key(item["name"]) == filing_identity_key(scope["name"]):
                 matched.append((i,item))
     if outcome.get("phase") == "detail":
         detail = outcome.get("detail")
@@ -175,9 +192,10 @@ def finish(master, scope, outcome, *, store=None):
         if len(matched) > 1 and all(index == len(receipts)-1 for index, _ in matched):
             current_names = [item for _, item in matched if item.get("legalNameStatus") == "legal in use"]
             former = [item for _, item in matched if item.get("legalNameStatus") == "legal former"]
-            if (len(current_names) == 1 and len(former) + 1 == len(matched)
-                    and len({item["id"] for _, item in matched}) == len(matched)):
-                former_ids = {item["id"] for item in former}
+            if len(current_names) == 1 and len(former) + 1 == len(matched):
+                # Oklahoma may show the same filing twice under its current
+                # and former legal names. Only a different ID is a rival.
+                former_ids = {item["id"] for item in former} - {current_names[0]["id"]}
                 matched = [(len(receipts)-1, current_names[0])]
         if len(matched) != 1 or (matched[0][0], matched[0][1]["id"]) != (len(receipts)-1, detail.get("identifier")):
             raise ValueError("The filing is not the unique matching record in the completed Oklahoma search.")
@@ -193,11 +211,11 @@ def finish(master, scope, outcome, *, store=None):
             rivals = [item for receipt in receipts for item in receipt["rows"]
                       if item["id"] != detail["identifier"]
                       and not (item["id"] in former_ids and item.get("legalNameStatus") == "legal former"
-                               and filing_name_key(item["name"]) == filing_name_key(scope["name"]))
+                               and filing_identity_key(item["name"]) == filing_identity_key(scope["name"]))
                       and master.registry_name_is_safe_for_org(item["name"],scope["name"],scope["ein"])]
             if rivals and not confirms_competing_name(master, scope, detail, rivals):
                 options = list(dict.fromkeys(f"{item['name']} ({item['id']})" for item in [selected, *rivals]))
-                raise ValueError("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
+                raise FilingIdentityReview("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
                                  + "; ".join(options[:5]) + (f" and {len(options)-5} more" if len(options)>5 else "") + ".")
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
@@ -226,7 +244,7 @@ def finish(master, scope, outcome, *, store=None):
             for name, identifier in filings.items():
                 if (filing_name_key(name) in targets or
                         master.registry_name_is_safe_for_org(name, scope["name"], scope["ein"])):
-                    raise ValueError(f"Oklahoma returned a plausible filing: {name} ({identifier}). Confirm its identity.")
+                    raise FilingIdentityReview(f"Oklahoma returned a plausible filing: {name} ({identifier}). Compare the filing's EIN and office address with the requested organization.")
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
     now=time.time()

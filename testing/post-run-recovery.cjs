@@ -6,7 +6,8 @@ const root = path.resolve(__dirname, '..');
 const win = {};
 vm.runInNewContext(fs.readFileSync(path.join(root,'web-staging/identity-review.js'),'utf8'), {window:win});
 const create = vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/post-run-recovery.js'),'utf8')+
-  '\ncreatePostRunRecovery', {AbortController,performance});
+  '\ncreatePostRunRecovery', {AbortController,performance,
+    setTimeout:(done, delay) => { assert.ok(delay > 9000 && delay <= 10000); return setTimeout(done, 0); },clearTimeout});
 const pdf = '/state-snapshots/'+'a'.repeat(64)+'.pdf';
 const history = '/state-evidence/'+'b'.repeat(64)+'/search-history.pdf';
 
@@ -51,6 +52,22 @@ async function test(base) {
       {...failed,reason_code:'OK_DETAIL_VERIFICATION_PENDING'}]) {
       const stopped=harness(failed,()=>next); await stopped.runner.start([failed],{});
       assert.equal(stopped.calls,1); assert.equal(stopped.row,failed);
+    }
+  }
+  if (base.state==='MS') {
+    const interrupted = {...failed,reason_code:'MS_SEARCH_INTERRUPTED'};
+    for (const final of [good,interrupted]) {
+      const responses = [interrupted,final];
+      const h = harness(interrupted,()=>responses.shift());
+      await h.runner.start([interrupted],{});
+      assert.equal(h.calls,2);
+      assert.equal(h.events[1].retry_number,2);
+      assert.equal(h.row.status,final.status);
+    }
+    for (const reason_code of ['MS_SEARCH_ACCESS_DENIED','MS_SEARCH_COOLDOWN']) {
+      const terminal = harness({...failed,reason_code},()=>good);
+      await terminal.runner.start([terminal.row],{});
+      assert.equal(terminal.calls,0);
     }
   }
 }

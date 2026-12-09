@@ -10,6 +10,8 @@
   function filingNameKey(name){
     const words=name.toLowerCase().match(/[a-z0-9]+/g)||[];
     if(words.length>=3 && ['inc','incorporated'].includes(words[words.length-1]))words.pop();
+    if (words.length >= 3 && words[0] === 'the') words.shift();
+    else if (words.length >= 3 && words[words.length - 1] === 'the') words.pop();
     return words.join('');
   }
   async function cleanup(run) {
