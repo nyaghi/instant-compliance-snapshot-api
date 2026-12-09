@@ -15,6 +15,7 @@ function harness(first, lookup) {
   state.runner = create({lookup:async (...args) => { state.calls++; return lookup(...args); },
     contains:row => state.row === row, commit:(_, row) => { state.row=row; },
     observe:e => state.events.push(e), display:s => state.notices.push(s),
+    rowBusy:(row,busy) => { assert.equal(state.runner.isRetrying(row),busy); },
     statusLabel:win.CCIdentityReview.statusLabel,historyOnly:win.CCIdentityReview.usesSearchHistoryOnly});
   return state;
 }
@@ -52,8 +53,11 @@ async function main() {
   const row={state:'OK',ein:'123456789',status:'Unable to Confirm',success:false};
   const h=harness(row,()=>new Promise(resolve=>{complete=resolve;}));
   const first=h.runner.start([row],{}); assert.equal(h.runner.start([row],{}),undefined);
+  assert.equal(h.runner.isRetrying(row),true);
+  assert.equal(h.runner.isRetrying({...row}),false);
   const stopped=h.runner.stop(); complete({...row,status:'Current',success:true});
   await Promise.all([first,stopped]); assert.equal(h.row,row); assert.equal(h.events[0].outcome,'cancelled');
+  assert.equal(h.runner.isRetrying(row),false);
   console.log(roster.length+' organizations x '+states.length+' states x 13 controlled cases passed; overlap and cancellation passed');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

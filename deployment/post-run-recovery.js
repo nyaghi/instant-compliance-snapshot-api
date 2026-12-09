@@ -1,5 +1,5 @@
 // One background pass over a completed Standard run. Rows are immutable snapshots.
-function createPostRunRecovery({lookup, contains, commit, display, historyOnly, statusLabel, observe}) {
+function createPostRunRecovery({lookup, contains, commit, display, rowBusy, historyOnly, statusLabel, observe}) {
   let active;
   const digits = value => String(value || '').replace(/\D/g, '');
   const snapshot = row => /^\/state-snapshots\/[a-f0-9]{64}\.pdf$/.test(row.evidence_url || '');
@@ -50,6 +50,8 @@ function createPostRunRecovery({lookup, contains, commit, display, historyOnly, 
       const audit = {state:row.state, kind, first_status:row.status, first_reason:row.reason_code || row.status_reason || '',
         first_evidence:row.evidence_url || row.search_history_url || '', first_comments:row.comments || row.source_note || ''};
       let outcome = 'unresolved';
+      job.row = row;
+      rowBusy(row, true);
       display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + '…');
       try {
         const next = await lookup(row, context, job.signal);
@@ -63,17 +65,20 @@ function createPostRunRecovery({lookup, contains, commit, display, historyOnly, 
       } catch (error) {
         audit.error = error?.name || 'Error';
       } finally {
+        job.row = undefined;
+        rowBusy(row, false);
         observe({...audit, outcome:job.signal.aborted ? 'cancelled' : outcome, elapsed_ms:Math.round(performance.now()-started)});
       }
     }
   }
   return {
+    isRetrying(row) { return !!row && active?.row === row; },
     start(rows, context) {
       if (active || !rows.some(plan)) return;
       const controller = new AbortController();
-      const job = {controller};
+      const job = {controller, signal:controller.signal};
       active = job;
-      job.done = run(rows, context, controller).finally(() => {
+      job.done = run(rows, context, job).finally(() => {
         if (active === job) { active = undefined; display(''); }
       });
       return job.done;

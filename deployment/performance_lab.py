@@ -689,6 +689,7 @@ def final_four_asset(name, text):
     let latestResults = [];
     const postRunRecovery = createPostRunRecovery({
       contains:row => latestResults.includes(row),
+      rowBusy:(result, busy) => updateRecoveryRow(resultRows.rows[latestResults.indexOf(result)], result, busy),
       historyOnly:row => window.CCIdentityReview.usesSearchHistoryOnly(row),
       statusLabel:row => window.CCIdentityReview.statusLabel(row),
       commit:(row, updated) => renderResults(latestResults.map(item => item === row ? updated : item), true),
@@ -711,7 +712,33 @@ def final_four_asset(name, text):
             true, row.reviewed_alternate_names || context.aliases, {signal,postRun:true});
         });
       }
-    });''')
+    });
+    function updateRecoveryRow(row, result, busy) {
+      if (!row) return;
+      const button = row.querySelector('[data-state-retry]');
+      const label = stateCheckboxes.find(box => box.value === result.state)?.closest('label')?.textContent.trim() || result.state;
+      if (button) {
+        if (busy && !button.dataset.retryLabel) {
+          button.dataset.retryLabel = button.textContent;
+          button.textContent = 'Retrying ' + label + '…';
+          button.disabled = true;
+        } else if (!busy && button.dataset.retryLabel) {
+          button.textContent = button.dataset.retryLabel;
+          delete button.dataset.retryLabel;
+          button.disabled = false;
+        }
+      } else if (busy && !row.querySelector('[data-recovery-note]')) {
+        const note = document.createElement('p');
+        note.dataset.recoveryNote = 'true';
+        note.setAttribute('role', 'status');
+        note.textContent = 'Recovering evidence for ' + label + '…';
+        row.lastElementChild.append(note);
+      } else if (!busy) row.querySelector('[data-recovery-note]')?.remove();
+    }''')
+        replace('command => useOklahomaFiling(result, command));', '''command => useOklahomaFiling(result, command));
+        if (postRunRecovery.isRetrying(result)) updateRecoveryRow(row, result, true);''')
+        replace('      return foregroundResultAction(original, () => retryStateResultOwned(original));', '''      if (postRunRecovery.isRetrying(original)) return;
+      return foregroundResultAction(original, () => retryStateResultOwned(original));''')
         replace('    async function foregroundResultAction(original, action) {','''    async function foregroundResultAction(original, action) {
       await postRunRecovery.stop();
       return withStateConnector(original, action);

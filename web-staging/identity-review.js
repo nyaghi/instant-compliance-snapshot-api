@@ -216,7 +216,7 @@
         add(controls, 'p', 'Open the Oklahoma filing in this window and check its name. Once its filing history is visible, use that record here.', 'mb-2 text-xs text-slate-600');
         action(controls, 'Use verified Oklahoma filing', useOklahomaFiling);
       }
-      action(controls, ndVerificationRequired(result) ? "Retry North Dakota in Chrome" : `Retry ${result.state}`, retry);
+      action(controls, ndVerificationRequired(result) ? "Retry North Dakota in Chrome" : `Retry ${result.state}`, retry).dataset.stateRetry = 'true';
     }
   }
   function statusLabel(result) {
