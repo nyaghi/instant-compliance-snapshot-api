@@ -1368,6 +1368,33 @@ def capture_ct_review_or_selected(master,result,run,deadline):
 
 
 
+def ct_status_card(card, result, timeout):
+ """Bind the original on-screen credential summary before leaving it for Details."""
+ def key(value):
+  return re.sub(r'[^a-z0-9]', '', value.casefold())
+ before = card.inner_text(timeout=timeout)
+ lines = [line.strip() for line in before.splitlines() if line.strip()]
+ expected = result.get('matched_registry_identifier')
+ if not lines or key(lines[0]) != key(result['matched_registry_name']):
+  return None
+ for label, value in [('Credential', expected), ('Credential Description', 'PUBLIC CHARITY')]:
+  if lines.count(label) != 1 or lines[lines.index(label)+1:lines.index(label)+2] != [value]:
+   return None
+ if lines.count('Status') != 1 or len(lines) <= lines.index('Status') + 1:
+  return None
+ status = lines[lines.index('Status')+1]
+ reported = re.search(r'(?:^|[|])\s*Status:\s*([^|]+)', str(result.get('raw_status_text', '')), re.I)
+ if not reported or key(status) != key(reported[1].strip()):
+  return None
+ bounds = card.bounding_box(timeout=timeout)
+ if not bounds or not (100 <= bounds['width'] <= 1600 and 48 <= bounds['height'] <= 1400):
+  return None
+ image = card.screenshot(type='jpeg', quality=80, timeout=timeout)
+ if card.inner_text(timeout=timeout) != before or card.bounding_box(timeout=timeout) != bounds:
+  return None
+ return before, image
+
+
 def capture_selected_ct_source(master,result,run,deadline):
  """Fresh credential search and actual source-issued selected detail link."""
  if (workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:599:5:get',result.get,locals(), 'state')!='CT' or re.sub(r'\D','',str(workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:599:54:get',result.get,locals(), 'ein','')))!=run.ein
@@ -1379,6 +1406,7 @@ def capture_selected_ct_source(master,result,run,deadline):
  if not match:return trace_return('deployment/source_visual_adapters.py:capture_selected_ct_source:605:14:return',None)
  run.selected_visual_attempted=True;start=time.perf_counter();held=False;browser=context=None
  fact={'adapter':'CT-fresh-selected-original-detail','outcome':'not_started','navigation_ms':0,'search_ms':0,'detail_ms':0,'capture_ms':0,'total_ms':0,'phase':'admission'};run.visual_adapter_facts.append(fact)
+ summary=None
  norm=lambda s:re.sub(r'[^a-z0-9]','',str(s).lower())
  try:
   remaining=deadline-time.monotonic()-1
@@ -1392,7 +1420,7 @@ def capture_selected_ct_source(master,result,run,deadline):
     options={'viewport':{'width':1600,'height':1400},'locale':'en-US'}
     if getattr(master,'BROWSER_USER_AGENT',None):options['user_agent']=master.BROWSER_USER_AGENT
     context=workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:620:12:new_context',browser.new_context,locals(), **options);page=workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:620:48:new_page',context.new_page,locals());begin=time.perf_counter();fact['phase']='navigation'
-    response=workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:621:13:goto',page.goto,locals(), result['source_url'],wait_until='domcontentloaded',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
+    response=workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:621:13:goto',page.goto,locals(), result['source_url'],wait_until='commit',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     fact['navigation_ms']=round((time.perf_counter()-begin)*1000,2)
     if response is None or response.status!=200 or page.url!=result['source_url']:fact['outcome']='navigation_rejected';return trace_return('deployment/source_visual_adapters.py:capture_selected_ct_source:623:120:return',None)
     begin=time.perf_counter();fact['phase']='visual_credential_search'
@@ -1404,6 +1432,12 @@ def capture_selected_ct_source(master,result,run,deadline):
     card=page.locator('forge-card').filter(has_text=identifier);workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:630:64:wait_for',card.wait_for,locals(), state='visible',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     if workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:631:7:count',card.count,locals())!=1 or norm(result['matched_registry_name']) not in norm(workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:631:76:inner_text',card.inner_text,locals(), timeout=400)):fact['outcome']='selected_card_not_bound';return trace_return('deployment/source_visual_adapters.py:capture_selected_ct_source:631:148:return',None)
     fact['search_ms']=round((time.perf_counter()-begin)*1000,2);begin=time.perf_counter();fact['phase']='selected_detail'
+    if stop-time.monotonic()>2:
+     try:
+      summary=ct_status_card(card,result,min(900,max(1,int((stop-time.monotonic()-1)*1000))))
+     except Exception as error:
+      fact['summary_error']=type(error).__name__
+
     workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:633:4:click',card.get_by_role('link',name='Details',exact=True).click,locals(), timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     frame=page.locator('#iFrmLicenseDetailPopup[src*="licensedetail.aspx" i]');workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:634:79:wait_for',frame.wait_for,locals(), state='attached',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     from urllib.parse import urljoin
@@ -1413,8 +1447,29 @@ def capture_selected_ct_source(master,result,run,deadline):
         or len(pairs)!=1 or pairs[0][0]!='id' or not 1<=len(pairs[0][1])<=1000):fact['outcome']='source_detail_link_changed';return trace_return('deployment/source_visual_adapters.py:capture_selected_ct_source:639:125:return',None)
     # Use the selected source-issued URL in the same public session.
     # The official iframe can remain blank while this exact URL is readable.
+    # If the official iframe has already rendered, capture its bound registration panel.
+    embedded=next((item for item in page.frames if item!=page.main_frame and item.url==url),None)
+    if embedded and embedded.get_by_text('Registration Information',exact=True).is_visible():
+     title=embedded.get_by_text('Registration Information',exact=True)
+     panel=title
+     for _ in range(5):
+      panel=panel.locator('..')
+      shown=panel.inner_text(timeout=400)
+      if identifier in shown and 'Expiration Date' in shown:break
+     core=ct_primary_registration_text(shown)
+     if (norm(result['matched_registry_name']) in norm(core)
+         and re.search(r'\bRegistration\s+'+re.escape(identifier)+r'(?![\w.])',core)
+         and re.search(r'Status\s+\S+',core) and 'Expiration Date' in core
+         and 'Active Campaign Solicitations' not in shown):
+      bounds=panel.bounding_box(timeout=400)
+      if bounds and 100<=bounds['width']<=1600 and 80<=bounds['height']<=1400 and stop-time.monotonic()>2:
+       pixels=panel.screenshot(type='jpeg',quality=80,timeout=1000)
+       if embedded.url==url and ct_primary_registration_text(panel.inner_text(timeout=400))==core and panel.bounding_box(timeout=400)==bounds:
+        run.document(url,pixels,'image',core[:20000],note='Original selected Connecticut registration detail panel.')
+        fact['outcome']='captured_iframe'
+        return
     fact['phase']='selected_direct_detail'
-    response=workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:643:13:goto',page.goto,locals(), url,wait_until='domcontentloaded',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
+    response=workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:643:13:goto',page.goto,locals(), url,wait_until='commit',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     fact['visual_detail_navigation_attempts']=2
     if response is None or response.status!=200 or page.url!=url:fact['outcome']='selected_direct_navigation_rejected';return trace_return('deployment/source_visual_adapters.py:capture_selected_ct_source:645:119:return',None)
     detail=page
@@ -1451,7 +1506,18 @@ def capture_selected_ct_source(master,result,run,deadline):
    finally:
     if context is not None:context._captured=True;workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:678:50:close',context.close,locals())
     if browser is not None:workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:679:27:close',browser.close,locals())
- except Exception as exc:fact['outcome']='source_visual_unavailable';fact['error_type']=type(exc).__name__;fact['error_summary']=str(exc).splitlines()[0][:180]
+ except Exception as exc:
+  fact['outcome']='source_visual_unavailable';fact['error_type']=type(exc).__name__;fact['error_summary']=str(exc).splitlines()[0][:180]
+  # Deliberately omit the fallback on identity mismatches and invalid source URLs.
+  # A timeout may hide the detail even after the source returned its matched summary.
+
+  if summary and type(exc).__name__=='TimeoutError' and fact['phase'] in ('selected_detail','selected_direct_detail'):
+   note='Registry summary. The detailed page timed out. The summary shows the credential and status; the expiration date comes from the state lookup.'
+   before=len(run.documents)
+   run.document(result['source_url'],summary[1],'image',summary[0],note=note)
+   if len(run.documents)>before:
+    result['comments']=(result.get('comments','')+' '+note).strip()
+    fact['outcome']='captured_registry_summary'
  finally:
   if held:workflow_call('deployment/source_visual_adapters.py:capture_selected_ct_source:682:10:release',master.BROWSER_LOOKUP_SEMAPHORE.release,locals())
   fact['total_ms']=round((time.perf_counter()-start)*1000,2)

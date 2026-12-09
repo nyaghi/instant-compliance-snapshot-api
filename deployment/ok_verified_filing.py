@@ -20,9 +20,8 @@ def certificate_document(rows):
         if not isinstance(row, dict) or not re.fullmatch(r"[0-9]{1,16}", str(row.get("document", ""))):
             raise ValueError("Invalid filing history.")
         kind = row.get("type")
-        if kind not in {"Renewal Registration", "Renewal Registration - EZ", "Application for Registration",
-                        "Application for Registration - EZ"}:
-            raise ValueError("This history includes another filing type and needs comparison with the full record.")
+        if not isinstance(kind, str) or not kind.strip() or len(kind) > 180:
+            raise ValueError("The filing type is missing or unreadable.")
         when = datetime.strptime(row["date"], "%B %d, %Y").date()
         if when > date.today():
             raise ValueError("Unexpected future filing date.")
@@ -31,6 +30,14 @@ def certificate_document(rows):
     choices = [row for when, row in dated if when == latest]
     if len(choices) != 1:
         raise ValueError("The newest filing period contains competing records.")
+    # Only an issued, identity-checked certificate can establish the later period.
+    # An event on or after the certificate date can still control the result.
+    newest = choices[0]
+    if newest["type"] not in {"Renewal Registration", "Renewal Registration - EZ",
+                              "Application for Registration", "Application for Registration - EZ"}:
+        raise ValueError(f'Oklahoma lists {newest["type"]} dated {newest["date"]} '
+                         f'(document {newest["document"]}) as the latest filing. '
+                         'Review this document before relying on an earlier certificate.')
     if choices[0]["type"] == "Application for Registration - EZ":
         raise ValueError("The newest filing is an EZ application and needs comparison with the full record.")
     return choices[0]
@@ -77,7 +84,7 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
         raise ValueError("This registry status needs the complete Oklahoma classification.")
     image = detail.get("image")
     certificate_only = (image is None and scope.get("kind") == "ok-first-pass-v1"
-                        and detail.get("capture_error") == "screenshot_timeout")
+                        and detail.get("capture_error") in ("screenshot_timeout", "layout_changed"))
     if not certificate_only:
         if not isinstance(image, str) or not 0 < len(image) <= 3_000_000:
             raise ValueError("The verified Oklahoma detail image is missing.")
@@ -119,8 +126,10 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
             f"The latest registration certificate, document {latest['document']}, gives an expiration of {due.isoformat()}.")
     capture_note = "Verified entity detail followed by the original first page of its registration certificate."
     if certificate_only:
-        capture_note = "Original first page of the Oklahoma registration certificate. The registry detail image timed out."
-        note += " The evidence link opens the state certificate. The registry detail image timed out."
+        explanation = ("The registry detail image moved during capture." if detail["capture_error"] == "layout_changed"
+                       else "The registry detail image timed out.")
+        capture_note = "Original first page of the Oklahoma registration certificate. " + explanation
+        note += " The evidence link opens the state certificate. " + explanation
     asset = state_snapshots.asset_for(first.getvalue(), kind="source_pdf", state="OK", ein=scope["ein"],
                                       run_id=scope["id"], source_url=detail["url"], identifier=identifier,
                                       record_name=detail["name"], organization_name=name, public_text=note,

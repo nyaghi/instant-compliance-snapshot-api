@@ -125,6 +125,26 @@ class VerifiedFiling(unittest.TestCase):
         with self.assertRaises(ValueError):
             ok.recover(master, scope, detail, fetch=lambda _:certificate("Different charity"))
 
+    def test_moving_image_and_superseded_event_use_the_newest_verified_certificate(self):
+        scope, detail = case("Pet Partners", "91-1158281")
+        scope["kind"] = "ok-first-pass-v1"
+        del detail["image"]
+        detail["capture_error"] = "layout_changed"
+        renewal = detail["rows"][0]
+        old = dict(renewal, type="Historical amendment", date="January 1, 2018", document="123")
+        with tempfile.TemporaryDirectory() as folder:
+            store = SQLiteStore(str(Path(folder) / "test.sqlite"))
+            detail["rows"] = [old, renewal]
+            row = ok.recover(master, scope, detail, fetch=lambda _: certificate(detail["name"]), store=store)
+            self.assertIn("moved during capture", row["comments"])
+            self.assertTrue(row["evidence_url"])
+            detail["rows"] = [renewal, dict(old, date="January 1, 2024")]
+            with self.assertRaisesRegex(ValueError, "document 123"):
+                ok.recover(master, scope, detail, fetch=self.fail, store=store)
+            detail["rows"] = [old, dict(renewal, date=old["date"])]
+            with self.assertRaisesRegex(ValueError, "competing"):
+                ok.recover(master, scope, detail, fetch=self.fail, store=store)
+
     def test_conflicts_never_start_document_retrieval(self):
         scope, detail = case("Northeast Hospital Corporation","04-2121317")
         for changes in [dict(identifier="1111111111"),dict(name="Northeast Hospital Foundation"),

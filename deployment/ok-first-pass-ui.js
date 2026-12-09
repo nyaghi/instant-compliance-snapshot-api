@@ -55,10 +55,11 @@ function oklahomaMessage(command, request, signal, trace) {
           if(request.terms?.[index])detail.term=request.terms[index];
           if(!t)return;
           if(Number.isFinite(t.opened))detail.term_opened_at=t.opened;
+          if(Number.isFinite(t.formRefresh))detail.form_refresh_at=t.formRefresh;
           if(Number.isFinite(t.ready))detail.form_ready_at=t.ready;
           if(Number.isFinite(t.clicked))detail.clicked_at=t.clicked;
           if([0,1,2].includes(t.clicks))detail.search_clicks=t.clicks;
-          for(const key of ['attached','notice','cleared','visible','read','last','refused','cancelled','postNavigation','retried','clickEvent','retryClickEvent']){
+          for(const key of ['attached','notice','cleared','visible','read','last','refused','cancelled','postNavigation','retried','clickEvent','retryClickEvent','reloaded']){
             const ms=t[key]-t.clicked;
             if(Number.isFinite(ms) && ms>=0 && ms<=60000)detail[key+'_ms']=ms;
           }
@@ -105,7 +106,22 @@ function oklahomaMessage(command, request, signal, trace) {
   });
 }
 
-async function oklahomaLookup({apiBase,credentials,name,ein,aliases,signal,trace}, previous) {
+async function oklahomaLookup(options, previous) {
+  const first = await oklahomaLookupOnce(options, previous);
+  if (previous || options.signal?.aborted ||
+      !['OK_SEARCH_DEADLINE','OK_FORM_NO_RESULT'].includes(first.reason_code)) return first;
+  options.trace?.('Oklahoma search recovery started', {state:'OK',reason_code:first.reason_code});
+  options.onRecovery?.('Retrying Oklahoma');
+  try {
+    const second = await oklahomaLookupOnce(options);
+    options.trace?.('Oklahoma search recovery finished', {state:'OK',status:second.status,reason_code:second.reason_code});
+    return {...second, first_pass_reason:first.reason_code};
+  } finally {
+    options.onRecovery?.('');
+  }
+}
+
+async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,trace}, previous) {
   async function api(action, payload) {
     const timeout=AbortSignal.timeout(40000);
     const response=await fetch(apiBase+'/api/final-four-connector',{method:'POST',

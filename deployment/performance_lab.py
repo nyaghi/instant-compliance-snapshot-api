@@ -176,6 +176,13 @@ def final_four_asset(name, text):
         import re
         if os.environ.get('CE_PERMANENT_STAGING') == '1':
             access_script = (ROOT / 'deployment' / 'staging-access.js').read_text(encoding='utf-8')
+            replace("states,aliases:runAlternateNames,mode:'standard',signal,userStop:!!signal,",'''states,aliases:runAlternateNames,mode:'standard',signal,userStop:!!signal,
+          onRecovery:message=>{
+            let note=document.getElementById('okRecoveryProgress');
+            if(!message){note?.remove();return;}
+            if(!note){note=document.createElement('p');note.id='okRecoveryProgress';note.setAttribute('role','status');progressBar.parentElement.after(note);}
+            note.textContent=message;
+          },''')
             replace('</head>', '<script>' + access_script + '</script></head>')
             replace('</body>', '<link rel="stylesheet" href="/tn-extensions-demo.css?v=29.2RZ"><script src="/tn-extension-portal-rehearsal.js?v=29.2RZ"></script><script src="/tn-extensions-demo.js?v=29.2TJ"></script></body>')
             replace('      resultPanel.classList.remove("hidden");', '      resultPanel.classList.remove("hidden");\n      window.CCTennesseeExtensions?.render(results);')
@@ -519,7 +526,7 @@ def final_four_asset(name, text):
             enabled = "mode==='standard' && document.documentElement.dataset.ccOkFirstPass==='1'"
             replace("s==='ND' && mode==='standard' && typeof externalLookup", "s==='OK' && ("+enabled+") || s==='ND' && mode==='standard' && typeof externalLookup")
             replace('...(external.includes("ND")?', '...(external.includes("OK")?{ok_firstpass:true}:{}),...(external.includes("ND")?')
-            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace}):await externalLookup(state,names,signal);")
+            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace,onRecovery:options.onRecovery}):await externalLookup(state,names,signal);")
             code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')
             replace('connector=Promise.all(dispatchOrder.map(async state=>{',
                     'const collectState=async state=>{')

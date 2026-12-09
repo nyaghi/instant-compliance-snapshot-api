@@ -706,7 +706,7 @@
     // Refuse unrecognized filters instead of guessing a potentially narrower query.
     const field = suffix => document.querySelector(`input[id$="-${suffix}"]`);
     const name = field('entityName'), number = field('entityNumber'), id = field('nvBusinessId');
-    if (!name || !number || !id || !(nvStartsWithSelected()||nvSearchModeSelected('EXACT_MATCH')))
+    if (!name || !number || !id || !(nvStartsWithSelected()||nvSearchModeSelected('EXACT_MATCH')||nvInteractiveModeForm()))
       throw new Error("REGISTRY_NV_FORM_CHANGED");
     const businessId = replay?.target?.identifier || '';
     const searchName = businessId ? '' : query.name;
@@ -1984,6 +1984,20 @@
         || new Set(rows.map(r=>JSON.stringify(r))).size!==rows.length) throw new Error('REGISTRY_TOTAL_CHANGED');
     return {state:'AL',query,complete:true,verification_pending:false,headers:page.headers,rows,total:page.total};
   }
+  function nvInteractiveModeForm() {
+    const combo=[...document.querySelectorAll('[role="combobox"]')].filter(el=>el.querySelector('select[name="data[searchType]"]'));
+    const buttons=[...document.querySelectorAll('button')].filter(el=>text(el)==='Search' && visible(el) && !el.disabled);
+    if(combo.length!==1 || buttons.length!==1 || combo[0].getAttribute('aria-disabled')==='true')return false;
+    const select=combo[0].querySelector('select[name="data[searchType]"]');
+    if(select.disabled || ![...select.options].some(o=>o.value==='STARTS_WITH' && !o.disabled))return false;
+    const controls=[combo[0],document.querySelector('input[id$="-entityName"]'),buttons[0]];
+    return controls.every(el=>{
+      if(!el || el.disabled || !visible(el))return false;
+      const r=el.getBoundingClientRect();
+      const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+      return hit && (hit===el || el.contains(hit));
+    });
+  }
   function nvReadiness() {
     const tab=[...document.querySelectorAll('[role="tab"]')].find(el=>text(el)==='Business');
     return {
@@ -2358,7 +2372,9 @@
     if (NV) {
       // Detail and transitional ORION screens share the public search pathname.
       // A loaded document is not a ready Business search form.
-      return Object.values(nvReadiness()).every(value=>value===true);
+      const ready=nvReadiness();
+      return ready.document_loaded && ready.search_route && ready.business_selected && ready.inputs_present && ready.search_enabled
+        && ((ready.loader_clear && ready.search_mode_selected) || nvInteractiveModeForm());
     }
     return true;
   }
