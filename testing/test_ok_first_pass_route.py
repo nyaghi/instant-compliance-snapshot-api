@@ -56,6 +56,36 @@ class FirstPassRoute(unittest.TestCase):
                 self.assertTrue(check(detail=dict(detail,address='',ein=ein)))
                 self.assertFalse(check(dict(scope,alternate_names=[rival['name']]),dict(detail,ein=ein)))
 
+    def test_completed_results_compare_every_plausible_filing_ein(self):
+        import time
+        roster = os.environ.get("CC_OK_TEST_ROSTER")
+        cases = json.loads(Path(roster).read_bytes()) if roster else [{"name":"Focus on the Family","ein":"95-3188150"}]
+        for org in cases:
+            ein = org["ein"].replace("-", "")
+            scope = dict(kind="ok-first-pass-v1", id="1"*36, name=org["name"], ein=ein,
+                issued=time.time(), alternate_names=[], terms=["one","two","three"], first_page_limit=3)
+            receipts = [empty(term) for term in scope["terms"]]
+            rows = [{"name":org["name"],"id":"4313920234"},{"name":org["name"],"id":"4300000001"}]
+            receipts[-1].update(phase="rows",rows=rows)
+            outcome = dict(phase="complete",receipts=receipts,inspect_candidates=True)
+            with self.subTest(ein=ein), patch.object(search_history,"attach",side_effect=lambda record,result,**kw:result):
+                claims = ok_first_pass.finish(master,scope,outcome)["filings"]
+                self.assertEqual(len(claims),2)
+                details = [dict(identifier=r["id"],url="https://business.sos.ok.gov/corp/charityDetail.aspx?id="+r["id"],
+                         name=r["name"],ein="00-0000001") for r in claims]
+                result = ok_first_pass.finish(master,scope,dict(outcome,candidate_details=details))
+                self.assertEqual(result["status"],"Not Registered")
+                self.assertIn("00-0000001",result["comments"])
+                details[0]["ein"] = ein
+                with patch.object(ok_first_pass.ok_verified_filing,"recover",return_value={"status":"Current"}) as recover:
+                    self.assertEqual(ok_first_pass.finish(master,scope,dict(outcome,candidate_details=details))["status"],"Current")
+                    self.assertEqual(recover.call_args.args[2]["identifier"],details[0]["identifier"])
+                details[1]["ein"] = ein
+                with self.assertRaises(ok_first_pass.FilingIdentityReview):
+                    ok_first_pass.finish(master,scope,dict(outcome,candidate_details=details))
+                with self.assertRaises(ok_first_pass.FilingIdentityReview):
+                    ok_first_pass.finish(master,scope,dict(outcome,candidate_details=details[:1]))
+
     def test_suffix_candidate_reuses_identity_guards(self):
         name="YWCA USA, Inc"
         identifier="4312591660"

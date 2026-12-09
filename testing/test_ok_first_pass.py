@@ -25,7 +25,8 @@ class OklahomaFirstPass(unittest.TestCase):
         manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8-sig"))
         scripts = [s for s in manifest["content_scripts"] if any(f.startswith("ok-") for f in s["js"])]
         for file in ROOT.glob("ok-*.js"):
-            shutil.copy(file, ext / file.name)
+            staged = ROOT.parent / "deployment" / "staging_connector" / file.name
+            shutil.copy(staged if staged.exists() else file, ext / file.name)
         (ext/"main.js").write_text("importScripts('ok-recovery-worker.js','ok-first-pass-worker.js');")
         (ext/"manifest.json").write_text(json.dumps(dict(manifest_version=3,name="OK QA",version="1.0",
             permissions=["storage","debugger"],host_permissions=[SITE+"/*",STATE+"/*"],

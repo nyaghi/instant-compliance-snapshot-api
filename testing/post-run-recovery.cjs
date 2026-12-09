@@ -137,16 +137,47 @@ async function checkDocumentRetries(org) {
   const row=await lookup(opts);
   const h=harness(row,source=>lookup({...opts,documentRetryId:source.ok_document_retry_id,trace:s=>notices.push(s)}));
   await h.runner.start([row],{});
-  assert.equal(h.row.status,'Current');assert.equal(dispatches.length,1);assert.equal(notices.length,2);
+  assert.equal(h.row.status,'Current');assert.equal(dispatches.length,1);assert.equal(notices.filter(n=>n==='Oklahoma certificate recovery started').length,2);
   assert.deepEqual(actions,['ok-first-start','ok-first-finish','ok-first-finish','ok-first-finish']);
   assert.equal(h.events[0].attempts.length,2);
 }
+async function checkSelectedRetry(org) {
+  const dispatches=[];
+  const id='4300000000', token='test-token';
+  const receipts=[{term:org.name,phase:'rows',rows:[{id,name:org.name}],paged:false,assisted:false}];
+  const mock=async(cmd,request)=>{
+    dispatches.push(cmd);
+    if(cmd==='selected-detail'){
+      assert.equal(request.filing,id);
+      return {phase:'detail',detail:{identifier:id,name:org.name},receipts:[]};
+    }
+    return {phase:'connector-deadline',filing:id,stage:'reading',selected:{id,name:org.name,receipts}};
+  };
+  let starts=0,finishes=0;
+  const lookup=vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/ok-first-pass-ui.js'),'utf8')+
+    ';oklahomaMessage=mock;oklahomaLookupOnce',
+    {mock,document:{documentElement:{dataset:{ccOkSelectedDetail:'1'}}},crypto:require('node:crypto').webcrypto,
+     performance,AbortSignal,setTimeout:()=>1,clearTimeout:()=>{},fetch:async(url,options)=>{
+       const q=JSON.parse(options.body);
+       if(q.action==='ok-first-start'){starts++;return {ok:true,json:async()=>({id:'test-id',token,terms:[org.name]})};}
+       assert.equal(q.token,token);assert.deepEqual(q.outcome.receipts,receipts);
+       assert.equal(q.outcome.detail.identifier,id);finishes++;
+       return {ok:true,json:async()=>({state:'OK',ein:org.ein,status:'Current',reason_code:'OK_VERIFIED_CERTIFICATE'})};
+     }});
+  const opts={apiBase:'',name:org.name,ein:org.ein,aliases:[],credentials:{device_id:'device',email:'test@example.org'}};
+  const first=await lookup(opts);
+  assert.equal(first.reason_code,'OK_CONNECTOR_DEADLINE');
+  const next=await lookup({...opts,documentRetryId:first.ok_document_retry_id});
+  assert.equal(next.status,'Current');assert.deepEqual(dispatches,['start','selected-detail']);
+  assert.equal(starts,1);assert.equal(finishes,1);
+}
+
 async function main() {
   const roster = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,'')) :
     [{name:'Example',ein:'123456789'}];
   const states='AK AL AR CA CO CT DC FL GA HI IL KS KY LA MA MD ME MI MN MS NC ND NH NJ NM NV NY OH OK OR PA RI SC TN VA WA WI WV'.split(' ');
   assert.equal(new Set(states).size,38);
-  for (const org of roster) { await checkHandoff(org); await checkDocumentRetries(org); }
+  for (const org of roster) { await checkHandoff(org); await checkDocumentRetries(org); await checkSelectedRetry(org); }
   await checkHandoff(roster[0],true);
   for(const org of roster) for(const state of states) {
     await test({organization_name:org.name,ein:org.ein,state,matched_registry_identifier:'record-1',_request_id:'original'});

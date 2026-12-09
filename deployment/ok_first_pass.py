@@ -234,17 +234,52 @@ def finish(master, scope, outcome, *, store=None):
     if (outcome.get("phase")!="complete" or len(receipts)!=len(scope["terms"])
             or any(r["assisted"] or (r["paged"] and not r["rows"]) for r in receipts)):
         raise ValueError("Oklahoma returned candidates or incomplete search coverage. Registration remains unconfirmed.")
-    filings = {item["name"]:item["id"] for receipt in receipts for item in receipt["rows"]}
+    filings = {(item["id"], item["name"]) for receipt in receipts for item in receipt["rows"]}
+    rejected = []
     if filings:
         if scope.get("first_page_limit") != 3 or len(receipts) != 3:
             raise ValueError("Oklahoma returned candidates without three completed first-page searches.")
         targets = {filing_name_key(name) for name in [scope["name"], *scope["alternate_names"]]}
         ctx = master.REVIEWED_NAME_CONTEXT.set({scope["ein"]: tuple(scope["alternate_names"])})
         try:
-            for name, identifier in filings.items():
-                if (filing_name_key(name) in targets or
-                        master.registry_name_is_safe_for_org(name, scope["name"], scope["ein"])):
-                    raise FilingIdentityReview(f"Oklahoma returned a plausible filing: {name} ({identifier}). Compare the filing's EIN and office address with the requested organization.")
+            candidates = sorted((identifier, name) for identifier, name in filings
+                                if filing_name_key(name) in targets or
+                                master.registry_name_is_safe_for_org(name, scope["name"], scope["ein"]))
+            if candidates:
+                review = FilingIdentityReview("Oklahoma returned plausible filings: " +
+                    "; ".join(f"{name} ({identifier})" for identifier, name in candidates[:5]) +
+                    ". Compare the filing EIN with the requested organization.")
+                if outcome.get("inspect_candidates") is not True or len(candidates) > 3:
+                    raise review
+                details = outcome.get("candidate_details")
+                if details is None:
+                    return {"phase": "inspect-filings",
+                            "filings": [{"id": identifier, "name": name} for identifier, name in candidates]}
+                if not isinstance(details, list) or len(details) != len(candidates):
+                    raise review
+                positives = []
+                identity_deadline = time.monotonic() + 22
+                for (identifier, name), detail in zip(candidates, details):
+                    if (not isinstance(detail, dict) or detail.get("identifier") != identifier or
+                            detail.get("url") != ok_verified_filing.DETAIL_URL + identifier or
+                            filing_name_key(str(detail.get("name", ""))) != filing_name_key(name)):
+                        raise review
+                    try:
+                        tax_id, source = ok_verified_filing.filing_tax_id(master, detail, identity_deadline)
+                    except (ValueError, OSError, TimeoutError) as exc:
+                        raise review from exc
+                    if not tax_id:
+                        raise review
+                    if tax_id == scope["ein"]:
+                        positives.append(detail)
+                    else:
+                        rejected.append(f"{name} (filing {identifier}, EIN {tax_id[:2]}-{tax_id[2:]}, {source})")
+                if len(positives) > 1:
+                    raise review
+                if positives:
+                    detail = positives[0]
+                    return ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
+                            verified_record_name=detail["name"]), detail, store=store)
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
     now=time.time()
@@ -254,6 +289,8 @@ def finish(master, scope, outcome, *, store=None):
     if filings:
         result["reason_code"] = "OK_NO_MATCH_ON_THREE_FIRST_PAGES"
         result["comments"] = "No matching Oklahoma filing appeared on the first page for these three searches: " + " / ".join(scope["terms"]) + "."
+    if rejected:
+        result["comments"] += " The following filings showed a different EIN: " + "; ".join(rejected) + "."
     record=dict(state="OK",purpose="registration",organization_name=scope["name"],ein=scope["ein"],issued=scope["issued"],
                 alternate_names=scope["alternate_names"],source_archive_run_id=scope["id"].replace("-",""),completed=[])
     for i, receipt in enumerate(receipts):

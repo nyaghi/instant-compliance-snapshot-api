@@ -240,7 +240,7 @@
         run.selected=selected.id;
         run.selectedName=selected.name;
         // Notify the owner before navigation, which can itself stall.
-        chrome.tabs.sendMessage(run.owner,{action:'ok-filing-opened',id:run.id,filing:run.selected},{frameId:0}).catch(()=>{});
+        chrome.tabs.sendMessage(run.owner,{action:'ok-filing-opened',id:run.id,filing:run.selected,receipts:run.receipts,name:run.selectedName},{frameId:0}).catch(()=>{});
         await chrome.tabs.update(run.tabId,{url:detail+run.selected});
       }
       const openedAt=Date.now();
@@ -257,6 +257,7 @@
       if(page.phase==='detail-timeout')return {phase:'connector-deadline',stage:'reading',filing:run.selected};
       if(!page.record || page.record.identifier!==run.selected || normalize(page.record.name)!==normalize(run.selectedName||run.name))
         throw Error('The Oklahoma detail differs from the selected result.');
+      if(run.stopped)throw Error('Oklahoma check stopped.');
       reportStage('capture');
       const captured=await captureOklahomaDetail(run.tabId,page.record,true);
       return {phase:'detail',detail:captured.result,receipts:run.receipts};
@@ -275,7 +276,7 @@
       return;
     }
     if(m?.action!=='ok-first-pass'||sender.id!==chrome.runtime.id||!sender.tab||sender.frameId!==0||new URL(sender.url).origin!==origin)return;
-    const claiming=m.command==='start' || m.command==='resume';
+    const claiming=['start','resume','selected-detail'].includes(m.command);
     if(claiming && admission.has(m.id)){reply({error:'This Oklahoma search is already running.'});return;}
     const claim={cancelled:false};
     if(claiming)admission.set(m.id,claim);
@@ -290,7 +291,14 @@
       if(m.command==='open' && run){await chrome.tabs.update(run.tabId,{active:true});return {phase:'verification'};}
       if(busy.has(m.id))throw Error('This Oklahoma search is already running.');
       if(m.command==='resume' && run){/* Continue in the verified tab. */}
-      else if(m.command==='start' && !run && typeof m.name==='string' && m.name.trim() && m.name.length<=300 &&
+      else if(m.command==='selected-detail' && !run && typeof m.name==='string' && m.name.trim() && m.name.length<=500 &&
+        typeof m.filing==='string' && /^[0-9]{1,20}$/.test(m.filing)){
+        const now=Date.now();
+        run={id:m.id,owner:sender.tab.id,name:m.name,terms:[m.name],selected:m.filing,selectedName:m.name,
+          index:0,receipts:[],navigationStarted:now,expires:now+600000};
+        const tab=await chrome.tabs.create({url:detail+m.filing,windowId:sender.tab.windowId,active:false});
+        run.tabId=tab.id;
+      }else if(m.command==='start' && !run && typeof m.name==='string' && m.name.trim() && m.name.length<=300 &&
         Array.isArray(m.terms) && m.terms.length && m.terms.length<=40 && m.terms.every(s=>typeof s==='string' && s.trim() && s.length<=300)){
         run={id:m.id,owner:sender.tab.id,name:m.name,terms:m.terms,selected:'',index:0,receipts:[],expires:Date.now()+600000};
         run.navigationStarted = Date.now();

@@ -30,6 +30,10 @@
       }
       const paged = !!main.querySelector('a[href*="Page$"]');
       if (rows.length) return {phase:'rows', rows, paged};
+      const empty = grid.querySelector('tfoot tr.AspNet-GridView-Empty [id$="_NoResultsLabel"]');
+      if (!paged && empty?.getClientRects().length && !grid.querySelector('tbody tr td') &&
+          normalize(empty.innerText).toLowerCase() === 'no results found for criteria.')
+        return {phase:'empty'};
     }
     if (!grid && /^(?:no records found|no matching records(?: found)?|no results found)(?: with your search criteria)?[.!]?$/im.test(text))
       return {phase:'empty'};

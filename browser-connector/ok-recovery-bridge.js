@@ -5,20 +5,21 @@
   if (location.origin !== origin || self !== top) return;
   document.documentElement.dataset.ccOkVerifiedFiling = '1';
   document.documentElement.dataset.ccOkFirstPass = '1';
+  document.documentElement.dataset.ccOkSelectedDetail = '1';
   const firstPassCalls=new Map();
   chrome.runtime.onMessage.addListener((message,sender)=>{
     if(sender.id!==chrome.runtime.id || sender.tab || !['ok-filing-opened','ok-detail-stage'].includes(message?.action))return;
     const callId=firstPassCalls.get(message.id);
-    if(callId)window.postMessage({channel:'cc-'+message.action,callId,filing:message.filing,stage:message.stage},origin);
+    if(callId)window.postMessage({channel:'cc-'+message.action,callId,filing:message.filing,stage:message.stage,receipts:message.receipts,name:message.name},origin);
   });
   window.addEventListener('message', async event => {
     const m=event.data;
     if(event.source!==window || event.origin!==origin || m?.channel!=='cc-ok-first-request' ||
-       !['start','resume','open','cancel'].includes(m.command) || typeof m.callId!=='string' || m.callId.length>64)return;
-    const track=m.command==='start' && !firstPassCalls.has(m.id);
+       !['start','resume','selected-detail','open','cancel'].includes(m.command) || typeof m.callId!=='string' || m.callId.length>64)return;
+    const track=['start','selected-detail'].includes(m.command) && !firstPassCalls.has(m.id);
     if(track)firstPassCalls.set(m.id,m.callId);
     let response;
-    try {response=await chrome.runtime.sendMessage({action:'ok-first-pass',command:m.command,id:m.id,name:m.name,terms:m.terms});}
+    try {response=await chrome.runtime.sendMessage({action:'ok-first-pass',command:m.command,id:m.id,name:m.name,terms:m.terms,filing:m.filing});}
     catch {response={error:'The Oklahoma connector disconnected.'};}
     finally {if(track)firstPassCalls.delete(m.id);}
     window.postMessage({channel:'cc-ok-first-response',callId:m.callId,response},origin);

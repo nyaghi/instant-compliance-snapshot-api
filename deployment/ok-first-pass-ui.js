@@ -2,7 +2,10 @@ function oklahomaMessage(command, request, signal, trace) {
   const callId = crypto.randomUUID();
   const started=performance.now();
   let filingOpened=false;
-  let filing='',stage='';
+  let filing=request.filing || '',stage=filing?'navigation':'';
+  let selected;
+  const selectedResult = response => selected && response?.phase==='connector-deadline'
+    ? {...response,selected} : response;
   return new Promise((resolve, reject) => {
     const clean = () => {
       clearTimeout(timer);
@@ -19,7 +22,7 @@ function oklahomaMessage(command, request, signal, trace) {
     };
     const expired = () => {
       cancel();
-      resolve({phase:'connector-deadline',filing,stage});
+      resolve(selectedResult({phase:'connector-deadline',filing,stage}));
     };
     const allowDetail = () => {
       const elapsed=performance.now()-started;
@@ -31,11 +34,17 @@ function oklahomaMessage(command, request, signal, trace) {
       if(event.data.channel==='cc-ok-filing-opened' && command==='start' && !filingOpened){
         filingOpened=true;
         if(typeof event.data.filing==='string' && /^\d{1,20}$/.test(event.data.filing))filing=event.data.filing;
+        if (filing && typeof event.data.name === 'string' && Array.isArray(event.data.receipts) &&
+            event.data.receipts.at(-1)?.rows?.some(row=>row.id===filing && row.name===event.data.name))
+          selected={id:filing,name:event.data.name,receipts:event.data.receipts};
+        trace?.('Oklahoma selected filing',{state:'OK',filing,elapsed_ms:Math.round(performance.now()-started)});
         stage='navigation';
         allowDetail();
         return;
       }
-      if(event.data.channel==='cc-ok-detail-stage' && command==='start' && filing && event.data.filing===filing){
+      if(event.data.channel==='cc-ok-detail-stage' && ['start','selected-detail'].includes(command) && filing && event.data.filing===filing){
+        if (['reading','capture'].includes(event.data.stage))
+          trace?.('Oklahoma filing '+event.data.stage,{state:'OK',filing,elapsed_ms:Math.round(performance.now()-started)});
         if(stage==='navigation' && event.data.stage==='reading'){
           stage='reading';
           allowDetail();
@@ -96,7 +105,7 @@ function oklahomaMessage(command, request, signal, trace) {
         resolve({phase:'search-timeout',message:response.error});
       }else if(!response || response.error){
         reject(Error(response?.error || 'No Oklahoma connector response.'));
-      }else resolve(response);
+      }else resolve(selectedResult(response));
     };
     let timer=setTimeout(expired,35000);
     if(signal?.aborted){abort();return;}
@@ -146,7 +155,27 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
   let plan=previous;
   try {
     async function finishDocument(token, outcome) {
-      const result=await api('ok-first-finish',{token,outcome});
+      const canInspect = typeof document!=='undefined' && document.documentElement?.dataset?.ccOkSelectedDetail==='1';
+      const inspectCandidates=canInspect && outcome.phase==='complete';
+      const verifyingAt=performance.now();
+      let result=await api('ok-first-finish',{token,outcome:inspectCandidates?{...outcome,inspect_candidates:true}:outcome});
+      if(inspectCandidates && result.phase==='inspect-filings'){
+        const details=[];
+        const timeout=AbortSignal.timeout(28000);
+        const detailSignal=signal?AbortSignal.any([timeout,signal]):timeout;
+        for(const filing of result.filings){
+          if(!outcome.receipts.some(r=>r.rows.some(row=>row.id===filing.id && row.name===filing.name)))
+            throw Error('Oklahoma candidate differs from the completed searches.');
+          const evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id},detailSignal,trace);
+          if(evidence.phase!=='detail'){
+            const error=Error('Oklahoma returned '+filing.name+' ('+filing.id+'). Its filing details could not be verified.');
+            error.reasonCode='OK_FILING_IDENTITY_REVIEW';throw error;
+          }
+          details.push(evidence.detail);
+        }
+        result=await api('ok-first-finish',{token,outcome:{...outcome,inspect_candidates:true,candidate_details:details}});
+      }
+      trace?.('Oklahoma filing result verified',{state:'OK',elapsed_ms:Math.round(performance.now()-verifyingAt),reason_code:result.reason_code});
       if (result.state!=='OK' || String(result.ein).replace(/\D/g,'')!==ein.replace(/\D/g,'')) {
         throw Error('Oklahoma filing identity changed.');
       }
@@ -157,6 +186,16 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       saved.name === name && saved.device === credentials.device_id && saved.email === credentials.email;
     if (saved && !resume) { clearTimeout(pendingOklahomaTimer); pendingOklahomaDocument=undefined; }
     if (resume) {
+      if(saved.selected){
+        const filing=saved.selected;
+        trace?.('Oklahoma selected filing recovery started',{state:'OK',filing:filing.id});
+        const response=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id},signal,trace);
+        if(response.phase!=='detail')
+          return {...base,reason_code:'OK_CONNECTOR_DEADLINE',ok_document_retry_id:saved.id,
+            comments:'Oklahoma filing '+filing.id+' was selected. Its detail page is still unavailable.'};
+        saved.outcome={phase:'detail',receipts:filing.receipts,detail:response.detail};
+        delete saved.selected;
+      }
       trace?.('Oklahoma certificate recovery started',{state:'OK',filing:saved.outcome.detail.identifier});
       const result=await finishDocument(saved.token,saved.outcome);
       if (result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE') return {...result,ok_document_retry_id:saved.id};
@@ -190,11 +229,18 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
         source_availability:{schema:1,kind:'source_error'}};
     }
     if(response.phase==='connector-deadline'){
+      const selected=response.selected;
+      if(selected && typeof document!=='undefined' && document.documentElement?.dataset?.ccOkSelectedDetail==='1'){
+        pendingOklahomaDocument={id:plan.id,ein,name,email:credentials.email,device:credentials.device_id,token:plan.token,selected};
+        clearTimeout(pendingOklahomaTimer);
+        pendingOklahomaTimer=setTimeout(()=>{pendingOklahomaDocument=undefined;},600000);
+      }
       const step={navigation:'its detail page was opening',reading:'Aurora was waiting for its filing details',capture:'Aurora was capturing the verified filing details'}[response.stage];
       const comments=response.filing && step
         ? 'Aurora selected Oklahoma filing '+response.filing+' and reached its time limit while '+step+'. Registration remains unconfirmed.'
         : 'Aurora reached its Oklahoma connector time limit before it received a verified result. Registration remains unconfirmed.';
       return {...base,comments,source_note:comments,reason_code:'OK_CONNECTOR_DEADLINE',
+        ...(pendingOklahomaDocument?.selected && pendingOklahomaDocument.id===plan.id?{ok_document_retry_id:plan.id}:{}),
         ...(response.filing && step?{source_url:'https://business.sos.ok.gov/corp/charityDetail.aspx?id='+response.filing}:{})};
     }
     if(response.phase==='form-no-result' && plan.terms.includes(response.term)){

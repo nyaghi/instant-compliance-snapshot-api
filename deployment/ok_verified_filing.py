@@ -66,6 +66,63 @@ def public_document(number):
         connection.close()
 
 
+def filing_tax_id(master, detail, deadline):
+    visible = str(detail.get("ein") or "").strip()
+    if visible:
+        if re.fullmatch(r"[0-9]{2}-?[0-9]{7}", visible):
+            return visible.replace("-", ""), "registry detail"
+        return None, ""
+    latest = certificate_document(detail.get("rows"))
+    if time.monotonic() >= deadline:
+        return None, ""
+    raw = public_document(latest["document"])
+    reader = PdfReader(io.BytesIO(raw))
+    if reader.is_encrypted or str(len(reader.pages)) != latest.get("pages"):
+        return None, ""
+    def account(text):
+        names = re.findall(r"(?im)^[ \t]*(?:entity|organization) name[ \t]*:[ \t]*(.+?)\s*$", text)
+        ids = set(re.findall(r"(?im)^[ \t]*(?:FEIN|EIN|Federal Employer Identification Number)[ \t]*:[ \t]*([0-9]{2}-?[0-9]{7})[ \t]*$", text))
+        if names and all(re.sub(r"[^a-z0-9]", "", n.lower()) == re.sub(r"[^a-z0-9]", "", detail["name"].lower()) for n in names) and len(ids) == 1:
+            return next(iter(ids)).replace("-", "")
+        return None
+    # Identity statements are often attachments at the end. Require agreement
+    # across two independently printed pages before using OCR to rule out a filing.
+    votes = []
+    for i in range(len(reader.pages)-1, max(-1,len(reader.pages)-4), -1):
+        if time.monotonic() >= deadline:
+            break
+        page = reader.pages[i]
+        text = page.extract_text() or ""
+        if not text.strip():
+            images = list(page.images)
+            if not images:
+                continue
+            image = max(images, key=lambda v:v.image.width*v.image.height).image
+            if image.width*image.height > 12000000:
+                continue
+            if not master._OK_CERTIFICATE_OCR_LOCK.acquire(timeout=max(0,deadline-time.monotonic())):
+                break
+            try:
+                from rapidocr_onnxruntime import RapidOCR
+                if master._OK_CERTIFICATE_OCR_DETAIL is None:
+                    master._OK_CERTIFICATE_OCR_DETAIL = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1, det_limit_side_len=1600)
+                # A named EIN in the form header is sufficient. Limit OCR work on
+                # scanned attachments; an absent header cannot establish identity.
+                header = image.crop((0, 0, image.width, (image.height + 1)//2))
+                lines, _ = master._OK_CERTIFICATE_OCR_DETAIL(header)
+                text = "\n".join(str(row[1]) for row in lines or [] if float(row[2]) >= .90)
+            finally:
+                master._OK_CERTIFICATE_OCR_LOCK.release()
+        number = account(text)
+        if number:
+            votes.append((number,i+1))
+            if len(votes) == 2 and votes[0][0] == votes[1][0]:
+                break
+    if len(votes) >= 2 and len({n for n,_ in votes}) == 1:
+        return votes[0][0], "document " + latest["document"] + " pages " + ", ".join(str(i) for _,i in reversed(votes))
+    return None, ""
+
+
 def recover(master, scope, detail, *, fetch=public_document, store=None):
     name = scope["name"]
     visible_ein = str(detail.get("ein") or "").strip()

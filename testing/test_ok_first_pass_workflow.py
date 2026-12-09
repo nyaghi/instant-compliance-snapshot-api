@@ -59,8 +59,9 @@ class LocalWorkflow(unittest.TestCase):
             blocked=t.page.evaluate("""name=>CCOptimized.run({name,ein:'04-2121317',apiBase:location.origin,
                 states:['OK'],credentials:{email:'qa@example.com',device_id:'local-test-device',admin_passcode:'fixture'},
                 externalLookup:()=>{throw Error('Unexpected fallback.')}})""",t.name)
-            self.assertEqual(blocked[0]["status"],"Site Not Reachable")
-            self.assertEqual(blocked[0]["reason_code"],"OK_VERIFICATION_DEADLINE")
+            # Staging retains the attempted term in the existing partial-coverage result.
+            self.assertEqual(blocked[0]["reason_code"],"OK_SEARCH_INCOMPLETE", blocked[0].get("comments"))
+            self.assertEqual(blocked[0]["status"],"Unable to Confirm")
             self.assertFalse(blocked[0]["success"])
             self.assertNotIn("ok_first_pass",blocked[0])
             self.assertFalse(blocked[0].get("evidence_url"))
