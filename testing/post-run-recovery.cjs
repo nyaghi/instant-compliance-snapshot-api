@@ -23,7 +23,7 @@ async function test(base) {
   const failed = {...base,status:'Unable to Confirm',success:false,reason_code:'OK_SEARCH_INCOMPLETE'};
   const good = {...base,status:'Current',success:true,evidence_url:pdf};
   for (const [first, next, calls, changed] of [
-    [failed,good,1,true], [failed,failed,1,false], [failed,{...good,ein:'000000000'},1,false],
+    [failed,good,1,true], [failed,failed,base.state==='OK'?2:1,false], [failed,{...good,ein:'000000000'},1,false],
     [failed,{...good,state:'ZZ'},1,false], [good,good,0,false],
     [{...failed,reason_code:'AR_SOURCE_MAINTENANCE'},good,0,false],
     [{...failed,identity_review:{candidates:[{id:'one'}]}},good,0,false],
@@ -39,6 +39,19 @@ async function test(base) {
     assert.equal(h.calls,calls); assert.equal(h.row!==first,changed);
     if (changed) assert.equal(h.row._request_id,first._request_id);
     if (calls) assert.equal(h.events[0].outcome,changed?'recovered':'unresolved');
+  }
+  if (base.state==='OK') {
+    let responses = [failed,good];
+    const h=harness(failed,()=>responses.shift());
+    await h.runner.start([failed],{});
+    assert.equal(h.calls,2); assert.equal(h.row.status,'Current');
+    assert.equal(h.events[0].attempts.length,2); assert.equal(h.events[0].outcome,'recovered');
+    for (const next of [{...failed,confirmation_required:true},{...failed,state:'CT'},
+      {...failed,ein:'000000000'},{...failed,source_availability:{terminal:true}},
+      {...failed,reason_code:'OK_DETAIL_VERIFICATION_PENDING'}]) {
+      const stopped=harness(failed,()=>next); await stopped.runner.start([failed],{});
+      assert.equal(stopped.calls,1); assert.equal(stopped.row,failed);
+    }
   }
 }
 async function main() {

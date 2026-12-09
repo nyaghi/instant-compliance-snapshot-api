@@ -54,9 +54,23 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       rowBusy(row, true);
       display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + '…');
       try {
-        const next = await lookup(row, context, job.signal);
-        audit.retry_status = next?.status || '';
-        audit.retry_reason = next?.reason_code || next?.status_reason || '';
+        const attempt = async () => {
+          const at = performance.now();
+          const next = await lookup(row, context, job.signal);
+          audit.retry_status = next?.status || '';
+          audit.retry_reason = next?.reason_code || next?.status_reason || '';
+          audit.attempts.push({status:audit.retry_status, reason:audit.retry_reason, elapsed_ms:Math.round(performance.now()-at)});
+          return next;
+        };
+        audit.attempts = [];
+        let next = await attempt();
+        if (kind === 'status' && row.state === 'OK' && next?.state === row.state &&
+            /^\d{9}$/.test(digits(row.ein)) && digits(next.ein) === digits(row.ein) &&
+            audit.retry_reason === 'OK_SEARCH_INCOMPLETE' && plan(next) === 'status' &&
+            !next.source_availability?.terminal && !job.signal.aborted && contains(row)) {
+          display('Retrying Oklahoma (2 of 2)…');
+          next = await attempt();
+        }
         const update = improved(row, next, kind);
         if (update && !job.signal.aborted && contains(row)) {
           commit(row, update);
