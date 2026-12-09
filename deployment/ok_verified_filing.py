@@ -66,6 +66,25 @@ def public_document(number):
         connection.close()
 
 
+def filing_header_lines(lines):
+    """Join a separately printed name value only when it borders the name label."""
+    words = [(box, str(value).strip()) for box, value, confidence in lines or [] if float(confidence) >= .90]
+    text = []
+    for box, value in words:
+        if re.fullmatch(r"(?:entity|organization) name\s*:", value, re.I):
+            right = max(x for x, _ in box)
+            top, bottom = min(y for _, y in box), max(y for _, y in box)
+            height = bottom - top
+            adjacent = [name for other, name in words
+                        if -height / 8 <= min(x for x, _ in other) - right <= height
+                        and min(bottom, max(y for _, y in other)) -
+                            max(top, min(y for _, y in other)) >= height / 2]
+            if len(adjacent) == 1:
+                value += " " + adjacent[0]
+        text.append(value)
+    return "\n".join(text)
+
+
 def filing_tax_id(master, detail, deadline):
     visible = str(detail.get("ein") or "").strip()
     if visible:
@@ -110,7 +129,7 @@ def filing_tax_id(master, detail, deadline):
                 # scanned attachments; an absent header cannot establish identity.
                 header = image.crop((0, 0, image.width, (image.height + 1)//2))
                 lines, _ = master._OK_CERTIFICATE_OCR_DETAIL(header)
-                text = "\n".join(str(row[1]) for row in lines or [] if float(row[2]) >= .90)
+                text = filing_header_lines(lines)
             finally:
                 master._OK_CERTIFICATE_OCR_LOCK.release()
         number = account(text)

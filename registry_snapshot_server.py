@@ -11044,6 +11044,9 @@ def final_four_connector_request(payload, origin):
             if not finish(sys.modules[__name__], record, payload, action):
                 return 409, {"error": "The capture belongs to another registry query."}
             action = "nv_capture_finished"
+        if record.get("nd_evidence_result"):
+            from deployment.nd_consensus_evidence import finish_detail
+            return finish_detail(sys.modules[__name__], record, payload, action)
         if action == "fail":
             from deployment.search_history import failed_receipt
             failed_receipt(record,payload,time.time())
@@ -11251,6 +11254,9 @@ def final_four_connector_request(payload, origin):
             attached=next((r.get('identifier') for r in record.get('source_snapshots',[])
                            if attached_url and r.get('operation')=='detail' and r.get('url')==attached_url),None)
             response['result']['nv_capture_audit']={'details':record['nv_capture_audit'],'attached_identifier':attached}
+        if record['state'] == 'ND' and response['result'].get('status_reason') == 'ND_MATCHING_RECORDS_INACTIVE':
+            from deployment.nd_consensus_evidence import prepare_details
+            return 200, prepare_details(sys.modules[__name__], record, response['result'])
     from deployment.al_final_empty import prepare
     response = prepare(sys.modules[__name__],record,response)
     return 200, response
@@ -22577,7 +22583,8 @@ def search_nd_completed(page, org, *, browser_evidence=None):
                     result._cc_detail_body = ""  # No single record's filing dates are selected.
                     result.success = True
                     from deployment.nd_consensus_evidence import capture as capture_nd_consensus
-                    capture_nd_consensus(page, records, result, deadline)
+                    if page is not None:
+                        capture_nd_consensus(page, records, result, deadline)
                     return result
                 for _, row in candidates:
                     row["_scope_review"] = True
@@ -42437,6 +42444,14 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
         retryable_statuses = {"site not reachable"}
         if state == "FL" and result.get("reason_code") in {"FL_CERTIFICATE_ERROR", "FL_SOURCE_NOT_RESPONDING"}:
             return result  # Chain recovery was already attempted; repetition cannot repair trust.
+        if state == "MI" and result.get("reason_code") == "MI_EIN_TRANSPORT_TIMEOUT":
+            # Each source lookup already opens two fresh EIN sessions. Preserve
+            # the user-visible post-run recovery without doubling both passes.
+            failed_sessions = {m[1] for entry in result.get("source_attempts", [])
+                               if isinstance(entry, str) and (m := re.match(
+                                   r"Michigan EIN attempt ([12]):.*(?:timed? out|timeout|budget exhausted)", entry, re.I))}
+            if failed_sessions == {"1", "2"}:
+                return result
         if state == "MI" and mi_transient_lookup_result(result):
             retryable_statuses.add(status)
         if state == "ME" and result.get("reason_code") == "ME_DETAIL_INCOMPLETE":

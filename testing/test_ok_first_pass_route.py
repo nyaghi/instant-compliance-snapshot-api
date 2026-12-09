@@ -15,6 +15,23 @@ def empty(term):
     return dict(term=term, phase="empty", rows=[], assisted=False, paged=False)
 
 
+class FilingHeaderBinding(unittest.TestCase):
+    def test_name_value_must_be_adjacent_confident_and_unambiguous(self):
+        from deployment.ok_verified_filing import filing_header_lines
+        def word(x, y, width, text, confidence=.99):
+            box = [[x,y],[x+width,y],[x+width,y+20],[x,y+20]]
+            return [box,text,confidence]
+        label = word(10,24,103,"Organization Name:")
+        target = word(116,18,90,"Family Focus")
+        number = word(490,18,140,"FEIN: 36-2166998")
+        joined = "Organization Name: Family Focus"
+        self.assertIn(joined,filing_header_lines([target,number,label]))
+        for candidate in [word(116,45,90,"Family Focus"),word(175,18,90,"Family Focus"),
+                          word(116,18,90,"Family Focus",.65)]:
+            self.assertNotIn(joined,filing_header_lines([candidate,number,label]))
+        self.assertNotIn(joined,filing_header_lines([target,word(117,20,30,"Other"),label]))
+
+
 class SearchTermOrder(unittest.TestCase):
     def test_prefer_specific_existing_fallback_without_adding_searches(self):
         choose = ok_first_pass.first_page_terms
