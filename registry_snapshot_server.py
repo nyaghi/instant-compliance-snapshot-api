@@ -7294,6 +7294,11 @@ def il_ga_connector_failure(record, reason=""):
     if trial_identity():
         result.status_reason = reason
     result.source_note = f"The {state} browser search did not return complete, confirmed public records. Keep Chrome open with the updated CharityClarity connector enabled and retry. This does not establish non-registration or delinquency."
+    if state == "GA" and trial_identity() and reason == "NY_CONNECTOR_GA_SOURCE_MAINTENANCE":
+        result.status = "Site Not Reachable"
+        result.reason_code = "GA_SOURCE_MAINTENANCE"
+        result.raw_status_text = "Under Maintenance"
+        result.source_note = "Georgia’s official charity search displayed “Under Maintenance.” Registration status could not be checked."
     if reason == "NY_CONNECTOR_QUERY_LIMIT":
         result.source_note = f"The {state} search reached its candidate-review limit before every required record was evaluated. CharityClarity reports Unable to Confirm; an incomplete search does not establish non-registration or delinquency."
     if reason == "NY_CONNECTOR_TIMEOUT":
@@ -7325,6 +7330,9 @@ def il_ga_connector_failure(record, reason=""):
     if record.get("purpose") == "identity":
         return {"state": state, "source": state, "identity": {"source": state, "names": [], "complete": False, "limitation": result.source_note}}
     data = response_data_for_lookup(result, "", org, org.organization_name, org.ein, state, time.perf_counter())
+    if state == "GA" and getattr(result, "reason_code", "") == "GA_SOURCE_MAINTENANCE":
+        data.update(status="Site Not Reachable", reason_code=result.reason_code, comments=result.source_note,
+                    source_availability={"schema":1, "kind":"source_error", "signal":result.reason_code, "terminal":True})
     if state == "IL":
         # Comment-only: retain the existing status, identity and diagnostic fields.
         # Only the selected CO row from completed, bound IL search evidence qualifies.

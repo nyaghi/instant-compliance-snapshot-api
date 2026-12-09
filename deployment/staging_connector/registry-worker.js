@@ -644,6 +644,9 @@ async function registryMessage(job, message) {
     const gaTabAt = gaTimed ? Date.now() : 0;
     const tnTabAt=tnTimed?Date.now():0;
     if (new URL(tab.url).origin !== registryOrigin(job.registryState)) throw new Error("NY_CONNECTOR_INCOMPLETE");
+    if (gaTimed && message.action==='registry-ready' && tab.status==='complete' &&
+        tab.url===registryStart('GA') && tab.title?.trim()==='Under Maintenance')
+      throw new Error('NY_CONNECTOR_GA_SOURCE_MAINTENANCE');
     if(tnTimed&&Number.isFinite(message.searchDeadline)&&Date.now()>=message.searchDeadline)
       return {ok:false,reason:'NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING'};
     // The public portal can return a completed Cloudflare 520 document at
@@ -1008,7 +1011,7 @@ async function registryReady(job, oldDocument = null, path = null, budgetMs = 45
         throw new Error('NY_CONNECTOR_NC_SEARCH_NOT_STARTED');
     } catch(error) {
       if(error?.message==='NY_CONNECTOR_READINESS_DEADLINE') throw new Error(readinessFailure());
-      if(['NY_CONNECTOR_REGISTRY_MS_HOST_ERROR','NY_CONNECTOR_REGISTRY_NM_SOURCE_ERROR','NY_CONNECTOR_REGISTRY_NC_PROFILE_SOURCE_ERROR','NY_CONNECTOR_NC_SEARCH_NOT_STARTED','NY_CONNECTOR_NC_RATE_LIMITED','NY_CONNECTOR_REGISTRY_NV_STARTUP_UNREACHABLE'].includes(error?.message))throw error;
+      if(['NY_CONNECTOR_GA_SOURCE_MAINTENANCE','NY_CONNECTOR_REGISTRY_MS_HOST_ERROR','NY_CONNECTOR_REGISTRY_NM_SOURCE_ERROR','NY_CONNECTOR_REGISTRY_NC_PROFILE_SOURCE_ERROR','NY_CONNECTOR_NC_SEARCH_NOT_STARTED','NY_CONNECTOR_NC_RATE_LIMITED','NY_CONNECTOR_REGISTRY_NV_STARTUP_UNREACHABLE'].includes(error?.message))throw error;
       if(job.registryState==='NM' && await registryNmHttpFailure(job,deadline))
         throw new Error('NY_CONNECTOR_REGISTRY_NM_HTTP_ERROR');
       // The public challenge can precede content-script readiness. Its visible
