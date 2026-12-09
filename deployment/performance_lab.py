@@ -738,7 +738,7 @@ def final_four_asset(name, text):
         replace('command => useOklahomaFiling(result, command));', '''command => useOklahomaFiling(result, command));
         if (postRunRecovery.isRetrying(result)) updateRecoveryRow(row, result, true);''')
         replace('      return foregroundResultAction(original, () => retryStateResultOwned(original));', '''      if (postRunRecovery.isRetrying(original)) return;
-      return foregroundResultAction(original, () => retryStateResultOwned(original));''')
+      return postRunRecovery.retryRow(original, () => withStateConnector(original, () => retryStateResultOwned(original)));''')
         replace('    async function foregroundResultAction(original, action) {','''    async function foregroundResultAction(original, action) {
       await postRunRecovery.stop();
       return withStateConnector(original, action);

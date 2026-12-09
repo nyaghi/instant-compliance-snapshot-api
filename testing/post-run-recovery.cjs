@@ -71,11 +71,50 @@ async function test(base) {
     }
   }
 }
+async function checkHandoff(org, cancel = false) {
+  const rows = ['OK','CT','OR'].map(state => ({state, ein:org.ein, organization_name:org.name,
+    status:state === 'OR' ? 'Site Not Reachable' : 'Unable to Confirm',
+    reason_code:state === 'OK' ? 'OK_SEARCH_INCOMPLETE' : '', _request_id:state}));
+  const calls = [], committed = [];
+  let release;
+  const runner = create({
+    lookup:async (row, context, signal) => {
+      calls.push(row.state);
+      if (calls.length === 1) {
+        await new Promise(resolve => { release=resolve; });
+        return row;
+      }
+      return {...row, status:'Not Registered', success:true, search_history_url:history};
+    },
+    contains:row=>rows.includes(row), commit:(row,next)=>committed.push(next),
+    observe:()=>{}, display:()=>{}, rowBusy:()=>{},
+    statusLabel:win.CCIdentityReview.statusLabel, historyOnly:win.CCIdentityReview.usesSearchHistoryOnly
+  });
+  const done = runner.start(rows,{});
+  const duplicate = () => assert.fail('Duplicate lookup');
+  const click = runner.retryRow(rows[2],duplicate);
+  assert.equal(runner.retryRow(rows[2],duplicate),click);
+  assert.deepEqual(calls,['OK']);
+  if (cancel) runner.stop();
+  release();
+  await Promise.all([click,done]);
+  assert.deepEqual(calls,cancel ? ['OK'] : ['OK','OK','OR','CT']);
+  assert.deepEqual(committed.map(r=>r._request_id),cancel ? [] : ['OK','OR','CT']);
+  assert.ok(committed.every(r=>r.search_history_url===history));
+  let finishManual;
+  const manual=runner.retryRow(rows[2],()=>new Promise(resolve=>{finishManual=resolve;}));
+  assert.equal(runner.retryRow(rows[2],duplicate),manual);
+  await runner.start([rows[2]],{});
+  finishManual(); await manual;
+  assert.equal(calls.filter(state=>state==='OR').length,cancel ? 0 : 1);
+}
 async function main() {
   const roster = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,'')) :
     [{name:'Example',ein:'123456789'}];
   const states='AK AL AR CA CO CT DC FL GA HI IL KS KY LA MA MD ME MI MN MS NC ND NH NJ NM NV NY OH OK OR PA RI SC TN VA WA WI WV'.split(' ');
   assert.equal(new Set(states).size,38);
+  for (const org of roster) await checkHandoff(org);
+  await checkHandoff(roster[0],true);
   for(const org of roster) for(const state of states) {
     await test({organization_name:org.name,ein:org.ein,state,matched_registry_identifier:'record-1',_request_id:'original'});
   }
