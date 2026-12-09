@@ -58,6 +58,7 @@
     return result.success === false && (
       result.state === 'AR' && result.status_reason === 'AR_REQUIRED_SEARCH_INCOMPLETE'
       || result.state === 'NC' && result.status_reason === 'NY_CONNECTOR_NC_RATE_LIMITED'
+      || result.state === 'OK' && result.status_reason === 'OK_SEARCH_INCOMPLETE'
       || result.state === 'TN' && [
         'NY_CONNECTOR_TN_OPTIONAL_CAPTURE_CLEANUP_TIMEOUT',
         'NY_CONNECTOR_TN_SEARCH_DELIVERY_TIMEOUT',

@@ -128,7 +128,7 @@ TN_INCOMPLETE_NOTES = {
 
 def incomplete_search_attempts(result):
     reasons = {'AR': {'AR_REQUIRED_SEARCH_INCOMPLETE'}, 'NC': {'NY_CONNECTOR_NC_RATE_LIMITED'},
-               'TN': TN_INCOMPLETE_NOTES}
+               'TN': TN_INCOMPLETE_NOTES, 'OK': {'OK_SEARCH_INCOMPLETE'}}
     return (result.get('status_reason') in reasons.get(result.get('state'), ())
             and result.get('success') is False
             and result.get('status') in {'Unable to Verify', 'Unable to Confirm', 'Needs Review'})

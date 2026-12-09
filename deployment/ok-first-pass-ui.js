@@ -66,6 +66,30 @@ function oklahomaMessage(command, request, signal, trace) {
           trace(index===0?'Oklahoma first search observed':'Oklahoma later search observed',detail);
         });
       }
+      // An interrupted term can follow successfully read pages on the same run.
+      const interruption = response?.phase === 'source-unavailable' && !response.progress?.filing
+        || /^Oklahoma did not finish loading the (search form|name form|search results) within the lookup deadline[.]$/.test(response?.error || '');
+      if (interruption && !filingOpened && response.firstSearch && request.terms) {
+        const first = response.firstSearch;
+        const seen = [first, ...(Array.isArray(first.following) ? first.following : [])];
+        const pages = [];
+        for (const t of seen) {
+          if (!Number.isFinite(t?.clicked) || !Number.isFinite(t?.read) || t.read < t.clicked
+              || !['rows','empty'].includes(t.lastPhase)) break;
+          const term = request.terms[pages.length];
+          const entry = response.progress?.completed?.[pages.length];
+          const page = {term, phase:t.lastPhase};
+          if (entry?.term === term && Number.isInteger(entry.count)) page.count = entry.count;
+          pages.push(page);
+        }
+        const next = seen[pages.length];
+        if (next && seen.length === pages.length + 1 && pages.length < request.terms.length
+            && (pages.length || (next.lastPhase === 'verification' && next.clicks > 0))) {
+          resolve({phase:'partial', pages, term:request.terms[pages.length], submitted:next.clicks > 0,
+            reason:next.lastPhase === 'verification' || response.phase === 'source-unavailable' ? 'verification' : 'deadline'});
+          return;
+        }
+      }
       if(response?.firstSearch)delete response.firstSearch;
       if(response?.error && /^Oklahoma did not finish loading the (search form|name form|search results) within the lookup deadline\.$/.test(response.error)){
         resolve({phase:'search-timeout',message:response.error});

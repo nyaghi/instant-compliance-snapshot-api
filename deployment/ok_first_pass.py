@@ -106,9 +106,50 @@ def start(master, payload, owner):
                 recovery_token=master.identity_review_pack(dict(scope,kind="ok-verified-filing-v1",identifier="")))
 
 
+def partial_search(scope, outcome, store):
+    """Archive completed term observations separately from the interrupted term."""
+    pages, terms = outcome.get("pages"), scope["terms"]
+    submitted, reason = outcome.get("submitted"), outcome.get("reason")
+    if (not isinstance(pages, list) or len(pages) >= len(terms)
+            or type(submitted) is not bool or reason not in ("deadline", "verification")
+            or outcome.get("term") != terms[len(pages)] or not (pages or submitted)):
+        raise ValueError("Invalid Oklahoma partial search coverage.")
+    now = time.time()
+    record = dict(state="OK", purpose="registration", organization_name=scope["name"], ein=scope["ein"],
+                  issued=scope["issued"], source_archive_run_id=scope["id"].replace("-", ""),
+                  alternate_names=scope["alternate_names"], completed=[])
+    for i, page in enumerate(pages):
+        if not isinstance(page, dict) or page.get("term") != terms[i] or page.get("phase") not in ("rows", "empty"):
+            raise ValueError("The observed Oklahoma page differs from the planned query.")
+        pending = dict(query_id=str(i + 1), query=dict(state="OK", operation="search", name=terms[i]))
+        evidence = {"rows": []} if page["phase"] == "empty" else {}
+        entry = {**pending, **search_history.complete_receipt(record, pending, evidence, now)}
+        if "count" in page:
+            count = page["count"]
+            if type(count) is not int or not 0 <= count <= 200 or (count == 0) != (page["phase"] == "empty"):
+                raise ValueError("The observed Oklahoma result count is inconsistent.")
+            entry["search_receipt"]["returned_rows"] = count
+        record["completed"].append(entry)
+    term = terms[len(pages)]
+    if submitted:
+        qid = str(len(pages) + 1)
+        record["pending"] = dict(query_id=qid, query=dict(state="OK", operation="search", name=term))
+        search_history.failed_receipt(record, dict(query_id=qid, reason="OK_" + reason.upper()), now)
+    comments = ("Oklahoma returned results for " + " / ".join(terms[:len(pages)]) + ". ") if pages else ""
+    comments += ("Search was attempted for " if submitted else "Search was not submitted for ") + term + ". "
+    comments += ("The registry was still requesting verification." if reason == "verification"
+                 else "The shared search time expired.") + " Registration remains unconfirmed."
+    result = dict(state="OK", ein=scope["ein"], organization_name=scope["name"], status="Unable to Confirm",
+                  success=False, reason_code="OK_SEARCH_INCOMPLETE", status_reason="OK_SEARCH_INCOMPLETE",
+                  source_url=SEARCH_URL, comments=comments, source_note=comments)
+    return search_history.attach(record, result, store=store, now=now)
+
+
 def finish(master, scope, outcome, *, store=None):
     if scope.get("kind") != "ok-first-pass-v1" or not isinstance(outcome, dict):
         raise ValueError("Invalid Oklahoma search.")
+    if outcome.get("phase") == "partial":
+        return partial_search(scope, outcome, store)
     receipts = outcome.get("receipts")
     if not isinstance(receipts, list) or not 1 <= len(receipts) <= len(scope["terms"]):
         raise ValueError("The completed Oklahoma searches are missing.")
