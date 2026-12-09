@@ -10622,14 +10622,17 @@ def tn_parent_among_affiliates(org, term, rows, remaining):
         if row is exact[0]:
             continue
         key = complete_name_identity_key(row["name"])
-        if (row.get("ein") == canonical_ein_digits(org.ein) or not key.startswith(primary + " ")
+        if (canonical_ein_digits(row.get("ein") or "") == canonical_ein_digits(org.ein)
                 or any(complete_name_identity_key(alias) in equivalents for alias in row.get("aliases", []))):
             return None
-        suffix = key[len(primary)+1:]
-        if not (re.search(r"\bchapter\s+\d+\b", suffix)
-                or ("memorial" in suffix.split() and re.search(r"\b\d+\b", suffix))
-                or suffix.startswith("department of ")
-                or suffix in {"auxiliary", "charitable service trust", "national service foundation"}):
+        before, found, after = (" " + key + " ").partition(" " + primary + " ")
+        if not found:
+            return None
+        qualifier = (before + " " + after).strip()
+        if not (re.search(r"\bchapter\s+\d+\b", qualifier)
+                or ("memorial" in qualifier.split() and re.search(r"\b\d+\b", qualifier))
+                or (not before and (qualifier.startswith("department of ")
+                    or qualifier in {"auxiliary", "charitable service trust", "national service foundation"}))):
             return None
     return exact[0]
 
@@ -21352,7 +21355,7 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                 continue
             # A parent's name also prefixes its separately incorporated trust.
             # Require a same-EIN row or an independently supplied trust name.
-            if (not explicit and normalized_match_name(row_name).endswith(" charitable service trust")
+            if (not explicit and normalized_match_name(row_name).endswith((" charitable service trust"," national service foundation"))
                     and not any(complete_name_identity_key(row_name) == complete_name_identity_key(target)
                                 for target in safe_targets)):
                 continue

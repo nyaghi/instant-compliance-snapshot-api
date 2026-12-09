@@ -9,6 +9,17 @@ node=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)and 
 scope=dict(vars(m));exec(compile(ast.Module(body=[node],type_ignores=[]),'deployed-before-tn-replay-fix','exec'),scope);old=scope['final_four_browser_lookup']
 COHORT=json.loads((W/'testing/fixtures/oct19-cohort.json').read_text())[:30]
 class TNReplay(unittest.TestCase):
+ def test_numbered_chapters_before_and_after_parent_name(self):
+  org=m.checker.Organization('Disabled American Veterans','31-0263158')
+  rows=[dict(name=name,identifier=identifier,aliases=[]) for identifier,name in [
+   ('CO31686','BLOUNT COUNTY DISABLED AMERICAN VETERANS CHAPTER 76'),
+   ('CO32769','CHAPTER #17 DISABLED AMERICAN VETERANS, DEPT OF TN, INCORPORATED'),
+   ('CO1672','DISABLED AMERICAN VETERANS'),
+   ('CO7557','SMOKY MOUNTAIN CHAPTER #94 DISABLED AMERICAN VETERANS')]]
+  self.assertIs(m.tn_parent_among_affiliates(org,org.organization_name,rows,['DAV']),rows[2])
+  for rival in [dict(rows[0],ein=org.ein),dict(rows[1],aliases=['DAV']),dict(rows[2],identifier='CO999')]:
+   self.assertIsNone(m.tn_parent_among_affiliates(org,org.organization_name,[*rows,rival],['DAV']))
+
  def run_plan(self,org,status,possible,baseline):
   queries=[];completed={};selections=[];required=[org.organization_name];generated=['Optional '+str(i) for i in range(5)]
   row=dict(name=org.organization_name,identifier='CO123',ein='',aliases=[],status=status,raw_status=status,expiration=None,initial=None,url='https://tncab.tnsos.gov/portal/registered-charities-search')
