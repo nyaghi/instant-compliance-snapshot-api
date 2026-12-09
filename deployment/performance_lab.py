@@ -526,7 +526,7 @@ def final_four_asset(name, text):
             enabled = "mode==='standard' && document.documentElement.dataset.ccOkFirstPass==='1'"
             replace("s==='ND' && mode==='standard' && typeof externalLookup", "s==='OK' && ("+enabled+") || s==='ND' && mode==='standard' && typeof externalLookup")
             replace('...(external.includes("ND")?', '...(external.includes("OK")?{ok_firstpass:true}:{}),...(external.includes("ND")?')
-            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace,onRecovery:options.onRecovery}):await externalLookup(state,names,signal);")
+            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace,onRecovery:options.onRecovery,postRun:options.postRun}):await externalLookup(state,names,signal);")
             code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')
             replace('connector=Promise.all(dispatchOrder.map(async state=>{',
                     'const collectState=async state=>{')
@@ -682,6 +682,54 @@ def final_four_asset(name, text):
   async function setup() {''')
         replace('action === "ping" ? 5000', '["ping","foreground-start","foreground-end"].includes(action) ? 5000')
         replace('Object.freeze({ setup, lookup, refresh })', 'Object.freeze({ setup, lookup, refresh, preflight, release, firststopReady:()=>firststopAvailable })')
+    if name == 'index.html' and os.environ.get('CE_PERMANENT_STAGING') == '1':
+        # Install only on the Standard results page after the main connector lease is released.
+        recovery = (ROOT/'deployment/post-run-recovery.js').read_text(encoding='utf-8')
+        replace('    let latestResults = [];', recovery + '''
+    let latestResults = [];
+    const postRunRecovery = createPostRunRecovery({
+      contains:row => latestResults.includes(row),
+      historyOnly:row => window.CCIdentityReview.usesSearchHistoryOnly(row),
+      statusLabel:row => window.CCIdentityReview.statusLabel(row),
+      commit:(row, updated) => renderResults(latestResults.map(item => item === row ? updated : item), true),
+      observe:event => (window.__CCLabStateTrace ||= []).push({at:Date.now(), stage:'post-run recovery', ...event}),
+      display:message => {
+        let note = document.getElementById('postRunRecoveryStatus');
+        if (!message) { note?.remove(); return; }
+        if (!note) {
+          note=document.createElement('p'); note.id='postRunRecoveryStatus'; note.setAttribute('role','status');
+          document.getElementById('resultElapsed').after(note);
+        }
+        note.textContent=message;
+      },
+      lookup:async (row, context, signal) => {
+        signal.throwIfAborted();
+        if (email.value.trim() !== context.email || !internalUnlocked) throw Error('Session changed');
+        return withStateConnector(row, () => {
+          signal.throwIfAborted();
+          return requestSingleState(API_BASE, row.ein, context.email, row.state, row.organization_name,
+            true, row.reviewed_alternate_names || context.aliases, {signal,postRun:true});
+        });
+      }
+    });''')
+        replace('    async function foregroundResultAction(original, action) {','''    async function foregroundResultAction(original, action) {
+      await postRunRecovery.stop();
+      return withStateConnector(original, action);
+    }
+    async function withStateConnector(original, action) {''')
+        replace('        connectorPreflightPending = true;', '        connectorPreflightPending = true;\n        await postRunRecovery.stop();')
+        replace('      const completedCheckId = crypto.randomUUID();', '      let postRunRows;\n      const completedCheckId = crypto.randomUUID();')
+        replace('        renderResults(results);', '''        renderResults(results);
+        if (internalUnlocked && results.length === states.length && new Set(results.map(r => r.state)).size === states.length
+            && results.every(r => states.includes(r.state))) postRunRows = results;''')
+        replace('        runController = null;', '''        runController = null;
+        if (postRunRows) setTimeout(() => {
+          if (!runController && !connectorPreflightPending && latestResults === postRunRows)
+            void postRunRecovery.start(postRunRows, {email:emailValue, aliases:[...runAlternateNames]});
+        }, 0);''')
+        replace('alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress} = {}',
+                'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress,postRun=false} = {}')
+        replace('states:[state], aliases:alternateNames, credentials:', 'states:[state], aliases:alternateNames, postRun, credentials:')
     return insight_asset(name, text)
 
 

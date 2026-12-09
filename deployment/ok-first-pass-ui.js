@@ -108,7 +108,7 @@ function oklahomaMessage(command, request, signal, trace) {
 
 async function oklahomaLookup(options, previous) {
   const first = await oklahomaLookupOnce(options, previous);
-  if (previous || options.signal?.aborted ||
+  if (previous || options.postRun || options.signal?.aborted ||
       !['OK_SEARCH_DEADLINE','OK_FORM_NO_RESULT'].includes(first.reason_code)) return first;
   options.trace?.('Oklahoma search recovery started', {state:'OK',reason_code:first.reason_code});
   options.onRecovery?.('Retrying Oklahoma');

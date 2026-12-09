@@ -1,0 +1,59 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const win = {};
+vm.runInNewContext(fs.readFileSync(path.join(root,'web-staging/identity-review.js'),'utf8'), {window:win});
+const create = vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/post-run-recovery.js'),'utf8')+
+  '\ncreatePostRunRecovery', {AbortController,performance});
+const pdf = '/state-snapshots/'+'a'.repeat(64)+'.pdf';
+const history = '/state-evidence/'+'b'.repeat(64)+'/search-history.pdf';
+
+function harness(first, lookup) {
+  const state = {row:first, events:[], calls:0, notices:[]};
+  state.runner = create({lookup:async (...args) => { state.calls++; return lookup(...args); },
+    contains:row => state.row === row, commit:(_, row) => { state.row=row; },
+    observe:e => state.events.push(e), display:s => state.notices.push(s),
+    statusLabel:win.CCIdentityReview.statusLabel,historyOnly:win.CCIdentityReview.usesSearchHistoryOnly});
+  return state;
+}
+async function test(base) {
+  const failed = {...base,status:'Unable to Confirm',success:false,reason_code:'OK_SEARCH_INCOMPLETE'};
+  const good = {...base,status:'Current',success:true,evidence_url:pdf};
+  for (const [first, next, calls, changed] of [
+    [failed,good,1,true], [failed,failed,1,false], [failed,{...good,ein:'000000000'},1,false],
+    [failed,{...good,state:'ZZ'},1,false], [good,good,0,false],
+    [{...failed,reason_code:'AR_SOURCE_MAINTENANCE'},good,0,false],
+    [{...failed,identity_review:{candidates:[{id:'one'}]}},good,0,false],
+    [{...failed,confirmation_required:true},good,0,false],
+    [{...good,evidence_url:''},good,1,true],
+    [{...good,evidence_url:''},{...good,matched_registry_identifier:'different'},1,false],
+    [{...good,evidence_url:''},{...good,status:'Delinquent'},1,false],
+    [{...good,status:'Not Registered',evidence_url:''},{...good,status:'Not Registered',search_history_url:history},1,true],
+    [{...good,status:'Not Registered',search_history_url:history},good,0,false]
+  ]) {
+    const h=harness(first,()=>next);
+    await h.runner.start([first],{});
+    assert.equal(h.calls,calls); assert.equal(h.row!==first,changed);
+    if (changed) assert.equal(h.row._request_id,first._request_id);
+    if (calls) assert.equal(h.events[0].outcome,changed?'recovered':'unresolved');
+  }
+}
+async function main() {
+  const roster = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,'')) :
+    [{name:'Example',ein:'123456789'}];
+  const states='AK AL AR CA CO CT DC FL GA HI IL KS KY LA MA MD ME MI MN MS NC ND NH NJ NM NV NY OH OK OR PA RI SC TN VA WA WI WV'.split(' ');
+  assert.equal(new Set(states).size,38);
+  for(const org of roster) for(const state of states) {
+    await test({organization_name:org.name,ein:org.ein,state,matched_registry_identifier:'record-1',_request_id:'original'});
+  }
+  let complete;
+  const row={state:'OK',ein:'123456789',status:'Unable to Confirm',success:false};
+  const h=harness(row,()=>new Promise(resolve=>{complete=resolve;}));
+  const first=h.runner.start([row],{}); assert.equal(h.runner.start([row],{}),undefined);
+  const stopped=h.runner.stop(); complete({...row,status:'Current',success:true});
+  await Promise.all([first,stopped]); assert.equal(h.row,row); assert.equal(h.events[0].outcome,'cancelled');
+  console.log(roster.length+' organizations x '+states.length+' states x 13 controlled cases passed; overlap and cancellation passed');
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
