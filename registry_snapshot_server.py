@@ -19405,6 +19405,15 @@ def normalize_registry_match_fields(result, org) -> None:
     if not matched_name and public_status(result) not in {"Not Registered", "Site Not Reachable", "Unable to Verify", "Unable to Confirm", "Needs Review"} and submitted_name:
         matched_name = submitted_name
 
+    if result.state == "NJ" and result.success and matched_name:
+        # The evidence reader compares the full name on the exact-EIN detail, including its DBA.
+        fields = getattr(result, "_cc_nj_selected_fields", None)
+        if (fields and re.fullmatch(r"[0-9]{9}", matched_identifier)
+                and matched_identifier == canonical_ein_digits(org.ein) == fields.get("crsm_federalein")
+                and fields.get("name") == result.matched_registry_name):
+            parts = re.split(r"\s+(?:dba|d/b/a|doing business as)\s+", fields["name"], maxsplit=1, flags=re.I)
+            if len(parts) == 2 and parts[1].strip() and parts[0].strip().casefold() == matched_name.casefold():
+                matched_name = fields["name"]
     result.matched_registry_name = matched_name
     result.matched_registry_identifier = matched_identifier
 

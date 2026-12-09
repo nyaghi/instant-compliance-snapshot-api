@@ -19,6 +19,23 @@ class SelectedEvidenceHandoff(unittest.TestCase):
  def capture(self,seconds=30):a.capture_selected_nj_source(self.master,self.result,self.run,time.monotonic()+seconds)
  def test_saved_result_without_display_identifier_produces_bound_original_detail(self):
   original=copy.deepcopy(self.result);self.capture();self.assertEqual(self.result,original);self.assertEqual(len(self.run.documents),1);self.assertEqual(self.run.documents[0][0],URL);self.assertIn('12/31/2025',self.run.documents[0][3]);self.assertEqual(self.run.visual_adapter_facts[0]['identity_source'],'verified_same_run_ein_hint');self.context.close.assert_called_once();self.browser.close.assert_called_once()
+ def test_normalization_preserves_only_a_verified_selected_dba(self):
+  import registry_snapshot_server as master
+  org = master.checker.Organization("Book Industry Charitable Foundation", "383279018")
+  legal_name = "BOOK INDUSTRY CHARITABLE FOUNDATION"
+  name = legal_name + " dba BORDERS GROUP FOUNDATION"
+  for state, source_ein, source_name, expected in [
+      ("NJ", org.ein, name, name), ("NJ", "999999999", name, legal_name),
+      ("NJ", org.ein, "Unrelated Filing", legal_name), ("MA", org.ein, name, legal_name)]:
+   with self.subTest(state=state, ein=source_ein, source_name=source_name):
+    result = master.checker.StateResult(org.organization_name, org.ein, state, "Current", URL)
+    result.success = True
+    result.matched_registry_name, result.matched_registry_identifier = name, org.ein
+    result._cc_nj_selected_fields = {"name": source_name, "crsm_federalein": source_ein}
+    master.normalize_registry_match_fields(result, org)
+    self.assertEqual(result.matched_registry_name, expected)
+    self.assertEqual(result.matched_registry_identifier, org.ein)
+    self.assertEqual(result.status, "Current")
  def test_missing_wrong_or_unbound_identity_never_opens_evidence_page(self):
   for change in ['missing_verified','wrong_verified','wrong_ein','no_hint','wrong_name','unsafe_url']:
    with self.subTest(change=change):
