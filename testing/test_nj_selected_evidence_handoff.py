@@ -32,6 +32,7 @@ class SelectedEvidenceHandoff(unittest.TestCase):
     result.success = True
     result.matched_registry_name, result.matched_registry_identifier = name, org.ein
     result._cc_nj_selected_fields = {"name": source_name, "crsm_federalein": source_ein}
+    master.fill_registry_match_from_text(result, "", org)
     master.normalize_registry_match_fields(result, org)
     self.assertEqual(result.matched_registry_name, expected)
     self.assertEqual(result.matched_registry_identifier, org.ein)
