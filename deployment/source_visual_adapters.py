@@ -1386,6 +1386,8 @@ def ct_status_card(card, result, timeout):
  reported = re.search(r'(?:^|[|])\s*Status:\s*([^|]+)', str(result.get('raw_status_text', '')), re.I)
  if not reported or key(status) != key(reported[1].strip()):
   return None
+ # A locator screenshot scrolls an off-screen credential into view. Measure after that scroll.
+ card.scroll_into_view_if_needed(timeout=timeout)
  bounds = card.bounding_box(timeout=timeout)
  if not bounds or not (100 <= bounds['width'] <= 1600 and 48 <= bounds['height'] <= 1400):
   return None
