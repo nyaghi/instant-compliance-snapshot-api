@@ -76,17 +76,22 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
     if status not in {"Active", "In Existence", "Expired"}:
         raise ValueError("This registry status needs the complete Oklahoma classification.")
     image = detail.get("image")
-    if not isinstance(image, str) or not 0 < len(image) <= 3_000_000:
-        raise ValueError("The verified Oklahoma detail image is missing.")
-    capture = state_snapshots.asset_for(base64.b64decode(image, validate=True), kind="image", state="OK",
-                                        ein=scope["ein"], run_id=scope["id"], source_url=detail["url"],
-                                        identifier=identifier, record_name=detail["name"])
-    meta, pixels = state_snapshots.validate_asset(capture, state="OK", ein=scope["ein"], run_id=scope["id"])
+    certificate_only = (image is None and scope.get("kind") == "ok-first-pass-v1"
+                        and detail.get("capture_error") == "screenshot_timeout")
+    if not certificate_only:
+        if not isinstance(image, str) or not 0 < len(image) <= 3_000_000:
+            raise ValueError("The verified Oklahoma detail image is missing.")
+        capture = state_snapshots.asset_for(base64.b64decode(image, validate=True), kind="image", state="OK",
+                                            ein=scope["ein"], run_id=scope["id"], source_url=detail["url"],
+                                            identifier=identifier, record_name=detail["name"])
+        meta, pixels = state_snapshots.validate_asset(capture, state="OK", ein=scope["ein"], run_id=scope["id"])
     rows = detail.get("rows")
     if (status == "Expired" and isinstance(rows, list) and len(rows) == 1
             and isinstance(rows[0], dict) and rows[0].get("type") == "Notice of Registration Exemption"
             and re.fullmatch(r"[0-9]{1,16}", str(rows[0].get("document", "")))
             and datetime.strptime(str(rows[0].get("date", "")), "%B %d, %Y").date() <= date.today()):
+        if certificate_only:
+            raise ValueError("The Oklahoma detail image timed out. The historical exemption notice requires the registry detail image.")
         note = (f"Oklahoma lists {detail['name']} (filing {identifier}) as Expired. "
                 f"Its sole filing is a Notice of Registration Exemption dated {rows[0]['date']}.")
         ref = state_snapshots.archive(capture, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
@@ -104,17 +109,22 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
     if not due or status == "Expired" and due >= date.today():
         raise ValueError("The filing does not establish a consistent certificate expiration for this organization.")
     writer = PdfWriter()
-    writer.add_page(PdfReader(io.BytesIO(state_snapshots.render_pdf(meta,pixels))).pages[0])
+    if not certificate_only:
+        writer.add_page(PdfReader(io.BytesIO(state_snapshots.render_pdf(meta,pixels))).pages[0])
     writer.add_page(reader.pages[0])
     first = io.BytesIO()
     writer.write(first)
     selected = "matched the completed registry search" if scope.get("kind") == "ok-first-pass-v1" else "was selected by the user"
     note = (f"Oklahoma filing {identifier} {selected} and lists {detail['name']} as {status}. "
             f"The latest registration certificate, document {latest['document']}, gives an expiration of {due.isoformat()}.")
+    capture_note = "Verified entity detail followed by the original first page of its registration certificate."
+    if certificate_only:
+        capture_note = "Original first page of the Oklahoma registration certificate. The registry detail image timed out."
+        note += " The evidence link opens the state certificate. The registry detail image timed out."
     asset = state_snapshots.asset_for(first.getvalue(), kind="source_pdf", state="OK", ein=scope["ein"],
                                       run_id=scope["id"], source_url=detail["url"], identifier=identifier,
                                       record_name=detail["name"], organization_name=name, public_text=note,
-                                      capture_note="Verified entity detail followed by the original first page of its registration certificate.")
+                                      capture_note=capture_note)
     ref = state_snapshots.archive(asset, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
     return dict(state="OK", ein=scope["ein"], organization_name=name, status=master.status_from_calendar_date(due),
                 reason_code="OK_VERIFIED_CERTIFICATE" if scope.get("kind") == "ok-first-pass-v1" else "OK_USER_SELECTED_VERIFIED_CERTIFICATE", success=True, comments=note, source_note=note,

@@ -92,6 +92,39 @@ class VerifiedFiling(unittest.TestCase):
                     self.assertEqual(len(pages), 2)
                     self.assertIn(c["name"],pages[1].extract_text())
 
+    def test_first_pass_capture_timeout_requires_an_original_matching_certificate(self):
+        roster = os.getenv("CC_OK_TEST_ROSTER")
+        orgs = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [dict(name="YWCA", ein="13-1624103")]
+        with tempfile.TemporaryDirectory() as folder:
+            store = SQLiteStore(str(Path(folder)/"test.sqlite"))
+            for org in orgs:
+                with self.subTest(ein=org["ein"]):
+                    scope, detail = case(org["name"], org["ein"])
+                    scope["kind"] = "ok-first-pass-v1"
+                    del detail["image"]
+                    detail["capture_error"] = "screenshot_timeout"
+                    result = ok.recover(master, scope, detail, fetch=lambda _:certificate(org["name"]), store=store)
+                    _, raw = saved_pdf(Path(result["evidence_url"]).stem, store)
+                    pages = ok.PdfReader(io.BytesIO(raw)).pages
+                    self.assertEqual(result["status"], "Delinquent")
+                    self.assertIn("detail image timed out", result["comments"])
+                    self.assertEqual(len(pages), 1)
+                    self.assertIn(org["name"], pages[0].extract_text())
+
+    def test_secondary_evidence_rejects_invalid_or_ambiguous_sources(self):
+        scope, detail = case("YWCA USA", "13-1624103")
+        del detail["image"]
+        detail["capture_error"] = "screenshot_timeout"
+        with self.assertRaises(ValueError):
+            ok.recover(master, scope, detail, fetch=self.fail)
+        scope["kind"] = "ok-first-pass-v1"
+        for changes in (dict(capture_error=""), dict(ein="990000001"), dict(image=""), dict(identifier="555"),
+                        dict(rows=[dict(detail["rows"][0], type="Notice of Registration Exemption")])):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                ok.recover(master, scope, dict(detail, **changes), fetch=self.fail)
+        with self.assertRaises(ValueError):
+            ok.recover(master, scope, detail, fetch=lambda _:certificate("Different charity"))
+
     def test_conflicts_never_start_document_retrieval(self):
         scope, detail = case("Northeast Hospital Corporation","04-2121317")
         for changes in [dict(identifier="1111111111"),dict(name="Northeast Hospital Foundation"),
