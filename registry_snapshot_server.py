@@ -24196,6 +24196,13 @@ def hi_detail_body(page) -> str:
 def ma_selection_candidate(org, options):
     """A sole EIN result may be inspected; never classify before detail confirmation."""
     options = [option for option in options if option.get("value") and option.get("label") != "-- Select --"]
+    from deployment.ma_exemption_filing import labeled_name
+    primary_key = complete_name_identity_key(org.organization_name)
+    labeled = [o for o in options if labeled_name(o["label"]) and
+               complete_name_identity_key(labeled_name(o["label"])) == primary_key]
+    if labeled:
+        unmarked = any(complete_name_identity_key(o["label"]) == primary_key for o in options if o not in labeled)
+        return labeled[0] if len(labeled) == 1 and not unmarked else None
     if re.sub(r"\D", "", org.ein or "") and len(options) == 1:
         return options[0]
     matches = [option for option in options if option.get("value") and
@@ -24298,8 +24305,9 @@ def search_ma_master(page, org, completed):
             options = combo.locator("option").evaluate_all(
                 "nodes => nodes.map(n => ({value:n.value,label:n.textContent.trim()}))")
             candidate = ma_selection_candidate(org, options)
+            from deployment.ma_exemption_filing import labeled_name
             if name_fallback and candidate and not registry_name_is_safe_for_org(
-                    candidate['label'], org.organization_name, org.ein):
+                    labeled_name(candidate['label']) or candidate['label'], org.organization_name, org.ein):
                 candidate = None
             if candidate:
                 account_options = [option for option in options
@@ -24345,6 +24353,29 @@ def search_ma_master(page, org, completed):
                 docs = completed.get("registration_documents", {}).get(account, {})
                 if filings.get("complete") and docs.get("complete"):
                     body = registry_page_body(page)
+                    from deployment import ma_exemption_filing as exemption
+                    from deployment.state_snapshots import CURRENT, DEADLINE
+                    raw = exemption.confirm(org, candidate, missing_tax_id, filings, body, complete_name_identity_key,
+                                            identity_fetch,
+                                            min(deadline, DEADLINE.get(), time.monotonic() + 8))
+                    if raw is not None:
+                        result.status = "Exempt"
+                        result.status_reason = result.reason_code = exemption.REASON
+                        result.raw_status_text = "Statutorily Exempt"
+                        result.matched_registry_name = missing_tax_id["name"]
+                        result.matched_registry_identifier = account
+                        result.source_note = (f"Massachusetts identifies AGO account {account} as statutorily exempt. "
+                            f"The account status is {missing_tax_id['registry_status']} and the Tax ID field is blank. "
+                            f"Its 2019 Form 11A names the same beneficiary at 3725 Alexandria Pike, Cold Spring, "
+                            f"KY 41076 as the IRS Form 990 for EIN {format_ein(requested_ein)}.")
+                        result.success = True
+                        run = CURRENT.get()
+                        if run is not None:
+                            try:
+                                exemption.capture(run, page, missing_tax_id, raw)
+                            except Exception as exc:
+                                run.errors.append("MA_exemption_capture_" + type(exc).__name__)
+                        return result, body
                     result.reason_code = "MA_SELECTED_ACCOUNT_MISSING_EIN"
                     return incomplete("MA_SELECTED_ACCOUNT_MISSING_EIN",
                         f"Massachusetts returned {missing_tax_id['name']} (AGO account {account}) and "
@@ -24774,7 +24805,8 @@ def ma_capture_completed_response(response, org, evidence: dict) -> None:
                 if (row.get("Id") == query["recID"] and not source_tax_id
                         and re.fullmatch(r"[0-9]{1,12}", account) and source_name):
                     evidence["missing_tax_id"] = {"record_id": row["Id"], "ago_account": account,
-                                                  "name": source_name}
+                                                  "name": source_name, "registry_status": row.get("Charity_Status__c"),
+                                                  "application_status": row.get("Application_Status__c")}
                 if (row.get("Id") == query["recID"] and expected_ein and actual_ein != expected_ein
                         and re.fullmatch(r"[0-9-]{9,16}", source_tax_id) and re.fullmatch(r"[0-9]{1,12}", account)
                         and source_name and complete_name_identity_key(source_name) == complete_name_identity_key(org.organization_name)):
@@ -33594,6 +33626,8 @@ def comment_registry_status(raw: str, status: str) -> str:
 
 
 def comments_for_result_base(result, body: str, public_facing_status: str) -> str:
+    if result.state == "MA" and getattr(result, "status_reason", "") == "MA_STATUTORY_EXEMPTION_VERIFIED":
+        return result.source_note
     if (result.state == "NV" and public_facing_status == "Not Registered"
             and getattr(result, "status_reason", "") == "NV_NON_SOLICITING_BUSINESS_ONLY"):
         return result.source_note

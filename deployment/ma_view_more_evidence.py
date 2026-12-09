@@ -139,6 +139,9 @@ def select(run, ordered, row):
     if row.get('success') is not True or digits(row.get('ein', '')) != run.ein:
         return []
     evidence = row.get('ma_filing_evidence') or {}
+    from deployment import ma_exemption_filing
+    if row.get('status_reason') == ma_exemption_filing.REASON:
+        return ma_exemption_filing.select(run, ordered, row)
     if row.get('status_reason') == 'MA_SUBMITTED_FORM_PC_FISCAL_PERIOD' and evidence.get('attachment_identity'):
         from deployment.state_snapshots import ma_selected_originals
         return ma_selected_originals(run, ordered, row, require_bound=True)[:1]
