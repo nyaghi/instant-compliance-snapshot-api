@@ -180,6 +180,17 @@ class VerifiedFiling(unittest.TestCase):
                     _, raw = saved_pdf(Path(expired["evidence_url"]).stem, store)
                     self.assertEqual(len(ok.PdfReader(io.BytesIO(raw)).pages), 1)
 
+    def test_joined_ocr_names_keep_identity_and_expiration_guards(self):
+        cases = [("THEAMERICANALPINECLUB", "THE AMERICAN ALPINE CLUB", "Jamuary 02, 2027", "2027-01-02"),
+                 ("THEAMERICAN CHESTNUTFOUNDATION", "THE AMERICAN CHESTNUT FOUNDATION", "June 22, 2027", "2027-06-22")]
+        for printed, name, expiry, expected in cases:
+            text = f"RENEWAL CERTIFICATE OF REGISTRATION\nRegistration of\n{printed}\nhas been filed\nwill expire on {expiry}"
+            self.assertEqual(master.ok_certificate_date_from_text(text, name).isoformat(), expected)
+            for other in (name + " FOUNDATION", name + " CHAPTER", name.replace("AMERICAN", "NATIONAL")):
+                self.assertIsNone(master.ok_certificate_date_from_text(text, other))
+            self.assertIsNone(master.ok_certificate_date_from_text(text + "\nwill expire on May 02, 2027", name))
+            self.assertIsNone(master.ok_certificate_date_from_text(text.replace("CERTIFICATE OF REGISTRATION","APPLICATION"), name))
+
     def test_wrong_certificate_name_or_page_count_never_archived(self):
         scope, detail = case("Northeast Hospital Corporation","04-2121317")
         store = Mock()

@@ -121,7 +121,11 @@ async function oklahomaLookup(options, previous) {
   }
 }
 
-async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,trace}, previous) {
+// Only the current tab can resume its latest validated document. Keep it in memory
+// until the retry completes or the signed lookup expires, and never retain credentials.
+let pendingOklahomaDocument;
+let pendingOklahomaTimer;
+async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,trace,documentRetryId}, previous) {
   async function api(action, payload) {
     const timeout=AbortSignal.timeout(40000);
     const response=await fetch(apiBase+'/api/final-four-connector',{method:'POST',
@@ -141,6 +145,24 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
     source_url:'https://business.sos.ok.gov/corp/charityInquiryFind.aspx'};
   let plan=previous;
   try {
+    async function finishDocument(token, outcome) {
+      const result=await api('ok-first-finish',{token,outcome});
+      if (result.state!=='OK' || String(result.ein).replace(/\D/g,'')!==ein.replace(/\D/g,'')) {
+        throw Error('Oklahoma filing identity changed.');
+      }
+      return result;
+    }
+    const saved = pendingOklahomaDocument;
+    const resume = documentRetryId && saved?.id === documentRetryId && saved.ein === ein &&
+      saved.name === name && saved.device === credentials.device_id && saved.email === credentials.email;
+    if (saved && !resume) { clearTimeout(pendingOklahomaTimer); pendingOklahomaDocument=undefined; }
+    if (resume) {
+      trace?.('Oklahoma certificate recovery started',{state:'OK',filing:saved.outcome.detail.identifier});
+      const result=await finishDocument(saved.token,saved.outcome);
+      if (result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE') return {...result,ok_document_retry_id:saved.id};
+      clearTimeout(pendingOklahomaTimer); pendingOklahomaDocument=undefined;
+      return result;
+    }
     plan=previous || await api('ok-first-start',{organization_name:name,ein,alternate_names:aliases});
     const request={id:plan.id,name,terms:plan.terms};
     const lookupEnds=performance.now()+25000;
@@ -202,8 +224,14 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       return {...base,status:'Site Not Reachable',comments,source_note:comments,reason_code:'OK_VERIFICATION_DEADLINE',
         source_availability:{schema:1,kind:'deadline_exhausted'}};
     }
-    const result=await api('ok-first-finish',{token:plan.token,outcome:response});
-    if(result.state!=='OK' || String(result.ein).replace(/\D/g,'')!==ein.replace(/\D/g,''))throw Error('Oklahoma filing identity changed.');
+    const result=await finishDocument(plan.token,response);
+    if (result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE' && response.detail) {
+      pendingOklahomaDocument={id:plan.id,ein,name,email:credentials.email,device:credentials.device_id,
+        token:plan.token,outcome:response};
+      clearTimeout(pendingOklahomaTimer);
+      pendingOklahomaTimer=setTimeout(()=>{pendingOklahomaDocument=undefined;}, 600000);
+      return {...result,ok_document_retry_id:plan.id};
+    }
     return result;
   } catch(error) {
     if(signal?.aborted)throw error;

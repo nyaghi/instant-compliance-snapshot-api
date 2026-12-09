@@ -76,11 +76,11 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       let outcome = 'unresolved';
       job.row = row;
       rowBusy(row, true);
-      display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + (retryAt ? ' (2 of 2)…' : '…'));
+      display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + (retryAt ? ' (2 of 2)…' : kind === 'status' && row.state === 'OK' ? ' (1 of 2)…' : '…'));
       try {
-        const attempt = async () => {
+        const attempt = async (source = row) => {
           const at = performance.now();
-          const next = await lookup(row, context, job.signal);
+          const next = await lookup(source, context, job.signal);
           audit.retry_status = next?.status || '';
           audit.retry_reason = next?.reason_code || next?.status_reason || '';
           audit.attempts.push({status:audit.retry_status, reason:audit.retry_reason, elapsed_ms:Math.round(performance.now()-at)});
@@ -90,10 +90,10 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
         let next = await attempt();
         if (kind === 'status' && row.state === 'OK' && next?.state === row.state &&
             /^\d{9}$/.test(digits(row.ein)) && digits(next.ein) === digits(row.ein) &&
-            audit.retry_reason === 'OK_SEARCH_INCOMPLETE' && plan(next) === 'status' &&
+            ['OK_SEARCH_INCOMPLETE','OK_CERTIFICATE_READ_INCOMPLETE','OK_CONNECTOR_DEADLINE','OK_FORM_NO_RESULT','OK_SEARCH_DEADLINE'].includes(audit.retry_reason) && plan(next) === 'status' &&
             !next.source_availability?.terminal && !job.signal.aborted && contains(row)) {
           display('Retrying Oklahoma (2 of 2)…');
-          next = await attempt();
+          next = await attempt({...row, ...next, reviewed_alternate_names:row.reviewed_alternate_names});
         }
         const update = improved(row, next, kind);
         if (update && !job.signal.aborted && contains(row)) {
@@ -106,13 +106,16 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           queue.push({row, retryAt:performance.now() + 10000});
           audit.second_retry_queued = true;
         } else if (kind === 'status' && row.state === 'OK' && next?.state === row.state &&
-                   next.reason_code === 'OK_FILING_IDENTITY_REVIEW' && next.comments &&
+                   ['OK_FILING_IDENTITY_REVIEW','OK_CERTIFICATE_READ_INCOMPLETE'].includes(next.reason_code) && next.comments &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
                    !job.signal.aborted && contains(row)) {
           // Preserve the original evidence. The completed retry identified
           // specific filings, which is a more useful handoff than a timeout.
           commit(row, {...row, reason_code:next.reason_code, status_reason:next.reason_code,
-            comments:next.comments, source_note:next.comments, raw_status_text:next.comments});
+            comments:next.comments, source_note:next.comments, raw_status_text:next.comments,
+            ...(next.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE' && next.source_url ?
+              {source_url:next.source_url,matched_registry_identifier:next.matched_registry_identifier,
+               matched_registry_name:next.matched_registry_name} : {})});
         }
       } catch (error) {
         audit.error = error?.name || 'Error';

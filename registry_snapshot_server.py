@@ -36780,11 +36780,22 @@ _OK_CERTIFICATE_OCR_DETAIL = None
 _OK_CERTIFICATE_OCR_LOCK = threading.Lock()
 
 
+def ok_certificate_name_matches(printed: str, registry: str) -> bool:
+    # Image OCR can join every word, including a leading article or legal suffix.
+    # Compare the complete spelling before applying the established name normalizer.
+    def letters(value):
+        return re.sub(r"[^a-z0-9]", "", value.casefold())
+    return bool(letters(printed)) and (
+        letters(printed) == letters(registry)
+        or letters(normalized_match_name(printed)) == letters(normalized_match_name(registry))
+    )
+
+
 def ok_certificate_date_from_text(text: str, registry_name: str) -> date | None:
     if not re.search(r"CERTIFICATE\s+OF\s+REGISTRATION", text, re.I):
         return None
     name_match = re.search(r"Registration\s*of\s+(.+?)\s+has\s+been\s+filed", text, re.I | re.S)
-    if not name_match or re.sub(r"[^a-z0-9]", "", normalized_match_name(name_match.group(1))) != re.sub(r"[^a-z0-9]", "", normalized_match_name(registry_name)):
+    if not name_match or not ok_certificate_name_matches(name_match.group(1), registry_name):
         return None
     dates = re.findall(r"will\s+expire\s+on\s+([A-Za-z]+\s+\d{1,2}(?:,\s*|\s+)\d{4})", text, re.I)
     if len(dates) == 1:
@@ -36823,7 +36834,7 @@ def ok_certificate_expiration(pdf_bytes: bytes, registry_name: str, *, allow_ocr
                 return None, "Certificate contains adverse registration evidence."
             return due, text
         printed_name = re.search(r"Registration\s*of\s+(.+?)\s+has\s+been\s+filed", text, re.I | re.S)
-        if printed_name and normalized_match_name(printed_name.group(1)) != normalized_match_name(registry_name):
+        if printed_name and not ok_certificate_name_matches(printed_name.group(1), registry_name):
             return None, "Certificate identity conflicts with the matched registry organization."
         if re.search(r"\b(?:rejected|denied|suspended|revoked|void|unapproved)\b", text, re.I):
             return None, "Certificate contains adverse registration evidence."

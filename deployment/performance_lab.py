@@ -526,7 +526,7 @@ def final_four_asset(name, text):
             enabled = "mode==='standard' && document.documentElement.dataset.ccOkFirstPass==='1'"
             replace("s==='ND' && mode==='standard' && typeof externalLookup", "s==='OK' && ("+enabled+") || s==='ND' && mode==='standard' && typeof externalLookup")
             replace('...(external.includes("ND")?', '...(external.includes("OK")?{ok_firstpass:true}:{}),...(external.includes("ND")?')
-            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace,onRecovery:options.onRecovery,postRun:options.postRun}):await externalLookup(state,names,signal);")
+            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace,onRecovery:options.onRecovery,postRun:options.postRun,documentRetryId:options.documentRetryId}):await externalLookup(state,names,signal);")
             code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')
             replace('connector=Promise.all(dispatchOrder.map(async state=>{',
                     'const collectState=async state=>{')
@@ -709,7 +709,7 @@ def final_four_asset(name, text):
         return withStateConnector(row, () => {
           signal.throwIfAborted();
           return requestSingleState(API_BASE, row.ein, context.email, row.state, row.organization_name,
-            true, row.reviewed_alternate_names || context.aliases, {signal,postRun:true});
+            true, row.reviewed_alternate_names || context.aliases, {signal,postRun:true,documentRetryId:row.ok_document_retry_id});
         });
       }
     });
@@ -755,8 +755,8 @@ def final_four_asset(name, text):
             void postRunRecovery.start(postRunRows, {email:emailValue, aliases:[...runAlternateNames]});
         }, 0);''')
         replace('alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress} = {}',
-                'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress,postRun=false} = {}')
-        replace('states:[state], aliases:alternateNames, credentials:', 'states:[state], aliases:alternateNames, postRun, credentials:')
+                'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress,postRun=false,documentRetryId} = {}')
+        replace('states:[state], aliases:alternateNames, credentials:', 'states:[state], aliases:alternateNames, postRun, documentRetryId, credentials:')
     return insight_asset(name, text)
 
 

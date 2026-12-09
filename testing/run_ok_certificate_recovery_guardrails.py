@@ -74,7 +74,7 @@ class OklahomaCertificateRecoveryTests(unittest.TestCase):
         result.success = True
         response = cc.response_data_for_lookup(result, result.raw_status_text + " " + result.source_note, org, org.organization_name, org.ein, "OK", time.perf_counter())
         self.assertEqual(response["status"], "Current")
-        self.assertIn("not certificate-confirmed", response["comments"])
+        self.assertIn("certificate expiration not confirmed", response["comments"])
 
     def setUp(self):
         cc._ok_certificate_cache.clear()

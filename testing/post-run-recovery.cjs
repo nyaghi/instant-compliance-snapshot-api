@@ -42,6 +42,16 @@ async function test(base) {
     if (calls) assert.equal(h.events[0].outcome,changed?'recovered':'unresolved');
   }
   if (base.state==='OK') {
+    for (const final of [good, {...failed,reason_code:'OK_CERTIFICATE_READ_INCOMPLETE'}]) {
+      const queued = {...failed, reason_code:'OK_CERTIFICATE_READ_INCOMPLETE',ok_document_retry_id:'bound-document'};
+      const seen=[];
+      const h=harness(failed,source=>{seen.push(source.ok_document_retry_id);return seen.length===1?queued:final;});
+      await h.runner.start([failed],{});
+      assert.deepEqual(seen,[undefined,'bound-document']);
+      assert.equal(h.calls,2);
+      assert.ok(h.notices.includes('Retrying Oklahoma (2 of 2)…'));
+      assert.equal(h.events[0].outcome,final===good?'recovered':'unresolved');
+    }
     let responses = [failed,good];
     const h=harness(failed,()=>responses.shift());
     await h.runner.start([failed],{});
@@ -108,12 +118,35 @@ async function checkHandoff(org, cancel = false) {
   finishManual(); await manual;
   assert.equal(calls.filter(state=>state==='OR').length,cancel ? 0 : 1);
 }
+async function checkDocumentRetries(org) {
+  const actions=[], notices=[], dispatches=[];
+  const context={AbortSignal,performance,setTimeout:()=>1,clearTimeout:()=>{},
+    fetch:async (_url,options)=>{
+      const q=JSON.parse(options.body);actions.push(q.action);
+      if(q.action==='ok-first-start') return {ok:true,json:async()=>({id:'test-id',token:'test-token',terms:[org.name]})};
+      assert.equal(q.token,'test-token');assert.equal(q.outcome.detail.identifier,'12345');
+      const phase=actions.filter(a=>a==='ok-first-finish').length;
+      return {ok:true,json:async()=>({state:'OK',ein:org.ein,organization_name:org.name,
+        status:phase===3?'Current':'Unable to Confirm',success:phase===3,
+        reason_code:phase===3?'OK_VERIFIED_CERTIFICATE':'OK_CERTIFICATE_READ_INCOMPLETE',evidence_url:phase===3?pdf:''})};
+    }};
+  const lookup=vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/ok-first-pass-ui.js'),'utf8')+
+    ';oklahomaMessage=async function(){observeDispatch();return {detail:{identifier:"12345"}}};oklahomaLookupOnce',
+    {...context,observeDispatch:()=>dispatches.push(1)});
+  const opts={apiBase:'',name:org.name,ein:org.ein,aliases:[],credentials:{device_id:'device',email:'test@example.org'}};
+  const row=await lookup(opts);
+  const h=harness(row,source=>lookup({...opts,documentRetryId:source.ok_document_retry_id,trace:s=>notices.push(s)}));
+  await h.runner.start([row],{});
+  assert.equal(h.row.status,'Current');assert.equal(dispatches.length,1);assert.equal(notices.length,2);
+  assert.deepEqual(actions,['ok-first-start','ok-first-finish','ok-first-finish','ok-first-finish']);
+  assert.equal(h.events[0].attempts.length,2);
+}
 async function main() {
   const roster = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,'')) :
     [{name:'Example',ein:'123456789'}];
   const states='AK AL AR CA CO CT DC FL GA HI IL KS KY LA MA MD ME MI MN MS NC ND NH NJ NM NV NY OH OK OR PA RI SC TN VA WA WI WV'.split(' ');
   assert.equal(new Set(states).size,38);
-  for (const org of roster) await checkHandoff(org);
+  for (const org of roster) { await checkHandoff(org); await checkDocumentRetries(org); }
   await checkHandoff(roster[0],true);
   for(const org of roster) for(const state of states) {
     await test({organization_name:org.name,ein:org.ein,state,matched_registry_identifier:'record-1',_request_id:'original'});

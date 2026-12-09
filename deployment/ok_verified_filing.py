@@ -107,14 +107,31 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
                     source_url=detail["url"], matched_registry_identifier=identifier, matched_registry_name=detail["name"],
                     raw_status_text=status, evidence_url=ref["url"], evidence_capture="captured")
     latest = certificate_document(rows)
-    raw = fetch(latest["document"])
+    def incomplete(reason):
+        if scope.get("kind") != "ok-first-pass-v1":
+            raise ValueError(reason)
+        note = f"Oklahoma filing {identifier} matched {detail['name']}. Document {latest['document']}: {reason}"
+        return dict(state="OK", ein=scope["ein"], organization_name=name, status="Unable to Confirm",
+                    success=False, reason_code="OK_CERTIFICATE_READ_INCOMPLETE", comments=note, source_note=note,
+                    matched_registry_identifier=identifier, matched_registry_name=detail["name"],
+                    source_url=f"https://business.sos.ok.gov/CharityDocs/{latest['document']}.pdf")
+    try:
+        raw = fetch(latest["document"])
+    except (TimeoutError, ConnectionError, http.client.IncompleteRead):
+        return incomplete("The certificate download was interrupted.")
     reader = PdfReader(io.BytesIO(raw))
     if reader.is_encrypted or str(len(reader.pages)) != latest.get("pages"):
         raise ValueError("The document page count differs from the filing history.")
     # This explicit post-run action can afford a cold start of the existing OCR reader.
-    due, _ = master.ok_certificate_expiration(raw, detail["name"], deadline=time.monotonic()+20, first_page_only=True)
-    if not due or status == "Expired" and due >= date.today():
-        raise ValueError("The filing does not establish a consistent certificate expiration for this organization.")
+    due, reading = master.ok_certificate_expiration(raw, detail["name"], deadline=time.monotonic()+20, first_page_only=True)
+    if not due:
+        if reading in {"Certificate interpretation allowance exhausted.",
+                       "The certificate's identity and stated expiration could not both be confirmed."}:
+            return incomplete(reading)
+        raise ValueError(f"Oklahoma document {latest['document']}: {reading}")
+    if status == "Expired" and due >= date.today():
+        raise ValueError(f"Oklahoma filing {identifier} is Expired but document {latest['document']} "
+                         f"gives an expiration of {due.isoformat()}. Review the conflicting dates.")
     writer = PdfWriter()
     if not certificate_only:
         writer.add_page(PdfReader(io.BytesIO(state_snapshots.render_pdf(meta,pixels))).pages[0])
