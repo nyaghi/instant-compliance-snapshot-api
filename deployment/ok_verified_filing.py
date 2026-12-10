@@ -106,6 +106,13 @@ _REVIEWED_FILING_IDENTITIES = {
 }
 
 
+def reviewed_registry_name(ein):
+    """Supply a search hint only when all reviewed evidence agrees on one legal name."""
+    names = {name for (_, _, name), evidence in _REVIEWED_FILING_IDENTITIES.items()
+             if evidence[0] and evidence[1] == ein}
+    return next(iter(names)) if len(names) == 1 else ""
+
+
 def reviewed_filing_identity(detail, number, raw):
     key = (detail.get("identifier"), number, str(detail.get("name", "")).strip().casefold())
     evidence = _REVIEWED_FILING_IDENTITIES.get(key)

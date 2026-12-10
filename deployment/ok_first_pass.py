@@ -120,7 +120,11 @@ def start(master, payload, owner):
     office = cached_office(master, ein)
     if office:
         scope["office"] = office
-    return dict(id=ident, terms=terms, token=master.identity_review_pack(scope),
+    registry_name = ok_verified_filing.reviewed_registry_name(ein)
+    if (registry_name and filing_identity_key(registry_name) != filing_identity_key(name)
+            and any(filing_identity_key(alias) == filing_identity_key(registry_name) for alias in names)):
+        scope["registry_name"] = registry_name
+    return dict(id=ident, terms=terms, registry_name=scope.get("registry_name", ""), token=master.identity_review_pack(scope),
                 recovery_token=master.identity_review_pack(dict(scope,kind="ok-verified-filing-v1",identifier="")))
 
 
@@ -183,7 +187,7 @@ def finish(master, scope, outcome, *, store=None):
         for item in rows:
             if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not 1<=len(item["name"].strip())<=500 or not re.fullmatch(r"\d{1,20}", str(item.get("id",""))):
                 raise ValueError("An Oklahoma result row is incomplete.")
-            if filing_identity_key(item["name"]) == filing_identity_key(scope["name"]):
+            if filing_identity_key(item["name"]) == filing_identity_key(scope.get("registry_name") or scope["name"]):
                 matched.append((i,item))
     if outcome.get("phase") == "detail":
         detail = outcome.get("detail")
@@ -207,8 +211,12 @@ def finish(master, scope, outcome, *, store=None):
         # can identify a candidate there. Nearby identities still require review.
         ctx = master.REVIEWED_NAME_CONTEXT.set({scope["ein"]: tuple(scope["alternate_names"])})
         try:
-            if not norm(scope["name"]) or not master.registry_name_is_safe_for_org(detail["name"],scope["name"],scope["ein"]):
+            if not norm(scope["name"]) or (not scope.get("registry_name") and not master.registry_name_is_safe_for_org(detail["name"],scope["name"],scope["ein"])):
                 raise ValueError("The Oklahoma name does not establish this filing identity.")
+            if scope.get("registry_name"):
+                tax_id, _ = ok_verified_filing.filing_tax_id(master, detail, time.monotonic() + 22)
+                if tax_id != scope["ein"]:
+                    raise FilingIdentityReview("The current Oklahoma filing could not confirm the EIN for the reviewed legal name.")
             rivals = [item for receipt in receipts for item in receipt["rows"]
                       if item["id"] != detail["identifier"]
                       and not (item["id"] in former_ids and item.get("legalNameStatus") == "legal former"
@@ -250,6 +258,7 @@ def finish(master, scope, outcome, *, store=None):
         try:
             candidates = sorted((identifier, name) for identifier, name in filings
                                 if filing_name_key(name) in targets or
+                                (scope.get("registry_name") and filing_identity_key(name) == filing_identity_key(scope["registry_name"])) or
                                 master.registry_name_is_safe_for_org(name, scope["name"], scope["ein"]))
             if candidates:
                 review = FilingIdentityReview("Oklahoma returned plausible filings: " +

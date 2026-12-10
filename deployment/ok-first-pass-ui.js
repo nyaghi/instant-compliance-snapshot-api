@@ -217,7 +217,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       return result;
     }
     plan=previous || await api('ok-first-start',{organization_name:name,ein,alternate_names:aliases});
-    const request={id:plan.id,name,terms:plan.terms};
+    const request={id:plan.id,name:plan.registry_name || name,terms:plan.terms};
     const lookupEnds=performance.now()+25000;
     let response=await oklahomaMessage(previous?'resume':'start',request,signal,trace);
     // Earlier connectors pause after a short notice. Observe the same opened
