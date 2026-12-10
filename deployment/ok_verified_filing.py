@@ -7,12 +7,13 @@ import time
 from datetime import datetime, date
 
 from pypdf import PdfReader, PdfWriter
+from pypdf.errors import PdfReadError
 
 from deployment.ok_source import DETAIL_URL
 from deployment import state_snapshots
 
 
-def certificate_document(rows):
+def latest_filings(rows):
     if not isinstance(rows, list) or not 1 <= len(rows) <= 200:
         raise ValueError("The complete filing history is required.")
     dated = []
@@ -27,7 +28,11 @@ def certificate_document(rows):
             raise ValueError("Unexpected future filing date.")
         dated.append((when, row))
     latest = max(when for when, _ in dated)
-    choices = [row for when, row in dated if when == latest]
+    return [row for when, row in dated if when == latest]
+
+
+def certificate_document(rows):
+    choices = latest_filings(rows)
     if len(choices) != 1:
         raise ValueError("The newest filing period contains competing records.")
     # Only an issued, identity-checked certificate can establish the later period.
@@ -182,7 +187,24 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
                     reason_code="OK_EXPIRED_WITH_HISTORICAL_NOTICE", success=True, comments=note, source_note=note,
                     source_url=detail["url"], matched_registry_identifier=identifier, matched_registry_name=detail["name"],
                     raw_status_text=status, evidence_url=ref["url"], evidence_capture="captured")
-    latest = certificate_document(rows)
+    choices = latest_filings(rows)
+    first_pass = scope.get("kind") == "ok-first-pass-v1"
+    def filing_review(reason):
+        if not first_pass:
+            raise ValueError("Oklahoma has competing records. " + reason)
+        entries = "; ".join(f"{row['type']} dated {row['date']} (document {row['document']})" for row in choices)
+        note = f"Oklahoma filing {identifier} matched {detail['name']}. {reason} Latest entries: {entries}."
+        result = dict(state="OK", ein=scope["ein"], organization_name=name, status="Unable to Confirm",
+                      success=False, reason_code="OK_FILING_PERIOD_REVIEW", comments=note, source_note=note,
+                      matched_registry_identifier=identifier, matched_registry_name=detail["name"], source_url=detail["url"])
+        if not certificate_only:
+            ref = state_snapshots.archive(capture, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
+            result.update(evidence_url=ref["url"], evidence_capture="captured")
+        return result
+    if len(choices) > 1 and (len(choices) != 2 or len({r["document"] for r in choices}) != 2 or
+            any(r["type"] not in {"Renewal Registration", "Renewal Registration - EZ"} for r in choices)):
+        return filing_review("Review the latest entries together before relying on a registration certificate.")
+    latest = choices[0] if len(choices) == 2 else certificate_document(rows)
     def incomplete(reason):
         if scope.get("kind") != "ok-first-pass-v1":
             raise ValueError(reason)
@@ -195,12 +217,22 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
         raw = fetch(latest["document"])
     except (TimeoutError, ConnectionError, http.client.IncompleteRead):
         return incomplete("The certificate download was interrupted.")
-    reader = PdfReader(io.BytesIO(raw))
+    try:
+        reader = PdfReader(io.BytesIO(raw))
+    except PdfReadError:
+        if len(choices) == 2:
+            return filing_review(f"Document {latest['document']} could not be read.")
+        raise
     if reader.is_encrypted or str(len(reader.pages)) != latest.get("pages"):
+        if len(choices) == 2:
+            return filing_review(f"Document {latest['document']} could not be verified against the filing history.")
         raise ValueError("The document page count differs from the filing history.")
     # This explicit post-run action can afford a cold start of the existing OCR reader.
-    due, reading = master.ok_certificate_expiration(raw, detail["name"], deadline=time.monotonic()+20, first_page_only=True)
+    deadline = time.monotonic() + 20
+    due, reading = master.ok_certificate_expiration(raw, detail["name"], deadline=deadline, first_page_only=True)
     if not due:
+        if len(choices) == 2 and reading != "Certificate interpretation allowance exhausted.":
+            return filing_review(f"Document {latest['document']} could not confirm the registration: {reading}")
         if reading in {"Certificate interpretation allowance exhausted.",
                        "The certificate's identity and stated expiration could not both be confirmed."}:
             return incomplete(reading)
@@ -208,10 +240,32 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
     if status == "Expired" and due >= date.today():
         raise ValueError(f"Oklahoma filing {identifier} is Expired but document {latest['document']} "
                          f"gives an expiration of {due.isoformat()}. Review the conflicting dates.")
+    second = None
+    if len(choices) == 2:
+        other = choices[1]
+        try:
+            other_raw = fetch(other["document"])
+            second = PdfReader(io.BytesIO(other_raw))
+            if second.is_encrypted or str(len(second.pages)) != other.get("pages"):
+                return filing_review("The second document could not be verified against the filing history.")
+            other_due, other_reading = master.ok_certificate_expiration(
+                other_raw, detail["name"], deadline=deadline, first_page_only=True)
+        except (TimeoutError, ConnectionError, http.client.IncompleteRead):
+            return incomplete(f"The paired certificate {other['document']} download was interrupted.")
+        except (ValueError, PdfReadError):
+            return filing_review("The second document could not be verified.")
+        if not other_due:
+            if other_reading == "Certificate interpretation allowance exhausted.":
+                return incomplete(f"Document {other['document']}: {other_reading}")
+            return filing_review(f"Document {other['document']} could not confirm the same registration: {other_reading}")
+        if other_due != due:
+            return filing_review(f"The certificates give different expirations ({due.isoformat()} and {other_due.isoformat()}).")
     writer = PdfWriter()
     if not certificate_only:
         writer.add_page(PdfReader(io.BytesIO(state_snapshots.render_pdf(meta,pixels))).pages[0])
     writer.add_page(reader.pages[0])
+    if second is not None:
+        writer.add_page(second.pages[0])
     first = io.BytesIO()
     writer.write(first)
     selected = "matched the completed registry search" if scope.get("kind") == "ok-first-pass-v1" else "was selected by the user"
@@ -223,6 +277,9 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
                        else "The registry detail image timed out.")
         capture_note = "Original first page of the Oklahoma registration certificate. " + explanation
         note += " The evidence link opens the state certificate. " + explanation
+    if second is not None:
+        note += f" Both {latest['date']} renewals (documents {latest['document']} and {other['document']}) confirm this expiration."
+        capture_note = "Original first pages of both same-date renewal certificates." + ("" if certificate_only else " Includes the matched registry detail.")
     asset = state_snapshots.asset_for(first.getvalue(), kind="source_pdf", state="OK", ein=scope["ein"],
                                       run_id=scope["id"], source_url=detail["url"], identifier=identifier,
                                       record_name=detail["name"], organization_name=name, public_text=note,

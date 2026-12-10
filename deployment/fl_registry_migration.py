@@ -290,7 +290,13 @@ class MigrationCheck:
                     and self.names and pages.keys() == set(self.names)
                     and all(not cards for cards, _ in pages.values())):
                 result.fl_modern_empty_legacy_error = True
-            if pages:
+            if (getattr(result, "reason_code", "") in {"FL_SOURCE_NOT_RESPONDING", "FL_INCOMPLETE_SEARCH"}
+                    and not getattr(result, "fl_modern_empty_legacy_error", False)
+                    and self.names and pages.keys() == set(self.names) and all(not cards for cards, _ in pages.values())):
+                result.fl_incomplete_legacy_note = ("Florida's new registry returned zero results for "
+                    + "; ".join(self.names) + ". The legacy lookup did not finish. Registration is unconfirmed.")
+                result.source_note = result.fl_incomplete_legacy_note
+            elif pages:
                 result.source_note += " The new Florida portal was checked. The legacy search still needs a usable response."
             return result
 

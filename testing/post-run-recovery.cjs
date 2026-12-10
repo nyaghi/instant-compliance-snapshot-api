@@ -94,7 +94,7 @@ async function checkHandoff(org, cancel = false) {
   const rows = ['OK','CT','OR'].map(state => ({state, ein:org.ein, organization_name:org.name,
     status:state === 'OR' ? 'Site Not Reachable' : 'Unable to Confirm',
     reason_code:state === 'OK' ? 'OK_SEARCH_INCOMPLETE' : '', _request_id:state}));
-  const calls = [], committed = [];
+  const calls = [], committed = [], events = [];
   let release;
   const runner = create({
     lookup:async (row, context, signal) => {
@@ -106,7 +106,7 @@ async function checkHandoff(org, cancel = false) {
       return {...row, status:'Not Registered', success:true, search_history_url:history};
     },
     contains:row=>rows.includes(row), commit:(row,next)=>committed.push(next),
-    observe:()=>{}, display:()=>{}, rowBusy:()=>{},
+    observe:e=>events.push(e), display:()=>{}, rowBusy:()=>{},
     statusLabel:win.CCIdentityReview.statusLabel, historyOnly:win.CCIdentityReview.usesSearchHistoryOnly
   });
   const done = runner.start(rows,{});
@@ -114,9 +114,13 @@ async function checkHandoff(org, cancel = false) {
   const click = runner.retryRow(rows[2],duplicate);
   assert.equal(runner.retryRow(rows[2],duplicate),click);
   assert.deepEqual(calls,['OK']);
-  if (cancel) runner.stop();
+  if (cancel) runner.stop('new run starting');
   release();
   await Promise.all([click,done]);
+  if (cancel) {
+    assert.deepEqual(events.map(e=>[e.state,e.outcome,e.cancel_reason]),[
+      ['OK','cancelled','new run starting'],['OR','cancelled_before_start','new run starting'],['CT','cancelled_before_start','new run starting']]);
+  }
   assert.deepEqual(calls,cancel ? ['OK'] : ['OK','OK','OR','CT']);
   assert.deepEqual(committed.map(r=>r._request_id),cancel ? [] : ['OK','OR','CT']);
   assert.ok(committed.every(r=>r.search_history_url===history));
@@ -197,9 +201,14 @@ async function main() {
   const first=h.runner.start([row],{}); assert.equal(h.runner.start([row],{}),undefined);
   assert.equal(h.runner.isRetrying(row),true);
   assert.equal(h.runner.isRetrying({...row}),false);
-  const stopped=h.runner.stop(); complete({...row,status:'Current',success:true});
+  const stopped=h.runner.stop('new run starting'); complete({...row,status:'Current',success:true});
   await Promise.all([first,stopped]); assert.equal(h.row,row); assert.equal(h.events[0].outcome,'cancelled');
   assert.equal(h.runner.isRetrying(row),false);
+  assert.equal(h.events[0].cancel_reason,'new run starting');
+  const verifiedTie={...row,reason_code:'OK_FILING_PERIOD_REVIEW',evidence_url:pdf};
+  const review=harness(verifiedTie,()=>assert.fail('a verified filing conflict cannot be resolved by searching again'));
+  await review.runner.start([verifiedTie],{});
+  assert.equal(review.calls,0);
   console.log(roster.length+' organizations x '+states.length+' states x 14 controlled cases passed; overlap and cancellation passed');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

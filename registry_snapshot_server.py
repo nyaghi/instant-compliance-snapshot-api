@@ -33843,6 +33843,8 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
         if state == "FL" and getattr(result, "reason_code", "") in {"FL_SOURCE_NOT_RESPONDING", "FL_INCOMPLETE_SEARCH"}:
             if getattr(result, "fl_modern_empty_legacy_error", False):
                 return "Florida's new registry returned no matches for the searches completed. Its legacy registry returned an application error. Retry Florida to finish the check."
+            if getattr(result, "fl_incomplete_legacy_note", ""):
+                return result.fl_incomplete_legacy_note
             if "The new Florida portal was checked." in note:
                 return "Aurora checked Florida's new registry. The legacy registry did not return a usable result before the deadline. Retry Florida to confirm the registration."
         if state == "CT" and getattr(result, "reason_code", "") == "CT_SEARCH_FORM_UNAVAILABLE":

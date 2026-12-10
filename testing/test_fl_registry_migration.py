@@ -86,6 +86,22 @@ class FloridaMigration(unittest.TestCase):
         self.assertEqual(self.merge(self.old("Site Not Reachable"), {name: document(name)})[0].status,
                          "Site Not Reachable")
 
+    def test_complete_modern_empty_with_legacy_timeout(self):
+        from deployment.source_availability import apply
+        roster = os.getenv("CC_OK_TEST_ROSTER")
+        orgs = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [{"name":"Music Will, Inc.","ein":"943396568"}]
+        for org in orgs:
+            name = org["name"]
+            self.org = cc.checker.Organization(name, org["ein"])
+            old = self.old("Site Not Reachable")
+            old.reason_code = "FL_SOURCE_NOT_RESPONDING"
+            for pages in ({}, {name:document(name)}):
+                result, _ = self.merge(old,pages,legacy_complete=False)
+                row = apply({"state":"FL","success":False,"status":result.status,"reason_code":old.reason_code,
+                             "source_note":result.source_note})
+                self.assertEqual(row["status"],"Site Not Reachable")
+                self.assertEqual("zero results for " + name in row["comments"],bool(pages))
+
     def test_empty_modern_result_on_legacy_application_error(self):
         from deployment.source_availability import apply
 

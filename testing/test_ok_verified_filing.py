@@ -17,11 +17,11 @@ from deployment.state_snapshots import SQLiteStore, saved_pdf
 from deployment.staging_workflows import public_result
 
 
-def certificate(name):
+def certificate(name, expiry='February 14, 2024'):
     buffer = io.BytesIO()
     doc = canvas.Canvas(buffer)
     for i, line in enumerate(["CERTIFICATE OF REGISTRATION", "Registration of", name,
-                              "has been filed", "will expire on February 14, 2024"]):
+                              "has been filed", f"will expire on {expiry}"]):
         doc.drawString(12, 750 - 18*i, line)
     doc.save()
     return buffer.getvalue()
@@ -142,8 +142,34 @@ class VerifiedFiling(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "document 123"):
                 ok.recover(master, scope, detail, fetch=self.fail, store=store)
             detail["rows"] = [old, dict(renewal, date=old["date"])]
-            with self.assertRaisesRegex(ValueError, "competing"):
-                ok.recover(master, scope, detail, fetch=self.fail, store=store)
+            review = ok.recover(master, scope, detail, fetch=self.fail, store=store)
+            self.assertEqual(review["reason_code"], "OK_FILING_PERIOD_REVIEW")
+            self.assertIn("Historical amendment", review["comments"])
+            self.assertEqual(review["source_url"], detail["url"])
+
+    def test_paired_renewal_certificates_across_roster(self):
+        roster = os.getenv("CC_OK_TEST_ROSTER")
+        orgs = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [{"name":"Music Will, Inc.","ein":"943396568"}]
+        with tempfile.TemporaryDirectory() as folder:
+            store = SQLiteStore(str(Path(folder) / "test.sqlite"))
+            for org in orgs:
+                scope, detail = case(org["name"], org["ein"])
+                scope["kind"] = "ok-first-pass-v1"
+                first = detail["rows"][0]
+                detail["rows"].append(dict(first, document="123"))
+                raw = certificate(org["name"])
+                result = ok.recover(master, scope, detail, fetch=lambda _:raw, store=store)
+                self.assertEqual(result["status"], "Delinquent")
+                self.assertIn("123", result["comments"])
+                _, evidence = saved_pdf(Path(result["evidence_url"]).stem, store)
+                self.assertEqual(len(ok.PdfReader(io.BytesIO(evidence)).pages), 3)
+                result = ok.recover(master, scope, detail, fetch=lambda n:raw if n==first["document"] else certificate("Different Entity"), store=store)
+                self.assertEqual(result["reason_code"], "OK_FILING_PERIOD_REVIEW")
+                self.assertTrue(result["evidence_url"])
+                self.assertEqual(result["source_url"], detail["url"])
+                result = ok.recover(master, scope, detail, fetch=lambda n:raw if n==first["document"] else certificate(org["name"],"April 15, 2025"), store=store)
+                self.assertEqual(result["reason_code"], "OK_FILING_PERIOD_REVIEW")
+                self.assertIn("different expirations",result["comments"])
 
     def test_conflicts_never_start_document_retrieval(self):
         scope, detail = case("Northeast Hospital Corporation","04-2121317")

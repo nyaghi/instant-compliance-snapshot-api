@@ -740,11 +740,11 @@ def final_four_asset(name, text):
         replace('      return foregroundResultAction(original, () => retryStateResultOwned(original));', '''      if (postRunRecovery.isRetrying(original)) return;
       return postRunRecovery.retryRow(original, () => withStateConnector(original, () => retryStateResultOwned(original)));''')
         replace('    async function foregroundResultAction(original, action) {','''    async function foregroundResultAction(original, action) {
-      await postRunRecovery.stop();
+      await postRunRecovery.stop("record review requested");
       return withStateConnector(original, action);
     }
     async function withStateConnector(original, action) {''')
-        replace('        connectorPreflightPending = true;', '        connectorPreflightPending = true;\n        await postRunRecovery.stop();')
+        replace('        connectorPreflightPending = true;', '        connectorPreflightPending = true;\n        await postRunRecovery.stop("new run starting");')
         replace('      const completedCheckId = crypto.randomUUID();', '      let postRunRows;\n      const completedCheckId = crypto.randomUUID();')
         replace('        renderResults(results);', '''        renderResults(results);
         if (internalUnlocked && results.length === states.length && new Set(results.map(r => r.state)).size === states.length

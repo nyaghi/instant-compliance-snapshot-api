@@ -10,7 +10,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   }
   function protectedRow(row) {
     return !!(row.identity_review?.candidates?.length || row.identity_review_decision || row.confirmation_required ||
-      (row.state === 'OK' && row.reason_code === 'OK_FILING_IDENTITY_REVIEW') ||
+      (row.state === 'OK' && ['OK_FILING_IDENTITY_REVIEW','OK_FILING_PERIOD_REVIEW'].includes(row.reason_code)) ||
       (row.state === 'MA' && [row.reason_code, row.status_reason].includes('MA_SELECTED_ACCOUNT_MISSING_EIN')) ||
       (row.state === 'MS' && row.reason_code === 'MS_SEARCH_COOLDOWN') ||
       row.identity_review_evidence_final || /maintenance/i.test(row.reason_code || '') ||
@@ -106,20 +106,22 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           queue.push({row, retryAt:performance.now() + 10000});
           audit.second_retry_queued = true;
         } else if (kind === 'status' && row.state === 'OK' && next?.state === row.state &&
-                   ['OK_FILING_IDENTITY_REVIEW','OK_CERTIFICATE_READ_INCOMPLETE'].includes(next.reason_code) && next.comments &&
+                   ['OK_FILING_IDENTITY_REVIEW','OK_FILING_PERIOD_REVIEW','OK_CERTIFICATE_READ_INCOMPLETE'].includes(next.reason_code) && next.comments &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
                    !job.signal.aborted && contains(row)) {
           // Preserve the original evidence. The completed retry identified
           // specific filings, which is a more useful handoff than a timeout.
           commit(row, {...row, reason_code:next.reason_code, status_reason:next.reason_code,
             comments:next.comments, source_note:next.comments, raw_status_text:next.comments,
-            ...(next.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE' && next.source_url ?
+            ...(next.reason_code==='OK_FILING_PERIOD_REVIEW' && snapshot(next) ? {evidence_url:next.evidence_url,evidence_capture:next.evidence_capture} : {}),
+            ...(['OK_CERTIFICATE_READ_INCOMPLETE','OK_FILING_PERIOD_REVIEW'].includes(next.reason_code) && next.source_url ?
               {source_url:next.source_url,matched_registry_identifier:next.matched_registry_identifier,
                matched_registry_name:next.matched_registry_name} : {})});
         }
       } catch (error) {
         audit.error = error?.name || 'Error';
       } finally {
+        if (job.signal.aborted) audit.cancel_reason = job.stopReason;
         job.current = undefined;
         job.row = undefined;
         rowBusy(row, false);
@@ -156,11 +158,16 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       active = job;
       job.done = run(context, job).finally(() => {
         job.current?.finish?.();
-        for (const entry of job.queue) entry.finish?.();
+        for (const entry of job.queue) {
+          const kind = plan(entry.row);
+          if (kind && job.signal.aborted)
+            observe({state:entry.row.state, kind, outcome:'cancelled_before_start', attempts:[], cancel_reason:job.stopReason});
+          entry.finish?.();
+        }
         if (active === job) { active = undefined; display(''); }
       });
       return job.done;
     },
-    stop() { if (active) { active.controller.abort(); return active.done; } }
+    stop(reason = "stopped") { if (active) { active.stopReason = reason; active.controller.abort(); return active.done; } }
   };
 }

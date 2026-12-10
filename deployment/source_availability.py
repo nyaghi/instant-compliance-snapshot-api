@@ -140,6 +140,11 @@ def apply(data):
                             "The legacy registry returned an application error. Retry Florida to finish the check.")
         return data
     if (data.get('state') == 'FL' and data.get('reason_code') in {'FL_SOURCE_NOT_RESPONDING', 'FL_INCOMPLETE_SEARCH'}
+            and (data.get('source_note') or '').startswith("Florida's new registry returned zero results for ")
+            and data['source_note'].endswith("The legacy lookup did not finish. Registration is unconfirmed.")):
+        data['comments'] = data['source_note']
+        return data
+    if (data.get('state') == 'FL' and data.get('reason_code') in {'FL_SOURCE_NOT_RESPONDING', 'FL_INCOMPLETE_SEARCH'}
             and 'The new Florida portal was checked.' in (data.get('source_note') or '')):
         data['comments'] = "Aurora checked Florida's new registry. The legacy registry did not return a usable result before the deadline. Retry Florida to confirm the registration."
         return data
