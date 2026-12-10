@@ -27469,6 +27469,7 @@ def wi_verify_candidate_identity(candidate: dict, targets: list[str], original: 
             and re.fullmatch(r"\d+-800", number[1])
             and re.search(r"Credential Type:\s*CHARITABLE ORGANIZATION", detail, re.I)):
         return dict(candidate, primary_registry_name=primary[1], identity_conflict=False,
+                    verified_filing_alias=(number[1], complete_name_identity_key(original)),
                     address_evidence={"decision": "corroborated", "basis": "The Wisconsin credential lists the legal name and DBA shown together on the IRS return for the requested EIN."})
     if not wi_live_candidate_name_is_safe(primary[1], targets, original, ein):
         if normalized_match_name(candidate.get("registry_name", "")) == normalized_match_name(original):
@@ -27567,6 +27568,9 @@ def wi_related_chapter_license_ids(names_by_license, target_names, original_name
 
 def wi_confirm_same_credential_alias(candidate: dict, original_name: str, reader: bool = False) -> dict:
     """Resolve a conflicting alias only against the primary name of the same credential."""
+    if (candidate.get("verified_filing_alias") == (candidate["license_number"], complete_name_identity_key(original_name))
+            and candidate.get("primary_registry_name") and candidate.get("identity_conflict") is False):
+        return candidate
     href = candidate.get("detail_href", "")
     text = wi_reader_text(urljoin(WI_SEARCH_URL, href)) if reader else wi_http_detail_text(href)
     compact = re.sub(r"\s+", " ", text or "").strip()

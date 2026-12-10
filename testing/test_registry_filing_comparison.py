@@ -75,6 +75,18 @@ class DecemberRegistryRecovery(unittest.TestCase):
             with patch.object(m,"wi_live_candidate_name_is_safe",return_value=False):
                 selected=m.wi_verify_candidate_identity(wi,[legal],name,ein,detail)
             self.assertEqual(not selected["identity_conflict"],expected)
+    def test_second_wisconsin_check_keeps_only_proven_same_credential_alias(self):
+        cases=json.loads(Path(os.environ['CC_OK_TEST_ROSTER']).read_bytes()) if os.getenv('CC_OK_TEST_ROSTER') else [dict(name='Example')]
+        for case in cases:
+            name=case["name"]
+            candidate={"license_number":"27756-800","primary_registry_name":"Example Foundation","identity_conflict":False,
+                       "verified_filing_alias":("27756-800",m.complete_name_identity_key(name))}
+            with patch.object(m,"wi_http_detail_text",return_value="") as fetch:
+                self.assertIs(m.wi_confirm_same_credential_alias(candidate,name),candidate)
+                fetch.assert_not_called()
+                self.assertTrue(m.wi_confirm_same_credential_alias(dict(candidate,license_number="23039-800"),name)["identity_conflict"])
+                self.assertTrue(m.wi_confirm_same_credential_alias(dict(candidate),name+" Chapter")["identity_conflict"])
+
     def test_wisconsin_only_visible_credential_fields_reach_parser(self):
         import io
         cases=json.loads(Path(os.environ['CC_OK_TEST_ROSTER']).read_bytes()) if os.getenv('CC_OK_TEST_ROSTER') else [dict(name='Example',ein='00-0000001')]
