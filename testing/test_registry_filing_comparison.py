@@ -49,6 +49,14 @@ class DecemberRegistryRecovery(unittest.TestCase):
                 with patch.object(ok.ok_verified_filing,'recover',return_value={'success':True}) as recover:
                     self.assertTrue(ok.finish(m,scope,dict(packet,candidate_details=[older,newer]))['success'])
                     self.assertEqual(recover.call_args.args[2]['identifier'],newer['identifier'])
+                canceled=dict(older,ein="",rows=[dict(older["rows"][0],type="Notice of Cancellation")])
+                with patch.object(ok.ok_verified_filing,"recover",return_value={"success":True}) as recover:
+                    self.assertTrue(ok.finish(m,scope,dict(packet,candidate_details=[canceled,newer]))["success"])
+                    self.assertEqual(recover.call_args.args[2]["identifier"],newer["identifier"])
+                for rival,active in [(canceled,dict(newer,ein="99-9999999")),
+                                     (dict(canceled,rows=[dict(canceled["rows"][0],date="January 02, 2024")]),newer)]:
+                    with self.assertRaises(ok.FilingIdentityReview):
+                        ok.finish(m,scope,dict(packet,candidate_details=[rival,active]))
                 for pair in [[dict(older,status='Active'),newer],[detail(rows[0],'Expired',2023),newer],
                              [dict(older,ein='99-9999999'),dict(newer,ein='99-9999999')]]:
                     with self.assertRaises(ok.FilingIdentityReview):ok.finish(m,scope,dict(packet,candidate_details=pair))

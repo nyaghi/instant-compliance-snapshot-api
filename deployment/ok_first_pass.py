@@ -264,12 +264,23 @@ def finish(master, scope, outcome, *, store=None):
                 if not isinstance(details, list) or len(details) != len(candidates):
                     raise review
                 positives = []
+                canceled = []
                 identity_deadline = time.monotonic() + 22
                 for (identifier, name), detail in zip(candidates, details):
                     if (not isinstance(detail, dict) or detail.get("identifier") != identifier or
                             detail.get("url") != ok_verified_filing.DETAIL_URL + identifier or
                             filing_name_key(str(detail.get("name", ""))) != filing_name_key(name)):
                         raise review
+                    # A dated cancellation establishes the end of this filing only.
+                    # A different filing still needs its own verified EIN and later certificate.
+                    try:
+                        last = ok_verified_filing.latest_filings(detail.get("rows"))
+                    except (ValueError, TypeError, KeyError):
+                        last = []
+                    if (len(last) == 1 and last[0]["type"] == "Notice of Cancellation"
+                            and detail.get("status") in {"Expired", "Cancelled", "Canceled"}):
+                        canceled.append((name, last[0]))
+                        continue
                     try:
                         tax_id, source = ok_verified_filing.filing_tax_id(master, detail, identity_deadline)
                     except (ValueError, OSError, TimeoutError) as exc:
@@ -297,6 +308,19 @@ def finish(master, scope, outcome, *, store=None):
                     if not later:
                         raise review
                     positives = active
+                if canceled:
+                    if len(positives) != 1 or positives[0].get("status") not in {"Active", "In Existence"}:
+                        raise review
+                    try:
+                        issued = ok_verified_filing.certificate_document(positives[0].get("rows"))
+                        issued_on = datetime.strptime(issued["date"], "%B %d, %Y")
+                        later = all(filing_identity_key(n) == filing_identity_key(positives[0]["name"])
+                                    and issued_on > datetime.strptime(row["date"], "%B %d, %Y")
+                                    for n, row in canceled)
+                    except (TypeError, KeyError, ValueError) as exc:
+                        raise review from exc
+                    if not later:
+                        raise review
                 if positives:
                     detail = positives[0]
                     return ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
