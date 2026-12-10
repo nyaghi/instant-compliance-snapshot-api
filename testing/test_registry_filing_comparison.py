@@ -37,6 +37,14 @@ class DecemberRegistryRecovery(unittest.TestCase):
                         self.assertEqual(fetch.call_args_list[0].args[2], fetch.call_args_list[1].args[2])
                     with patch.object(alias_ownership, "records", side_effect=[TimeoutError("TLS handshake"), [dict(co, fein="99-9999999")]]):
                         self.assertFalse(m.sc_foundation_office_identity(org, legal, html, time.monotonic()+12))
+                    for last, expected in (([co], True), ([dict(co, fein="99-9999999")], False), ([], False)):
+                        with patch.object(alias_ownership, "records", side_effect=[TimeoutError(), last]) as fetch:
+                            self.assertEqual(bool(m.foundation_office_identity(org,row,time.monotonic()+12)), expected)
+                            self.assertEqual([call.kwargs["request_timeout"] for call in fetch.call_args_list], [5,4])
+                            self.assertEqual(fetch.call_args_list[0].args[2], fetch.call_args_list[1].args[2])
+                    with patch.object(alias_ownership, "records", side_effect=TimeoutError()) as fetch:
+                        self.assertFalse(m.foundation_office_identity(org,row,time.monotonic()+0.5))
+                        self.assertEqual(fetch.call_count,1)
                 finally:m.REVIEWED_NAME_CONTEXT.reset(token)
                 denied=dict(state='MS',status='Site Not Reachable',organization_name=name,ein=ein,success=False,
                            reason_code='MS_SEARCH_ACCESS_DENIED',status_reason='NY_CONNECTOR_MS_SEARCH_DENIED')

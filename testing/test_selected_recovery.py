@@ -23,6 +23,17 @@ def replay_case(org, panel):
     assert not ca_registration_without_expiration(shown,name+' Foundation',number,revoked=True)
     assert ca_registration_without_expiration(shown.replace('Revoked','Registered'),name,number)
 
+    compact = shown.replace('Revoked', 'Registered').replace('Reporting Status', '')
+    import re
+    from datetime import datetime
+    initial = re.search(r'Initial Registration Date\s+(\d{2}/\d{2}/\d{4})', compact)[1]
+    identity = ('5302069', 'Registered', datetime.strptime(initial, '%m/%d/%Y').date().isoformat())
+    assert ca_registration_without_expiration(compact, name, number, identity=identity)
+    for different in (None, ('5302068', *identity[1:]), (identity[0], 'Pending', identity[2]),
+                      (*identity[:2], None), (*identity[:2], '1900-01-01')):
+        assert not ca_registration_without_expiration(compact, name, number, identity=different)
+    assert not ca_registration_without_expiration(compact, name, number+'0', identity=identity)
+
     state=org["states"]["FL"]
     incomplete=dict(state='FL',status='Site Not Reachable',reason_code='FL_INCOMPLETE_SEARCH',success=False,
         source_note='The new Florida portal was checked. The legacy search still needs a usable response.',

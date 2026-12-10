@@ -463,6 +463,9 @@ def remember_ca_selected(run,result):
      or norm(related.get('name'))!=norm(name+' - '+entity_id)
      or str(record.get('registrationType') or '')!='Charitable Organization'):return
  run.remember_detail(number,name,'https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/'+identifier)
+ hint=run.source_detail_hints.get(number)
+ if hint:
+  hint['ca_registration_identity']=(entity_id,record.get('registrationStatus'),record.get('initialRegistrationDate'))
  from deployment.ca_accepted_renewal import preserves
  if preserves(result):
   run.source_detail_hints[number]['accepted_renewal']=result._cc_ca_accepted_renewal
@@ -472,7 +475,7 @@ def ca_registration_core(text):
  parts=re.findall(r'\bEntity Related\b[\s\S]*?\bCHARITABLE ORGANIZATION DETAILS\b',text)
  return parts[0] if len(parts)==1 else None
 
-def ca_registration_without_expiration(text, name, number, *, revoked=False):
+def ca_registration_without_expiration(text, name, number, *, revoked=False, identity=None):
  """Recognize the dated registry's alternate public layout on the selected record."""
  core=ca_registration_core(text)
  if not core or 'Current Expiration Date' in core:
@@ -483,12 +486,23 @@ def ca_registration_without_expiration(text, name, number, *, revoked=False):
   i=lines.index(label)+1
   return lines[i] if i<len(lines) else ''
  entity=value('Entity Related')
+ if 'Reporting Status' not in lines:
+  # The compact panel omits both labels. Bind the visible values to the
+  # registration already selected in this lookup before capturing its pixels.
+  if revoked or not identity:return False
+  entity_id,status,initial=identity
+  from datetime import date
+  try:shown_date=date.fromisoformat(initial).strftime('%m/%d/%Y')
+  except (TypeError,ValueError):return False
+  if (status!='Registered' or not re.fullmatch(r'\d+',entity_id)
+      or not re.fullmatch(re.escape(name)+r'\s+-\s+'+entity_id,entity,re.I)
+      or value('Initial Registration Date')!=shown_date):return False
  return (bool(re.fullmatch(re.escape(name)+r'\s+-\s+\d+',entity,re.I))
          and value('Registration Number')==number
          and value('Registration Type')=='Charitable Organization'
          and value('Registration Status')==('Revoked' if revoked else 'Registered')
          and re.fullmatch(r'\d{2}/\d{2}/\d{4}',value('Initial Registration Date')) is not None
-         and 'Reporting Status' in lines and 'Current Registration Year' in lines
+         and 'Current Registration Year' in lines
          and 'Compliance Status' in lines)
 
 def observe_selected_readiness(page, fact, expected_url, expected_name, expected_id, stop):
@@ -744,7 +758,7 @@ def capture_selected_ca_source(master,result,run,deadline):
      if label=='Current Expiration Date' and not proof and not page.get_by_text(label,exact=True).count():
       rendered=page.inner_text('body',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
       if ca_registration_without_expiration(rendered,result['matched_registry_name'],identifier,
-                                            revoked=result.get('status')=='Revoked' and result.get('reason_code')=='STATUS_RAW_REVOKED'):
+                                            identity=hint.get('ca_registration_identity'), revoked=result.get('status')=='Revoked' and result.get('reason_code')=='STATUS_RAW_REVOKED'):
        fact['expiration_field_omitted']=True
        continue
      fact['waiting_for_label']=label
@@ -800,7 +814,7 @@ def capture_selected_ca_source(master,result,run,deadline):
     text=workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:271:9:inner_text',page.inner_text,locals(), 'body',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     core=source_core(text)
     if fact.get('expiration_field_omitted') and not ca_registration_without_expiration(
-        text,result['matched_registry_name'],identifier,revoked=result.get('status')=='Revoked' and result.get('reason_code')=='STATUS_RAW_REVOKED'):
+        text,result['matched_registry_name'],identifier,identity=hint.get('ca_registration_identity'),revoked=result.get('status')=='Revoked' and result.get('reason_code')=='STATUS_RAW_REVOKED'):
      fact['outcome']='selected_registration_changed';return
     # Validate source labels and selected values, not merely a sidebar/list hit.
     if (not core or not proof and not re.search(r'Registration Number\s+'+re.escape(identifier)+r'(?!\d)',core)
