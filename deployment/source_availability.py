@@ -59,6 +59,12 @@ def classify(data):
     codes = [str(data.get(k) or '') for k in ('status_reason', 'reason_code', 'runner_reason_code')]
     if any(_NOT_SOURCE.search(code) for code in codes):
         return None
+    if (data.get("state") == "ND" and data.get("reason_code") == "ND_FIRSTSTOP_SEARCH_UNAVAILABLE"
+            and data.get("status_reason") == "NY_CONNECTOR_ND_SEARCH_UNAVAILABLE"):
+        return {"kind": "source_error", "signal": "ND_FIRSTSTOP_SEARCH_UNAVAILABLE", "terminal": False}
+    if (data.get("state") == "ND" and data.get("reason_code") == "ND_FIRSTSTOP_FORM_UNAVAILABLE"
+            and data.get("status_reason") == "NY_CONNECTOR_ND_FORM_UNAVAILABLE"):
+        return {"kind": "deadline_exhausted", "signal": "ND_FIRSTSTOP_FORM_UNAVAILABLE", "terminal": False}
     for code in codes:
         if code == 'AR_SOURCE_ACCESS_BLOCKED' and data.get('state') == 'AR':
             return {'kind': 'source_error', 'signal': code, 'terminal': True}
@@ -121,6 +127,9 @@ def apply(data):
         'source_error': 'The registry returned an error or its search could not be opened.',
         'transport_error': 'The registry connection failed or did not respond in time.',
     }[fact['kind']]
+    if fact['signal'] in {'ND_FIRSTSTOP_FORM_UNAVAILABLE', 'ND_FIRSTSTOP_SEARCH_UNAVAILABLE'}:
+        data['comments'] = data['source_note']
+        return data
     if (data.get('state') == 'FL' and data.get('fl_retry_after_application_error') is True
             and data.get('reason_code') == 'FL_INCOMPLETE_SEARCH'):
         data['comments'] = data['source_note']

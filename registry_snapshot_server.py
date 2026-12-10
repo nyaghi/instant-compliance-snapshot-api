@@ -10435,6 +10435,18 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
             f"Mississippi returned a matching search row, but its filing detail{filing} did not open. "
             "Retry Mississippi or open that filing in the state registry to verify its status."
         )
+    elif (state == "ND" and reason in {"NY_CONNECTOR_ND_FORM_UNAVAILABLE", "NY_CONNECTOR_ND_SEARCH_UNAVAILABLE"} and not record.get("completed")
+          and ((record.get("pending") or {}).get("query") or {}).get("operation") == "search"):
+        result.success = False
+        result.status = "Site Not Reachable"
+        if reason == "NY_CONNECTOR_ND_SEARCH_UNAVAILABLE":
+            result.reason_code = "ND_FIRSTSTOP_SEARCH_UNAVAILABLE"
+            result.source_note = "North Dakota's FirstStop service returned an access or server error for the submitted search. No search result was returned."
+        else:
+            result.reason_code = "ND_FIRSTSTOP_FORM_UNAVAILABLE"
+            result.source_note = "North Dakota's FirstStop page did not make its search form available within the time limit. No search result was returned."
+    elif state == "ND" and reason == "NY_CONNECTOR_TAB_READY_TIMEOUT":
+        result.source_note = "The browser connector timed out before it could confirm the North Dakota search page was ready. Registry availability could not be established."
     elif nv_startup_failure:
         result.status = "Site Not Reachable"
         result.success = False

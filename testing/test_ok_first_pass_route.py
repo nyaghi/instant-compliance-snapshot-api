@@ -164,6 +164,17 @@ class FirstPassRoute(unittest.TestCase):
                     self.assertEqual(result["status"],"Not Registered")
                     doc = search_history.loaded(result["search_history_url"].split("/")[2],store)[1]
                     self.assertEqual([r["returned_rows"] for r in doc["queries"]],[1,1,1])
+                    for size in (1, 2):
+                        shorter = dict(scope, terms=terms[:size])
+                        completed = dict(packet, receipts=rows[:size])
+                        result = ok_first_pass.finish(master, shorter, completed, store=store)
+                        self.assertEqual(result["reason_code"], "OK_NO_MATCH_ON_PLANNED_FIRST_PAGES")
+                        doc = search_history.loaded(result["search_history_url"].split("/")[2], store)[1]
+                        self.assertEqual(len(doc["queries"]), size)
+                        plausible = dict(rows[0], rows=[dict(id="1234", name=name)])
+                        candidate_packet = dict(completed, receipts=[plausible, *rows[1:size]], inspect_candidates=True)
+                        self.assertEqual(ok_first_pass.finish(master, shorter, candidate_packet)["filings"],
+                                         [dict(id="1234", name=name)])
                     for invalid in [dict(packet,phase="source-unavailable"),dict(packet,receipts=rows[:2]),
                                     dict(packet,receipts=[*rows[:2],dict(rows[2],assisted=True)])]:
                         with self.assertRaises(ValueError):

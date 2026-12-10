@@ -1,4 +1,9 @@
+import json
+import os
+import time
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 from deployment.nd_browser import clean, SOURCE
 from testing.nd_replay_helpers import cc
 
@@ -27,6 +32,28 @@ def exercise(name, ein, found):
 
 
 class FirstStopConnector(unittest.TestCase):
+    def test_firststop_availability_requires_an_observed_initial_search_page(self):
+        path = os.getenv("CC_ND_TEST_ROSTER")
+        roster = json.loads(Path(path).read_text("utf-8-sig")) if path else [{"name":"National FFA Foundation", "ein":"546044662"}]
+        for org in roster:
+            query = dict(state="ND", operation="search", name=org["name"])
+            record = dict(state="ND", organization_name=org["name"], ein=org["ein"], issued=time.time(),
+                          completed=[], pending=dict(query=query), alternate_names=[])
+            for code, operation, expected in [
+                ("NY_CONNECTOR_ND_FORM_UNAVAILABLE", "search", "Site Not Reachable"),
+                ("NY_CONNECTOR_ND_FORM_UNAVAILABLE", "detail", "Unable to Confirm"),
+                ("NY_CONNECTOR_ND_SEARCH_UNAVAILABLE", "search", "Site Not Reachable"),
+                ("NY_CONNECTOR_TAB_READY_TIMEOUT", "search", "Unable to Confirm"),
+                ("NY_CONNECTOR_UNAVAILABLE", "search", "Unable to Confirm"),
+            ]:
+                query["operation"] = operation
+                with self.subTest(ein=org["ein"], code=code, operation=operation), patch.object(cc, "trial_identity", return_value=True):
+                    row = cc.final_four_connector_failure(record, code)
+                    self.assertEqual(row["status"], expected)
+                    self.assertEqual(bool(row.get("source_availability")), expected == "Site Not Reachable")
+                    if expected == "Site Not Reachable":
+                        self.assertIn("FirstStop", row["comments"])
+
     def test_long_names_preserve_identity_and_report_the_entered_terms(self):
         name='American Institutes for Research in the Behavioral Sciences'
         for positive in (True,False):

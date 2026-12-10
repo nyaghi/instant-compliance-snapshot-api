@@ -1350,7 +1350,7 @@ async function firststopSearch(job, query) {
     job.tab===target.tabId && job.pending===command && Date.now()<job.activeExpiresAt;
   const endpoint=registryOrigin('ND')+'/api/Records/charitablesearch';
   const form=registryStart('ND');
-  let requestId=null, completed=false, ambiguous=false, attached=false;
+  let requestId=null, completed=false, unavailable=false, ambiguous=false, attached=false;
   let phase='attach';
   const observe=(source,event,p)=>{
     if(source.tabId!==target.tabId || source.sessionId || !isCurrent())return;
@@ -1364,6 +1364,8 @@ async function firststopSearch(job, query) {
     }else if(requestId!==null && p.requestId===requestId && event==='Network.responseReceived'){
       completed=p.response?.url===endpoint && p.response.status===200 &&
         /json/i.test(p.response.mimeType||'');
+      unavailable=p.response?.url===endpoint && ([403,408,429].includes(p.response.status) ||
+        (p.response.status>=500 && p.response.status<600));
     }
   };
   try {
@@ -1380,6 +1382,11 @@ async function firststopSearch(job, query) {
       throw Error('NY_CONNECTOR_ND_SOURCE_INCOMPLETE');
     phase='completed result';
     return {...reply,evidence:{...reply.evidence,contains:true,active_only:false}};
+  }catch(error){
+    if(unavailable && !ambiguous && !job.closed && isActive(job) && owned.has(target.tabId) &&
+        job.tab===target.tabId && job.pending===command)
+      throw Error('NY_CONNECTOR_ND_SEARCH_UNAVAILABLE');
+    throw error;
   }finally{
     chrome.debugger.onEvent.removeListener(observe);
     if(attached)await chrome.debugger.detach(target).catch(()=>{});
@@ -1392,7 +1399,19 @@ async function performRegistryQueryInner(job, query) {
   if (query.state === 'ND') {
     if (job.tab === null) {
       if (query.operation !== 'search') throw Error('NY_CONNECTOR_ND_SOURCE_INCOMPLETE');
-      await registryNavigate(job,registryStart('ND'),12000);
+      const form=registryStart('ND');
+      try {
+        await registryNavigate(job,form,12000);
+      } catch(error) {
+        if(error.message==='NY_CONNECTOR_TAB_READY_TIMEOUT' && !job.closed && owned.has(job.tab)) {
+          const tab=await chrome.tabs.get(job.tab).catch(()=>null);
+          if(tab && !job.closed && owned.has(tab.id) && tab.id===job.tab && tab.url===form &&
+              (!tab.pendingUrl || tab.pendingUrl===form) &&
+              (tab.status==='loading' || /^(?:Security Check|Connection timed out|Just a moment[.\u2026 ]*)$/i.test(tab.title||'')))
+            throw Error('NY_CONNECTOR_ND_FORM_UNAVAILABLE');
+        }
+        throw error;
+      }
     }
     if(query.operation==='search')return firststopSearch(job,query);
     return registryMessage(job,{action:'registry-nd',query,

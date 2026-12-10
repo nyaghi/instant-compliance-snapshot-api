@@ -237,8 +237,8 @@ def finish(master, scope, outcome, *, store=None):
     filings = {(item["id"], item["name"]) for receipt in receipts for item in receipt["rows"]}
     rejected = []
     if filings:
-        if scope.get("first_page_limit") != 3 or len(receipts) != 3:
-            raise ValueError("Oklahoma returned candidates without three completed first-page searches.")
+        if scope.get("first_page_limit") != 3 or len(receipts) > 3:
+            raise ValueError("Oklahoma returned candidates outside the signed first-page search plan.")
         targets = {filing_name_key(name) for name in [scope["name"], *scope["alternate_names"]]}
         ctx = master.REVIEWED_NAME_CONTEXT.set({scope["ein"]: tuple(scope["alternate_names"])})
         try:
@@ -287,8 +287,9 @@ def finish(master, scope, outcome, *, store=None):
                 success=True, reason_code="OK_COMPLETED_EMPTY_SEARCHES", source_url=SEARCH_URL,
                 comments="Oklahoma returned no records for each completed search. The search history lists the terms used.")
     if filings:
-        result["reason_code"] = "OK_NO_MATCH_ON_THREE_FIRST_PAGES"
-        result["comments"] = "No matching Oklahoma filing appeared on the first page for these three searches: " + " / ".join(scope["terms"]) + "."
+        result["reason_code"] = ("OK_NO_MATCH_ON_THREE_FIRST_PAGES" if len(receipts) == 3
+                                 else "OK_NO_MATCH_ON_PLANNED_FIRST_PAGES")
+        result["comments"] = "No matching Oklahoma filing appeared on the first page of any planned search: " + " / ".join(scope["terms"]) + "."
     if rejected:
         result["comments"] += " The following filings showed a different EIN: " + "; ".join(rejected) + "."
     record=dict(state="OK",purpose="registration",organization_name=scope["name"],ein=scope["ein"],issued=scope["issued"],
