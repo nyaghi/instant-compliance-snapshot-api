@@ -286,6 +286,11 @@ class FloridaMigration(unittest.TestCase):
                     self.assertFalse(exact_office_card(cc, filtered, name, ("Dallas", "CA")))
                     with patch.dict(card["business_evidence"], {"name": "Unrelated organization"}):
                         self.assertFalse(exact_office_card(cc, filtered, name, ("Covina", "CA")))
+                with patch.dict(cc.PUBLIC_PROFILE_CACHE, {ein: {}}), patch.object(cc, "identity_fetch",
+                        return_value=json.dumps({"organization": profile}).encode()) as office_fetch:
+                    self.assertEqual(broad_lookup_office(cc, run, name, broad, time.monotonic()+4), ("Covina","CA"))
+                    self.assertIsNone(broad_lookup_office(cc, run, name, broad, time.monotonic()+4))
+                    self.assertEqual(office_fetch.call_count, 1)
                 for rows in ([], [card, card]):
                     with patch.object(cc, "fl_business_candidate_rows", return_value=rows):
                         self.assertFalse(exact_office_card(cc, filtered, name, ("Covina", "CA")))

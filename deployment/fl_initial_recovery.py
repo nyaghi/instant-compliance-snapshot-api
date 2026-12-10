@@ -1,5 +1,7 @@
 """Only pre-response transport failures qualify for FL initial-GET recovery."""
 from html import unescape
+import json
+import time
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -52,7 +54,7 @@ def echoed_field(source, field, value):
     return bool(echoed and unescape(echoed[1]).strip().casefold() == value.strip().casefold())
 
 
-def broad_lookup_office(master, run, query, source):
+def broad_lookup_office(master, run, query, source, deadline=None):
     if (not run or not getattr(run, "semantic_history_scope", False)
             or not re.search(r"</html>\s*$", source, re.I)
             or not echoed_field(source, "cpMainContent_BusinessNameTb", query)
@@ -63,6 +65,19 @@ def broad_lookup_office(master, run, query, source):
         return None
     profile = (master.PUBLIC_PROFILE_CACHE.get(run.ein) or
                master.SALES_PROFILE_CONTEXT.get().get(run.ein) or {}).get("organization") or {}
+    if (not profile and deadline is not None and time.monotonic() + 1 < deadline
+            and not getattr(run, "fl_office_profile_attempted", False)
+            and re.fullmatch(r"[0-9]{9}", run.ein)):
+        run.fl_office_profile_attempted = True
+        try:
+            payload = json.loads(master.identity_fetch(
+                f"https://projects.propublica.org/nonprofits/api/v2/organizations/{run.ein}.json",
+                min(deadline, time.monotonic() + 2), max_bytes=2_000_000))
+            profile = payload.get("organization") if isinstance(payload, dict) else None
+            if not isinstance(profile, dict):
+                return None
+        except (OSError, ValueError, TimeoutError):
+            return None
     city = str(profile.get("city") or "").strip()
     state = str(profile.get("state") or "").strip().upper()
     if (master.canonical_ein_digits(str(profile.get("ein") or "")) == run.ein

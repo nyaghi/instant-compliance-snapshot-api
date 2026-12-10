@@ -21111,7 +21111,7 @@ def _fl_business_public_rows_once(query: str, deadline: float) -> list:
             from deployment.fl_initial_recovery import broad_lookup_office, exact_office_card
             master = sys.modules[__name__]
             run = current()
-            office = broad_lookup_office(master, run, query, source)
+            office = broad_lookup_office(master, run, query, source, deadline)
             if office and not getattr(run, "fl_office_search_attempted", False):
                 run.fl_office_search_attempted = True
                 fields.update(html_hidden_inputs(source))
