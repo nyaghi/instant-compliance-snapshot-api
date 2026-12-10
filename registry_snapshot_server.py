@@ -21105,12 +21105,30 @@ def _fl_business_public_rows_once(query: str, deadline: float) -> list:
         # alternate result falls back to the original primary lookup.
         fields.pop("ctl00$cpMainContent$chkActive", None)
         source = read(urlencode(fields).encode("utf-8"))
+        rows = fl_business_candidate_rows(source)
+        if not rows and fl_business_lookup_enabled() and time.monotonic() + 0.5 < deadline:
+            from deployment.fl_response_evidence import current
+            from deployment.fl_initial_recovery import broad_lookup_office, exact_office_card
+            master = sys.modules[__name__]
+            run = current()
+            office = broad_lookup_office(master, run, query, source)
+            if office and not getattr(run, "fl_office_search_attempted", False):
+                run.fl_office_search_attempted = True
+                fields.update(html_hidden_inputs(source))
+                fields["ctl00$cpMainContent$txtCity"] = office[0]
+                try:
+                    narrowed = read(urlencode(fields).encode("utf-8"))
+                    matched = exact_office_card(master, narrowed, query, office)
+                    if matched:
+                        source, rows = narrowed, matched
+                except (OSError, ValueError, http.client.HTTPException):
+                    pass  # An incomplete or empty city search supplies no negative evidence.
         try:
             from deployment.fl_response_evidence import remember_response
             remember_response(sys.modules[__name__], source, query)
         except Exception:
             pass  # Optional private evidence retention cannot change the lookup.
-        return fl_business_candidate_rows(source)
+        return rows
     except Exception as exc:
         if _fl_transient_public_error(exc):
             raise

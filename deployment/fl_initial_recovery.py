@@ -42,3 +42,47 @@ def completed_empty_business_query(run, query):
         r'<span\b[^>]*\bid="cpMainContent_NoResultLb"[^>]*>'
         r'\s*No results found for the search criteria specified\.\s*</span>', source, re.I)
     return bool(echoed and unescape(echoed[1]) == query and no_result)
+
+
+def echoed_field(source, field, value):
+    inputs = re.findall(r'<input\b[^>]*\bid="' + field + r'"[^>]*>', source, re.I)
+    if len(inputs) != 1:
+        return False
+    echoed = re.search(r'\bvalue="([^"]*)"', inputs[0], re.I)
+    return bool(echoed and unescape(echoed[1]).strip().casefold() == value.strip().casefold())
+
+
+def broad_lookup_office(master, run, query, source):
+    if (not run or not getattr(run, "semantic_history_scope", False)
+            or not re.search(r"</html>\s*$", source, re.I)
+            or not echoed_field(source, "cpMainContent_BusinessNameTb", query)
+            or master.complete_name_identity_key(query) != master.complete_name_identity_key(run.name)):
+        return None
+    counts = re.findall(r"Records Found\s*:\s*(\d+)", master.html_to_text(source))
+    if len(counts) != 1 or int(counts[0]) <= 20:
+        return None
+    profile = (master.PUBLIC_PROFILE_CACHE.get(run.ein) or
+               master.SALES_PROFILE_CONTEXT.get().get(run.ein) or {}).get("organization") or {}
+    city = str(profile.get("city") or "").strip()
+    state = str(profile.get("state") or "").strip().upper()
+    if (master.canonical_ein_digits(str(profile.get("ein") or "")) == run.ein
+            and master.complete_name_identity_key(profile.get("name") or "") == master.complete_name_identity_key(query)
+            and 1 <= len(city) <= 60 and re.fullmatch(r"[A-Z]{2}", state)):
+        return city, state
+    return None
+
+
+def exact_office_card(master, source, query, office):
+    city, state = office
+    if not (echoed_field(source, "cpMainContent_txtCity", city)
+            and echoed_field(source, "cpMainContent_BusinessNameTb", query)):
+        return []
+    rows = master.fl_business_candidate_rows(source)
+    if len(rows) != 1:
+        return []
+    name = rows[0]["business_evidence"]["name"]
+    prefix = f"Business Name {name}, {city}, {state} License/Registration Number "
+    if (master.complete_name_identity_key(name) == master.complete_name_identity_key(query)
+            and rows[0]["text"].casefold().startswith(prefix.casefold())):
+        return rows
+    return []

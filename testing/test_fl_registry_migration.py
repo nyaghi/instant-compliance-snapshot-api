@@ -256,3 +256,36 @@ class FloridaMigration(unittest.TestCase):
             for legacy, pages, expected in scenarios:
                 with self.subTest(ein=org["ein"], expected=expected):
                     self.assertEqual(self.merge(legacy, pages)[0].status, expected)
+
+    def test_broad_business_lookup_positive_only_office_matrix(self):
+        from deployment.fl_initial_recovery import broad_lookup_office, exact_office_card
+        from types import SimpleNamespace
+        roster = os.environ.get("CC_OK_TEST_ROSTER")
+        if not roster:
+            self.skipTest("Needs the recorded 150-organization roster")
+        organizations = json.loads(Path(roster).read_bytes())
+        self.assertGreaterEqual(len({item["ein"] for item in organizations}), 150)
+        for item in organizations:
+            name, ein = item["name"], cc.canonical_ein_digits(item["ein"])
+            run = SimpleNamespace(ein=ein, name=name, semantic_history_scope=True)
+            form = f'<input id="cpMainContent_BusinessNameTb" value="{escape(name, quote=True)}">'
+            broad = "<html>" + form + " Records Found: 155</html>"
+            filtered = '<html>' + form + '<input id="cpMainContent_txtCity" value="Covina"></html>'
+            profile = {"ein": ein, "name": name, "city": "Covina", "state": "CA"}
+            card = {"text": f"Business Name {name}, COVINA, CA License/Registration Number CH123",
+                    "business_evidence": {"name": name}}
+            with self.subTest(name=name), patch.dict(cc.PUBLIC_PROFILE_CACHE, {ein: {"organization": profile}}):
+                self.assertEqual(broad_lookup_office(cc, run, name, broad), ("Covina", "CA"))
+                self.assertIsNone(broad_lookup_office(cc, run, name, broad.replace("155", "20")))
+                self.assertIsNone(broad_lookup_office(cc, run, name, broad[:-7]))
+                with patch.dict(profile, {"ein": "00-0000000"}):
+                    self.assertIsNone(broad_lookup_office(cc, run, name, broad))
+                with patch.object(cc, "fl_business_candidate_rows", return_value=[card]):
+                    self.assertEqual(exact_office_card(cc, filtered, name, ("Covina", "CA")), [card])
+                    self.assertFalse(exact_office_card(cc, filtered, name, ("Covina", "TX")))
+                    self.assertFalse(exact_office_card(cc, filtered, name, ("Dallas", "CA")))
+                    with patch.dict(card["business_evidence"], {"name": "Unrelated organization"}):
+                        self.assertFalse(exact_office_card(cc, filtered, name, ("Covina", "CA")))
+                for rows in ([], [card, card]):
+                    with patch.object(cc, "fl_business_candidate_rows", return_value=rows):
+                        self.assertFalse(exact_office_card(cc, filtered, name, ("Covina", "CA")))
