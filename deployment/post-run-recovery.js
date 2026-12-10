@@ -12,7 +12,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     return !!(row.identity_review?.candidates?.length || row.identity_review_decision || row.confirmation_required ||
       (row.state === 'OK' && row.reason_code === 'OK_FILING_IDENTITY_REVIEW') ||
       (row.state === 'MA' && [row.reason_code, row.status_reason].includes('MA_SELECTED_ACCOUNT_MISSING_EIN')) ||
-      (row.state === 'MS' && ['MS_SEARCH_ACCESS_DENIED', 'MS_SEARCH_COOLDOWN'].includes(row.reason_code)) ||
+      (row.state === 'MS' && row.reason_code === 'MS_SEARCH_COOLDOWN') ||
       row.identity_review_evidence_final || /maintenance/i.test(row.reason_code || '') ||
       /\b(?:under maintenance|temporarily unavailable due to (?:system |scheduled )?maintenance)\b/i.test(row.raw_status_text || ''));
   }
@@ -100,7 +100,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           commit(row, update);
           outcome = 'recovered';
         } else if (!retryAt && kind === 'status' && row.state === 'MS' && next?.state === 'MS' &&
-                   next.reason_code === 'MS_SEARCH_INTERRUPTED' && plan(next) === 'status' &&
+                   row.reason_code !== 'MS_SEARCH_ACCESS_DENIED' && next.reason_code === 'MS_SEARCH_INTERRUPTED' && plan(next) === 'status' &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
                    !job.signal.aborted && !next.source_availability?.terminal && contains(row)) {
           queue.push({row, retryAt:performance.now() + 10000});

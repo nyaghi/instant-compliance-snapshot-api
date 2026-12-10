@@ -24,6 +24,7 @@ async function test(base) {
   const failed = {...base,status:'Unable to Confirm',success:false,reason_code:'OK_SEARCH_INCOMPLETE'};
   const good = {...base,status:'Current',success:true,evidence_url:pdf};
   for (const [first, next, calls, changed] of [
+    [{...failed,status:'Site Not Reachable',reason_code:base.state+'_SEARCH_ACCESS_DENIED'},good,1,true],
     [failed,good,1,true], [failed,failed,base.state==='OK'?2:1,false], [failed,{...good,ein:'000000000'},1,false],
     [failed,{...good,state:'ZZ'},1,false], [good,good,0,false],
     [{...failed,reason_code:'AR_SOURCE_MAINTENANCE'},good,0,false],
@@ -74,10 +75,18 @@ async function test(base) {
       assert.equal(h.events[1].retry_number,2);
       assert.equal(h.row.status,final.status);
     }
-    for (const reason_code of ['MS_SEARCH_ACCESS_DENIED','MS_SEARCH_COOLDOWN']) {
-      const terminal = harness({...failed,reason_code},()=>good);
-      await terminal.runner.start([terminal.row],{});
-      assert.equal(terminal.calls,0);
+    const deferred = {...failed,status:'Site Not Reachable',reason_code:'MS_SEARCH_COOLDOWN'};
+    const terminal = harness(deferred,()=>good);
+    await terminal.runner.start([deferred],{});
+    assert.equal(terminal.calls,0);
+    const denied = {...failed,status:'Site Not Reachable',reason_code:'MS_SEARCH_ACCESS_DENIED'};
+    for (const next of [good,denied,deferred,interrupted]) {
+      const h = harness(denied,()=>next);
+      await h.runner.start([denied],{});
+      assert.equal(h.calls,1);
+      if (next !== good) assert.equal(h.row,denied);
+      assert.equal(h.events[0].outcome,next === good ? 'recovered' : 'unresolved');
+      if (next === good) assert.equal(h.row.evidence_url,pdf);
     }
   }
 }
@@ -191,6 +200,6 @@ async function main() {
   const stopped=h.runner.stop(); complete({...row,status:'Current',success:true});
   await Promise.all([first,stopped]); assert.equal(h.row,row); assert.equal(h.events[0].outcome,'cancelled');
   assert.equal(h.runner.isRetrying(row),false);
-  console.log(roster.length+' organizations x '+states.length+' states x 13 controlled cases passed; overlap and cancellation passed');
+  console.log(roster.length+' organizations x '+states.length+' states x 14 controlled cases passed; overlap and cancellation passed');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
