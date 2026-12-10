@@ -235,8 +235,7 @@
         const selected = matches.length === 1 ? matches[0] :
           activeNames.length === 1 && matches.every(row => row === activeNames[0] || row.legalNameStatus === 'legal former')
             ? activeNames[0] : null;
-        if (!selected) throw Error('Oklahoma returned competing records with the same name. Compare filing numbers ' +
-          matches.slice(0, 5).map(row => row.id).join(', ') + '.');
+        if (!selected) return {phase:'competing-filings',receipts:run.receipts};
         run.selected=selected.id;
         run.selectedName=selected.name;
         // Notify the owner before navigation, which can itself stall.

@@ -12060,6 +12060,10 @@ def licensed_charity_identity(org, row, state, deadline):
         row["match"] = {"decision": "accepted", "score": 100, "reason": "USER_CONFIRMED_IDENTITY"}
         row["address_evidence"] = {"decision": "user_confirmed", "basis": "Identity accepted by the user for this snapshot."}
         return "accepted"
+    if state == "RI" and not row.get("ein") and row.get("_ri_foundation_office"):
+        row["address_evidence"] = row["_ri_foundation_office"]
+        row["match"] = {"decision": "accepted", "score": 95, "reason": "RI_FOUNDATION_VERIFIED_OFFICE"}
+        return "accepted"
     if state == "GA" and row.get("_ga_compound_candidate") and not row.get("ein"):
         from deployment.gate52_repairs import ga_compound_candidate
         if ga_compound_candidate(sys.modules[__name__], [org.organization_name, *known_names_for_ein(org.ein)], row['name']):
@@ -13004,6 +13008,46 @@ def ri_charity_detail(raw, deadline, headers):
     return row
 
 
+def foundation_office_identity(org, row, deadline):
+    """Bind a reviewed Foundation name and the state's full office to a single EIN."""
+    if (not distinct_foundation_name_scope(org.organization_name, row["name"])
+            or row.get("ein") or len(distinctive_match_tokens(org.organization_name)) < 2):
+        return {}
+    name = complete_name_identity_key(row["name"])
+    if name not in {complete_name_identity_key(n) for n in known_names_for_ein(org.ein)}:
+        return {}
+    from deployment.alias_ownership import office, records
+    here = office(sys.modules[__name__], row.get("street"), row.get("region"), row.get("postal_code"))
+    if not here:
+        return {}
+    try:
+        matches = [r for r in records(sys.modules[__name__], row["name"], min(deadline, time.monotonic()+3), [here])
+                   if complete_name_identity_key(str(r.get("name") or "")) == name
+                   and office(sys.modules[__name__], r.get("principaladdress"), r.get("principalstate"),
+                              r.get("principalzipcode")) == here]
+    except (OSError, RuntimeError, ValueError, TypeError):
+        return {}
+    ein = canonical_ein_digits(org.ein)
+    if len(ein) != 9 or {canonical_ein_digits(str(r.get("fein") or "")) for r in matches} != {ein}:
+        return {}
+    return {"decision": "corroborated", "source_url": matches[0]["source_url"],
+            "basis": "The full registered name and office match Colorado charity records for the requested EIN."}
+
+
+def sc_foundation_office_identity(org, name, html, deadline):
+    if not distinct_foundation_name_scope(org.organization_name, name):
+        return {}
+    def field(suffix):
+        values = re.findall(rf"""<span\b[^>]*\bid=["']MainContent_lblCharity_Contact_{suffix}["'][^>]*>(.*?)</span>""",
+                            html, re.I | re.S)
+        return sc_html_to_text(values[0]) if len(values) == 1 else ""
+    place = re.search(r"\b([A-Z]{2})\s+(\d{5})(?:-\d{4})?\s*$", field("Address2"), re.I)
+    if not place:
+        return {}
+    return foundation_office_identity(org, dict(name=name, street=field("Address1"), region=place[1],
+                                                postal_code=place[2]), deadline)
+
+
 def ri_distinctive_fallback(name, fallback):
     """Trade a redundant generic prefix for one distinctive word, within the same budget."""
     words = re.findall(r"[A-Za-z]+", complete_name_identity_key(name))
@@ -13099,6 +13143,11 @@ def search_ri(org):
                     historical_foundations.append(row["identifier"])
                     continue
                 if separate_name:
+                    proof = foundation_office_identity(org, row, deadline)
+                    if proof:
+                        row["_ri_foundation_office"] = proof
+                        rows.append(row)
+                        continue
                     foreign = licensed_charity_foreign_ein(org, row, deadline, exact_name=True)
                     if foreign.get("decision") == "different_ein":
                         continue
@@ -14785,6 +14834,7 @@ def sc_official_detail_lookup(org) -> object | None:
                         continue
                     filing_ein = ""
                     same_record_alias = False
+                    foundation_office = {}
                     scope_review = separator_entity_scope_gap(original_name, registry_name, org.ein)
                     changed_heading = (
                         normalized_match_name(re.sub(r"^the\s+", "", registry_name, flags=re.I))
@@ -14794,7 +14844,11 @@ def sc_official_detail_lookup(org) -> object | None:
                         filing_ein = sc_detail_filing_ein(detail_html, min(deadline, time.monotonic() + 10), fetch_bytes=fetch_filing_bytes)
                         same_record_alias = (trial_identity() and changed_heading and not filing_ein
                             and sc_corrob_same_record_alias(org, str(best["name"]), registry_name, detail_html, deadline))
-                        if filing_ein != canonical_ein_digits(org.ein) and not same_record_alias:
+                        if (trial_identity() and not filing_ein and (not changed_heading
+                                or complete_name_identity_key(best["name"]) in {complete_name_identity_key(n) for n in
+                                    [original_name, *known_names_for_ein(org.ein)]})):
+                            foundation_office = sc_foundation_office_identity(org, registry_name, detail_html, deadline)
+                        if filing_ein != canonical_ein_digits(org.ein) and not (same_record_alias or foundation_office):
                             if (trial_identity() and not changed_heading and not filing_ein
                                     and sc_exempt_office_review(original_name, registry_name, raw_status, detail_text)):
                                 scope_review = True
@@ -14857,7 +14911,7 @@ def sc_official_detail_lookup(org) -> object | None:
                         matched_registry_identifier=public_id,
                         success=interpreted not in {"Site Not Reachable", "Unknown", ""},
                     )
-                    if scope_review and not filing_ein and not same_record_alias:
+                    if scope_review and not filing_ein and not (same_record_alias or foundation_office):
                         scope_candidates[public_id] = dict(name=registry_name, identifier=public_id, ein="", location="",
                             url=url, raw_status=raw_status, status=interpreted, expiration=due_date, initial=None,
                             _identity_outcome="possible")
@@ -14886,6 +14940,9 @@ def sc_official_detail_lookup(org) -> object | None:
                         result.identity_anchor = "EIN"
                         result.reason_code = "MATCH_SC_FILING_EIN"
                         result.source_note += " The state-filed Form 990 confirms the requested EIN."
+                    elif foundation_office:
+                        result.reason_code = result.identity_anchor = "MATCH_SC_FOUNDATION_VERIFIED_OFFICE"
+                        result.source_note += " " + foundation_office["basis"]
                     elif same_record_alias:
                         result.reason_code = result.identity_anchor = "MATCH_SC_SAME_RECORD_DBA_OFFICE"
                         result.source_note += " The exact-name search row and DBA detail share the same South Carolina ID. Ohio's exact-EIN record corroborates the full office address."
@@ -20089,6 +20146,11 @@ def ct_shortened_identity_review(org, result, detail_text="", *, source_name="")
         expected_ein = canonical_ein_digits(org.ein)
         if credentials == {result.matched_registry_identifier.upper()} and len(eins) == 1 and len(expected_ein) == 9:
             return result if expected_ein in eins else None
+        from deployment.corroborated_identity import filed_foundation_name
+        if (not eins and credentials == {result.matched_registry_identifier.upper()}
+                and filed_foundation_name(org.ein, original, source_name or result.matched_registry_name)):
+            result.source_note = (getattr(result, "source_note", "") or "") + " The IRS filing confirms this legal name and DBA for the requested EIN."
+            return result
         result.matched_registry_name = source_name or result.matched_registry_name
         # Do not let a candidate outrank a confirmed row on this results page.
         result.selection_rank = (-1, 0, 0)
@@ -27397,6 +27459,15 @@ def wi_verify_candidate_identity(candidate: dict, targets: list[str], original: 
     number = re.search(r"\bCredential\s+Number\s*:\s*([\d-]+)", detail, re.I)
     if not primary or not number or number[1] != candidate["license_number"]:
         return dict(candidate, identity_conflict=True, identity_detail_unavailable=True)
+    other_names = re.search(r"\bOther Names:\s*(.*?)\s*$", detail, re.I)
+    from deployment.corroborated_identity import filed_foundation_name
+    if (other_names and complete_name_identity_key(other_names[1]) == complete_name_identity_key(original)
+            and filed_foundation_name(ein, original, primary[1])
+            and wi_official_credential_link(candidate.get("detail_href", ""))
+            and re.fullmatch(r"\d+-800", number[1])
+            and re.search(r"Credential Type:\s*CHARITABLE ORGANIZATION", detail, re.I)):
+        return dict(candidate, primary_registry_name=primary[1], identity_conflict=False,
+                    address_evidence={"decision": "corroborated", "basis": "The Wisconsin credential lists the legal name and DBA shown together on the IRS return for the requested EIN."})
     if not wi_live_candidate_name_is_safe(primary[1], targets, original, ein):
         if normalized_match_name(candidate.get("registry_name", "")) == normalized_match_name(original):
             return dict(candidate, identity_conflict=True)
@@ -37870,6 +37941,9 @@ def ar_candidate_identity(row: dict, original_name: str, targets: list[str], ein
     if len(candidate_ein) == 9 and len(expected_ein) == 9:
         return "accept" if candidate_ein == expected_ein else "reject"
     name = str(row.get("name") or "")
+    from deployment.corroborated_identity import filed_foundation_name
+    if not candidate_ein and filed_foundation_name(ein, original_name, name):
+        return "accept"
     if (institutional_fund_name_requires_proof(original_name, name)
             or distinct_foundation_name_scope(original_name, name)
             or separator_entity_scope_gap(original_name, name, ein)

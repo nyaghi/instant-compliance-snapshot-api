@@ -156,7 +156,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
   try {
     async function finishDocument(token, outcome) {
       const canInspect = typeof document!=='undefined' && document.documentElement?.dataset?.ccOkSelectedDetail==='1';
-      const inspectCandidates=canInspect && outcome.phase==='complete';
+      const inspectCandidates=canInspect && ['complete','competing-filings'].includes(outcome.phase);
       const verifyingAt=performance.now();
       let result=await api('ok-first-finish',{token,outcome:inspectCandidates?{...outcome,inspect_candidates:true}:outcome});
       if(inspectCandidates && result.phase==='inspect-filings'){

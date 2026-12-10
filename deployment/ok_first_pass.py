@@ -1,4 +1,5 @@
 """Bind the public Oklahoma search and its evidence to one staging lookup."""
+from datetime import datetime
 import re
 import time
 import uuid
@@ -231,7 +232,12 @@ def finish(master, scope, outcome, *, store=None):
             for field in ("comments", "source_note"):
                 result[field] = result.get(field, "") + note
         return result
-    if (outcome.get("phase")!="complete" or len(receipts)!=len(scope["terms"])
+    competing = outcome.get("phase") == "competing-filings"
+    if competing:
+        last_matches = {item["id"] for index, item in matched if index == len(receipts)-1}
+        if len(last_matches) < 2:
+            raise ValueError("Oklahoma did not return competing exact-name filings.")
+    if ((not competing and (outcome.get("phase") != "complete" or len(receipts) != len(scope["terms"])))
             or any(r["assisted"] or (r["paged"] and not r["rows"]) for r in receipts)):
         raise ValueError("Oklahoma returned candidates or incomplete search coverage. Registration remains unconfirmed.")
     filings = {(item["id"], item["name"]) for receipt in receipts for item in receipt["rows"]}
@@ -267,21 +273,39 @@ def finish(master, scope, outcome, *, store=None):
                     try:
                         tax_id, source = ok_verified_filing.filing_tax_id(master, detail, identity_deadline)
                     except (ValueError, OSError, TimeoutError) as exc:
-                        raise review from exc
+                        raise FilingIdentityReview(f"{review} Filing {identifier} could not be verified: {exc}") from exc
                     if not tax_id:
-                        raise review
+                        raise FilingIdentityReview(f"{review} Filing {identifier} supplied no verifiable EIN.")
                     if tax_id == scope["ein"]:
                         positives.append(detail)
                     else:
                         rejected.append(f"{name} (filing {identifier}, EIN {tax_id[:2]}-{tax_id[2:]}, {source})")
                 if len(positives) > 1:
-                    raise review
+                    # Both accounts must independently identify the entered EIN. Use a
+                    # later issued registration only when every rival is explicitly expired.
+                    active = [d for d in positives if d.get("status") in {"Active", "In Existence"}]
+                    if len(active) != 1 or any(d is not active[0] and d.get("status") != "Expired" for d in positives):
+                        raise review
+                    try:
+                        current = ok_verified_filing.certificate_document(active[0].get("rows"))
+                        previous = [entry for d in positives if d is not active[0]
+                                    for entry in ok_verified_filing.latest_filings(d.get("rows"))]
+                        issued = datetime.strptime(current["date"], "%B %d, %Y")
+                        later = all(issued > datetime.strptime(entry["date"], "%B %d, %Y") for entry in previous)
+                    except (TypeError, ValueError, KeyError) as exc:
+                        raise review from exc
+                    if not later:
+                        raise review
+                    positives = active
                 if positives:
                     detail = positives[0]
                     return ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
                             verified_record_name=detail["name"]), detail, store=store)
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
+    if competing and len(receipts) < len(scope["terms"]):
+        raise FilingIdentityReview("The competing Oklahoma filings did not establish the requested identity. "
+                                  "The remaining planned searches were not completed.")
     now=time.time()
     result=dict(state="OK", ein=scope["ein"], organization_name=scope["name"], status="Not Registered",
                 success=True, reason_code="OK_COMPLETED_EMPTY_SEARCHES", source_url=SEARCH_URL,

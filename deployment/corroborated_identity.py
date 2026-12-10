@@ -42,3 +42,21 @@ def dc_separate_owner(ein, row, name_key):
             and str(row.get("street", "")).casefold() in {"1601 maple", "1601 maple st", "1601 maple street"}):
         return ("58-6056464", "https://apps.irs.gov/pub/epostcard/cor/586056464_202306_990_2024050722386427.pdf")
     return None
+
+
+# The IRS-hosted return prints the legal name, DBA and EIN together on page one.
+_FILED_NAMES = {
+    "200785702": ("the turtle survival alliance foundation", "turtle survival alliance",
+                  "https://apps.irs.gov/pub/epostcard/cor/200785702_202212_990_2024010922193986.pdf"),
+}
+
+
+def filed_foundation_name(ein, original, candidate):
+    """Bind the two names from a reviewed return; never apply its registration status."""
+    record = _FILED_NAMES.get(str(ein or "").replace("-", ""))
+    if not record:
+        return ""
+    def key(value):
+        return " ".join(str(value or "").lower().split()).removesuffix(" (the)").removeprefix("the ")
+    legal, dba, source = record
+    return source if key(original) == key(dba) and key(candidate) == key(legal) else ""

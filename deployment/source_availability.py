@@ -65,6 +65,10 @@ def classify(data):
     if (data.get("state") == "ND" and data.get("reason_code") == "ND_FIRSTSTOP_FORM_UNAVAILABLE"
             and data.get("status_reason") == "NY_CONNECTOR_ND_FORM_UNAVAILABLE"):
         return {"kind": "deadline_exhausted", "signal": "ND_FIRSTSTOP_FORM_UNAVAILABLE", "terminal": False}
+    if (data.get("state") == "MS" and data.get("status") == "Site Not Reachable"
+            and data.get("reason_code") == "MS_SEARCH_ACCESS_DENIED"
+            and data.get("status_reason") == "NY_CONNECTOR_MS_SEARCH_DENIED"):
+        return {"kind": "source_error", "signal": "MS_SEARCH_ACCESS_DENIED", "terminal": False}
     for code in codes:
         if code == 'AR_SOURCE_ACCESS_BLOCKED' and data.get('state') == 'AR':
             return {'kind': 'source_error', 'signal': code, 'terminal': True}
@@ -150,6 +154,8 @@ def apply(data):
         return data
     if data.get('status_reason') == 'AR_SOURCE_MAINTENANCE':
         explanation = 'Arkansas reports scheduled registry maintenance. CharityClarity stopped searching.'
+    elif fact['signal'] == 'MS_SEARCH_ACCESS_DENIED':
+        explanation = "Mississippi refused access to the submitted search. Its registration result could not be read."
     elif fact['signal'] == 'AR_SOURCE_ACCESS_BLOCKED':
         explanation = "The Arkansas registry blocked this lookup before it returned a usable result."
     elif data.get('status_reason') == 'NY_CONNECTOR_REGISTRY_MS_HOST_ERROR':
