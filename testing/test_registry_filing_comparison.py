@@ -75,3 +75,10 @@ class DecemberRegistryRecovery(unittest.TestCase):
             with patch.object(m,"wi_live_candidate_name_is_safe",return_value=False):
                 selected=m.wi_verify_candidate_identity(wi,[legal],name,ein,detail)
             self.assertEqual(not selected["identity_conflict"],expected)
+    def test_wisconsin_only_visible_credential_fields_reach_parser(self):
+        import io
+        cases=json.loads(Path(os.environ['CC_OK_TEST_ROSTER']).read_bytes()) if os.getenv('CC_OK_TEST_ROSTER') else [dict(name='Example',ein='00-0000001')]
+        for c in cases:
+            raw=f"<p>Other Names: {c['name']}</p><script>Other Names: Other Entity</script><style>Other Names: Hidden</style>"
+            with patch.object(m.urllib.request,'urlopen',return_value=io.BytesIO(raw.encode())):
+                self.assertEqual(m.wi_http_detail_text('/ice/berg/Registration/CredSummaryDetails.aspx?chid=950876'),f"Other Names: {c['name']}")

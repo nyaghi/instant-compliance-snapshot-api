@@ -25873,7 +25873,9 @@ def wi_http_detail_text(detail_href: str, deadline: float | None = None) -> str:
             return ""
         with open_request(request, timeout=min(WI_HTTP_TIMEOUT_SECONDS, remaining)) as response:
             detail_html = response.read().decode("utf-8", errors="replace")
-        return html_to_text(detail_html)
+        # Script/style contents are not visible fields of the credential.
+        visible_html = re.sub(r"<(script|style)\b[^>]*>.*?</\1\s*>", " ", detail_html, flags=re.I | re.S)
+        return html_to_text(visible_html)
     except Exception:
         return ""
 
