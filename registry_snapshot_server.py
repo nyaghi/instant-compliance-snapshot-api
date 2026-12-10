@@ -13008,7 +13008,7 @@ def ri_charity_detail(raw, deadline, headers):
     return row
 
 
-def foundation_office_identity(org, row, deadline):
+def foundation_office_identity(org, row, deadline, *, sc_lookup=False):
     """Bind a reviewed Foundation name and the state's full office to a single EIN."""
     if (not distinct_foundation_name_scope(org.organization_name, row["name"])
             or row.get("ein") or len(distinctive_match_tokens(org.organization_name)) < 2):
@@ -13021,7 +13021,20 @@ def foundation_office_identity(org, row, deadline):
     if not here:
         return {}
     try:
-        matches = [r for r in records(sys.modules[__name__], row["name"], min(deadline, time.monotonic()+3), [here])
+        master = sys.modules[__name__]
+        if sc_lookup:
+            # SC has already supplied the full office. A TLS timeout on the
+            # corroborating source does not invalidate the matched SC record.
+            stop = min(deadline, time.monotonic() + 9)
+            try:
+                owners = records(master, row["name"], stop, [here], request_timeout=5)
+            except OSError as exc:
+                if getattr(exc, 'code', None) is not None or stop - time.monotonic() < 1:
+                    return {}
+                owners = records(master, row["name"], stop, [here], request_timeout=4)
+        else:
+            owners = records(master, row["name"], min(deadline, time.monotonic()+3), [here])
+        matches = [r for r in owners
                    if complete_name_identity_key(str(r.get("name") or "")) == name
                    and office(sys.modules[__name__], r.get("principaladdress"), r.get("principalstate"),
                               r.get("principalzipcode")) == here]
@@ -13045,7 +13058,7 @@ def sc_foundation_office_identity(org, name, html, deadline):
     if not place:
         return {}
     return foundation_office_identity(org, dict(name=name, street=field("Address1"), region=place[1],
-                                                postal_code=place[2]), deadline)
+                                                postal_code=place[2]), deadline, sc_lookup=True)
 
 
 def ri_distinctive_fallback(name, fallback):

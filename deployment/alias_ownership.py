@@ -9,7 +9,7 @@ RECORD_CACHE = {}
 CACHE_LOCK = threading.Lock()
 
 
-def records(master, name, deadline, offices=()):
+def records(master, name, deadline, offices=(), *, request_timeout=2.0):
     key = master.normalized_match_name(name)
     compact = re.sub(r"[^A-Z0-9]", "", key.upper())
     words = list(compact)
@@ -31,7 +31,7 @@ def records(master, name, deadline, offices=()):
         "$limit": "100", "$where": "upper(name) like '%" + "%".join(words) + "%' AND (" + location_where + ")",
         "$order": "registrationapproveddate DESC",
     })
-    data = json.loads(master.identity_fetch(url, deadline, request_timeout=2.0))
+    data = json.loads(master.identity_fetch(url, deadline, request_timeout=request_timeout))
     if not isinstance(data, list) or len(data) >= 100:
         return []
     matches = [dict(row, source_url=url) for row in data if isinstance(row, dict)
