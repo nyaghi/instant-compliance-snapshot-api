@@ -154,23 +154,36 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
     source_url:'https://business.sos.ok.gov/corp/charityInquiryFind.aspx'};
   let plan=previous;
   try {
-    async function finishDocument(token, outcome) {
+    async function finishDocument(token, outcome, completed = []) {
       const canInspect = typeof document!=='undefined' && document.documentElement?.dataset?.ccOkSelectedDetail==='1';
       const inspectCandidates=canInspect && ['complete','competing-filings'].includes(outcome.phase);
       const verifyingAt=performance.now();
       let result=await api('ok-first-finish',{token,outcome:inspectCandidates?{...outcome,inspect_candidates:true}:outcome});
       if(inspectCandidates && result.phase==='inspect-filings'){
         const details=[];
+        const remember = filing => {
+          const id = plan?.id || documentRetryId;
+          pendingOklahomaDocument={id,ein,name,email:credentials.email,device:credentials.device_id,token,outcome,completed:details.slice()};
+          clearTimeout(pendingOklahomaTimer);
+          pendingOklahomaTimer=setTimeout(()=>{pendingOklahomaDocument=undefined;},600000);
+          const comments="Oklahoma returned "+result.filings.length+" matching filings. Aurora read "+details.length+" before the detail deadline. Filing "+filing.id+" remains to be checked.";
+          return {...base,reason_code:"OK_CONNECTOR_DEADLINE",comments,source_note:comments,ok_document_retry_id:id};
+        };
         const timeout=AbortSignal.timeout(28000);
         const detailSignal=signal?AbortSignal.any([timeout,signal]):timeout;
         for(const filing of result.filings){
           if(!outcome.receipts.some(r=>r.rows.some(row=>row.id===filing.id && row.name===filing.name)))
             throw Error('Oklahoma candidate differs from the completed searches.');
-          const evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id},detailSignal,trace);
-          if(evidence.phase!=='detail'){
-            const error=Error('Oklahoma returned '+filing.name+' ('+filing.id+'). Its filing details could not be verified.');
-            error.reasonCode='OK_FILING_IDENTITY_REVIEW';throw error;
+          const prior=completed.find(d=>d.identifier===filing.id && d.name===filing.name);
+          if(prior){details.push(prior);continue;}
+          let evidence;
+          try{
+            evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id},detailSignal,trace);
+          }catch(error){
+            if(signal?.aborted || !timeout.aborted)throw error;
+            return remember(filing);
           }
+          if(evidence.phase!=='detail')return remember(filing);
           details.push(evidence.detail);
         }
         result=await api('ok-first-finish',{token,outcome:{...outcome,inspect_candidates:true,candidate_details:details}});
@@ -196,8 +209,9 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
         saved.outcome={phase:'detail',receipts:filing.receipts,detail:response.detail};
         delete saved.selected;
       }
-      trace?.('Oklahoma certificate recovery started',{state:'OK',filing:saved.outcome.detail.identifier});
-      const result=await finishDocument(saved.token,saved.outcome);
+      trace?.('Oklahoma certificate recovery started',{state:'OK',filing:saved.outcome.detail?.identifier,completed_filings:saved.completed?.length});
+      const result=await finishDocument(saved.token,saved.outcome,saved.completed);
+      if(result.ok_document_retry_id)return result;
       if (result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE') return {...result,ok_document_retry_id:saved.id};
       clearTimeout(pendingOklahomaTimer); pendingOklahomaDocument=undefined;
       return result;
