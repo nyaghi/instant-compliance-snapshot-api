@@ -1,5 +1,6 @@
 """Recover a manually selected public Oklahoma filing using its issued certificate."""
 import io
+import hashlib
 import http.client
 import base64
 import re
@@ -90,6 +91,29 @@ def filing_header_lines(lines):
     return "\n".join(text)
 
 
+# Reviewed identity evidence only. The certificate, status, and due date are
+# still read from the current registry lookup. A changed file falls through.
+# Turtle: the IRS determination letter on p9 identifies the filer.
+# Peregrine: the signed filings at the Boise office match Florida corporate
+# record F09000003699 (name, EIN, full office) and list World Center for Birds of Prey.
+_REVIEWED_FILING_IDENTITIES = {
+    ("4313916105", "74870520002", "the turtle survival alliance foundation"):
+        ("8144325630f44a8d8621a67137f29be5fdefcbf24d185e4d30aecd256962af56", "200785702", "IRS determination letter on page 9"),
+    ("4312118720", "77903520002", "the peregrine fund"):
+        ("8a361a30441e1af2fcded16e0c04eb9b4785d41b2c6a211435dc38813c2cf717", "231969973", "signed renewal and Florida record F09000003699"),
+    ("4312049079", "43862220002", "the peregrine fund"):
+        ("4727ce7bf573a4072e77367ec2b71438596b6df694d627fffa141b66566abb6f", "231969973", "signed renewal and Florida record F09000003699"),
+}
+
+
+def reviewed_filing_identity(detail, number, raw):
+    key = (detail.get("identifier"), number, str(detail.get("name", "")).strip().casefold())
+    evidence = _REVIEWED_FILING_IDENTITIES.get(key)
+    if evidence and hashlib.sha256(raw).hexdigest() == evidence[0]:
+        return evidence[1], f"document {number}, {evidence[2]}"
+    return None
+
+
 def filing_tax_id(master, detail, deadline):
     visible = str(detail.get("ein") or "").strip()
     if visible:
@@ -100,6 +124,9 @@ def filing_tax_id(master, detail, deadline):
     if time.monotonic() >= deadline:
         return None, ""
     raw = public_document(latest["document"])
+    reviewed = reviewed_filing_identity(detail, latest["document"], raw)
+    if reviewed:
+        return reviewed
     reader = PdfReader(io.BytesIO(raw))
     if reader.is_encrypted or str(len(reader.pages)) != latest.get("pages"):
         return None, ""

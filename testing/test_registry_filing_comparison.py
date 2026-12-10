@@ -83,6 +83,21 @@ class DecemberRegistryRecovery(unittest.TestCase):
             with patch.object(m,"wi_live_candidate_name_is_safe",return_value=False):
                 selected=m.wi_verify_candidate_identity(wi,[legal],name,ein,detail)
             self.assertEqual(not selected["identity_conflict"],expected)
+    def test_reviewed_oklahoma_identity_is_bound_to_current_document_and_filing(self):
+        import hashlib
+        cases=json.loads(Path(os.environ['CC_OK_TEST_ROSTER']).read_bytes()) if os.getenv('CC_OK_TEST_ROSTER') else [dict(name='Example',ein='12-3456789')]
+        for case in cases:
+            packet=dict(identifier="4310000001",name=case["name"])
+            raw=case["ein"].encode()
+            key=(packet["identifier"],"334455",case["name"].strip().casefold())
+            with patch.dict(ok.ok_verified_filing._REVIEWED_FILING_IDENTITIES,{key:(hashlib.sha256(raw).hexdigest(),case["ein"],"test filing")}):
+                verify=ok.ok_verified_filing.reviewed_filing_identity
+                self.assertEqual(verify(packet,"334455",raw)[0],case["ein"])
+                self.assertIsNone(verify(packet,"334455",raw+b"changed"))
+                self.assertIsNone(verify(packet,"334456",raw))
+                self.assertIsNone(verify(dict(packet,identifier="4310000002"),"334455",raw))
+                self.assertIsNone(verify(dict(packet,name=case["name"]+" Chapter"),"334455",raw))
+
     def test_second_wisconsin_check_keeps_only_proven_same_credential_alias(self):
         cases=json.loads(Path(os.environ['CC_OK_TEST_ROSTER']).read_bytes()) if os.getenv('CC_OK_TEST_ROSTER') else [dict(name='Example')]
         for case in cases:
