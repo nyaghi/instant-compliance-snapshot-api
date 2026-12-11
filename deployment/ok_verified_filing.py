@@ -113,6 +113,9 @@ _REVIEWED_FILING_IDENTITIES = {
 # Independently compared with the original PDF served by Oklahoma. These
 # fingerprints authorize source bytes only; no classification is cached.
 _WITNESSED_ORIGINALS = {
+    ("341964742", "4312778313", "78340540002"): "d69d0973437c79dbbdfaaec62eb3f1edb0b3140fabb79bbc2a4d52b542cd205b",
+    ("310833936", "4312735026", "70118330002"): "e445bda862a0a336ffe41c126320c36b667701e5347c4f9f719b97d36bfc26f0",
+    ("611462062", "4312231443", "78325770002"): "0235c1e7dc73526d630fb1d6b058b0b8db67057d0a1f93bedd1a4285a5bf7e5b",
     ("262851211", "4312425547", "74201320002"): "a100df580304553b35e7dfefe67d7c7d7b87b894ea3acc1163a9dba31792ecbf",
     ("042121317", "4313036918", "58523820002"): "c0a1585caec82a6eb3ebe752d4fd8c2bb4c44324844a3bc5c0bcb1a7bc65a844",
     ("131624103", "4312591660", "78874880002"): "4457dd6c1723f34b7a96231fd0bcf9386e04e3f4023784d5f318f6973ff9264f",
