@@ -36,8 +36,39 @@
     return {url:location.href, identifier:selected[1], name:fields['Entity Name'], status:fields.Status,
       address:fields['Entity Address'] || '', ein:fields.EIN || fields.FEIN || fields['Federal Tax ID'] || '', rows, clip};
   }
+  async function linkedOriginal(message) {
+    const before = read();
+    const matches = record => record?.identifier === message.filing &&
+      record.rows.some(row => row.document === message.document);
+    if (!matches(before) || !/^\d{1,16}$/.test(message.document)) return null;
+    const url = new URL('/CharityDocs/' + message.document + '.pdf', location.origin).href;
+    const signal = AbortSignal.timeout(4000);
+    const response = await fetch(url, {mode:'same-origin', redirect:'error', cache:'no-store', signal});
+    if (!response.ok || response.url !== url || !response.body) return null;
+    const reader = response.body.getReader();
+    const pieces = [];
+    let length = 0;
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      length += value.length;
+      if (length > 750000) { await reader.cancel(); return null; }
+      for (let i = 0; i < value.length; i += 8192)
+        pieces.push(String.fromCharCode(...value.subarray(i, i + 8192)));
+    }
+    const bytes = pieces.join('');
+    const after = read();
+    if (!bytes.startsWith('%PDF-') || !matches(after) || after.name !== before.name ||
+        after.status !== before.status || JSON.stringify(after.rows) !== JSON.stringify(before.rows)) return null;
+    return {document:message.document, base64:btoa(bytes)};
+  }
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
-    if (message?.action !== 'ok-read-verified-detail' || sender.id !== chrome.runtime.id || sender.tab) return;
+    if (sender.id !== chrome.runtime.id || sender.tab) return;
+    if (message?.action === 'ok-read-linked-original') {
+      linkedOriginal(message).then(reply, () => reply(null));
+      return true;
+    }
+    if (message?.action !== 'ok-read-verified-detail') return;
     const result = read();
     reply(result ? {result} : {verification:/complete the verification below to view entity detail/i.test(document.body.innerText),
       error:'Open the verified Oklahoma entity detail and its filing history.'});

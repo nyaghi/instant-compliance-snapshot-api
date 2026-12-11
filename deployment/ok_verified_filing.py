@@ -110,6 +110,34 @@ _REVIEWED_FILING_IDENTITIES = {
 }
 
 
+# Independently compared with the original PDF served by Oklahoma. These
+# fingerprints authorize source bytes only; no classification is cached.
+_WITNESSED_ORIGINALS = {
+    ("131624103", "4312591660", "78874880002"): "4457dd6c1723f34b7a96231fd0bcf9386e04e3f4023784d5f318f6973ff9264f",
+}
+
+
+def original_documents(ein):
+    return [{"filing": filing, "document": document}
+            for account, filing, document in _WITNESSED_ORIGINALS if account == ein]
+
+
+def verified_original(detail, scope, number):
+    attached = detail.get("original_certificate")
+    if not isinstance(attached, dict) or attached.get("document") != number:
+        return None
+    key = (scope["ein"].replace("-", ""), detail["identifier"], number)
+    digest = _WITNESSED_ORIGINALS.get(key)
+    encoded = attached.get("base64")
+    if not digest or not isinstance(encoded, str) or not 0 < len(encoded) <= 1_000_000:
+        return None
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+    except ValueError:
+        return None
+    return raw if hashlib.sha256(raw).hexdigest() == digest else None
+
+
 def reviewed_registry_name(ein):
     """Supply a search hint only when all reviewed evidence agrees on one legal name."""
     names = {name for (_, _, name), evidence in _REVIEWED_FILING_IDENTITIES.items()
@@ -253,7 +281,7 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
                     matched_registry_identifier=identifier, matched_registry_name=detail["name"],
                     source_url=f"https://business.sos.ok.gov/CharityDocs/{document}.pdf")
     try:
-        raw = fetch(latest["document"])
+        raw = verified_original(detail, scope, latest["document"]) or fetch(latest["document"])
     except CertificateUnavailable as error:
         return incomplete(str(error))
     except (TimeoutError, ConnectionError, http.client.IncompleteRead):

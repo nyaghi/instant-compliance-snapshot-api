@@ -27,14 +27,24 @@ class OklahomaFirstPass(unittest.TestCase):
         for file in ROOT.glob("ok-*.js"):
             staged = ROOT.parent / "deployment" / "staging_connector" / file.name
             shutil.copy(staged if staged.exists() else file, ext / file.name)
-        (ext/"main.js").write_text("importScripts('ok-recovery-worker.js','ok-first-pass-worker.js');")
+        # Chromium may start an extension-created tab's first request before
+        # Playwright attaches its fixture routes. Admit the blank QA target
+        # first. DNS mapping below also prevents a missed route reaching a registry.
+        (ext/"main.js").write_text("""
+          const createTestTab = chrome.tabs.create.bind(chrome.tabs);
+          chrome.tabs.create = async options => {
+            const tab = await createTestTab({...options, url:'about:blank'});
+            await new Promise(resolve => setTimeout(resolve, 250));
+            return chrome.tabs.update(tab.id, {url:options.url});
+          };
+          importScripts('ok-recovery-worker.js','ok-first-pass-worker.js');""")
         (ext/"manifest.json").write_text(json.dumps(dict(manifest_version=3,name="OK QA",version="1.0",
             permissions=["storage","debugger"],host_permissions=[SITE+"/*",STATE+"/*"],
             content_scripts=scripts,background={"service_worker":"main.js"})))
         pw = sync_playwright().start()
         self.addCleanup(pw.stop)
         self.ctx = pw.chromium.launch_persistent_context(str(Path(tmp.name)/"profile"), channel="chromium",headless=True,
-            args=["--disable-extensions-except="+str(ext),"--load-extension="+str(ext)])
+            args=["--host-resolver-rules=MAP * ~NOTFOUND", "--disable-extensions-except="+str(ext),"--load-extension="+str(ext)])
         self.addCleanup(self.ctx.close)
         self.ctx.route(SITE+"/**", lambda r:r.fulfill(content_type="text/html; charset=utf-8",body="<main>Oklahoma connector QA</main>"))
         self.page = self.ctx.new_page()
@@ -107,16 +117,42 @@ class OklahomaFirstPass(unittest.TestCase):
             body = '<form method="post"><label><input type="radio" id="q_RadioButtonList1_0" name="kind" value="name" required>Search by Name</label><input id="q_buttonOk" type="submit" value="Search"></form>'
         route.fulfill(content_type="text/html; charset=utf-8",body="<main>"+body+"</main>")
 
-    def request(self, command="start", request_id=None,terms=None):
+    def request(self, command="start", request_id=None,terms=None, **extra):
         import uuid
         ident = request_id or str(uuid.uuid4())
-        msg = dict(channel="cc-ok-first-request",command=command,id=ident,callId=str(uuid.uuid4()),name=self.name,terms=terms or [self.name])
+        msg = dict(channel="cc-ok-first-request",command=command,id=ident,callId=str(uuid.uuid4()),name=self.name,terms=terms or [self.name], **extra)
         result = self.page.evaluate("""msg=>new Promise((resolve,reject)=>{
           const timer=setTimeout(()=>reject(Error('No extension response')),60000);
           const done=e=>{if(e.source===window && e.data?.channel==='cc-ok-first-response' && e.data.callId===msg.callId){
             clearTimeout(timer);removeEventListener('message',done);resolve(e.data.response);}};
           addEventListener('message',done);postMessage(msg,location.origin);})""",msg)
         return ident,result
+
+    def test_selected_detail_transfers_only_the_original_linked_pdf(self):
+        import base64
+        self.ctx.route(STATE+"/**", self.fixture)
+        url = STATE + "/CharityDocs/58523820002.pdf"
+        raw = b"%PDF-1.4" + bytes(range(256)) * 1200
+        hits = []
+        def document(route):
+            hits.append(route.request.url)
+            route.fulfill(content_type="application/pdf", body=raw)
+        self.ctx.route(url, document)
+        hint = dict(filing="4313036918", document="58523820002")
+        for hints in ([hint], [], [dict(hint, document="12")]):
+            _, outcome = self.request("selected-detail", filing=hint["filing"], originals=hints)
+            self.assertEqual(outcome.get("phase"), "detail", outcome.get("error"))
+            attachment = outcome["detail"].get("original_certificate")
+            if hints == [hint]:
+                self.assertEqual(attachment["document"], hint["document"])
+                self.assertEqual(base64.b64decode(attachment["base64"], validate=True), raw)
+            else:
+                self.assertIsNone(attachment)
+        self.assertEqual(hits, [url])
+        self.ctx.route(url, lambda route: route.fulfill(status=403, body="Unavailable"))
+        _, denied = self.request("selected-detail", filing=hint["filing"], originals=[hint])
+        self.assertEqual(denied.get("phase"), "detail", denied.get("error"))
+        self.assertNotIn("original_certificate", denied["detail"])
 
     def test_slow_search_and_naturally_released_filing(self):
         self.ctx.route(STATE+"/**", self.fixture)

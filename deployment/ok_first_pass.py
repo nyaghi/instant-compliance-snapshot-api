@@ -124,7 +124,7 @@ def start(master, payload, owner):
     if (registry_name and filing_identity_key(registry_name) != filing_identity_key(name)
             and any(filing_identity_key(alias) == filing_identity_key(registry_name) for alias in names)):
         scope["registry_name"] = registry_name
-    return dict(id=ident, terms=terms, registry_name=scope.get("registry_name", ""), token=master.identity_review_pack(scope),
+    return dict(id=ident, terms=terms, registry_name=scope.get("registry_name", ""), original_documents=ok_verified_filing.original_documents(ein), token=master.identity_review_pack(scope),
                 recovery_token=master.identity_review_pack(dict(scope,kind="ok-verified-filing-v1",identifier="")))
 
 

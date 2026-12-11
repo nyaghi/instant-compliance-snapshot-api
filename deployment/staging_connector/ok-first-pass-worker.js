@@ -258,7 +258,16 @@
         throw Error('The Oklahoma detail differs from the selected result.');
       if(run.stopped)throw Error('Oklahoma check stopped.');
       reportStage('capture');
+      const hint = run.originals?.find(item => item.filing === run.selected);
+      const original = hint && page.record.rows.some(row => row.document === hint.document)
+        ? chrome.tabs.sendMessage(run.tabId, {action:'ok-read-linked-original', filing:run.selected,
+          document:hint.document}, {frameId:0}).catch(() => null) : null;
       const captured=await captureOklahomaDetail(run.tabId,page.record,true);
+      if (original) {
+        const attachment = await original;
+        if (attachment?.document === hint.document && typeof attachment.base64 === 'string')
+          captured.result.original_certificate = attachment;
+      }
       return {phase:'detail',detail:captured.result,receipts:run.receipts};
     }
     return {phase:'complete',receipts:run.receipts};
@@ -304,6 +313,9 @@
         const tab=await chrome.tabs.create({url:search,windowId:sender.tab.windowId,active:false});
         run.tabId=tab.id;
       }else throw Error('Invalid Oklahoma search or expired verification.');
+      if (Array.isArray(m.originals) && m.originals.length <= 8)
+        run.originals = m.originals.filter(v => v && typeof v.filing === 'string' && /^\d{1,20}$/.test(v.filing)
+          && typeof v.document === 'string' && /^\d{1,16}$/.test(v.document));
       if(claim.cancelled){await cleanup(run);return {phase:'stopped'};}
       run.timings ||= [];
       const withTiming=out=>{

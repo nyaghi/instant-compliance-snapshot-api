@@ -58,6 +58,35 @@ class VerifiedFiling(unittest.TestCase):
                 self.assertEqual(row["matched_registry_identifier"], detail["identifier"])
                 self.assertEqual(row["source_url"], "https://business.sos.ok.gov/CharityDocs/58523820002.pdf")
 
+    def test_browser_original_requires_independent_source_bytes_and_current_row(self):
+        roster = os.getenv("CC_OK_TEST_ROSTER")
+        orgs = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [dict(name="Example", ein="123456789")]
+        with tempfile.TemporaryDirectory() as folder:
+            store = SQLiteStore(str(Path(folder)/"originals.sqlite"))
+            for org in orgs:
+                scope, detail = case(org["name"], org["ein"])
+                scope["kind"] = "ok-first-pass-v1"
+                doc = detail["rows"][0]["document"]
+                raw = certificate(org["name"])
+                data = dict(document=doc, base64=base64.b64encode(raw).decode())
+                detail["original_certificate"] = data
+                key = (scope["ein"].replace("-", ""), detail["identifier"], doc)
+                denied = Mock(side_effect=ok.CertificateUnavailable("HTTP 403"))
+                with self.subTest(ein=scope["ein"]), patch.dict(ok._WITNESSED_ORIGINALS, {key:ok.hashlib.sha256(raw).hexdigest()}):
+                    result = ok.recover(master, scope, detail, fetch=denied, store=store)
+                    self.assertEqual(result["status"], "Delinquent")
+                    _, pdf = saved_pdf(Path(result["evidence_url"]).stem, store)
+                    self.assertIn(org["name"], ok.PdfReader(io.BytesIO(pdf)).pages[-1].extract_text())
+                    denied.assert_not_called()
+                    for attachment in (dict(data, document="1"), dict(data, base64=data["base64"][:-4]), dict(data, base64="***")):
+                        bad = ok.recover(master, scope, dict(detail, original_certificate=attachment), fetch=denied)
+                        self.assertEqual(bad["reason_code"], "OK_CERTIFICATE_READ_INCOMPLETE")
+                    self.assertIsNone(ok.verified_original(detail, dict(scope, ein="000000000"), doc))
+                    newer = dict(detail["rows"][0], document="123", date="February 15, 2023")
+                    bad = ok.recover(master, scope, dict(detail, rows=[*detail["rows"], newer]), fetch=denied)
+                    self.assertEqual(bad["reason_code"], "OK_CERTIFICATE_READ_INCOMPLETE")
+                    self.assertTrue(bad["source_url"].endswith("/123.pdf"))
+
     def test_recovery_is_bound_to_the_failed_check_and_its_owner(self):
         scope, detail = case("Northeast Hospital Corporation","042121317")
         account = "operator@example.com"

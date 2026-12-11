@@ -178,7 +178,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
           if(prior){details.push(prior);continue;}
           let evidence;
           try{
-            evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id},detailSignal,trace);
+            evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id,originals:plan?.original_documents},detailSignal,trace);
           }catch(error){
             if(signal?.aborted || !timeout.aborted)throw error;
             return remember(filing);
@@ -203,7 +203,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       if(saved.selected){
         const filing=saved.selected;
         trace?.('Oklahoma selected filing recovery started',{state:'OK',filing:filing.id});
-        const response=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id},signal,trace);
+        const response=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id,originals:saved.originals},signal,trace);
         if(response.phase!=='detail')
           return {...base,reason_code:'OK_CONNECTOR_DEADLINE',ok_document_retry_id:saved.id,
             comments:'Oklahoma filing '+filing.id+' was selected. Its detail page is still unavailable.'};
@@ -218,7 +218,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       return result;
     }
     plan=previous || await api('ok-first-start',{organization_name:name,ein,alternate_names:aliases});
-    const request={id:plan.id,name:plan.registry_name || name,terms:plan.terms};
+    const request={id:plan.id,name:plan.registry_name || name,terms:plan.terms,originals:plan.original_documents};
     const lookupEnds=performance.now()+25000;
     let response=await oklahomaMessage(previous?'resume':'start',request,signal,trace);
     // Earlier connectors pause after a short notice. Observe the same opened
@@ -246,7 +246,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
     if(response.phase==='connector-deadline'){
       const selected=response.selected;
       if(selected && typeof document!=='undefined' && document.documentElement?.dataset?.ccOkSelectedDetail==='1'){
-        pendingOklahomaDocument={id:plan.id,ein,name,email:credentials.email,device:credentials.device_id,token:plan.token,selected};
+        pendingOklahomaDocument={id:plan.id,ein,name,email:credentials.email,device:credentials.device_id,token:plan.token,selected,originals:plan.original_documents};
         clearTimeout(pendingOklahomaTimer);
         pendingOklahomaTimer=setTimeout(()=>{pendingOklahomaDocument=undefined;},600000);
       }

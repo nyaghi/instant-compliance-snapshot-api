@@ -19,7 +19,7 @@
     const track=['start','selected-detail'].includes(m.command) && !firstPassCalls.has(m.id);
     if(track)firstPassCalls.set(m.id,m.callId);
     let response;
-    try {response=await chrome.runtime.sendMessage({action:'ok-first-pass',command:m.command,id:m.id,name:m.name,terms:m.terms,filing:m.filing});}
+    try {response=await chrome.runtime.sendMessage({action:'ok-first-pass',command:m.command,id:m.id,name:m.name,terms:m.terms,filing:m.filing,originals:m.originals});}
     catch {response={error:'The Oklahoma connector disconnected.'};}
     finally {if(track)firstPassCalls.delete(m.id);}
     window.postMessage({channel:'cc-ok-first-response',callId:m.callId,response},origin);
