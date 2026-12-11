@@ -49,6 +49,10 @@ def certificate_document(rows):
     return choices[0]
 
 
+class CertificateUnavailable(ValueError):
+    """The state did not deliver the selected public filing document."""
+
+
 def public_document(number):
     # Only the document the operator's verified detail linked, on the state's public filing host.
     if not re.fullmatch(r"[0-9]{1,16}", number):
@@ -59,14 +63,14 @@ def public_document(number):
         connection.request("GET", f"/CharityDocs/{number}.pdf")
         response = connection.getresponse()
         if response.status != 200:
-            raise ValueError("Oklahoma did not supply the linked certificate.")
+            raise CertificateUnavailable(f"Oklahoma returned HTTP {response.status} for the linked certificate.")
         raw = bytearray()
         while part := response.read1(65536):
             raw.extend(part)
             if len(raw) > 8_000_000 or time.monotonic() >= stop:
                 raise ValueError("The certificate exceeded the document allowance.")
         if not raw.startswith(b"%PDF-"):
-            raise ValueError("The state did not return a PDF certificate.")
+            raise CertificateUnavailable("Oklahoma returned a response without a PDF certificate.")
         return bytes(raw)
     finally:
         connection.close()
@@ -239,16 +243,19 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
             any(r["type"] not in {"Renewal Registration", "Renewal Registration - EZ"} for r in choices)):
         return filing_review("Review the latest entries together before relying on a registration certificate.")
     latest = choices[0] if len(choices) == 2 else certificate_document(rows)
-    def incomplete(reason):
+    def incomplete(reason, document=None):
         if scope.get("kind") != "ok-first-pass-v1":
             raise ValueError(reason)
-        note = f"Oklahoma filing {identifier} matched {detail['name']}. Document {latest['document']}: {reason}"
+        document = document or latest["document"]
+        note = f"Oklahoma filing {identifier} matched {detail['name']}. Document {document}: {reason}"
         return dict(state="OK", ein=scope["ein"], organization_name=name, status="Unable to Confirm",
                     success=False, reason_code="OK_CERTIFICATE_READ_INCOMPLETE", comments=note, source_note=note,
                     matched_registry_identifier=identifier, matched_registry_name=detail["name"],
-                    source_url=f"https://business.sos.ok.gov/CharityDocs/{latest['document']}.pdf")
+                    source_url=f"https://business.sos.ok.gov/CharityDocs/{document}.pdf")
     try:
         raw = fetch(latest["document"])
+    except CertificateUnavailable as error:
+        return incomplete(str(error))
     except (TimeoutError, ConnectionError, http.client.IncompleteRead):
         return incomplete("The certificate download was interrupted.")
     try:
@@ -284,8 +291,10 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
                 return filing_review("The second document could not be verified against the filing history.")
             other_due, other_reading = master.ok_certificate_expiration(
                 other_raw, detail["name"], deadline=deadline, first_page_only=True)
+        except CertificateUnavailable as error:
+            return incomplete(str(error), other["document"])
         except (TimeoutError, ConnectionError, http.client.IncompleteRead):
-            return incomplete(f"The paired certificate {other['document']} download was interrupted.")
+            return incomplete("The paired certificate download was interrupted.", other["document"])
         except (ValueError, PdfReadError):
             return filing_review("The second document could not be verified.")
         if not other_due:

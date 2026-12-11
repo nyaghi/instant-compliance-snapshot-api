@@ -678,10 +678,10 @@
       else if(m.phase==='unavailable'){clearTimeout(timer);resolveReady();}
       else if(state.ready&&m.phase==='started'){state.started=true;nvTrace('http-search-started');}
       else if(state.ready&&state.started&&m.phase==='headers'&&Number.isInteger(m.http_status)){
-        state.headers=m.http_status;onPhase('response-headers',{http_status:m.http_status});
+        state.headers=m.http_status;nvTrace('response-headers',{http_status:m.http_status});
       }
       else if(state.ready&&state.started&&['load','error','abort','timeout'].includes(m.phase)){
-        state.terminal=m.phase;onPhase('response-'+m.phase);
+        state.terminal=m.phase;nvTrace('response-'+m.phase);
       }
       else if(state.ready&&state.started&&m.phase==='finished' &&Number.isInteger(m.http_status)&&m.http_status>=0&&m.http_status<=599){
         state.finished=true;state.http_status=m.http_status;nvTrace('http-search-finished',{http_status:m.http_status});
@@ -749,9 +749,11 @@
       let search = await wfcAwait("content:nvSearch:587:19", () => bindSearch(bindDeadline));
       const request=await nvRequestWatch(searchName,searchMode,deadline,businessId);
       if(!request.ready)throw new Error('REGISTRY_NV_HTTP_OBSERVER_UNAVAILABLE');
+      let clicks = 0;
       try {
-        if (replay && boundButton() !== search) search = await bindSearch(bindDeadline);
-        if (replay && (Date.now() >= deadline || boundButton() !== search || request.started))
+        if (boundButton() !== search) search = await bindSearch(bindDeadline);
+        if (!replay && Date.now() >= deadline) throw new Error('REGISTRY_NV_SEARCH_NOT_STARTED');
+        if (Date.now() >= deadline || boundButton() !== search || request.started)
           throw new Error('REGISTRY_NV_FORM_NOT_SETTLED');
         const readGrid = () => {
           if(!request.finished||request.http_status!==200)return false;
@@ -763,8 +765,10 @@
           return nvPage('Search Results', nvSearchHeaders);
         };
         return await nvChanged(() => {
+          if (boundButton() !== search || request.started) throw new Error('REGISTRY_NV_FORM_NOT_SETTLED');
           if (replay) replay.diagnostic.replay_clicks++;
           nvTrace('search-submitted',{name:query.name,search_mode:searchMode});
+          clicks++;
           search.click();
         }, readGrid, deadline, {
           requireLoading:!businessId, searchResponse:true, signal:{target:window,type:'message'}, validateSearch:()=>{
@@ -782,9 +786,16 @@
             const buttons=[...document.querySelectorAll('button')].filter(el=>text(el)==='Search' && visible(el) && !el.disabled);
             if (business?.getAttribute('aria-selected')==='true'
                 && nvSearchModeSelected(searchMode)
-                && buttons.length===1) buttons[0].click();
+                && buttons.length===1) {
+              clicks++;
+              buttons[0].click();
+            }
           }
         });
+      } catch (error) {
+        error.nvSearchDispatch = {clicks, request_started:request.started, request_finished:request.finished,
+          http_status:request.http_status};
+        throw error;
       } finally {
         if (replay) {
           replay.diagnostic.request_started = request.started;
@@ -3265,6 +3276,7 @@ try {
         &&msLastDiagnostic.detail.empty_dialog===true;
       reply({ok:false,reason:(msDetailUnavailable?'NY_CONNECTOR_MS_DETAIL_UNAVAILABLE':trialReason) || (AL && code==='NY_CONNECTOR_AL_VERIFICATION_REQUIRED' ? code : TN && code==='NY_CONNECTOR_TN_VERIFICATION_OR_FORM_PENDING' ? code : /^NY_CONNECTOR_IL_(?:VERIFICATION_PENDING|FORM_READY_TIMEOUT|FORM_DISABLED|FORM_MISSING|DETAIL_(?:NOT_OPENED|NOT_CLOSED|BLANK|IDENTITY_INCOMPLETE|RESPONSE_TIMEOUT))$/.test(code) ? code : IL && ilReasons[code] || 'NY_CONNECTOR_INCOMPLETE'),
         ...(NV ? {nv_readiness:{...nvReadiness(),page_visibility:document.visibilityState,
+          ...(error.nvSearchDispatch ? {search_dispatch:error.nvSearchDispatch} : {}),
           ...(error.nvReturnDiagnostic ? {return_to_results:error.nvReturnDiagnostic} : {})}} : {}),
         ...(MS ? {ms_diagnostic:{...msLastDiagnostic,source_error:/^REGISTRY_[A-Z_]+$/.test(code)?code:'UNEXPECTED_ERROR'}} : {}),
         ...(NC && code==='REGISTRY_NC_CARD_CHANGED' && error.ncCardField ? {nc_card_field:error.ncCardField} : {}),

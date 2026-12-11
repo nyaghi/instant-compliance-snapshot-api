@@ -5,6 +5,24 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const original=fs.readFileSync(process.env.CC_TEST_TRIAL_DIR?path.join(process.env.CC_TEST_TRIAL_DIR,'registry-content.js'):path.join(__dirname,'../browser-connector/registry-content.js'),'utf8');
 const source=original.replace('  async function handle(m) {','  globalThis.testNV = {wait,nvInputSettle,setNvDiagnosticId:value=>nvDiagnosticId=value,nvSelectSearchMode,nvPage,nvPages,nvExpandSearchPage,nvFields,nvReservationFields,nvChanged,nvSearch,nvDetail,nvReturnSearch,registryDocumentReady,handle};\n  async function handle(m) {');
 
+test('initial search clicks the currently bound button after the HTTP observer attaches',async()=>{
+ const orgs=process.env.CC_OK_TEST_ROSTER
+   ? JSON.parse(fs.readFileSync(process.env.CC_OK_TEST_ROSTER,'utf8').replace(/^\uFEFF/,'')) : [{name:'YWCA USA, Inc'}];
+ for(const {name} of orgs){
+  const h=fixture({rows:[]});
+  const doc=h.context.document,win=h.context.window,all=doc.querySelectorAll,post=win.postMessage;
+  let replaced=false,detachedClicks=0;
+  const old={...all('button')[0],click:()=>detachedClicks++};
+  doc.querySelectorAll=q=>q==='button'&&!replaced?[old]:all(q);
+  win.postMessage=m=>{if(m.operation==='watch')replaced=true;post(m);};
+  const result=await h.drive(h.api.nvSearch({state:'NV',operation:'search',name},h.time+45000));
+  assert.equal(result.total,0,name);
+  assert.equal(detachedClicks,0,name);
+  assert.equal(h.clicks,1,name);
+  assert.equal(h.submitted[0].name,name);
+ }
+});
+
 test('Nevada detail and transitional routes are not ready public search forms',()=>{
  const h=fixture();
  for(const hash of ['screen=NameReservationDetails&id=fixture','screen=Manage-Business&id=fixture',
@@ -510,7 +528,7 @@ test('Nevada refuses to retry a Search whose name was changed after submission',
 
 test('Nevada throttled retry cannot execute beyond the original deadline',async()=>{
  const f=fixture({activity:false,timerClamp:60000,rows:[]});
- await assert.rejects(f.search(),/SEARCH_NOT_STARTED/);assert.equal(f.clicks,1);
+ await assert.rejects(f.search(),/SEARCH_NOT_STARTED/);assert.equal(f.clicks,0);
 });
 
 test('Nevada retains observed NR rows without treating them as issued business identities',async()=>{

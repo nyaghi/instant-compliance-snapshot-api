@@ -40,6 +40,24 @@ def case(name, ein, number="4313036918"):
 
 
 class VerifiedFiling(unittest.TestCase):
+    def test_unavailable_document_retains_selected_filing_for_document_only_recovery(self):
+        roster = os.getenv("CC_OK_TEST_ROSTER")
+        orgs = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [dict(name="YWCA USA, Inc", ein="13-1624103")]
+        for org in orgs:
+            with self.subTest(ein=org["ein"]):
+                scope, detail = case(org["name"], org["ein"])
+                scope["kind"] = "ok-first-pass-v1"
+                response = Mock(status=403)
+                with patch.object(ok.http.client, "HTTPSConnection") as connect:
+                    connect.return_value.getresponse.return_value = response
+                    row = ok.recover(master, scope, detail)
+                    connect.return_value.request.assert_called_once_with("GET", "/CharityDocs/58523820002.pdf")
+                self.assertFalse(row["success"])
+                self.assertEqual(row["reason_code"], "OK_CERTIFICATE_READ_INCOMPLETE")
+                self.assertIn("HTTP 403", row["comments"])
+                self.assertEqual(row["matched_registry_identifier"], detail["identifier"])
+                self.assertEqual(row["source_url"], "https://business.sos.ok.gov/CharityDocs/58523820002.pdf")
+
     def test_recovery_is_bound_to_the_failed_check_and_its_owner(self):
         scope, detail = case("Northeast Hospital Corporation","042121317")
         account = "operator@example.com"
