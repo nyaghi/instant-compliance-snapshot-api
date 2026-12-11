@@ -23,6 +23,23 @@ function harness(first, lookup) {
 async function test(base) {
   const failed = {...base,status:'Unable to Confirm',success:false,reason_code:'OK_SEARCH_INCOMPLETE'};
   const good = {...base,status:'Current',success:true,evidence_url:pdf};
+  if (base.state === 'GA') {
+    const c = {identifier:base.matched_registry_identifier, name:base.organization_name};
+    const row = {...good, matched_registry_name:c.name, evidence_url:'', identity_review:{candidates:[c]}};
+    const fresh = {...row, identity_review:{candidates:[{...c,evidence_url:pdf}]}};
+    const saved = harness(row,()=>fresh);
+    await saved.runner.start([row],{});
+    assert.equal(saved.row.evidence_url,pdf);
+    assert.equal(saved.row.identity_review.candidates[0].evidence_url,pdf);
+    for (const changed of [{...fresh,ein:'000000000'}, {...fresh,status:'Exempt'}, {...fresh,computed_due_date:'2028-12-11'},
+        {...fresh,matched_registry_identifier:'different'}, {...fresh,confirmation_required:true}]) {
+      const h=harness(row,()=>changed); await h.runner.start([row],{}); assert.equal(h.row,row);
+    }
+    for (const protectedRow of [fresh,{...row,confirmation_required:true},{...row,identity_review_decision:'accept'},
+        {...row,identity_review:{candidates:[c,c]}},{...row,identity_review:{candidates:[{...c,decision:'reject'}]}}]) {
+      const h=harness(protectedRow,()=>fresh); await h.runner.start([protectedRow],{}); assert.equal(h.calls,0);
+    }
+  }
   for (const [first, next, calls, changed] of [
     [{...failed,status:'Site Not Reachable',reason_code:base.state+'_SEARCH_ACCESS_DENIED'},good,1,true],
     [failed,good,1,true], [failed,failed,base.state==='OK'?2:1,false], [failed,{...good,ein:'000000000'},1,false],

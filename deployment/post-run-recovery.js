@@ -20,7 +20,17 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     const pending = /^(?:Needs Review|Review required|Unable to Confirm|Unable to Verify|Site Not Reachable|No Confirmed Match|Unknown|Runner Timeout|Browser Verification Required|Search timed out|Registry check incomplete)$/i;
     return pending.test(statusLabel(row)) || pending.test(row.status) && statusLabel(row) !== 'Not Doing Business in Massachusetts';
   }
+  function optionalGeorgiaCandidate(row) {
+    if (row.state !== 'GA' || row.success !== true || row.confirmation_required || row.identity_review_decision ||
+        row.identity_review_evidence_final || row.identity_review?.candidates?.length !== 1) return;
+    const candidate = row.identity_review.candidates[0];
+    if (candidate.decision === 'accept' || candidate.decision === 'reject') return;
+    if (candidate.identifier && candidate.identifier === row.matched_registry_identifier &&
+        candidate.name && candidate.name === row.matched_registry_name) return candidate;
+  }
   function plan(row) {
+    const candidate = optionalGeorgiaCandidate(row);
+    if (candidate && !snapshot(row) && !snapshot(candidate) && !unresolved(row)) return 'evidence';
     if (protectedRow(row)) return '';
     if (unresolved(row)) return 'status';
     if (!row.status || row.success === false) return '';
@@ -28,6 +38,17 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   }
   function improved(first, next, kind) {
     const ein = digits(first.ein);
+    const candidate = optionalGeorgiaCandidate(first);
+    if (kind === 'evidence' && candidate) {
+      const fresh = next && optionalGeorgiaCandidate(next);
+      if (!fresh || !/^\d{9}$/.test(ein) || digits(next.ein) !== ein || first.status !== next.status ||
+          fresh.name !== candidate.name || fresh.identifier !== candidate.identifier ||
+          first.computed_due_date !== next.computed_due_date) return;
+      const url = snapshot(fresh) ? fresh.evidence_url : snapshot(next) ? next.evidence_url : '';
+      if (url) return {...first, evidence_url:url, evidence_capture:'captured', identity_review:{...first.identity_review,
+        candidates:[{...candidate, evidence_url:url}]}};
+      return;
+    }
     if (!next || !/^\d{9}$/.test(ein) || digits(next.ein) !== ein || next.state !== first.state ||
         !next.status || next.success === false || protectedRow(next) || unresolved(next)) return;
     if (kind === 'status') return {...next, _request_id:first._request_id,
