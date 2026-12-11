@@ -148,7 +148,7 @@ async function checkDocumentRetries(org) {
     {...context,observeDispatch:()=>dispatches.push(1)});
   const opts={apiBase:'',name:org.name,ein:org.ein,aliases:[],credentials:{device_id:'device',email:'test@example.org'}};
   const row=await lookup(opts);
-  const h=harness(row,source=>lookup({...opts,documentRetryId:source.ok_document_retry_id,trace:s=>notices.push(s)}));
+  const h=harness(row,source=>lookup({...opts,ein:source.ein.replace('-',''),documentRetryId:source.ok_document_retry_id,trace:s=>notices.push(s)}));
   await h.runner.start([row],{});
   assert.equal(h.row.status,'Current');assert.equal(dispatches.length,1);assert.equal(notices.filter(n=>n==='Oklahoma certificate recovery started').length,2);
   assert.deepEqual(actions,['ok-first-start','ok-first-finish','ok-first-finish','ok-first-finish']);

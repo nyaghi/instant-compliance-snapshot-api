@@ -195,7 +195,8 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       return result;
     }
     const saved = pendingOklahomaDocument;
-    const resume = documentRetryId && saved?.id === documentRetryId && saved.ein === ein &&
+    const resume = documentRetryId && saved?.id === documentRetryId &&
+      /^\d{2}-?\d{7}$/.test(ein) && saved.ein.replace('-','') === ein.replace('-','') &&
       saved.name === name && saved.device === credentials.device_id && saved.email === credentials.email;
     if (saved && !resume) { clearTimeout(pendingOklahomaTimer); pendingOklahomaDocument=undefined; }
     if (resume) {
