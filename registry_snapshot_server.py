@@ -10422,6 +10422,13 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
             result.source_note = "Mississippi's search service did not complete the submitted request. No registration status was established."
         else:
             result.source_note = "Mississippi rejected the submitted search request. No registration status was established."
+    elif (state == "MS" and reason == "NY_CONNECTOR_TAB_READY_TIMEOUT" and not record.get("completed")
+          and ((record.get("pending") or {}).get("query") or {}).get("operation") == "search"):
+        result.status = "Site Not Reachable"
+        result.success = False
+        result.reason_code = "MS_SEARCH_FORM_UNAVAILABLE"
+        result.source_note = ("Mississippi's public search form did not become usable before the loading deadline. "
+                              "No registry result was available to establish registration.")
     elif state == "MS" and reason == "NY_CONNECTOR_REGISTRY_MS_HOST_ERROR":
         result.status = "Site Not Reachable"
         result.success = False
@@ -11098,7 +11105,7 @@ def final_four_connector_request(payload, origin):
             recovery = ms_recovery_name(record, payload, now) if trial_identity() else ''
             ms_probe_failed = (record["state"] == "MS" and trial_identity() and not record.get("completed")
                 and not record.get("ms_skip_probe") and pending and payload.get("query_id") == pending["query_id"]
-                and reason in {"NY_CONNECTOR_INCOMPLETE", "NY_CONNECTOR_TAB_READY_TIMEOUT"}
+                and reason == "NY_CONNECTOR_INCOMPLETE"
                 and record["expires"] - now >= 18 and pending["query"].get("operation") == "search"
                 and pending["query"].get("name") == ms_personal_foundation_probe(
                     record["organization_name"], record.get("alternate_names", ())))
