@@ -665,19 +665,29 @@ def final_four_asset(name, text):
         replace('  async function setup() {', '''  const supportsRegistry = (c, registryState) => ''' + support_test + ''';
   let firststopAvailable = false;
   let foregroundHolders = 0;
+  let admissionTail = Promise.resolve();
+  function serializeAdmission(action) {
+    const next = admissionTail.then(action);
+    admissionTail = next.catch(() => {});
+    return next;
+  }
   async function preflight(states) {
     const response = await connectorReadiness();
     firststopAvailable = response?.ok === true && response.capabilities?.includes('nd-firststop-v1') === true;
     if (!response.ok || !response.capabilities?.includes("aurora-alerts-exclusive-v1") || !response.capabilities?.includes("ein-light-name-20s-v1") || !states.every(state => supportsRegistry(response, state)))
       return {ok:false, reason:response.ok ? "NY_CONNECTOR_UPDATE_REQUIRED" : "NY_CONNECTOR_UNAVAILABLE"};
-    const admitted = await bridge("foreground-start");
-    if(admitted.ok)foregroundHolders++;
-    return admitted;
+    return serializeAdmission(async () => {
+      if (foregroundHolders) { foregroundHolders++; return {ok:true}; }
+      const admitted = await bridge("foreground-start");
+      if (admitted.ok) foregroundHolders = 1;
+      return admitted;
+    });
   }
-  async function release() {
-    if(foregroundHolders<=0)return {ok:true};
-    if(--foregroundHolders>0)return {ok:true};
-    return bridge("foreground-end");
+  function release() {
+    return serializeAdmission(() => {
+      if (foregroundHolders <= 0 || --foregroundHolders > 0) return {ok:true};
+      return bridge("foreground-end");
+    });
   }
   async function setup() {''')
         replace('action === "ping" ? 5000', '["ping","foreground-start","foreground-end"].includes(action) ? 5000')
@@ -687,6 +697,8 @@ def final_four_asset(name, text):
         recovery = (ROOT/'deployment/post-run-recovery.js').read_text(encoding='utf-8')
         replace('    let latestResults = [];', recovery + '''
     let latestResults = [];
+    let recoveryRunId = null;
+    let pendingRecoveryExport;
     const postRunRecovery = createPostRunRecovery({
       contains:row => latestResults.includes(row),
       rowBusy:(result, busy) => updateRecoveryRow(resultRows.rows[latestResults.indexOf(result)], result, busy),
@@ -745,15 +757,32 @@ def final_four_asset(name, text):
     }
     async function withStateConnector(original, action) {''')
         replace('        connectorPreflightPending = true;', '        connectorPreflightPending = true;\n        await postRunRecovery.stop("new run starting");')
-        replace('      const completedCheckId = crypto.randomUUID();', '      let postRunRows;\n      const completedCheckId = crypto.randomUUID();')
+        # A requested export should contain all recovered rows, even when the
+        # user clicks between the main results and the last evidence commit.
+        export_guard = '''      const recovery = pendingRecoveryExport || postRunRecovery.whenSettled();
+      if (recovery) {
+        const check = recoveryRunId;
+        reportMessage.textContent = "Finishing state retries before preparing your download…";
+        await recovery;
+        if (recoveryRunId !== check || runController || connectorPreflightPending) return;
+      }'''
+        replace('    function downloadExcel() {', '    async function downloadExcel() {\n' + export_guard)
+        replace('    async function generateReport(packageMode = false) {',
+                '    async function generateReport(packageMode = false) {\n' + export_guard)
+        replace('      const completedCheckId = crypto.randomUUID();', '      let postRunRows, releaseRecoveryExport;\n      const completedCheckId = crypto.randomUUID();\n      recoveryRunId = completedCheckId;')
         replace('        renderResults(results);', '''        renderResults(results);
         if (internalUnlocked && results.length === states.length && new Set(results.map(r => r.state)).size === states.length
-            && results.every(r => states.includes(r.state))) postRunRows = results;''')
+            && results.every(r => states.includes(r.state))) {
+          postRunRows = results;
+          pendingRecoveryExport = new Promise(resolve => { releaseRecoveryExport = resolve; });
+        }''')
         replace('        runController = null;', '''        runController = null;
-        if (postRunRows) setTimeout(() => {
-          if (!runController && !connectorPreflightPending && latestResults === postRunRows)
-            void postRunRecovery.start(postRunRows, {email:emailValue, aliases:[...runAlternateNames]});
-        }, 0);''')
+        if (postRunRows) {
+          const recovery = !connectorPreflightPending && latestResults === postRunRows
+            ? postRunRecovery.start(postRunRows, {email:emailValue, aliases:[...runAlternateNames]}) : undefined;
+          pendingRecoveryExport = undefined;
+          releaseRecoveryExport(recovery);
+        }''')
         replace('alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress} = {}',
                 'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress,postRun=false,documentRetryId} = {}')
         replace('states:[state], aliases:alternateNames, credentials:', 'states:[state], aliases:alternateNames, postRun, documentRetryId, credentials:')

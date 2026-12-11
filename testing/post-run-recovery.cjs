@@ -113,23 +113,23 @@ async function checkHandoff(org, cancel = false) {
   const duplicate = () => assert.fail('Duplicate lookup');
   const click = runner.retryRow(rows[2],duplicate);
   assert.equal(runner.retryRow(rows[2],duplicate),click);
-  assert.deepEqual(calls,['OK']);
+  assert.deepEqual(calls,['OK','CT','OR']);
   if (cancel) runner.stop('new run starting');
   release();
   await Promise.all([click,done]);
-  if (cancel) {
-    assert.deepEqual(events.map(e=>[e.state,e.outcome,e.cancel_reason]),[
-      ['OK','cancelled','new run starting'],['OR','cancelled_before_start','new run starting'],['CT','cancelled_before_start','new run starting']]);
-  }
-  assert.deepEqual(calls,cancel ? ['OK'] : ['OK','OK','OR','CT']);
-  assert.deepEqual(committed.map(r=>r._request_id),cancel ? [] : ['OK','OR','CT']);
+  assert.deepEqual(calls,cancel ? ['OK','CT','OR'] : ['OK','CT','OR','OK']);
+  assert.deepEqual(new Set(committed.map(r=>r._request_id)),new Set(cancel ? [] : ['OK','OR','CT']));
   assert.ok(committed.every(r=>r.search_history_url===history));
+  if (cancel) {
+    assert.equal(events.length,3);
+    assert.ok(events.every(e=>e.outcome==='cancelled' && e.cancel_reason==='new run starting'));
+  }
   let finishManual;
   const manual=runner.retryRow(rows[2],()=>new Promise(resolve=>{finishManual=resolve;}));
   assert.equal(runner.retryRow(rows[2],duplicate),manual);
   await runner.start([rows[2]],{});
   finishManual(); await manual;
-  assert.equal(calls.filter(state=>state==='OR').length,cancel ? 0 : 1);
+  assert.equal(calls.filter(state=>state==='OR').length,1);
 }
 async function checkDocumentRetries(org) {
   const actions=[], notices=[], dispatches=[];
@@ -195,6 +195,20 @@ async function main() {
   for(const org of roster) for(const state of states) {
     await test({organization_name:org.name,ein:org.ein,state,matched_registry_identifier:'record-1',_request_id:'original'});
   }
+  const blockedStates = ['FL','NV','OK','PA'];
+  const pending = new Map(),updates = [];
+  const testRows=blockedStates.map(state=>({state,ein:'123456789',status:'Unable to Confirm'}));
+  const lanes=create({lookup:row=>new Promise(resolve=>pending.set(row.state,resolve)),
+    contains:row=>testRows.includes(row),commit:(_,row)=>updates.push(row.state),display:()=>{},rowBusy:()=>{},
+    statusLabel:r=>r.status,historyOnly:()=>false,observe:()=>{}});
+  const batch=lanes.start(testRows,{});
+  assert.deepEqual([...pending.keys()],blockedStates);
+  const finish=i=>pending.get(blockedStates[i])({...testRows[i],status:'Current',success:true});
+  finish(2);finish(3);
+  await Promise.all(testRows.slice(2).map(row=>lanes.retryRow(row,()=>assert.fail('duplicate'))));
+  assert.deepEqual(updates,['OK','PA']);
+  finish(0);finish(1);await batch;
+  assert.deepEqual(updates,['OK','PA','FL','NV']);
   let complete;
   const row={state:'OK',ein:'123456789',status:'Unable to Confirm',success:false};
   const h=harness(row,()=>new Promise(resolve=>{complete=resolve;}));

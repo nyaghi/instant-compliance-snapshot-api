@@ -76,7 +76,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       let outcome = 'unresolved';
       job.row = row;
       rowBusy(row, true);
-      display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + (retryAt ? ' (2 of 2)…' : kind === 'status' && row.state === 'OK' ? ' (1 of 2)…' : '…'));
+      job.display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + (retryAt ? ' (2 of 2)…' : kind === 'status' && row.state === 'OK' ? ' (1 of 2)…' : '…'));
       try {
         const attempt = async (source = row) => {
           const at = performance.now();
@@ -92,7 +92,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
             /^\d{9}$/.test(digits(row.ein)) && digits(next.ein) === digits(row.ein) &&
             ['OK_SEARCH_INCOMPLETE','OK_CERTIFICATE_READ_INCOMPLETE','OK_CONNECTOR_DEADLINE','OK_FORM_NO_RESULT','OK_SEARCH_DEADLINE'].includes(audit.retry_reason) && plan(next) === 'status' &&
             !next.source_availability?.terminal && !job.signal.aborted && contains(row)) {
-          display('Retrying Oklahoma (2 of 2)…');
+          job.display('Retrying Oklahoma (2 of 2)…');
           next = await attempt({...row, ...next, reviewed_alternate_names:row.reviewed_alternate_names});
         }
         const update = improved(row, next, kind);
@@ -131,22 +131,13 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     }
   }
   return {
-    isRetrying(row) { return !!row && active?.row === row; },
+    whenSettled() { return active?.done; },
+    isRetrying(row) { return !!row && active?.lanes.get(row)?.row === row; },
     retryRow(row, manualLookup) {
       if (manualInFlight.has(row)) return manualInFlight.get(row);
       if (!contains(row)) return;
-      // Join a lookup already in progress, or move its pending entry to the front.
-      // The active lookup keeps its connector and the remaining rows keep their turn.
-      if (active && !active.signal.aborted && plan(row)) {
-        const index = active.queue.findIndex(entry => entry.row === row);
-        const entry = active.current?.row === row ? active.current :
-          index >= 0 ? active.queue.splice(index, 1)[0] : undefined;
-        if (entry) {
-          if (entry !== active.current) active.queue.unshift(entry);
-          if (!entry.requested) entry.requested = new Promise(resolve => { entry.finish = resolve; });
-          return entry.requested;
-        }
-      }
+      const lane = active?.lanes.get(row);
+      if (lane && !active.controller.signal.aborted) return lane.done;
       const promise = Promise.resolve().then(manualLookup).finally(() => manualInFlight.delete(row));
       manualInFlight.set(row, promise);
       return promise;
@@ -154,20 +145,35 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     start(rows, context) {
       if (active || !rows.some(plan)) return;
       const controller = new AbortController();
-      const job = {controller, signal:controller.signal, queue:rows.map(row => ({row}))};
-      active = job;
-      job.done = run(context, job).finally(() => {
-        job.current?.finish?.();
-        for (const entry of job.queue) {
-          const kind = plan(entry.row);
-          if (kind && job.signal.aborted)
-            observe({state:entry.row.state, kind, outcome:'cancelled_before_start', attempts:[], cancel_reason:job.stopReason});
-          entry.finish?.();
-        }
-        if (active === job) { active = undefined; display(''); }
+      const batch = {controller, lanes:new Map(), messages:new Map()};
+      active = batch;
+      // The state adapters retain their ordinary connector admission limits.
+      // Each row can commit its result independently while another state waits.
+      const tasks = [];
+      for (const row of rows) {
+        if (!plan(row) || batch.lanes.has(row)) continue;
+        const lane = {signal:controller.signal, queue:[{row}], display(message) {
+          batch.messages.set(row, message);
+          display([...batch.messages.values()].join(' '));
+        }};
+        batch.lanes.set(row, lane);
+        lane.done = run(context, lane).finally(() => {
+          batch.lanes.delete(row);
+          batch.messages.delete(row);
+          display([...batch.messages.values()].join(' '));
+        });
+        tasks.push(lane.done);
+      }
+      batch.done = Promise.allSettled(tasks).finally(() => {
+        if (active === batch) { active = undefined; display(''); }
       });
-      return job.done;
+      return batch.done;
     },
-    stop(reason = "stopped") { if (active) { active.stopReason = reason; active.controller.abort(); return active.done; } }
+    stop(reason = "stopped") {
+      if (!active) return;
+      for (const lane of active.lanes.values()) lane.stopReason = reason;
+      active.controller.abort();
+      return active.done;
+    }
   };
 }
