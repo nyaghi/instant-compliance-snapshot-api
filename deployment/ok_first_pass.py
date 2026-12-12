@@ -12,6 +12,14 @@ class FilingIdentityReview(ValueError):
     """Completed state searches produced plausible identities requiring review."""
 
 
+def incomplete_identity(scope, detail, error):
+    note = (f"Oklahoma returned filing {detail['identifier']} for {detail['name']}. "
+            f"Its identity is unconfirmed because the state document could not be read: {error}")
+    return dict(state="OK", ein=scope["ein"], organization_name=scope["name"], status="Unable to Confirm",
+                success=False, reason_code="OK_CERTIFICATE_READ_INCOMPLETE", comments=note, source_note=note,
+                retry_filing_identifier=detail["identifier"], source_url=detail["url"])
+
+
 def filing_name_key(name):
     words = re.findall(r"[a-z0-9]+", name.lower())
     if len(words) >= 3 and words[-1] in {"inc", "incorporated"}:
@@ -120,11 +128,13 @@ def start(master, payload, owner):
     office = cached_office(master, ein)
     if office:
         scope["office"] = office
-    registry_name = ok_verified_filing.reviewed_registry_name(ein)
+    # A same-EIN public profile may carry the registry legal name. Only use
+    # it as an alias hint when discovery independently included that name.
+    registry_name = office.get("name", "")
     if (registry_name and filing_identity_key(registry_name) != filing_identity_key(name)
             and any(filing_identity_key(alias) == filing_identity_key(registry_name) for alias in names)):
         scope["registry_name"] = registry_name
-    return dict(id=ident, terms=terms, registry_name=scope.get("registry_name", ""), original_documents=ok_verified_filing.original_documents(ein), token=master.identity_review_pack(scope),
+    return dict(id=ident, terms=terms, source_keys=ok_verified_filing.enrolled_source_keys(), registry_name=scope.get("registry_name", ""), token=master.identity_review_pack(scope),
                 recovery_token=master.identity_review_pack(dict(scope,kind="ok-verified-filing-v1",identifier="")))
 
 
@@ -213,18 +223,37 @@ def finish(master, scope, outcome, *, store=None):
         try:
             if not norm(scope["name"]) or (not scope.get("registry_name") and not master.registry_name_is_safe_for_org(detail["name"],scope["name"],scope["ein"])):
                 raise ValueError("The Oklahoma name does not establish this filing identity.")
-            if scope.get("registry_name"):
-                tax_id, _ = ok_verified_filing.filing_tax_id(master, detail, time.monotonic() + 22)
-                if tax_id != scope["ein"]:
-                    raise FilingIdentityReview("The current Oklahoma filing could not confirm the EIN for the reviewed legal name.")
+            # A signed alias hint is the legal name from the same-EIN profile.
+            # The receipt and selected detail must already agree on that full name.
+            # Check any displayed EIN even when no competing filing was returned.
+            visible = str(detail.get("ein") or "").strip()
+            if visible and (not re.fullmatch(r"[0-9]{2}-?[0-9]{7}", visible)
+                            or visible.replace("-", "") != scope["ein"]):
+                raise FilingIdentityReview("The EIN on the selected Oklahoma record does not confirm the requested organization.")
             rivals = [item for receipt in receipts for item in receipt["rows"]
                       if item["id"] != detail["identifier"]
                       and not (item["id"] in former_ids and item.get("legalNameStatus") == "legal former"
                                and filing_identity_key(item["name"]) == filing_identity_key(scope["name"]))
                       and master.registry_name_is_safe_for_org(item["name"],scope["name"],scope["ein"])]
+            corroboration = ""
             if rivals and not confirms_competing_name(master, scope, detail, rivals):
-                options = list(dict.fromkeys(f"{item['name']} ({item['id']})" for item in [selected, *rivals]))
-                raise FilingIdentityReview("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
+                # A national organization can share a search page with its
+                # local chapter or foundation. Check the selected filing itself
+                # before asking the user. An exact rival still needs comparison.
+                target_names = {filing_identity_key(n) for n in [scope["name"], *scope["alternate_names"]]}
+                if (detail.get("rows") and scope.get("id") and
+                        not any(filing_identity_key(r["name"]) in target_names for r in rivals)):
+                    try:
+                        tax_id, source = ok_verified_filing.filing_tax_id(master, detail, time.monotonic()+12, scope=scope)
+                    except ok_verified_filing.CertificateUnavailable as exc:
+                        return incomplete_identity(scope, detail, exc)
+                    except (ValueError, OSError):
+                        tax_id, source = None, ""
+                    if tax_id == scope["ein"]:
+                        corroboration = "the EIN in " + source
+                if not corroboration:
+                    options = list(dict.fromkeys(f"{item['name']} ({item['id']})" for item in [selected, *rivals]))
+                    raise FilingIdentityReview("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
                                  + "; ".join(options[:5]) + (f" and {len(options)-5} more" if len(options)>5 else "") + ".")
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
@@ -235,7 +264,7 @@ def finish(master, scope, outcome, *, store=None):
             for field in ("comments", "source_note"):
                 result[field] = result.get(field, "") + note
         if rivals:
-            basis = "the EIN displayed on the filing" if detail.get("ein") else "the legal name and full office address in the same-EIN organization profile"
+            basis = corroboration or ("the EIN displayed on the filing" if detail.get("ein") else "the legal name and full office address in the same-EIN organization profile")
             note = f" A similarly named filing was also found. Filing {detail['identifier']} matched {basis}."
             for field in ("comments", "source_note"):
                 result[field] = result.get(field, "") + note
@@ -274,24 +303,37 @@ def finish(master, scope, outcome, *, store=None):
                     raise review
                 positives = []
                 canceled = []
-                identity_deadline = time.monotonic() + 22
+                remaining = []
                 for (identifier, name), detail in zip(candidates, details):
                     if (not isinstance(detail, dict) or detail.get("identifier") != identifier or
                             detail.get("url") != ok_verified_filing.DETAIL_URL + identifier or
                             filing_name_key(str(detail.get("name", ""))) != filing_name_key(name)):
                         raise review
-                    # A dated cancellation establishes the end of this filing only.
-                    # A different filing still needs its own verified EIN and later certificate.
                     try:
-                        last = ok_verified_filing.latest_filings(detail.get("rows"))
+                        latest = ok_verified_filing.latest_filings(detail.get("rows"))
                     except (ValueError, TypeError, KeyError):
-                        last = []
-                    if (len(last) == 1 and last[0]["type"] == "Notice of Cancellation"
+                        latest = []
+                    if (len(latest) == 1 and latest[0]["type"] == "Notice of Cancellation"
                             and detail.get("status") in {"Expired", "Cancelled", "Canceled"}):
-                        canceled.append((name, last[0]))
+                        canceled.append((name, latest[0]))
+                    else:
+                        remaining.append((identifier, name, detail))
+                identity_deadline = time.monotonic() + 22
+                for identifier, name, detail in remaining:
+                    # For multiple accounts, full legal name and the complete
+                    # same-EIN office can bind each account separately. Never
+                    # infer a rival's identity from the selected account.
+                    if not detail.get("ein") and confirms_competing_name(master, scope, detail, []):
+                        positives.append(detail)
+                        continue
+                    if (len(remaining) == 1 and not detail.get("ein")
+                            and filing_identity_key(name) == filing_identity_key(scope.get("registry_name") or scope["name"])):
+                        positives.append(detail)
                         continue
                     try:
-                        tax_id, source = ok_verified_filing.filing_tax_id(master, detail, identity_deadline)
+                        tax_id, source = ok_verified_filing.filing_tax_id(master, detail, identity_deadline, scope=scope)
+                    except ok_verified_filing.CertificateUnavailable as exc:
+                        return incomplete_identity(scope, detail, exc)
                     except (ValueError, OSError, TimeoutError) as exc:
                         raise FilingIdentityReview(f"{review} Filing {identifier} could not be verified: {exc}") from exc
                     if not tax_id:

@@ -59,7 +59,8 @@
   const open=XMLHttpRequest.prototype.open,send=XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open=function(method,url,...args){
     let eligible=false;
-    try{const u=new URL(url,location.href);eligible=String(method).toUpperCase()==='POST'&&u.origin===origin
+    try{const u=new URL(url,location.href);eligible=String(method).toUpperCase()==='POST'
+      &&(u.origin===origin||u.origin==='https://api.orion.nv.gov')
       &&u.pathname==='/core/api/_q/v1/nv-sos/public/business/getEntities';}catch{}
     requests.set(this,eligible);return open.call(this,method,url,...args);
   };

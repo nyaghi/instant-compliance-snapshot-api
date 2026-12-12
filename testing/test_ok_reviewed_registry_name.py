@@ -20,7 +20,7 @@ class OklahomaReviewedRegistryName(unittest.TestCase):
             legal = primary + " Marine Habitat Foundation"
             if len(legal) > 280:
                 continue
-            with self.subTest(ein=ein), patch.object(ok.ok_verified_filing,"reviewed_registry_name",return_value=legal), patch.object(master,"ok_search_plan",return_value=[primary,legal,"habitat"]), patch.object(master,"identity_review_pack",side_effect=lambda scope:scope):
+            with self.subTest(ein=ein), patch.object(master,"PUBLIC_PROFILE_CACHE",{ein:{"organization":{"name":legal,"ein":ein}}}), patch.object(master,"ok_search_plan",return_value=[primary,legal,"habitat"]), patch.object(master,"identity_review_pack",side_effect=lambda scope:scope):
                 payload = dict(organization_name=primary,ein=ein,alternate_names=[legal])
                 plan = ok.start(master,payload,"owner")
                 self.assertEqual(plan["registry_name"],legal)
@@ -32,10 +32,14 @@ class OklahomaReviewedRegistryName(unittest.TestCase):
                 self.assertEqual([f["id"] for f in ok.finish(master,scope,outcome)["filings"]],ids)
                 record=dict(identifier=ids[0],name=legal,url=ok.ok_verified_filing.DETAIL_URL+ids[0])
                 single=dict(phase="detail",receipts=[dict(receipt,rows=rows[:1])],detail=record)
-                with patch.object(ok.ok_verified_filing,"filing_tax_id",return_value=("000000000","registry detail")), self.assertRaises(ok.FilingIdentityReview):
-                    ok.finish(master,scope,single)
+                with patch.object(ok.ok_verified_filing, "filing_tax_id", side_effect=AssertionError("Unnecessary identity fetch")), \
+                        patch.object(ok.ok_verified_filing, "recover", return_value={"status":"Current"}):
+                    self.assertEqual(ok.finish(master, scope, single)["status"], "Current")
+                    for value in ("00-0000001", "unreadable"):
+                        with self.assertRaises(ok.FilingIdentityReview):
+                            ok.finish(master, scope, dict(single, detail=dict(record, ein=value)))
                 self.assertEqual(ok.start(master,dict(payload,alternate_names=[]),"owner")["registry_name"],"")
 
-    def test_turtle_name_is_bound_to_reviewed_ein(self):
-        self.assertEqual(ok.ok_verified_filing.reviewed_registry_name("200785702"),"the turtle survival alliance foundation")
-        self.assertFalse(ok.ok_verified_filing.reviewed_registry_name("000000000"))
+    def test_other_ein_cannot_supply_registry_name(self):
+        with patch.object(master, "PUBLIC_PROFILE_CACHE", {"123456789":{"organization":{"ein":"987654321","name":"Another Filer"}}}):
+            self.assertEqual(ok.cached_office(master, "123456789"), {})

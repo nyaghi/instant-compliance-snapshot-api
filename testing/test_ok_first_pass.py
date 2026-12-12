@@ -27,6 +27,8 @@ class OklahomaFirstPass(unittest.TestCase):
         for file in ROOT.glob("ok-*.js"):
             staged = ROOT.parent / "deployment" / "staging_connector" / file.name
             shutil.copy(staged if staged.exists() else file, ext / file.name)
+        for filename in ("ok-source-setup.html", "ok-source-setup.js"):
+            shutil.copy(ROOT.parent / "deployment" / "staging_connector" / filename, ext / filename)
         # Chromium may start an extension-created tab's first request before
         # Playwright attaches its fixture routes. Admit the blank QA target
         # first. DNS mapping below also prevents a missed route reaching a registry.
@@ -129,30 +131,39 @@ class OklahomaFirstPass(unittest.TestCase):
         return ident,result
 
     def test_selected_detail_transfers_only_the_original_linked_pdf(self):
-        import base64
+        import uuid
+        from deployment import ok_verified_filing as ok
+        from unittest.mock import patch
         self.ctx.route(STATE+"/**", self.fixture)
         url = STATE + "/CharityDocs/58523820002.pdf"
-        raw = b"%PDF-1.4" + bytes(range(256)) * 1200
+        raw = b"%PDF-1.4" + bytes(range(256)) * 8500
         hits = []
         def document(route):
             hits.append(route.request.url)
             route.fulfill(content_type="application/pdf", body=raw)
         self.ctx.route(url, document)
-        hint = dict(filing="4313036918", document="58523820002")
-        for hints in ([hint], [], [dict(hint, document="12")]):
-            _, outcome = self.request("selected-detail", filing=hint["filing"], originals=hints)
-            self.assertEqual(outcome.get("phase"), "detail", outcome.get("error"))
-            attachment = outcome["detail"].get("original_certificate")
-            if hints == [hint]:
-                self.assertEqual(attachment["document"], hint["document"])
-                self.assertEqual(base64.b64decode(attachment["base64"], validate=True), raw)
-            else:
-                self.assertIsNone(attachment)
-        self.assertEqual(hits, [url])
-        self.ctx.route(url, lambda route: route.fulfill(status=403, body="Unavailable"))
-        _, denied = self.request("selected-detail", filing=hint["filing"], originals=[hint])
-        self.assertEqual(denied.get("phase"), "detail", denied.get("error"))
-        self.assertNotIn("original_certificate", denied["detail"])
+        worker = self.ctx.service_workers[0]
+        key = worker.evaluate("okSourceEnrollmentKey()")
+        setup = self.ctx.new_page()
+        setup.goto(worker.url.rsplit("/", 1)[0] + "/ok-source-setup.html")
+        setup.wait_for_function("document.querySelector('#public-key').textContent.length === 88")
+        self.assertEqual(setup.locator("#public-key").inner_text(), key)
+        setup.close()
+        self.assertFalse(worker.evaluate("okSourceKeyPair().then(p=>p.privateKey.extractable)"))
+        run = str(uuid.uuid4())
+        args = dict(filing="4313036918", sourceRun=run, ein="123456789")
+        with patch.dict(os.environ, {"CC_OK_SOURCE_PUBLIC_KEYS":key}):
+            _, result = self.request("selected-detail", **args, sourceKeys=[key])
+            self.assertEqual(result.get("phase"), "detail", result)
+            detail = result["detail"]
+            self.assertEqual(ok.verified_original(detail, {"id":run,"ein":args["ein"]}, "58523820002"), raw)
+            _, no_key = self.request("selected-detail", **args, sourceKeys=["different"])
+            self.assertNotIn("source_originals", no_key["detail"])
+            self.assertEqual(hits, [url])
+            self.ctx.route(url, lambda route: route.fulfill(status=403, body="Unavailable"))
+            _, denied = self.request("selected-detail", **args, sourceKeys=[key])
+            self.assertEqual(denied.get("phase"), "detail", denied.get("error"))
+            self.assertNotIn("source_originals", denied["detail"])
 
     def test_slow_search_and_naturally_released_filing(self):
         self.ctx.route(STATE+"/**", self.fixture)

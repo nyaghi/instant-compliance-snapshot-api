@@ -34,3 +34,67 @@ test('retry resumes the unfinished competing filing without searching again',asy
     assert.equal(next.status,'Current');assert.equal(starts,1);assert.deepEqual(attempts,['1234','5678','5678']);
   }
 });
+
+test('a missing certificate is read again from the selected filing on the enrolled connector',async()=>{
+  for (const org of cases) {
+    const id='4312345678', run='fixture-run';
+    const calls=[];
+    const env=vm.createContext({document:{documentElement:{dataset:{ccOkSelectedDetail:'1'}}},
+      performance,AbortSignal,crypto:require('node:crypto'),setTimeout:()=>1,clearTimeout:()=>{},
+      fetch:async(_,opts)=>{
+        const body=JSON.parse(opts.body);
+        const result=body.action==='ok-first-start'?{id:run,terms:[org.name],source_keys:['test-key'],token:'fixture'}:
+          {state:'OK',ein:org.ein,...(body.outcome.detail.source_originals?
+            {status:'Current'}:{reason_code:'OK_CERTIFICATE_READ_INCOMPLETE'})};
+        return {ok:true,json:async()=>result};
+      }});
+    vm.runInContext(script,env);
+    env.oklahomaMessage=async(cmd,req)=>{
+      calls.push(cmd);
+      assert.equal(req.sourceRun,run);
+      assert.equal(req.sourceKeys[0],'test-key');
+      const detail={identifier:id,name:org.name};
+      if(cmd==='selected-detail'){assert.equal(req.filing,id); detail.source_originals=[{}];}
+      return {phase:'detail',detail,receipts:[{rows:[{id,name:org.name}]}]};
+    };
+    const opts={name:org.name,ein:org.ein,aliases:[],credentials:{email:'tester',device_id:'one'}};
+    const first=await env.oklahomaLookup(opts);
+    const next=await env.oklahomaLookup({...opts,postRun:true,documentRetryId:first.ok_document_retry_id});
+    assert.equal(next.status,'Current');assert.deepEqual(calls,['start','selected-detail']);
+  }
+});
+
+test('an incomplete certificate on one of two matched filings reopens just that filing',async()=>{
+  for(const org of cases){
+    const filings=['111','222'].map(id=>({id,name:org.name}));
+    const attempts=[];
+    let starts=0;
+    const env=vm.createContext({document:{documentElement:{dataset:{ccOkSelectedDetail:'1'}}},
+      performance,AbortSignal,crypto:require('node:crypto'),setTimeout:()=>1,clearTimeout:()=>{},
+      fetch:async(_,opts)=>{
+        const body=JSON.parse(opts.body);
+        let result;
+        if(body.action==='ok-first-start'){
+          starts++;result={id:'fixture-run',terms:[org.name],token:'token',source_keys:['fixture-key']};
+        }else if(!body.outcome.candidate_details){result={phase:'inspect-filings',filings};}
+        else{
+          assert.deepEqual(body.outcome.candidate_details.map(d=>d.identifier),['111','222']);
+          result={state:'OK',ein:org.ein,...(attempts.length===2?
+            {reason_code:'OK_CERTIFICATE_READ_INCOMPLETE',matched_registry_identifier:'222'}:{status:'Current'})};
+        }
+        return {ok:true,json:async()=>result};
+      }});
+    vm.runInContext(script,env);
+    env.oklahomaMessage=async(cmd,req)=>{
+      if(cmd==='start')return {phase:'competing-filings',receipts:[{rows:filings}]};
+      assert.equal(cmd,'selected-detail');attempts.push(req.filing);
+      return {phase:'detail',detail:{identifier:req.filing,name:req.name}};
+    };
+    const args={name:org.name,ein:org.ein,aliases:[],credentials:{email:'tester',device_id:'one'}};
+    const first=await env.oklahomaLookup(args);
+    assert.equal(first.ok_document_retry_id,'fixture-run');
+    const retry=await env.oklahomaLookup({...args,postRun:true,documentRetryId:first.ok_document_retry_id});
+    assert.equal(retry.status,'Current');assert.equal(starts,1);
+    assert.deepEqual(attempts,['111','222','222']);
+  }
+});

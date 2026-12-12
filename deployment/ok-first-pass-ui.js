@@ -137,10 +137,28 @@ let pendingOklahomaTimer;
 async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,trace,documentRetryId}, previous) {
   async function api(action, payload) {
     const timeout=AbortSignal.timeout(40000);
+    let body=JSON.stringify({...credentials,...payload,action});
+    if (body.length > 8000000 && payload.outcome) {
+      // Individual records may fit while several competing records do not.
+      // Drop optional PDF transfers before sending. The server still checks
+      // every filing and can read the document directly when available.
+      const outcome={...payload.outcome};
+      const details=outcome.candidate_details || (outcome.detail ? [outcome.detail] : []);
+      const trimmed=details.map(detail=>({...detail}));
+      const transfers=trimmed.filter(d=>d.source_originals?.length).sort((a,b)=>
+        Number(b.status==='Expired')-Number(a.status==='Expired'));
+      for (const detail of transfers) {
+        delete detail.source_originals;
+        if (outcome.candidate_details) outcome.candidate_details=trimmed;
+        else outcome.detail=trimmed[0];
+        body=JSON.stringify({...credentials,...payload,outcome,action});
+        if (body.length<=8000000) break;
+      }
+    }
     const response=await fetch(apiBase+'/api/final-four-connector',{method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+credentials.admin_passcode},
       signal:signal?AbortSignal.any([timeout,signal]):timeout,
-      body:JSON.stringify({...credentials,...payload,action})});
+      body});
     const value=await response.json();
     if (!response.ok) {
       const error = Error(value.error || 'Oklahoma filing could not be verified.');
@@ -163,7 +181,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
         const details=[];
         const remember = filing => {
           const id = plan?.id || documentRetryId;
-          pendingOklahomaDocument={id,ein,name,email:credentials.email,device:credentials.device_id,token,outcome,completed:details.slice()};
+          pendingOklahomaDocument={id,ein,name,email:credentials.email,device:credentials.device_id,token,outcome,sourceKeys:plan?.source_keys || saved?.sourceKeys,completed:details.slice()};
           clearTimeout(pendingOklahomaTimer);
           pendingOklahomaTimer=setTimeout(()=>{pendingOklahomaDocument=undefined;},600000);
           const comments="Oklahoma returned "+result.filings.length+" matching filings. Aurora read "+details.length+" before the detail deadline. Filing "+filing.id+" remains to be checked.";
@@ -178,7 +196,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
           if(prior){details.push(prior);continue;}
           let evidence;
           try{
-            evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id,originals:plan?.original_documents},detailSignal,trace);
+            evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id,sourceRun:plan?.id || documentRetryId,ein,sourceKeys:plan?.source_keys || saved?.sourceKeys},detailSignal,trace);
           }catch(error){
             if(signal?.aborted || !timeout.aborted)throw error;
             return remember(filing);
@@ -187,6 +205,19 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
           details.push(evidence.detail);
         }
         result=await api('ok-first-finish',{token,outcome:{...outcome,inspect_candidates:true,candidate_details:details}});
+        if(result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE'){
+          const idToRead=result.retry_filing_identifier || result.matched_registry_identifier;
+          const selected=details.find(d=>d.identifier===idToRead);
+          if(selected){
+            const id=plan?.id || documentRetryId;
+            pendingOklahomaDocument={id,ein,name,email:credentials.email,device:credentials.device_id,
+              token,outcome,sourceKeys:plan?.source_keys || saved?.sourceKeys,
+              completed:details.filter(d=>d!==selected)};
+            clearTimeout(pendingOklahomaTimer);
+            pendingOklahomaTimer=setTimeout(()=>{pendingOklahomaDocument=undefined;},600000);
+            return {...result,ok_document_retry_id:id};
+          }
+        }
       }
       trace?.('Oklahoma filing result verified',{state:'OK',elapsed_ms:Math.round(performance.now()-verifyingAt),reason_code:result.reason_code});
       if (result.state!=='OK' || String(result.ein).replace(/\D/g,'')!==ein.replace(/\D/g,'')) {
@@ -200,25 +231,34 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       saved.name === name && saved.device === credentials.device_id && saved.email === credentials.email;
     if (saved && !resume) { clearTimeout(pendingOklahomaTimer); pendingOklahomaDocument=undefined; }
     if (resume) {
-      if(saved.selected){
-        const filing=saved.selected;
+      const prior = saved.outcome?.detail;
+      // A document-only retry must give the connector another chance to read
+      // the selected filing. Replaying the old response cannot add a missing PDF.
+      const reread = saved.sourceKeys?.length && prior && saved.retryDocument;
+      if(saved.selected || reread){
+        const filing=saved.selected || {id:prior.identifier,name:prior.name,receipts:saved.outcome.receipts};
         trace?.('Oklahoma selected filing recovery started',{state:'OK',filing:filing.id});
-        const response=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id,originals:saved.originals},signal,trace);
-        if(response.phase!=='detail')
+        const response=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id,sourceRun:saved.id,ein,sourceKeys:saved.sourceKeys},signal,trace);
+        if(response.phase!=='detail' && !prior)
           return {...base,reason_code:'OK_CONNECTOR_DEADLINE',ok_document_retry_id:saved.id,
             comments:'Oklahoma filing '+filing.id+' was selected. Its detail page is still unavailable.'};
-        saved.outcome={phase:'detail',receipts:filing.receipts,detail:response.detail};
-        delete saved.selected;
+        if(response.phase==='detail'){
+          saved.outcome={phase:'detail',receipts:filing.receipts,detail:response.detail};
+          delete saved.selected;
+        }
       }
       trace?.('Oklahoma certificate recovery started',{state:'OK',filing:saved.outcome.detail?.identifier,completed_filings:saved.completed?.length});
       const result=await finishDocument(saved.token,saved.outcome,saved.completed);
       if(result.ok_document_retry_id)return result;
-      if (result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE') return {...result,ok_document_retry_id:saved.id};
+      if (result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE') {
+        saved.retryDocument=true;
+        return {...result,ok_document_retry_id:saved.id};
+      }
       clearTimeout(pendingOklahomaTimer); pendingOklahomaDocument=undefined;
       return result;
     }
     plan=previous || await api('ok-first-start',{organization_name:name,ein,alternate_names:aliases});
-    const request={id:plan.id,name:plan.registry_name || name,terms:plan.terms,originals:plan.original_documents};
+    const request={id:plan.id,name:plan.registry_name || name,terms:plan.terms,sourceRun:plan.id,ein,sourceKeys:plan.source_keys};
     const lookupEnds=performance.now()+25000;
     let response=await oklahomaMessage(previous?'resume':'start',request,signal,trace);
     // Earlier connectors pause after a short notice. Observe the same opened
@@ -246,7 +286,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
     if(response.phase==='connector-deadline'){
       const selected=response.selected;
       if(selected && typeof document!=='undefined' && document.documentElement?.dataset?.ccOkSelectedDetail==='1'){
-        pendingOklahomaDocument={id:plan.id,ein,name,email:credentials.email,device:credentials.device_id,token:plan.token,selected,originals:plan.original_documents};
+        pendingOklahomaDocument={id:plan.id,ein,name,email:credentials.email,device:credentials.device_id,token:plan.token,selected,sourceKeys:plan.source_keys};
         clearTimeout(pendingOklahomaTimer);
         pendingOklahomaTimer=setTimeout(()=>{pendingOklahomaDocument=undefined;},600000);
       }
@@ -288,7 +328,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
     const result=await finishDocument(plan.token,response);
     if (result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE' && response.detail) {
       pendingOklahomaDocument={id:plan.id,ein,name,email:credentials.email,device:credentials.device_id,
-        token:plan.token,outcome:response};
+        token:plan.token,sourceKeys:plan.source_keys,outcome:response,retryDocument:true};
       clearTimeout(pendingOklahomaTimer);
       pendingOklahomaTimer=setTimeout(()=>{pendingOklahomaDocument=undefined;}, 600000);
       return {...result,ok_document_retry_id:plan.id};

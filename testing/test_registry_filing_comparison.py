@@ -97,20 +97,13 @@ class DecemberRegistryRecovery(unittest.TestCase):
             with patch.object(m,"wi_live_candidate_name_is_safe",return_value=False):
                 selected=m.wi_verify_candidate_identity(wi,[legal],name,ein,detail)
             self.assertEqual(not selected["identity_conflict"],expected)
-    def test_reviewed_oklahoma_identity_is_bound_to_current_document_and_filing(self):
-        import hashlib
-        cases=json.loads(Path(os.environ['CC_OK_TEST_ROSTER']).read_bytes()) if os.getenv('CC_OK_TEST_ROSTER') else [dict(name='Example',ein='12-3456789')]
-        for case in cases:
-            packet=dict(identifier="4310000001",name=case["name"])
-            raw=case["ein"].encode()
-            key=(packet["identifier"],"334455",case["name"].strip().casefold())
-            with patch.dict(ok.ok_verified_filing._REVIEWED_FILING_IDENTITIES,{key:(hashlib.sha256(raw).hexdigest(),case["ein"],"test filing")}):
-                verify=ok.ok_verified_filing.reviewed_filing_identity
-                self.assertEqual(verify(packet,"334455",raw)[0],case["ein"])
-                self.assertIsNone(verify(packet,"334455",raw+b"changed"))
-                self.assertIsNone(verify(packet,"334456",raw))
-                self.assertIsNone(verify(dict(packet,identifier="4310000002"),"334455",raw))
-                self.assertIsNone(verify(dict(packet,name=case["name"]+" Chapter"),"334455",raw))
+    def test_identity_requires_current_filing_ein_or_corroborating_pages(self):
+        from testing.test_ok_verified_filing import case, certificate
+        scope, detail = case("Example Registry Filer", "123456789")
+        with patch.object(ok.ok_verified_filing, "public_document", return_value=certificate(scope["name"])):
+            self.assertEqual(ok.ok_verified_filing.filing_tax_id(m, detail, time.monotonic()+2), (None,""))
+            self.assertEqual(ok.ok_verified_filing.filing_tax_id(m, dict(detail, ein="98-7654321"),
+                time.monotonic()+2), ("987654321","registry detail"))
 
     def test_second_wisconsin_check_keeps_only_proven_same_credential_alias(self):
         cases=json.loads(Path(os.environ['CC_OK_TEST_ROSTER']).read_bytes()) if os.getenv('CC_OK_TEST_ROSTER') else [dict(name='Example')]

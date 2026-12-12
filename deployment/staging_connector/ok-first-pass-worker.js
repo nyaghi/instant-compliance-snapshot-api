@@ -14,6 +14,35 @@
     else if (words.length >= 3 && words[words.length - 1] === 'the') words.pop();
     return words.join('');
   }
+  async function readSourceOriginals(run, record) {
+    if (!run.sourceRun || !record.rows?.length) return [];
+    const dated = record.rows.map(row => Date.parse(row.date));
+    if (dated.some(value => !Number.isFinite(value))) return [];
+    const latest = Math.max(...dated);
+    const rows = record.rows.filter((_, i) => dated[i] === latest);
+    const renewal = row => ['Renewal Registration', 'Renewal Registration - EZ'].includes(row.type);
+    if (rows.length === 1) {
+      if (!renewal(rows[0]) && rows[0].type !== 'Application for Registration') return [];
+    } else if (rows.length !== 2 || !rows.every(renewal) || rows[0].document === rows[1].document) return [];
+    const key = await okSourceEnrollmentKey();
+    if (!run.sourceKeys.includes(key)) return [];
+    const {privateKey} = await okSourceKeyPair();
+    const history = record.rows.map(r => [r.document, r.type, r.date, r.pages]);
+    const results = await Promise.all(rows.map(async row => {
+      const original = await chrome.tabs.sendMessage(run.tabId, {action:'ok-read-linked-original',
+        filing:record.identifier, document:row.document, expected:{name:record.name, status:record.status,
+        ein:record.ein, address:record.address, rows:record.rows}}, {frameId:0}).catch(() => null);
+      if (original?.document !== row.document || typeof original?.base64 !== 'string') return null;
+      const raw = Uint8Array.from(atob(original.base64), c => c.charCodeAt(0));
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', raw));
+      const fields = ['ok-source-v1', run.sourceRun, run.ein, record.identifier, record.url, record.name,
+        record.status, record.ein || '', record.address || '', history, row.document, Array.from(digest, b => b.toString(16).padStart(2, '0')).join('')];
+      const sig = await crypto.subtle.sign({name:'ECDSA', hash:'SHA-256'}, privateKey,
+        new TextEncoder().encode(JSON.stringify(fields)));
+      return {...original, key, signature:btoa(String.fromCharCode(...new Uint8Array(sig)))};
+    }));
+    return results.filter(Boolean);
+  }
   async function cleanup(run) {
     if (chrome.alarms) await chrome.alarms.clear(key(run.id));
     await chrome.storage.session.remove(key(run.id));
@@ -258,16 +287,10 @@
         throw Error('The Oklahoma detail differs from the selected result.');
       if(run.stopped)throw Error('Oklahoma check stopped.');
       reportStage('capture');
-      const hint = run.originals?.find(item => item.filing === run.selected);
-      const original = hint && page.record.rows.some(row => row.document === hint.document)
-        ? chrome.tabs.sendMessage(run.tabId, {action:'ok-read-linked-original', filing:run.selected,
-          document:hint.document}, {frameId:0}).catch(() => null) : null;
+      const originals = readSourceOriginals(run, page.record).catch(() => []);
       const captured=await captureOklahomaDetail(run.tabId,page.record,true);
-      if (original) {
-        const attachment = await original;
-        if (attachment?.document === hint.document && typeof attachment.base64 === 'string')
-          captured.result.original_certificate = attachment;
-      }
+      const documents = await originals;
+      if (documents.length) captured.result.source_originals = documents;
       return {phase:'detail',detail:captured.result,receipts:run.receipts};
     }
     return {phase:'complete',receipts:run.receipts};
@@ -313,9 +336,12 @@
         const tab=await chrome.tabs.create({url:search,windowId:sender.tab.windowId,active:false});
         run.tabId=tab.id;
       }else throw Error('Invalid Oklahoma search or expired verification.');
-      if (Array.isArray(m.originals) && m.originals.length <= 8)
-        run.originals = m.originals.filter(v => v && typeof v.filing === 'string' && /^\d{1,20}$/.test(v.filing)
-          && typeof v.document === 'string' && /^\d{1,16}$/.test(v.document));
+      if (/^[a-f0-9-]{36}$/.test(m.sourceRun || '') && /^\d{2}-?\d{7}$/.test(m.ein || '') &&
+          Array.isArray(m.sourceKeys) && m.sourceKeys.length) {
+        run.sourceRun = m.sourceRun;
+        run.ein = m.ein.replace('-', '');
+        run.sourceKeys = m.sourceKeys;
+      }
       if(claim.cancelled){await cleanup(run);return {phase:'stopped'};}
       run.timings ||= [];
       const withTiming=out=>{
@@ -332,3 +358,50 @@
     handle().then(reply,err=>reply({error:err.message||'Oklahoma check failed.'})).finally(()=>{if(claiming)admission.delete(m.id);});return true;
   });
 })();
+
+
+// The worker signs only its own source reads. Enroll its public key through
+// the staging configuration. The private key is nonexportable and local.
+let okKeyPromise;
+function okSourceKeyPair() {
+  if (okKeyPromise) return okKeyPromise;
+  okKeyPromise = (async () => {
+    const db = await new Promise((resolve, reject) => {
+      const open = indexedDB.open('ok-source-witness', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('keys');
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+    try {
+      const existing = await new Promise((resolve, reject) => {
+        const req = db.transaction('keys').objectStore('keys').get('p256');
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      if (existing) return existing;
+      const keys = await crypto.subtle.generateKey({name:'ECDSA', namedCurve:'P-256'}, false, ['sign','verify']);
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction('keys','readwrite');
+        tx.objectStore('keys').add(keys,'p256');
+        tx.oncomplete = resolve;
+        tx.onabort = () => reject(tx.error);
+      });
+      return keys;
+    } finally { db.close(); }
+  })().catch(error => { okKeyPromise = undefined; throw error; });
+  return okKeyPromise;
+}
+
+async function okSourceEnrollmentKey() {
+  const {publicKey} = await okSourceKeyPair();
+  const point = await crypto.subtle.exportKey('raw', publicKey);
+  return btoa(String.fromCharCode(...new Uint8Array(point)));
+}
+
+// The extension's own setup page exposes only its public verification key.
+chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  if (message?.action !== 'ok-show-enrollment-key' || sender.id !== chrome.runtime.id ||
+      sender.url !== chrome.runtime.getURL('ok-source-setup.html')) return;
+  okSourceEnrollmentKey().then(key => reply({key}), () => reply({error:'Key unavailable'}));
+  return true;
+});

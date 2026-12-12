@@ -61,29 +61,46 @@ class VerifiedFiling(unittest.TestCase):
     def test_browser_original_requires_independent_source_bytes_and_current_row(self):
         roster = os.getenv("CC_OK_TEST_ROSTER")
         orgs = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [dict(name="Example", ein="123456789")]
-        with tempfile.TemporaryDirectory() as folder:
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import ec, utils
+        import hashlib
+        private = ec.generate_private_key(ec.SECP256R1())
+        point = private.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+        key = base64.b64encode(point).decode()
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"CC_OK_SOURCE_PUBLIC_KEYS":key}):
             store = SQLiteStore(str(Path(folder)/"originals.sqlite"))
-            for org in orgs:
-                scope, detail = case(org["name"], org["ein"])
-                scope["kind"] = "ok-first-pass-v1"
-                doc = detail["rows"][0]["document"]
+            for index, org in enumerate(orgs):
+                scope, detail = case(org["name"], org["ein"], str(8000000000 + index))
+                scope.update(kind="ok-first-pass-v1", id=f"test-ok-run-{index:016d}")
+                row = detail["rows"][0]
+                row["document"] = doc = str(90000000000 + index)
                 raw = certificate(org["name"])
-                data = dict(document=doc, base64=base64.b64encode(raw).decode())
-                detail["original_certificate"] = data
-                key = (scope["ein"].replace("-", ""), detail["identifier"], doc)
+                history = [[row[k] for k in ("document","type","date","pages")]]
+                fields = ["ok-source-v1", scope["id"], scope["ein"].replace("-",""), detail["identifier"],
+                          detail["url"], detail["name"], detail["status"], "", "", history, doc, hashlib.sha256(raw).hexdigest()]
+                payload = json.dumps(fields, ensure_ascii=False, separators=(",",":")).encode()
+                r, s = utils.decode_dss_signature(private.sign(payload, ec.ECDSA(hashes.SHA256())))
+                data = dict(document=doc, key=key, signature=base64.b64encode(r.to_bytes(32,"big")+s.to_bytes(32,"big")).decode(),
+                            base64=base64.b64encode(raw).decode())
+                detail["source_originals"] = [data]
                 denied = Mock(side_effect=ok.CertificateUnavailable("HTTP 403"))
-                with self.subTest(ein=scope["ein"]), patch.dict(ok._WITNESSED_ORIGINALS, {key:ok.hashlib.sha256(raw).hexdigest()}):
+                with self.subTest(ein=scope["ein"]):
                     result = ok.recover(master, scope, detail, fetch=denied, store=store)
                     self.assertEqual(result["status"], "Delinquent")
                     _, pdf = saved_pdf(Path(result["evidence_url"]).stem, store)
                     self.assertIn(org["name"], ok.PdfReader(io.BytesIO(pdf)).pages[-1].extract_text())
                     denied.assert_not_called()
-                    for attachment in (dict(data, document="1"), dict(data, base64=data["base64"][:-4]), dict(data, base64="***")):
-                        bad = ok.recover(master, scope, dict(detail, original_certificate=attachment), fetch=denied)
+                    for invalid in (dict(data,key="unenrolled"),dict(data,document="1"),dict(data,signature="**"),
+                                    dict(data,base64=base64.b64encode(raw+b"changed").decode())):
+                        bad = ok.recover(master, scope, dict(detail, source_originals=[invalid]), fetch=denied)
                         self.assertEqual(bad["reason_code"], "OK_CERTIFICATE_READ_INCOMPLETE")
-                    self.assertIsNone(ok.verified_original(detail, dict(scope, ein="000000000"), doc))
-                    newer = dict(detail["rows"][0], document="123", date="February 15, 2023")
-                    bad = ok.recover(master, scope, dict(detail, rows=[*detail["rows"], newer]), fetch=denied)
+                    for wrong in (dict(scope,ein="000000000"), dict(scope,id="another-run")):
+                        self.assertIsNone(ok.verified_original(detail, wrong, doc))
+                    for wrong in (dict(detail,status="Active"), dict(detail, name="Other Filer"), dict(detail,ein="000000001"),
+                                  dict(detail,rows=[dict(row,date="February 15, 2023")])):
+                        self.assertIsNone(ok.verified_original(wrong, scope, doc))
+                    newer = dict(row, document="123", date="February 15, 2023")
+                    bad = ok.recover(master, scope, dict(detail, rows=[row, newer]), fetch=denied)
                     self.assertEqual(bad["reason_code"], "OK_CERTIFICATE_READ_INCOMPLETE")
                     self.assertTrue(bad["source_url"].endswith("/123.pdf"))
 

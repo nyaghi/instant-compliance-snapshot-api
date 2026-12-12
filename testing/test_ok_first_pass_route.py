@@ -103,6 +103,60 @@ class FirstPassRoute(unittest.TestCase):
                 with self.assertRaises(ok_first_pass.FilingIdentityReview):
                     ok_first_pass.finish(master,scope,dict(outcome,candidate_details=details[:1]))
 
+    def test_national_filing_with_distinct_chapter_can_use_its_own_document(self):
+        cases=json.loads(Path(os.environ["CC_OK_TEST_ROSTER"]).read_bytes()) if os.getenv("CC_OK_TEST_ROSTER") else [dict(name="National Example",ein="123456789")]
+        for org in cases:
+            name,ein=org["name"],org["ein"].replace("-","")
+            scope=dict(kind="ok-first-pass-v1",name=name,ein=ein,id="fixture",terms=[name],alternate_names=[])
+            rows=[dict(id="1234",name=name),dict(id="5678",name=name+" Oklahoma Chapter")]
+            detail=dict(name=name,identifier="1234",url=ok_first_pass.ok_verified_filing.DETAIL_URL+"1234",rows=[{}])
+            packet=dict(phase="detail",receipts=[dict(term=name,phase="rows",paged=False,assisted=False,rows=rows)],detail=detail)
+            with self.subTest(ein=ein), patch.object(master,"registry_name_is_safe_for_org",return_value=True), patch.object(ok_first_pass,"confirms_competing_name",return_value=False), patch.object(ok_first_pass.ok_verified_filing,"filing_tax_id") as read, patch.object(ok_first_pass.ok_verified_filing,"recover",return_value={"status":"Current"}) as recover:
+                read.return_value=(ein,"document 123 pages 2, 3")
+                self.assertEqual(ok_first_pass.finish(master,scope,packet)["status"],"Current")
+                read.return_value=("000000000","document 123")
+                with self.assertRaises(ok_first_pass.FilingIdentityReview):
+                    ok_first_pass.finish(master,scope,packet)
+                read.side_effect=ok_first_pass.ok_verified_filing.CertificateUnavailable("HTTP 403")
+                incomplete=ok_first_pass.finish(master,scope,packet)
+                self.assertEqual(incomplete["retry_filing_identifier"],"1234")
+                self.assertNotIn("matched_registry_identifier",incomplete)
+                self.assertEqual(recover.call_count,1)
+
+    def test_later_same_name_after_cancellation_and_competing_offices(self):
+        sites = json.loads(Path(os.environ["CC_OK_TEST_ROSTER"]).read_bytes()) if os.getenv("CC_OK_TEST_ROSTER") else [{"name":"Example Fund","ein":"99-0000001"}]
+        for org in sites:
+            name, ein = org["name"], org["ein"].replace("-","")
+            office = dict(name=name,ein=ein,address="101 Main St Ste 3",city="Boise",state="ID",zipcode="83709")
+            scope = dict(kind="ok-first-pass-v1",id="1"*36,ein=ein,name=name,office=office,
+                         first_page_limit=3,alternate_names=[],terms=[name])
+            def filing(i, status, kind, when, **extra):
+                return dict(name=name,identifier=i,url=ok_first_pass.ok_verified_filing.DETAIL_URL+i,status=status,
+                            rows=[dict(document=i,type=kind,date=when,pages="1")],**extra)
+            first=filing("101","Cancelled","Notice of Cancellation","March 01, 2024")
+            other=filing("102","In Existence","Renewal Registration","March 01, 2025")
+            rows=[dict(name=name,id=d["identifier"]) for d in (first,other)]
+            outcome=dict(phase="competing-filings",inspect_candidates=True,
+                         receipts=[dict(term=name,rows=rows,phase="rows",paged=False,assisted=False)])
+            def select(a,b):
+                return ok_first_pass.finish(master,scope,dict(outcome,candidate_details=[a,b]))
+            with self.subTest(name=name), patch.object(ok_first_pass.ok_verified_filing,"filing_tax_id",return_value=(None,"")) as tax, \
+                    patch.object(ok_first_pass.ok_verified_filing,"recover",return_value={"status":"Current"}) as recover:
+                self.assertEqual(select(first,other)["status"],"Current")
+                tax.assert_not_called()
+                address="101 Main Street Ste 3, Boise, ID 83709"
+                expired=filing("101","Expired","Renewal Registration","March 01, 2024",address=address)
+                self.assertEqual(select(expired,dict(other,address=address))["status"],"Current")
+                self.assertEqual(recover.call_args.args[2]["identifier"],"102")
+                tax.assert_not_called()
+                for change in [dict(address=address.replace("Ste 3","Ste 4")),dict(address="")]:
+                    with self.assertRaises(ok_first_pass.FilingIdentityReview):
+                        select(expired,dict(other,**change))
+                with self.assertRaises(ok_first_pass.FilingIdentityReview):
+                    select(dict(expired,status="In Existence"),dict(other,address=address))
+                with self.assertRaises(ok_first_pass.FilingIdentityReview):
+                    select(first,dict(other,rows=first["rows"]))
+
     def test_suffix_candidate_reuses_identity_guards(self):
         name="YWCA USA, Inc"
         identifier="4312591660"

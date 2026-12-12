@@ -40,6 +40,10 @@
     const before = read();
     const matches = record => record?.identifier === message.filing &&
       record.rows.some(row => row.document === message.document);
+    const expected = message.expected;
+    if (!expected || !before || before.name !== expected.name || before.status !== expected.status ||
+        before.ein !== expected.ein || before.address !== expected.address ||
+        JSON.stringify(before.rows) !== JSON.stringify(expected.rows)) return null;
     if (!matches(before) || !/^\d{1,16}$/.test(message.document)) return null;
     const url = new URL('/CharityDocs/' + message.document + '.pdf', location.origin).href;
     const signal = AbortSignal.timeout(4000);
@@ -52,14 +56,14 @@
       const {done, value} = await reader.read();
       if (done) break;
       length += value.length;
-      if (length > 750000) { await reader.cancel(); return null; }
+      if (length > 3000000) { await reader.cancel(); return null; }
       for (let i = 0; i < value.length; i += 8192)
         pieces.push(String.fromCharCode(...value.subarray(i, i + 8192)));
     }
     const bytes = pieces.join('');
     const after = read();
     if (!bytes.startsWith('%PDF-') || !matches(after) || after.name !== before.name ||
-        after.status !== before.status || JSON.stringify(after.rows) !== JSON.stringify(before.rows)) return null;
+        after.status !== before.status || after.ein !== before.ein || after.address !== before.address || JSON.stringify(after.rows) !== JSON.stringify(before.rows)) return null;
     return {document:message.document, base64:btoa(bytes)};
   }
   chrome.runtime.onMessage.addListener((message, sender, reply) => {

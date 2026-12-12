@@ -46,3 +46,16 @@ test('business ID replay observes only the exact public ID search with empty nam
   assert.equal(h.messages.length,Object.keys(change).length?1:3);
  }
 });
+
+test('both Nevada origins bind the first page only to the requested organization',()=>{
+ const roster=process.env.CC_OK_TEST_ROSTER ? JSON.parse(fs.readFileSync(process.env.CC_OK_TEST_ROSTER,'utf8').replace(/^\uFEFF/,'')) : [{name:'Example'}];
+ const path='/core/api/_q/v1/nv-sos/public/business/getEntities';
+ for(const {name} of roster) for(const origin of ['https://orion.nv.gov','https://api.orion.nv.gov']){
+   const h=fixture();h.watch({name});h.request(h.body({entityName:name+' Chapter'}),origin+path).finish(200);
+   h.request(h.body({entityName:name}),'https://other.nv.gov'+path).finish(200);
+   assert.deepEqual(h.messages.map(v=>v.m.phase),['ready']);
+   h.request(h.body({entityName:name}),origin+path).finish(503);
+   assert.deepEqual(h.messages.map(v=>v.m.phase),['ready','started','finished']);
+   assert.equal(h.messages.at(-1).m.http_status,503);
+ }
+});

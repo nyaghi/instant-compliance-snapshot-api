@@ -2,3 +2,5 @@
 psycopg[binary]==3.3.3
 psycopg-pool==3.3.3
 pywin32==311; sys_platform == 'win32'
+# Verify public-registry source receipts from an enrolled staging connector.
+cryptography==51.0.1

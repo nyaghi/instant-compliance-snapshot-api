@@ -1,10 +1,11 @@
 """Exercise the normal optimized workflow against the Oklahoma staging route."""
 import io
+import os
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from pypdf import PdfReader, PdfWriter
 
@@ -38,19 +39,25 @@ class LocalWorkflow(unittest.TestCase):
             source=(browser_fixture.ROOT.parent/"web-staging"/"optimized-workflows.js").read_text(encoding="utf-8")
             code=final_four_asset("optimized-workflows.js",source).replace("https://staging.compliance-express.com",site)
             t.page.add_script_tag(content=code)
+            t.name="Unseen Local Test Organization"
             t.mode="slow-filing"
             writer=PdfWriter()
             writer.add_page(PdfReader(io.BytesIO(certificate(t.name))).pages[0])
             for _ in range(3):writer.add_blank_page(width=612,height=792)
             buffer=io.BytesIO()
             writer.write(buffer)
+            source_url = browser_fixture.STATE + "/CharityDocs/58523820002.pdf"
+            t.ctx.route(source_url, lambda route:route.fulfill(content_type="application/pdf",body=buffer.getvalue()))
+            key = t.ctx.service_workers[0].evaluate("okSourceEnrollmentKey()")
+            denied = Mock(side_effect=ok_verified_filing.CertificateUnavailable("HTTP 403"))
             original=ok_verified_filing.recover
             def resolve(master,scope,detail,**kwargs):
-                return original(master,scope,detail,fetch=lambda _:buffer.getvalue(),store=store)
-            with patch.object(ok_verified_filing,"recover",side_effect=resolve):
+                return original(master,scope,detail,fetch=denied,store=store)
+            with patch.dict(os.environ,{"CC_OK_SOURCE_PUBLIC_KEYS":key}), patch.object(ok_verified_filing,"recover",side_effect=resolve):
                 rows=t.page.evaluate("""name=>CCOptimized.run({name,ein:'04-2121317',apiBase:location.origin,
                     states:['OK'],credentials:{email:'qa@example.com',device_id:'local-test-device',admin_passcode:'fixture'},
                     externalLookup:()=>{throw Error('Unexpected fallback.')}})""",t.name)
+            denied.assert_not_called()
             self.assertEqual(actions,["ok-first-start","ok-first-finish"], [(row.get("reason_code"),row.get("comments")) for row in rows])
             self.assertEqual(rows[0]["matched_registry_identifier"],"4313036918")
             self.assertEqual(rows[0]["status"],"Delinquent")

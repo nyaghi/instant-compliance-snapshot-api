@@ -1,6 +1,11 @@
 """Recover a manually selected public Oklahoma filing using its issued certificate."""
 import io
 import hashlib
+import json
+import os
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec, utils
 import http.client
 import base64
 import re
@@ -95,70 +100,45 @@ def filing_header_lines(lines):
     return "\n".join(text)
 
 
-# Reviewed identity evidence only. The certificate, status, and due date are
-# still read from the current registry lookup. A changed file falls through.
-# Turtle: the IRS determination letter on p9 identifies the filer.
-# Peregrine: the signed filings at the Boise office match Florida corporate
-# record F09000003699 (name, EIN, full office) and list World Center for Birds of Prey.
-_REVIEWED_FILING_IDENTITIES = {
-    ("4313916105", "74870520002", "the turtle survival alliance foundation"):
-        ("8144325630f44a8d8621a67137f29be5fdefcbf24d185e4d30aecd256962af56", "200785702", "IRS determination letter on page 9"),
-    ("4312118720", "77903520002", "the peregrine fund"):
-        ("8a361a30441e1af2fcded16e0c04eb9b4785d41b2c6a211435dc38813c2cf717", "231969973", "signed renewal and Florida record F09000003699"),
-    ("4312049079", "43862220002", "the peregrine fund"):
-        ("4727ce7bf573a4072e77367ec2b71438596b6df694d627fffa141b66566abb6f", "231969973", "signed renewal and Florida record F09000003699"),
-}
-
-
-# Independently compared with the original PDF served by Oklahoma. These
-# fingerprints authorize source bytes only; no classification is cached.
-_WITNESSED_ORIGINALS = {
-    ("341964742", "4312778313", "78340540002"): "d69d0973437c79dbbdfaaec62eb3f1edb0b3140fabb79bbc2a4d52b542cd205b",
-    ("310833936", "4312735026", "70118330002"): "e445bda862a0a336ffe41c126320c36b667701e5347c4f9f719b97d36bfc26f0",
-    ("611462062", "4312231443", "78325770002"): "0235c1e7dc73526d630fb1d6b058b0b8db67057d0a1f93bedd1a4285a5bf7e5b",
-    ("262851211", "4312425547", "74201320002"): "a100df580304553b35e7dfefe67d7c7d7b87b894ea3acc1163a9dba31792ecbf",
-    ("042121317", "4313036918", "58523820002"): "c0a1585caec82a6eb3ebe752d4fd8c2bb4c44324844a3bc5c0bcb1a7bc65a844",
-    ("131624103", "4312591660", "78874880002"): "4457dd6c1723f34b7a96231fd0bcf9386e04e3f4023784d5f318f6973ff9264f",
-}
-
-
-def original_documents(ein):
-    return [{"filing": filing, "document": document}
-            for account, filing, document in _WITNESSED_ORIGINALS if account == ein]
+def enrolled_source_keys():
+    return os.environ.get("CC_OK_SOURCE_PUBLIC_KEYS", "").split()
 
 
 def verified_original(detail, scope, number):
-    attached = detail.get("original_certificate")
-    if not isinstance(attached, dict) or attached.get("document") != number:
+    """Only an enrolled connector can attest a source read for this signed lookup."""
+    keys = enrolled_source_keys()
+    if not keys or not scope or not scope.get("id"):
         return None
-    key = (scope["ein"].replace("-", ""), detail["identifier"], number)
-    digest = _WITNESSED_ORIGINALS.get(key)
-    encoded = attached.get("base64")
-    if not digest or not isinstance(encoded, str) or not 0 < len(encoded) <= 1_000_000:
+    attachments = detail.get("source_originals")
+    if not isinstance(attachments, list) or len(attachments) > 2:
         return None
-    try:
-        raw = base64.b64decode(encoded, validate=True)
-    except ValueError:
-        return None
-    return raw if hashlib.sha256(raw).hexdigest() == digest else None
-
-
-def reviewed_registry_name(ein):
-    """Supply a search hint only when all reviewed evidence agrees on one legal name."""
-    names = {name for (_, _, name), evidence in _REVIEWED_FILING_IDENTITIES.items()
-             if evidence[0] and evidence[1] == ein}
-    return next(iter(names)) if len(names) == 1 else ""
-
-
-def reviewed_filing_identity(detail, number, raw):
-    key = (detail.get("identifier"), number, str(detail.get("name", "")).strip().casefold())
-    evidence = _REVIEWED_FILING_IDENTITIES.get(key)
-    if evidence and hashlib.sha256(raw).hexdigest() == evidence[0]:
-        return evidence[1], f"document {number}, {evidence[2]}"
+    for entry in attachments:
+        if not isinstance(entry, dict) or entry.get("document") != number or entry.get("key") not in keys:
+            continue
+        encoded = entry.get("base64")
+        if not isinstance(encoded, str) or not 0 < len(encoded) <= 4_000_000:
+            continue
+        try:
+            raw = base64.b64decode(encoded, validate=True)
+            sig = base64.b64decode(entry["signature"], validate=True)
+            if len(sig) != 64 or not raw.startswith(b"%PDF-"):
+                continue
+            point = base64.b64decode(entry["key"], validate=True)
+            public = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), point)
+            fields = ["ok-source-v1", scope["id"], scope["ein"].replace("-", ""), detail["identifier"],
+                      detail["url"], detail["name"], detail["status"], detail.get("ein") or "", detail.get("address") or "",
+                      [[r[k] for k in ("document", "type", "date", "pages")] for r in detail["rows"]],
+                      number, hashlib.sha256(raw).hexdigest()]
+            payload = json.dumps(fields, ensure_ascii=False, separators=(",", ":")).encode()
+            signature = utils.encode_dss_signature(int.from_bytes(sig[:32], "big"), int.from_bytes(sig[32:], "big"))
+            public.verify(signature, payload, ec.ECDSA(hashes.SHA256()))
+            return raw
+        except (InvalidSignature, ValueError, TypeError, KeyError):
+            continue
     return None
 
 
-def filing_tax_id(master, detail, deadline):
+def filing_tax_id(master, detail, deadline, *, scope=None):
     visible = str(detail.get("ein") or "").strip()
     if visible:
         if re.fullmatch(r"[0-9]{2}-?[0-9]{7}", visible):
@@ -167,10 +147,7 @@ def filing_tax_id(master, detail, deadline):
     latest = certificate_document(detail.get("rows"))
     if time.monotonic() >= deadline:
         return None, ""
-    raw = public_document(latest["document"])
-    reviewed = reviewed_filing_identity(detail, latest["document"], raw)
-    if reviewed:
-        return reviewed
+    raw = verified_original(detail, scope, latest["document"]) or public_document(latest["document"])
     reader = PdfReader(io.BytesIO(raw))
     if reader.is_encrypted or str(len(reader.pages)) != latest.get("pages"):
         return None, ""
@@ -318,7 +295,7 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
     if len(choices) == 2:
         other = choices[1]
         try:
-            other_raw = fetch(other["document"])
+            other_raw = verified_original(detail, scope, other["document"]) or fetch(other["document"])
             second = PdfReader(io.BytesIO(other_raw))
             if second.is_encrypted or str(len(second.pages)) != other.get("pages"):
                 return filing_review("The second document could not be verified against the filing history.")

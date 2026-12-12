@@ -785,6 +785,9 @@ def final_four_asset(name, text):
         }''')
         replace('alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress} = {}',
                 'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress,postRun=false,documentRetryId} = {}')
+        replace('original.organization_name, true, original.reviewed_alternate_names || []);',
+                'original.organization_name, true, original.reviewed_alternate_names || [], '
+                'original.state === "OK" ? {postRun:true,documentRetryId:original.ok_document_retry_id} : {});')
         replace('states:[state], aliases:alternateNames, credentials:', 'states:[state], aliases:alternateNames, postRun, documentRetryId, credentials:')
     return insight_asset(name, text)
 
