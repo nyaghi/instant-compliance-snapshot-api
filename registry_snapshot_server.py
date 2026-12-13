@@ -37027,6 +37027,19 @@ def ok_certificate_expiration(pdf_bytes: bytes, registry_name: str, *, allow_ocr
                 due = ok_certificate_date_from_text(text, registry_name)
                 if due:
                     return due, text
+                if first_page_only and time.monotonic() < deadline:
+                    # Re-read an ambiguous printed expiry line from its original pixels.
+                    # Never substitute a guessed digit into the date.
+                    expiry = [line for line in lines or [] if float(line[2]) >= .90
+                              and re.search(r"\bwill\s+expire\s+on\b", str(line[1]), re.I)]
+                    if len(expiry) == 1 and str(expiry[0][1]) in text:
+                        from deployment.ok_verified_filing import read_line_again
+                        fresh = read_line_again(engine, image, expiry[0][0])
+                        if fresh and re.search(r"\bwill\s+expire\s+on\b", fresh, re.I):
+                            corrected = text.replace(str(expiry[0][1]), fresh, 1)
+                            due = ok_certificate_date_from_text(corrected, registry_name)
+                            if due and time.monotonic() < deadline:
+                                return due, corrected
         finally:
             _OK_CERTIFICATE_OCR_LOCK.release()
     return None, "The certificate's identity and stated expiration could not both be confirmed."

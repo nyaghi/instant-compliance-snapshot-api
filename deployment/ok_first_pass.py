@@ -171,6 +171,35 @@ def corroborated_mailing_address(master, scope, detail):
                for r in rows)
 
 
+def matching_filing_office(master, scope, detail, deadline):
+    """Compare one full state filing name and office with sources retrieved by EIN."""
+    name = filing_identity_key(detail["name"])
+    if (not name or detail.get("ein") or time.monotonic() >= deadline or
+            name not in {filing_identity_key(v) for v in [scope["name"], *scope["alternate_names"]]}):
+        return False
+    ein = scope["ein"]
+    cached = master.identity_cached_source_result("CO", ein)
+    if cached is None:
+        if not detail.get("source_originals"):
+            return False
+        try:
+            cached = master.identity_co_names(ein, min(deadline, time.monotonic()+4), request_timeout=4)
+        except (OSError, ValueError, TimeoutError):
+            return False
+    offices = [r for r in cached.get("organization_records", []) if
+               r.get("ein") == ein and r.get("address_role") == "organization" and
+               name in {filing_identity_key(v) for v in r.get("names", [])} and
+               all(isinstance(r.get(k), str) and r[k].strip() for k in ("street","city","state","postal_code"))
+               and re.fullmatch(r"\d{5}(?:-\d{4})?", r["postal_code"])]
+    for row in offices:
+        profile = dict(ein=ein, name=detail["name"], address=row["street"], city=row["city"],
+                       state=row["state"], zipcode=row["postal_code"])
+        if confirms_competing_name(master, dict(scope, office=profile), detail, []):
+            return True
+    return bool(detail.get("source_originals") and
+                ok_verified_filing.application_office(master, scope, detail, offices, deadline))
+
+
 def start(master, payload, owner):
     name = payload.get("organization_name")
     ein = payload.get("ein")
@@ -314,7 +343,12 @@ def finish(master, scope, outcome, *, store=None):
                 if (not distinct_names and detail.get("rows") and scope.get("id") and
                         not any(filing_identity_key(r["name"]) in target_names for r in rivals)):
                     try:
-                        tax_id, source = ok_verified_filing.filing_tax_id(master, detail, time.monotonic()+12, scope=scope)
+                        limit = time.monotonic()+12
+                        if matching_filing_office(master, scope, detail, limit):
+                            corroboration = "the full legal name and organization address verified for the requested EIN"
+                            tax_id, source = None, ""
+                        else:
+                            tax_id, source = ok_verified_filing.filing_tax_id(master, detail, limit, scope=scope)
                     except ok_verified_filing.CertificateUnavailable as exc:
                         return incomplete_identity(scope, detail, exc)
                     except (ValueError, OSError):
@@ -420,29 +454,45 @@ def finish(master, scope, outcome, *, store=None):
                                 result["source_note"] = result["comments"]
                             return result
                 identity_deadline = time.monotonic() + 22
+                office_confirmed = set()
+                unresolved = []
                 for identifier, name, detail in remaining:
                     # For multiple accounts, full legal name and the complete
                     # same-EIN office can bind each account separately. Never
                     # infer a rival's identity from the selected account.
                     if not detail.get("ein") and confirms_competing_name(master, scope, detail, []):
                         positives.append(detail)
+                        office_confirmed.add(identifier)
                         continue
                     if (len(remaining) == 1 and not detail.get("ein")
                             and filing_identity_key(name) == filing_identity_key(scope.get("registry_name") or scope["name"])):
                         positives.append(detail)
                         continue
                     try:
+                        if matching_filing_office(master, scope, detail, identity_deadline):
+                            positives.append(detail)
+                            office_confirmed.add(identifier)
+                            continue
                         tax_id, source = ok_verified_filing.filing_tax_id(master, detail, identity_deadline, scope=scope)
                     except ok_verified_filing.CertificateUnavailable as exc:
-                        return incomplete_identity(scope, detail, exc)
+                        unresolved.append((detail, exc))
+                        continue
                     except (ValueError, OSError, TimeoutError) as exc:
-                        raise FilingIdentityReview(f"{review} Filing {identifier} could not be verified: {exc}") from exc
+                        unresolved.append((detail, exc))
+                        continue
                     if not tax_id:
-                        raise FilingIdentityReview(f"{review} Filing {identifier} supplied no verifiable EIN.")
+                        unresolved.append((detail, None))
+                        continue
                     if tax_id == scope["ein"]:
                         positives.append(detail)
                     else:
                         rejected.append(f"{name} (filing {identifier}, EIN {tax_id[:2]}-{tax_id[2:]}, {source})")
+                if unresolved:
+                    pending, error = unresolved[0]
+                    if isinstance(error, ok_verified_filing.CertificateUnavailable):
+                        return incomplete_identity(scope, pending, error)
+                    raise FilingIdentityReview(f"{review} Filing {pending['identifier']} supplied no "
+                                               "verifiable EIN or corroborated legal name and full office address.")
                 if len(positives) > 1:
                     # Both accounts must independently identify the entered EIN. Use a
                     # later issued registration only when every rival is explicitly expired.
@@ -466,7 +516,8 @@ def finish(master, scope, outcome, *, store=None):
                     try:
                         issued = ok_verified_filing.certificate_document(positives[0].get("rows"))
                         issued_on = datetime.strptime(issued["date"], "%B %d, %Y")
-                        later = all(filing_identity_key(n) == filing_identity_key(positives[0]["name"])
+                        later = all((filing_identity_key(n) == filing_identity_key(positives[0]["name"])
+                                     or positives[0]["identifier"] in office_confirmed)
                                     and issued_on > datetime.strptime(row["date"], "%B %d, %Y")
                                     for n, row in canceled)
                     except (TypeError, KeyError, ValueError) as exc:
@@ -475,8 +526,13 @@ def finish(master, scope, outcome, *, store=None):
                         raise review
                 if positives:
                     detail = positives[0]
-                    return ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
+                    result = ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
                             verified_record_name=detail["name"]), detail, store=store)
+                    if detail["identifier"] in office_confirmed and result.get("success"):
+                        note = " The filing's legal name and full organization address matched records for the requested EIN."
+                        result["comments"] = result.get("comments", "") + note
+                        result["source_note"] = result["comments"]
+                    return result
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
     if competing and len(receipts) < len(scope["terms"]):

@@ -105,6 +105,69 @@ def filing_header_lines(lines):
     return "\n".join(text)
 
 
+def read_line_again(engine, image, box):
+    """Read the original line pixels at native size, with room for italic glyphs."""
+    xs, ys = zip(*box)
+    crop = image.crop((max(0, int(min(xs))-10), max(0, int(min(ys))-10),
+                       min(image.width, int(max(xs))+10), min(image.height, int(max(ys))+10)))
+    lines, _ = engine(crop)
+    if lines and len(lines) == 1 and float(lines[0][2]) >= .90:
+        return str(lines[0][1]).strip()
+    return ""
+
+
+def application_office(master, scope, detail, offices, deadline):
+    """Confirm the labeled legal name and office on the linked electronic filing."""
+    if not offices or detail.get("ein") or time.monotonic() >= deadline:
+        return False
+    latest = certificate_document(detail["rows"])
+    raw = verified_original(detail, scope, latest["document"])
+    if not raw:
+        return False
+    reader = PdfReader(io.BytesIO(raw))
+    if reader.is_encrypted or str(len(reader.pages)) != latest.get("pages") or len(reader.pages) < 2:
+        return False
+    images = list(reader.pages[1].images)
+    if len(images) != 1 or images[0].image.width * images[0].image.height > 12_000_000:
+        return False
+    if not master._OK_CERTIFICATE_OCR_LOCK.acquire(timeout=max(0, deadline-time.monotonic())):
+        return False
+    try:
+        if time.monotonic() >= deadline:
+            return False
+        from rapidocr_onnxruntime import RapidOCR
+        if master._OK_CERTIFICATE_OCR is None:
+            master._OK_CERTIFICATE_OCR = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
+        engine = master._OK_CERTIFICATE_OCR
+        image = images[0].image
+        lines, _ = engine(image)
+        # Preserve positions: dropping a low-confidence field could bind the next value.
+        fields = [str(t).strip() if float(c) >= .90 else "" for _,t,c in lines or []]
+        keys = [re.sub(r"[^a-z0-9]", "", t.lower()) for t in fields]
+        legal = "thelegalnameofthecharitableorganization"
+        street = "thestreetaddressofthecharitableorganization"
+        if keys.count(legal) != 1 or keys.count(street) != 1:
+            return False
+        n, a = keys.index(legal), keys.index(street)
+        if (n+1 >= a or keys[n+1] != re.sub(r"[^a-z0-9]", "", detail["name"].lower())
+                or keys[a+1:a+2] != ["address"] or keys[a+3:a+6] != ["city","state","zip"]
+                or len(fields) < a+9 or time.monotonic() >= deadline):
+            return False
+        city, state, zip_code = fields[a+6:a+9]
+        candidates = [r for r in offices if city.casefold() == r["city"].strip().casefold()
+                      and state.upper() == r["state"].strip().upper()
+                      and re.fullmatch(r"\d{5}(?:-\d{4})?", zip_code)
+                      and zip_code[:5] == r["postal_code"][:5]]
+        if not candidates:
+            return False
+        address = read_line_again(engine, image, lines[a+2][0])
+        return (time.monotonic() < deadline and bool(re.match(r"^\d+\s+\S", address))
+                and any(master.registry_street_key(address) == master.registry_street_key(r["street"])
+                        for r in candidates))
+    finally:
+        master._OK_CERTIFICATE_OCR_LOCK.release()
+
+
 def enrolled_source_keys():
     return os.environ.get("CC_OK_SOURCE_PUBLIC_KEYS", "").split()
 
