@@ -5,12 +5,12 @@
       "state": "KY",
       "record_count": 6792,
       "source_url": "https://www.ag.ky.gov/Resources/Consumer-Resources/charity/Documents/charity.pdf",
-      "source_date": "11/30/2026",
-      "downloaded_at": "2026-12-06T11:08:45.056283+00:00",
+      "source_date": "12/7/2026",
+      "downloaded_at": "2026-12-13T11:00:24.096986+00:00",
       "assets": [
         {
           "path": "downloadable-data/KY.pdf",
-          "sha256": "1a49b1d1a48b1888a61baf8c76869f4a59b1420fca3a51a9c53c2b0fce36789f"
+          "sha256": "c93dda8faaecab7abe2b5adca65d710dbefdce208b59a7524b0d69fd065946be"
         },
         {
           "path": "downloadable-data/KY-records.json",
@@ -20,42 +20,42 @@
     },
     "LA": {
       "state": "LA",
-      "record_count": 437,
+      "record_count": 431,
       "source_url": "https://www.ag.state.la.us/Charity/Registration/Listing",
       "source_date": "",
-      "downloaded_at": "2026-12-06T11:12:35.239710+00:00",
+      "downloaded_at": "2026-12-13T11:03:35.472423+00:00",
       "assets": [
         {
           "path": "downloadable-data/LA.xlsx",
-          "sha256": "fb745d73aaef0c0cfb3773c1def34be02ddc65f1a1c040732e5b8dd30730f089"
+          "sha256": "b05d2b5937c5551a128e5f486a33a151dff07be357280f600029e45faa1af238"
         },
         {
           "path": "downloadable-data/LA-original-row-images.json",
-          "sha256": "64c0e37f4b51a4f2ced6be7856c417cab6248dd01bfb808625718536871b885a"
+          "sha256": "36aaf6d8ee50446a5684ab0dc010a09efb29c33bcf4cb8e31fa2c2622856dfe4"
         },
         {
           "path": "downloadable-data/LA-original-row-images.zip",
-          "sha256": "73af05cdbef45b7671a014f5b6a0c508103a557ec3720d9f0227731b608f601c"
+          "sha256": "777978d8eb8b366131468ffb0a1a44cea613086fd4bdd225f8a4ab05e195ec73"
         }
       ]
     },
     "NH": {
       "state": "NH",
       "status": "changed",
-      "record_count": 14144,
-      "updated_label": "December 4, 2026",
-      "checksum": "0f7036f1fbaafc3fa2ac6e78e2747bc8efe878beb8681531d31a255eeeb70f19",
+      "record_count": 14151,
+      "updated_label": "December 11, 2026",
+      "checksum": "ef422b2155bb33695dafe7e7804bf2ba7d84ff37d2f5f92141b806aa8f4e7bac",
       "source_url": "https://mm.nh.gov/files/uploads/doj/remote-docs/registered-charities.pdf",
-      "source_date": "December 4, 2026",
-      "downloaded_at": "2026-12-06T11:10:41.331701+00:00",
+      "source_date": "December 11, 2026",
+      "downloaded_at": "2026-12-13T11:01:31.575152+00:00",
       "assets": [
         {
           "path": "registered-charities.pdf",
-          "sha256": "0f7036f1fbaafc3fa2ac6e78e2747bc8efe878beb8681531d31a255eeeb70f19"
+          "sha256": "ef422b2155bb33695dafe7e7804bf2ba7d84ff37d2f5f92141b806aa8f4e7bac"
         },
         {
           "path": "downloadable-data/NH-records.json",
-          "sha256": "331200998e7730a6c3d62715e83f5f34a2183f2fa1f973f2ac9872912d68d0b9"
+          "sha256": "e72ddbb338a7e1257aabe24e76095986224a14ad1e07ee29ccf3ae5d9eb75881"
         }
       ]
     },
@@ -65,11 +65,11 @@
       "source_url": "https://www.ag.ks.gov/home/showpublisheddocument/24722/639306962008000000",
       "source_date": "",
       "content_last_changed_at": "2026-11-23T09:12:18",
-      "downloaded_at": "2026-12-06T11:06:44.829111+00:00",
+      "downloaded_at": "2026-12-13T10:59:19.894885+00:00",
       "assets": [
         {
           "path": "KS_weekly_checker.py",
-          "sha256": "6426a3aaec807a05148ae34099ff9f4cea3a55eb8b60ad4e917cbb7c4de38cb7"
+          "sha256": "8396fd423b12fe51635a72d2872072b40c97c1e9e2b94ba8506dbbbe9dabca5d"
         },
         {
           "path": "downloadable-data/KS-original-row-images.json",
@@ -86,7 +86,7 @@
       "record_count": 24217,
       "source_url": "https://justice.oregon.gov/Charities/Charity/GetZip",
       "source_date": "",
-      "downloaded_at": "2026-12-06T11:10:50.040004+00:00",
+      "downloaded_at": "2026-12-13T11:01:38.389807+00:00",
       "assets": [
         {
           "path": "Charity_OR.txt",
@@ -96,7 +96,7 @@
     }
   },
   "last_run": {
-    "at": "2026-12-06T11:12:35.256105+00:00",
+    "at": "2026-12-13T11:03:35.480395+00:00",
     "errors": []
   }
 }
