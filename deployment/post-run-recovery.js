@@ -132,7 +132,9 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
                    !job.signal.aborted && contains(row)) {
           // Preserve the original evidence. The completed retry identified
           // specific filings, which is a more useful handoff than a timeout.
+          const review = next.reason_code === 'OK_FILING_IDENTITY_REVIEW' && next.identity_review;
           commit(row, {...row, reason_code:next.reason_code, status_reason:next.reason_code,
+            ...(review?.token && review.candidates?.length ? {identity_review:review} : {}),
             comments:next.comments, source_note:next.comments, raw_status_text:next.comments,
             ...(history(next) ? {search_history_url:next.search_history_url,evidence_bundle_url:next.evidence_bundle_url} : {}),
             ...(snapshot(next) ? {evidence_url:next.evidence_url,evidence_capture:next.evidence_capture} : {}),

@@ -60,6 +60,28 @@ async function test(base) {
     if (calls) assert.equal(h.events[0].outcome,changed?'recovered':'unresolved');
   }
   if (base.state==='OK') {
+    const candidate = {id:'filing-1',identifier:'4312087813',name:base.organization_name,
+      source_url:'https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312087813',decision:''};
+    const review = {token:'test-signed-review',scope:'this_snapshot',exclusive:true,candidates:[candidate]};
+    const retry = {...failed,reason_code:'OK_FILING_IDENTITY_REVIEW',identity_review:review,
+      comments:'Compare the filing with the organization.',search_history_url:history};
+    for (const sequence of [[retry],[failed,retry]]) {
+      let n=0;
+      const saved=harness(failed,()=>sequence[n++]);
+      await saved.runner.start([failed],{});
+      assert.equal(saved.row.identity_review,review);
+      assert.equal(win.CCIdentityReview.statusLabel(saved.row),'Confirm match');
+      assert.equal(saved.row.search_history_url,history);
+      assert.equal(saved.events[0].outcome,'unresolved');
+      await saved.runner.start([saved.row],{});
+      assert.equal(saved.calls,sequence.length);
+    }
+    for (const other of [{...retry,ein:'000000000'}, {...retry,state:'MI'},
+      {...retry,identity_review:{...review,token:''}}, {...retry,identity_review:{...review,candidates:[]}}]) {
+      const saved=harness(failed,()=>other);
+      await saved.runner.start([failed],{});
+      assert.equal(saved.row.identity_review,undefined);
+    }
     for (const final of [good, {...failed,reason_code:'OK_CERTIFICATE_READ_INCOMPLETE'}]) {
       const queued = {...failed, reason_code:'OK_CERTIFICATE_READ_INCOMPLETE',ok_document_retry_id:'bound-document'};
       const seen=[];

@@ -60,14 +60,18 @@
       const original = snapshotPath.test(r.evidence_url || '') ? r.evidence_url : '';
       const candidates = historyOnly ? [] : (r.identity_review?.candidates || [])
         .filter(candidate => candidate.decision !== 'reject' && snapshotPath.test(candidate.evidence_url || ''));
-      for (const candidate of candidates) {
+      const filingLinks = r.state === 'OK' && !historyOnly && r.identity_review?.token
+        ? (r.identity_review.candidates || []).filter(c => c.decision !== 'reject' && !snapshotPath.test(c.evidence_url || '')
+          && /^\d{1,20}$/.test(c.identifier) && c.source_url === 'https://business.sos.ok.gov/corp/charityDetail.aspx?id=' + c.identifier)
+        : [];
+      for (const candidate of [...candidates, ...filingLinks]) {
         const appliedGeorgiaRecord = r.state === 'GA' && r.success === true && !r.confirmation_required
           && r.matched_registry_identifier && candidate.identifier === r.matched_registry_identifier
           && candidate.name === r.matched_registry_name;
         candidateRows.push([r.state, candidate.name, candidate.identifier,
           candidate.decision === 'accept' ? 'Identity accepted' : appliedGeorgiaRecord
             ? 'Registry match used in State Results' : 'Awaiting identity confirmation',
-          new URL(candidate.evidence_url, location.origin).href]);
+          snapshotPath.test(candidate.evidence_url || '') ? new URL(candidate.evidence_url, location.origin).href : candidate.source_url]);
       }
       const path = historyOnly ? historyPath : original || historyPath
         || (candidates.length === 1 ? candidates[0].evidence_url : '');
