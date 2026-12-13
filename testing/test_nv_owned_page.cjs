@@ -45,7 +45,14 @@ test('user-owned or navigating tabs are relinquished without closing or searchin
 test('expired, discarded, wrong window, replaced document and failed form fall back to an ordinary fresh navigation', async()=>{
   for(const options of [{held:{expiresAt:900}},{tab:{discarded:true}},{tab:{windowId:7}},
       {reply:{documentId:'different'}},{reply:{ok:false}},{origin:'elsewhere'}]){
-    const t=session(options),job=t.job();await t.env.takeNevadaPage(job);
+    const t=session(options),job=t.job();
+    const remove=t.env.removeOwned;
+    t.env.removeOwned=async id=>{
+      if (job.tab===id) job.closed=true; // Chrome may dispatch onRemoved before remove resolves.
+      await remove(id);
+    };
+    await t.env.takeNevadaPage(job);
+    assert.ok(!job.closed);
     assert.equal(job.tab,null);assert.equal(job.finalFourReusableForm,undefined);assert.deepEqual(t.removed,[2]);
   }
 });

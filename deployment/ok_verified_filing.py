@@ -277,7 +277,10 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
             or re.sub(r"[^a-z0-9]", "", detail["name"].lower()) != re.sub(r"[^a-z0-9]", "", expected_name.lower())):
         raise ValueError("The selected filing does not match this Oklahoma check.")
     status = detail.get("status")
-    if status not in {"Active", "In Existence", "Expired"}:
+    first_pass = scope.get("kind") == "ok-first-pass-v1"
+    if not isinstance(status, str) or not status.strip() or len(status) > 100:
+        raise ValueError("The matched Oklahoma filing did not display a readable status.")
+    if not first_pass and status not in {"Active", "In Existence", "Expired"}:
         raise ValueError("This registry status needs the complete Oklahoma classification.")
     image = detail.get("image")
     certificate_only = (image is None and scope.get("kind") == "ok-first-pass-v1"
@@ -290,6 +293,24 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
                                             identifier=identifier, record_name=detail["name"])
         meta, pixels = state_snapshots.validate_asset(capture, state="OK", ein=scope["ein"], run_id=scope["id"])
     rows = detail.get("rows")
+    if status not in {"Active", "In Existence", "Expired"}:
+        # Use only the selected entity's status field. A historical cancellation
+        # elsewhere on the page cannot override the current registration.
+        terminal = status.strip().casefold() in {
+            "withdrawn", "terminated", "canceled", "cancelled", "closed", "dissolved", "revoked", "inactive"
+        }
+        note = f"Oklahoma lists {detail['name']} (filing {identifier}) as {status}."
+        if not terminal:
+            note += " Review the displayed status and filing history to confirm the registration outcome."
+        result = dict(state="OK", ein=scope["ein"], organization_name=name,
+                      status="Closed / Withdrawn / Canceled" if terminal else "Unable to Confirm",
+                      reason_code="OK_TERMINAL_FILING_STATUS" if terminal else "OK_FILING_PERIOD_REVIEW",
+                      success=terminal, matched_registry_identifier=identifier, matched_registry_name=detail["name"],
+                      raw_status_text=status, source_url=detail["url"], source_note=note, comments=note)
+        if not certificate_only:
+            ref = state_snapshots.archive(capture, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
+            result.update(evidence_url=ref["url"], evidence_capture="captured")
+        return result
     if (status == "Expired" and isinstance(rows, list) and len(rows) == 1
             and isinstance(rows[0], dict) and rows[0].get("type") == "Notice of Registration Exemption"
             and re.fullmatch(r"[0-9]{1,16}", str(rows[0].get("document", "")))
@@ -304,7 +325,6 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
                     source_url=detail["url"], matched_registry_identifier=identifier, matched_registry_name=detail["name"],
                     raw_status_text=status, evidence_url=ref["url"], evidence_capture="captured")
     choices = latest_filings(rows)
-    first_pass = scope.get("kind") == "ok-first-pass-v1"
     def filing_review(reason):
         if not first_pass:
             raise ValueError("Oklahoma has competing records. " + reason)

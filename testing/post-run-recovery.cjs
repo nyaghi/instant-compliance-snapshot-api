@@ -23,6 +23,18 @@ function harness(first, lookup) {
 async function test(base) {
   const failed = {...base,status:'Unable to Confirm',success:false,reason_code:'OK_SEARCH_INCOMPLETE'};
   const good = {...base,status:'Current',success:true,evidence_url:pdf};
+  if (base.state === 'NV') {
+    const review = {token:'signed-fixture',scope:'this_snapshot',candidates:[{id:'1',name:base.organization_name}]};
+    for (const [next,expected] of [
+      [{...failed,identity_review:review},true],
+      [{...failed,identity_review:{...review,token:''}},false],
+      [{...failed,ein:'000000000',identity_review:review},false]
+    ]) {
+      const h=harness(failed,()=>next); await h.runner.start([failed],{});
+      assert.equal(h.row.identity_review === review, expected);
+      if (expected) assert.equal(h.events[0].outcome,'identity_review');
+    }
+  }
   if (base.state === 'GA') {
     const c = {identifier:base.matched_registry_identifier, name:base.organization_name};
     const row = {...good, matched_registry_name:c.name, evidence_url:'', identity_review:{candidates:[c]}};

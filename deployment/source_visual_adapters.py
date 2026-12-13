@@ -489,12 +489,12 @@ def ca_registration_without_expiration(text, name, number, *, revoked=False, ide
  if 'Reporting Status' not in lines:
   # The compact panel omits both labels. Bind the visible values to the
   # registration already selected in this lookup before capturing its pixels.
-  if revoked or not identity:return False
+  if not identity:return False
   entity_id,status,initial=identity
   from datetime import date
   try:shown_date=date.fromisoformat(initial).strftime('%m/%d/%Y')
   except (TypeError,ValueError):return False
-  if (status!='Registered' or not re.fullmatch(r'\d+',entity_id)
+  if (status!=('Revoked' if revoked else 'Registered') or not re.fullmatch(r'\d+',entity_id)
       or not re.fullmatch(re.escape(name)+r'\s+-\s+'+entity_id,entity,re.I)
       or value('Initial Registration Date')!=shown_date):return False
  return (bool(re.fullmatch(re.escape(name)+r'\s+-\s+\d+',entity,re.I))

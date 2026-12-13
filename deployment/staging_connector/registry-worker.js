@@ -1186,7 +1186,6 @@ async function takeNevadaPage(job) {
   if (!held || held.sourceTab !== job.sender.tab.id || held.sourceDocument !== job.sender.documentId) return;
   nvIdle = null; // Claim before awaiting Chrome; only one job can consume this page.
   if (!owned.has(held.id)) return;
-  job.tab = held.id;
   let accepted = false;
   try {
     const tab = await chrome.tabs.get(held.id);
@@ -1195,6 +1194,8 @@ async function takeNevadaPage(job) {
         || tab.windowId !== source.windowId || !auroraBackgroundTrial({url:source.url})) return;
     const u = new URL(tab.url);
     if (u.origin !== registryOrigin('NV') || u.pathname !== '/portal/public/') return;
+    if (job.closed) return;
+    job.tab = held.id;
     const end = Math.min(Date.now()+3500,job.activeExpiresAt);
     const value = await registryReadinessMessage(job,{action:'registry-nv-next-search',
       document:held.document,deadline:end},end);
@@ -1206,12 +1207,12 @@ async function takeNevadaPage(job) {
     await registryNevadaBackgroundBegin(job);
   } catch { /* Unusable retained page: use ordinary navigation before submitting a query. */ }
   finally {
-    if (!accepted && !job.closed) {
+    if (!accepted && job.tab === held.id) job.tab = null; // onRemoved must not cancel the fresh lookup.
+    if (!accepted && owned.has(held.id)) {
       const tab = await chrome.tabs.get(held.id).catch(()=>null);
       if (tab && (tab.active || tab.pendingUrl || !tab.url?.startsWith(registryOrigin('NV')+'/portal/public/')))
         owned.delete(held.id);
       else await removeOwned(held.id);
-      if (job.tab === held.id) job.tab = null;
     }
   }
 }

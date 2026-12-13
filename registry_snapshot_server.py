@@ -10382,6 +10382,7 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
         validation_note = TN_INCOMPLETE_NOTES.get(reason, "")
     why = (validation_note if validation_note else
            "Nevada did not finish checking another candidate within the time allowed after saving the primary record." if state == "NV" and reason == "NY_CONNECTOR_NV_FOLLOWUP_TIMEOUT" else
+           "The Nevada search tab closed before the lookup finished." if state == "NV" and reason == "NY_CONNECTOR_BROWSER_CLOSED" else
            "The registry lookup reached its time limit before all required records were confirmed." if reason == "NY_CONNECTOR_TIMEOUT" else
            "Alabama presented another verification challenge after two bounded code submissions; the search remains incomplete." if state == "AL" and attempts >= 2 and reason == "NY_CONNECTOR_AL_VERIFICATION_REQUIRED" else
            "Alabama's verification image could not be read with sufficient confidence; the search remains incomplete." if state == "AL" and reason == "NY_CONNECTOR_AL_IMAGE_UNCERTAIN" else
@@ -10510,6 +10511,7 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
             "Their identity remains unconfirmed; use Accept or Reject match to review them. "
             "Rejecting them does not establish non-registration because the search is incomplete.")
     tn_failure_note = result.source_note if state == "TN" and validation_note else ""
+    nv_failure_note = result.source_note if state == "NV" else ""
     started = time.perf_counter() - max(0, time.time() - record["issued"])
     # An incomplete later AL query can return before the continuation installs
     # its evidence context. Preserve already validated candidate images in the
@@ -10529,7 +10531,9 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
     data["reviewed_alternate_names"] = list(record.get("alternate_names", []))
     # NY transport codes are shared internally; their generic comment fallback
     # must not erase the actual verification/timeout cause for these sources.
-    data["comments"] = tn_failure_note or result.source_note
+    data["comments"] = tn_failure_note or nv_failure_note or result.source_note
+    if nv_failure_note:
+        data["source_note"] = nv_failure_note
     if tn_failure_note:
         data["source_note"] = tn_failure_note
     if state == "AL":
@@ -33880,6 +33884,8 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
                 "A later calculated filing date does not override this explicit No.")
 
     if state == "WI" and getattr(result, "reason_code", "") in {"WI_FOUNDATION_IDENTITY_REVIEW", "WI_IDENTITY_VERIFICATION_REQUIRED"}:
+        return note
+    if state == "AR" and getattr(result, "status_reason", "") == "AR_NAME_LENGTH_IDENTITY_REVIEW" and note:
         return note
     if state == "AR" and getattr(result, "reason_code", "") in {
         "AR_RELATED_ENTITY_EIN_UNAVAILABLE", "AR_APPROVED_NAME_EIN_CONFIRMATION"

@@ -120,6 +120,14 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
         if (update && !job.signal.aborted && contains(row)) {
           commit(row, update);
           outcome = 'recovered';
+        } else if (kind === 'status' && row.state === 'NV' && next?.state === 'NV' &&
+                   /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
+                   next.identity_review?.scope === 'this_snapshot' && next.identity_review.token &&
+                   next.identity_review.candidates?.length && !job.signal.aborted && contains(row)) {
+          // Preserve the fresh signed decision and its attached evidence together.
+          commit(row, {...next, _request_id:row._request_id,
+            reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
+          outcome = 'identity_review';
         } else if (!retryAt && kind === 'status' && row.state === 'MS' && next?.state === 'MS' &&
                    row.reason_code !== 'MS_SEARCH_ACCESS_DENIED' && next.reason_code === 'MS_SEARCH_INTERRUPTED' && plan(next) === 'status' &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&

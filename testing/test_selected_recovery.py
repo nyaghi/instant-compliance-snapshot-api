@@ -29,6 +29,11 @@ def replay_case(org, panel):
     initial = re.search(r'Initial Registration Date\s+(\d{2}/\d{2}/\d{4})', compact)[1]
     identity = ('5302069', 'Registered', datetime.strptime(initial, '%m/%d/%Y').date().isoformat())
     assert ca_registration_without_expiration(compact, name, number, identity=identity)
+    revoked_compact = compact.replace('Registered','Revoked')
+    revoked_identity = (identity[0], 'Revoked', identity[2])
+    assert ca_registration_without_expiration(revoked_compact, name, number, revoked=True, identity=revoked_identity)
+    for different in (None, identity, (identity[0], 'Revoked', '1900-01-01'), ('5302068', *revoked_identity[1:])):
+        assert not ca_registration_without_expiration(revoked_compact, name, number, revoked=True, identity=different)
     for different in (None, ('5302068', *identity[1:]), (identity[0], 'Pending', identity[2]),
                       (*identity[:2], None), (*identity[:2], '1900-01-01')):
         assert not ca_registration_without_expiration(compact, name, number, identity=different)

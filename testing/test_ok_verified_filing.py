@@ -40,6 +40,20 @@ def case(name, ein, number="4313036918"):
 
 
 class VerifiedFiling(unittest.TestCase):
+    def test_nonrenewal_status_preserves_the_selected_record(self):
+        scope, detail = case("Registry Sample Foundation", "123456789")
+        scope["kind"] = "ok-first-pass-v1"
+        with tempfile.TemporaryDirectory() as tmp:
+            store = SQLiteStore(str(Path(tmp)/"snapshots.sqlite"))
+            for label, expected in (("Canceled", "Closed / Withdrawn / Canceled"), ("Pending", "Unable to Confirm")):
+                row = ok.recover(master, scope, dict(detail, status=label), store=store)
+                self.assertEqual(row["status"], expected)
+                self.assertEqual(row["source_url"], detail["url"])
+                self.assertIn(label, row["comments"])
+                self.assertTrue(saved_pdf(Path(row["evidence_url"]).stem, store)[1].startswith(b"%PDF-"))
+                with self.assertRaisesRegex(ValueError, "tax ID"):
+                    ok.recover(master, scope, dict(detail, status=label, ein="999999999"), store=store)
+
     def test_unavailable_document_retains_selected_filing_for_document_only_recovery(self):
         roster = os.getenv("CC_OK_TEST_ROSTER")
         orgs = json.loads(Path(roster).read_text(encoding="utf-8-sig")) if roster else [dict(name="YWCA USA, Inc", ein="13-1624103")]
