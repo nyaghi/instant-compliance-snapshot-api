@@ -96,7 +96,10 @@ class MichiganNegativeConfirmation(unittest.TestCase):
                     result = cc.search_mi_http_completion_probe(
                         self.org, time.perf_counter() + 100, retry_empty_ein=retry)
                 retry.assert_called_once_with()
-                names.assert_not_called()
+                if reason == "MI_BROWSER_EIN_NO_MATCH":
+                    names.assert_called_once()
+                else:
+                    names.assert_not_called()
                 self.assertIn("Initial Michigan EIN search returned zero records", result.source_attempts[0])
                 self.assertEqual(result.source_attempts[1], "fresh EIN evidence")
                 self.assertEqual(result.status.casefold(), retry_status.casefold())

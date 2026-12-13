@@ -189,6 +189,11 @@
         if (review.exclusive && candidate.suggested) add(card, 'p', 'Suggested match · confirm before using its status', 'mb-1 text-xs font-semibold text-slate-900');
         add(card, 'p', candidate.name, 'font-semibold');
         add(card, 'p', [candidate.identifier, candidate.location].filter(Boolean).join(' · '), 'mt-1 text-xs');
+        if (result.state === 'OK' && /^\d{1,20}$/.test(candidate.identifier) &&
+            candidate.source_url === 'https://business.sos.ok.gov/corp/charityDetail.aspx?id=' + candidate.identifier) {
+          const link = add(card, 'a', 'Open Oklahoma filing ' + candidate.identifier, 'mt-1 block text-xs underline');
+          link.href = candidate.source_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        }
         if (candidate.group_identity) {
           const group = candidate.group_identity;
           add(card, 'p', `Entered EIN: ${group.requested_ein} · Registry group-return EIN: ${group.registry_ein}`, 'mt-1 text-xs font-semibold');

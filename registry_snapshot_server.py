@@ -10970,6 +10970,9 @@ def final_four_connector_request(payload, origin):
             result = ok_first_pass.finish(sys.modules[__name__], scope, payload.get("outcome"))
             return 200, dict(result, app_version=APP_VERSION, execution_version=APP_VERSION)
         except ok_first_pass.FilingIdentityReview as exc:
+            choices = ok_first_pass.review_choices(sys.modules[__name__], scope, payload["outcome"], exc)
+            if choices is not None:
+                return 200, dict(choices, app_version=APP_VERSION, execution_version=APP_VERSION)
             note = str(exc)
             row = dict(state="OK", ein=scope["ein"], organization_name=scope["name"],
                        success=False, status="Unable to Confirm", reason_code="OK_FILING_IDENTITY_REVIEW",
@@ -18410,7 +18413,7 @@ def search_mi_name_fallback(page, org, *, confirm_ein=False):
         if (not confirm_ein and stage in {"budget", "form", "search_response", "results_frame"}
                 and isinstance(progress, dict)
                 and progress.get("completed_ein_identity") == (org.organization_name, canonical_ein_digits(org.ein))
-                and time.perf_counter() >= deadline):
+                and int((deadline - time.perf_counter()) * 1000) <= 0):
             result.status = checker.STATUS_NOT_REGISTERED
             result.success = True
             result.error = ""
@@ -18820,12 +18823,18 @@ def search_mi_http_completion_probe(org, lookup_deadline=None, *, retry_empty_ei
                     result.source_attempts.extend(attempts)
                     result._cc_mi_browser_ein_confirmed_empty = True
             submitted_text = sc_html_to_text(submitted.text or "")
-            if (retry_empty_ein is None and mi_http_names_enabled(org) and lookup_deadline is not None
+            confirmed_empty = getattr(result, "_cc_mi_browser_ein_confirmed_empty", False) is True
+            if (((retry_empty_ein is None and mi_http_names_enabled(org)) or confirmed_empty) and lookup_deadline is not None
                     and re.search(r"\b0\s+record\(s\)\s+found\b|\bno\s+records?\s+found\b|\bno\s+results?\s+found\b", submitted_text, re.I)):
                 result._cc_mi_light_name_deadline = min(lookup_deadline, time.perf_counter() + 20.0)
                 if trial_identity():
                     unmatched=[]
-                    result._cc_mi_completed_empty_names = mi_name_http_empty_queries(session, org, headers, result._cc_mi_light_name_deadline, unmatched_queries=unmatched)
+                    # After two exact-EIN zeros, reserve most of the single light-name
+                    # window for the browser if the public form returns candidates.
+                    http_deadline = result._cc_mi_light_name_deadline
+                    if confirmed_empty:
+                        http_deadline = min(http_deadline, time.perf_counter()+6)
+                    result._cc_mi_completed_empty_names = mi_name_http_empty_queries(session, org, headers, http_deadline, unmatched_queries=unmatched)
                     result._cc_mi_completed_unmatched_names = unmatched
                 else:
                     result._cc_mi_completed_empty_names = mi_name_http_empty_queries(session, org, headers, result._cc_mi_light_name_deadline)
@@ -42510,7 +42519,7 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
     best_ak_identity_result: dict | None = None
     mi_attempt_history: list[dict] = []
     me_attempt_history: list[dict] = []
-    mi_progress = {"identity": (organization_name, canonical_ein_digits(ein))} if state == "MI" else None
+    mi_progress = {"identity": (canonical_name_punctuation(organization_name), canonical_ein_digits(ein))} if state == "MI" else None
     me_progress = {"deadline": time.perf_counter() + 265, "completed": set()} if state == "ME" else None
     wi_progress = {"attempted": [], "completed": set()} if state == "WI" else None
     fl_final_recovery = False

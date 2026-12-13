@@ -12,6 +12,55 @@ class FilingIdentityReview(ValueError):
     """Completed state searches produced plausible identities requiring review."""
 
 
+def review_choices(master, scope, outcome, review, *, store=None):
+    """Create a signed identity decision from the validated first-page candidates."""
+    candidates = getattr(review, "candidates", ())
+    if not candidates:
+        return None
+    row = dict(state="OK", ein=scope["ein"], organization_name=scope["name"],
+               success=False, status="Unable to Confirm", reason_code="OK_FILING_IDENTITY_REVIEW",
+               status_reason="OK_FILING_IDENTITY_REVIEW", source_url=SEARCH_URL,
+               comments=str(review), source_note=str(review))
+    row = attach_receipts(scope, outcome["receipts"], row, store=store)
+    records = []
+    deadline = time.monotonic() + 8
+    for identifier, name, detail in candidates:
+        url = ok_verified_filing.DETAIL_URL + identifier
+        record = dict(name=name, identifier=identifier, url=url, _identity_outcome="possible",
+                      status="Unable to Confirm")
+        if detail:
+            if detail.get("ein") and str(detail["ein"]).replace("-", "") != scope["ein"]:
+                continue
+            record.update(location=str(detail.get("address") or "")[:500],
+                          raw_status=str(detail.get("status") or "")[:100])
+            try:
+                # Interpret only captured originals here. Never launch another registry search for a card.
+                def unavailable(number):
+                    raise ok_verified_filing.CertificateUnavailable("The original was not captured.")
+                result = ok_verified_filing.recover(master, dict(scope, identifier=identifier,
+                    verified_record_name=name), detail, fetch=unavailable, store=store, deadline=deadline)
+                record.update(status=result["status"], evidence_url=result.get("evidence_url", ""),
+                              expiration=result.get("computed_due_date", ""))
+            except (ValueError, OSError, ok_verified_filing.PdfReadError):
+                pass
+        records.append(record)
+    master.attach_identity_review(row, dict(records=records, exclusive=True,
+        search_complete=(outcome.get("phase")=="complete" and len(outcome["receipts"])==len(scope["terms"])
+                         and all(not r["paged"] for r in outcome["receipts"]))))
+    return row
+
+
+def regional_university_variant(name, known_names):
+    """A geographic modifier identifies a different university in an otherwise exact title."""
+    words = re.findall(r"[a-z0-9]+", name.lower())
+    for i, word in enumerate(words):
+        if word in {"north", "south", "east", "west", "central", "northern", "southern", "eastern", "western"}:
+            if words[max(0,i-2):i] == ["university", "of"] and filing_identity_key(
+                    " ".join(words[:i] + words[i+1:])) in known_names:
+                return True
+    return False
+
+
 def incomplete_identity(scope, detail, error):
     note = (f"Oklahoma returned filing {detail['identifier']} for {detail['name']}. "
             f"Its identity is unconfirmed because the state document could not be read: {error}")
@@ -357,8 +406,11 @@ def finish(master, scope, outcome, *, store=None):
                         corroboration = "the EIN in " + source
                 if not corroboration and not distinct_names:
                     options = list(dict.fromkeys(f"{item['name']} ({item['id']})" for item in [selected, *rivals]))
-                    raise FilingIdentityReview("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
+                    review = FilingIdentityReview("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
                                  + "; ".join(options[:5]) + (f" and {len(options)-5} more" if len(options)>5 else "") + ".")
+                    by_id = {r["id"]:r for r in [*rivals, selected]}
+                    review.candidates = [(i,r["name"],detail if i==selected["id"] else None) for i,r in by_id.items()]
+                    raise review
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
         result = ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
@@ -399,10 +451,15 @@ def finish(master, scope, outcome, *, store=None):
                                 if filing_name_key(name) in targets or
                                 (scope.get("registry_name") and filing_identity_key(name) == filing_identity_key(scope["registry_name"])) or
                                 master.registry_name_is_safe_for_org(name, scope["name"], scope["ein"]))
+            exact = {filing_identity_key(n) for n in [scope["name"], *scope["alternate_names"]]}
+            if any(filing_identity_key(n) in exact for _, n in candidates):
+                candidates = [(i,n) for i,n in candidates if filing_identity_key(n) in exact
+                              or not regional_university_variant(n, exact)]
             if candidates:
                 review = FilingIdentityReview("Oklahoma returned plausible filings: " +
                     "; ".join(f"{name} ({identifier})" for identifier, name in candidates[:5]) +
                     ". Compare the filing EIN with the requested organization.")
+                review.candidates = [(i,n,None) for i,n in candidates]
                 if outcome.get("inspect_candidates") is not True or len(candidates) > 3:
                     raise review
                 details = outcome.get("candidate_details")
@@ -410,7 +467,8 @@ def finish(master, scope, outcome, *, store=None):
                     return {"phase": "inspect-filings",
                             "filings": [{"id": identifier, "name": name} for identifier, name in candidates]}
                 if not isinstance(details, list) or len(details) != len(candidates):
-                    raise review
+                    raise FilingIdentityReview("Oklahoma did not return all requested candidate details.")
+                validated = []
                 positives = []
                 canceled = []
                 remaining = []
@@ -418,7 +476,8 @@ def finish(master, scope, outcome, *, store=None):
                     if (not isinstance(detail, dict) or detail.get("identifier") != identifier or
                             detail.get("url") != ok_verified_filing.DETAIL_URL + identifier or
                             filing_name_key(str(detail.get("name", ""))) != filing_name_key(name)):
-                        raise review
+                        raise ValueError("Oklahoma candidate detail differs from the requested filing.")
+                    validated.append((identifier, name, detail))
                     try:
                         latest = ok_verified_filing.latest_filings(detail.get("rows"))
                     except (ValueError, TypeError, KeyError):
@@ -428,6 +487,7 @@ def finish(master, scope, outcome, *, store=None):
                         canceled.append((name, latest[0]))
                     else:
                         remaining.append((identifier, name, detail))
+                review.candidates = validated
                 current = [d for _, _, d in remaining if d.get("status") in {"Active", "In Existence"}]
                 if len(current) == 1 and len(remaining) > 1 and not canceled:
                     selected = current[0]
@@ -486,13 +546,14 @@ def finish(master, scope, outcome, *, store=None):
                     if tax_id == scope["ein"]:
                         positives.append(detail)
                     else:
+                        review.candidates = [r for r in review.candidates if r[0] != identifier]
                         rejected.append(f"{name} (filing {identifier}, EIN {tax_id[:2]}-{tax_id[2:]}, {source})")
                 if unresolved:
                     pending, error = unresolved[0]
                     if isinstance(error, ok_verified_filing.CertificateUnavailable):
                         return incomplete_identity(scope, pending, error)
-                    raise FilingIdentityReview(f"{review} Filing {pending['identifier']} supplied no "
-                                               "verifiable EIN or corroborated legal name and full office address.")
+                    review.args = (f"{review} Filing {pending['identifier']} supplied no verifiable EIN or corroborated legal name and full office address.",)
+                    raise review
                 if len(positives) > 1:
                     # Both accounts must independently identify the entered EIN. Use a
                     # later issued registration only when every rival is explicitly expired.

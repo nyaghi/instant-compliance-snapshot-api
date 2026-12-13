@@ -263,7 +263,7 @@ def filing_tax_id(master, detail, deadline, *, scope=None):
     return None, ""
 
 
-def recover(master, scope, detail, *, fetch=public_document, store=None):
+def recover(master, scope, detail, *, fetch=public_document, store=None, deadline=None):
     name = scope["name"]
     visible_ein = str(detail.get("ein") or "").strip()
     if visible_ein and re.sub(r"[^0-9]", "", visible_ein) != re.sub(r"[^0-9]", "", scope["ein"]):
@@ -354,7 +354,7 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
             return filing_review(f"Document {latest['document']} could not be verified against the filing history.")
         raise ValueError("The document page count differs from the filing history.")
     # This explicit post-run action can afford a cold start of the existing OCR reader.
-    deadline = time.monotonic() + 20
+    deadline = min(deadline, time.monotonic()+20) if deadline is not None else time.monotonic()+20
     due, reading = master.ok_certificate_expiration(raw, detail["name"], deadline=deadline, first_page_only=True)
     if not due:
         if len(choices) == 2 and reading != "Certificate interpretation allowance exhausted.":
@@ -416,5 +416,5 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
     return dict(state="OK", ein=scope["ein"], organization_name=name, status=master.status_from_calendar_date(due),
                 reason_code="OK_VERIFIED_CERTIFICATE" if scope.get("kind") == "ok-first-pass-v1" else "OK_USER_SELECTED_VERIFIED_CERTIFICATE", success=True, comments=note, source_note=note,
                 source_url=detail["url"], matched_registry_identifier=identifier, matched_registry_name=detail["name"],
-                raw_status_text=f"{status} | {latest['document']} | Certificate Expiration Date: {due.isoformat()}",
+                computed_due_date=due.isoformat(), raw_status_text=f"{status} | {latest['document']} | Certificate Expiration Date: {due.isoformat()}",
                 evidence_url=ref["url"], evidence_capture="captured")
