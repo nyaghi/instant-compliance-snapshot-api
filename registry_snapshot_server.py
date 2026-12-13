@@ -10411,6 +10411,14 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
             result.status = "Site Not Reachable"
             result.reason_code = "MS_SEARCH_ACCESS_DENIED"
             result.source_note = "Mississippi refused access to the submitted search. Its registration result could not be read."
+            confirmed = sum(item["query"].get("operation") == "search" for item in record.get("completed", []))
+            term = ((record.get("pending") or {}).get("query") or {}).get("name")
+            if confirmed and term:
+                result.status = "Unable to Confirm"
+                result.reason_code = "MS_PARTIAL_SEARCH_DENIED"
+                searches = "search" if confirmed == 1 else "searches"
+                result.source_note = (f"Mississippi answered {confirmed} {searches}, then denied the search for "
+                                      f"“{term}”. Registration remains unconfirmed.")
         elif reason == "NY_CONNECTOR_MS_SEARCH_COOLDOWN":
             result.status = "Site Not Reachable"
             result.reason_code = "MS_SEARCH_COOLDOWN"

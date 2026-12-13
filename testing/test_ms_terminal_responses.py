@@ -45,3 +45,50 @@ class MississippiResponses(TestCase):
             self.assertEqual(failed["reason"],"NY_CONNECTOR_MS_SEARCH_UNAVAILABLE")
             self.assertEqual(failed["ms_diagnostic"]["http_status"],503)
             self.assertNotIn("evidence",failed)
+
+    def test_partial_retry_requires_a_new_confirmed_response(self):
+        import json
+        source = Path(__file__).resolve().parents[1] / "deployment/staging_connector"
+        with sync_playwright() as pw, pw.chromium.launch() as browser:
+            page = browser.new_page()
+            statuses = iter([403, 200])
+            requests = []
+            def serve(route):
+                if "ExecuteSearch" in route.request.url:
+                    requests.append(route.request.post_data_json["entityName"])
+                    status = next(statuses)
+                    route.fulfill(status=status, content_type="application/json",
+                                  body=json.dumps({"d":json.dumps("")}) if status == 200 else "Forbidden")
+                else:
+                    route.fulfill(body=HTML, content_type="text/html")
+            page.route("**/*", serve)
+            page.add_init_script("""window.chrome={runtime:{id:'fixture',onMessage:{addListener(f){window.listener=f}}}};
+              window.command=(name,confirmed,budget)=>new Promise(resolve=>listener({action:'registry-ms',
+                query:{state:'MS',operation:'search',name}, requireFreshGrid:true,
+                requireConfirmedResponse:confirmed,budgetMs:budget},{id:'fixture'},resolve));""")
+            page.goto(URL)
+            for file in ("registry-ms-main.js","registry-content.js"):
+                page.add_script_tag(content=(source/file).read_text(encoding="utf-8"))
+            page.evaluate("""() => {
+              const grid=document.querySelector('#kendoSearchResults');
+              grid.style.display='block';
+              document.querySelector('#SearchButton').onclick=()=>{
+                const x=new XMLHttpRequest();
+                x.open('POST','/Services/Common/IFSServices.asmx/ExecuteSearch');
+                x.send(JSON.stringify({entityName:document.querySelector('input').value}));
+              };
+            }""")
+            name="BEVERLY HOSPITAL ADDISON"
+            first=page.evaluate("n=>command(n,false,2000)",name)
+            self.assertEqual(first['ms_diagnostic']['http_status'],403)
+            self.assertFalse(first['ok'])
+            retry=page.evaluate("n=>command(n,true,3000)",name)
+            self.assertTrue(retry['ok'],retry)
+            self.assertEqual(retry['evidence']['total'],0)
+            self.assertEqual(requests,[name,name])
+            page.evaluate("""() => {document.querySelector('#SearchButton').onclick=()=>{
+              document.querySelector('.k-pager-info').textContent='No Matches Found.';
+            }}""")
+            stale=page.evaluate("n=>command(n,true,700)",name)
+            self.assertFalse(stale['ok'])
+            self.assertNotIn('evidence',stale)

@@ -12,7 +12,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     return !!(row.identity_review?.candidates?.length || row.identity_review_decision || row.confirmation_required ||
       (row.state === 'OK' && ['OK_FILING_IDENTITY_REVIEW','OK_FILING_PERIOD_REVIEW'].includes(row.reason_code)) ||
       (row.state === 'MA' && [row.reason_code, row.status_reason].includes('MA_SELECTED_ACCOUNT_MISSING_EIN')) ||
-      (row.state === 'MS' && row.reason_code === 'MS_SEARCH_COOLDOWN') ||
+      (row.state === 'MS' && ['MS_SEARCH_COOLDOWN','MS_PARTIAL_SEARCH_DENIED'].includes(row.reason_code)) ||
       row.identity_review_evidence_final || /maintenance/i.test(row.reason_code || '') ||
       /\b(?:under maintenance|temporarily unavailable due to (?:system |scheduled )?maintenance)\b/i.test(row.raw_status_text || ''));
   }

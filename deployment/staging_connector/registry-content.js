@@ -2094,7 +2094,7 @@
       throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
     return {rows,pages};
   }
-  async function msSearch(query,deadline,requireFreshGrid=false) {
+  async function msSearch(query,deadline,requireFreshGrid=false,requireConfirmedResponse=false) {
     msLastRows=null;msLastPages=null;msLastQuery=null;
     msLastDiagnostic={visibility:document.visibilityState,ready_state:document.readyState,
       reused_form:requireFreshGrid,grid_rebound:!requireFreshGrid,
@@ -2152,6 +2152,7 @@
     try {
     const found=await wfcAwait("content:msSearch:1667:16",()=>(wait(()=>{
       if(httpFailure)throw new Error(httpFailure);
+      if(requireConfirmedResponse && !response)return null;
       const grid=(gridRebound||response)?msGrid(query):null;
       if(!grid || !response || !requireFreshGrid)return grid;
       // A successful request for this exact name must agree with the visible
@@ -2475,7 +2476,7 @@
     if (MS && m.action==='registry-ms') {
       const deadline=Date.now()+Math.min(30000,Number.isFinite(m.budgetMs)&&m.budgetMs>0?m.budgetMs:30000);
       const evidence=m.query?.operation==='search'
-        ?await wfcAwait("content:handle:1867:9",()=>(msSearch(m.query,deadline,m.requireFreshGrid===true))):await wfcAwait("content:handle:1867:68",()=>(msDetail(m.query,deadline)));
+        ?await wfcAwait("content:handle:1867:9",()=>(msSearch(m.query,deadline,m.requireFreshGrid===true,m.requireConfirmedResponse===true))):await wfcAwait("content:handle:1867:68",()=>(msDetail(m.query,deadline)));
       return {ok:true,evidence,ms_diagnostic:msLastDiagnostic};
     }
     if (AL && m.action==='registry-al') {

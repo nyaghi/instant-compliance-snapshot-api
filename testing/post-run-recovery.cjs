@@ -83,6 +83,11 @@ async function test(base) {
     }
   }
   if (base.state==='MS') {
+    const partial = {...failed,reason_code:'MS_PARTIAL_SEARCH_DENIED',status_reason:'NY_CONNECTOR_MS_SEARCH_DENIED'};
+    const preserved = harness(partial,()=>assert.fail('a partial search must not restart from the first name'));
+    await preserved.runner.start([partial],{});
+    assert.equal(preserved.calls,0);
+    assert.equal(win.CCIdentityReview.statusLabel(partial),'Registry check incomplete');
     const interrupted = {...failed,reason_code:'MS_SEARCH_INTERRUPTED'};
     for (const final of [good,interrupted]) {
       const responses = [interrupted,final];

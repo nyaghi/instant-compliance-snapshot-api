@@ -225,6 +225,8 @@
     if (result.state === 'OK' && result.success === false && ['OK_SEARCH_VERIFICATION_PENDING', 'OK_DETAIL_VERIFICATION_PENDING'].includes(result.reason_code)) return 'Site Not Reachable';
     if (ndVerificationRequired(result) || tnVerificationPending(result)) return 'Browser verification required';
     if (result.status === 'Closed / Withdrawn / Canceled') return 'Closed / Withdrawn / Canceled / Inactive';
+    if (result.state === 'MS' && result.reason_code === 'MS_PARTIAL_SEARCH_DENIED' && result.success === false)
+      return 'Registry check incomplete';
     if (boundedSourceFailure(result)) return result.status;
     if (maActivityOnly(result)) return 'Not Doing Business in Massachusetts';
     const inconclusive = unresolvedStatuses.has(result.status);

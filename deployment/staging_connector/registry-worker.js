@@ -1369,6 +1369,26 @@ function registrySequenceError(job, query, guard) {
   error.nvSequence=registryNvSequenceFailure(job,query,guard).nv_readiness;
   return wfReturn(job,"registry-worker.js:registrySequenceError:949:2:return",(error));
 }
+async function msRetryPartialSearch(job, query, result) {
+  const evidence = result?.ms_diagnostic;
+  if (!P.TRIAL_ORIGIN || job.msPartialRetried || result?.ok !== false
+      || result.reason !== 'NY_CONNECTOR_MS_SEARCH_DENIED' || evidence?.http_status !== 403
+      || !evidence.request_started || !evidence.field_still_matches || !evidence.reused_form
+      || job.activeExpiresAt - Date.now() < 12000) return result;
+  // Keep the signed query and the same open form. An explicit Retry-After
+  // has its own COOLDOWN reason and never enters this path.
+  const tab = job.tab, command = job.pending, generation = job.generation;
+  job.msPartialRetried = true;
+  diagnostic('ms-partial-retry',job,'One delayed retry of the unfinished search in the same tab');
+  await nap(5000);
+  if (job.closed || !isActive(job) || !owned.has(tab) || job.tab !== tab
+      || job.pending !== command || job.generation !== generation || Date.now() >= job.activeExpiresAt)
+    return result;
+  const response = await registryMessage(job,{action:'registry-ms',query,requireFreshGrid:true,requireConfirmedResponse:true,
+    budgetMs:Math.min(30000,job.activeExpiresAt-Date.now())});
+  if (response?.ms_diagnostic) diagnostic('ms-page',job,JSON.stringify(response.ms_diagnostic));
+  return response;
+}
 async function performRegistryQuery(job, query) {
   try {
     await registryNevadaBackgroundBegin(job);
@@ -1482,6 +1502,8 @@ async function performRegistryQueryInner(job, query) {
         result=await wfAwait(job,"registry-worker.js:performRegistryQuery:977:15:await",()=>(registryMessage(job,{action:'registry-ms',query,
           budgetMs:Math.max(1,Math.min(30000,job.activeExpiresAt-Date.now()))})));
       }
+      if (reuse && result?.reason === 'NY_CONNECTOR_MS_SEARCH_DENIED')
+        result = await msRetryPartialSearch(job, query, result);
       job.msReusableForm=result?.ok===true;
       return wfReturn(job,"registry-worker.js:performRegistryQuery:981:6:return",(result));
     }
