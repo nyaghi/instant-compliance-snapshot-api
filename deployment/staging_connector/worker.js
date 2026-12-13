@@ -30,6 +30,23 @@ let repair = {}, saving = Promise.resolve();
 let runtimeCheckpointSequence = 0, runtimeCheckpointPending = 0;
 const owned = new Set();
 let keepAliveTimer = null;
+let nvIdle = null;
+const nvIdleAlarm = 'nv-owned-page-expiry';
+async function discardNvIdle() {
+  const saved = nvIdle;
+  nvIdle = null;
+  if (!saved) return;
+  const tab = await chrome.tabs.get(saved.id).catch(()=>null);
+  if (tab && (tab.active || tab.pendingUrl || !tab.url?.startsWith(registryOrigin('NV')+'/portal/public/'))) {
+    owned.delete(saved.id);
+    await saveRuntime();
+  } else await removeOwned(saved.id);
+}
+chrome.alarms.onAlarm.addListener(alarm => {
+  if (alarm.name === nvIdleAlarm) boot.then(() => {
+    if (nvIdle && Date.now() >= nvIdle.expiresAt) return discardNvIdle();
+  }).catch(() => {});
+});
 let trialAlIdle = null, trialAlIdleTimer = null;
 let trialTnIdle = null, trialTnIdleTimer = null;
 let trialNyIdle = null, trialNyIdleTimer = null;
@@ -171,6 +188,7 @@ function saveRuntime(admission = false) {
   if (!allJobs().length && keepAliveTimer) { clearTimeout(keepAliveTimer); keepAliveTimer = null; }
   const runtimeBuildStarted = Date.now();
   const value = runtimeState();
+  if (nvIdle) value.nvIdle = nvIdle;
   if (P.TRIAL_ORIGIN && trialAlIdle) value.trialAlIdle=trialAlIdle;
   if (P.TRIAL_ORIGIN && trialTnIdle) value.trialTnIdle=trialTnIdle;
   if (P.TRIAL_ORIGIN && trialNyIdle) value.trialNyIdle=trialNyIdle;
@@ -318,8 +336,13 @@ const boot = (async () => {
     }
   }
   for (const id of previous?.ownedTabs || []) if (Number.isInteger(id)) owned.add(id);
-  // Completed trial windows are no longer retained between checks.
-  for (const id of [...owned]) if (!allJobs().some(j => j?.tab === id) && trialAlIdle?.id!==id && trialTnIdle?.id!==id && trialNyIdle?.id!==id) {
+  const held = previous?.nvIdle;
+  if (P.TRIAL_ORIGIN && held && owned.has(held.id) && !allJobs().some(job => job?.tab === held.id)) {
+    nvIdle = held;
+    if (held.expiresAt <= Date.now()) await discardNvIdle();
+    else await chrome.alarms.create(nvIdleAlarm, {when:held.expiresAt});
+  }
+  for (const id of [...owned]) if (!allJobs().some(j => j?.tab === id) && nvIdle?.id!==id && trialAlIdle?.id!==id && trialTnIdle?.id!==id && trialNyIdle?.id!==id) {
     await removeOwned(id);
     while(P.TRIAL_ORIGIN && owned.has(id)) { await nap(1000); await removeOwned(id); }
   }
@@ -479,6 +502,20 @@ async function close(job, reason, finishId) {
     if (job.creating) await wfAwait(job,"worker.js:close:293:22:await",()=>(job.creating.catch(() => {})));
     if (job.registryState==='NV') try {await registryNevadaBackgroundEnd(job);}catch{}
     if (P.TRIAL_ORIGIN && job.registryState==='NV') try { await wfAwait(job,"worker.js:close:294:52:await",()=>(registryRestoreNevadaVisibility(job))); } catch { diagnostic('visibility-restore-failed',job,'Continuing owned-page cleanup'); }
+    if (finishId && !reason && job.registryState==='NV' && !job.nvBackgroundLease
+        && !job.pending && job.lastResponse?.ok && job.finalFourSearchComplete && job.nvDocument
+        && !nvIdle && owned.has(job.tab) && job.sender.documentId && auroraBackgroundTrial(job.sender)) {
+      const held = {id:job.tab, sourceTab:job.sender.tab.id, sourceDocument:job.sender.documentId,
+        document:job.nvDocument, expiresAt:Date.now()+15*60*1000};
+      // Transfer ownership before awaiting the alarm; a concurrent job can claim immediately.
+      job.tab = null;
+      nvIdle = held;
+      try {
+        await chrome.alarms.create(nvIdleAlarm,{when:held.expiresAt});
+      } catch {
+        if (nvIdle === held) await discardNvIdle();
+      }
+    }
     const tabId = job.tab; job.tab = null;
     if (tabId !== null) await wfAwait(job,"worker.js:close:321:31:await",()=>(removeOwned(tabId, !P.TRIAL_ORIGIN, job.registryState==='TN' && job.tnInitialTab===tabId)));
     // A failed Chrome remove acknowledgement retains ownership. Keep the slot
@@ -1075,7 +1112,16 @@ async function performRefresh(job, id) {
   post(job, job.lastResponse);
   if (!response.ok) close(job);
 }
+// Once a user selects the idle tab, relinquish it, even if they later switch away.
+chrome.tabs.onActivated.addListener(({tabId}) => {
+  if (nvIdle?.id === tabId) {
+    nvIdle=null; owned.delete(tabId); saveRuntime().catch(()=>{});
+  }
+});
 chrome.tabs.onRemoved.addListener(id => {
+  if (nvIdle?.id === id) {
+    nvIdle=null; owned.delete(id); saveRuntime().catch(()=>{});
+  } else if (nvIdle?.sourceTab === id) discardNvIdle().catch(()=>{});
   if (trialNyIdle?.id===id || trialNyIdle?.sourceTabId===id) {
     const saved=trialNyIdle;trialNyIdle=null;clearTimeout(trialNyIdleTimer);
     if(saved?.id!==id)removeOwned(saved.id).catch(()=>{});else owned.delete(id);

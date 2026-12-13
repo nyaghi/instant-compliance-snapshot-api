@@ -135,6 +135,11 @@ def apply(data):
         'source_error': 'The registry returned an error or its search could not be opened.',
         'transport_error': 'The registry connection failed or did not respond in time.',
     }[fact['kind']]
+    if data.get('state') == 'NV' and fact['signal'] in {
+        'NY_CONNECTOR_REGISTRY_NV_STARTUP_UNREACHABLE', 'NY_CONNECTOR_REGISTRY_NV_FORM_LOAD_TIMEOUT'
+    } and data.get('source_note'):
+        data['comments'] = data['source_note']
+        return data
     if fact['signal'] in {'ND_FIRSTSTOP_FORM_UNAVAILABLE', 'ND_FIRSTSTOP_SEARCH_UNAVAILABLE', 'MS_SEARCH_FORM_UNAVAILABLE'}:
         data['comments'] = data['source_note']
         return data

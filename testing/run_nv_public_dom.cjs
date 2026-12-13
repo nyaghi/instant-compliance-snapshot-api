@@ -110,7 +110,7 @@ test('Nevada visible inputs and search type are not ready while the initial load
 function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,truncate=false,duplicate=false,oldPageDelay=80,detailId=null,returnFormDelay=600,returnName=null,returnRows=null,returnAttribute=null,repeatSearchActivity=true,replaceSearchOnInput=false,returnGridDelay=0,resetOnReturn=false,transientBlankMs=0,replayButtonDelay=0,idResult=null,unrelatedMutations=false,ignoredSearches=0,changedQueryBeforeRetry=false,pageSizeControl=false,initialPageSize=2,pagingMissing=0,resizeIgnored=false,resizeTotalDrift=false,reservation=false,exactRows=null,ignoreModeChange=false,ignoredDetailClicks=0,changedDetailQuery=false,detailRenderDelay=0}={}) {
  let clock=1000,serial=0,listener,loading=false,rendered=[],page=1,detail=false,searchClicks=0,opened=[],formReady=true,returnResultsClicks=0,returnSearchClicks=0;
  let pageSize=initialPageSize,sizeMenu=false,resizeClicks=0,detailClicks=0;
- const broadRows=rows;const submitted=[];let searchMode='STARTS_WITH',modeMenu=false,modeClicks=0,pagingClicks=0;
+ let broadRows=rows;const submitted=[];let searchMode='STARTS_WITH',modeMenu=false,modeClicks=0,pagingClicks=0;
  const tasks=new Map(),observers=new Set(),root={};
  const schedule=(fn,ms)=>{let id=++serial;tasks.set(id,{at:clock+ms,fn});return id;};
  const node=selector=>({nodeType:1,matches:s=>s.split(',').map(x=>x.trim()).includes(selector),querySelector:()=>null,closest:s=>s.includes(selector)?{}:null});
@@ -210,6 +210,7 @@ function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,tru
   return null;
  }};
  const doc={documentElement:root,readyState:'complete',getElementById:id=>id==='page-sizes'&&sizeMenu?sizeOptions:null,querySelectorAll:q=>{
+  if(q==='casex-data-table tbody tr[role="row"], casex-data-table .k-grid-norecords')return [];
   if(q==='casex-data-table')return detail?[]:[table];
   if(q==='[role="tab"]')return [{innerText:'Business',getAttribute:()=> 'true'}];
   if(q==='[role="combobox"]')return !detail&&formReady?[searchCombo]:[textEl('STARTS_WITH')];
@@ -240,7 +241,7 @@ function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,tru
   }
   assert.ok(done);assert.equal(observers.size,0);if(error)throw error;return value;
  }
- return {context,drive,submitted,api:context.testNV,get opened(){return opened;},get detailClicks(){return detailClicks;},get clicks(){return searchClicks;},get returnResultsClicks(){return returnResultsClicks;},get returnSearchClicks(){return returnSearchClicks;},get modeClicks(){return modeClicks;},get modeMenuOpen(){return modeMenu;},get pagingClicks(){return pagingClicks;},get mode(){return searchMode;},get resizeClicks(){return resizeClicks;},get pageSize(){return pageSize;},get staleClicks(){return staleClicks;},get time(){return clock;},
+ return {context,drive,submitted,nextRows:value=>{broadRows=value;},api:context.testNV,get opened(){return opened;},get detailClicks(){return detailClicks;},get clicks(){return searchClicks;},get returnResultsClicks(){return returnResultsClicks;},get returnSearchClicks(){return returnSearchClicks;},get modeClicks(){return modeClicks;},get modeMenuOpen(){return modeMenu;},get pagingClicks(){return pagingClicks;},get mode(){return searchMode;},get resizeClicks(){return resizeClicks;},get pageSize(){return pageSize;},get staleClicks(){return staleClicks;},get time(){return clock;},
   search:(budget=45000)=>drive(context.testNV.nvSearch({state:'NV',operation:'search',name:'MAKE-A-WISH'},clock+budget)),
   setHttpStatus:value=>{httpStatus=value;},
   detail:()=>{detail=true;context.location.hash='screen=Manage-Business&id=fixture';return context.testNV.nvFields('NV20121738342');},fieldValues,reservationFields,grid};
@@ -1053,4 +1054,36 @@ test('Nevada input guard retains 200ms stability using the worker clock in a thr
 test('Nevada worker-clock input guard rejects a changed candidate',async()=>{
  const h=fixture({timerClamp:60000});h.api.setNvDiagnosticId('abcdefghijklmnop');let reads=0;
  await assert.rejects(h.drive(h.api.wait(()=>++reads===1?{}:null,3000,{settle:200,settlePulse:h.api.nvInputSettle,sameCandidate:(a,b)=>a===b})),/RESPONSE_INCOMPLETE/);
+});
+
+test('consecutive organizations in the same Nevada document require separate searches and evidence',async()=>{
+ const roster=process.env.CC_OK_TEST_ROSTER ? JSON.parse(fs.readFileSync(process.env.CC_OK_TEST_ROSTER,'utf8').replace(/^\uFEFF/,'')) : [{name:'First'},{name:'Second'}];
+ const h=fixture({rows:[]});
+ for(const [index,org] of roster.entries()){
+  const query={name:org.name,state:'NV',operation:'search'};
+  if(index){
+   const reset=await h.drive(h.api.handle({action:'registry-nv-next-search',document:'fixture',deadline:h.time+3500}));
+   assert.equal(reset.ok,true);
+  }
+  const rows=index%2 ? [] : [[...observed[0]]];
+  if(rows.length)rows[0][0]=org.name;
+  h.nextRows(rows);
+  const result=await h.drive(h.api.nvSearch(query,h.time+45000));
+  assert.equal(result.total,rows.length);
+  if(rows.length)assert.equal(result.rows[0].name,org.name);
+  assert.equal(result.query.name,org.name);
+  assert.equal(h.clicks,index+1);
+ }
+ const wrong=await h.api.handle({action:'registry-nv-next-search',document:'different',deadline:h.time+3500});
+ assert.equal(wrong.ok,false);
+});
+test('a previous organization still painted after a new HTTP 200 cannot supply the next result',async()=>{
+ const h=fixture({rows:[]});
+ await h.search();
+ await h.drive(h.api.handle({action:'registry-nv-next-search',document:'fixture',deadline:h.time+3500}));
+ const original=h.context.document.querySelectorAll;
+ const surviving={isConnected:true,innerText:'Old result',getClientRects:()=>[{}]};
+ h.context.document.querySelectorAll=q=>q.includes('casex-data-table tbody tr')?[surviving]:original(q);
+ await assert.rejects(h.drive(h.api.nvSearch({name:'Another organization',state:'NV',operation:'search'},h.time+6000)));
+ assert.equal(h.clicks,2);
 });

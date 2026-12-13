@@ -981,6 +981,8 @@ async function registryReady(job, oldDocument = null, path = null, budgetMs = 45
             && (job.registryState!=='NV' || new URL(value.url).hash===new URL(registryStart('NV')).hash)) {
           if(P.TRIAL_ORIGIN && job.registryState==='TN' && job.tnCheckboxAttempted)
             diagnostic('tn-verification',job,JSON.stringify({phase:'registry-form-ready'}));
+          if (P.TRIAL_ORIGIN && job.registryState==='NV' && value.ready && !nvRouteOnly)
+            job.nvDocument=value.documentId;
           return wfReturn(job,"registry-worker.js:registryReady:686:10:return",(value));
         }
       // An acknowledged NC Search can leave the same ordinary, enabled form
@@ -1177,6 +1179,40 @@ async function registryTnFirstCommit(job, url, deadline, continuationDeadline=de
     clearTimeout(poll);
     chrome.tabs.onUpdated.removeListener(onUpdate);
     chrome.tabs.onRemoved.removeListener(onRemove);
+  }
+}
+async function takeNevadaPage(job) {
+  const held = nvIdle;
+  if (!held || held.sourceTab !== job.sender.tab.id || held.sourceDocument !== job.sender.documentId) return;
+  nvIdle = null; // Claim before awaiting Chrome; only one job can consume this page.
+  if (!owned.has(held.id)) return;
+  job.tab = held.id;
+  let accepted = false;
+  try {
+    const tab = await chrome.tabs.get(held.id);
+    const source = await chrome.tabs.get(held.sourceTab);
+    if (held.expiresAt <= Date.now() || tab.active || tab.discarded || tab.pendingUrl
+        || tab.windowId !== source.windowId || !auroraBackgroundTrial({url:source.url})) return;
+    const u = new URL(tab.url);
+    if (u.origin !== registryOrigin('NV') || u.pathname !== '/portal/public/') return;
+    const end = Math.min(Date.now()+3500,job.activeExpiresAt);
+    const value = await registryReadinessMessage(job,{action:'registry-nv-next-search',
+      document:held.document,deadline:end},end);
+    if (!value?.ok || value.documentId !== held.document || value.url !== registryStart('NV')) return;
+    job.finalFourReusableForm = true;
+    job.nvDocument = held.document;
+    accepted = true;
+    diagnostic('nv-session-reuse',job,'owned form ready for fresh search');
+    await registryNevadaBackgroundBegin(job);
+  } catch { /* Unusable retained page: use ordinary navigation before submitting a query. */ }
+  finally {
+    if (!accepted && !job.closed) {
+      const tab = await chrome.tabs.get(held.id).catch(()=>null);
+      if (tab && (tab.active || tab.pendingUrl || !tab.url?.startsWith(registryOrigin('NV')+'/portal/public/')))
+        owned.delete(held.id);
+      else await removeOwned(held.id);
+      if (job.tab === held.id) job.tab = null;
+    }
   }
 }
 async function registryNavigate(job, url, budgetMs = 45000, freshNvRecovery = false) {
@@ -1523,6 +1559,11 @@ async function performRegistryQueryInner(job, query) {
         } else await wfAwait(job,"registry-worker.js:performRegistryQuery:1046:15:await",()=>(removeOwned(saved.id)));
       } catch {await wfAwait(job,"registry-worker.js:performRegistryQuery:1047:15:await",()=>(removeOwned(saved.id)));}
       await wfAwait(job,"registry-worker.js:performRegistryQuery:1048:6:await",()=>(saveRuntime()));
+    }
+    if (query.state==='NV' && query.operation==='search' && job.tab===null && nvIdle
+        && auroraBackgroundTrial(job.sender)) {
+      await takeNevadaPage(job);
+      if (job.closed) throw Error('NY_CONNECTOR_INTERRUPTED');
     }
     if (query.state==='NV' && job.nvReservationDetail) {
       // ORION reservation Back leads to ExistingBusinessFilings and sign-in,

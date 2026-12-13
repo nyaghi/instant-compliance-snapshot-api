@@ -373,6 +373,7 @@
   // It uses the same DOM observer as IL: no hidden application data, registry
   // requests, verification tokens, or status/identity decisions in the browser.
   let nvLastSearch = null;
+  let nvRequireNewGrid = false;
   let nvLastSearchMode = 'STARTS_WITH';
   const nvObserved = new Map();
   let nvDiagnosticId=null;
@@ -755,6 +756,10 @@
         if (!replay && Date.now() >= deadline) throw new Error('REGISTRY_NV_SEARCH_NOT_STARTED');
         if (Date.now() >= deadline || boundButton() !== search || request.started)
           throw new Error('REGISTRY_NV_FORM_NOT_SETTLED');
+        // The old organization's rows may still be painted when the new response arrives.
+        const oldCells = nvRequireNewGrid ? [...document.querySelectorAll(
+          'casex-data-table tbody tr[role="row"], casex-data-table .k-grid-norecords')].filter(visible)
+          .map(node=>[node,text(node)]) : [];
         const readGrid = () => {
           if(!request.finished||request.http_status!==200)return false;
           if (businessId && (field('entityName')?.value !== searchName
@@ -762,6 +767,8 @@
               || !nvSearchModeSelected(searchMode))) {
             throw new Error('REGISTRY_NV_FORM_CHANGED');
           }
+          if (nvRequireNewGrid && (!boundButton() || oldCells.some(([node,value]) =>
+              node.isConnected && visible(node) && text(node)===value))) return false;
           return nvPage('Search Results', nvSearchHeaders);
         };
         return await nvChanged(() => {
@@ -842,6 +849,7 @@
       nvObserved.set(identifier,{...row,node,page,lastPage:page,signature,occurrences:1});
       return row;
     }).filter(Boolean);
+    nvRequireNewGrid=false;
     nvLastSearch = {...query};
     nvLastSearchMode = searchMode;
     nvTrace('search-returned',{rows:rows.length});
@@ -2497,6 +2505,14 @@
       if(m.action==='registry-nc-profile')return ncProfile(m.query);
       if(m.action==='registry-nc-filings')return ncFilings(m.query);
       throw new Error('REGISTRY_COMMAND_INVALID');
+    }
+    if (NV && m.action==='registry-nv-next-search') {
+      if (m.document !== documentId || !Number.isFinite(m.deadline) || Date.now() >= m.deadline)
+        return {ok:false};
+      nvObserved.clear(); nvLastSearch=null; nvLastSearchMode='STARTS_WITH';
+      nvRequireNewGrid=true;
+      await nvReturnSearch(Math.min(m.deadline,Date.now()+3500));
+      return {ok:Date.now()<m.deadline && registryDocumentReady(),documentId,url:location.href};
     }
     if (NV && m.action==='registry-nv-return')
       return nvReturnSearch(Date.now()+Math.min(45000,Number.isFinite(m.budgetMs)&&m.budgetMs>0?m.budgetMs:45000));

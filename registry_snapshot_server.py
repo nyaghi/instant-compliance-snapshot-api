@@ -10462,8 +10462,8 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
                                   "CharityClarity stopped before submitting a search. "
                                   "No registration status was established.")
         else:
-            result.source_note = ("Nevada's portal could not load its required configuration, so the search form "
-                                  "never opened. CharityClarity reports Site Not Reachable.")
+            result.source_note = ("Nevada's search form could not open in this session because the portal "
+                                  "could not load its configuration. No search was submitted.")
     elif state == "NV" and reason == "NY_CONNECTOR_REGISTRY_NV_SEARCH_SOURCE_ERROR" and ((record.get("pending") or {}).get("query") or {}).get("operation") == "search":
         result.status = "Site Not Reachable"
         result.success = False
