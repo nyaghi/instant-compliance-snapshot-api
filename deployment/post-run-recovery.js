@@ -134,7 +134,8 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           // specific filings, which is a more useful handoff than a timeout.
           commit(row, {...row, reason_code:next.reason_code, status_reason:next.reason_code,
             comments:next.comments, source_note:next.comments, raw_status_text:next.comments,
-            ...(next.reason_code==='OK_FILING_PERIOD_REVIEW' && snapshot(next) ? {evidence_url:next.evidence_url,evidence_capture:next.evidence_capture} : {}),
+            ...(history(next) ? {search_history_url:next.search_history_url,evidence_bundle_url:next.evidence_bundle_url} : {}),
+            ...(snapshot(next) ? {evidence_url:next.evidence_url,evidence_capture:next.evidence_capture} : {}),
             ...(['OK_CERTIFICATE_READ_INCOMPLETE','OK_FILING_PERIOD_REVIEW'].includes(next.reason_code) && next.source_url ?
               {source_url:next.source_url,matched_registry_identifier:next.matched_registry_identifier,
                matched_registry_name:next.matched_registry_name} : {})});

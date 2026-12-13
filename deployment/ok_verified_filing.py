@@ -30,9 +30,14 @@ def latest_filings(rows):
         if not isinstance(kind, str) or not kind.strip() or len(kind) > 180:
             raise ValueError("The filing type is missing or unreadable.")
         when = datetime.strptime(row["date"], "%B %d, %Y").date()
+        # A zero-page trade-name index entry is not a registration action.
+        if when > date.today() and kind == "Trade Name Report" and str(row.get("pages")) == "0":
+            continue
         if when > date.today():
             raise ValueError("Unexpected future filing date.")
         dated.append((when, row))
+    if not dated:
+        raise ValueError("No dated registration filing was available.")
     latest = max(when for when, _ in dated)
     return [row for when, row in dated if when == latest]
 
@@ -258,10 +263,17 @@ def recover(master, scope, detail, *, fetch=public_document, store=None):
             raise ValueError(reason)
         document = document or latest["document"]
         note = f"Oklahoma filing {identifier} matched {detail['name']}. Document {document}: {reason}"
-        return dict(state="OK", ein=scope["ein"], organization_name=name, status="Unable to Confirm",
+        result = dict(state="OK", ein=scope["ein"], organization_name=name, status="Unable to Confirm",
                     success=False, reason_code="OK_CERTIFICATE_READ_INCOMPLETE", comments=note, source_note=note,
                     matched_registry_identifier=identifier, matched_registry_name=detail["name"],
                     source_url=f"https://business.sos.ok.gov/CharityDocs/{document}.pdf")
+        if not certificate_only and (store or state_snapshots.STORE_OVERRIDE.get() or state_snapshots.STORE):
+            try:
+                ref = state_snapshots.archive(capture, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
+                result.update(evidence_url=ref["url"], evidence_capture="captured")
+            except (RuntimeError, OSError):
+                result["evidence_capture"] = "unavailable"
+        return result
     try:
         raw = verified_original(detail, scope, latest["document"]) or fetch(latest["document"])
     except CertificateUnavailable as error:

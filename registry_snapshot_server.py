@@ -10962,7 +10962,13 @@ def final_four_connector_request(payload, origin):
             result = ok_first_pass.finish(sys.modules[__name__], scope, payload.get("outcome"))
             return 200, dict(result, app_version=APP_VERSION, execution_version=APP_VERSION)
         except ok_first_pass.FilingIdentityReview as exc:
-            return 422, {"error": str(exc), "reason_code": "OK_FILING_IDENTITY_REVIEW"}
+            note = str(exc)
+            row = dict(state="OK", ein=scope["ein"], organization_name=scope["name"],
+                       success=False, status="Unable to Confirm", reason_code="OK_FILING_IDENTITY_REVIEW",
+                       status_reason="OK_FILING_IDENTITY_REVIEW", comments=note, source_note=note,
+                       source_url=ok_first_pass.SEARCH_URL)
+            result = ok_first_pass.attach_receipts(scope, payload["outcome"]["receipts"], row)
+            return 200, dict(result, app_version=APP_VERSION, execution_version=APP_VERSION)
         except ValueError as exc:
             return 422, {"error": str(exc)}
     if action == "ok-verified-filing":
@@ -36930,7 +36936,7 @@ def ok_certificate_date_from_text(text: str, registry_name: str) -> date | None:
     name_match = re.search(r"Registration\s*of\s+(.+?)\s+has\s+been\s+filed", text, re.I | re.S)
     if not name_match or not ok_certificate_name_matches(name_match.group(1), registry_name):
         return None
-    dates = re.findall(r"will\s+expire\s+on\s+([A-Za-z]+\s+\d{1,2}(?:,\s*|\s+)\d{4})", text, re.I)
+    dates = re.findall(r"will\s+expire\s+on\s+([A-Za-z]+\s*\d{1,2}(?:,\s*|\s+)\d{4})", text, re.I)
     if len(dates) == 1:
         date_text = dates[0]
         # OCR can confuse italic n/m in a spelled month. Repair only a unique
@@ -36942,6 +36948,7 @@ def ok_certificate_date_from_text(text: str, registry_name: str) -> date | None:
                           and sum(a != b for a, b in zip(value.lower(), month.lower())) == 1]
             if len(candidates) == 1:
                 date_text = candidates[0] + date_text[len(month):]
+        date_text = re.sub(r"^([A-Za-z]+)(?=\d)", r"\1 ", date_text)
         due = parse_due_date(re.sub(r",\s*", ", ", date_text))
         if due:
             return due

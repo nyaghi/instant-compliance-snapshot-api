@@ -16,10 +16,12 @@
   }
   async function readSourceOriginals(run, record) {
     if (!run.sourceRun || !record.rows?.length) return [];
-    const dated = record.rows.map(row => Date.parse(row.date));
+    const eligible = record.rows.filter(row => !(row.type === 'Trade Name Report' &&
+      String(row.pages) === '0' && Date.parse(row.date) > Date.now()));
+    const dated = eligible.map(row => Date.parse(row.date));
     if (dated.some(value => !Number.isFinite(value))) return [];
     const latest = Math.max(...dated);
-    const rows = record.rows.filter((_, i) => dated[i] === latest);
+    const rows = eligible.filter((_, i) => dated[i] === latest);
     const renewal = row => ['Renewal Registration', 'Renewal Registration - EZ'].includes(row.type);
     if (rows.length === 1) {
       if (!renewal(rows[0]) && rows[0].type !== 'Application for Registration') return [];

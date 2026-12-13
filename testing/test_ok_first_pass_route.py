@@ -49,6 +49,47 @@ class SearchTermOrder(unittest.TestCase):
 
 
 class FirstPassRoute(unittest.TestCase):
+    def test_exact_name_with_distinct_rivals_and_unchanged_date_guards(self):
+        cases = json.loads(Path(os.environ["CC_OK_TEST_ROSTER"]).read_bytes()) if os.getenv("CC_OK_TEST_ROSTER") else [{"name":"Example Health","ein":"000000001"}]
+        for org in cases:
+            root = org["name"]
+            selected = root + " Foundation of America"
+            rival = {"name": root + " Foundation of Oklahoma", "id":"200"}
+            with self.subTest(name=root):
+                self.assertTrue(ok_first_pass.distinct_registry_names(selected, [rival], [selected]))
+                self.assertFalse(ok_first_pass.distinct_registry_names(selected, [rival], [selected, rival["name"]]))
+                self.assertFalse(ok_first_pass.distinct_registry_names(selected, [{"name":selected + " Chapter"}], [selected]))
+                target = root + " Research Foundation"
+                self.assertTrue(ok_first_pass.distinct_registry_names(target, [{"name":root + " Research Society"}], [target]))
+                self.assertFalse(ok_first_pass.distinct_registry_names(target, [{"name":root + " Research Foundation II"}], [target]))
+                text = "CERTIFICATE OF REGISTRATION Registration of " + root + " has been filed and will expire on June18,2027."
+                self.assertEqual(str(master.ok_certificate_date_from_text(text, root)), "2027-06-18")
+                self.assertIsNone(master.ok_certificate_date_from_text(text, root + " Chapter"))
+                self.assertIsNone(master.ok_certificate_date_from_text(text.replace("June18","June38"),root))
+
+    def test_duplicate_mailing_address_requires_exact_ein_name_box_city_state_zip(self):
+        cases = json.loads(Path(os.environ["CC_OK_TEST_ROSTER"]).read_bytes()) if os.getenv("CC_OK_TEST_ROSTER") else [{"name":"Example Health","ein":"000000001"}]
+        for org in cases:
+            ein = org["ein"].replace("-","")
+            detail = {"name":org["name"], "address":"PO BOX 926, SAMPLE CITY, CA, 93438, USA"}
+            row = dict(fein=ein, name=org["name"], mailingaddress="P. O. BOX 926",
+                       mailingcity="Sample City", mailingstate="CA", mailingzipcode="93438-1000")
+            with self.subTest(ein=ein), patch.object(master,"identity_fetch") as get:
+                for changes in ({}, {"name":"Different Entity"}, {"fein":"bad"}, {"mailingaddress":"PO BOX 9261"},
+                                {"mailingaddress2":"Unit B"}, {"mailingcity":"Other"}, {"mailingzipcode":"93430"},
+                                {"mailingstate":"NV"}):
+                    get.return_value = json.dumps([dict(row, **changes)])
+                    self.assertEqual(ok_first_pass.corroborated_mailing_address(master, {"ein":ein}, detail), not changes)
+
+    def test_future_zero_page_trade_index_never_overrides_registration_action(self):
+        ok = ok_first_pass.ok_verified_filing
+        renewal = {"type":"Renewal Registration","date":"April 12, 2025","document":"123","pages":"4"}
+        index = {"type":"Trade Name Report","date":"January 22, 2992","document":"124","pages":"0"}
+        self.assertEqual(ok.certificate_document([index,renewal]), renewal)
+        for rows in ([index], [dict(index,pages="1"),renewal], [dict(index,type="Notice of Cancellation"),renewal]):
+            with self.assertRaises(ValueError):
+                ok.certificate_document(rows)
+
     def test_competing_name_requires_independent_identity(self):
         roster = os.environ.get("CC_OK_TEST_ROSTER")
         cases = json.loads(Path(roster).read_bytes()) if roster else [dict(name="Children's Hospital Medical Center", ein="31-0833936")]

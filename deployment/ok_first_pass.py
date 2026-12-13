@@ -40,6 +40,42 @@ def filing_identity_key(name):
     return "".join(words)
 
 
+US_STATES = frozenset("""Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming""".split("|"))
+
+
+def distinct_registry_names(selected, rivals, reviewed_names):
+    """Recognize differing jurisdiction labels or different organization types on exact-name results."""
+    def words(name):
+        tokens = re.findall(r"[a-z0-9]+", name.casefold())
+        if tokens[:1] == ["the"]:
+            tokens.pop(0)
+        if tokens[-1:] in (["inc"], ["incorporated"]):
+            tokens.pop()
+        return tokens
+    def distinct(candidate):
+        other = words(candidate)
+        common = 0
+        for left, right in zip(target, other):
+            if left != right:
+                break
+            common += 1
+        if common >= 2 and target[common-1] == "of" and target[common:] == ["america"]:
+            return " ".join(other[common:]).title() in US_STATES
+        types = {"foundation", "coalition", "society", "association", "institute", "organization"}
+        # A prefix such as Y-ME may precede the same distinctive root.
+        for i in range(len(other)):
+            root = target[:-1]
+            pos = i + len(root)
+            if (len(root) >= 2 and other[i:pos] == root and pos < len(other)
+                    and target[-1] in types and other[pos] in types and other[pos] != target[-1]):
+                return True
+        return False
+    target = words(selected)
+    known = {filing_identity_key(n) for n in reviewed_names}
+    return bool(target and rivals) and all(filing_identity_key(r["name"]) not in known
+                                           and distinct(r["name"]) for r in rivals)
+
+
 def first_page_terms(plan, legal_name, reviewed_names):
     """Spend the three existing searches on specific, distinct terms where available."""
     generic = {"college", "university", "school", "foundation", "fund", "institute",
@@ -102,6 +138,37 @@ def confirms_competing_name(master, scope, detail, rivals):
             master.registry_street_key(street) == master.registry_street_key(office["address"]) and
             city.strip().casefold() == office["city"].strip().casefold() and
             state.upper() == office["state"].upper() and postal == office["zipcode"][:5])
+
+
+def corroborated_mailing_address(master, scope, detail):
+    """For an active duplicate account with a PO box, compare the complete same-EIN mailing address."""
+    from urllib.parse import urlencode
+    import json
+    parsed = re.fullmatch(r"P\.?\s*O\.?\s+BOX\s+(\d+),\s*([^,]+),\s*([A-Z]{2})[ ,]+(\d{5})(?:-\d{4})?(?:,\s*USA)?",
+                          str(detail.get("address") or "").strip(), re.I)
+    if not parsed:
+        return False
+    box, city, region, postal = parsed.groups()
+    ein = scope["ein"]
+    if not re.fullmatch(r"\d{9}", ein):
+        return False
+    query = urlencode({"$where": "fein='" + master.format_ein(ein) + "'", "$limit":"100",
+                       "$select":"fein,name,mailingaddress,mailingaddress2,mailingcity,mailingstate,mailingzipcode"})
+    try:
+        rows = json.loads(master.identity_fetch("https://data.colorado.gov/resource/37wu-kn3g.json?" + query,
+                                                time.monotonic() + 4, request_timeout=4))
+    except (ValueError, OSError, TimeoutError):
+        return False
+    if not isinstance(rows, list):
+        return False
+    return any(isinstance(r, dict) and str(r.get("fein","")).replace("-", "") == ein
+               and filing_identity_key(str(r.get("name") or "")) == filing_identity_key(detail["name"])
+               and re.fullmatch(r"P\.?\s*O\.?\s+BOX\s+" + box, str(r.get("mailingaddress") or "").strip(), re.I)
+               and not str(r.get("mailingaddress2") or "").strip()
+               and str(r.get("mailingcity") or "").strip().casefold() == city.strip().casefold()
+               and str(r.get("mailingstate") or "").strip().upper() == region.upper()
+               and re.fullmatch(postal + r"(?:-\d{4})?", str(r.get("mailingzipcode") or "").strip())
+               for r in rows)
 
 
 def start(master, payload, owner):
@@ -236,12 +303,15 @@ def finish(master, scope, outcome, *, store=None):
                                and filing_identity_key(item["name"]) == filing_identity_key(scope["name"]))
                       and master.registry_name_is_safe_for_org(item["name"],scope["name"],scope["ein"])]
             corroboration = ""
+            distinct_names = False
             if rivals and not confirms_competing_name(master, scope, detail, rivals):
                 # A national organization can share a search page with its
                 # local chapter or foundation. Check the selected filing itself
                 # before asking the user. An exact rival still needs comparison.
                 target_names = {filing_identity_key(n) for n in [scope["name"], *scope["alternate_names"]]}
-                if (detail.get("rows") and scope.get("id") and
+                distinct_names = (filing_identity_key(detail["name"]) == filing_identity_key(scope.get("registry_name") or scope["name"])
+                                  and distinct_registry_names(detail["name"], rivals, [scope["name"], *scope["alternate_names"]]))
+                if (not distinct_names and detail.get("rows") and scope.get("id") and
                         not any(filing_identity_key(r["name"]) in target_names for r in rivals)):
                     try:
                         tax_id, source = ok_verified_filing.filing_tax_id(master, detail, time.monotonic()+12, scope=scope)
@@ -251,7 +321,7 @@ def finish(master, scope, outcome, *, store=None):
                         tax_id, source = None, ""
                     if tax_id == scope["ein"]:
                         corroboration = "the EIN in " + source
-                if not corroboration:
+                if not corroboration and not distinct_names:
                     options = list(dict.fromkeys(f"{item['name']} ({item['id']})" for item in [selected, *rivals]))
                     raise FilingIdentityReview("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
                                  + "; ".join(options[:5]) + (f" and {len(options)-5} more" if len(options)>5 else "") + ".")
@@ -259,6 +329,12 @@ def finish(master, scope, outcome, *, store=None):
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
         result = ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
                                                       verified_record_name=selected["name"]), detail, store=store)
+        if distinct_names:
+            if result.get("reason_code") != "OK_VERIFIED_CERTIFICATE":
+                if result.get("success"):
+                    raise FilingIdentityReview("Oklahoma returned related names and the selected filing has no verified registration certificate.")
+                return result
+            corroboration = "the complete legal name on the state-issued registration certificate; the other results have distinct legal names"
         if former_ids:
             note = " Oklahoma lists the matching legal name as In use on this filing and Former on filing " + ", ".join(sorted(former_ids)) + "."
             for field in ("comments", "source_note"):
@@ -318,6 +394,31 @@ def finish(master, scope, outcome, *, store=None):
                         canceled.append((name, latest[0]))
                     else:
                         remaining.append((identifier, name, detail))
+                current = [d for _, _, d in remaining if d.get("status") in {"Active", "In Existence"}]
+                if len(current) == 1 and len(remaining) > 1 and not canceled:
+                    selected = current[0]
+                    target = filing_identity_key(scope.get("registry_name") or scope["name"])
+                    older = [d for _, _, d in remaining if d is not selected]
+                    if (filing_identity_key(selected["name"]) == target
+                            and all(d.get("status") == "Expired" and filing_identity_key(d["name"]) == target for d in older)
+                            and (not selected.get("ein") or str(selected["ein"]).replace("-", "") == scope["ein"])):
+                        try:
+                            issued = ok_verified_filing.certificate_document(selected["rows"])
+                            issued_on = datetime.strptime(issued["date"], "%B %d, %Y")
+                            earlier = all(datetime.strptime(row["date"], "%B %d, %Y") < issued_on
+                                          for d in older for row in ok_verified_filing.latest_filings(d["rows"]))
+                        except (KeyError, TypeError, ValueError):
+                            earlier = False
+                        # Require independent identity on the current account before preferring it.
+                        if earlier and (confirms_competing_name(master, scope, selected, []) or
+                                        corroborated_mailing_address(master, scope, selected)):
+                            result = ok_verified_filing.recover(master, dict(scope, identifier=selected["identifier"],
+                                verified_record_name=selected["name"]), selected, store=store)
+                            if result.get("reason_code") == "OK_VERIFIED_CERTIFICATE":
+                                note = " The other same-name accounts are expired and their last filings predate this certificate."
+                                result["comments"] += note
+                                result["source_note"] = result["comments"]
+                            return result
                 identity_deadline = time.monotonic() + 22
                 for identifier, name, detail in remaining:
                     # For multiple accounts, full legal name and the complete
@@ -381,7 +482,6 @@ def finish(master, scope, outcome, *, store=None):
     if competing and len(receipts) < len(scope["terms"]):
         raise FilingIdentityReview("The competing Oklahoma filings did not establish the requested identity. "
                                   "The remaining planned searches were not completed.")
-    now=time.time()
     result=dict(state="OK", ein=scope["ein"], organization_name=scope["name"], status="Not Registered",
                 success=True, reason_code="OK_COMPLETED_EMPTY_SEARCHES", source_url=SEARCH_URL,
                 comments="Oklahoma returned no records for each completed search. The search history lists the terms used.")
@@ -391,6 +491,11 @@ def finish(master, scope, outcome, *, store=None):
         result["comments"] = "No matching Oklahoma filing appeared on the first page of any planned search: " + " / ".join(scope["terms"]) + "."
     if rejected:
         result["comments"] += " The following filings showed a different EIN: " + "; ".join(rejected) + "."
+    return attach_receipts(scope, receipts, result, store=store)
+
+
+def attach_receipts(scope, receipts, result, *, store=None):
+    now = time.time()
     record=dict(state="OK",purpose="registration",organization_name=scope["name"],ein=scope["ein"],issued=scope["issued"],
                 alternate_names=scope["alternate_names"],source_archive_run_id=scope["id"].replace("-",""),completed=[])
     for i, receipt in enumerate(receipts):
