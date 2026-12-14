@@ -179,7 +179,14 @@
       if (result.state === 'AR' && result.status_reason === 'AR_NAME_LENGTH_IDENTITY_REVIEW' && result.source_note) {
         add(box, 'p', result.source_note, 'mt-1 text-xs text-slate-600');
       }
-      add(box, 'p', review.exclusive
+      const certificateReview = result.state === 'OK' && /^https:\/\/business\.sos\.ok\.gov\/CharityDocs\/\d{1,16}\.pdf$/.test(result.certificate_url || '');
+      if (certificateReview) {
+        const link = add(box, 'a', 'Open Oklahoma certificate (PDF)', 'mt-1 block text-xs underline');
+        link.href = result.certificate_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      }
+      add(box, 'p', certificateReview
+        ? 'Confirm whether this filing belongs to the organization. Its registration expiration remains unverified.'
+        : review.exclusive
         ? (review.candidates.length > 1
           ? 'The registry returned multiple possible organization records. Choose the record that belongs to your organization. No status is applied until you confirm its identity.'
           : 'The registry returned a possible organization record. Confirm whether it belongs to your organization. No status is applied until you confirm its identity.')
@@ -233,6 +240,9 @@
     if (result.state === 'MS' && result.reason_code === 'MS_PARTIAL_SEARCH_DENIED' && result.success === false)
       return 'Registry check incomplete';
     if (boundedSourceFailure(result)) return result.status;
+    if (result.state === 'OK' && result.certificate_url && result.success === false &&
+        result.identity_review?.candidates?.some(candidate => candidate.decision === 'accept'))
+      return 'Identity confirmed; expiration unverified';
     if (maActivityOnly(result)) return 'Not Doing Business in Massachusetts';
     const inconclusive = unresolvedStatuses.has(result.status);
     if (inconclusive && result.identity_review?.candidates?.some(candidate => !candidate.decision)) return 'Confirm match';

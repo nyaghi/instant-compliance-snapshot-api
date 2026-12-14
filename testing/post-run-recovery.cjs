@@ -23,6 +23,23 @@ function harness(first, lookup) {
 async function test(base) {
   const failed = {...base,status:'Unable to Confirm',success:false,reason_code:'OK_SEARCH_INCOMPLETE'};
   const good = {...base,status:'Current',success:true,evidence_url:pdf};
+  if (base.state === 'OK') {
+    const row = {...failed, reason_code:'OK_CERTIFICATE_READ_INCOMPLETE'};
+    const review = {token:'signed-fixture',scope:'this_snapshot',candidates:[{id:'file',name:base.organization_name}]};
+    const attempts = [];
+    const h = harness(row, async (source, context, signal, finalStatusRetry) => {
+      attempts.push(finalStatusRetry);
+      return finalStatusRetry ? {...row, reason_code:'OK_CERTIFICATE_IDENTITY_REVIEW', identity_review:review} : row;
+    });
+    await h.runner.start([row], {});
+    assert.deepEqual(attempts,[false,true]);
+    assert.equal(h.row.identity_review,review);
+    assert.equal(h.events[0].outcome,'identity_review');
+    assert.equal(win.CCIdentityReview.statusLabel(h.row),'Confirm match');
+    const accepted = {...h.row,certificate_url:'https://business.sos.ok.gov/CharityDocs/123.pdf',
+      identity_review:{...review,candidates:[{...review.candidates[0],decision:'accept'}]}};
+    assert.equal(win.CCIdentityReview.statusLabel(accepted),'Identity confirmed; expiration unverified');
+  }
   if (base.state === 'NV') {
     const review = {token:'signed-fixture',scope:'this_snapshot',candidates:[{id:'1',name:base.organization_name}]};
     for (const [next,expected] of [

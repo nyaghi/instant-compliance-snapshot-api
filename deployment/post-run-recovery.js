@@ -99,9 +99,9 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       rowBusy(row, true);
       job.display((kind === 'status' ? 'Retrying ' : 'Recovering evidence for ') + row.state + (retryAt ? ' (2 of 2)…' : kind === 'status' && row.state === 'OK' ? ' (1 of 2)…' : '…'));
       try {
-        const attempt = async (source = row) => {
+        const attempt = async (source = row, finalStatusRetry = false) => {
           const at = performance.now();
-          const next = await lookup(source, context, job.signal);
+          const next = await lookup(source, context, job.signal, finalStatusRetry);
           audit.retry_status = next?.status || '';
           audit.retry_reason = next?.reason_code || next?.status_reason || '';
           audit.attempts.push({status:audit.retry_status, reason:audit.retry_reason, elapsed_ms:Math.round(performance.now()-at)});
@@ -114,13 +114,14 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
             ['OK_SEARCH_INCOMPLETE','OK_CERTIFICATE_READ_INCOMPLETE','OK_CONNECTOR_DEADLINE','OK_FORM_NO_RESULT','OK_SEARCH_DEADLINE'].includes(audit.retry_reason) && plan(next) === 'status' &&
             !next.source_availability?.terminal && !job.signal.aborted && contains(row)) {
           job.display('Retrying Oklahoma (2 of 2)…');
-          next = await attempt({...row, ...next, reviewed_alternate_names:row.reviewed_alternate_names});
+          next = await attempt({...row, ...next, reviewed_alternate_names:row.reviewed_alternate_names}, true);
         }
         const update = improved(row, next, kind);
         if (update && !job.signal.aborted && contains(row)) {
           commit(row, update);
           outcome = 'recovered';
-        } else if (kind === 'status' && row.state === 'NV' && next?.state === 'NV' &&
+        } else if (kind === 'status' && (row.state === 'NV' || (row.state === 'OK' && next?.reason_code === 'OK_CERTIFICATE_IDENTITY_REVIEW')) &&
+                   next?.state === row.state &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
                    next.identity_review?.scope === 'this_snapshot' && next.identity_review.token &&
                    next.identity_review.candidates?.length && !job.signal.aborted && contains(row)) {

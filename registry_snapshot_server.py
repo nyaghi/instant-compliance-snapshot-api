@@ -10972,6 +10972,8 @@ def final_four_connector_request(payload, origin):
                 return 200, ok_first_pass.start(sys.modules[__name__], payload, [email,device])
             scope = identity_review_unpack(payload.get("token"), email, device)
             result = ok_first_pass.finish(sys.modules[__name__], scope, payload.get("outcome"))
+            if payload.get("review_unverified_certificate") is True:
+                result = ok_first_pass.certificate_review(sys.modules[__name__], scope, payload["outcome"], result)
             return 200, dict(result, app_version=APP_VERSION, execution_version=APP_VERSION)
         except ok_first_pass.FilingIdentityReview as exc:
             choices = ok_first_pass.review_choices(sys.modules[__name__], scope, payload["outcome"], exc)
@@ -43131,6 +43133,8 @@ def attach_identity_review(data, context):
               "freshness": context.get("freshness", ""), "decisions": {},
               "history": list(prior.get("history", [])) if same_review else [],
               "rejected": list(prior.get("rejected", [])) if same_review else []}
+    if context.get("owner"):
+        record["owner"] = context["owner"]
     data["identity_review"] = identity_review_view(record)
 
 
@@ -43282,6 +43286,10 @@ def resolve_identity_review(payload, email, device):
                     success=record["search_complete"], matched_registry_name="", matched_registry_identifier="",
                     raw_status_text="User rejected the retrieved identity candidates", computed_due_date="",
                     comments=note + ("The completed search has no remaining qualifying registration record." if record["search_complete"] else "The search is incomplete; rejecting this candidate does not establish non-registration."))
+    elif base["state"] == "OK" and base.get("reason_code") == "OK_CERTIFICATE_IDENTITY_REVIEW":
+        data.update(status="Unable to Confirm", success=False, computed_due_date="",
+                    comments=note + "Identity confirmed; expiration unverified. "
+                    "The Oklahoma certificate did not establish a registration expiration date.")
     elif any(row.get('group_identity') for row in accepted):
         from deployment.group_identity_review import allowed as group_review_allowed, explanation
         if len(accepted) != 1 or not group_review_allowed(sys.modules[__name__],accepted[0],base['organization_name'],base['ein']):

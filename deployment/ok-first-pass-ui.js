@@ -149,7 +149,7 @@ async function oklahomaLookup(options, previous) {
 // until the retry completes or the signed lookup expires, and never retain credentials.
 let pendingOklahomaDocument;
 let pendingOklahomaTimer;
-async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,trace,documentRetryId,observePlan}, previous) {
+async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,trace,documentRetryId,observePlan,finalStatusRetry}, previous) {
   async function api(action, payload) {
     const timeout=AbortSignal.timeout(40000);
     let body=JSON.stringify({...credentials,...payload,action});
@@ -191,7 +191,8 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       const canInspect = typeof document!=='undefined' && document.documentElement?.dataset?.ccOkSelectedDetail==='1';
       const inspectCandidates=canInspect && ['complete','competing-filings'].includes(outcome.phase);
       const verifyingAt=performance.now();
-      let result=await api('ok-first-finish',{token,outcome:inspectCandidates?{...outcome,inspect_candidates:true}:outcome});
+      const finish = outcome => api('ok-first-finish',{token,outcome,review_unverified_certificate:finalStatusRetry === true});
+      let result=await finish(inspectCandidates?{...outcome,inspect_candidates:true}:outcome);
       if(inspectCandidates && result.phase==='inspect-filings'){
         const details=[];
         const remember = filing => {
@@ -219,7 +220,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
           if(evidence.phase!=='detail')return remember(filing);
           details.push(evidence.detail);
         }
-        result=await api('ok-first-finish',{token,outcome:{...outcome,inspect_candidates:true,candidate_details:details}});
+        result=await finish({...outcome,inspect_candidates:true,candidate_details:details});
         if(result.reason_code==='OK_CERTIFICATE_READ_INCOMPLETE'){
           const idToRead=result.retry_filing_identifier || result.matched_registry_identifier;
           const selected=details.find(d=>d.identifier===idToRead);

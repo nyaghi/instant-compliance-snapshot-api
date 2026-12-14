@@ -526,7 +526,7 @@ def final_four_asset(name, text):
             enabled = "mode==='standard' && document.documentElement.dataset.ccOkFirstPass==='1'"
             replace("s==='ND' && mode==='standard' && typeof externalLookup", "s==='OK' && ("+enabled+") || s==='ND' && mode==='standard' && typeof externalLookup")
             replace('...(external.includes("ND")?', '...(external.includes("OK")?{ok_firstpass:true}:{}),...(external.includes("ND")?')
-            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace,onRecovery:options.onRecovery,postRun:options.postRun,documentRetryId:options.documentRetryId,searchPlan:options.okSearchPlan}):await externalLookup(state,names,signal);")
+            replace('let result=await externalLookup(state,names,signal);', "let result=state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace,onRecovery:options.onRecovery,postRun:options.postRun,documentRetryId:options.documentRetryId,searchPlan:options.okSearchPlan,finalStatusRetry:options.finalStatusRetry}):await externalLookup(state,names,signal);")
             code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')
             replace('connector=Promise.all(dispatchOrder.map(async state=>{',
                     'const collectState=async state=>{')
@@ -715,13 +715,13 @@ def final_four_asset(name, text):
         }
         note.textContent=message;
       },
-      lookup:async (row, context, signal) => {
+      lookup:async (row, context, signal, finalStatusRetry) => {
         signal.throwIfAborted();
         if (email.value.trim() !== context.email || !internalUnlocked) throw Error('Session changed');
         return withStateConnector(row, () => {
           signal.throwIfAborted();
           return requestSingleState(API_BASE, row.ein, context.email, row.state, row.organization_name,
-            true, row.reviewed_alternate_names || context.aliases, {signal,postRun:true,documentRetryId:row.ok_document_retry_id,okSearchPlan:row.ok_search_plan});
+            true, row.reviewed_alternate_names || context.aliases, {signal,postRun:true,finalStatusRetry,documentRetryId:row.ok_document_retry_id,okSearchPlan:row.ok_search_plan});
         });
       }
     });
@@ -786,11 +786,11 @@ def final_four_asset(name, text):
           releaseRecoveryExport(recovery);
         }''')
         replace('alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress} = {}',
-                'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress,postRun=false,documentRetryId,okSearchPlan} = {}')
+                'alternateNames = runAlternateNames, {signal,mode="standard",onTennesseeAdmission,onTennesseeProgress,postRun=false,finalStatusRetry=false,documentRetryId,okSearchPlan} = {}')
         replace('original.organization_name, true, original.reviewed_alternate_names || []);',
                 'original.organization_name, true, original.reviewed_alternate_names || (original.state === "OK" ? runAlternateNames : []), '
                 'original.state === "OK" ? {postRun:true,documentRetryId:original.ok_document_retry_id,okSearchPlan:original.ok_search_plan} : {});')
-        replace('states:[state], aliases:alternateNames, credentials:', 'states:[state], aliases:alternateNames, postRun, documentRetryId, okSearchPlan, credentials:')
+        replace('states:[state], aliases:alternateNames, credentials:', 'states:[state], aliases:alternateNames, postRun, finalStatusRetry, documentRetryId, okSearchPlan, credentials:')
     return insight_asset(name, text)
 
 

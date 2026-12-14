@@ -50,6 +50,32 @@ def review_choices(master, scope, outcome, review, *, store=None):
     return row
 
 
+def certificate_review(master, scope, outcome, result, *, store=None):
+    """Offer the already validated filing after the final certificate retry."""
+    if result.get("reason_code") != "OK_CERTIFICATE_READ_INCOMPLETE":
+        return result
+    identifier = result.get("matched_registry_identifier", "")
+    name = result.get("matched_registry_name")
+    certificate = result.get("source_url", "")
+    if not (re.fullmatch(r"[0-9]{1,20}", identifier) and name and
+            re.fullmatch(r"https://business\.sos\.ok\.gov/CharityDocs/[0-9]{1,16}\.pdf", certificate)):
+        return result
+    details = [outcome.get("detail")] if outcome.get("phase") == "detail" else outcome.get("candidate_details", [])
+    selected = next((d for d in details if isinstance(d, dict) and d.get("identifier") == identifier
+                     and d.get("url") == ok_verified_filing.DETAIL_URL + identifier and d.get("name") == name), None)
+    if selected is None:
+        return result
+    row = dict(result, reason_code="OK_CERTIFICATE_IDENTITY_REVIEW", certificate_url=certificate)
+    candidate = dict(identifier=identifier, name=name, url=selected["url"], location=selected.get("address") or "",
+                     ein=selected.get("ein") or "", evidence_url=result.get("evidence_url", ""),
+                     status="Unable to Confirm", _identity_outcome="possible")
+    master.attach_identity_review(row, dict(records=[candidate], owner=scope["owner"], search_complete=False))
+    if not row.get("identity_review"):
+        return result
+    from deployment.identity_evidence import bind
+    return bind(master, attach_receipts(scope, outcome["receipts"], row, store=store))
+
+
 def regional_university_variant(name, known_names):
     """A geographic modifier identifies a different university in an otherwise exact title."""
     words = re.findall(r"[a-z0-9]+", name.lower())
