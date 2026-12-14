@@ -116,13 +116,28 @@ function oklahomaMessage(command, request, signal, trace) {
 }
 
 async function oklahomaLookup(options, previous) {
-  const first = await oklahomaLookupOnce(options, previous);
+  // Keep the reviewed names and server-issued order scoped to this result.
+  // Retrying still requires a new signed lookup and fresh registry evidence.
+  const saved = options.searchPlan;
+  const aliases = Object.freeze([...(saved?.aliases ?? options.aliases ?? [])]);
+  let terms = saved?.terms;
+  const attempt = async prior => {
+    const row = await oklahomaLookupOnce({...options, aliases, observePlan:plan => {
+      if (!Array.isArray(plan.terms)) throw Error('Oklahoma returned an invalid search plan.');
+      if (terms && (terms.length !== plan.terms.length || terms.some((term,i) => term !== plan.terms[i])))
+        throw Error('The Oklahoma search plan changed. Start a fresh check to use the new plan.');
+      terms = Object.freeze([...plan.terms]);
+      options.trace?.('Oklahoma search plan', {state:'OK', terms:[...terms]});
+    }}, prior);
+    return {...row, reviewed_alternate_names:aliases, ok_search_plan:{aliases, terms}};
+  };
+  const first = await attempt(previous);
   if (previous || options.postRun || options.signal?.aborted ||
       !['OK_SEARCH_DEADLINE','OK_FORM_NO_RESULT'].includes(first.reason_code)) return first;
   options.trace?.('Oklahoma search recovery started', {state:'OK',reason_code:first.reason_code});
   options.onRecovery?.('Retrying Oklahoma');
   try {
-    const second = await oklahomaLookupOnce(options);
+    const second = await attempt();
     options.trace?.('Oklahoma search recovery finished', {state:'OK',status:second.status,reason_code:second.reason_code});
     return {...second, first_pass_reason:first.reason_code};
   } finally {
@@ -134,7 +149,7 @@ async function oklahomaLookup(options, previous) {
 // until the retry completes or the signed lookup expires, and never retain credentials.
 let pendingOklahomaDocument;
 let pendingOklahomaTimer;
-async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,trace,documentRetryId}, previous) {
+async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,trace,documentRetryId,observePlan}, previous) {
   async function api(action, payload) {
     const timeout=AbortSignal.timeout(40000);
     let body=JSON.stringify({...credentials,...payload,action});
@@ -258,6 +273,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
       return result;
     }
     plan=previous || await api('ok-first-start',{organization_name:name,ein,alternate_names:aliases});
+    observePlan?.(plan);
     const request={id:plan.id,name:plan.registry_name || name,terms:plan.terms,sourceRun:plan.id,ein,sourceKeys:plan.source_keys};
     const lookupEnds=performance.now()+25000;
     let response=await oklahomaMessage(previous?'resume':'start',request,signal,trace);

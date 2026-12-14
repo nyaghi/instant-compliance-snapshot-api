@@ -315,7 +315,7 @@ test('classify only Oklahoma search deadlines as unavailable at the connector bo
         }});
       vm.runInContext(ui,env);
       const result=await env.oklahomaLookup({apiBase:'',credentials:{},name:org.name,ein:org.ein,aliases:[]});
-      assert.equal(starts,1);
+      assert.equal(starts,unavailable?2:1); // Search deadlines get one bounded inline retry.
       assert.equal(result.reason_code,unavailable?'OK_SEARCH_DEADLINE':'OK_SOURCE_INCOMPLETE');
       assert.equal(display.window.CCIdentityReview.statusLabel(result),unavailable?'Site Not Reachable':'Review required');
       assert.equal(result.success,false);

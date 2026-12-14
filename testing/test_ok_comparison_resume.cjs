@@ -98,3 +98,38 @@ test('an incomplete certificate on one of two matched filings reopens just that 
     assert.deepEqual(attempts,['111','222','222']);
   }
 });
+
+test('a failed row retains its ordered terms through two automatic retries and a manual retry',async()=>{
+  for (const org of cases) {
+    const alias=org.name+' Outreach';
+    const calls=[],dispatches=[];
+    let drift=false;
+    const env=vm.createContext({performance,AbortSignal,crypto:require('node:crypto'),
+      document:{documentElement:{dataset:{}}},fetch:async(_,opts)=>{
+        const body=JSON.parse(opts.body);
+        assert.equal(body.action,'ok-first-start');
+        calls.push(body.alternate_names);
+        const terms=drift?[alias,org.name]:[org.name,...body.alternate_names];
+        return {ok:true,json:async()=>({id:'fresh-'+calls.length,terms,token:'fixture'})};
+      }});
+    vm.runInContext(script,env);
+    env.oklahomaMessage=async(command,request)=>{
+      assert.equal(command,'start');
+      dispatches.push({id:request.id,terms:[...request.terms]});
+      return {phase:'connector-deadline'};
+    };
+    const opts={name:org.name,ein:org.ein,aliases:[alias],credentials:{}};
+    let row=await env.oklahomaLookup(opts);
+    for (const aliases of [[alias],[alias],[]]) {
+      row=await env.oklahomaLookup({...opts,aliases,postRun:true,searchPlan:row.ok_search_plan});
+      assert.deepEqual([...row.reviewed_alternate_names],[alias]);
+    }
+    assert.deepEqual(calls,Array.from({length:4},()=>[alias]));
+    assert.equal(new Set(dispatches.map(d=>d.id)).size,4);
+    assert.ok(dispatches.every(d=>JSON.stringify(d.terms)===JSON.stringify([org.name,alias])));
+    drift=true;
+    const changed=await env.oklahomaLookup({...opts,postRun:true,searchPlan:row.ok_search_plan});
+    assert.equal(changed.success,false);assert.match(changed.comments,/search plan changed/);
+    assert.equal(dispatches.length,4);
+  }
+});
