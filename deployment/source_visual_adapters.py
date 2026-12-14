@@ -868,7 +868,8 @@ def sc_visual_search_values(master, result, run, identifier):
   norm=lambda s:re.sub(r'[^a-z0-9]','',str(s).lower())
   def same_identity(label):
    return norm(master.structured_registry_name(label,run.name,run.ein))==norm(name)
-  if (norm(grid)!=norm(name) and same_identity(grid) and same_identity(detail)
+  filed_identity=(result.get('reason_code')=='MATCH_SC_FILING_EIN' and norm(grid)==norm(run.name) and norm(detail)==norm(name))
+  if (norm(grid)!=norm(name) and (filed_identity or (same_identity(grid) and same_identity(detail)))
       and 2<=len(query)<=180):
    return grid,query,'Contains'
  return name,name,'BeginsWith'

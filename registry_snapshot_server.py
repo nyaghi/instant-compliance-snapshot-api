@@ -14433,6 +14433,8 @@ def sc_regex_value(text: str, pattern: str) -> str:
 
 def form990_pdf_organization_ein(body: bytes, deadline: float) -> str:
     """Read the organization's header EIN, excluding the paid-preparer block."""
+    global IRS_HEADER_OCR
+    picture = None
     if not body.startswith(b"%PDF") or not IRS_PDF_TEXT_LOCK.acquire(timeout=1): return ""
     try:
         import pypdfium2 as pdfium
@@ -14443,6 +14445,15 @@ def form990_pdf_organization_ein(body: bytes, deadline: float) -> str:
                 try:
                     header = textpage.get_text_bounded(left=0, bottom=page.get_height()*.65,
                         right=page.get_width(), top=page.get_height())
+                    if (picture is None and index < 3 and len(header) >= 100
+                            and sum(ord(c) < 32 and c not in "\r\n\t" for c in header) > len(header) * .04):
+                        width, height = page.get_size()
+                        if 0.70 < width / height < 0.82:
+                            bitmap = page.render(scale=980 / width, crop=(0, height - width * .25, 0, 0))
+                            try:
+                                picture = bitmap.to_pil().copy()
+                            finally:
+                                bitmap.close()
                     if not (re.search(r"\b990(?:-EZ|-PF)?\b", header) and re.search(r"Employer\s+identification", header, re.I)):
                         continue
                     identifiers = set(re.findall(r"\b\d{2}-\d{7}\b", header))
@@ -14453,7 +14464,20 @@ def form990_pdf_organization_ein(body: bytes, deadline: float) -> str:
         return ""
     finally:
         IRS_PDF_TEXT_LOCK.release()
-    return ""
+    if picture is None or deadline - time.monotonic() < 1:
+        return ""
+    if not IRS_HEADER_OCR_LOCK.acquire(timeout=min(.25, deadline - time.monotonic())):
+        return ""
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+        from deployment.sc_form990_header import employer_ein
+        if IRS_HEADER_OCR is None:
+            IRS_HEADER_OCR = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
+        return employer_ein(IRS_HEADER_OCR, picture, deadline)
+    except Exception:
+        return ""
+    finally:
+        IRS_HEADER_OCR_LOCK.release()
 
 
 def sc_detail_filing_ein(detail_html: str, deadline: float, *, fetch_bytes=None) -> str:
