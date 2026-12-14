@@ -751,11 +751,10 @@ def final_four_asset(name, text):
         if (postRunRecovery.isRetrying(result)) updateRecoveryRow(row, result, true);''')
         replace('      return foregroundResultAction(original, () => retryStateResultOwned(original));', '''      if (postRunRecovery.isRetrying(original)) return;
       return postRunRecovery.retryRow(original, () => withStateConnector(original, () => retryStateResultOwned(original)));''')
-        replace('    async function foregroundResultAction(original, action) {','''    async function foregroundResultAction(original, action) {
-      await postRunRecovery.stop("record review requested");
-      return withStateConnector(original, action);
-    }
-    async function withStateConnector(original, action) {''')
+        replace('      return foregroundResultAction(original, () => reviewIdentityOwned(original, candidateId, action));',
+                '      return postRunRecovery.reviewRow(original, action, () => withStateConnector(original, () => reviewIdentityOwned(original, candidateId, action)));')
+        replace('    async function foregroundResultAction(original, action) {',
+                '    async function withStateConnector(original, action) {')
         replace('        connectorPreflightPending = true;', '        connectorPreflightPending = true;\n        await postRunRecovery.stop("new run starting");')
         # A requested export should contain all recovered rows, even when the
         # user clicks between the main results and the last evidence commit.
@@ -778,8 +777,8 @@ def final_four_asset(name, text):
         }''')
         replace('        runController = null;', '''        runController = null;
         if (postRunRows) {
-          const recovery = !connectorPreflightPending && latestResults === postRunRows
-            ? postRunRecovery.start(postRunRows, {email:emailValue, aliases:[...runAlternateNames]}) : undefined;
+          const recovery = !connectorPreflightPending && recoveryRunId === completedCheckId
+            ? postRunRecovery.start(postRunRows.filter(row => latestResults.includes(row)), {email:emailValue, aliases:[...runAlternateNames]}) : undefined;
           pendingRecoveryExport = undefined;
           releaseRecoveryExport(recovery);
         }''')

@@ -169,22 +169,22 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       if (manualInFlight.has(row)) return manualInFlight.get(row);
       if (!contains(row)) return;
       const lane = active?.lanes.get(row);
-      if (lane && !active.controller.signal.aborted) return lane.done;
+      if (lane && !lane.signal.aborted) return lane.done;
       const promise = Promise.resolve().then(manualLookup).finally(() => manualInFlight.delete(row));
       manualInFlight.set(row, promise);
       return promise;
     },
     start(rows, context) {
       if (active || !rows.some(plan)) return;
-      const controller = new AbortController();
-      const batch = {controller, lanes:new Map(), messages:new Map()};
+      const batch = {lanes:new Map(), messages:new Map()};
       active = batch;
       // The state adapters retain their ordinary connector admission limits.
       // Each row can commit its result independently while another state waits.
       const tasks = [];
       for (const row of rows) {
         if (!plan(row) || batch.lanes.has(row)) continue;
-        const lane = {signal:controller.signal, queue:[{row}], display(message) {
+        const controller = new AbortController();
+        const lane = {controller, signal:controller.signal, queue:[{row}], display(message) {
           batch.messages.set(row, message);
           display([...batch.messages.values()].join(' '));
         }};
@@ -201,10 +201,23 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       });
       return batch.done;
     },
+    async reviewRow(row, decision, action) {
+      const lane = active?.lanes.get(row);
+      if (lane) {
+        lane.stopReason = 'identity review: ' + decision + ' (' + row.state + ')';
+        lane.controller.abort();
+        await lane.done;
+      }
+      if (contains(row)) return action();
+    },
     stop(reason = "stopped") {
       if (!active) return;
-      for (const lane of active.lanes.values()) lane.stopReason = reason;
-      active.controller.abort();
+      for (const lane of active.lanes.values()) {
+        if (!lane.signal.aborted) {
+          lane.stopReason = reason;
+          lane.controller.abort();
+        }
+      }
       return active.done;
     }
   };

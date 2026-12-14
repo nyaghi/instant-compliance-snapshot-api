@@ -241,12 +241,34 @@ async function checkSelectedRetry(org) {
   assert.equal(starts,1);assert.equal(finishes,1);
 }
 
+async function reviewDuringRecovery(org) {
+  const rows=['AL','ND','OK','TN'].map(state=>({state,ein:org.ein,organization_name:org.name,
+    status:state==='AL'?'Current':'Unable to Confirm',evidence_url:state==='AL'?pdf:''}));
+  const pending=new Map(), saved=new Map(rows.map(row=>[row.state,row])), events=[];
+  const runner=create({lookup:(row,context,signal)=>new Promise(resolve=>pending.set(row.state,{resolve,signal})),
+    contains:row=>saved.get(row.state)===row,commit:(row,next)=>saved.set(row.state,next),
+    observe:e=>events.push(e), display:()=>{}, rowBusy:()=>{}, statusLabel:r=>r.status,historyOnly:()=>false});
+  const batch=runner.start(rows,{});
+  assert.deepEqual([...pending.keys()],['ND','OK','TN']);
+  await runner.reviewRow(rows[0],'accept',()=>saved.set('AL',{...rows[0],identity_review_decision:'accept'}));
+  assert.ok([...pending.values()].every(x=>!x.signal.aborted));
+  const reviewed = runner.reviewRow(rows[3],'reject',()=>saved.set('TN',{...rows[3],identity_review_decision:'reject'}));
+  assert.ok(pending.get('TN').signal.aborted);
+  assert.ok(!pending.get('OK').signal.aborted && !pending.get('ND').signal.aborted);
+  for(const row of rows.slice(1)) pending.get(row.state).resolve({...row,status:'Current',success:true,evidence_url:pdf});
+  await Promise.all([reviewed,batch]);
+  assert.equal(saved.get('AL').identity_review_decision,'accept');
+  assert.equal(saved.get('TN').identity_review_decision,'reject');
+  assert.equal(saved.get('OK').status,'Current');assert.equal(saved.get('ND').status,'Current');
+  assert.deepEqual(events.filter(e=>e.outcome==='cancelled').map(e=>e.cancel_reason),['identity review: reject (TN)']);
+}
+
 async function main() {
   const roster = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,'')) :
     [{name:'Example',ein:'123456789'}];
   const states='AK AL AR CA CO CT DC FL GA HI IL KS KY LA MA MD ME MI MN MS NC ND NH NJ NM NV NY OH OK OR PA RI SC TN VA WA WI WV'.split(' ');
   assert.equal(new Set(states).size,38);
-  for (const org of roster) { await checkHandoff(org); await checkDocumentRetries(org); await checkSelectedRetry(org); }
+  for (const org of roster) { await reviewDuringRecovery(org); await checkHandoff(org); await checkDocumentRetries(org); await checkSelectedRetry(org); }
   await checkHandoff(roster[0],true);
   for(const org of roster) for(const state of states) {
     await test({organization_name:org.name,ein:org.ein,state,matched_registry_identifier:'record-1',_request_id:'original'});
