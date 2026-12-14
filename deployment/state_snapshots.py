@@ -1525,6 +1525,11 @@ def connector_archive(record,payload,query,evidence):
         disposition = _connector_archive(record, payload, query, evidence)
         record['al_archive_disposition'] = disposition or 'unbound'
         return disposition
+    if record.get('state') == 'ND' and query.get('operation') == 'detail':
+        disposition = _connector_archive(record, payload, query, evidence)
+        record['nd_last_detail_capture'] = {'identifier': query['identifier'],
+                                            'disposition': disposition or 'unbound'}
+        return disposition
     if record.get('state')=='NV' and query.get('operation')=='detail':
         disposition=_connector_archive(record,payload,query,evidence)
         audit=record.setdefault('nv_capture_audit',[])

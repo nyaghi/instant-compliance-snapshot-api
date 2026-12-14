@@ -23,6 +23,10 @@
     }
     throw Error('North Dakota did not return a completed search');
   }
+  function dateKey(value) {
+    const parts = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+    return parts ? [parts[3], Number(parts[1]), Number(parts[2])].join('-') : null;
+  }
   function detailData(q) {
     const open = drawer(), r = rows().find(r => r.classList.contains('selected') && rowData(r).identifier === q.identifier);
     if (!open || !r || text(open.querySelector('h4')) !== q.name || rowData(r).name !== q.name) return null;
@@ -34,6 +38,10 @@
         fields[key] = text(row.cells[1]);
       }
     }
+    // FirstStop can update the heading and selected row before replacing
+    // the previous record's fields. Bind the filing date when the grid has one.
+    const filed = dateKey(text(r.cells[3]));
+    if (filed && dateKey(fields['Registration Date']) !== filed) return null;
     return fields.Status && fields.Status === rowData(r).raw_status ? fields : null;
   }
   async function collect(q, deadline) {
@@ -106,12 +114,46 @@
     const q=m.query;
     if (q?.state !== 'ND') return;
     if (m.action === 'registry-snapshot-metadata') {
-      const fields = q.operation === 'detail' && detailData(q);
-      if (!fields) { reply({}); return; }
-      reply({url:source,document_id:documentId,source_detail:true,
-        source_binding:JSON.stringify([q.identifier,q.name,fields]),
-        public_text:text(document.querySelector('main')).slice(0,20000)});
-      return;
+      if (q.operation !== 'detail') { reply({}); return; }
+      // FirstStop exposes the new fields while its drawer is still sliding in.
+      // The selected row alone does not prove those fields are in the screenshot.
+      const ready = () => {
+        const fields = detailData(q), panel = drawer();
+        if (!fields || !panel) return null;
+        // The opening animation can be created after the first readiness poll.
+        for (const animation of panel?.getAnimations() || []) {
+          if (!(animation instanceof CSSAnimation) || animation.animationName !== 'slide-in-right'
+              || animation.effect?.target !== panel || animation.playState === 'finished') continue;
+          const frames = animation.effect.getKeyframes();
+          if (frames.length !== 2 || frames[0].transform !== 'translateX(0px)'
+              || frames[1].transform !== 'translateX(-100%)') continue;
+          try { animation.finish(); } catch { /* Use the existing bounded wait. */ }
+        }
+        const elements = [panel.querySelector('h4'), ...panel.querySelectorAll('tr.detail td')];
+        if (!elements.every(el => {
+          if (!el) return false;
+          const box = el.getBoundingClientRect();
+          return box.width > 0 && box.height > 0 && box.left >= -1 && box.right <= innerWidth + 1;
+        })) return null;
+        if (panel.getAnimations().some(a => a.playState === 'running' || a.pending)) return null;
+        // A viewport image must include both the selected control number and all drawer fields.
+        // An overlaid drawer can hide the selected row even within the viewport.
+        const selected = rows().find(r => r.classList.contains('selected') && rowData(r).identifier === q.identifier);
+        const fullView = [...elements, selected?.cells[1]].every(el => {
+          if (!el) return false;
+          const box = el.getBoundingClientRect();
+          if (box.width <= 0 || box.height <= 0 || box.left < 0 || box.top < 0 ||
+              box.right > document.documentElement.clientWidth || box.bottom > document.documentElement.clientHeight) return false;
+          return el.contains(document.elementFromPoint(box.left+box.width/2,box.top+box.height/2));
+        });
+        return {url:source,document_id:documentId,source_detail:true,source_fields_visible:fullView,
+          source_binding:JSON.stringify([q.identifier,q.name,fields]),
+          public_text:text(document.querySelector('main')).slice(0,20000)};
+      };
+      const initial = ready();
+      if (initial) { reply(initial); return; }
+      until(ready,Date.now()+1200).then(reply,()=>reply({}));
+      return true;
     }
     if (m.action !== 'registry-nd' || busy) return;
     busy=true;

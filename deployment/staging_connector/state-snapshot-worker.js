@@ -20,7 +20,7 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
 
   const trace=()=>{
     if(job.registryState==='NV'&&typeof diagnostic==='function')diagnostic('source-snapshot-phase',job,JSON.stringify({operation:query.operation||((['GA','IL'].includes(job.registryState)&&Object.hasOwn(query,'identifier')||job.registryState==='NY'&&Object.hasOwn(query,'orgID'))?'detail':'search'),...observed}));
-    if(['NC','GA','IL','AL','TN','NM','MS','NY'].includes(job.registryState)&&typeof diagnostic==='function')try {
+    if(['NC','GA','IL','AL','TN','NM','MS','NY','ND'].includes(job.registryState)&&typeof diagnostic==='function')try {
       diagnostic('source-snapshot-phase',job,JSON.stringify({operation:query.operation||((['GA','IL'].includes(job.registryState)&&Object.hasOwn(query,'identifier')||job.registryState==='NY'&&Object.hasOwn(query,'orgID'))?'detail':'search'),...observed}));
     } catch { /* Observation cannot invalidate an original screenshot. */ }
   };
@@ -169,11 +169,11 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
     if(captureBudgetMs<500){observed.phase='capture-budget-exhausted';trace();return null;}
     observed.prior_capture_ms=spent;
   }
-  if(['NV','NC','GA','IL','AL','TN','NM','MS','NY'].includes(state)){observed.budget_ms=captureBudgetMs;observed.steps=[];}
+  if(['NV','NC','GA','IL','AL','TN','NM','MS','NY','ND'].includes(state)){observed.budget_ms=captureBudgetMs;observed.steps=[];}
 
   function sampled(label,operation) {
 
-    if(state==='NY'||state==='NC'||state==='GA'||state==='IL'||state==='AL'||state==='TN'||state==='NM'||state==='MS') {
+    if(state==='NY'||state==='NC'||state==='GA'||state==='IL'||state==='AL'||state==='TN'||state==='NM'||state==='MS'||state==='ND') {
       const begin=Date.now();observed.waiting=label;observed.wait_started_ms=begin-started;
       const finished=()=>{
         if(observed.steps.length<20)observed.steps.push({api:label,ms:Math.max(0,Date.now()-begin)});
@@ -204,7 +204,10 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
   let attached=false, cancelled=false, timeoutId,expireCapture,restoreModal=false,desktopViewport=false,ilPaintActive=false,msOriginalScroll=null,timeoutDetach=null;
   const gaOptionalSearch=state==='GA'&&!gaRequiredDetail&&Object.hasOwn(query,'orgName');
   const tnOptionalSearch=state==='TN'&&query.operation==='search';
-  const optionalGridCapture=gaOptionalSearch||tnOptionalSearch;
+  // Cancel only the unfinished grid-image command, and only after Chrome
+  // acknowledges detach. The next detail retains its own capture lease.
+  const optionalGridCapture=gaOptionalSearch||tnOptionalSearch||
+    (state==='NM'||state==='NC')&&query.operation==='search';
   let cancelOptionalPixels, retriedNvPixels=false;
   const optionalDetached=optionalGridCapture?new Promise(resolve=>{cancelOptionalPixels=resolve;}):null;
   let validatedResult=null, publishRestored;
@@ -752,12 +755,12 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
             // NY and GA have already verified that the selected record fits
             // the owned viewport. Request a fresh frame before a potentially
             // stalled screenshot consumes the entire detail allowance.
-            if((msBoundDialog||['AL','NC','NV'].includes(state)||state==='TN'&&query.operation==='detail'&&modal
+            if((ndDetail||msBoundDialog||['AL','NC','NV'].includes(state)||state==='TN'&&query.operation==='detail'&&modal
                 ||gaFullViewport&&(nyRequiredDetail||gaRequiredDetail||nmRequiredDetail))
                 &&typeof CCOwnedSourcePixels!=='undefined'){
               try{return await CCOwnedSourcePixels.capture(tabId,options,{
                 deadline:started+captureBudgetMs-500,alive:()=>!cancelled&&alive(),
-                verifyFrameSize:tnModal,
+                verifyFrameSize:tnModal||ndDetail,
                 observe:value=>{observed.pixel_method=value.method;observed.pixel_ms=value.milliseconds;}
               });}catch(error){
                 observed.pixel_recovery=String(error.message||'unavailable').slice(0,70);
@@ -775,6 +778,8 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
           image=await captureImage(viewportOptions);
           if(!image?.data&&!cancelled&&alive()&&Date.now()+3000<started+captureBudgetMs)
             image=await captureImage(screenshotOptions);
+        } else if(ndDetail && meta.source_fields_visible===true) {
+          image=await captureImage({format:'jpeg',quality:75,captureBeyondViewport:false,fromSurface:true});
         } else image=await captureImage(screenshotOptions);
 
         if(boundNvDetail&&image?.data&&typeof CCOwnedSourcePixels!=='undefined'
@@ -1023,7 +1028,7 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
 
           )return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:517:11:return",(null));
 
-      if(ndDetail&&(afterMeta?.source_detail!==true||afterMeta.document_id!==meta.document_id||
+      if(ndDetail&&(afterMeta?.source_detail!==true||meta.source_fields_visible===true&&afterMeta.source_fields_visible!==true||afterMeta.document_id!==meta.document_id||
             afterMeta.source_binding!==meta.source_binding))return null;
       observed.phase='image-validated';
 

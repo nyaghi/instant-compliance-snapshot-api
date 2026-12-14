@@ -150,6 +150,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
             ...(['OK_CERTIFICATE_READ_INCOMPLETE','OK_FILING_PERIOD_REVIEW'].includes(next.reason_code) && next.source_url ?
               {source_url:next.source_url,matched_registry_identifier:next.matched_registry_identifier,
                matched_registry_name:next.matched_registry_name} : {})});
+          if (review?.token && review.candidates?.length) outcome = 'identity_review';
         }
       } catch (error) {
         audit.error = error?.name || 'Error';

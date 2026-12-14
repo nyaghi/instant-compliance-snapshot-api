@@ -316,7 +316,8 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
             and re.fullmatch(r"[0-9]{1,16}", str(rows[0].get("document", "")))
             and datetime.strptime(str(rows[0].get("date", "")), "%B %d, %Y").date() <= date.today()):
         if certificate_only:
-            raise ValueError("The Oklahoma detail image timed out. The historical exemption notice requires the registry detail image.")
+            reason = "moved during capture" if detail["capture_error"] == "layout_changed" else "timed out"
+            raise ValueError(f"The Oklahoma detail image {reason}. The historical exemption notice requires the registry detail image.")
         note = (f"Oklahoma lists {detail['name']} (filing {identifier}) as Expired. "
                 f"Its sole filing is a Notice of Registration Exemption dated {rows[0]['date']}.")
         ref = state_snapshots.archive(capture, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)

@@ -23,6 +23,46 @@ chrome.runtime.onMessage.addListener((request, sender, reply) => {
   return true;
 });
 
+// Only use a viewport frame when the complete selected filing card is inside it.
+async function visibleOklahomaCard(tabId, clip, deadline) {
+  const viewport = async () => (await chrome.debugger.sendCommand({tabId}, 'Page.getLayoutMetrics')).cssVisualViewport;
+  const before = await viewport();
+  if (!before || before.scale !== 1 || clip.scale !== 1 ||
+      ![clip.x, clip.y, clip.width, clip.height, before.pageX, before.pageY,
+        before.clientWidth, before.clientHeight].every(Number.isFinite) ||
+      clip.width <= 0 || clip.height <= 0 ||
+      clip.x < before.pageX || clip.y < before.pageY ||
+      clip.x + clip.width > before.pageX + before.clientWidth ||
+      clip.y + clip.height > before.pageY + before.clientHeight) return null;
+  if (Date.now() >= deadline) return null;
+  const frame = await CCOwnedSourcePixels.capture(tabId,
+    {format:'jpeg',quality:85,captureBeyondViewport:false}, {deadline,alive:()=>Date.now()<deadline,verifyFrameSize:true});
+  if (Date.now() >= deadline) return null;
+  const after = await viewport();
+  if (!after || !['scale','zoom','pageX','pageY','clientWidth','clientHeight'].every(k => before[k] === after[k]))
+    return null;
+  const zoom = before.zoom ?? 1;
+  if (!Number.isFinite(zoom) || zoom <= 0 || zoom > 5) return null;
+  const left = Math.floor((clip.x-before.pageX)*zoom), top = Math.floor((clip.y-before.pageY)*zoom);
+  const width = Math.ceil((clip.x+clip.width-before.pageX)*zoom)-left;
+  const height = Math.ceil((clip.y+clip.height-before.pageY)*zoom)-top;
+  if (width*height > 7000000 || Date.now() >= deadline) return null;
+  const bytes = Uint8Array.from(atob(frame.data), c => c.charCodeAt(0));
+  const bitmap = await createImageBitmap(new Blob([bytes], {type:'image/jpeg'}));
+  try {
+    if (left+width > bitmap.width || top+height > bitmap.height) return null;
+    const canvas = new OffscreenCanvas(width,height);
+    canvas.getContext('2d').drawImage(bitmap,left,top,width,height,0,0,width,height);
+    const jpeg = await canvas.convertToBlob({type:'image/jpeg',quality:0.85});
+    if (!jpeg.size || jpeg.size > 2250000 || Date.now() >= deadline) return null;
+    const raw = new Uint8Array(await jpeg.arrayBuffer());
+    let binary = '';
+    for (let start=0; start<raw.length; start+=8192)
+      binary += String.fromCharCode(...raw.subarray(start,start+8192));
+    return btoa(binary);
+  } finally { bitmap.close(); }
+}
+
 async function captureOklahomaDetail(tabId, row, allowCertificateOnly = false) {
     const target = {tabId};
     const {clip: originalClip, ...expected} = row;
@@ -45,8 +85,21 @@ async function captureOklahomaDetail(tabId, row, allowCertificateOnly = false) {
         let data;
         const timeout = Error('The Oklahoma detail capture timed out.');
         try {
-          ({data} = await Promise.race([chrome.debugger.sendCommand(target, 'Page.captureScreenshot',
-            {format:'jpeg',quality:85,clip,captureBeyondViewport:true}), new Promise((_, reject) => {
+          const requiresCard = allowCertificateOnly && row.status === 'Expired' &&
+            row.rows?.length === 1 && row.rows[0].type === 'Notice of Registration Exemption';
+          const pixels = async () => {
+            if (requiresCard && typeof CCOwnedSourcePixels !== 'undefined') {
+              const frame = await visibleOklahomaCard(tabId, clip, Math.min(deadline,Date.now()+1800)).catch(() => null);
+              if (frame && frame.length <= 3000000) return {data:frame};
+              if (Date.now() >= deadline) throw timeout;
+              // A slow or moved tab must still belong to this exact filing.
+              if (JSON.stringify(await current()) !== JSON.stringify(clip)) return {};
+              if (Date.now() >= deadline) throw timeout;
+            }
+            return chrome.debugger.sendCommand(target, 'Page.captureScreenshot',
+            {format:'jpeg',quality:85,clip,captureBeyondViewport:true});
+          };
+          ({data} = await Promise.race([pixels(), new Promise((_, reject) => {
               timer = setTimeout(() => reject(timeout), remaining);
             })]));
         } catch (error) {

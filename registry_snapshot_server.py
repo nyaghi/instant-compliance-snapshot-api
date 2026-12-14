@@ -11296,6 +11296,11 @@ def final_four_connector_request(payload, origin):
             attached=next((r.get('identifier') for r in record.get('source_snapshots',[])
                            if attached_url and r.get('operation')=='detail' and r.get('url')==attached_url),None)
             response['result']['nv_capture_audit']={'details':record['nv_capture_audit'],'attached_identifier':attached}
+        if record['state'] == 'ND' and record.get('nd_last_detail_capture'):
+            response['result']['archive_observation'] = {
+                'last_detail': record['nd_last_detail_capture'],
+                'link_attached': bool(response['result'].get('evidence_url')),
+            }
         if record['state'] == 'ND' and response['result'].get('status_reason') == 'ND_MATCHING_RECORDS_INACTIVE':
             from deployment.nd_consensus_evidence import prepare_details
             return 200, prepare_details(sys.modules[__name__], record, response['result'])

@@ -101,7 +101,7 @@ async function test(base) {
       assert.equal(saved.row.identity_review,review);
       assert.equal(win.CCIdentityReview.statusLabel(saved.row),'Confirm match');
       assert.equal(saved.row.search_history_url,history);
-      assert.equal(saved.events[0].outcome,'unresolved');
+      assert.equal(saved.events[0].outcome,'identity_review');
       await saved.runner.start([saved.row],{});
       assert.equal(saved.calls,sequence.length);
     }
