@@ -62,7 +62,7 @@ class AlertsBrowser(unittest.TestCase):
                             value={'unseen':model['unseen']}
                         else:value=model
                         route.fulfill(json=value)
-                    page.route('**/api/alerts**',api)
+                    page.route(lambda url: urlsplit(url).path == '/api/alerts' or urlsplit(url).path.startswith('/api/alerts/'),api)
                     page.goto(origin+'/alerts/')
                     page.get_by_text('No changes need attention.').wait_for()
                     page.get_by_text('No favorable changes.').wait_for()

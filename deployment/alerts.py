@@ -14,6 +14,14 @@ from psycopg.types.json import Jsonb
 DAY = 86400
 HISTORY_DAYS = 10
 COOKIE = '__Host-cc_alerts'
+# Renew an active account binding before the browser discards its cookie.
+SESSION_LIFETIME = 365 * DAY
+RENEW_WITHIN = 30 * DAY
+
+
+def session_cookie(token):
+    return f'{COOKIE}={token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age={SESSION_LIFETIME}'
+
 ET = ZoneInfo('America/New_York')
 SNAPSHOT = re.compile(r'/state-snapshots/[a-f0-9]{64}\.pdf\Z')
 HISTORY = re.compile(r'/state-evidence/[a-f0-9]{64}/search-history\.pdf\Z')
@@ -311,7 +319,7 @@ class Alerts:
             c.execute('UPDATE cc_alert_orgs SET workflow=%s WHERE account=%s AND ein=%s',
                       (ident,org['account'],org['ein']))
 
-    def account(self, c, handler):
+    def account(self, c, handler, *, response_headers=None):
         try:
             cookie = SimpleCookie(handler.headers.get('Cookie', ''))
             token = cookie[COOKIE].value
@@ -319,8 +327,17 @@ class Alerts:
             return None
         if not re.fullmatch(r'[A-Za-z0-9_-]{43}',token):
             return None
-        row = c.execute('SELECT account FROM cc_alert_sessions WHERE secret=%s AND NOT claim AND expires>%s',
-                        (digest(token),self.now(c))).fetchone()
+        now = self.now(c)
+        key = digest(token)
+        row = c.execute('SELECT account,expires FROM cc_alert_sessions WHERE secret=%s AND NOT claim AND expires>%s',
+                        (key,now)).fetchone()
+        if row and response_headers is not None and row['expires'] <= now + RENEW_WITHIN:
+            renewed = c.execute('UPDATE cc_alert_sessions SET expires=greatest(expires,%s) '
+                                'WHERE secret=%s AND NOT claim AND expires>%s RETURNING account',
+                                (now+SESSION_LIFETIME,key,now)).fetchone()
+            if not renewed:
+                return None
+            response_headers['Set-Cookie'] = session_cookie(token)
         return row['account'] if row else None
 
     def badge(self, c, account):
@@ -427,9 +444,9 @@ def handle(alerts, handler, path, *, origin, operator=False, include_body=True, 
                     if not row:return reply(403,{'error':'Account session unavailable.'})
                     session=secrets.token_urlsafe(32)
                     c.execute('DELETE FROM cc_alert_sessions WHERE expires<=%s',(now,))
-                    c.execute('INSERT INTO cc_alert_sessions VALUES (%s,%s,%s,false)',(digest(session),row['account'],now+7*DAY))
-                    return reply(200,{'ok':True},{'Set-Cookie':f'{COOKIE}={session}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age={7*DAY}'})
-                account=alerts.account(c,handler)
+                    c.execute('INSERT INTO cc_alert_sessions VALUES (%s,%s,%s,false)',(digest(session),row['account'],now+SESSION_LIFETIME))
+                    return reply(200,{'ok':True},{'Set-Cookie':session_cookie(session)})
+                account=alerts.account(c,handler,response_headers=headers)
                 if not account:return reply(session_required_status,{'error':'An authenticated account session is required.','code':'ALERTS_SESSION_REQUIRED'})
                 if handler.command=='POST' and alerts.master is not None:
                     from deployment.alerts_browser import claim, enable, lease

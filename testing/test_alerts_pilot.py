@@ -113,6 +113,41 @@ class AlertsTests(unittest.TestCase):
             self.a.apply(self.c,self.org,run(label,NOW+day*DAY,status,**kw))
         return self.a.dashboard(self.c,ACCOUNT,2**63-1)
 
+    def test_account_binding_survives_weekly_use_and_renews_before_expiry(self):
+        from deployment.alerts import SESSION_LIFETIME
+        from http.cookies import SimpleCookie
+        claim = self.a.operator(self.c, {'action':'bind_browser','account':ACCOUNT})['claim']
+        def exchange():
+            return handle(self.a,Handler(payload={'claim':claim}),'/api/alerts/session',origin=ORIGIN)
+        code,_,headers = exchange()
+        self.assertEqual(code,200)
+        cookie = SimpleCookie(headers['Set-Cookie'])['__Host-cc_alerts']
+        self.assertEqual(int(cookie['max-age']),SESSION_LIFETIME)
+        self.assertTrue(cookie['httponly'] and cookie['secure'])
+        self.assertEqual(exchange()[0],403)
+        def badge(token):
+            return handle(self.a, Handler(token), '/api/alerts/badge', origin=ORIGIN)
+        self.a.clock = NOW + 8*DAY
+        self.assertEqual(badge(cookie.value)[0],200)
+        self.assertNotIn('Set-Cookie',badge(cookie.value)[2])
+        self.a.clock = NOW + SESSION_LIFETIME - DAY
+        self.assertIn('Set-Cookie',badge(cookie.value)[2])
+        self.a.clock += 8*DAY
+        self.assertEqual(badge(cookie.value)[0],200)
+        self.c.execute('DELETE FROM cc_alert_sessions WHERE secret=%s',(digest(cookie.value),))
+        self.assertEqual(badge(cookie.value)[0],401)
+        self.assertEqual(badge(self.other)[0],401)
+
+    def test_still_valid_legacy_binding_migrates_and_expired_binding_stays_invalid(self):
+        self.c.execute('UPDATE cc_alert_sessions SET expires=%s WHERE account=%s',(NOW+DAY,ACCOUNT))
+        headers = {}
+        self.assertEqual(self.a.account(self.c,Handler(self.session),response_headers=headers),ACCOUNT)
+        self.assertIn('Set-Cookie',headers)
+        self.a.clock = NOW + 30*DAY
+        self.assertEqual(self.a.account(self.c,Handler(self.session)),ACCOUNT)
+        self.assertIsNone(self.a.account(self.c,Handler(self.other)))
+        self.assertIsNone(self.a.account(self.c,Handler('invalid')))
+
     def test_signup_first_confirmed_then_adverse_favorable_and_no_change(self):
         self.assertEqual(self.check('first',0,'Current')['unseen'],0)
         adverse=self.check('worse',1,'Delinquent')
