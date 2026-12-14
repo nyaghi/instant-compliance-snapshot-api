@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/alerts.css?v=20261110.2">
   <script src="/excel-export.js" defer></script>
   <script src="/alerts-browser.js" defer></script>
-  <script src="/alerts.js?v=20261110.2" defer></script>
+  <script src="/alerts.js?v=20261214.1" defer></script>
 </head>
 <body class="alerts-page">
   <header class="alerts-header">
@@ -25,6 +25,12 @@
     <p class="intro">See confirmed changes to your organizations’ state registration statuses.</p>
     <p id="example-label" class="notice" hidden>Example data for the demo. These are sample organizations and changes.</p>
     <p id="message" role="status" aria-live="polite"></p>
+    <div id="reconnect" hidden>
+      <button id="request-pair" type="button">Reconnect this browser</button>
+      <p id="pair-instructions" hidden>Give this browser request ID to your CharityClarity account administrator. Once approved, select Open my alerts.</p>
+      <output id="pair-id"></output>
+      <button id="finish-pair" type="button" hidden>Open my alerts</button>
+    </div>
     <div id="account-view" hidden>
       <div class="toolbar">
         <button id="add" class="primary" type="button" aria-expanded="false">Add Organization</button>

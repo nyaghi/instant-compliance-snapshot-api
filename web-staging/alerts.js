@@ -56,7 +56,10 @@
       ...(data && {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})});
     if (!response.ok) {
       let text = response.status === 401 ? 'Open Alerts from your signed-in CharityClarity account.' : 'Alerts are temporarily unavailable.';
-      try { const failure=await response.json(); text=failure.code==='ALERTS_SESSION_REQUIRED' ? 'Open Alerts from your signed-in CharityClarity account.' : failure.error || text; } catch {}
+      try { const failure=await response.json(); if (failure.code==='ALERTS_SESSION_REQUIRED') {
+        text='This browser needs to reconnect to your Alerts account.';
+        if(page){$('account-view').hidden=true;$('reconnect').hidden=false;}
+      } else text=failure.error || text; } catch {}
       throw Error(text);
     }
     return response.json();
@@ -101,6 +104,7 @@
   }
 
   function render() {
+    $('reconnect').hidden=true;
     $('account-view').hidden=false;
     $('example-label').hidden=!demo;
     badge(model.unseen);
@@ -231,6 +235,20 @@
       finally{background.disabled=false;}
     };
   }
+  $('request-pair').onclick=async()=>{
+    try{
+      const result=await api('/api/alerts/pair',{});
+      $('pair-id').textContent=result.pairing_id;
+      $('pair-instructions').hidden=false;$('finish-pair').hidden=false;
+      report('Browser connection requested. This request lasts 10 minutes.');
+    }catch(err){report(err.message);}
+  };
+  $('finish-pair').onclick=async()=>{
+    try{
+      await api('/api/alerts/pair/finish',{});
+      await load();report('Browser connected.');await browserSetting();
+    }catch(err){report(err.message);}
+  };
   $('add').onclick=()=>{
     const form=$('enroll');
     form.hidden=!form.hidden;

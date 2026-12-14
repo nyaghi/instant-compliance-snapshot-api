@@ -148,6 +148,33 @@ class AlertsTests(unittest.TestCase):
         self.assertIsNone(self.a.account(self.c,Handler(self.other)))
         self.assertIsNone(self.a.account(self.c,Handler('invalid')))
 
+    def test_browser_pair_requires_same_browser_operator_approval_and_single_use(self):
+        from http.cookies import SimpleCookie
+        from deployment.alerts import PAIR_COOKIE, COOKIE
+        def post(path, data, cookies='', operator=False, origin=ORIGIN):
+            h=Handler(payload=data,origin=origin)
+            h.headers['Cookie']=cookies
+            return handle(self.a,h,'/api/alerts/'+path,origin=ORIGIN,operator=operator)
+        self.assertEqual(post('pair',{},origin='https://other.example')[0],403)
+        _,requested,headers=post('pair',{})
+        token=SimpleCookie(headers['Set-Cookie'])[PAIR_COOKIE].value
+        cookie=PAIR_COOKIE+'='+token
+        approve={'action':'approve_browser','account':ACCOUNT,**requested}
+        self.assertNotEqual(post('operator',approve)[0],200)
+        self.assertEqual(post('pair/finish',{},cookie)[0],403)
+        self.assertEqual(post('operator',approve,operator=True)[0],200)
+        self.assertEqual(post('pair/finish',requested)[0],403)
+        self.assertEqual(post('pair/finish',{},PAIR_COOKIE+'='+'z'*43)[0],403)
+        self.assertEqual(post('pair/finish',{},cookie,origin='https://other.example')[0],403)
+        code,_,headers=post('pair/finish',{},cookie)
+        self.assertEqual(code,200)
+        session=SimpleCookie(headers['Set-Cookie'])[COOKIE].value
+        self.assertEqual(self.a.account(self.c, Handler(session)),ACCOUNT)
+        self.assertEqual(post('pair/finish',{},cookie)[0],403)
+        self.assertEqual(post('operator',approve,operator=True)[0],200)
+        self.a.clock+=121
+        self.assertEqual(post('pair/finish',{},cookie)[0],403)
+
     def test_signup_first_confirmed_then_adverse_favorable_and_no_change(self):
         self.assertEqual(self.check('first',0,'Current')['unseen'],0)
         adverse=self.check('worse',1,'Delinquent')

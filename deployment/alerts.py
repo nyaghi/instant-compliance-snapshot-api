@@ -96,6 +96,14 @@ def digest(value):
     return sha256(value.encode()).hexdigest()
 
 
+PAIR_COOKIE = '__Host-cc-alerts-pair'
+
+
+def pairing_id(token):
+    # The displayed ID identifies the request. Only the browser holds its secret.
+    return digest('alerts-device:' + token)[:32]
+
+
 def classify_change(previous, status):
     if previous is None or previous == status:
         return None
@@ -402,6 +410,13 @@ class Alerts:
             c.execute('INSERT INTO cc_alert_sessions VALUES (%s,%s,%s,true)',
                       (digest(token),account,self.now(c)+120))
             return {'claim':token}
+        elif action=='approve_browser':
+            ident = payload.get('pairing_id')
+            if not isinstance(ident,str) or not re.fullmatch('[a-f0-9]{32}',ident):
+                raise ValueError('Invalid browser request.')
+            c.execute('INSERT INTO cc_alert_sessions VALUES (%s,%s,%s,true) ON CONFLICT DO NOTHING',
+                      ('pair:'+ident,account,self.now(c)+120))
+            return {'approved':True}
         elif action=='import':
             run=self.queue.status('private-performance-lab',payload['workflow'])
             org=c.execute('SELECT * FROM cc_alert_orgs WHERE account=%s AND ein=%s',
@@ -434,13 +449,24 @@ def handle(alerts, handler, path, *, origin, operator=False, include_body=True, 
                     return reply(200,alerts.operator(c,payload))
                 if handler.command=='POST' and handler.headers.get('Origin')!=origin:
                     return reply(403,{'error':'Invalid request origin.'})
-                if parsed.path=='/api/alerts/session' and handler.command=='POST':
-                    token=payload.get('claim','')
+                if parsed.path=='/api/alerts/pair' and handler.command=='POST':
+                    token=secrets.token_urlsafe(32)
+                    return reply(200,{'pairing_id':pairing_id(token)},{
+                        'Set-Cookie':f'{PAIR_COOKIE}={token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=600'})
+                if parsed.path in ('/api/alerts/session','/api/alerts/pair/finish') and handler.command=='POST':
+                    pairing=parsed.path.endswith('/pair/finish')
+                    if pairing:
+                        try:
+                            token=SimpleCookie(handler.headers.get('Cookie',''))[PAIR_COOKIE].value
+                        except (KeyError,CookieError):
+                            return reply(403,{'error':'Start a new browser connection.'})
+                    else:
+                        token=payload.get('claim','')
                     if not isinstance(token,str) or not re.fullmatch(r'[A-Za-z0-9_-]{43}',token):
                         return reply(403,{'error':'Account session unavailable.'})
                     now=alerts.now(c)
                     row=c.execute('DELETE FROM cc_alert_sessions WHERE secret=%s AND claim AND expires>%s RETURNING account',
-                                  (digest(token),now)).fetchone()
+                                  (('pair:'+pairing_id(token)) if pairing else digest(token),now)).fetchone()
                     if not row:return reply(403,{'error':'Account session unavailable.'})
                     session=secrets.token_urlsafe(32)
                     c.execute('DELETE FROM cc_alert_sessions WHERE expires<=%s',(now,))
