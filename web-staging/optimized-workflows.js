@@ -12,6 +12,7 @@
     const settledExternal=new Set();
     let progressiveRelease=false, releasedCount=0;
     const requestId=crypto.randomUUID();
+    const admissionDeadline=performance.now()+900000;
     const userStop=options.userStop===true;
     let submission=null;
     const missing=state=>({state,ein,organization_name:name,status:'Unable to Confirm',success:false,
@@ -23,22 +24,53 @@
         evidenceTasks.push(captureOriginal(result));
     };
     async function call(action,extra={},detached=false) {
-      const timeout=AbortSignal.timeout(detached?10000:25000);
-      const response=await fetch(apiBase+'/api/workflow',{method:'POST',
-        headers:{'Content-Type':'application/json'},signal:!detached&&signal?AbortSignal.any([signal,timeout]):timeout,
-        body:JSON.stringify({...credentials,action,token,...extra})});
-      if(!response.ok) {
-        if(response.status===503) {
-          const detail=await response.json().catch(()=>null);
-          if(detail?.code==='PERFORMANCE_LAB_EXPIRED') {
-            const error=new Error(detail.error);
-            error.code=detail.code;
-            throw error;
+      let waitingAt=null;
+      for (;;) {
+        if(!detached)signal?.throwIfAborted();
+        if(options.postRun===true && !detached && action==='start' && performance.now()>=admissionDeadline)
+          throw new Error('Recovery admission allowance expired before a new check could start.');
+        const timeout=AbortSignal.timeout(detached?10000:25000);
+        const response=await fetch(apiBase+'/api/workflow',{method:'POST',
+          headers:{'Content-Type':'application/json'},signal:!detached&&signal?AbortSignal.any([signal,timeout]):timeout,
+          body:JSON.stringify({...credentials,action,token,...extra})});
+        if(!response.ok) {
+          if(options.postRun===true && !detached && action==='start' && response.status===409) {
+            const detail=await response.json().catch(()=>null);
+            if(detail?.code==='WORKFLOW_ADMISSION_BUSY') {
+              const remaining=admissionDeadline-performance.now();
+              if(remaining<=0)throw new Error('Recovery admission allowance expired before a new check could start.');
+              if(waitingAt===null) {
+                waitingAt=performance.now();
+                window.__CCLabStateTrace?.push({at:Date.now(),stage:'workflow admission waiting',
+                  state:states.length===1?states[0]:'',code:'WORKFLOW_ADMISSION_BUSY'});
+              }
+              await new Promise((resolve,reject)=>{
+                const done=()=>{signal?.removeEventListener('abort',stop);resolve();};
+                const timer=setTimeout(done,Math.min(1000,remaining));
+                const stop=()=>{clearTimeout(timer);signal?.removeEventListener('abort',stop);reject(signal.reason);};
+                signal?.addEventListener('abort',stop,{once:true});
+                if(signal?.aborted)stop();
+              });
+              signal?.throwIfAborted();
+              if(performance.now()>=admissionDeadline)throw new Error('Recovery admission allowance expired before a new check could start.');
+              continue; // Same request identity; no source work was admitted.
+            }
           }
+          if(response.status===503) {
+            const detail=await response.json().catch(()=>null);
+            if(detail?.code==='PERFORMANCE_LAB_EXPIRED') {
+              const error=new Error(detail.error);
+              error.code=detail.code;
+              throw error;
+            }
+          }
+          throw new Error('State-check progress is temporarily unavailable ('+response.status+').');
         }
-        throw new Error('State-check progress is temporarily unavailable ('+response.status+').');
+        const data=await response.json();
+        if(waitingAt!==null)window.__CCLabStateTrace?.push({at:Date.now(),stage:'workflow admission completed',
+          state:states.length===1?states[0]:'',wait_ms:Math.round(performance.now()-waitingAt)});
+        return data;
       }
-      return response.json();
     }
     function sameReviewCandidates(before,after) {
       if(!['WI','DC'].includes(before.state) || !before.desktop_evidence_request?.review_candidate)return false;
@@ -250,10 +282,14 @@
           signal?.throwIfAborted();accepted=await call('start',payload); // same idempotency key
         }
         token=accepted.token;
+        if(options.postRun===true && performance.now()>=admissionDeadline) {
+          await call('cancel',{},true);
+          throw new Error('Recovery admission allowance expired before results could be collected.');
+        }
         progressiveRelease=accepted.progressive_external_release===true;
         if(signal?.aborted){cancel();signal.throwIfAborted();}
         let failures=0;
-        const deadline=performance.now()+900000;
+        const deadline=options.postRun===true?admissionDeadline:performance.now()+900000;
         while(performance.now()<deadline) {
           signal?.throwIfAborted();
           if(!progressiveRelease&&externalDone&&!released&&external.length){

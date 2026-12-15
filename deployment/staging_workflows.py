@@ -229,6 +229,7 @@ def handle(master, handler, *, trial_queue=None):
         if action == 'release-external':
             return trial_queue.release_external_slots(scope, ident, (payload or {}).get('settled_count'))
         return trial_queue.status(scope, ident)
+    action = None
     try:
         length = int(handler.headers.get('Content-Length', '0'))
         if not 0 < length <= 32768: raise ValueError('Invalid workflow input size')
@@ -282,7 +283,14 @@ def handle(master, handler, *, trial_queue=None):
                 data = {'ok': True}
             else: raise ValueError('Invalid workflow action')
         handler._send_json(200, data, {'Cache-Control': 'no-store'})
-    except (ValueError, TypeError, KeyError, UnicodeError):
+    except (ValueError, TypeError, KeyError, UnicodeError) as exc:
+        if trial and trial.get('permanent_staging') and action == 'start':
+            from deployment.durable_queue import Conflict
+            if (isinstance(exc, Conflict)
+                    and str(exc) == 'This organization already has different work in progress'):
+                handler._send_json(409, {'code': 'WORKFLOW_ADMISSION_BUSY',
+                    'error': 'A prior check for this organization is still finishing. This check has not started.'})
+                return
         handler._send_json(400, {'error': 'Invalid or expired workflow. Start a new check.'})
     except urllib.error.HTTPError as exc:
         handler._send_json(429 if exc.code == 429 else 503, {'error': 'State-check workers are temporarily unavailable. Retry this check.'})
