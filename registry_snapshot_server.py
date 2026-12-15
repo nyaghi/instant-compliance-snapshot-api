@@ -21542,6 +21542,13 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                         continue
                 alias_reviews[candidate_key] = address
                 continue
+            identity = score_candidate(original_name, org.ein, {
+                "name": row_name, "ein": explicit[1] if explicit else "",
+            })
+            if (identity["decision"] == "rejected"
+                    and (address or {}).get("decision") != "corroborated"):
+                weak_identity_reviews[candidate_key] = identity["reason"]
+                continue
             score = name_score
             if re.search(r"\bCH\d+\b", row_text, re.I):
                 score += 40
@@ -21635,6 +21642,7 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
     best_result = None
     last_error = None
     alias_reviews = {}
+    weak_identity_reviews = {}
     fl_ein_checks = {}
     rejected_eins = {}
     search_variants = reviewed_queries_first(original_name, org.ein, variants, limit=8)
@@ -21666,6 +21674,7 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                 shared_run.fl_query_progress = progress
             completed_queries = progress['completed']
             alias_reviews = progress.setdefault('alias_reviews', {})
+            weak_identity_reviews = progress.setdefault('weak_identity_reviews', {})
             fl_ein_checks = progress.setdefault('ein_checks', {})
             rejected_eins = progress.setdefault('rejected_eins', {})
             progress['attempts'].append({'reused_queries': list(completed_queries), 'completed_queries': [], 'failed_queries': []})
@@ -21978,6 +21987,18 @@ def search_fl_with_transport(page, org, transport, *, migration=None):
                 best_result.source_note += " Candidates verified under a different EIN were excluded."
                 best_result.rejected_candidates = [{"name": name, "identifier": identifier, **proof}
                                                    for (name, identifier), proof in rejected_eins.items()]
+            unresolved_weak = [(key, reason) for key, reason in weak_identity_reviews.items()
+                               if key not in rejected_eins]
+            if unresolved_weak and best_result.status == checker.STATUS_NOT_REGISTERED:
+                review = checker.StateResult(original_name, org.ein, "FL", "Unable to Confirm", url,
+                    raw_status_text="Florida candidate identity was not confirmed",
+                    source_note=("Florida returned a candidate that did not meet the identity match guardrails. "
+                                 "No registration status could be verified for the requested organization."),
+                    success=False, error="")
+                review.reason_code = "FL_WEAK_IDENTITY_UNCONFIRMED"
+                review.rejected_candidates = [{"name": name, "identifier": identifier, "reason": reason}
+                                              for (name, identifier), reason in unresolved_weak]
+                return review
             return best_result
     if last_error or deadline_expired() or not completed_queries:
         incomplete = checker.StateResult(
