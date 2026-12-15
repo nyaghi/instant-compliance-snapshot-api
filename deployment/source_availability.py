@@ -74,6 +74,9 @@ def classify(data):
             and data.get("status_reason") == "NY_CONNECTOR_MS_SEARCH_DENIED"):
         return {"kind": "source_error", "signal": "MS_SEARCH_ACCESS_DENIED", "terminal": False}
     for code in codes:
+        if data.get('state') == 'MI' and re.fullmatch(r'MI_SOURCE_HTTP_(?:403|404|408|429|5\d\d)', code):
+            return {'kind': 'rate_limited' if code.endswith('_429') else 'source_error',
+                    'signal': code, 'terminal': False}
         if code == 'AR_SOURCE_ACCESS_BLOCKED' and data.get('state') == 'AR':
             return {'kind': 'source_error', 'signal': code, 'terminal': True}
         if code in _DEADLINES:
@@ -167,6 +170,8 @@ def apply(data):
         explanation = "Mississippi refused access to the submitted search. Its registration result could not be read."
     elif fact['signal'] == 'AR_SOURCE_ACCESS_BLOCKED':
         explanation = "The Arkansas registry blocked this lookup before it returned a usable result."
+    elif data.get('state') == 'MI' and re.fullmatch(r'MI_SOURCE_HTTP_(?:403|404|408|429|5\d\d)', fact['signal']):
+        explanation = f"Michigan's official charity search returned HTTP {fact['signal'].rsplit('_', 1)[1]}."
     elif data.get('status_reason') == 'NY_CONNECTOR_REGISTRY_MS_HOST_ERROR':
         explanation = "Mississippi's public search page displayed a host error (520)."
     elif data.get('status_reason') == 'NH_DATASET_UNAVAILABLE':

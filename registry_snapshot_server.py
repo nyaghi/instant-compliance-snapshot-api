@@ -18899,6 +18899,21 @@ def search_mi_http_completion_probe(org, lookup_deadline=None, *, retry_empty_ei
                 "CharityClarity reports Unable to Verify because no completed search response was received. "
                 "This does not establish non-registration or delinquency."
             )
+        # Preserve a real HTTP failure from the official form. An exception's
+        # wording alone cannot turn a parser/identity failure into an outage.
+        http_error = getattr(getattr(curl_requests, "exceptions", None), "HTTPError", ())
+        response = getattr(last_exception, "response", None)
+        code = getattr(response, "status_code", None)
+        origin = urlparse(str(getattr(response, "url", "") or ""))
+        if (isinstance(last_exception, http_error) and type(code) is int
+                and (code in {403, 404, 408, 429} or 500 <= code <= 599)
+                and origin.scheme == "https" and origin.netloc == "www.ag.state.mi.us"
+                and origin.path.casefold() in {"/charitabletrust/frmdisclaimer.aspx", "/charitabletrust/frmdefault.aspx"}):
+            result.reason_code = f"MI_SOURCE_HTTP_{code}"
+            result.status_reason = result.reason_code
+            result.raw_status_text = f"Michigan's official charity search returned HTTP {code}."
+            result.source_note = (result.raw_status_text + " The bounded recovery did not return a completed search. "
+                                  "No registration status was established.")
         result.error = ""
         result.success = False
         return result
