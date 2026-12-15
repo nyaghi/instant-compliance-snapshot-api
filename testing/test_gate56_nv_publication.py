@@ -18,6 +18,11 @@ def image_data(loading):
     draw.text((50, 40), "Nevada public detail", fill="silver" if loading else "black")
     if loading:
         draw.ellipse((242, 186, 270, 214), outline="blue", width=4)
+    else:
+        # A usable record image needs painted record content, not only a title.
+        draw.text((50, 100), "Entity Name: Example Charity", fill="black")
+        draw.text((50, 125), "NV Business ID: NV100000", fill="black")
+        draw.text((50, 150), "Status: Delinquent", fill="black")
     buf = io.BytesIO()
     bitmap.save(buf, format="JPEG")
     return base64.b64encode(buf.getvalue()).decode()

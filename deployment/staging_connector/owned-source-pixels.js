@@ -124,6 +124,14 @@ const CCOwnedSourcePixels=(()=>{
       return false;
     };
     const luma=(r,g,b)=>Math.round(.299*r+.587*g+.114*b);
+    // Static header/footer ink must not validate an unpainted gray app shell.
+    const low=[255,255,255],high=[0,0,0];
+    const contentVaries=count(.02,.12,.96,.86,(r,g,b)=>{
+      const color=[r,g,b];
+      for(let i=0;i<3;i++){low[i]=Math.min(low[i],color[i]);high[i]=Math.max(high[i],color[i]);}
+      return high.some((v,i)=>v-low[i]>4);
+    });
+    if(!contentVaries)return true;
     if(count(.26,.30,.90,.72,(r,g,b)=>luma(r,g,b)<200))return false;
     count(.04,.04,.94,.20,(r,g,b)=>luma(r,g,b)<150 && ++headerInk>=40);
     menuBlue=count(.01,.12,.24,.40,(r,g,b)=>b>115&&b-r>65&&b-g>20);

@@ -20,6 +20,12 @@ def is_loading_frame(source, *, check_detail_panel=False):
         def region(left, top, right, bottom):
             return small.crop((int(width*left), int(height*top),
                                int(width*right), int(height*bottom)))
+        # ORION also paints its static header/footer around a completely
+        # empty gray application shell. Those dark decorations are not a
+        # rendered record; test the broad content area before the veil check.
+        content = region(.02, .12, .96, .86)
+        if all(high-low <= 4 for low, high in content.getextrema()):
+            return True
         body = region(.26, .30, .90, .72).convert('L')
         header = region(.04, .04, .94, .20).convert('L')
         menu = region(.01, .12, .24, .40)

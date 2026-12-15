@@ -1,0 +1,20 @@
+{
+  "provenance": "Exact original image embedded in immutable YQ01 recovered NV PDF; yq-selected-evidence/01-NV.pdf",
+  "case": "Tread Lightly, Inc.",
+  "ein": "870481456",
+  "selected_identifier": "NV20161606499",
+  "status": "Revoked",
+  "image": "nv-empty-shell-20261215.jpeg",
+  "sha256": "dcc04b6301761b2dcf741b024f61dcdb1ff77cdb8ca53d632a6c24bde85dfea6",
+  "source_pdf_sha256": "65dfe7fb0cdea677f521ba8c461227817373cfed77ab26effabe39ab591dcd53",
+  "source_dimensions": [
+    1641,
+    927
+  ],
+  "observed_content_RGB": [
+    233,
+    241,
+    244
+  ],
+  "old_loading_guard_rejected": false
+}
