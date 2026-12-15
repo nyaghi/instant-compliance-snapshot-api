@@ -40,7 +40,8 @@ def run(case,overrides=None,lookup=NEW,plan=None,stale=False):
 def grid(query,names=None,footer=None):
     names=names or ['Unrelated Aardvark Quokka '+query+' Xylophone']
     rows=[dict(name=n,type='Charity',status='Current',registration_date='2026-01-01') for n in names]
-    return dict(rows=rows,body='Back to Search Form Registration Date '+(footer or f'Showing 1 to {len(rows)} of {len(rows)} entries'))
+    count=footer or f'Showing 1 to {len(rows)} of {len(rows)} entries'
+    return dict(rows=rows,body='Back to Search Form Registration Date '+count+'\n<div>'+count+'</div>')
 
 class CompleteLiteralCoverage(unittest.TestCase):
     @classmethod
@@ -101,7 +102,7 @@ class CompleteLiteralCoverage(unittest.TestCase):
         source=grid('Nature')
         for query in ['Na','Nature%','Nature_','Nature&',' Nature']:
             self.assertFalse(c.ar_complete_literal_result(query,source['body'],source['rows']))
-        self.assertFalse(c.ar_complete_literal_result('Nature',source['body']+' Showing 1 to 1 of 1 entries',source['rows']))
+        self.assertFalse(c.ar_complete_literal_result('Nature',source['body']+' Showing 1 to 2 of 2 entries',source['rows']))
         self.assertFalse(c.ar_complete_literal_result('Nature',source['body']+' (filtered from 9 total entries)',source['rows']))
         capped=grid('Nature',names=['Nature '+str(i) for i in range(100)])
         self.assertFalse(c.ar_complete_literal_result('Nature',capped['body'],capped['rows']))
@@ -114,6 +115,27 @@ class CompleteLiteralCoverage(unittest.TestCase):
         new=next(n for n in after.body if getattr(n,'name','')=='search_ar_precise')
         after.body[after.body.index(new)]=old
         self.assertEqual(ast.dump(before),ast.dump(after))
+
+    def test_actual_production_reader_duplicates_are_consistent_not_two_result_sets(self):
+        actual=json.loads((ROOT/'testing/fixtures/ar-nature-runtime-document-20261215.json').read_bytes())
+        page=MagicMock()
+        page.locator.return_value.inner_text.return_value=actual['text']
+        page.content.return_value=actual['html']
+        body=c.registry_page_body(page)
+        rows=[dict(zip(('name','type','status','registration_date'),row)) for row in actual['rows']]
+        self.assertEqual(len(rows),11)
+        self.assertEqual(body.count('Showing 1 to 11 of 11 entries'),2)
+        source=subprocess.check_output(['git','show','7cf7e86:registry_snapshot_server.py'],cwd=ROOT).decode('utf-8')
+        node=next(n for n in ast.parse(source).body if getattr(n,'name','')=='ar_complete_literal_result')
+        namespace=dict(c.__dict__)
+        exec(compile(ast.Module(body=[node],type_ignores=[]),'YL-reader-guard','exec'),namespace)
+        self.assertFalse(namespace['ar_complete_literal_result']('Nature',body,rows))
+        self.assertTrue(c.ar_complete_literal_result('Nature',body,rows))
+        overrides={'Nature':dict(body=body,rows=rows),BLOCKED:{'body':'403 ERROR Request blocked'}}
+        result,calls=run(CHILD,overrides)
+        self.assertTrue(result.success)
+        self.assertEqual(c.public_status(result),'Not Registered')
+        self.assertNotIn(BLOCKED,calls)
 
     @unittest.skipUnless(os.getenv('CC_AR_ROSTER500'),'Recorded 500-organization roster required')
     def test_500_distinct_recorded_organizations(self):

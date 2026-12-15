@@ -38342,7 +38342,10 @@ def ar_complete_literal_result(query, body, rows):
             or not rows or len(rows) >= 100):
         return False
     counts = re.findall(r"\bShowing\s+1\s+to\s+(\d+)\s+of\s+(\d+)\s+entries\b", body, re.I)
-    if (len(counts) != 1 or any(int(value) != len(rows) for value in counts[0])
+    # registry_page_body combines visible body text with rendered HTML. Its
+    # footer therefore appears twice; both representations must agree with
+    # every fully read row. Conflicting counts still withhold coverage.
+    if (not counts or any(int(value) != len(rows) for count in counts for value in count)
             or re.search(r"\b(?:filtered\s+from|Next\s+Page|Page\s+\d+\s+of\s+[2-9]\d*)\b", body, re.I)):
         return False
     return all(isinstance(row.get("name"), str) and query.casefold() in row["name"].casefold()
