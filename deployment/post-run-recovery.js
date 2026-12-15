@@ -13,6 +13,10 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       (row.state === 'OK' && ['OK_FILING_IDENTITY_REVIEW','OK_FILING_PERIOD_REVIEW'].includes(row.reason_code)) ||
       (row.state === 'MA' && [row.reason_code, row.status_reason].includes('MA_SELECTED_ACCOUNT_MISSING_EIN')) ||
       (row.state === 'MS' && ['MS_SEARCH_COOLDOWN','MS_PARTIAL_SEARCH_DENIED'].includes(row.reason_code)) ||
+      (row.state === 'NC' && row.success === false && row.source_availability?.schema === 1 && row.source_availability.kind === 'rate_limited' &&
+        row.source_availability.signal === 'NY_CONNECTOR_NC_RATE_LIMITED' &&
+        row.nc_automatic_recovery?.schema === 1 && row.nc_automatic_recovery.exhausted === true &&
+        row.nc_automatic_recovery.attempts === 1 && row.nc_automatic_recovery.reason === 'NY_CONNECTOR_NC_RATE_LIMITED') ||
       row.identity_review_evidence_final || /maintenance/i.test(row.reason_code || '') ||
       /\b(?:under maintenance|temporarily unavailable due to (?:system |scheduled )?maintenance)\b/i.test(row.raw_status_text || ''));
   }

@@ -550,6 +550,7 @@ def final_four_asset(name, text):
         replace('{signal:controller.signal}', '{signal:controller.signal,mode:"sales"}', 2)
     elif name == 'ny-connector.js':
         import re
+        text = (ROOT/'deployment/nc-rate-limit-recovery.js').read_text(encoding='utf-8') + '\n' + text
         text = bind_il_replies(text)
         diagnostic_source = (Path(__file__).resolve().parents[1]/'browser-connector'/'protocol.js').read_text(encoding='utf-8')
         diagnostic_source = diagnostic_source.split('// BEGIN NY_DIAGNOSTICS:',1)[1].split('\n',1)[1].split('// END NY_DIAGNOSTICS',1)[0]
@@ -582,7 +583,9 @@ def final_four_asset(name, text):
         replace('recovery_protocol: "il-fresh-page-v1"', 'recovery_protocol: registryState === "AL" ? "al-unread-image-v1" : registryState === "NC" ? "nc-fresh-search-v1" : registryState === "TN" && mode==="standard" && !alertLease && !extensionRefresh && ["/","/instant-compliance-snapshot","/instant-compliance-snapshot/"].includes(location.pathname) && new URLSearchParams(location.search).get("aurora_connector_test")!=="popup" ? (connection.capabilities?.includes("tn-co-detail-v1") ? "tn-co-detail-v1" : "tn-reviewed-detail-v1") : "il-fresh-page-v1"')
         replace('registryState !== "IL" || recoveryUsed', '(!["IL", "NC", "AL", "MS"].includes(registryState) && !(registryState==="TN" && state.recovery.reason==="NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING" && state.query?.operation==="search")) || recoveryUsed')
         replace('onProgress?.("Illinois: verification stalled. Reopening the state page once and resuming this check.");',
-                'onProgress?.(`${label}: the search stalled. Reopening the state page once and resuming this check.`);')
+                'if(state.recovery.reason!=="NY_CONNECTOR_NC_RATE_LIMITED")onProgress?.(`${label}: the search stalled. Reopening the state page once and resuming this check.`);')
+        replace('          lookupId = crypto.randomUUID().replaceAll("-", "");',
+                '          await waitNcRateLimitRecovery(state,registryState,signal,lookupDeadline,onProgress);\n          lookupId = crypto.randomUUID().replaceAll("-", "");')
         replace('() => onProgress?.("Illinois: waiting to resume after verification recovery."), "IL", recoverySignal',
                 '() => onProgress?.(`${label}: waiting to resume this check.`), registryState, recoverySignal')
         # One active Nevada budget spans startup, every name and worker retries.

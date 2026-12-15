@@ -10575,6 +10575,8 @@ def final_four_connector_failure(record, reason="", diagnostic="", *, tn_candida
     if trial_identity():
         from deployment.source_availability import apply as apply_source_availability
         apply_source_availability(data)
+    from deployment.nc_rate_limit_recovery import mark_exhausted
+    mark_exhausted(data, record, reason)
     return data
 
 
@@ -10813,8 +10815,10 @@ def final_four_connector_advance(record):
         return {"phase": "complete", "result": final_four_connector_failure(record, "NY_CONNECTOR_TIMEOUT")}
     if record.get("ms_search_recovery") and public_status(result) == "Not Registered":
         return {"phase": "complete", "result": final_four_connector_failure(record, "NY_CONNECTOR_INCOMPLETE")}
-    if record.get("nc_search_recovery"):
+    if record.get("nc_search_recovery") and not record.get("nc_rate_limit_recovery"):
         result.source_note = result.source_note.rstrip() + " One stalled North Carolina search completed after a fresh-page retry within the original lookup time limit."
+    if record.get("nc_rate_limit_recovery"):
+        result.source_note = result.source_note.rstrip() + " North Carolina completed after one automatic pause and resumption of the unfinished query; prior completed evidence was retained."
     if record.get("nc_specific_name_recovery"):
         recovery = record["nc_specific_name_recovery"]
         if recovery.get("expected_license"):
@@ -11094,6 +11098,10 @@ def final_four_connector_request(payload, origin):
             failed_receipt(record,payload,time.time())
             reason = payload.get("reason")
             pending = record.get("pending")
+            from deployment.nc_rate_limit_recovery import authorize as nc_rate_limit_recovery
+            resumed = nc_rate_limit_recovery(sys.modules[__name__], record, payload, now)
+            if resumed is not None:
+                return 200, resumed
             limited = ein_light_connector_result(record, payload)
             if limited is not None:
                 from deployment.state_snapshots import attach_links
