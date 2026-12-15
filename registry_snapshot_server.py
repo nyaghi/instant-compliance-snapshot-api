@@ -17911,7 +17911,7 @@ def co_light_name_fallback(page, org, result, requested_ein):
             error = str(getattr(fallback, "error", ""))
             if (time.monotonic() >= STOP.get() and not possible_match
                     and ("Colorado lookup allowance exhausted" in error
-                         or re.search(r"CO error: (?:Page|Locator)\.[a-z_]+: Timeout \d+ms exceeded", error))):
+                         or re.search(r"CO error: (?:(?:Page|Locator)\.[a-z_]+: )?Timeout \d+ms exceeded", error))):
                 return limited()
             return copy_name_fallback_result(org, fallback)
         if public_status(fallback) == "Not Registered":

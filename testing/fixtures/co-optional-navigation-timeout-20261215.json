@@ -1,0 +1,13 @@
+{
+  "provenance": "Exact original Colorado job from saved YP run 06, read-only server audit YP06-CO-OK-SERVER-AUDIT.json",
+  "organization_name": "Association for Women in Mathematics, Inc.",
+  "ein": "237354959",
+  "state": "CO",
+  "workflow_id": "bf4d0508-1531-4849-8ed8-9e577f14f3f3",
+  "error": "CO error: Timeout 117ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until 'domcontentloaded'\n============================================================",
+  "status": "Site Not Reachable",
+  "reason_code": "RUNNER_TIMEOUT",
+  "runner_reason_code": "RUNNER_OK",
+  "observed_claim_to_finish_seconds": 51.321,
+  "scope": "Original returned error only; earlier semantic attempt detail was not retained in the final result"
+}
