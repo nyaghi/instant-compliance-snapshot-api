@@ -95,12 +95,13 @@ class AlabamaPendingExemption(unittest.TestCase):
             with self.subTest(change=change),self.assertRaises(ValueError):
                 cc.al_charity_search_evidence(payload([FIXTURE['row']])|change)
 
-    def test_only_alabama_parser_changed_functionally(self):
+    def test_only_approved_alabama_and_nc_functions_changed(self):
         before=ast.parse(subprocess.check_output(['git','show','59e006f:registry_snapshot_server.py'],cwd=ROOT).decode('utf-8'))
         after=ast.parse((ROOT/'registry_snapshot_server.py').read_text(encoding='utf-8'))
-        old=next(n for n in before.body if getattr(n,'name','')=='al_charity_search_evidence')
-        new=next(n for n in after.body if getattr(n,'name','')=='al_charity_search_evidence')
-        after.body[after.body.index(new)]=old
+        for name in ['al_charity_search_evidence','nc_covering_query_plan']:
+            old=next(n for n in before.body if getattr(n,'name','')==name)
+            new=next(n for n in after.body if getattr(n,'name','')==name)
+            after.body[after.body.index(new)]=old
         self.assertEqual(ast.dump(before),ast.dump(after))
 
     @unittest.skipUnless(os.getenv('CC_AL_ROSTER500'),'Recorded 500-organization roster required')

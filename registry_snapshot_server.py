@@ -11478,7 +11478,9 @@ def nc_covering_query_plan(required, generated, all_words_probes, entered_name):
         if mode(probe) != 'STARTS_WITH':
             continue
         words = re.findall(r'[A-Za-z0-9]+', probe)
-        distinctive = distinctive_match_tokens(probe)
+        # Public All Words retrieval needs two identity-bearing words. A
+        # preposition must not turn a one-word fragment into a broad query.
+        distinctive = distinctive_match_tokens(probe).intersection(distinctive_core_words(probe))
         phrase = ' '.join(dict.fromkeys(word for word in words if word.casefold() in distinctive))
         if len(phrase.split()) < 2:
             continue
