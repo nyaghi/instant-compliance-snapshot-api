@@ -1761,8 +1761,11 @@
     // count changes still fail. No pending application is silently discarded.
     // This newly retained category has no observed pending-name grouping.
     // Require the full displayed count; never earn coverage from a dropped row.
+    const countMismatch=()=>Object.assign(new Error('REGISTRY_NC_RESULT_COUNT_MISMATCH'),{
+      ncPartialCandidates:{schema:1,state:'NC',query,complete:false,verification_pending:false,
+        displayed_total:total,rows,source_url:location.href}});
     if(rows.some(row=>row['CSL Type']==='Not Determined')&&rows.length!==total)
-      throw new Error('REGISTRY_NC_RESULT_COUNT_MISMATCH');
+      throw countMismatch();
     const grouped=new Set(rows.map(row=>row.License||'pending:'+row['CSL Legal Name']));
     // The live Achieving search also groups a pending application with an
     // existing licensed card bearing the exact legal name. Reconcile only
@@ -1771,7 +1774,7 @@
     const licensedNames=new Set(rows.filter(row=>row.License).map(row=>row['CSL Legal Name']));
     const registrationGroups=new Set(rows.filter(row=>row.License||!licensedNames.has(row['CSL Legal Name']))
       .map(row=>row.License||'pending:'+row['CSL Legal Name']));
-    if(rows.length!==total&&grouped.size!==total&&registrationGroups.size!==total)throw new Error('REGISTRY_NC_RESULT_COUNT_MISMATCH');
+    if(rows.length!==total&&grouped.size!==total&&registrationGroups.size!==total)throw countMismatch();
     return {ok:true,evidence:{state:'NC',query,complete:true,verification_pending:false,
       search_mode:query.search_mode==='ALL_WORDS'?'ALL_WORDS':query.search_mode==='EXACT_MATCH'?'EXACT_MATCH':'STARTS_WITH',total:rows.length,rows},
       diagnostics:rows.length===total?[]:[{phase:'pending-count',displayed:total,cards:rows.length,groups:grouped.size}]};
@@ -3297,6 +3300,7 @@ try {
           ...(error.nvReturnDiagnostic ? {return_to_results:error.nvReturnDiagnostic} : {})}} : {}),
         ...(MS ? {ms_diagnostic:{...msLastDiagnostic,source_error:/^REGISTRY_[A-Z_]+$/.test(code)?code:'UNEXPECTED_ERROR'}} : {}),
         ...(NC && code==='REGISTRY_NC_CARD_CHANGED' && error.ncCardField ? {nc_card_field:error.ncCardField} : {}),
+        ...(NC && m.action==='registry-nc-rows' && code==='REGISTRY_NC_RESULT_COUNT_MISMATCH' && error.ncPartialCandidates ? {nc_partial_candidates:error.ncPartialCandidates} : {}),
         ...(TN ? {tn_diagnostics:tnLastDiagnostics} : {}),
         ...(TN&&code==='REGISTRY_TN_RATE_LIMITED'&&Number.isSafeInteger(error.retryAfterMs)&&error.retryAfterMs>=0?{tn_retry_after_ms:error.retryAfterMs}:{}),
         ...(IL && error.diagnostics ? {diagnostics:error.diagnostics} : {})});

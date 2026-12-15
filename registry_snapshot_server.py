@@ -11098,6 +11098,10 @@ def final_four_connector_request(payload, origin):
             failed_receipt(record,payload,time.time())
             reason = payload.get("reason")
             pending = record.get("pending")
+            from deployment.nc_incomplete_review import from_failure as nc_incomplete_review
+            review = nc_incomplete_review(sys.modules[__name__], record, payload)
+            if review is not None:
+                return 200, {"phase": "complete", "result": review}
             from deployment.nc_rate_limit_recovery import authorize as nc_rate_limit_recovery
             resumed = nc_rate_limit_recovery(sys.modules[__name__], record, payload, now)
             if resumed is not None:
@@ -43394,6 +43398,9 @@ def resolve_identity_review(payload, email, device):
                     success=record["search_complete"], matched_registry_name="", matched_registry_identifier="",
                     raw_status_text="User rejected the retrieved identity candidates", computed_due_date="",
                     comments=note + ("The completed search has no remaining qualifying registration record." if record["search_complete"] else "The search is incomplete; rejecting this candidate does not establish non-registration."))
+    elif base["state"] == "NC" and base.get("reason_code") == "NC_INCOMPLETE_CANDIDATE_REVIEW":
+        from deployment.nc_incomplete_review import apply_confirmation
+        data = apply_confirmation(data,record,accepted,note)
     elif base["state"] == "OK" and base.get("reason_code") == "OK_CERTIFICATE_IDENTITY_REVIEW":
         data.update(status="Unable to Confirm", success=False, computed_due_date="",
                     comments=note + "Identity confirmed; expiration unverified. "

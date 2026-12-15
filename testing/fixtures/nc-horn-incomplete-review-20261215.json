@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "state": "NC",
+  "query": {
+    "state": "NC",
+    "operation": "search",
+    "name": "International Horn Society"
+  },
+  "complete": false,
+  "verification_pending": false,
+  "displayed_total": 2,
+  "rows": [
+    {
+      "CSL Legal Name": "International Horn Society",
+      "CSL Type": "In-Process",
+      "Status": "In-Process",
+      "License": "",
+      "Expiration Date": "",
+      "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/19485467"
+    },
+    {
+      "CSL Legal Name": "International Horn Society",
+      "CSL Type": "In-Process",
+      "Status": "In-Process",
+      "License": "",
+      "Expiration Date": "",
+      "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/19710710"
+    },
+    {
+      "CSL Legal Name": "International Horn Society",
+      "CSL Type": "In-Process",
+      "Status": "In-Process",
+      "License": "",
+      "Expiration Date": "",
+      "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/21017851"
+    }
+  ],
+  "source_url": "https://www.sosnc.gov/online_services/search/Charities_Results"
+}

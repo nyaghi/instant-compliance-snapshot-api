@@ -176,6 +176,8 @@
     }
     if (review?.candidates?.length) {
       add(box, 'p', 'Confirm the organization', 'font-semibold text-slate-900');
+      if (result.state === 'NC' && result.nc_incomplete_source?.schema === 1)
+        add(box,'p',result.source_note,'mt-1 text-xs text-slate-600');
       if (result.state === 'AR' && result.status_reason === 'AR_NAME_LENGTH_IDENTITY_REVIEW' && result.source_note) {
         add(box, 'p', result.source_note, 'mt-1 text-xs text-slate-600');
       }
@@ -195,7 +197,12 @@
         const card = add(box, 'div', '', 'mt-3 rounded-md border border-slate-200 p-3');
         if (review.exclusive && candidate.suggested) add(card, 'p', 'Suggested match · confirm before using its status', 'mb-1 text-xs font-semibold text-slate-900');
         add(card, 'p', candidate.name, 'font-semibold');
-        add(card, 'p', [candidate.identifier, candidate.location].filter(Boolean).join(' · '), 'mt-1 text-xs');
+        add(card, 'p', [result.state==='NC' && result.nc_incomplete_source?.schema===1 ? candidate.identifier.replace(/^NCAPP-/,'Application profile ') : candidate.identifier, candidate.location].filter(Boolean).join(' · '), 'mt-1 text-xs');
+        if (result.state === 'NC' && result.nc_incomplete_source?.schema === 1 &&
+            /^https:\/\/www\.sosnc\.gov\/online_services\/search\/charities_profile\/\d+$/.test(candidate.source_url || '')) {
+          const link=add(card,'a','Open North Carolina record','mt-1 block text-xs underline');
+          link.href=candidate.source_url;link.target='_blank';link.rel='noopener noreferrer';
+        }
         if (result.state === 'OK' && /^\d{1,20}$/.test(candidate.identifier) &&
             candidate.source_url === 'https://business.sos.ok.gov/corp/charityDetail.aspx?id=' + candidate.identifier) {
           const link = add(card, 'a', 'Open Oklahoma filing ' + candidate.identifier, 'mt-1 block text-xs underline');
