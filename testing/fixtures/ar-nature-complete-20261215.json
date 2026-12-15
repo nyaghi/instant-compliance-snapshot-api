@@ -1,0 +1,80 @@
+{
+  "rows": [
+    [
+      "Name",
+      "Type",
+      "Status",
+      "Registration Date"
+    ],
+    [
+      "American Society for the Protection of Nature In",
+      "Charity",
+      "Not Current",
+      "2026-10-22"
+    ],
+    [
+      "Audubon Nature Institute, Inc",
+      "Charity",
+      "Not Current",
+      "2016-05-17"
+    ],
+    [
+      "Force of Nature, Inc.",
+      "Charity",
+      "Close",
+      "2005-12-20"
+    ],
+    [
+      "International Union For Conservation of Nature",
+      "Charity",
+      "Current",
+      "2024-08-14"
+    ],
+    [
+      "Nature and Culture International",
+      "Charity",
+      "Current",
+      "2020-07-13"
+    ],
+    [
+      "Nature Conservancy",
+      "Charity",
+      "Current",
+      "2001-03-26"
+    ],
+    [
+      "NatureServe",
+      "Charity",
+      "Current",
+      "2022-06-28"
+    ],
+    [
+      "NatureSTEAM",
+      "Charity",
+      "Current",
+      "2026-05-28"
+    ],
+    [
+      "Signature Apparel Group",
+      "Commercial Coventurer",
+      "Open",
+      "2014-08-14"
+    ],
+    [
+      "Signature Wines",
+      "Commercial Coventurer",
+      "Open",
+      "2014-08-14"
+    ],
+    [
+      "Truth in Nature, Inc",
+      "Charity",
+      "Current",
+      "2026-08-11"
+    ]
+  ],
+  "text": "Back to Search Form\nName\tType\tStatus\tRegistration Date\nAmerican Society for the Protection of Nature In\tCharity\tNot Current\t2026-10-22\nAudubon Nature Institute, Inc\tCharity\tNot Current\t2016-05-17\nForce of Nature, Inc.\tCharity\tClose\t2005-12-20\nInternational Union For Conservation of Nature\tCharity\tCurrent\t2024-08-14\nNature and Culture International\tCharity\tCurrent\t2020-07-13\nNature Conservancy\tCharity\tCurrent\t2001-03-26\nNatureServe\tCharity\tCurrent\t2022-06-28\nNatureSTEAM\tCharity\tCurrent\t2026-05-28\nSignature Apparel Group\tCommercial Coventurer\tOpen\t2014-08-14\nSignature Wines\tCommercial Coventurer\tOpen\t2014-08-14\nTruth in Nature, Inc\tCharity\tCurrent\t2026-08-11\nShowing 1 to 11 of 11 entries",
+  "url": "https://sos-corp-search.ark.org/charity/results?name=Nature",
+  "observed_on": "2026-12-15",
+  "provenance": "Actual rendered official Arkansas public charity search; all 11 rows retained, including two commercial coventurers."
+}

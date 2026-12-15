@@ -38336,6 +38336,20 @@ def ar_reviewed_slash_searches(original_name, reviewed_names):
     return halves
 
 
+def ar_complete_literal_result(query, body, rows):
+    """Prove one complete literal-substring grid before covering a generated probe."""
+    if (not isinstance(query, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9 '-]{2,49}", query)
+            or not rows or len(rows) >= 100):
+        return False
+    counts = re.findall(r"\bShowing\s+1\s+to\s+(\d+)\s+of\s+(\d+)\s+entries\b", body, re.I)
+    if (len(counts) != 1 or any(int(value) != len(rows) for value in counts[0])
+            or re.search(r"\b(?:filtered\s+from|Next\s+Page|Page\s+\d+\s+of\s+[2-9]\d*)\b", body, re.I)):
+        return False
+    return all(isinstance(row.get("name"), str) and query.casefold() in row["name"].casefold()
+               and all(isinstance(row.get(key), str) and row[key].strip()
+                       for key in ("type", "status", "registration_date")) for row in rows)
+
+
 def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observations=None):
     result = checker.StateResult(org.organization_name, org.ein, "AR", checker.STATUS_UNKNOWN, AR_SEARCH_URL)
     original_name = getattr(org, "organization_name", "") or ""
@@ -38371,6 +38385,8 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
     # Reuse only a complete, explicitly empty, exact-query-bound source response.
     completed_variants = list(_completed_empty_queries or ())
     empty_variants = list(_completed_empty_queries or ())
+    complete_literal_queries = []
+    covered_generated_variants = []
     required_identities = equivalent_name_queries(original_name, org.ein)
 
     # A display name can combine two independently reviewed names. Only a
@@ -38431,6 +38447,9 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
         result.source_attempts = [
             f"Arkansas completed name queries: {', '.join(completed_variants) or 'none'}."
         ]
+        if covered_generated_variants:
+            result.source_attempts.append("Arkansas generated probes covered by complete literal result grids: "
+                + json.dumps(covered_generated_variants, separators=(",", ":")))
 
     def blocked_result():
         if scope_candidates:
@@ -38453,6 +38472,15 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             break
         variant = ar_one_character_limit_query(identity_name, requested_variant)
         used_limit_query = variant != requested_variant
+        # A complete substring result already contains every row a narrower
+        # generated spelling could return. Preserve every primary/reviewed
+        # literal request; credit only a same-invocation, fully counted grid.
+        if (variant.casefold() not in {name.casefold() for name in [*retrieval_names, *required_retrieval_queries]}
+                and (covered_by := next((query for query in complete_literal_queries
+                    if query.casefold() in variant.casefold()), None))):
+            covered_generated_variants.append({"query": variant, "covered_by": covered_by})
+            record_progress()
+            continue
         # Empty retrieval evidence is literal, not the more permissive name
         # identity normalization. "Institute Inc." cannot cover "Institute"
         # or "Institute, Inc."; keep those existing fallback searches.
@@ -38628,6 +38656,8 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                 if best_score is None or score > best_score:
                     best_score = score
                     best = dict(row, _cc_identity=identity)
+            if not unusable_read and ar_complete_literal_result(variant, body, parsed_rows):
+                complete_literal_queries.append(variant)
             if scope_candidates and not best:
                 try:
                     from deployment.source_visual_adapters import capture_ar_review_page
