@@ -7527,7 +7527,7 @@ def al_charity_search_evidence(payload):
                 raise ValueError("Alabama result identity is missing or duplicated across pages")
             seen.add(tuple(cells))
             continue
-        pending_application = (fields["Registration Type"] == "Charitable Organization"
+        pending_application = (fields["Registration Type"] in {"Charitable Organization", "Exempted Charity"}
             and fields["Status"] == "Pending" and not fields["Issued Date"]
             and not fields["Expiration Date"])
         unnumbered = not identifier and (fields["Registration Type"] == "Private Foundation" or pending_application)

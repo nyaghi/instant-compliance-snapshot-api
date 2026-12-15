@@ -1,0 +1,10 @@
+{
+  "source_url": "https://ago.igovsolution.net/online/Lookups/Business.aspx",
+  "query": "Network",
+  "observed_date": "2026-12-15",
+  "displayed_total": 195,
+  "collected_rows": 195,
+  "collected_pages": 2,
+  "description": "Exact source row that makes the existing parser reject the entire Network grid. The other 194 rows are not included in this reduced fixture.",
+  "row": ["Align Network", "", "Pending", "Exempted Charity", "", "", "843 Oppert Rd", "Dothan", "AL", "36301", ""]
+}
