@@ -1,0 +1,80 @@
+{
+  "query": "Association for Women",
+  "body": {
+    "data": {
+      "businessResults": [],
+      "licensingResults": [
+        {
+          "licenseId": "17aa08b1-2383-4d9f-9959-357772099c29",
+          "licenseNumber": "69008363",
+          "licenseeName": "ASSOCIATION FOR WOMEN IN SCIENCE INC ",
+          "licenseActivity": "Charitable Solicitation",
+          "licenseMultipleActivties": null,
+          "effectiveDate": "2009-09-18T00:00:00",
+          "licenseeAddress": {
+            "idBusinessAddress": 0,
+            "sameAsBusinessAddress": null,
+            "streetAddress2": "650",
+            "streetAddress1": "1200 NEW YORK AVE NW",
+            "city": "WASHINGTON",
+            "state": "DC",
+            "province": null,
+            "zip5": "20005",
+            "zip4": null,
+            "postalCode": null,
+            "country": "USA",
+            "county": null,
+            "isPremisesAddressChanged": null,
+            "isBilingAddressChanged": null,
+            "homesteadDeduction": null,
+            "fullAddress": "1200 NEW YORK AVE NW, 650, WASHINGTON, DC, 20005, USA",
+            "fullAddressWithoutCountry": "1200 NEW YORK AVE NW, 650, WASHINGTON, DC, 20005"
+          },
+          "strLicenseType": null,
+          "licenseEndDate": "2011-08-31T00:00:00"
+        },
+        {
+          "licenseId": "3c531d2c-1b31-43d1-b592-ef6261c53bce",
+          "licenseNumber": "400217000127",
+          "licenseeName": "ASSOCIATION FOR WOMEN IN SCIENCE, INC.",
+          "licenseActivity": "Charitable Solicitation",
+          "licenseMultipleActivties": null,
+          "effectiveDate": "2017-01-13T00:00:00",
+          "licenseeAddress": {
+            "idBusinessAddress": 0,
+            "sameAsBusinessAddress": null,
+            "streetAddress2": "800",
+            "streetAddress1": "1667 K ST NW",
+            "city": "WASHINGTON",
+            "state": "DC",
+            "province": null,
+            "zip5": "20006",
+            "zip4": null,
+            "postalCode": null,
+            "country": "USA",
+            "county": null,
+            "isPremisesAddressChanged": null,
+            "isBilingAddressChanged": null,
+            "homesteadDeduction": null,
+            "fullAddress": "1667 K ST NW, 800, WASHINGTON, DC, 20006, USA",
+            "fullAddressWithoutCountry": "1667 K ST NW, 800, WASHINGTON, DC, 20006"
+          },
+          "strLicenseType": null,
+          "licenseEndDate": "2021-06-29T00:00:00"
+        }
+      ]
+    }
+  },
+  "visible_rows": [
+    {
+      "identifier": "69008363",
+      "name": "ASSOCIATION FOR WOMEN IN SCIENCE INC  ",
+      "text": "ASSOCIATION FOR WOMEN IN SCIENCE INC  \t08/31/2011\t69008363\tCharitable Solicitation\t1200 NEW YORK AVE NW, 650, WASHINGTON, DC, 20005, USA"
+    },
+    {
+      "identifier": "400217000127",
+      "name": "ASSOCIATION FOR WOMEN IN SCIENCE, INC. ",
+      "text": "ASSOCIATION FOR WOMEN IN SCIENCE, INC. \t06/29/2021\t400217000127\tCharitable Solicitation\t1667 K ST NW, 800, WASHINGTON, DC, 20006, USA"
+    }
+  ]
+}

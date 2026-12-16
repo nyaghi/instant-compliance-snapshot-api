@@ -12,6 +12,8 @@ function request(item,operation='discover'){
 function browserModel(item,mode='healthy'){
  const handlers=new Set(),log=[];let closed=false,attached=false,queries=0,submittedAt=0,capabilityListener;
  const body=structuredClone(fixture.search);body.token='MUST-NOT-BE-EXPORTED';body.data.licensingResults[0].licenseeName=item.name;
+ if(mode==='edge-whitespace')body.data.licensingResults[0].licenseeName=' \t'+item.name+' \n';
+ if(mode==='changed-name')body.data.licensingResults[0].licenseeName=item.name+' DIFFERENT';
  const emit=(method,params)=>{for(const h of handlers)h({tabId:901},method,params);};
  const chrome={runtime:{id:'local-extension',onMessage:{addListener(fn){capabilityListener=fn;}}},
   tabs:{async create(options){assert.equal(options.active,false);log.push('create');return {id:901};},async remove(id){assert.equal(id,901);closed=true;log.push('remove');}},
@@ -96,6 +98,43 @@ test('only public license fields leave the browser; incomplete source envelopes 
  const rows=reader.publicRows(body);assert.equal(JSON.stringify(rows).includes('secret'),false);
  for(const change of [{succeeded:false},{messages:['Rejected']},{data:{businessResults:[],licensingResults:null}},
   {data:{businessResults:[],licensingResults:[],nextPage:'hidden'}}])assert.throws(()=>reader.publicRows({...body,...change}));
+});
+
+test('500 distinct recorded organizations: boundary whitespace completes discovery and selected inspection without weakening identity',async()=>{
+ assert.equal(new Set(roster.map(x=>x.ein)).size,500);
+ const proof=[];
+ for(const item of roster){
+  for(const operation of ['discover','inspect']){
+   const model=browserModel(item,'edge-whitespace'),r=await model.api.capture(request(item,operation),sender,new AbortController().signal);
+   assert.equal(r.ok,true,JSON.stringify(r));
+   if(operation==='discover')assert.equal(r.receipts[0].rows[0].licenseeName,item.name);
+   else assert.ok(r.details[0].public_text.includes(item.name));
+   assert.equal(model.state().queries,1);assert.equal(model.state().closed,true);assert.equal(model.state().handlers,0);
+   const changed=browserModel(item,'changed-name'),bad=await changed.api.capture(request(item,operation),sender,new AbortController().signal);
+   assert.equal(bad.ok,false);assert.equal(bad.receipts.length,0);assert.equal(bad.details.length,0);
+   assert.equal(bad.reason,operation==='discover'?'source_rendered_rows_changed':'source_selected_license_changed');
+  }
+  const body=structuredClone(fixture.search),r=body.data.licensingResults[0];
+  r.licenseeName=' '+item.name.replace(/ /,'  ')+' ';
+  assert.equal(reader.publicRows(body)[0].licenseeName,item.name.replace(/ /,'  '),'Internal whitespace stays exact');
+  for(const invalid of [null,3,{},' '.repeat(301),' '+('X'.repeat(300))]){
+   r.licenseeName=invalid;assert.throws(()=>reader.publicRows(body),/source_row_invalid/);
+  }
+  proof.push({ein:item.ein,name:item.name,discovery_and_inspection:true,changed_identity_rejected:true,raw_size_and_type_guards:true});
+ }
+ if(process.env.CC_DC_BOSS_WHITESPACE_PROOF)fs.writeFileSync(process.env.CC_DC_BOSS_WHITESPACE_PROOF,JSON.stringify({passed:true,state:'DC',distinct_organizations:500,live_searches:0,controlled_source_conditions:true,rows:proof},null,2));
+});
+
+test('actual Women in Science response agrees with rendered rows but remains unrelated to Women in Mathematics',()=>{
+ const observed=JSON.parse(fs.readFileSync('testing/fixtures/dc-boss-women-whitespace.json','utf8'));
+ const body={...structuredClone(fixture.search),data:observed.body.data};
+ const visible=observed.visible_rows.map(r=>({identifier:r.identifier,name:r.name.trim()}));
+ const rows=reader.publicRows(body);
+ assert.deepEqual(rows.map(r=>({identifier:r.licenseNumber,name:r.licenseeName})),visible);
+ assert.ok(rows.every(r=>r.licenseeName.includes('SCIENCE')&&!r.licenseeName.includes('MATHEMATICS')));
+ const old=require('node:child_process').execFileSync('git',['show','e48848c:deployment/staging_connector/dc-boss-discovery.js'],{encoding:'utf8'});
+ const context={module:{exports:{}}};vm.runInNewContext(old,context);
+ assert.notEqual(JSON.stringify(context.module.exports.publicRows(body).map(r=>({identifier:r.licenseNumber,name:r.licenseeName}))),JSON.stringify(visible));
 });
 
 test('the page enables BOSS only after the installed worker acknowledges the exact capability, including early document startup',async()=>{

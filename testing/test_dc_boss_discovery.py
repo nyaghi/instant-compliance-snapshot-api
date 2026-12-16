@@ -106,6 +106,21 @@ class BossDiscovery(unittest.TestCase):
             r=row();r['licenseNumber']=str(400220000271+i);rows.append(r)
         with self.assertRaises(ValueError):d.searches(s,searches(s,rows))
 
+    def test_observed_women_in_science_names_cannot_establish_mathematics_identity(self):
+        observed=json.loads((Path(__file__).parent/'fixtures/dc-boss-women-whitespace.json').read_bytes())
+        s=scope('Association for Women in Mathematics, Inc.','237354959',terms=['Association for Women'])
+        records=[]
+        for raw in observed['body']['data']['licensingResults']:
+            r={k:raw.get(k) for k in FIELDS};r['licenseeName']=r['licenseeName'].strip()
+            r['licenseeAddress']={k:raw['licenseeAddress'].get(k) for k in ADDRESS}
+            fields=d.detail_fields(d.search_row(row()),FIXTURE['detail'])
+            fields.update(Licensee=r['licenseeName'],**{'License Number':r['licenseNumber']})
+            records.append((d.search_row(r),fields))
+        receipts,targets=d.searches(s,searches(s,[{k:v for k,v in r.items() if k!='charity'} for r,_ in records]));s.update(receipts=receipts,targets=targets)
+        result=d.interpret(m,s,records)
+        self.assertFalse(result.get('matched_registry_identifier'))
+        self.assertNotIn(result['status'],{'Current','Upcoming Filing','Delinquent','Exempt'})
+
     def test_source_work_has_one_deadline_and_failure_does_not_invent_filing_status(self):
         s=scope();first=d.request(s,'discover',terms=s['terms'])
         second=d.request(s,'inspect',targets=[])

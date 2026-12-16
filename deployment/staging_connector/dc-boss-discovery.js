@@ -111,7 +111,9 @@ const CCDCBossDiscovery=(()=>{
    if(!r||typeof r!=='object')throw Error('source_row_missing');
    const address=r.licenseeAddress;
    if(!address||typeof address!=='object')throw Error('source_address_missing');
-   return {licenseId:r.licenseId,licenseNumber:r.licenseNumber,licenseeName:r.licenseeName,
+   if(typeof r.licenseeName==='string'&&r.licenseeName.length>300)throw Error('source_row_invalid');
+   // The visible licensing cell trims boundary whitespace; retain exact name content.
+   return {licenseId:r.licenseId,licenseNumber:r.licenseNumber,licenseeName:typeof r.licenseeName==='string'?r.licenseeName.trim():r.licenseeName,
     licenseActivity:r.licenseActivity,licenseMultipleActivties:r.licenseMultipleActivties,
     effectiveDate:r.effectiveDate,licenseEndDate:r.licenseEndDate,
     licenseeAddress:Object.fromEntries(['streetAddress1','streetAddress2','city','state','zip5','country','fullAddress'].map(k=>[k,address[k]??null]))};

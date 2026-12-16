@@ -111,6 +111,36 @@ class ActualChromiumDiscovery(unittest.TestCase):
         result=page.evaluate(self.step,dict(phase='type',query='Scholarly',operation='discover'))
         self.assertEqual(result,{'error':'source_verification_required'})
 
+    def test_500_boundary_whitespace_rows_match_actual_rendered_cells_and_selected_links(self):
+        roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
+        self.assertEqual(len({x['ein'] for x in roster}),500)
+        public_rows=subprocess.check_output(['node','-e',"process.stdout.write(require('./deployment/staging_connector/dc-boss-discovery.js').publicRows.toString())"],cwd=ROOT,text=True)
+        context=self.browser.new_context();self.addCleanup(context.close)
+        state={'item':None,'body':None,'requests':[]}
+        def route(r):
+            state['requests'].append(r.request.url)
+            if r.request.url==SEARCH:return r.fulfill(status=200,content_type='text/html; charset=utf-8',body=SOURCE)
+            if r.request.url==API and r.request.method=='OPTIONS':
+                return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST'})
+            if r.request.url==API:
+                state['body']=copy.deepcopy(FIXTURE['search'])
+                state['body']['data']['licensingResults'][0]['licenseeName']=' \t'+state['item']['name']+' \n'
+                return r.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body=json.dumps(state['body']))
+            raise AssertionError('Unexpected external request: '+r.request.url)
+        context.route('**/*',route);page=context.new_page()
+        for item in roster:
+            state['item']=item;page.goto(SEARCH)
+            result=self.run_search(page,item['name'])
+            rows=page.evaluate(public_rows,state['body'])
+            self.assertEqual(result['rendered'],[dict(identifier=r['licenseNumber'],name=r['licenseeName']) for r in rows])
+            self.assertEqual(rows[0]['licenseeName'],item['name'])
+            target=dict(identifier=rows[0]['licenseNumber'],name=rows[0]['licenseeName'],license_id=rows[0]['licenseId'])
+            selected=self.run_search(page,target['identifier'],'inspect',target)
+            self.assertEqual(selected['next'],'detail')
+            detail=page.evaluate(self.step,dict(phase='detail',query=target['identifier'],operation='inspect',target=target))
+            self.assertIn(item['name'],detail['public_text'])
+        self.assertTrue(set(state['requests']).issubset({SEARCH,API}))
+
     def test_500_real_forms_accept_disabled_pagers_but_reject_remaining_pages_and_count_changes(self):
         roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
         self.assertEqual(len({x['ein'] for x in roster}),500)
