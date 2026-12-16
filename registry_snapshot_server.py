@@ -20038,9 +20038,6 @@ def ct_direct_result_from_row(org, row_html: str, safe_targets: list[str], url: 
     terminal_status_text = " ".join([status_text, status_reason, credential_description])
     if re.search(r"\bEXEMPT\b", " ".join([credential, credential_description]), re.I):
         result.status = "Exempt"
-    elif (re.fullmatch(r"LAPSED|EXPIRED", status_text.strip(), re.I)
-          and not re.search(r"\bCLOSED\b|\bWITHDRAWN\b|\bCANCEL(?:ED|LED)\b", status_reason, re.I)):
-        result.status = checker.STATUS_DELINQUENT
     elif re.search(r"\bINACTIVE\b|\bCLOSED\b|\bWITHDRAWN\b|\bCANCEL(?:ED|LED)\b", terminal_status_text, re.I):
         result.status = "Closed / Withdrawn / Canceled"
     elif re.search(r"\b(non\W*compliant|not\s+in\s+compliance)\b", combined, re.I):
@@ -20166,9 +20163,6 @@ def ct_direct_result_from_text(org, response_text: str, safe_targets: list[str],
     terminal_status_text = " ".join([status_text, status_reason, credential_description])
     if re.search(r"\bEXEMPT\b", " ".join([credential, credential_description]), re.I):
         result.status = "Exempt"
-    elif (re.fullmatch(r"LAPSED|EXPIRED", status_text.strip(), re.I)
-          and not re.search(r"\bCLOSED\b|\bWITHDRAWN\b|\bCANCEL(?:ED|LED)\b", status_reason, re.I)):
-        result.status = checker.STATUS_DELINQUENT
     elif re.search(r"\bINACTIVE\b|\bCLOSED\b|\bWITHDRAWN\b|\bCANCEL(?:ED|LED)\b", terminal_status_text, re.I):
         result.status = "Closed / Withdrawn / Canceled"
     elif re.search(r"\b(non\W*compliant|not\s+in\s+compliance)\b", combined, re.I):
@@ -33602,10 +33596,6 @@ def true_status_from_body(result, body: str) -> str:
         ])
         if re.search(r"\b(closed|withdrawn|cancel(?:ed|led))\b", ct_status_fields, re.I):
             return "Closed / Withdrawn / Canceled"
-        if (getattr(result, "success", False) and getattr(result, "matched_registry_name", "")
-                and re.fullmatch(r"CHR\.\d{7}", getattr(result, "matched_registry_identifier", "") or "", re.I)
-                and re.search(r"(?:^|\|)\s*Status:\s*(?:LAPSED|EXPIRED)\s*(?=\||$)", result.raw_status_text or "", re.I)):
-            return "Delinquent"
         if re.search(r"\binactive\b", ct_status_fields, re.I):
             return "Closed / Withdrawn / Canceled"
         ct_registry_date = explicit_registry_date(result, combined)
