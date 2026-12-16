@@ -29,6 +29,13 @@ def is_loading_frame(source, *, check_detail_panel=False):
         body = region(.26, .30, .90, .72).convert('L')
         header = region(.04, .04, .94, .20).convert('L')
         menu = region(.01, .12, .24, .40)
+        # A late white veil can hide the field labels after its blue arc has
+        # disappeared. Static logo/chat pixels cannot establish panel clarity.
+        # Reject faint label traces with no readable panel or record header.
+        body_hist, header_hist = body.histogram(), header.histogram()
+        if (sum(body_hist[:220]) == 0 and sum(header_hist[:130]) < 40
+                and sum(body_hist[220:250]) >= 40):
+            return True
         if (sum(body.histogram()[:200]) == 0 and sum(header.histogram()[:150]) >= 40
                 and any(b > 115 and b-r > 65 and b-g > 20 for r,g,b in menu.getdata())):
             return True

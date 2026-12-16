@@ -79,7 +79,8 @@ test('actual original thin-spinner pixels reject while five populated originals 
  const oldSource=cp.execFileSync('git',['show','37d552f:deployment/staging_connector/owned-source-pixels.js'],{encoding:'utf8'});
  const load=s=>{const ctx={module:{exports:{}},chrome:{debugger:{onEvent:{addListener(){}}}}};vm.runInNewContext(s,ctx);return ctx.module.exports;};
  const api=load(source),old=load(oldSource);
- for(const name of ['capture','coversViewport','image','nvFirstPanelEmpty','nvDetailVeiled'])assert.equal(api[name].toString(),old[name].toString());
+ // YW scopes the first-panel faded-label guard separately against YV.
+ for(const name of ['capture','coversViewport','image','nvDetailVeiled'])assert.equal(api[name].toString(),old[name].toString());
  const decode=r=>zlib.inflateSync(Buffer.from(r.rgba_zlib_b64,'base64'));
  assert.equal(old.nvVeilInPixels(decode(pixels.bad),pixels.bad.width,pixels.bad.height),false);
  assert.equal(api.nvVeilInPixels(decode(pixels.bad),pixels.bad.width,pixels.bad.height),true);
