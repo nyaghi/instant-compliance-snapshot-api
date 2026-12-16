@@ -124,6 +124,21 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
         if (update && !job.signal.aborted && contains(row)) {
           commit(row, update);
           outcome = 'recovered';
+        } else if (kind === 'status' && row.state === 'OK' && row.reason_code === 'OK_SEARCH_INCOMPLETE' &&
+                   ['Unable to Confirm','Review required'].includes(row.status) &&
+                   next?.state === 'OK' && next.reason_code === 'OK_SEARCH_INCOMPLETE' &&
+                   next.status === 'Site Not Reachable' && next.success === false &&
+                   next.source_availability?.schema === 1 && next.source_availability.kind === 'source_error' &&
+                   next.source_availability.signal === 'OK_SEARCH_VERIFICATION_PENDING' && next.source_availability.terminal === false &&
+                   /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
+                   !protectedRow(next) && !next.matched_registry_identifier && !next.matched_registry_name && !next.evidence_url &&
+                   next.comments && history(next) && !job.signal.aborted && contains(row)) {
+          // A completed recovery can establish source unavailability without
+          // establishing registration. Keep its fresh incomplete search history
+          // and source classification, rather than the earlier generic review.
+          commit(row, {...next, _request_id:row._request_id,
+            reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
+          outcome = 'source_unavailable';
         } else if (kind === 'status' && (row.state === 'NV' || (row.state === 'OK' && next?.reason_code === 'OK_CERTIFICATE_IDENTITY_REVIEW')) &&
                    next?.state === row.state &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&

@@ -1,0 +1,34 @@
+{
+  "source": "live-yw/02 original workbook diagnostics",
+  "organization_name": "International Documentary Association, Inc.",
+  "ein": "953911227",
+  "main_seconds": 81,
+  "audit": {
+    "at": 1797428314345,
+    "stage": "post-run recovery",
+    "state": "OK",
+    "kind": "status",
+    "first_status": "Unable to Confirm",
+    "first_reason": "OK_SEARCH_INCOMPLETE",
+    "first_evidence": "/state-evidence/7ed484f460cd5972fe9e79c8800bf7866dc2d84e97bb11217cd39b0cc1c66b7e/search-history.pdf",
+    "first_comments": "Oklahoma returned results for International Documentary Association, Inc / INTERNATIONAL DOCUMENTARY FOUNDATION. Search was not submitted for INTERNATIONAL DOCUMENTARY ASSOCIATION. The shared search time expired. Registration remains unconfirmed.",
+    "attempts": [
+      {
+        "status": "Site Not Reachable",
+        "reason": "OK_SEARCH_INCOMPLETE",
+        "elapsed_ms": 34395
+      },
+      {
+        "status": "Site Not Reachable",
+        "reason": "OK_SEARCH_INCOMPLETE",
+        "elapsed_ms": 33581
+      }
+    ],
+    "retry_status": "Site Not Reachable",
+    "retry_reason": "OK_SEARCH_INCOMPLETE",
+    "outcome": "unresolved",
+    "elapsed_ms": 67978
+  },
+  "final_export_status": "Review required",
+  "finding": "Both actual automatic attempts were Site Not Reachable, while the UI/export kept first-pass Review required. No third planned term completed; no registration status inferred."
+}
