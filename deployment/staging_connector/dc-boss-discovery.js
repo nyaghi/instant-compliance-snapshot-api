@@ -135,7 +135,7 @@ const CCDCBossDiscovery=(()=>{
      const q=JSON.parse(params.request.postData||'{}');
      if(q.searchValue===current.query&&q.searchType===current.searchType&&q.matchType===current.comparison){
       if(current.requestId&&current.requestId!==params.requestId)current.error='source_duplicate_submission';
-      else current.requestId=params.requestId;
+      else {current.requestId=params.requestId;current.submitted_at=Date.now()/1000;}
      }
     }catch{/* No matching public query; no request headers or tokens are retained. */}
    }
@@ -159,7 +159,7 @@ const CCDCBossDiscovery=(()=>{
     const target=d.operation==='inspect'?items[i]:null,query=target?target.identifier:items[i];
     current={query,searchType:target?'LicenseNumber':'BusinessName',comparison:target?'Exact':'Contains'};
     if(i)await command('Page.navigate',{url:SEARCH});
-    const submitted=Date.now()/1000;let phase='type',rows=null,completed=false;
+    let phase='type',rows=null,completed=false;
     while(Date.now()<end){
      check();if(current.error)throw Error(current.error);
      if(phase==='response'&&current.finished){
@@ -182,7 +182,7 @@ const CCDCBossDiscovery=(()=>{
      if(!target&&observed?.complete){
       if(observed.count!==rows.length||(rows.length&&JSON.stringify(observed.rendered)!==JSON.stringify(rows.map(r=>({identifier:r.licenseNumber,name:r.licenseeName})))))throw Error('source_rendered_rows_changed');
       receipts.push({term:query,url:observed.url,search_type:'Business Name',comparison:'Contains',http_status:200,
-       complete:true,count:rows.length,rows,submitted_at:submitted,completed_at:Date.now()/1000});completed=true;break;
+       complete:true,count:rows.length,rows,submitted_at:current.submitted_at,completed_at:Date.now()/1000});completed=true;break;
      }
      if(observed?.next)phase=observed.next;
      await new Promise(resolve=>setTimeout(resolve,100));

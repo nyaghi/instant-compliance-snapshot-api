@@ -10,7 +10,7 @@ function request(item,operation='discover'){
   ...(operation==='discover'?{terms:[item.name]}:{targets:[{identifier:'400220000271',name:item.name,license_id:'52201114-3552-4e19-83da-d4ba86be7f0c'}]})};
 }
 function browserModel(item,mode='healthy'){
- const handlers=new Set(),log=[];let closed=false,attached=false,queries=0;
+ const handlers=new Set(),log=[];let closed=false,attached=false,queries=0,submittedAt=0;
  const body=structuredClone(fixture.search);body.token='MUST-NOT-BE-EXPORTED';body.data.licensingResults[0].licenseeName=item.name;
  const emit=(method,params)=>{for(const h of handlers)h({tabId:901},method,params);};
  const chrome={runtime:{id:'local-extension',onMessage:{addListener(){}}},
@@ -30,7 +30,7 @@ function browserModel(item,mode='healthy'){
     else if(a.phase==='type')value={next:'fill'};
     else if(a.phase==='fill')value={next:'submit'};
     else if(a.phase==='submit'){
-     queries++;const id='query-'+queries;
+     queries++;const id='query-'+queries;submittedAt=Date.now()/1000;
      emit('Network.requestWillBeSent',{requestId:id,request:{url:'https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details',method:'POST',postData:JSON.stringify({searchType:a.operation==='discover'?'BusinessName':'LicenseNumber',searchValue:a.query,matchType:a.operation==='discover'?'Contains':'Exact',token:'MUST-NOT-BE-EXPORTED'})}});
      emit('Network.responseReceived',{requestId:id,response:{status:mode==='http500'?500:200}});
      emit('Network.loadingFinished',{requestId:id});value={next:'response'};
@@ -46,7 +46,7 @@ function browserModel(item,mode='healthy'){
  const sandbox={chrome,CCSourceRail:rail,auroraBackgroundTrial:()=>true,URL,Date,Promise,JSON,Set,Uint8Array,TextDecoder,atob,AbortController,
   setTimeout:(fn,ms)=>setTimeout(fn,ms===100?0:ms),clearTimeout,module:{exports:{}}};
  vm.runInNewContext(source,sandbox);
- return {api:sandbox.module.exports,log,state:()=>({closed,attached,handlers:handlers.size,queries})};
+ return {api:sandbox.module.exports,log,state:()=>({closed,attached,handlers:handlers.size,queries,submittedAt})};
 }
 const sender={tab:{id:700,windowId:4},url:'https://charityclarity-final-four-29-2.onrender.com/'};
 
@@ -61,6 +61,8 @@ test('500 distinct actual organizations: ordinary search and exact detail share 
    if(operation==='discover'){
     assert.equal(r.receipts.length,1);assert.equal(r.receipts[0].term,item.name);
     assert.equal(r.receipts[0].rows[0].licenseeName,item.name);
+    assert.ok(r.receipts[0].submitted_at>=model.state().submittedAt,'Receipt must use the observed matching request, not form preparation');
+    assert.ok(r.receipts[0].submitted_at<=r.receipts[0].completed_at);
     assert.equal(JSON.stringify(r).includes('MUST-NOT-BE-EXPORTED'),false);
    }else assert.ok(r.details[0].public_text.includes(item.name));
    assert.equal(model.state().closed,true);assert.equal(model.state().attached,false);assert.equal(model.state().handlers,0);

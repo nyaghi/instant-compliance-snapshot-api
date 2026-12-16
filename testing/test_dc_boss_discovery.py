@@ -1,5 +1,5 @@
 """Actual BOSS fixtures and 500 distinct recorded inputs under controlled source conditions."""
-import base64,copy,io,json,os,socket,tempfile,time,unittest
+import base64,copy,io,json,os,socket,subprocess,tempfile,time,types,unittest
 from pathlib import Path
 from unittest.mock import patch
 import registry_snapshot_server as m
@@ -165,6 +165,59 @@ class BossDiscovery(unittest.TestCase):
             for key,value in [('License Number','999999999999'),('License Status','Active')]:
                 wrong=copy.deepcopy(original);wrong['source_fields'][key]=value
                 with self.assertRaises(ValueError):d.capture(m,captured,[wrong],store=store)
+
+            # Browser and API clocks differ; tolerate that difference without
+            # extending the signed source-work deadline or accepting stale pixels.
+            fixed=time.time()
+            with patch.object(d.time,'time',return_value=fixed):
+                for stamp in [request['issued_at']-3,fixed+3]:
+                    shifted={**original,'captured_at':stamp}
+                    result=d.capture(m,captured,[shifted],store=store)
+                    self.assertEqual(result['matched_registry_identifier'],request['identifier'])
+                    self.assertEqual(result['status'],response['result']['status'])
+                for stamp in [request['issued_at']-6,fixed+6,request['expires_at']+.01]:
+                    with self.assertRaises(ValueError):
+                        d.capture(m,captured,[{**original,'captured_at':stamp}],store=store)
+
+    def test_500_clock_skew_receipts_and_details_reject_stale_future_and_expired_work(self):
+        roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
+        self.assertEqual(len({item['ein'] for item in roster}),500)
+        baseline_sha='f7f232924909ad4b558581c259483d205c7ac2f5'
+        old_source=subprocess.check_output(['git','show',baseline_sha+':deployment/dc_boss_discovery.py'],
+                                         cwd=Path(__file__).resolve().parents[1])
+        old=types.ModuleType('dc_boss_yy_clock_counterfactual')
+        exec(compile(old_source,baseline_sha+':deployment/dc_boss_discovery.py','exec'),old.__dict__)
+        fixed=time.time();proof=[]
+        with patch.object(d.time,'time',return_value=fixed):
+            for item in roster:
+                s=scope(item['name'],item['ein']);s.update(issued=fixed-.1,source_expires=fixed+89.9,expires=fixed+119.9)
+                local,details=model(s,item['name'])
+                for stamp in [s['issued']-3,fixed+3]:
+                    receipt=searches(s,[])
+                    receipt['receipts'][0].update(submitted_at=stamp,completed_at=stamp)
+                    self.assertEqual(d.searches(s,receipt)[1],[])
+                    with self.assertRaises(ValueError):old.searches(s,receipt)
+                    observation=copy.deepcopy(details);observation['details'][0]['observed_at']=stamp
+                    self.assertEqual(d.completed_details(local,observation)[0][0]['licenseeName'],item['name'])
+                    with self.assertRaises(ValueError):old.completed_details(local,observation)
+                for stamp in [s['issued']-6,fixed+6,s['source_expires']+.01,float('nan'),float('inf')]:
+                    receipt=searches(s,[]);receipt['receipts'][0].update(submitted_at=stamp,completed_at=stamp)
+                    with self.assertRaises(ValueError):d.searches(s,receipt)
+                    observation=copy.deepcopy(details);observation['details'][0]['observed_at']=stamp
+                    with self.assertRaises(ValueError):d.completed_details(local,observation)
+                inverted=searches(s,[]);inverted['receipts'][0].update(submitted_at=fixed+1,completed_at=fixed)
+                with self.assertRaises(ValueError):d.searches(s,inverted)
+                # Future-tolerance must never move the absolute 90-second ceiling.
+                near_end={**s,'issued':fixed-89,'source_expires':fixed+1,'expires':fixed+31}
+                receipt=searches(near_end,[]);receipt['receipts'][0].update(submitted_at=fixed+2,completed_at=fixed+2)
+                with self.assertRaises(ValueError):d.searches(near_end,receipt)
+                self.assertEqual(d.request(s,'discover',terms=s['terms'])['expires_at'],s['source_expires'])
+                proof.append(dict(name=item['name'],ein=item['ein'],accepted_clock_offsets=[-3,3],
+                                  old_build_rejects_both=True,stale_future_nonfinite_and_deadline_rejected=True))
+        if os.environ.get('CC_DC_BOSS_CLOCK_PROOF'):
+            Path(os.environ['CC_DC_BOSS_CLOCK_PROOF']).write_text(json.dumps(dict(passed=True,state='DC',
+                distinct_organizations=500,live_searches=0,baseline=baseline_sha,source_seconds=90,
+                token_seconds=120,clock_tolerance_seconds=5,rows=proof),indent=2),encoding='utf-8')
 
     def test_partial_source_receipts_are_archived_as_incomplete_not_as_a_negative_or_snapshot(self):
         from deployment import search_history

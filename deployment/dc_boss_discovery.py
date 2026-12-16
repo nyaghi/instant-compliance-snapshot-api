@@ -24,6 +24,7 @@ MAX_SEARCH_ROWS = 100
 MAX_DETAILS = 20
 LOOKUP_SECONDS = 90
 TOKEN_SECONDS = 120  # Bounded identity interpretation/archive acknowledgement; no fresh source work.
+CLOCK_SKEW_SECONDS = 5  # Same cross-host allowance already used by the owned BOSS request validator.
 
 
 def same_request(actual, expected):
@@ -137,7 +138,7 @@ def searches(scope, outcome):
                 or not isinstance(receipt.get('rows'), list) or len(receipt['rows']) != receipt['count']
                 or type(receipt.get('submitted_at')) not in (int, float)
                 or type(receipt.get('completed_at')) not in (int, float)
-                or not scope['issued'] <= receipt['submitted_at'] <= receipt['completed_at'] <= min(time.time()+1, scope['source_expires'])):
+                or not scope['issued']-CLOCK_SKEW_SECONDS <= receipt['submitted_at'] <= receipt['completed_at'] <= min(time.time()+CLOCK_SKEW_SECONDS, scope['source_expires'])):
             raise ValueError('DC result count or query binding changed')
         seen, rows = set(), []
         for raw in receipt['rows']:
@@ -216,7 +217,7 @@ def completed_details(scope, outcome):
     for row, payload in zip(targets, outcome['details']):
         fields = detail_fields(row, payload)
         stamp = payload.get('observed_at')
-        if type(stamp) not in (int,float) or not scope['issued'] <= stamp <= min(time.time()+1,scope['source_expires']):
+        if type(stamp) not in (int,float) or not scope['issued']-CLOCK_SKEW_SECONDS <= stamp <= min(time.time()+CLOCK_SKEW_SECONDS,scope['source_expires']):
             raise ValueError('DC detail observation outside lookup')
         rows.append((row, fields))
     return rows
@@ -310,7 +311,7 @@ def capture(master, scope, payloads, *, store=None):
         seen.add(d['identifier'])
         stamp=payload.get('captured_at')
         observed_fields=fields(payload.get('url'),payload.get('public_text'),d)
-        if (type(stamp) not in (int,float) or not d['issued_at']<=stamp<=min(time.time()+1,d['expires_at'])
+        if (type(stamp) not in (int,float) or not d['issued_at']-CLOCK_SKEW_SECONDS<=stamp<=min(time.time()+CLOCK_SKEW_SECONDS,d['expires_at'])
                 or not observed_fields or observed_fields!=payload.get('source_fields')
                 or not isinstance(payload.get('image'),str) or not 1<=len(payload['image'])<=4_000_000):
             raise ValueError('DC source image binding changed')
