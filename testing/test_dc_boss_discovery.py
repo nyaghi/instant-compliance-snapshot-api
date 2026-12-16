@@ -1,0 +1,224 @@
+"""Actual BOSS fixtures and 500 distinct recorded inputs under controlled source conditions."""
+import base64,copy,io,json,os,socket,tempfile,time,unittest
+from pathlib import Path
+from unittest.mock import patch
+import registry_snapshot_server as m
+from deployment import dc_boss_discovery as d
+from deployment import state_snapshots as snapshots
+from PIL import Image,ImageDraw
+
+FIXTURE=json.loads((Path(__file__).parent/'fixtures/dc-boss-discovery-source.json').read_text(encoding='utf-8'))
+ADDRESS=['streetAddress1','streetAddress2','city','state','zip5','country','fullAddress']
+FIELDS=['licenseId','licenseNumber','licenseeName','licenseActivity','licenseMultipleActivties','effectiveDate','licenseEndDate']
+
+def scope(name='Society for Scholarly Publishing',ein='521104337',terms=None):
+    now=time.time()-1
+    return dict(kind=d.KIND,id='a'*32,ein=ein,name=name,alternate_names=[],terms=terms or [name],
+        issued=now,source_expires=now+90,expires=now+120,owner=['local@example.test','local-device'],version=m.APP_VERSION)
+
+def row(name=None):
+    raw=copy.deepcopy(FIXTURE['search']['data']['licensingResults'][0])
+    out={k:raw[k] for k in FIELDS};out['licenseeAddress']={k:raw['licenseeAddress'].get(k) for k in ADDRESS}
+    if name:out['licenseeName']=name
+    return out
+
+def searches(s,rows):
+    now=time.time()
+    return dict(ok=True,request=d.request(s,'discover',terms=s['terms']),receipts=[
+        dict(term=term,url=d.SEARCH,comparison='Contains',search_type='Business Name',complete=True,
+             http_status=200,count=len(rows),rows=copy.deepcopy(rows),submitted_at=max(s['issued'],now-.1),completed_at=now)
+        for term in s['terms']])
+
+def text(fields):
+    return 'License Information\n'+'\n'.join(k+'\n'+fields[k] for k in d.LABELS)+'\nLicensee Information\n'
+
+def model(s,name,status='Active',expiration='12/31/2028'):
+    r=row(name);r['licenseEndDate']=d.source_date(expiration).isoformat()+'T00:00:00'
+    fields=d.detail_fields(d.search_row(row()),FIXTURE['detail'])
+    fields.update(Licensee=name,**{'License Status':status,'Expiration Date':expiration})
+    receipt,targets=d.searches(s,searches(s,[r]));s={**s,'receipts':receipt,'targets':targets}
+    observed=dict(url=FIXTURE['detail']['url'],public_text=text(fields),observed_at=time.time())
+    outcome=dict(ok=True,request=d.request(s,'inspect',targets=[dict(identifier=r['licenseNumber'],name=name,license_id=r['licenseId'])]),details=[observed])
+    return s,outcome
+
+class BossDiscovery(unittest.TestCase):
+    def setUp(self):
+        guard=patch.object(socket.socket,'connect',side_effect=AssertionError('No live network in local validation'))
+        guard.start();self.addCleanup(guard.stop)
+        for name,value in [('trial_identity',{'origin':'local'}),('reconciled_registry_address',{'decision':'corroborated','basis':'LOCAL MODELED same-EIN office'}),
+                ('licensed_charity_foreign_ein',{}),('identity_irs_names',{}),('identity_source_result',{})]:
+            q=patch.object(m,name,return_value=value);q.start();self.addCleanup(q.stop)
+        q=patch.object(m,'NY_CONNECTOR_SIGNING_KEY','local-only-key-does-not-grant-live-access'*2);q.start();self.addCleanup(q.stop)
+
+    def test_actual_positive_search_and_detail_keep_license_standing_separate_from_corporate_standing(self):
+        s=scope();receipts,targets=d.searches(s,searches(s,[row()]))
+        s.update(receipts=receipts,targets=targets)
+        observed={**FIXTURE['detail'],'observed_at':time.time()}
+        outcome=dict(ok=True,request=d.request(s,'inspect',targets=[dict(identifier=targets[0]['licenseNumber'],name=targets[0]['licenseeName'],license_id=targets[0]['licenseId'])]),details=[observed])
+        values=d.completed_details(s,outcome)
+        self.assertEqual(values[0][1]['License Status'],'Expired - Enforcement')
+        result=d.interpret(m,s,values)
+        self.assertEqual(result['status'],'Delinquent')
+        self.assertEqual(result['matched_registry_identifier'],'400220000271')
+        self.assertNotEqual(result['status'],'Revoked')
+        self.assertEqual(FIXTURE['exact_query'][0]['matchType'],'Exact')
+
+    def test_incomplete_changed_duplicate_and_other_query_results_cannot_establish_a_negative(self):
+        s=scope(terms=['Primary Name','Reviewed Alias'])
+        good=searches(s,[])
+        variants=[]
+        v=copy.deepcopy(good);v['receipts'].pop();variants.append(v)
+        for key,value in [('term','Other Alias'),('complete',False),('count',True),('count',1),('http_status',500),
+                          ('comparison','Exact Match'),('completed_at',s['source_expires']+1),('url','https://other.test/')]:
+            v=copy.deepcopy(good);v['receipts'][0][key]=value;variants.append(v)
+        for key,value in [('ein','999999999'),('discovery_schema',True),('run_id','b'*32),('expires_at',s['source_expires']+1)]:
+            v=copy.deepcopy(good);v['request'][key]=value;variants.append(v)
+        for v in variants:
+            with self.subTest(change=v):
+                with self.assertRaises(ValueError):d.searches(s,v)
+        duplicate=searches(s,[row(),row()])
+        with self.assertRaises(ValueError):d.searches(s,duplicate)
+        changed=searches(s,[row()]);changed['receipts'][1]['rows'][0]['licenseeName']='Different Entity'
+        with self.assertRaises(ValueError):d.searches(s,changed)
+
+    def test_wrong_detail_number_name_activity_period_or_challenge_is_rejected(self):
+        raw=d.search_row(row())
+        for old,new in [('400220000271','999999999999'),('SOCIETY FOR SCHOLARLY PUBLISHING','SOCIETY FOR SCHOLARLY RESEARCH'),
+                        ('Charitable Solicitation','General Business'),('Charitable Services','General Business'),
+                        ('01/31/2024','01/31/2025'),('01/23/2022','02/30/2022')]:
+            v={**FIXTURE['detail'],'public_text':FIXTURE['detail']['public_text'].replace(old,new)}
+            with self.subTest(old=old):
+                with self.assertRaises(ValueError):d.detail_fields(raw,v)
+        v={**FIXTURE['detail'],'public_text':'User validation required\n'+FIXTURE['detail']['public_text']}
+        with self.assertRaises(ValueError):d.detail_fields(raw,v)
+        v={**FIXTURE['detail'],'url':'https://boss.dc.gov/business/info'}
+        with self.assertRaises(ValueError):d.detail_fields(raw,v)
+
+    def test_unknown_secondary_activities_and_unbounded_result_sets_do_not_become_absence(self):
+        r=row();r['licenseMultipleActivties']=[{'activity':'Charitable Solicitation'}]
+        with self.assertRaises(ValueError):d.search_row(r)
+        r=row();r['licenseActivity']='General Business';r['licenseMultipleActivties']=['Charitable Solicitation']
+        self.assertTrue(d.search_row(r)['charity'])
+        r['licenseMultipleActivties']=None
+        self.assertFalse(d.search_row(r)['charity'])
+        s=scope();rows=[]
+        for i in range(21):
+            r=row();r['licenseNumber']=str(400220000271+i);rows.append(r)
+        with self.assertRaises(ValueError):d.searches(s,searches(s,rows))
+
+    def test_source_work_has_one_deadline_and_failure_does_not_invent_filing_status(self):
+        s=scope();first=d.request(s,'discover',terms=s['terms'])
+        second=d.request(s,'inspect',targets=[])
+        self.assertEqual(first['expires_at'],second['expires_at'])
+        self.assertEqual(first['expires_at'],s['source_expires'])
+        failed=dict(ok=False,request=first,reason='source_verification_required')
+        result=d.unavailable(s,failed)
+        self.assertEqual(result['status'],'Site Not Reachable');self.assertFalse(result['success'])
+        self.assertNotIn('matched_registry_identifier',result)
+        expired={**s,'source_expires':s['issued']+91}
+        with self.assertRaises(ValueError):d.request(expired,'discover',terms=s['terms'])
+
+    def test_500_actual_master_plans_retain_reviewed_literals_and_reject_cross_owner_or_changed_phase(self):
+        roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
+        proof=[];owner=['local@example.test','local-device']
+        for item in roster:
+            plan=d.handle(m,dict(action='dc-boss-start',organization_name=item['name'],ein=item['ein'],
+                alternate_names=item.get('aliases',[])),owner)
+            signed=m.identity_review_unpack(plan['token'],*owner)
+            for required in [item['name'],*signed['alternate_names']]:
+                # Required names may have legal-suffix retrieval forms; the
+                # established planner, not this adapter, owns those forms.
+                self.assertTrue(any(m.normalized_match_name(required)==m.normalized_match_name(term)
+                    for term in signed['terms']),(required,signed['terms']))
+            complete=d.handle(m,dict(action='dc-boss-search',token=plan['token'],outcome=searches(signed,[])),owner)
+            self.assertEqual(complete['phase'],'complete');self.assertEqual(complete['result']['status'],'Not Registered')
+            with self.assertRaises(ValueError):
+                d.handle(m,dict(action='dc-boss-search',token=plan['token'],outcome=searches(signed,[])),['other@example.test','other-device'])
+            with self.assertRaises(ValueError):
+                d.handle(m,dict(action='dc-boss-finish',token=plan['token'],outcome=searches(signed,[])),owner)
+            proof.append(dict(name=item['name'],ein=item['ein'],terms=signed['terms'],owner_bound=True,phase_bound=True))
+        if os.environ.get('CC_DC_BOSS_PROOF'):
+            Path(os.environ['CC_DC_BOSS_PROOF']).with_name('DC-BOSS-SIGNED-PLANS500.json').write_text(json.dumps(
+                dict(distinct_organizations=500,models='Actual master plans with controlled empty responses; not live searches',rows=proof),indent=2),encoding='utf-8')
+
+    def test_original_image_archives_only_its_signed_license_and_preserves_verified_status(self):
+        s,outcome=model(scope(),'Society for Scholarly Publishing','Expired - Enforcement','01/31/2024')
+        response=d.finish(m,s,outcome)
+        self.assertEqual(response['phase'],'capture')
+        captured=m.identity_review_unpack(response['token'],*s['owner'])
+        request=response['requests'][0]
+        fields=d.detail_fields(s['targets'][0],outcome['details'][0])
+        image=Image.new('RGB',(900,700),'white');ImageDraw.Draw(image).text((20,20),'LOCAL MODELED IMAGE — NOT STATE EVIDENCE',fill='black')
+        output=io.BytesIO();image.save(output,format='PNG')
+        original=dict(ok=True,request=request,url=FIXTURE['detail']['url'],public_text=outcome['details'][0]['public_text'],
+            source_fields=fields,captured_at=time.time(),image=base64.b64encode(output.getvalue()).decode())
+        with tempfile.TemporaryDirectory() as folder:
+            store=snapshots.SQLiteStore(str(Path(folder)/'local.db'))
+            result=d.capture(m,captured,[original],store=store)
+            self.assertEqual(result['status'],response['result']['status'])
+            self.assertEqual(result['matched_registry_identifier'],request['identifier'])
+            self.assertEqual(result['renewal_date_type'],'current_issue_date')
+            self.assertEqual(result['renewal_filing_label'],'Current registration issued')
+            ident=result['evidence_url'].split('/')[-1].split('.')[0]
+            meta,pdf=snapshots.saved_pdf(ident,store)
+            self.assertEqual(meta['identifier'],request['identifier']);self.assertTrue(pdf.startswith(b'%PDF'))
+            for key,value in [('License Number','999999999999'),('License Status','Active')]:
+                wrong=copy.deepcopy(original);wrong['source_fields'][key]=value
+                with self.assertRaises(ValueError):d.capture(m,captured,[wrong],store=store)
+
+    def test_partial_source_receipts_are_archived_as_incomplete_not_as_a_negative_or_snapshot(self):
+        from deployment import search_history
+        s=scope(terms=['First Full Name','Reviewed Alternate'])
+        partial=searches(s,[])['receipts'][:1]
+        failed=dict(ok=False,request=d.request(s,'discover',terms=s['terms']),
+                    reason='source_http_500',receipts=partial)
+        with tempfile.TemporaryDirectory() as folder:
+            store=snapshots.SQLiteStore(str(Path(folder)/'local.db'))
+            negative=d.prepare_details(m,s,searches(s,[]),store=store)['result']
+            self.assertEqual(negative['status'],'Not Registered')
+            self.assertIn('search_history_url',negative)
+            result=d.unavailable(s,failed,store=store)
+            self.assertEqual(result['status'],'Site Not Reachable')
+            self.assertFalse(search_history.history_only_result(result));self.assertNotIn('evidence_url',result)
+            ident=result['search_history_url'].split('/')[2]
+            _,doc,_=search_history.loaded(ident,store)
+            self.assertEqual(len(doc['queries']),1)
+            self.assertIs(doc['incomplete_search'],True)
+            wrong={**failed,'reason':'source_rendered_rows_changed'}
+            self.assertEqual(d.unavailable(s,wrong,store=store)['status'],'Unable to Confirm')
+
+    def test_500_distinct_recorded_organizations_required_aliases_and_adverse_source_contracts(self):
+        roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
+        self.assertEqual(len(roster),500);self.assertEqual(len({x['ein'] for x in roster}),500)
+        proof=[]
+        for item in roster:
+            s=scope(item['name'],item['ein'],[item['name'],item['name']+' LOCAL MODELED ALIAS'])
+            positives=[]
+            for raw,expiry,expected in [('Active','12/31/2028','Current'),('Expired - Enforcement','01/31/2024','Delinquent'),
+                                        ('Revoked','12/31/2028','Revoked'),('Active Pending Renewal','01/31/2024','Pending')]:
+                local,outcome=model(s,item['name'],raw,expiry)
+                details=d.completed_details(local,outcome)
+                result=d.interpret(m,local,details)
+                self.assertEqual(result['status'],expected,(item['name'],raw,result.get('comments')))
+                # Existing master projection may display the legal side of
+                # an entered "legal name DBA brand". Keep that established
+                # behavior while binding the source-issued license number.
+                self.assertEqual(result['organization_name'],item['name'])
+                self.assertEqual(result['matched_registry_identifier'],'400220000271')
+                positives.append(expected)
+            empty=searches(s,[]);receipts,targets=d.searches(s,empty)
+            absent=d.interpret(m,{**s,'receipts':receipts,'targets':targets},[])
+            self.assertEqual(absent['status'],'Not Registered')
+            incomplete=copy.deepcopy(empty);incomplete['receipts'].pop()
+            with self.assertRaises(ValueError):d.searches(s,incomplete)
+            wrong=model(s,item['name'])[1];wrong['details'][0]['public_text']=wrong['details'][0]['public_text'].replace(item['name'],'Completely Different Organization')
+            local,_=model(s,item['name'])
+            with self.assertRaises(ValueError):d.completed_details(local,wrong)
+            proof.append(dict(name=item['name'],ein=item['ein'],controlled_statuses=positives,complete_negative=True,
+                              missing_alias_rejected=True,wrong_identity_rejected=True))
+        if os.environ.get('CC_DC_BOSS_PROOF'):
+            Path(os.environ['CC_DC_BOSS_PROOF']).write_text(json.dumps(dict(distinct_organizations=500,
+                source_conditions='Controlled offline models using actual organization inputs, not live registry searches',
+                passed=True,state='DC',live_searches=0,cases=3500,rows=proof),indent=2),encoding='utf-8')
+
+if __name__=='__main__':unittest.main()

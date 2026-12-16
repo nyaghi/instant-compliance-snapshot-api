@@ -1,0 +1,157 @@
+{
+  "provenance": "Public BOSS search and original detail observed in the existing user browser on 2026-12-16; no account tokens or request headers retained.",
+  "search": {
+    "succeeded": true,
+    "data": {
+      "businessResults": [
+        {
+          "idBusiness": "83327096-e593-4533-8222-7e9969aa175a",
+          "entityNumber": "894174",
+          "businessName": "CHIANG CHING-KUO FOUNDATION FOR INTERNATIONAL SCHOLARLY EXCHANGE (USA)",
+          "entityType": "Domestic Nonprofit Corporation",
+          "businessAddress": {
+            "idBusinessAddress": 0,
+            "sameAsBusinessAddress": null,
+            "streetAddress2": null,
+            "streetAddress1": "8361B GREENSBORO DRIVE",
+            "city": "MCLEAN",
+            "state": "VA",
+            "province": null,
+            "zip5": "22102",
+            "zip4": null,
+            "postalCode": null,
+            "country": "USA",
+            "county": null,
+            "isPremisesAddressChanged": null,
+            "isBilingAddressChanged": null,
+            "homesteadDeduction": null,
+            "fullAddress": "8361B GREENSBORO DRIVE, MCLEAN, VA, 22102, USA",
+            "fullAddressWithoutCountry": "8361B GREENSBORO DRIVE, MCLEAN, VA, 22102"
+          },
+          "effectiveDate": "1989-10-19T00:00:00"
+        },
+        {
+          "idBusiness": "a22aceb4-0de8-43a4-a1cc-ed479d3ea105",
+          "entityNumber": "L49306",
+          "businessName": "SCHOLARLY SOJOURNS LLC",
+          "entityType": "Domestic Limited Liability Company",
+          "businessAddress": {
+            "idBusinessAddress": 0,
+            "sameAsBusinessAddress": null,
+            "streetAddress2": "Suite 1001",
+            "streetAddress1": "1330 New Hampshire Avenue NW",
+            "city": "Washington",
+            "state": "DC",
+            "province": null,
+            "zip5": "20036",
+            "zip4": null,
+            "postalCode": null,
+            "country": "USA",
+            "county": null,
+            "isPremisesAddressChanged": null,
+            "isBilingAddressChanged": null,
+            "homesteadDeduction": null,
+            "fullAddress": "1330 New Hampshire Avenue NW, Suite 1001, Washington, DC, 20036, USA",
+            "fullAddressWithoutCountry": "1330 New Hampshire Avenue NW, Suite 1001, Washington, DC, 20036"
+          },
+          "effectiveDate": "2010-04-22T00:00:00"
+        },
+        {
+          "idBusiness": "49283cc6-d81f-4e84-98de-f6304ab8686b",
+          "entityNumber": "783476",
+          "businessName": "SOCIETY FOR SCHOLARLY PUBLISHING",
+          "entityType": "Domestic Nonprofit Corporation",
+          "businessAddress": {
+            "idBusinessAddress": 0,
+            "sameAsBusinessAddress": null,
+            "streetAddress2": "Suite 200",
+            "streetAddress1": "1120 Route 73",
+            "city": "Mount Laurel",
+            "state": "NJ",
+            "province": null,
+            "zip5": "08054",
+            "zip4": null,
+            "postalCode": null,
+            "country": "USA",
+            "county": null,
+            "isPremisesAddressChanged": null,
+            "isBilingAddressChanged": null,
+            "homesteadDeduction": null,
+            "fullAddress": "1120 Route 73, Suite 200, Mount Laurel, NJ, 08054, USA",
+            "fullAddressWithoutCountry": "1120 Route 73, Suite 200, Mount Laurel, NJ, 08054"
+          },
+          "effectiveDate": "1978-10-10T00:00:00"
+        },
+        {
+          "idBusiness": "cd9a3bee-ccbe-4552-9276-061763ccbe22",
+          "entityNumber": "733286",
+          "businessName": "SOCIETY FOR SCHOLARLY RESEARCH IN SPORT INC.",
+          "entityType": "Domestic Nonprofit Corporation",
+          "businessAddress": {
+            "idBusinessAddress": 0,
+            "sameAsBusinessAddress": null,
+            "streetAddress2": null,
+            "streetAddress1": null,
+            "city": null,
+            "state": null,
+            "province": null,
+            "zip5": null,
+            "zip4": null,
+            "postalCode": null,
+            "country": null,
+            "county": null,
+            "isPremisesAddressChanged": null,
+            "isBilingAddressChanged": null,
+            "homesteadDeduction": null,
+            "fullAddress": "N/A",
+            "fullAddressWithoutCountry": "N/A"
+          },
+          "effectiveDate": "1973-12-20T00:00:00"
+        }
+      ],
+      "licensingResults": [
+        {
+          "licenseId": "52201114-3552-4e19-83da-d4ba86be7f0c",
+          "licenseNumber": "400220000271",
+          "licenseeName": "SOCIETY FOR SCHOLARLY PUBLISHING",
+          "licenseActivity": "Charitable Solicitation",
+          "licenseMultipleActivties": null,
+          "effectiveDate": "2022-01-23T00:00:00",
+          "licenseeAddress": {
+            "idBusinessAddress": 0,
+            "sameAsBusinessAddress": null,
+            "streetAddress2": "STE 200",
+            "streetAddress1": "1120 Route 73",
+            "city": "Mount Laurel",
+            "state": "NJ",
+            "province": null,
+            "zip5": "08054",
+            "zip4": null,
+            "postalCode": null,
+            "country": "USA",
+            "county": null,
+            "isPremisesAddressChanged": null,
+            "isBilingAddressChanged": null,
+            "homesteadDeduction": null,
+            "fullAddress": "1120 Route 73, STE 200, Mount Laurel, NJ, 08054, USA",
+            "fullAddressWithoutCountry": "1120 Route 73, STE 200, Mount Laurel, NJ, 08054"
+          },
+          "strLicenseType": null,
+          "licenseEndDate": "2024-01-31T00:00:00"
+        }
+      ]
+    },
+    "messages": []
+  },
+  "detail": {
+    "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nSOCIETY FOR SCHOLARLY PUBLISHING\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400220000271\n\nPremise Address\n\n1120 Route 73, STE 200, Mount Laurel, NJ, 08054, USA\n\nLicense Status\n\nExpired - Enforcement\n\nIssue Date\n\n01/23/2022\n\nExpiration Date\n\n01/31/2024\n\nLicensee Information\n\nLicensee Name\n\nSOCIETY FOR SCHOLARLY PUBLISHING\n\nRecord Name\n\n783476\n\nEntity Status\n\nRevoked\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nCOGENCY GLOBAL Inc.\n\nStreet Address\n\n1025 Connecticut Avenue NW, Suite 712, Washington, DC, 20036, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nstatrep@cogencyglobal.com",
+    "url": "https://boss.dc.gov/licensing/license-details"
+  },
+  "exact_query": [
+    {
+      "searchType": "LicenseNumber",
+      "searchValue": "400220000271",
+      "matchType": "Exact"
+    }
+  ]
+}

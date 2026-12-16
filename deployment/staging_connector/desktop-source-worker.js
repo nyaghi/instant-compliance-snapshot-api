@@ -5,7 +5,7 @@
   const busy=new Set(),pending=new Map();
   const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   function valid(d) {
-    if(d?.state==='DC')return CCDCSource.valid(d);
+    if(d?.state==='DC')return Object.hasOwn(d,'discovery_schema')?CCDCBossDiscovery.valid(d):CCDCSource.valid(d);
     if(!d||d.state!=='WI'||!['detail','empty_search'].includes(d.operation)||!/^\d{9}$/.test(d.ein)
       ||typeof d.name!=='string'||!d.name||d.name.length>300
       ||!/^[a-f0-9]{32}$/.test(d.run_id)||!Number.isFinite(d.issued_at)||Date.now()/1000-d.issued_at< -5||Date.now()/1000-d.issued_at>=600)return false;
@@ -176,7 +176,7 @@
     if(busy.has(key)||(requestKey&&pending.has(requestKey))){respond({ok:false,reason:'source_capture_busy'});return;}
     const controller=new AbortController();busy.add(key);
     if(requestKey)pending.set(requestKey,{controller,url:sender.url});
-    boot.then(()=>m.request.state==='DC'?CCDCSource.capture(m.request,sender,controller.signal):capture(m.request,sender,controller.signal))
+    boot.then(()=>m.request.state==='DC'?(m.request.discovery_schema===1?CCDCBossDiscovery.capture(m.request,sender,controller.signal):CCDCSource.capture(m.request,sender,controller.signal)):capture(m.request,sender,controller.signal))
       .then(respond,()=>respond({ok:false,reason:controller.signal.aborted?'source_cancelled':'source_worker_initialization_failed'}))
       .finally(()=>{busy.delete(key);if(requestKey)pending.delete(requestKey);});return true;
   });

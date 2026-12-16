@@ -3,6 +3,11 @@
   'use strict';
   const origin='https://charityclarity-final-four-29-2.onrender.com';
   if(location.origin!==origin||window!==window.top)return;
+  chrome.runtime.sendMessage({action:'cc-dc-boss-capability'}).then(reply=>{
+    if(reply?.ok!==true||reply.capability!=='dc-boss-discovery-v1')return;
+    const mark=()=>{if(document.documentElement)document.documentElement.dataset.ccDcBossSearch='1';};
+    if(document.documentElement)mark();else document.addEventListener('DOMContentLoaded',mark,{once:true});
+  }).catch(()=>{});
   const pending=new Set();
   window.addEventListener('message',event=>{
     const m=event.data;

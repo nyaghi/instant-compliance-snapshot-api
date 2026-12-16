@@ -10969,6 +10969,12 @@ def final_four_connector_request(payload, origin):
     if not isinstance(device, str) or not 8 <= len(device) <= 200:
         return 400, {"error": "A valid browser session identifier is required."}
     action = payload.get("action")
+    if action in {"dc-boss-start", "dc-boss-search", "dc-boss-finish", "dc-boss-capture"} and identity.get("permanent_staging"):
+        from deployment import dc_boss_discovery
+        try:
+            return 200, dc_boss_discovery.handle(sys.modules[__name__], payload, [email,device])
+        except (ValueError, TypeError, KeyError):
+            return 422, {"error": "DC BOSS evidence was incomplete, changed, or expired. No new filing status was established."}
     if action in {"ok-first-start", "ok-first-finish"} and identity.get("permanent_staging"):
         from deployment import ok_first_pass
         try:

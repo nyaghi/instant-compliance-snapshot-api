@@ -1,4 +1,5 @@
-importScripts("protocol.js", "workflow-observation.js", "recovery.js", "registry-worker.js", "owned-source-pixels.js", "ms-original-document.js", "state-snapshot-worker.js", "dc-boss-source.js", "source-rail.js", "desktop-source-worker.js");
+importScripts("protocol.js", "workflow-observation.js", "recovery.js", "registry-worker.js", "owned-source-pixels.js", "ms-original-document.js", "state-snapshot-worker.js", "dc-boss-discovery.js", "dc-boss-source.js", "source-rail.js", "desktop-source-worker.js", "ok-recovery-worker.js");
+importScripts("ok-first-pass-worker.js");
 const P = CCNYProtocol;
 // Public diagnostic correlation only; never a credential or authorization key.
 const nvHandoffWorkerTag=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);

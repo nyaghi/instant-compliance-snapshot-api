@@ -1,0 +1,107 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync('deployment/staging_connector/dc-boss-discovery.js','utf8');
+const reader=require('../deployment/staging_connector/dc-boss-discovery.js');
+const fixture=JSON.parse(fs.readFileSync('testing/fixtures/dc-boss-discovery-source.json','utf8'));
+const roster=JSON.parse(fs.readFileSync(process.env.CC_DC_BOSS_ROSTER500,'utf8'));
+function request(item,operation='discover'){
+ const now=Date.now()/1000;
+ return {state:'DC',operation,discovery_schema:1,ein:item.ein,name:item.name,run_id:'a'.repeat(32),
+  url:'https://boss.dc.gov/business/business-license-search',issued_at:now-1,expires_at:now+80,
+  ...(operation==='discover'?{terms:[item.name]}:{targets:[{identifier:'400220000271',name:item.name,license_id:'52201114-3552-4e19-83da-d4ba86be7f0c'}]})};
+}
+function browserModel(item,mode='healthy'){
+ const handlers=new Set(),log=[];let closed=false,attached=false,queries=0;
+ const body=structuredClone(fixture.search);body.token='MUST-NOT-BE-EXPORTED';body.data.licensingResults[0].licenseeName=item.name;
+ const emit=(method,params)=>{for(const h of handlers)h({tabId:901},method,params);};
+ const chrome={runtime:{id:'local-extension',onMessage:{addListener(){}}},
+  tabs:{async create(options){assert.equal(options.active,false);log.push('create');return {id:901};},async remove(id){assert.equal(id,901);closed=true;log.push('remove');}},
+  windows:{async remove(){throw Error('No window created in the background-tab model');}},
+  debugger:{onEvent:{addListener:h=>handlers.add(h),removeListener:h=>handlers.delete(h)},
+   async attach(target){assert.equal(target.tabId,901);attached=true;log.push('attach');},
+   async detach(){attached=false;log.push('detach');},
+   async sendCommand(target,method,params={}){
+    assert.equal(target.tabId,901);assert.equal(closed,false);assert.equal(attached,true);log.push(method);
+    if(method==='Network.getResponseBody')return {body:JSON.stringify(body),base64Encoded:false};
+    if(method!=='Runtime.evaluate')return {};
+    const marker=params.expression.lastIndexOf(')(')+2;
+    const a=JSON.parse(params.expression.slice(marker,-2));
+    let value;
+    if(mode==='verification')value={error:'source_verification_required'};
+    else if(a.phase==='type')value={next:'fill'};
+    else if(a.phase==='fill')value={next:'submit'};
+    else if(a.phase==='submit'){
+     queries++;const id='query-'+queries;
+     emit('Network.requestWillBeSent',{requestId:id,request:{url:'https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details',method:'POST',postData:JSON.stringify({searchType:a.operation==='discover'?'BusinessName':'LicenseNumber',searchValue:a.query,matchType:a.operation==='discover'?'Contains':'Exact',token:'MUST-NOT-BE-EXPORTED'})}});
+     emit('Network.responseReceived',{requestId:id,response:{status:mode==='http500'?500:200}});
+     emit('Network.loadingFinished',{requestId:id});value={next:'response'};
+    }else if(['licensing','rows'].includes(a.phase))value=a.operation==='discover'
+      ?{complete:true,count:1,url:'https://boss.dc.gov/business/business-license-search',rendered:[{identifier:mode==='changed-row'?'999999999999':'400220000271',name:item.name}]}
+      :{next:'detail'};
+    else if(a.phase==='detail')value={url:fixture.detail.url,public_text:fixture.detail.public_text.replaceAll('SOCIETY FOR SCHOLARLY PUBLISHING',item.name)};
+    else value={waiting:true};
+    return {result:{value:JSON.stringify(value)}};
+   }}
+ };
+ const rail={async acquire(sender,state,until,id,signal){assert.equal(state,'DC');assert.equal(id,'a'.repeat(32));assert.ok(until<Date.now()+90000);if(signal?.aborted)throw Error('source_cancelled');log.push('acquire');return {};},async release(){log.push('release');}};
+ const sandbox={chrome,CCSourceRail:rail,auroraBackgroundTrial:()=>true,URL,Date,Promise,JSON,Set,Uint8Array,TextDecoder,atob,AbortController,
+  setTimeout:(fn,ms)=>setTimeout(fn,ms===100?0:ms),clearTimeout,module:{exports:{}}};
+ vm.runInNewContext(source,sandbox);
+ return {api:sandbox.module.exports,log,state:()=>({closed,attached,handlers:handlers.size,queries})};
+}
+const sender={tab:{id:700,windowId:4},url:'https://charityclarity-final-four-29-2.onrender.com/'};
+
+test('500 distinct actual organizations: ordinary search and exact detail share one source deadline and clean ownership',async()=>{
+ assert.equal(roster.length,500);assert.equal(new Set(roster.map(x=>x.ein)).size,500);
+ for(const item of roster){
+  for(const operation of ['discover','inspect']){
+   const d=request(item,operation),model=browserModel(item);
+   assert.equal(model.api.valid(d),true);
+   const r=await model.api.capture(d,sender,new AbortController().signal);
+   assert.equal(r.ok,true,JSON.stringify(r));assert.equal(r.request,d);
+   if(operation==='discover'){
+    assert.equal(r.receipts.length,1);assert.equal(r.receipts[0].term,item.name);
+    assert.equal(r.receipts[0].rows[0].licenseeName,item.name);
+    assert.equal(JSON.stringify(r).includes('MUST-NOT-BE-EXPORTED'),false);
+   }else assert.ok(r.details[0].public_text.includes(item.name));
+   assert.equal(model.state().closed,true);assert.equal(model.state().attached,false);assert.equal(model.state().handlers,0);
+   assert.equal(model.state().queries,1);assert.equal(model.log.at(-1),'release');
+  }
+ }
+});
+
+test('verification, HTTP refusal and changed source rows cannot become completed searches',async()=>{
+ for(const mode of ['verification','http500','changed-row']){
+  const model=browserModel(roster[0],mode),r=await model.api.capture(request(roster[0]),sender,new AbortController().signal);
+  assert.equal(r.ok,false);assert.equal(r.receipts.length,0);assert.equal(model.state().closed,true);assert.equal(model.state().handlers,0);
+  assert.ok(['source_verification_required','source_http_500','source_rendered_rows_changed'].includes(r.reason));
+ }
+});
+
+test('cancellation performs no source work and unknown scope fields are refused',async()=>{
+ const controller=new AbortController();controller.abort();const model=browserModel(roster[0]);
+ const r=await model.api.capture(request(roster[0]),sender,controller.signal);assert.equal(r.ok,false);assert.equal(model.log.includes('create'),false);
+ const d=request(roster[0]);
+ for(const changes of [{state:'NC'},{ein:'000000000'},{url:'https://other.test/'},{discovery_schema:true},{run_id:'b'},
+  {issued_at:d.issued_at-100},{expires_at:d.issued_at-1},{terms:[d.name,d.name]},{terms:['']},{token:'account-token'}])
+  assert.equal(reader.valid({...d,...changes}),false,JSON.stringify(changes));
+});
+
+test('only public license fields leave the browser; incomplete source envelopes are rejected',()=>{
+ const body=structuredClone(fixture.search);body.token='secret';body.data.licensingResults[0].privateField='secret';
+ const rows=reader.publicRows(body);assert.equal(JSON.stringify(rows).includes('secret'),false);
+ for(const change of [{succeeded:false},{messages:['Rejected']},{data:{businessResults:[],licensingResults:null}},
+  {data:{businessResults:[],licensingResults:[],nextPage:'hidden'}}])assert.throws(()=>reader.publicRows({...body,...change}));
+});
+
+test('the page enables BOSS only after the installed worker acknowledges the exact capability, including early document startup',async()=>{
+ const bridge=fs.readFileSync('deployment/staging_connector/desktop-source-bridge.js','utf8');
+ for(const [ready,early]of [[true,false],[true,true],[false,false]]){
+  let listener;const document={documentElement:early?null:{dataset:{}},addEventListener:(event,fn)=>{assert.equal(event,'DOMContentLoaded');listener=fn;}};
+  const window={addEventListener(){}};window.top=window;
+  const context={window,document,location:{origin:'https://charityclarity-final-four-29-2.onrender.com'},
+   chrome:{runtime:{sendMessage:async m=>{assert.equal(m.action,'cc-dc-boss-capability');return {ok:ready,capability:ready?'dc-boss-discovery-v1':'legacy'};}}}};
+  vm.runInNewContext(bridge,context);await new Promise(setImmediate);
+  if(early){document.documentElement={dataset:{}};listener();}
+  assert.equal(document.documentElement.dataset.ccDcBossSearch,ready?'1':undefined);
+ }
+});

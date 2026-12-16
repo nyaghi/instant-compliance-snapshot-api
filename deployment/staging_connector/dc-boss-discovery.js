@@ -1,0 +1,212 @@
+/* Ordinary BOSS discovery in an owned tab. No credentials or identity decisions. */
+const CCDCBossDiscovery=(()=>{
+ 'use strict';
+ const SEARCH='https://boss.dc.gov/business/business-license-search';
+ const SEARCHES=[SEARCH,'https://boss.dc.gov/homepage/business-license-search'];
+ const DETAILS=['https://boss.dc.gov/licensing/license-details','https://boss.dc.gov/homepage/license-details'];
+ const API='https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details';
+ const BASE=['discovery_schema','ein','expires_at','issued_at','name','operation','run_id','state','url'];
+ const text=s=>typeof s==='string'&&s.trim().length>0&&s.length<=300;
+ function valid(d){
+  if(!d||d.state!=='DC'||d.discovery_schema!==1||d.url!==SEARCH||!/^\d{9}$/.test(d.ein)||d.ein==='000000000'
+    ||!text(d.name)||!/^[a-f0-9]{32}$/.test(d.run_id)||![d.issued_at,d.expires_at].every(Number.isFinite)
+    ||!(d.issued_at<=Date.now()/1000+5&&Date.now()/1000<d.expires_at&&d.expires_at>d.issued_at&&d.expires_at-d.issued_at<=90.1))return false;
+  if(d.operation==='discover')return Object.keys(d).sort().join(',')===[...BASE,'terms'].sort().join(',')
+    &&Array.isArray(d.terms)&&d.terms.length>0&&d.terms.length<=40&&d.terms.every(text)&&new Set(d.terms).size===d.terms.length;
+  if(d.operation!=='inspect'||Object.keys(d).sort().join(',')!==[...BASE,'targets'].sort().join(',')||!Array.isArray(d.targets)
+    ||!d.targets.length||d.targets.length>20)return false;
+  return d.targets.every(r=>r&&Object.keys(r).sort().join(',')==='identifier,license_id,name'
+    &&/^\d{5,16}$/.test(r.identifier)&&/^[a-fA-F0-9-]{36}$/.test(r.license_id)&&text(r.name))
+    &&new Set(d.targets.map(r=>r.identifier)).size===d.targets.length;
+ }
+ function pageStep({phase,query,operation,target,expectedCount}){
+  const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+  const body=document.body?.innerText||'',url=location.href;
+  if(url==='about:blank')return {waiting:true};
+  if(!['https://boss.dc.gov/business/business-license-search','https://boss.dc.gov/homepage/business-license-search',
+       'https://boss.dc.gov/licensing/license-details','https://boss.dc.gov/homepage/license-details'].includes(url))return {error:'unexpected_source_route'};
+  if(/user validation required|verify you are human|recaptcha timeout|access denied/i.test(body)
+    ||[...document.querySelectorAll('iframe')].some(e=>visible(e)&&/recaptcha.*(?:anchor|bframe)/.test(e.src)))return {error:'source_verification_required'};
+  if(phase==='detail'){
+   if(!['https://boss.dc.gov/licensing/license-details','https://boss.dc.gov/homepage/license-details'].includes(url)
+      ||document.readyState!=='complete'||[...document.querySelectorAll('[role="progressbar"]')].some(visible))return {waiting:true};
+   const publicText=document.querySelector('main')?.innerText||'';
+   if(!publicText.includes('License Information')||!(/Licensee Information|Registered\/Resident Agent Information/.test(publicText)))return {waiting:true};
+   return {url,public_text:publicText};
+  }
+  if(!['https://boss.dc.gov/business/business-license-search','https://boss.dc.gov/homepage/business-license-search'].includes(url))return {waiting:true};
+  const one=(selector,test)=>{const found=[...document.querySelectorAll(selector)].filter(e=>visible(e)&&test(e));return found.length===1?found[0]:null;};
+  const searchType=operation==='discover'?'Business Name':'License Number';
+  const comparison=operation==='discover'?'Contains':'Exact Match';
+  if(phase==='type'){
+   const select=document.getElementById('entityApplicantType');if(!visible(select))return {waiting:true};
+   if(select.innerText.trim()===searchType)return {next:'fill'};
+   select.click();return {next:'option'};
+  }
+  if(phase==='option'){
+   const option=one('[role="option"]',e=>e.innerText.trim()===searchType);
+   if(!option)return {waiting:true};option.click();return {next:'fill'};
+  }
+  if(phase==='fill'){
+   const input=one('input',e=>e.id.startsWith('searchValue_no_autofill_'));
+   const radio=one('input[type="radio"]',e=>e.closest('mat-radio-button')?.innerText.trim()===comparison);
+   if(!input||!radio)return {waiting:true};
+   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,query);
+   input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));
+   if(!radio.checked)radio.click();return {next:'submit'};
+  }
+  if(phase==='submit'){
+   const input=one('input',e=>e.id.startsWith('searchValue_no_autofill_'));
+   const button=one('button',e=>e.getAttribute('aria-label')==='Search records');
+   if(!input||input.value!==query||!button||button.disabled)return {waiting:true};
+   const radio=one('input[type="radio"]',e=>e.checked&&e.closest('mat-radio-button')?.innerText.trim()===comparison);
+   if(!radio)return {error:'source_filter_changed'};
+   button.click();return {next:'response'};
+  }
+  if(phase==='response')return {waiting:true};
+  if(['licensing','rows','open'].includes(phase)){
+   if([...document.querySelectorAll('[role="progressbar"]')].some(visible))return {waiting:true};
+   const tab=one('[role="tab"]',e=>e.innerText.trim().startsWith('Licensing Results'));
+   if(!tab)return {waiting:true};
+   const match=/Licensing Results\s*\((\d+)\)/.exec(tab.innerText);
+   if(!match||+match[1]!==expectedCount)return {waiting:true};
+   if(tab.getAttribute('aria-selected')!=='true'){tab.click();return {next:'rows'};}
+   const panels=[...document.querySelectorAll('[role="tabpanel"]')].filter(e=>visible(e)&&e.querySelector('table'));
+   if(panels.length!==1)return {waiting:true};
+   const table=panels[0].querySelector('table');
+   const rows=[...table.querySelectorAll('tr')].filter(r=>visible(r)&&r.querySelector('td.mat-column-licenseNumber'));
+   if(expectedCount===0){
+    if(rows.length||!/No Records Found/i.test(table.innerText))return {waiting:true};
+    return {complete:true,count:0,url};
+   }
+   if(rows.length!==expectedCount)return {waiting:true};
+   if([...panels[0].querySelectorAll('button,a')].some(e=>visible(e)&&/next page|load more|show more results/i.test((e.getAttribute('aria-label')||'')+' '+e.innerText)))return {error:'source_pagination_unverified'};
+   const rendered=rows.map(r=>({identifier:r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()||'',name:r.querySelector('td.mat-column-licenseeName')?.innerText.trim()||''}));
+   if(operation==='discover')return {complete:true,count:rows.length,rendered,url};
+   const selected=rows.filter(r=>r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()===target.identifier
+      &&r.querySelector('td.mat-column-licenseeName')?.innerText.trim()===target.name);
+   if(selected.length!==1)return {error:'source_selected_license_changed'};
+   const link=selected[0].querySelector('td.mat-column-licenseeName a');
+   if(!visible(link))return {error:'source_selected_link_missing'};
+   link.click();return {next:'detail'};
+  }
+  return {error:'unknown_source_phase'};
+ }
+ function publicRows(body){
+  if(!body||body.succeeded!==true||!Array.isArray(body.messages)||body.messages.length
+     ||!body.data||Object.keys(body.data).sort().join(',')!=='businessResults,licensingResults'
+     ||!Array.isArray(body.data.businessResults)||!Array.isArray(body.data.licensingResults)
+     ||body.data.licensingResults.length>100)throw Error('source_response_incomplete');
+  const rows=body.data.licensingResults.map(r=>{
+   if(!r||typeof r!=='object')throw Error('source_row_missing');
+   const address=r.licenseeAddress;
+   if(!address||typeof address!=='object')throw Error('source_address_missing');
+   return {licenseId:r.licenseId,licenseNumber:r.licenseNumber,licenseeName:r.licenseeName,
+    licenseActivity:r.licenseActivity,licenseMultipleActivties:r.licenseMultipleActivties,
+    effectiveDate:r.effectiveDate,licenseEndDate:r.licenseEndDate,
+    licenseeAddress:Object.fromEntries(['streetAddress1','streetAddress2','city','state','zip5','country','fullAddress'].map(k=>[k,address[k]??null]))};
+  });
+  if(rows.some(r=>!/^[a-fA-F0-9-]{36}$/.test(r.licenseId)||!/^\d{5,16}$/.test(r.licenseNumber)
+     ||typeof r.licenseeName!=='string'||!r.licenseeName.trim()||r.licenseeName.length>300))throw Error('source_row_invalid');
+  return rows;
+ }
+ async function capture(d,sender,signal){
+  const started=Date.now();let tab=null,owned=null,attached=false,closed=false,rail=null,current=null,end=d.expires_at*1000;
+  const receipts=[],details=[];
+  const check=()=>{if(closed||signal?.aborted)throw Error('source_cancelled');if(Date.now()>=end)throw Error('source_lookup_deadline');};
+  const limited=async(p,label,ms=4000,late=null)=>{
+   check();let timer,onAbort;
+   try{return await Promise.race([
+    Promise.resolve(p).then(value=>{if(closed||signal?.aborted||Date.now()>=end){late?.(value);throw Error('source_cancelled');}return value;}),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('source_'+label+'_timeout')),Math.max(1,Math.min(ms,end-Date.now())));
+     onAbort=()=>reject(Error('source_cancelled'));signal?.addEventListener('abort',onAbort,{once:true});})
+   ]);}finally{clearTimeout(timer);if(onAbort)signal?.removeEventListener('abort',onAbort);}
+  };
+  const command=(method,params={})=>{check();return limited(chrome.debugger.sendCommand({tabId:tab.id},method,params),'command');};
+  const observe=async args=>{
+   const response=await command('Runtime.evaluate',{expression:`JSON.stringify((${pageStep.toString()})(${JSON.stringify(args)}))`,returnByValue:true});
+   if(response.exceptionDetails)throw Error('source_dom_exception');
+   return JSON.parse(response.result?.value||'null');
+  };
+  const onEvent=(source,method,params)=>{
+   if(closed||source.tabId!==tab?.id||!current)return;
+   if(method==='Network.requestWillBeSent'&&params.request?.url===API&&params.request?.method==='POST'){
+    try{
+     const q=JSON.parse(params.request.postData||'{}');
+     if(q.searchValue===current.query&&q.searchType===current.searchType&&q.matchType===current.comparison){
+      if(current.requestId&&current.requestId!==params.requestId)current.error='source_duplicate_submission';
+      else current.requestId=params.requestId;
+     }
+    }catch{/* No matching public query; no request headers or tokens are retained. */}
+   }
+   if(params.requestId!==current.requestId)return;
+   if(method==='Network.responseReceived')current.status=params.response?.status;
+   if(method==='Network.loadingFinished')current.finished=true;
+   if(method==='Network.loadingFailed')current.error='source_response_failed';
+  };
+  try{
+   if(!valid(d))throw Error('invalid_source_request');
+   rail=await CCSourceRail.acquire(sender,'DC',end-5000,d.run_id,signal);check();
+   const queueEnded=Date.now();
+   if(auroraBackgroundTrial(sender))tab=await limited(chrome.tabs.create({windowId:sender.tab.windowId,url:SEARCH,active:false}),'create',12000,v=>chrome.tabs.remove(v.id).catch(()=>{}));
+   else {owned=await limited(CCSourceRail.create(rail,{url:SEARCH,...(rail?.options||{type:'popup',focused:false,width:1280,height:1000})}),'create',12000,v=>chrome.windows.remove(v.id).catch(()=>{}));tab=owned?.tabs?.[0];}
+   if(!Number.isInteger(tab?.id))throw Error('owned_source_unavailable');
+   check();await limited(chrome.debugger.attach({tabId:tab.id},'1.3'),'attach',6000,()=>chrome.debugger.detach({tabId:tab.id}).catch(()=>{}));attached=true;
+   await command('Page.enable');
+   chrome.debugger.onEvent.addListener(onEvent);await command('Network.enable');
+   const items=d.operation==='discover'?d.terms:d.targets;
+   for(let i=0;i<items.length;i++){
+    const target=d.operation==='inspect'?items[i]:null,query=target?target.identifier:items[i];
+    current={query,searchType:target?'LicenseNumber':'BusinessName',comparison:target?'Exact':'Contains'};
+    if(i)await command('Page.navigate',{url:SEARCH});
+    const submitted=Date.now()/1000;let phase='type',rows=null,completed=false;
+    while(Date.now()<end){
+     check();if(current.error)throw Error(current.error);
+     if(phase==='response'&&current.finished){
+      if(current.status!==200)throw Error('source_http_'+current.status);
+      const response=await command('Network.getResponseBody',{requestId:current.requestId});
+      const body=JSON.parse(response.base64Encoded?new TextDecoder().decode(Uint8Array.from(atob(response.body),c=>c.charCodeAt(0))):response.body);
+      rows=publicRows(body);phase='licensing';
+      if(target){
+       const matches=rows.filter(r=>r.licenseNumber===target.identifier&&r.licenseeName===target.name&&r.licenseId===target.license_id);
+       if(matches.length!==1)throw Error('source_selected_license_changed');
+      }
+     }
+     let observed;
+     try{observed=await observe({phase,query,operation:d.operation,target,expectedCount:rows?.length});}
+     catch(e){if(!/context.*destroyed|Cannot find.*context/i.test(e.message))throw e;}
+     if(observed?.error)throw Error(observed.error);
+     if(target&&phase==='detail'&&observed?.public_text){
+      details.push({...observed,observed_at:Date.now()/1000});completed=true;break;
+     }
+     if(!target&&observed?.complete){
+      if(observed.count!==rows.length||(rows.length&&JSON.stringify(observed.rendered)!==JSON.stringify(rows.map(r=>({identifier:r.licenseNumber,name:r.licenseeName})))))throw Error('source_rendered_rows_changed');
+      receipts.push({term:query,url:observed.url,search_type:'Business Name',comparison:'Contains',http_status:200,
+       complete:true,count:rows.length,rows,submitted_at:submitted,completed_at:Date.now()/1000});completed=true;break;
+     }
+     if(observed?.next)phase=observed.next;
+     await new Promise(resolve=>setTimeout(resolve,100));
+    }
+    if(!completed)throw Error('source_lookup_deadline');
+   }
+   check();return {ok:true,request:d,...(d.operation==='discover'?{receipts}:{details}),
+    timing:{seconds:(Date.now()-started)/1000,queue_seconds:(queueEnded-started)/1000}};
+  }catch(error){return {ok:false,reason:String(error.message||'source_unavailable').slice(0,100),request:d,
+    completed_searches:receipts.length,completed_details:details.length,receipts,details};}
+  finally{
+   closed=true;chrome.debugger.onEvent.removeListener(onEvent);
+   const cleanup=[];
+   if(attached&&tab)cleanup.push(chrome.debugger.detach({tabId:tab.id}).catch(()=>{}));
+   if(owned)cleanup.push(chrome.windows.remove(owned.id).catch(()=>{}));else if(tab)cleanup.push(chrome.tabs.remove(tab.id).catch(()=>{}));
+   let cleanupTimer;await Promise.race([Promise.allSettled(cleanup),new Promise(resolve=>{cleanupTimer=setTimeout(resolve,500);})]);clearTimeout(cleanupTimer);
+   if(rail)await CCSourceRail.release(rail);
+  }
+ }
+ return {valid,pageStep,publicRows,capture};
+})();
+if(typeof module!=='undefined')module.exports=CCDCBossDiscovery;
+if(typeof chrome!=='undefined')chrome.runtime.onMessage.addListener((message,sender,respond)=>{
+ if(message?.action!=='cc-dc-boss-capability'||sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab)return;
+ try{if(new URL(sender.url).origin!=='https://charityclarity-final-four-29-2.onrender.com')return;}catch{return;}
+ respond({ok:true,capability:'dc-boss-discovery-v1'});
+});
