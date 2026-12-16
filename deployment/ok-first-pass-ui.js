@@ -68,6 +68,9 @@ function oklahomaMessage(command, request, signal, trace) {
           if(Number.isFinite(t.ready))detail.form_ready_at=t.ready;
           if(Number.isFinite(t.clicked))detail.clicked_at=t.clicked;
           if([0,1,2].includes(t.clicks))detail.search_clicks=t.clicks;
+          if(Number.isFinite(t.finalResponseReadUntil)&&Number.isFinite(t.clicked)
+              &&t.finalResponseReadUntil>=t.clicked&&t.finalResponseReadUntil-t.clicked<=60000)
+            detail.final_response_read_until_ms=t.finalResponseReadUntil-t.clicked;
           for(const key of ['attached','notice','cleared','visible','read','last','refused','cancelled','postNavigation','retried','clickEvent','retryClickEvent','reloaded']){
             const ms=t[key]-t.clicked;
             if(Number.isFinite(ms) && ms>=0 && ms<=60000)detail[key+'_ms']=ms;
@@ -107,7 +110,8 @@ function oklahomaMessage(command, request, signal, trace) {
         reject(Error(response?.error || 'No Oklahoma connector response.'));
       }else resolve(selectedResult(response));
     };
-    let timer=setTimeout(expired,35000);
+    const acceptedFinalReader=typeof document!=='undefined'&&document.documentElement?.dataset?.ccOkAcceptedFinal==='1';
+    let timer=setTimeout(expired,command==='start'&&acceptedFinalReader?40000:35000);
     if(signal?.aborted){abort();return;}
     window.addEventListener('message',receive);
     signal?.addEventListener('abort',abort,{once:true});

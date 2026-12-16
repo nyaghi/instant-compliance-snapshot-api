@@ -6,6 +6,11 @@
   document.documentElement.dataset.ccOkVerifiedFiling = '1';
   document.documentElement.dataset.ccOkFirstPass = '1';
   document.documentElement.dataset.ccOkSelectedDetail = '1';
+  chrome.runtime.sendMessage({action:'ok-final-response-capability'}).then(response=>{
+    if(response?.ok!==true||response.capability!=='accepted-final-response-v1')return;
+    const mark=()=>{if(document.documentElement)document.documentElement.dataset.ccOkAcceptedFinal='1';};
+    if(document.documentElement)mark();else document.addEventListener('DOMContentLoaded',mark,{once:true});
+  }).catch(()=>{});
   const firstPassCalls=new Map();
   chrome.runtime.onMessage.addListener((message,sender)=>{
     if(sender.id!==chrome.runtime.id || sender.tab || !['ok-filing-opened','ok-detail-stage'].includes(message?.action))return;

@@ -76,7 +76,22 @@
     } else if(tab.url && tab.url!=='about:blank')throw Error('The Oklahoma tab left the selected search.');
     return null;
   }
-  async function wait(run, phases, deadline, quickRejection=false, verificationDeadline=deadline) {
+  function acceptedFinalReadDeadline(run, deadline) {
+    const t=run.termTiming,now=Date.now();
+    if(run.stopped||run.selected||run.submitted!==true||run.terms.length!==3||run.index!==2
+        ||run.receipts.length!==2||!run.receipts.every((r,i)=>r.term===run.terms[i]
+          &&['rows','empty'].includes(r.phase)&&Array.isArray(r.rows))
+        ||!t||![1,2].includes(t.clicks)||t.lastPhase==='verification'
+        ||!Number.isFinite(run.navigationStarted)||run.navigationStarted>now)return deadline;
+    const dispatched=t.clicks===2?t.retried:t.clicked;
+    if(!Number.isFinite(dispatched)||dispatched<run.navigationStarted||dispatched>now
+        ||dispatched>run.navigationStarted+33000||!Number.isFinite(t.postNavigation)
+        ||t.postNavigation<dispatched||t.postNavigation>now)return deadline;
+    // Finish observing the already accepted final POST. Neither this window
+    // nor the original lookup clock is renewed by another poll or notice.
+    return Math.max(deadline,Math.min(run.navigationStarted+38000,dispatched+5000));
+  }
+  async function wait(run, phases, deadline, quickRejection=false, verificationDeadline=deadline, acceptedFinalResponse=false) {
     let last=null;
     // Navigation can finish after the polling deadline with the actual filing
     // already on screen. Inspect that selected document once before timing out.
@@ -103,6 +118,10 @@
         if(page.phase==='rows'||page.phase==='empty')timing.read ??= Date.now();
         timing.last=Date.now();
         timing.lastPhase=page.phase;
+      }
+      if(acceptedFinalResponse && readingResults){
+        const finalRead=acceptedFinalReadDeadline(run,deadline);
+        if(finalRead>deadline){deadline=finalRead;run.termTiming.finalResponseReadUntil=finalRead;}
       }
       if(quickRejection && readingResults && page?.phase==='name' && page.retryReady && !run.retried)return {...page,phase:'retry-ready'};
       if(page?.phase==='changed-name')throw Error('The Oklahoma name field changed after submission. The original search could not be verified.');
@@ -212,7 +231,7 @@
           if(finalTerm){
             responseDeadline=Math.min(formDeadline,Math.max(deadline,Date.now()+11000));
           }
-          page=await wait(run,['rows','empty'],responseDeadline,true);
+          page=await wait(run,['rows','empty'],responseDeadline,true,responseDeadline,finalTerm);
         }
         const briefRefusal=page.phase==='retry-ready';
         if((briefRefusal || page.phase==='verification' && page.rejected) && !run.retried && submittedHere && Date.now()<responseDeadline) {
@@ -236,10 +255,11 @@
               }
               // The state cleared its notice and accepted the ordinary form again.
               // Allow time to read the grid after the final query was actually dispatched.
-              // Keep the existing 33-second ceiling and send no additional search.
+              // Dispatch keeps the 33-second ceiling. A proved final POST can
+              // finish its bounded read below without sending another search.
               const latestResultRead = deadline + 8000;
               responseDeadline = Math.min(latestResultRead, Math.max(responseDeadline, Date.now() + 5000));
-              page=await wait(run,['rows','empty'],responseDeadline);
+              page=await wait(run,['rows','empty'],responseDeadline,false,responseDeadline,finalTerm);
             }else if(retry?.phase==='name'){
               throw Error('Oklahoma cleared its notice but the original search could not be resubmitted.');
             }else if(retry?.phase==='rows' || retry?.phase==='empty' || retry?.phase==='incomplete'){
@@ -253,6 +273,8 @@
         }
         if(page.phase==='verification' && Date.now()<responseDeadline)
           page=await wait(run,['rows','empty'],responseDeadline);
+        if(finalTerm && Number.isFinite(run.termTiming.finalResponseReadUntil))
+          responseDeadline=Math.max(responseDeadline,run.termTiming.finalResponseReadUntil);
         if(page.phase==='verification')return unavailable('search results');
         if(page.phase==='form-no-result')return {phase:'form-no-result',term,clicks:run.termTiming?.clicks||1};
         if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
@@ -303,6 +325,20 @@
     if(run && run.expires<=Date.now() && !busy.has(run.id))await cleanup(run);
   });
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
+    if(m?.action==='ok-first-navigation'){
+      if(sender.id!==chrome.runtime.id||sender.frameId!==0||sender.url!==search||!sender.tab)return;
+      const run=[...busy.values()].find(r=>r.tabId===sender.tab.id&&!r.stopped&&!r.selected
+        &&r.submitted&&r.terms[r.index]===m.term),t=run?.termTiming,now=Date.now();
+      if(t&&Number.isFinite(m.dispatched)&&Number.isFinite(m.at)&&Number.isFinite(t.ready)
+          &&m.dispatched>=Math.max(t.ready,t.retried||t.clicked||0)&&m.dispatched<=m.at
+          &&m.at<=now&&now-m.at<=5000){t.postNavigation=m.at;reply(true);}
+      return;
+    }
+    if(m?.action==='ok-final-response-capability'){
+      try{if(sender.id===chrome.runtime.id&&sender.frameId===0&&sender.tab&&new URL(sender.url).origin===origin)
+        reply({ok:true,capability:'accepted-final-response-v1'});}catch{/* No source operation is authorized by a capability query. */}
+      return;
+    }
     if(m?.action==='ok-first-observer-ready'){
       if(sender.id===chrome.runtime.id && sender.frameId===0 && sender.url===search)
         reply([...busy.values()].some(run=>run.tabId===sender.tab?.id && run.submitted && !run.selected && !run.stopped));

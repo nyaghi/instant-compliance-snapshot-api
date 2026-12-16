@@ -83,7 +83,14 @@
     const observer=new MutationObserver(sample);
     const timeout=setTimeout(close,35000);
     function onNavigate(event){
-      if(event.formData && event.destination.url===searchUrl)times.postNavigation ??= Date.now();
+      if(event.formData && event.destination.url===searchUrl){
+        times.postNavigation ??= Date.now();
+        // The old document can disappear before the worker's next inspection.
+        // Send only this connector-dispatched native navigation observation.
+        if(firstProbe?.term && Number.isFinite(firstProbe.dispatched))
+          chrome.runtime.sendMessage({action:'ok-first-navigation',term:firstProbe.term,
+            dispatched:firstProbe.dispatched,at:times.postNavigation}).catch(()=>{});
+      }
     }
     window.navigation?.addEventListener('navigate',onNavigate);
     function close(){observer.disconnect();clearTimeout(timeout);window.navigation?.removeEventListener('navigate',onNavigate);}
@@ -104,7 +111,7 @@
     const at=Date.now();
     if(!first){button.click();return {phase:'dispatched',clicked:at};}
     const times=observeFirstSearch(!retry);
-    firstProbe.button=button;firstProbe.term=term;
+    firstProbe.button=button;firstProbe.term=term;firstProbe.dispatched=at;
     if(retry)times.retried=at;
     let click,submission;
     const onClick=e=>{if(e.target===button){click=e;times[retry?'retryClickEvent':'clickEvent']=Date.now();}};
