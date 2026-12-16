@@ -345,6 +345,12 @@ def partial_search(scope, outcome, store):
     result = dict(state="OK", ein=scope["ein"], organization_name=scope["name"], status="Unable to Confirm",
                   success=False, reason_code="OK_SEARCH_INCOMPLETE", status_reason="OK_SEARCH_INCOMPLETE",
                   source_url=SEARCH_URL, comments=comments, source_note=comments)
+    if reason == "verification":
+        # Partial coverage must retain the same source-access classification as
+        # verification before any completed page. It proves no filing status.
+        result.update(status="Site Not Reachable", source_availability={
+            "schema": 1, "kind": "source_error", "signal": "OK_SEARCH_VERIFICATION_PENDING",
+            "terminal": False, "prior_status": "Unable to Confirm"})
     return search_history.attach(record, result, store=store, now=now)
 
 

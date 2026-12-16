@@ -129,9 +129,19 @@ TN_INCOMPLETE_NOTES = {
 def incomplete_search_attempts(result):
     reasons = {'AR': {'AR_REQUIRED_SEARCH_INCOMPLETE'}, 'NC': {'NY_CONNECTOR_NC_RATE_LIMITED'},
                'TN': TN_INCOMPLETE_NOTES, 'OK': {'OK_SEARCH_INCOMPLETE', 'OK_FILING_IDENTITY_REVIEW'}}
+    fact = result.get('source_availability')
+    ok_verification = (result.get('state') == 'OK' and result.get('status') == 'Site Not Reachable'
+                       and result.get('status_reason') == 'OK_SEARCH_INCOMPLETE'
+                       and isinstance(fact, dict) and fact.get('schema') == 1
+                       and fact.get('signal') == 'OK_SEARCH_VERIFICATION_PENDING'
+                       and fact.get('kind') == 'source_error'
+                       and not result.get('matched_registry_identifier')
+                       and not result.get('matched_registry_name')
+                       and not result.get('confirmation_required') and not result.get('identity_review'))
     return (result.get('status_reason') in reasons.get(result.get('state'), ())
             and result.get('success') is False
-            and result.get('status') in {'Unable to Verify', 'Unable to Confirm', 'Needs Review'})
+            and (result.get('status') in {'Unable to Verify', 'Unable to Confirm', 'Needs Review'}
+                 or ok_verification))
 
 
 def needs_search_history(result):

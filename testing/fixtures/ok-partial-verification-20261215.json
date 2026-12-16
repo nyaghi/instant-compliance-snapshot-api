@@ -1,0 +1,70 @@
+{
+  "provenance": "Reconstructed partial outcome from original signed plan, recorded completed/verification phases, and original Search Attempts PDF showing15 completed first-page rows. No record identities inferred.",
+  "original_workbook_sha256": "131f9ea335a384f64c7ad4964235354195c02a0bcb52b15ca0d37842d898587f",
+  "name": "Children and Nature Network",
+  "ein": "141959018",
+  "terms": [
+    "Children and Nature Network",
+    "CHILDREN & NATURE NETWORK",
+    "CNATURENET"
+  ],
+  "outcome": {
+    "phase": "partial",
+    "pages": [
+      {
+        "term": "Children and Nature Network",
+        "phase": "rows",
+        "count": 15
+      }
+    ],
+    "term": "CHILDREN & NATURE NETWORK",
+    "submitted": true,
+    "reason": "verification"
+  },
+  "observations": [
+    {
+      "at": 1797381106362,
+      "state": "OK",
+      "stage": "Oklahoma first search observed",
+      "elapsed_ms": 33166,
+      "term_number": 1,
+      "term": "Children and Nature Network",
+      "term_opened_at": 1797381073341,
+      "form_ready_at": 1797381075048,
+      "clicked_at": 1797381075053,
+      "search_clicks": 2,
+      "attached_ms": 0,
+      "notice_ms": 8,
+      "cleared_ms": 6592,
+      "visible_ms": 9371,
+      "read_ms": 9495,
+      "last_ms": 9495,
+      "refused_ms": 8,
+      "cancelled_ms": 0,
+      "retried_ms": 6805,
+      "clickEvent_ms": 2,
+      "retryClickEvent_ms": 6805,
+      "last_phase": "rows"
+    },
+    {
+      "at": 1797381106362,
+      "state": "OK",
+      "stage": "Oklahoma later search observed",
+      "elapsed_ms": 33166,
+      "term_number": 2,
+      "term": "CHILDREN & NATURE NETWORK",
+      "term_opened_at": 1797381084548,
+      "form_ready_at": 1797381084983,
+      "clicked_at": 1797381084989,
+      "search_clicks": 1,
+      "attached_ms": 0,
+      "notice_ms": 3,
+      "last_ms": 21338,
+      "refused_ms": 3,
+      "cancelled_ms": 0,
+      "clickEvent_ms": 0,
+      "last_phase": "verification"
+    }
+  ],
+  "original_search_attempt_pdf_sha256": "60a2c6f7a1f3c49cc00bb29f6368c7a1c989eef377c81854bfc733944e354195"
+}

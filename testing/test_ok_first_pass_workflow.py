@@ -68,7 +68,7 @@ class LocalWorkflow(unittest.TestCase):
                 externalLookup:()=>{throw Error('Unexpected fallback.')}})""",t.name)
             # Staging retains the attempted term in the existing partial-coverage result.
             self.assertEqual(blocked[0]["reason_code"],"OK_SEARCH_INCOMPLETE", blocked[0].get("comments"))
-            self.assertEqual(blocked[0]["status"],"Unable to Confirm")
+            self.assertEqual(blocked[0]["status"],"Site Not Reachable")
             self.assertFalse(blocked[0]["success"])
             self.assertNotIn("ok_first_pass",blocked[0])
             self.assertFalse(blocked[0].get("evidence_url"))

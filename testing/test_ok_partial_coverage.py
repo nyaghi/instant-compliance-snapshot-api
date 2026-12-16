@@ -51,7 +51,7 @@ class PartialCoverage(unittest.TestCase):
                     out = dict(phase="partial", pages=pages, term=terms[n], submitted=submitted, reason=reason)
                     result = ok_first_pass.finish(None, scope, out, store=store)
                     self.assertFalse(result["success"])
-                    self.assertEqual(result["status"], "Unable to Confirm")
+                    self.assertEqual(result["status"], "Site Not Reachable" if reason == "verification" else "Unable to Confirm")
                     ident = result["search_history_url"].split("/")[2]
                     _, doc, _ = search_history.loaded(ident, store)
                     self.assertTrue(doc["incomplete_search"])
