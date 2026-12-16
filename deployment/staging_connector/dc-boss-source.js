@@ -195,7 +195,7 @@ const CCDCSource=(()=>{
    // Queue time is separate from the 30-second active capture allowance. The
    // rail keeps its three-second reserve; retain five more for useful source
    // work without extending the signed request or taking an extra window.
-   try {rail=await CCSourceRail.acquire(sender,'DC',d.deadline_schema===1?d.expires_at*1000-30000:Math.min(start+60000,d.expires_at*1000)-5000,d.run_id,signal);check();}
+   try {rail=await CCSourceRail.acquire(sender,'DC',d.deadline_schema===1?d.expires_at*1000-5000:Math.min(start+60000,d.expires_at*1000)-5000,d.run_id,signal);check();}
    finally {steps.push({phase:'queue',seconds:(Date.now()-queued)/1000});}
    end=Math.min(d.deadline_schema===1?d.expires_at*1000:start+60000,Date.now()+activeBudgetMs,d.expires_at*1000);if(rail)rail.job.activeExpiresAt=end;
    if(auroraBackgroundTrial(sender)){

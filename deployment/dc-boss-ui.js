@@ -58,7 +58,7 @@ async function dcBossLookup({apiBase,credentials,name,ein,aliases=[],signal,trac
         if(request.expires_at*1000-Date.now()<8000)break;
         const capture=await dcBossMessage(request,signal);
         if(capture.ok)captures.push(capture);
-        trace?.('DC BOSS original evidence observed',{state:'DC',identifier:request.identifier,captured:capture.ok===true,reason:capture.reason||''});
+        trace?.('DC BOSS original evidence observed',{state:'DC',identifier:request.identifier,captured:capture.ok===true,reason:capture.reason||'',queue_seconds:capture.timing?.queue_seconds,active_seconds:capture.timing?.active_seconds,remaining_at_start_seconds:Number.isFinite(capture.navigation_started_at)?request.expires_at-capture.navigation_started_at:undefined});
       }
       if(captures.length){
         const saved=await api('dc-boss-capture',{token:response.token,completions:captures});
