@@ -111,6 +111,24 @@
       return;
     }
     if (!source) {
+      // Incomplete NC search cards have official profile links but may have no
+      // captured PDF. Promote only the signed, user-confirmed selected record.
+      const selected = accepted?.length === 1 ? accepted[0] : null;
+      if (result.state === 'NC' && result.success === true && !unresolved
+          && result.reason_code === 'USER_IDENTITY_REVIEW' && result.identity_anchor === 'user_reviewed'
+          && result.nc_incomplete_source?.schema === 1 && result.nc_incomplete_source.search_complete === false
+          && result.identity_review.exclusive === true && result.identity_review.search_complete === false
+          && typeof selected?.identifier === 'string'
+          && selected?.identifier === result.matched_registry_identifier
+          && selected.name === result.matched_registry_name && selected.source_url === result.source_url
+          && /^https:\/\/www\.sosnc\.gov\/online_services\/search\/charities_profile\/\d+$/.test(selected.source_url || '')
+          && (!selected.identifier.startsWith('NCAPP-')
+            || selected.source_url.endsWith('/' + selected.identifier.slice(6)))) {
+        const link = add(parent, 'a', 'Open confirmed North Carolina record', 'mt-2 block text-xs underline whitespace-normal');
+        link.href = selected.source_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        add(parent, 'p', 'Snapshot PDF unavailable for this check.', 'mt-2 text-xs text-slate-500 whitespace-normal');
+        return;
+      }
       const candidateSnapshots = result.identity_review?.candidates?.length
         && result.identity_review.candidates.every(candidate => /^\/state-snapshots\/[a-f0-9]{64}\.pdf$/.test(candidate.evidence_url || ''));
       if (candidateSnapshots) add(parent,'p','View the state snapshots in the candidate records below.','mt-2 text-xs text-slate-500 whitespace-normal');
