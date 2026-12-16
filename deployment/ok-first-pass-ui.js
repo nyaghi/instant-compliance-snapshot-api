@@ -1,6 +1,7 @@
 function oklahomaMessage(command, request, signal, trace) {
   const callId = crypto.randomUUID();
   const started=performance.now();
+  const boundedSourceWait=command==='start'&&typeof document!=='undefined'&&document.documentElement?.dataset?.ccOkSourceWait==='1';
   let filingOpened=false;
   let filing=request.filing || '',stage=filing?'navigation':'';
   let selected;
@@ -27,7 +28,7 @@ function oklahomaMessage(command, request, signal, trace) {
     const allowDetail = () => {
       const elapsed=performance.now()-started;
       clearTimeout(timer);
-      timer=setTimeout(expired,Math.max(0,Math.min(60000-elapsed,Math.max(35000-elapsed,30000))));
+      timer=setTimeout(expired,Math.max(0,Math.min((boundedSourceWait?90000:60000)-elapsed,Math.max(35000-elapsed,30000))));
     };
     const receive = event => {
       if(event.source!==window || event.origin!==location.origin || event.data?.callId!==callId)return;
@@ -68,6 +69,9 @@ function oklahomaMessage(command, request, signal, trace) {
           if(Number.isFinite(t.ready))detail.form_ready_at=t.ready;
           if(Number.isFinite(t.clicked))detail.clicked_at=t.clicked;
           if([0,1,2].includes(t.clicks))detail.search_clicks=t.clicks;
+          if(Number.isFinite(t.sourcePauseReadUntil)&&Number.isFinite(t.clicked)
+              &&t.sourcePauseReadUntil>=t.clicked&&t.sourcePauseReadUntil-t.clicked<=60000)
+            detail.source_pause_read_until_ms=t.sourcePauseReadUntil-t.clicked;
           if(Number.isFinite(t.finalResponseReadUntil)&&Number.isFinite(t.clicked)
               &&t.finalResponseReadUntil>=t.clicked&&t.finalResponseReadUntil-t.clicked<=60000)
             detail.final_response_read_until_ms=t.finalResponseReadUntil-t.clicked;
@@ -111,11 +115,12 @@ function oklahomaMessage(command, request, signal, trace) {
       }else resolve(selectedResult(response));
     };
     const acceptedFinalReader=typeof document!=='undefined'&&document.documentElement?.dataset?.ccOkAcceptedFinal==='1';
-    let timer=setTimeout(expired,command==='start'&&acceptedFinalReader?40000:35000);
+    let timer=setTimeout(expired,boundedSourceWait?65000:command==='start'&&acceptedFinalReader?40000:35000);
     if(signal?.aborted){abort();return;}
     window.addEventListener('message',receive);
     signal?.addEventListener('abort',abort,{once:true});
-    window.postMessage({...request,channel:'cc-ok-first-request',callId,command},location.origin);
+    window.postMessage({...request,channel:'cc-ok-first-request',callId,command,
+      ...(boundedSourceWait?{sourceWait:'bounded-source-wait-v1'}:{})},location.origin);
   });
 }
 

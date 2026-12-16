@@ -18,8 +18,8 @@ const profiles={tread:{ready:[2117,16960,27252],retry:[13757,23234,31434],read:[
   viola:{ready:[2484,16298,28150],retry:[12338,22945,32844],read:[15294,26588,35463]},
   healthy:{ready:[100,1100,2100],retry:[400,1400,2400],read:[900,1900,2900]}};
 
-async function run(source,org,profileName='viola',mode='negative'){
-  const p=profiles[profileName],base=1797440000000;
+async function run(source,org,profileName='viola',mode='negative',options={}){
+  const p=options.profile||profiles[profileName],base=1797440000000;
   let clock=base,index=0,url=search,submits=0,retries=0,closed=0,captures=0,selected=false,cancelled=false;
   let click=0,retryClick=0,post=0;
   const terms=[org.name,org.name+' Foundation',org.name+' Fund'];
@@ -38,8 +38,9 @@ async function run(source,org,profileName='viola',mode='negative'){
         if(tab===42){calls.push(message.action);return;}
         assert.equal(tab,9);
         if(selected){
-          if(mode==='detail-delay'&&clock-base<39000)return {};
-          return {result:{identifier:filing,name:mode==='wrong-detail'?org.name+' Rival':org.name,rows:[]}};
+          if((mode==='detail-delay'&&clock-base<39000)||(mode==='source-detail-delay'&&clock-base<58000))return {};
+          if(mode==='source-detail-verification'&&clock-base<68800)return {verification:true};
+          return {result:{identifier:filing,name:['wrong-detail','source-wrong-detail'].includes(mode)?org.name+' Rival':org.name,rows:[]}};
         }
         const relative=clock-base,i=Math.min(index,2);
         if(message.command==='submit'){
@@ -71,12 +72,17 @@ async function run(source,org,profileName='viola',mode='negative'){
         if(index===2&&mode==='changed-name')return {phase:'changed-name'};
         if(index===2&&mode==='changed-url'){url='https://example.org/repurposed';return {phase:'waiting'};}
         const firstDom={cancelled:click,refused:click+1,...(post?{postNavigation:post}:{}),...(retryClick?{retried:retryClick}:{} )};
+        if(index===1&&mode==='source-no-refusal')delete firstDom.refused;
+        if(index===1&&mode==='source-no-cancel')delete firstDom.cancelled;
+        if(index===1&&mode==='source-accepted')return {phase:'verification',rejected:false,firstDom:{postNavigation:click}};
+        if(index===1&&mode==='source-persistent')return {phase:'verification',rejected:true,firstDom};
+        if(index===1&&mode==='source-cancel'&&relative>=34000&&!cancelled){cancelled=true;await invoke({action:'ok-first-pass',command:'cancel',id});}
         if(!retryClick)return relative>=p.retry[i]?{phase:'name',retryReady:true,firstDom}:
           {phase:'verification',rejected:true,firstDom};
         if((mode==='verification'&&index===2)||(mode==='first-incomplete'&&index===0))return {phase:'verification',firstDom};
-        const readAt=mode==='too-late'&&index===2?45000:p.read[i];
+        const readAt=mode==='too-late'&&index===2?45000:mode==='source-too-late'&&index===2?70000:p.read[i];
         if(relative<readAt)return {phase:'name',firstDom};
-        const positive=['positive','wrong-detail','detail-delay','competing'].includes(mode)&&index===2;
+        const positive=['positive','wrong-detail','detail-delay','competing','source-positive','source-detail-delay','source-detail-verification','source-wrong-detail'].includes(mode)&&index===2;
         const rows=positive?[{id:filing,name:org.name,legalNameStatus:'legal in use'},
           ...(mode==='competing'?[{id:filing+'1',name:org.name,legalNameStatus:'legal in use'}]:[])]:[];
         return {phase:rows.length?'rows':'empty',rows,firstDom};
@@ -87,10 +93,12 @@ async function run(source,org,profileName='viola',mode='negative'){
       clock+=Math.max(1,Math.min(ms,...next));queueMicrotask(fn);
     },
     captureOklahomaDetail:async(_,record)=>{captures++;assert.equal(record.identifier,filing);return {result:{...record,image:'original-fixture'}};}});
-  const result=await invoke({action:'ok-first-pass',command:'start',id,name:org.name,terms});
+  const result=await invoke({action:'ok-first-pass',command:'start',id,name:org.name,terms,
+    ...(options.sourceWait?{sourceWait:'bounded-source-wait-v1'}:{})});
   return {result,elapsed:clock-base,submits,retries,closed,captures,calls};
 }
 
+if(require.main===module){
 const proof=[];
 test('500 distinct organizations: paired original/candidate timing replay completes the in-flight final response',async()=>{
   assert.equal(new Set(roster.map(x=>x.ein.replace(/\D/g,''))).size,roster.length);
@@ -186,7 +194,7 @@ test('bridge marker requires the exact acknowledgement, and expiration cancels t
     const document={documentElement:{dataset:{}}},frame={};let sent=0;
     vm.runInNewContext(bridge,{document,location:{origin},self:frame,top:frame,
       window:{addEventListener:()=>{}},chrome:{runtime:{id:'extension',onMessage:{addListener:()=>{}},
-        sendMessage:async m=>{assert.equal(m.action,'ok-final-response-capability');sent++;return response;}}}});
+        sendMessage:async m=>{if(m.action!=='ok-final-response-capability')return;sent++;return response;}}}});
     await new Promise(resolve=>setImmediate(resolve));
     assert.equal(sent,1);assert.equal(document.documentElement.dataset.ccOkAcceptedFinal,
       response?.ok===true&&response.capability==='accepted-final-response-v1'?'1':undefined);
@@ -213,3 +221,5 @@ test('current repair scope preserves server matching, query policy, certificate 
     assert.equal(fs.readFileSync(path.join(root,name),'utf8').replace(/\r\n/g,'\n'),old,name);
   }
 });
+}
+module.exports={run,roster,candidate};

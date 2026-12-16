@@ -6,6 +6,11 @@
   document.documentElement.dataset.ccOkVerifiedFiling = '1';
   document.documentElement.dataset.ccOkFirstPass = '1';
   document.documentElement.dataset.ccOkSelectedDetail = '1';
+  let boundedSourceWait=false;
+  chrome.runtime.sendMessage({action:'ok-source-wait-capability'}).then(response=>{
+    if(response?.ok!==true||response.capability!=='bounded-source-wait-v1')return;
+    boundedSourceWait=true;document.documentElement.dataset.ccOkSourceWait='1';
+  }).catch(()=>{});
   chrome.runtime.sendMessage({action:'ok-final-response-capability'}).then(response=>{
     if(response?.ok!==true||response.capability!=='accepted-final-response-v1')return;
     const mark=()=>{if(document.documentElement)document.documentElement.dataset.ccOkAcceptedFinal='1';};
@@ -24,7 +29,8 @@
     const track=['start','selected-detail'].includes(m.command) && !firstPassCalls.has(m.id);
     if(track)firstPassCalls.set(m.id,m.callId);
     let response;
-    try {response=await chrome.runtime.sendMessage({action:'ok-first-pass',command:m.command,id:m.id,name:m.name,terms:m.terms,filing:m.filing,sourceRun:m.sourceRun,ein:m.ein,sourceKeys:m.sourceKeys});}
+    try {response=await chrome.runtime.sendMessage({action:'ok-first-pass',command:m.command,id:m.id,name:m.name,terms:m.terms,filing:m.filing,sourceRun:m.sourceRun,ein:m.ein,sourceKeys:m.sourceKeys,
+      ...(m.command==='start'&&boundedSourceWait&&m.sourceWait==='bounded-source-wait-v1'?{sourceWait:'bounded-source-wait-v1'}:{})});}
     catch {response={error:'The Oklahoma connector disconnected.'};}
     finally {if(track)firstPassCalls.delete(m.id);}
     window.postMessage({channel:'cc-ok-first-response',callId:m.callId,response},origin);

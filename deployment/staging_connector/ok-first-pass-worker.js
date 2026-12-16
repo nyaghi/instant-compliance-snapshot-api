@@ -91,6 +91,20 @@
     // nor the original lookup clock is renewed by another poll or notice.
     return Math.max(deadline,Math.min(run.navigationStarted+38000,dispatched+5000));
   }
+  function sourcePauseDeadline(run,page,deadline){
+    const t=run.termTiming;
+    if(!run.sourceWaitUntil&&run.allowSourceWait&&!run.stopped&&!run.selected&&run.submitted
+        &&run.index>0&&run.receipts.length===run.index
+        &&run.receipts.every((r,i)=>r.term===run.terms[i]&&['rows','empty'].includes(r.phase)&&Array.isArray(r.rows))
+        &&page?.phase==='verification'&&page.rejected&&t?.clicks===1
+        &&Number.isFinite(t.cancelled)&&Number.isFinite(t.refused)
+        &&t.cancelled>=t.clicked&&t.refused>=t.clicked&&!Number.isFinite(t.postNavigation)){
+      // One fixed original lookup clock; polling and later notices never renew it.
+      run.sourceWaitUntil=run.navigationStarted+60000;
+      t.sourcePauseReadUntil=run.sourceWaitUntil;
+    }
+    return Math.max(deadline,run.sourceWaitUntil||0);
+  }
   async function wait(run, phases, deadline, quickRejection=false, verificationDeadline=deadline, acceptedFinalResponse=false) {
     let last=null;
     // Navigation can finish after the polling deadline with the actual filing
@@ -123,6 +137,7 @@
         const finalRead=acceptedFinalReadDeadline(run,deadline);
         if(finalRead>deadline){deadline=finalRead;run.termTiming.finalResponseReadUntil=finalRead;}
       }
+      if(readingResults)deadline=sourcePauseDeadline(run,page,deadline);
       if(quickRejection && readingResults && page?.phase==='name' && page.retryReady && !run.retried)return {...page,phase:'retry-ready'};
       if(page?.phase==='changed-name')throw Error('The Oklahoma name field changed after submission. The original search could not be verified.');
       if(page?.phase==='verification') {
@@ -202,7 +217,7 @@
       // Share the existing final result window with dispatch after two complete pages.
       // Anchor both to the lookup clock, including time already spent on earlier terms.
       const hasCompletedPage = run.receipts.length > 0;
-      const formDeadline = hasCompletedPage ? deadline + 8000 : deadline;
+      const formDeadline = run.sourceWaitUntil || (hasCompletedPage ? deadline + 8000 : deadline);
       let responseDeadline=formDeadline;
       if(!run.selected){
         if (finalTerm && Date.now() >= formDeadline)
@@ -228,7 +243,7 @@
               throw Error('Oklahoma did not finish loading the name form within the lookup deadline.');
           }
           submittedHere=true;run.submitted=true;run.rejected=false;
-          if(finalTerm){
+          if(finalTerm && !run.sourceWaitUntil){
             responseDeadline=Math.min(formDeadline,Math.max(deadline,Date.now()+11000));
           }
           page=await wait(run,['rows','empty'],responseDeadline,true,responseDeadline,finalTerm);
@@ -241,8 +256,9 @@
           // Share the already supported 33-second search ceiling across terms.
           // Only observe during verification. The retry below needs a confirmed
           // refusal and the ordinary form, so an accepted search is never repeated.
-          responseDeadline=Math.max(responseDeadline,deadline+8000);
+          responseDeadline=Math.max(responseDeadline,run.sourceWaitUntil||deadline+8000);
           page=briefRefusal?{phase:'name'}:await wait(run,['name','rows','empty'],responseDeadline);
+          responseDeadline=Math.max(responseDeadline,run.sourceWaitUntil||0);
           if(page.phase==='name'){
             if(Date.now()>=responseDeadline)throw Error('The Oklahoma name form returned after the lookup deadline.');
             const retry=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'retry-rejected',term,firstSearch:true,requireRefusal:true},{frameId:0});
@@ -257,7 +273,7 @@
               // Allow time to read the grid after the final query was actually dispatched.
               // Dispatch keeps the 33-second ceiling. A proved final POST can
               // finish its bounded read below without sending another search.
-              const latestResultRead = deadline + 8000;
+              const latestResultRead = run.sourceWaitUntil || deadline + 8000;
               responseDeadline = Math.min(latestResultRead, Math.max(responseDeadline, Date.now() + 5000));
               page=await wait(run,['rows','empty'],responseDeadline,false,responseDeadline,finalTerm);
             }else if(retry?.phase==='name'){
@@ -300,10 +316,13 @@
         chrome.tabs.sendMessage(run.owner,{action:'ok-detail-stage',id:run.id,filing:run.selected,stage},{frameId:0}).catch(()=>{});
       }
       reportStage('reading');
-      const detailDeadline=Math.min(responseDeadline+3000,Math.max(responseDeadline,openedAt+12000));
+      const legacyResponse=run.sourceWaitUntil?Math.min(responseDeadline,deadline+8000):responseDeadline;
+      const legacyDetail=Math.min(legacyResponse+3000,Math.max(legacyResponse,openedAt+12000));
+      const detailDeadline=run.sourceWaitUntil?Math.min(run.navigationStarted+90000,Math.max(legacyDetail,openedAt+12000)):legacyDetail;
       // The official detail can release its filing history without any user action.
       // Start the allowance once per selected filing, never once per observation.
-      const verificationDeadline=Math.min(deadline+27000,openedAt+22000);
+      const legacyVerification=Math.min(deadline+27000,openedAt+22000);
+      const verificationDeadline=run.sourceWaitUntil?Math.min(run.navigationStarted+90000,Math.max(legacyVerification,openedAt+22000)):legacyVerification;
       const page=await wait(run,['detail'],detailDeadline,false,verificationDeadline);
       if(page.phase==='verification')return unavailable('filing detail');
       if(page.phase==='detail-timeout')return {phase:'connector-deadline',stage:'reading',filing:run.selected};
@@ -325,6 +344,11 @@
     if(run && run.expires<=Date.now() && !busy.has(run.id))await cleanup(run);
   });
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
+    if(m?.action==='ok-source-wait-capability'){
+      try{if(sender.id===chrome.runtime.id&&sender.frameId===0&&sender.tab&&new URL(sender.url).origin===origin)
+        reply({ok:true,capability:'bounded-source-wait-v1'});}catch{/* Capability metadata only. */}
+      return;
+    }
     if(m?.action==='ok-first-navigation'){
       if(sender.id!==chrome.runtime.id||sender.frameId!==0||sender.url!==search||!sender.tab)return;
       const run=[...busy.values()].find(r=>r.tabId===sender.tab.id&&!r.stopped&&!r.selected
@@ -369,7 +393,8 @@
         run.tabId=tab.id;
       }else if(m.command==='start' && !run && typeof m.name==='string' && m.name.trim() && m.name.length<=300 &&
         Array.isArray(m.terms) && m.terms.length && m.terms.length<=40 && m.terms.every(s=>typeof s==='string' && s.trim() && s.length<=300)){
-        run={id:m.id,owner:sender.tab.id,name:m.name,terms:m.terms,selected:'',index:0,receipts:[],expires:Date.now()+600000};
+        run={id:m.id,owner:sender.tab.id,name:m.name,terms:m.terms,selected:'',index:0,receipts:[],expires:Date.now()+600000,
+          allowSourceWait:m.sourceWait==='bounded-source-wait-v1'&&m.terms.length===3};
         run.navigationStarted = Date.now();
         const tab=await chrome.tabs.create({url:search,windowId:sender.tab.windowId,active:false});
         run.tabId=tab.id;
