@@ -16,6 +16,7 @@ function fixture(state,org){
     wfAwait:(_j,_s,fn)=>fn(),wfEvent(){},wfReturn:(_j,_s,x)=>x,
     chrome:{tabs:{get:async()=>({url}),sendMessage:async(_,m)=>m.action==='registry-snapshot-view'?{ok:true,snapshot_metadata:meta}:meta},
       debugger:{attach:async()=>{},detach:async()=>{detaches++},sendCommand:async(_,c)=>{if(c==='Page.getLayoutMetrics')return layout;
+        if(c==='Runtime.evaluate')return {result:{value:true}};
         if(c==='Page.captureScreenshot'){fresh++;return {data:'AQ=='};}return {};}}},
     CCOwnedSourcePixels:{capture:async()=>{first++;return {data:'AA=='}},nvDetailVeiled:async data=>data==='AA=='}};
   vm.createContext(ctx);vm.runInContext(source,ctx);

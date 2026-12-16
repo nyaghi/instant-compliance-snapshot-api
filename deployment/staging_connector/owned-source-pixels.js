@@ -108,9 +108,9 @@ const CCOwnedSourcePixels=(()=>{
       if(Math.max(r,g,b)<130 && ++dark>pixels*.00015)return false;
       const x=i%width,y=Math.floor(i/width);
       if(x>width*.43&&x<width*.57&&y>height*.39&&y<height*.61
-          &&b>120&&b-r>75&&b-g>45)blueCenter++;
+          &&b>120&&b-r>65&&b-g>45)blueCenter++;
     }
-    return blueCenter>=Math.max(8,pixels*.00005);
+    return blueCenter>=2;
   }
   function nvFirstPanelEmpty(rgba,width,height) {
     if(width<320||height<220)return false;

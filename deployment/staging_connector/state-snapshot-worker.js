@@ -201,7 +201,7 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
 
   const allowed=state==='NY' ? P.NY : registryOrigin(state);
 
-  let attached=false, cancelled=false, timeoutId,expireCapture,restoreModal=false,desktopViewport=false,ilPaintActive=false,msOriginalScroll=null,timeoutDetach=null;
+  let attached=false, cancelled=false, timeoutId,expireCapture,restoreModal=false,desktopViewport=false,ilPaintActive=false,nvPaintActive=false,msOriginalScroll=null,timeoutDetach=null;
   const gaOptionalSearch=state==='GA'&&!gaRequiredDetail&&Object.hasOwn(query,'orgName');
   const tnOptionalSearch=state==='TN'&&query.operation==='search';
   // Cancel only the unfinished grid-image command, and only after Chrome
@@ -331,6 +331,20 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
 
       if(cancelled || !alive())return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:210:31:return",(null));
 
+      // Keep this bound NV renderer awake through metadata, pixels and cleanup.
+      // A per-frame focus pulse ends before a late loading overlay can clear.
+      // Preserve an already focused document; never activate a tab or window.
+      if(boundNvDetail) {
+        const focus=await sampled('NV-paint-state',()=>chrome.debugger.sendCommand({tabId},'Runtime.evaluate',
+          {expression:'document.hasFocus()',returnByValue:true}));
+        if(typeof focus?.result?.value!=='boolean'||cancelled||!alive())return null;
+        if(!focus.result.value) {
+          nvPaintActive=true;
+          await sampled('NV-detail-paint',()=>chrome.debugger.sendCommand({tabId},'Emulation.setFocusEmulationEnabled',{enabled:true}));
+          if(cancelled||!alive())return null;
+        }
+      }
+
       // The selected Illinois record is already identity-bound above. Let its
       // original opening animation paint while our owned source is backgrounded.
       // No user-window activation, DOM/CSS rewriting, or verification interaction.
@@ -345,7 +359,23 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
 
       if(state==='NV'){observed.width=layout.cssLayoutViewport?.clientWidth||0;observed.height=layout.cssLayoutViewport?.clientHeight||0;}
 
-      if(boundNvDetail&&(layout.cssLayoutViewport?.clientWidth<1024||layout.cssLayoutViewport?.clientHeight<1000)) {
+      // Keep an already complete desktop record at its native size. Resizing
+      // ORION can repaint the loading overlay over the selected detail.
+      const nvFitsNative = (source, viewport) => {
+        const shape=source?.source_view_shape;
+        if(!viewport || viewport.clientWidth<1024 || source.source_fields_visible!==true
+            || source.source_loading_visible!==false || source.capture_views?.length!==1
+            || source.capture_views[0]!=='nv-0' || !Array.isArray(shape) || shape.length<8
+            || (shape.length-4)%4!==0 || !shape.every(Number.isFinite)
+            || shape[2]!==viewport.clientWidth || shape[3]!==viewport.clientHeight
+            || shape[0]<0 || shape[1]>shape[3] || shape[1]<=shape[0])return false;
+        for(let i=4;i<shape.length;i+=4){
+          const [top,bottom,left,right]=shape.slice(i,i+4);
+          if(top<shape[0] || bottom>shape[1] || bottom<=top || left<0 || right>shape[2] || right<=left)return false;
+        }
+        return true;
+      };
+      if(boundNvDetail&&!nvFitsNative(meta,layout.cssLayoutViewport)&&(layout.cssLayoutViewport?.clientWidth<1024||layout.cssLayoutViewport?.clientHeight<1000)) {
         // Render the state's own desktop layout in this owned capture target.
         // Preserve its content, selected-record binding, and existing time budget.
         const priorBinding=meta.source_binding,priorDocument=meta.document_id;
@@ -788,7 +818,16 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
           if(retriedNvPixels||cancelled||!alive()||started+captureBudgetMs-Date.now()<1200)return null;
           retriedNvPixels=true;
           await new Promise(resolve=>setTimeout(resolve,120));
-          const fresh=await sampled('NV-fresh-metadata',()=>chrome.tabs.sendMessage(tabId,{action:'registry-snapshot-metadata',query},{frameId:0}));
+          let fresh=await sampled('NV-fresh-metadata',()=>chrome.tabs.sendMessage(tabId,{action:'registry-snapshot-metadata',query},{frameId:0}));
+          // A late overlay can reappear after a clear frame. Observe the same
+          // record in place, leaving time for the image inside this capture.
+          const loaderEnd=Math.min(Date.now()+1800,started+captureBudgetMs-1200);
+          while(!cancelled&&alive()&&Date.now()+100<loaderEnd&&fresh?.source_loading_visible===true
+              &&fresh.url===meta.url&&fresh.document_id===meta.document_id
+              &&fresh.source_binding===meta.source_binding&&fresh.source_detail===true){
+            await new Promise(resolve=>setTimeout(resolve,100));
+            fresh=await sampled('NV-overlay-recheck',()=>chrome.tabs.sendMessage(tabId,{action:'registry-snapshot-metadata',query},{frameId:0}));
+          }
           if(cancelled||!alive()||!fresh||fresh.url!==meta.url||fresh.document_id!==meta.document_id
               ||fresh.source_binding!==meta.source_binding||fresh.source_detail!==true) {
             observed.phase='NV-fresh-record-unverified';
@@ -1052,6 +1091,7 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
           {expression:`window.scrollTo({left:${msOriginalScroll[0]},top:${msOriginalScroll[1]},behavior:'instant'})`,returnByValue:true}));
       } catch { /* Owned target may have closed during cleanup. */ }
       if(ilPaintActive&&attached)try{await wfAwait(job,"state-snapshot-worker.js:captureStateSnapshot:536:37:await",()=>(chrome.debugger.sendCommand({tabId},'Emulation.setFocusEmulationEnabled',{enabled:false})));}catch{}
+      if(nvPaintActive&&attached)try{await sampled('NV-paint-restored',()=>chrome.debugger.sendCommand({tabId},'Emulation.setFocusEmulationEnabled',{enabled:false}));}catch{}
 
       // A fully validated image is complete once its original view is restored.
       // Keep the capture lease until detach settles so a following capture

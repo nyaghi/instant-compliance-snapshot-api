@@ -1,0 +1,14 @@
+{
+  "baseline_commit": "37d552f",
+  "installed_normalized_sha256": "1a7479b0b5410bb9faf267111065482a6f443d9f4688b0e30a5580eca72b3f93",
+  "preexisting_NV_only_changes": [
+    {
+      "before": "      if(boundNvDetail&&(layout.cssLayoutViewport?.clientWidth<1024||layout.cssLayoutViewport?.clientHeight<1000)) {\n",
+      "after": "      // Keep an already complete desktop record at its native size. Resizing\n      // ORION can repaint the loading overlay over the selected detail.\n      const nvFitsNative = (source, viewport) => {\n        const shape=source?.source_view_shape;\n        if(!viewport || viewport.clientWidth<1024 || source.source_fields_visible!==true\n            || source.source_loading_visible!==false || source.capture_views?.length!==1\n            || source.capture_views[0]!=='nv-0' || !Array.isArray(shape) || shape.length<8\n            || (shape.length-4)%4!==0 || !shape.every(Number.isFinite)\n            || shape[2]!==viewport.clientWidth || shape[3]!==viewport.clientHeight\n            || shape[0]<0 || shape[1]>shape[3] || shape[1]<=shape[0])return false;\n        for(let i=4;i<shape.length;i+=4){\n          const [top,bottom,left,right]=shape.slice(i,i+4);\n          if(top<shape[0] || bottom>shape[1] || bottom<=top || left<0 || right>shape[2] || right<=left)return false;\n        }\n        return true;\n      };\n      if(boundNvDetail&&!nvFitsNative(meta,layout.cssLayoutViewport)&&(layout.cssLayoutViewport?.clientWidth<1024||layout.cssLayoutViewport?.clientHeight<1000)) {\n"
+    },
+    {
+      "before": "          const fresh=await sampled('NV-fresh-metadata',()=>chrome.tabs.sendMessage(tabId,{action:'registry-snapshot-metadata',query},{frameId:0}));\n",
+      "after": "          let fresh=await sampled('NV-fresh-metadata',()=>chrome.tabs.sendMessage(tabId,{action:'registry-snapshot-metadata',query},{frameId:0}));\n          // A late overlay can reappear after a clear frame. Observe the same\n          // record in place, leaving time for the image inside this capture.\n          const loaderEnd=Math.min(Date.now()+1800,started+captureBudgetMs-1200);\n          while(!cancelled&&alive()&&Date.now()+100<loaderEnd&&fresh?.source_loading_visible===true\n              &&fresh.url===meta.url&&fresh.document_id===meta.document_id\n              &&fresh.source_binding===meta.source_binding&&fresh.source_detail===true){\n            await new Promise(resolve=>setTimeout(resolve,100));\n            fresh=await sampled('NV-overlay-recheck',()=>chrome.tabs.sendMessage(tabId,{action:'registry-snapshot-metadata',query},{frameId:0}));\n          }\n"
+    }
+  ]
+}

@@ -71,14 +71,15 @@ class ThinSpinner(unittest.TestCase):
                 self.assertFalse(self.old(image,check_detail_panel=True))
                 self.assertFalse(quality.is_loading_frame(image,check_detail_panel=True))
 
-    def test_only_the_server_quality_predicate_changes(self):
+    def test_only_the_server_quality_predicate_changes_since_YT(self):
         before=ast.parse(self.old_source);after=ast.parse((ROOT/'deployment/nv_snapshot_quality.py').read_text(encoding='utf8'))
         original=next(n for n in before.body if getattr(n,'name','')=='is_loading_frame')
         for i,n in enumerate(after.body):
             if getattr(n,'name','')=='is_loading_frame':after.body[i]=original
         self.assertEqual(ast.dump(before),ast.dump(after))
+        # NV-only collector rendering/pixel deltas are scoped independently by
+        # test_nv_capture_rendering.cjs against the preserved installed baseline.
         for name in ['registry_snapshot_server.py','deployment/state_snapshots.py','deployment/post-run-recovery.js',
-                     'deployment/staging_connector/owned-source-pixels.js','deployment/staging_connector/state-snapshot-worker.js',
                      'deployment/staging_connector/registry-content.js','deployment/staging_connector/registry-worker.js',
                      'web-staging/optimized-workflows.js','deployment/performance_lab.py']:
             old=subprocess.check_output(['git','show','9e7f5af:'+name],cwd=ROOT).decode('utf8').replace('\r\n','\n')
