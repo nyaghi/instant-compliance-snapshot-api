@@ -1,0 +1,112 @@
+{
+  "observed_at": 1797439283294,
+  "panels": [
+    {
+      "controls": [
+        {
+          "aria_disabled": null,
+          "disabled": false,
+          "html": "<a tabindex=\"0\" style=\"white-space: pre-wrap;\" class=\"ng-star-inserted\">THE WOMEN'S COLLECTIVE </a>",
+          "label": null,
+          "rects": 1,
+          "tag": "A",
+          "text": "THE WOMEN'S COLLECTIVE "
+        },
+        {
+          "aria_disabled": null,
+          "disabled": false,
+          "html": "<a tabindex=\"0\" style=\"white-space: pre-wrap;\" class=\"ng-star-inserted\">THE WOMEN'S LAW CENTER OF MARYLAND, INC. </a>",
+          "label": null,
+          "rects": 2,
+          "tag": "A",
+          "text": "THE WOMEN'S LAW CENTER OF MARYLAND, INC. "
+        },
+        {
+          "aria_disabled": null,
+          "disabled": false,
+          "html": "<a tabindex=\"0\" style=\"white-space: pre-wrap;\" class=\"ng-star-inserted\">HADASSAH, THE WOMEN'S ZIONIST ORGANIZATION OF AMERICA, INC. </a>",
+          "label": null,
+          "rects": 2,
+          "tag": "A",
+          "text": "HADASSAH, THE WOMEN'S ZIONIST ORGANIZATION OF AMERICA, INC. "
+        },
+        {
+          "aria_disabled": null,
+          "disabled": false,
+          "html": "<a tabindex=\"0\" style=\"white-space: pre-wrap;\" class=\"ng-star-inserted\">The Women With Pain Coalition </a>",
+          "label": null,
+          "rects": 1,
+          "tag": "A",
+          "text": "The Women With Pain Coalition "
+        },
+        {
+          "aria_disabled": null,
+          "disabled": false,
+          "html": "<a tabindex=\"0\" style=\"white-space: pre-wrap;\" class=\"ng-star-inserted\">THE WOMEN'S ALLI </a>",
+          "label": null,
+          "rects": 1,
+          "tag": "A",
+          "text": "THE WOMEN'S ALLI "
+        },
+        {
+          "aria_disabled": null,
+          "disabled": false,
+          "html": "<a tabindex=\"0\" style=\"white-space: pre-wrap;\" class=\"ng-star-inserted\">THE WOMEN'S CENTER </a>",
+          "label": null,
+          "rects": 1,
+          "tag": "A",
+          "text": "THE WOMEN'S CENTER "
+        },
+        {
+          "aria_disabled": null,
+          "disabled": false,
+          "html": "<a tabindex=\"0\" style=\"white-space: pre-wrap;\" class=\"ng-star-inserted\">The Women With Pain Coalition </a>",
+          "label": null,
+          "rects": 1,
+          "tag": "A",
+          "text": "The Women With Pain Coalition "
+        },
+        {
+          "aria_disabled": null,
+          "disabled": true,
+          "html": "<button mat-icon-button=\"\" type=\"button\" class=\"mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-previous mdc-icon-button mat-mdc-icon-button mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled\" mat-ripple-loader-uninitialized=\"\" mat-ripple-loader-class-name=\"mat-mdc-button-ripple\" mat-ripple-loader-centered=\"\" mat-ripple-loader-disabled=\"\" aria-label=\"Previous page\" disabled=\"true\"><span class=\"mat-mdc-button-persistent-ripple mdc-icon-button__ripple\"></span><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\" class=\"mat-mdc-paginator-icon\"><path d=\"M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z\"></path></svg><span class=\"mat-mdc-focus-indicator\"></span><span class=\"mat-mdc-button-touch-target\"></span></button>",
+          "label": "Previous page",
+          "rects": 1,
+          "tag": "BUTTON",
+          "text": ""
+        },
+        {
+          "aria_disabled": null,
+          "disabled": true,
+          "html": "<button mat-icon-button=\"\" type=\"button\" class=\"mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-next mdc-icon-button mat-mdc-icon-button mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled\" mat-ripple-loader-uninitialized=\"\" mat-ripple-loader-class-name=\"mat-mdc-button-ripple\" mat-ripple-loader-centered=\"\" mat-ripple-loader-disabled=\"\" aria-label=\"Next page\" disabled=\"true\"><span class=\"mat-mdc-button-persistent-ripple mdc-icon-button__ripple\"></span><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\" class=\"mat-mdc-paginator-icon\"><path d=\"M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z\"></path></svg><span class=\"mat-mdc-focus-indicator\"></span><span class=\"mat-mdc-button-touch-target\"></span></button>",
+          "label": "Next page",
+          "rects": 1,
+          "tag": "BUTTON",
+          "text": ""
+        }
+      ],
+      "id": "mat-tab-content-0-1",
+      "rows": [
+        "400217000198",
+        "400216000397",
+        "40003848",
+        "400220000242",
+        "39809166",
+        "40000243",
+        "400221000231"
+      ],
+      "text": "License Name\n\t\nExpiration Date\n\t\nLicense Number\n\t\nBusiness Activity\n\t\nAddress\n\nTHE WOMEN'S COLLECTIVE \t12/31/2018\t400217000198\tCharitable Solicitation\t3230 PENNSYLVANIA AVE SE, 213, WASHINGTON, DC, 20020, USA\nTHE WOMEN'S LAW CENTER OF MARYLAND, INC. \t05/31/2022\t400216000397\tCharitable Solicitation\t305 WEST CHESAPEAKE AVE, 201, TOWSON, MD, 21204, USA\nHADASSAH, THE WOMEN'S ZIONIST ORGANIZATION OF AMERICA, INC. \t08/31/2027\t40003848\tCharitable Solicitation\t1146 19TH ST NW, WASHINGTON, DC, 20036, USA\nThe Women With Pain Coalition \t01/31/2022\t400220000242\tCharitable Solicitation\t3000 F Danville BLVD, 316, Alamo, CA, 94507, USA\nTHE WOMEN'S ALLI \tN/A\t39809166\tCharitable Solicitation\t2440 16TH ST NW, WASHINGTON, DC, 20009, USA\nTHE WOMEN'S CENTER \t08/31/2027\t40000243\tCharitable Solicitation\t133 PARK ST NE, VIENNA, VA, 22180, USA\nThe Women With Pain Coalition \t02/28/2025\t400221000231\tCharitable Solicitation\t838 Danville BLVD, Danville, CA, 94526, USA\nItems per page:\n25\n1 – 7 of 7"
+    }
+  ],
+  "query": "The Women",
+  "tabs": [
+    {
+      "selected": "false",
+      "text": "Business Results\n(7)"
+    },
+    {
+      "selected": "true",
+      "text": "Licensing Results\n(7)"
+    }
+  ]
+}

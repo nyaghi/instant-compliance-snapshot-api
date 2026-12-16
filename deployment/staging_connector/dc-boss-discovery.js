@@ -83,12 +83,14 @@ const CCDCBossDiscovery=(()=>{
    if(tables.length!==1)return {waiting:true};
    const table=tables[0];
    const rows=[...table.querySelectorAll('tr')].filter(r=>visible(r)&&r.querySelector('td.mat-column-licenseNumber'));
+   const forward=[...panel.querySelectorAll('button,a')].filter(e=>visible(e)
+      &&/next page|load more|show more results/i.test((e.getAttribute('aria-label')||'')+' '+e.innerText));
+   if(forward.some(e=>e.disabled!==true&&e.getAttribute('aria-disabled')!=='true'))return {error:'source_pagination_unverified'};
    if(expectedCount===0){
     if(rows.length||!/No Records Found/i.test(table.innerText))return {waiting:true};
     return {complete:true,count:0,url};
    }
    if(rows.length!==expectedCount)return {waiting:true};
-   if([...panel.querySelectorAll('button,a')].some(e=>visible(e)&&/next page|load more|show more results/i.test((e.getAttribute('aria-label')||'')+' '+e.innerText)))return {error:'source_pagination_unverified'};
    const rendered=rows.map(r=>({identifier:r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()||'',name:r.querySelector('td.mat-column-licenseeName')?.innerText.trim()||''}));
    if(operation==='discover')return {complete:true,count:rows.length,rendered,url};
    const selected=rows.filter(r=>r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()===target.identifier
@@ -216,5 +218,5 @@ if(typeof module!=='undefined')module.exports=CCDCBossDiscovery;
 if(typeof chrome!=='undefined')chrome.runtime.onMessage.addListener((message,sender,respond)=>{
  if(message?.action!=='cc-dc-boss-capability'||sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab)return;
  try{if(new URL(sender.url).origin!=='https://charityclarity-final-four-29-2.onrender.com')return;}catch{return;}
- respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v1'});
+ respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v2'});
 });

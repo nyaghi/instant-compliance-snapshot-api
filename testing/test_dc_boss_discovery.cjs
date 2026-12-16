@@ -57,7 +57,7 @@ test('500 distinct actual organizations: ordinary search and exact detail share 
  for(const item of roster){
   for(const operation of ['discover','inspect']){
    const d=request(item,operation),model=browserModel(item);
-   assert.equal(model.capabilityReply().panel_reader,'selected-licensing-panel-v1');
+   assert.equal(model.capabilityReply().panel_reader,'selected-licensing-panel-v2');
    assert.equal(model.api.valid(d),true);
    const r=await model.api.capture(d,sender,new AbortController().signal);
    assert.equal(r.ok,true,JSON.stringify(r));assert.equal(r.request,d);
@@ -100,14 +100,15 @@ test('only public license fields leave the browser; incomplete source envelopes 
 
 test('the page enables BOSS only after the installed worker acknowledges the exact capability, including early document startup',async()=>{
  const bridge=fs.readFileSync('deployment/staging_connector/desktop-source-bridge.js','utf8');
- for(const [ready,early,panel]of [[true,false,true],[true,true,true],[true,false,false],[false,false,false]]){
+ for(const [ready,early,panel]of [[true,false,'selected-licensing-panel-v2'],[true,true,'selected-licensing-panel-v2'],[true,false,'selected-licensing-panel-v1'],[true,false,null],[false,false,null]]){
   let listener;const document={documentElement:early?null:{dataset:{}},addEventListener:(event,fn)=>{assert.equal(event,'DOMContentLoaded');listener=fn;}};
   const window={addEventListener(){}};window.top=window;
   const context={window,document,location:{origin:'https://charityclarity-final-four-29-2.onrender.com'},
-   chrome:{runtime:{sendMessage:async m=>{assert.equal(m.action,'cc-dc-boss-capability');return {ok:ready,capability:ready?'dc-boss-discovery-v1':'legacy',...(panel?{panel_reader:'selected-licensing-panel-v1'}:{})};}}}};
+   chrome:{runtime:{sendMessage:async m=>{assert.equal(m.action,'cc-dc-boss-capability');return {ok:ready,capability:ready?'dc-boss-discovery-v1':'legacy',...(panel?{panel_reader:panel}:{})};}}}};
   vm.runInNewContext(bridge,context);await new Promise(setImmediate);
   if(early){document.documentElement={dataset:{}};listener();}
   assert.equal(document.documentElement.dataset.ccDcBossSearch,ready?'1':undefined);
   assert.equal(document.documentElement.dataset.ccDcBossPanel,ready&&panel?'1':undefined);
+  assert.equal(document.documentElement.dataset.ccDcBossPagination,ready&&panel==='selected-licensing-panel-v2'?'1':undefined);
  }
 });

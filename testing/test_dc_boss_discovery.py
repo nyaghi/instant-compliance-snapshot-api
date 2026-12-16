@@ -141,6 +141,17 @@ class BossDiscovery(unittest.TestCase):
             Path(os.environ['CC_DC_BOSS_PROOF']).with_name('DC-BOSS-SIGNED-PLANS500.json').write_text(json.dumps(
                 dict(distinct_organizations=500,models='Actual master plans with controlled empty responses; not live searches',rows=proof),indent=2),encoding='utf-8')
 
+    def test_actual_failed_rush_plan_preserves_all_sixteen_terms_and_reviewed_aliases(self):
+        actual=json.loads((Path(__file__).parent/'fixtures/dc-boss-rush-reviewed-plan.json').read_bytes())
+        owner=['local@example.test','local-device']
+        result=d.handle(m,dict(action='dc-boss-start',organization_name=actual['name'],ein=actual['ein'],
+            alternate_names=actual['aliases']),owner)
+        scope=m.identity_review_unpack(result['token'],*owner)
+        self.assertEqual(scope['terms'],actual['terms'])
+        self.assertEqual(len(scope['terms']),16)
+        self.assertIn('The Women',scope['terms'])
+        self.assertEqual(result['request']['expires_at']-result['request']['issued_at'],90)
+
     def test_original_image_archives_only_its_signed_license_and_preserves_verified_status(self):
         s,outcome=model(scope(),'Society for Scholarly Publishing','Expired - Enforcement','01/31/2024')
         response=d.finish(m,s,outcome)

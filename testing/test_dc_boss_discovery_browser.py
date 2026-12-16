@@ -111,6 +111,66 @@ class ActualChromiumDiscovery(unittest.TestCase):
         result=page.evaluate(self.step,dict(phase='type',query='Scholarly',operation='discover'))
         self.assertEqual(result,{'error':'source_verification_required'})
 
+    def test_500_real_forms_accept_disabled_pagers_but_reject_remaining_pages_and_count_changes(self):
+        roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
+        self.assertEqual(len({x['ein'] for x in roster}),500)
+        observed=json.loads((ROOT/'testing/fixtures/dc-boss-disabled-pagination.json').read_bytes())
+        panel=observed['panels'][0]
+        next_button=next(b for b in panel['controls'] if b['label']=='Next page')
+        self.assertIs(next_button['disabled'],True);self.assertEqual(len(panel['rows']),7)
+        old_source=subprocess.check_output(['git','show','4f395a4:deployment/staging_connector/dc-boss-discovery.js'],cwd=ROOT,text=True)
+        old_step=old_source[old_source.index('function pageStep('):old_source.index('\n function publicRows(')].strip()
+        context=self.browser.new_context();self.addCleanup(context.close)
+        state={'item':None,'empty':False,'requests':[]}
+        def route(r):
+            if r.request.url==SEARCH:return r.fulfill(status=200,content_type='text/html; charset=utf-8',body=SOURCE)
+            if r.request.url==API and r.request.method=='OPTIONS':
+                return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST'})
+            if r.request.url==API:
+                state['requests'].append(r.request.post_data_json)
+                body=copy.deepcopy(FIXTURE['search']);rows=[]
+                if not state['empty']:
+                    for i,identifier in enumerate(panel['rows']):
+                        row=copy.deepcopy(FIXTURE['search']['data']['licensingResults'][0])
+                        row.update(licenseNumber=identifier,licenseId=f'00000000-0000-0000-0000-{i+1:012d}',
+                            licenseeName=state['item']['name'] if i==0 else 'LOCAL MODELED UNRELATED '+str(i))
+                        rows.append(row)
+                body['data']['licensingResults']=rows
+                return r.fulfill(status=200,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'},body=json.dumps(body))
+            raise AssertionError('Unexpected external request: '+r.request.url)
+        context.route('**/*',route);page=context.new_page();page.goto(SEARCH)
+        page.evaluate('''markup => {const host=document.createElement('div');host.innerHTML=markup;document.getElementById('panel').append(host);}''',next_button['html'])
+        proof=[]
+        for item in roster:
+            state.update(item=item,empty=False)
+            page.evaluate("() => {const b=document.querySelector('[aria-label=\"Next page\"]');b.disabled=true;b.removeAttribute('aria-disabled');}")
+            result=self.run_search(page,item['name'],count=7)
+            self.assertEqual(len(result['rendered']),7)
+            self.assertEqual(result['rendered'][0]['name'],item['name'])
+            self.assertEqual(state['requests'][-1]['searchValue'],item['name'])
+            args=dict(phase='rows',query=item['name'],operation='discover',target=None,expectedCount=7)
+            self.assertEqual(page.evaluate(old_step,args),{'error':'source_pagination_unverified'})
+            page.evaluate("() => document.querySelector('[aria-label=\"Next page\"]').disabled=false")
+            self.assertEqual(page.evaluate(self.step,args),{'error':'source_pagination_unverified'})
+            page.evaluate("() => document.querySelector('[aria-label=\"Next page\"]').setAttribute('aria-disabled','true')")
+            self.assertEqual(page.evaluate(self.step,args)['count'],7)
+            args['expectedCount']=8
+            self.assertEqual(page.evaluate(self.step,args),{'waiting':True})
+            page.evaluate("() => {const b=document.querySelector('[aria-label=\"Next page\"]');b.disabled=true;b.removeAttribute('aria-disabled');}")
+            state['empty']=True
+            self.assertEqual(self.run_search(page,item['name'],count=0),dict(complete=True,count=0,url=SEARCH))
+            args['expectedCount']=0
+            page.evaluate("() => document.querySelector('[aria-label=\"Next page\"]').disabled=false")
+            self.assertEqual(page.evaluate(self.step,args),{'error':'source_pagination_unverified'})
+            proof.append(dict(name=item['name'],ein=item['ein'],actual_form_queries=2,complete_positive=True,
+                complete_negative=True,old_disabled_pager_rejection=True,enabled_positive_and_empty_pagers_rejected=True,
+                changed_count_rejected=True,aria_disabled_supported=True))
+        self.assertEqual(len(state['requests']),1000)
+        if os.environ.get('CC_DC_BOSS_PAGINATION_PROOF'):
+            Path(os.environ['CC_DC_BOSS_PAGINATION_PROOF']).write_text(json.dumps(dict(passed=True,state='DC',
+                distinct_organizations=500,live_searches=0,actual_Chromium_form_submissions=1000,
+                actual_disabled_control_fixture=True,source_count_and_identity_guards_preserved=True,rows=proof),indent=2),encoding='utf-8')
+
     def test_500_selected_licensing_panels_ignore_retained_business_panels_but_keep_binding_and_count_guards(self):
         roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
         self.assertEqual(len({x['ein'] for x in roster}),500)
