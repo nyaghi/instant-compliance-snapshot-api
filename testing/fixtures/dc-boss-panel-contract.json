@@ -1,0 +1,24 @@
+{
+  "panels": [
+    {
+      "classes": "mat-mdc-tab-body ng-tns-c737557735-9 mat-mdc-tab-body-active ng-star-inserted",
+      "hidden": "false",
+      "id": "mat-tab-content-0-0",
+      "labelledby": "mat-tab-label-0-0"
+    },
+    {
+      "classes": "mat-mdc-tab-body ng-tns-c737557735-10 ng-star-inserted",
+      "hidden": "true",
+      "id": "mat-tab-content-0-1",
+      "labelledby": "mat-tab-label-0-1"
+    }
+  ],
+  "tabs": [
+    {
+      "html": "<div role=\"tab\" mattablabelwrapper=\"\" cdkmonitorelementfocus=\"\" class=\"mdc-tab mat-mdc-tab mat-mdc-focus-indicator mdc-tab--active ng-star-inserted mdc-tab-indicator--active\" id=\"mat-tab-label-0-0\" tabindex=\"0\" aria-posinset=\"1\" aria-setsize=\"2\" aria-controls=\"mat-tab-content-0-0\" aria-selected=\"true\" aria-disabled=\"false\"><span class=\"mdc-tab__ripple\"></span><div mat-ripple=\"\" class=\"mat-ripple mat-mdc-tab-ripple\"></div><span class=\"mdc-tab__content\"><span class=\"mdc-tab__text-label\"> Business Results <span class=\"ms-2 ng-star-inserted\" aria-label=\"1 business results\"> (1) </span><!----><!----><!----></span></span><span class=\"mdc-tab-indicator\"><span class=\"mdc-tab-indicator__content mdc-tab-indicator__content--underline\"></span></span></div>"
+    },
+    {
+      "html": "<div role=\"tab\" mattablabelwrapper=\"\" cdkmonitorelementfocus=\"\" class=\"mdc-tab mat-mdc-tab mat-mdc-focus-indicator ng-star-inserted\" id=\"mat-tab-label-0-1\" tabindex=\"-1\" aria-posinset=\"2\" aria-setsize=\"2\" aria-controls=\"mat-tab-content-0-1\" aria-selected=\"false\" aria-disabled=\"false\"><span class=\"mdc-tab__ripple\"></span><div mat-ripple=\"\" class=\"mat-ripple mat-mdc-tab-ripple\"></div><span class=\"mdc-tab__content\"><span class=\"mdc-tab__text-label\"> Licensing Results <span class=\"ms-2 ng-star-inserted\" aria-label=\"1 licensing results\"> (1) </span><!----><!----><!----></span></span><span class=\"mdc-tab-indicator\"><span class=\"mdc-tab-indicator__content mdc-tab-indicator__content--underline\"></span></span></div>"
+    }
+  ]
+}

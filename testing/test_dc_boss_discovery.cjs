@@ -10,10 +10,10 @@ function request(item,operation='discover'){
   ...(operation==='discover'?{terms:[item.name]}:{targets:[{identifier:'400220000271',name:item.name,license_id:'52201114-3552-4e19-83da-d4ba86be7f0c'}]})};
 }
 function browserModel(item,mode='healthy'){
- const handlers=new Set(),log=[];let closed=false,attached=false,queries=0,submittedAt=0;
+ const handlers=new Set(),log=[];let closed=false,attached=false,queries=0,submittedAt=0,capabilityListener;
  const body=structuredClone(fixture.search);body.token='MUST-NOT-BE-EXPORTED';body.data.licensingResults[0].licenseeName=item.name;
  const emit=(method,params)=>{for(const h of handlers)h({tabId:901},method,params);};
- const chrome={runtime:{id:'local-extension',onMessage:{addListener(){}}},
+ const chrome={runtime:{id:'local-extension',onMessage:{addListener(fn){capabilityListener=fn;}}},
   tabs:{async create(options){assert.equal(options.active,false);log.push('create');return {id:901};},async remove(id){assert.equal(id,901);closed=true;log.push('remove');}},
   windows:{async remove(){throw Error('No window created in the background-tab model');}},
   debugger:{onEvent:{addListener:h=>handlers.add(h),removeListener:h=>handlers.delete(h)},
@@ -46,7 +46,9 @@ function browserModel(item,mode='healthy'){
  const sandbox={chrome,CCSourceRail:rail,auroraBackgroundTrial:()=>true,URL,Date,Promise,JSON,Set,Uint8Array,TextDecoder,atob,AbortController,
   setTimeout:(fn,ms)=>setTimeout(fn,ms===100?0:ms),clearTimeout,module:{exports:{}}};
  vm.runInNewContext(source,sandbox);
- return {api:sandbox.module.exports,log,state:()=>({closed,attached,handlers:handlers.size,queries,submittedAt})};
+ return {api:sandbox.module.exports,log,state:()=>({closed,attached,handlers:handlers.size,queries,submittedAt}),
+  capabilityReply(){let reply;capabilityListener({action:'cc-dc-boss-capability'},
+    {id:'local-extension',frameId:0,tab:{id:700},url:'https://charityclarity-final-four-29-2.onrender.com/'},r=>{reply=r;});return reply;}};
 }
 const sender={tab:{id:700,windowId:4},url:'https://charityclarity-final-four-29-2.onrender.com/'};
 
@@ -55,6 +57,7 @@ test('500 distinct actual organizations: ordinary search and exact detail share 
  for(const item of roster){
   for(const operation of ['discover','inspect']){
    const d=request(item,operation),model=browserModel(item);
+   assert.equal(model.capabilityReply().panel_reader,'selected-licensing-panel-v1');
    assert.equal(model.api.valid(d),true);
    const r=await model.api.capture(d,sender,new AbortController().signal);
    assert.equal(r.ok,true,JSON.stringify(r));assert.equal(r.request,d);
@@ -97,13 +100,14 @@ test('only public license fields leave the browser; incomplete source envelopes 
 
 test('the page enables BOSS only after the installed worker acknowledges the exact capability, including early document startup',async()=>{
  const bridge=fs.readFileSync('deployment/staging_connector/desktop-source-bridge.js','utf8');
- for(const [ready,early]of [[true,false],[true,true],[false,false]]){
+ for(const [ready,early,panel]of [[true,false,true],[true,true,true],[true,false,false],[false,false,false]]){
   let listener;const document={documentElement:early?null:{dataset:{}},addEventListener:(event,fn)=>{assert.equal(event,'DOMContentLoaded');listener=fn;}};
   const window={addEventListener(){}};window.top=window;
   const context={window,document,location:{origin:'https://charityclarity-final-four-29-2.onrender.com'},
-   chrome:{runtime:{sendMessage:async m=>{assert.equal(m.action,'cc-dc-boss-capability');return {ok:ready,capability:ready?'dc-boss-discovery-v1':'legacy'};}}}};
+   chrome:{runtime:{sendMessage:async m=>{assert.equal(m.action,'cc-dc-boss-capability');return {ok:ready,capability:ready?'dc-boss-discovery-v1':'legacy',...(panel?{panel_reader:'selected-licensing-panel-v1'}:{})};}}}};
   vm.runInNewContext(bridge,context);await new Promise(setImmediate);
   if(early){document.documentElement={dataset:{}};listener();}
   assert.equal(document.documentElement.dataset.ccDcBossSearch,ready?'1':undefined);
+  assert.equal(document.documentElement.dataset.ccDcBossPanel,ready&&panel?'1':undefined);
  }
 });

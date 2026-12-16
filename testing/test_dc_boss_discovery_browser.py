@@ -40,7 +40,7 @@ document.getElementById('search').onclick=async()=>{
  if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.innerText='No Records Found';tr.append(td);tbody.append(tr);}
  document.getElementById('progress').hidden=true;
 };
-document.getElementById('licenseTab').onclick=()=>{document.getElementById('licenseTab').setAttribute('aria-selected','true');document.getElementById('panel').hidden=false;};
+document.getElementById('licenseTab').onclick=()=>{document.getElementById('licenseTab').setAttribute('aria-selected','true');document.getElementById('panel').setAttribute('aria-hidden','false');document.getElementById('panel').hidden=false;};
 '''
 SOURCE='''<!doctype html><html><body><h1>LOCAL MODELED FIXTURE — NOT STATE EVIDENCE</h1><main>
 <button id="entityApplicantType" role="combobox">Business Name</button><div id="options" hidden>
@@ -48,8 +48,8 @@ SOURCE='''<!doctype html><html><body><h1>LOCAL MODELED FIXTURE — NOT STATE EVI
 <input id="searchValue_no_autofill_1"><mat-radio-button><label><input type="radio" name="compare" value="Contains" checked>Contains</label></mat-radio-button>
 <mat-radio-button><label><input type="radio" name="compare" value="Exact">Exact Match</label></mat-radio-button>
 <button id="search" aria-label="Search records">Search</button><div role="progressbar" id="progress" hidden></div>
-<button role="tab" id="licenseTab" aria-selected="false">Licensing Results (0)</button>
-<div role="tabpanel" id="panel" hidden><table><tbody id="rows"></tbody></table></div></main><script>'''+JS+'</script></body></html>'
+<button role="tab" id="licenseTab" aria-selected="false" aria-controls="panel">Licensing Results (0)</button>
+<div role="tabpanel" id="panel" aria-labelledby="licenseTab" aria-hidden="true" hidden><table><tbody id="rows"></tbody></table></div></main><script>'''+JS+'</script></body></html>'
 
 class ActualChromiumDiscovery(unittest.TestCase):
     @classmethod
@@ -110,5 +110,64 @@ class ActualChromiumDiscovery(unittest.TestCase):
         page=context.new_page();page.goto(SEARCH)
         result=page.evaluate(self.step,dict(phase='type',query='Scholarly',operation='discover'))
         self.assertEqual(result,{'error':'source_verification_required'})
+
+    def test_500_selected_licensing_panels_ignore_retained_business_panels_but_keep_binding_and_count_guards(self):
+        roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
+        self.assertEqual(len({x['ein'] for x in roster}),500)
+        old_source=subprocess.check_output(['git','show','09be09f:deployment/staging_connector/dc-boss-discovery.js'],cwd=ROOT,text=True)
+        old_step=old_source[old_source.index('function pageStep('):old_source.index('\n function publicRows(')].strip()
+        context=self.browser.new_context();self.addCleanup(context.close)
+        context.route('**/*',lambda route:route.fulfill(status=200,content_type='text/html',body=SOURCE))
+        page=context.new_page();page.goto(SEARCH)
+        # Reproduce retained transition DOM using the actual BOSS tab/panel
+        # identity attributes. The retention condition is a controlled model,
+        # not a claim that a historical compositor cause has been proven.
+        observed=json.loads((ROOT/'testing/fixtures/dc-boss-panel-contract.json').read_bytes())
+        self.assertTrue(any('aria-controls="mat-tab-content-0-1"' in x['html'] for x in observed['tabs']))
+        self.assertTrue(any(x['id']=='mat-tab-content-0-1' and x['labelledby']=='mat-tab-label-0-1' for x in observed['panels']))
+        page.evaluate('''() => {
+          const tab=document.getElementById('licenseTab'),panel=document.getElementById('panel');
+          tab.id='mat-tab-label-0-1';tab.setAttribute('aria-controls','mat-tab-content-0-1');
+          tab.setAttribute('aria-selected','true');panel.id='mat-tab-content-0-1';
+          panel.setAttribute('aria-labelledby',tab.id);panel.setAttribute('aria-hidden','false');panel.hidden=false;
+          const outgoing=document.createElement('div');outgoing.id='mat-tab-content-0-0';
+          outgoing.setAttribute('role','tabpanel');outgoing.setAttribute('aria-hidden','true');
+          outgoing.setAttribute('aria-labelledby','mat-tab-label-0-0');outgoing.style.transform='translateX(-200%)';
+          outgoing.innerHTML='<table><tr><td class="mat-column-licenseNumber">999999999999</td><td class="mat-column-licenseeName">WRONG BUSINESS PANEL</td></tr></table>';
+          document.querySelector('main').append(outgoing);
+        }''')
+        proof=[]
+        for item in roster:
+            page.evaluate('''name => {
+              const panel=document.getElementById('mat-tab-content-0-1'),tab=document.getElementById('mat-tab-label-0-1');
+              panel.setAttribute('aria-labelledby',tab.id);panel.setAttribute('aria-hidden','false');
+              tab.innerText='Licensing Results\\n(1)';
+              const rows=document.getElementById('rows');rows.innerHTML='<tr><td class="mat-column-licenseNumber">400220000271</td><td class="mat-column-licenseeName"><a></a></td></tr>';
+              rows.querySelector('a').textContent=name;
+            }''',item['name'])
+            args=dict(phase='rows',query=item['name'],operation='discover',target=None,expectedCount=1)
+            good=page.evaluate(self.step,args)
+            self.assertEqual(good['rendered'],[dict(identifier='400220000271',name=item['name'])])
+            self.assertEqual(page.evaluate(old_step,args),{'waiting':True})
+            page.evaluate("() => document.getElementById('mat-tab-content-0-1').setAttribute('aria-labelledby','other-tab')")
+            self.assertEqual(page.evaluate(self.step,args),{'error':'source_licensing_panel_binding_changed'})
+            page.evaluate("() => {const p=document.getElementById('mat-tab-content-0-1');p.setAttribute('aria-labelledby','mat-tab-label-0-1');p.setAttribute('aria-hidden','true');}")
+            self.assertEqual(page.evaluate(self.step,args),{'waiting':True})
+            page.evaluate("() => {document.getElementById('mat-tab-content-0-1').setAttribute('aria-hidden','false');document.getElementById('rows').innerHTML='<tr><td>No Records Found</td></tr>';document.getElementById('mat-tab-label-0-1').innerText='Licensing Results (0)';}")
+            args['expectedCount']=0
+            self.assertEqual(page.evaluate(self.step,args),dict(complete=True,count=0,url=SEARCH))
+            self.assertEqual(page.evaluate(old_step,args),{'waiting':True})
+            page.evaluate("() => {const p=document.getElementById('mat-tab-content-0-1');p.parentElement.append(p.cloneNode(true));}")
+            self.assertEqual(page.evaluate(self.step,args),{'error':'source_licensing_panel_binding_changed'})
+            page.evaluate("() => document.querySelectorAll('[id=mat-tab-content-0-1]')[1].remove()")
+            args['expectedCount']=1
+            self.assertEqual(page.evaluate(self.step,args),{'waiting':True})
+            proof.append(dict(name=item['name'],ein=item['ein'],positive_bound=True,complete_negative_bound=True,
+                              old_build_waits=True,wrong_panel_hidden_duplicate_and_count_rejected=True))
+        if os.environ.get('CC_DC_BOSS_PANEL_PROOF'):
+            Path(os.environ['CC_DC_BOSS_PANEL_PROOF']).write_text(json.dumps(dict(passed=True,state='DC',
+                distinct_organizations=500,live_searches=0,actual_Chromium=True,
+                conditions='Controlled retained outgoing Business Results DOM; actual observed BOSS identity attributes',
+                historical_compositor_cause_proven=False,rows=proof),indent=2),encoding='utf-8')
 
 if __name__=='__main__':unittest.main()

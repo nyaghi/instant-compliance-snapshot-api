@@ -71,16 +71,24 @@ const CCDCBossDiscovery=(()=>{
    const match=/Licensing Results\s*\((\d+)\)/.exec(tab.innerText);
    if(!match||+match[1]!==expectedCount)return {waiting:true};
    if(tab.getAttribute('aria-selected')!=='true'){tab.click();return {next:'rows'};}
-   const panels=[...document.querySelectorAll('[role="tabpanel"]')].filter(e=>visible(e)&&e.querySelector('table'));
-   if(panels.length!==1)return {waiting:true};
-   const table=panels[0].querySelector('table');
+   // Material may retain the outgoing Business Results panel during its
+   // transition. Bind to this selected licensing tab, not global panel disposal.
+   const panelId=tab.getAttribute('aria-controls'),tabId=tab.id;
+   const panels=[...document.querySelectorAll('[role="tabpanel"]')].filter(e=>e.id===panelId);
+   if(!panelId||!tabId||panels.length!==1)return {error:'source_licensing_panel_binding_changed'};
+   const panel=panels[0];
+   if(panel.getAttribute('aria-labelledby')!==tabId)return {error:'source_licensing_panel_binding_changed'};
+   if(panel.getAttribute('aria-hidden')!=='false'||!visible(panel))return {waiting:true};
+   const tables=panel.querySelectorAll('table');
+   if(tables.length!==1)return {waiting:true};
+   const table=tables[0];
    const rows=[...table.querySelectorAll('tr')].filter(r=>visible(r)&&r.querySelector('td.mat-column-licenseNumber'));
    if(expectedCount===0){
     if(rows.length||!/No Records Found/i.test(table.innerText))return {waiting:true};
     return {complete:true,count:0,url};
    }
    if(rows.length!==expectedCount)return {waiting:true};
-   if([...panels[0].querySelectorAll('button,a')].some(e=>visible(e)&&/next page|load more|show more results/i.test((e.getAttribute('aria-label')||'')+' '+e.innerText)))return {error:'source_pagination_unverified'};
+   if([...panel.querySelectorAll('button,a')].some(e=>visible(e)&&/next page|load more|show more results/i.test((e.getAttribute('aria-label')||'')+' '+e.innerText)))return {error:'source_pagination_unverified'};
    const rendered=rows.map(r=>({identifier:r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()||'',name:r.querySelector('td.mat-column-licenseeName')?.innerText.trim()||''}));
    if(operation==='discover')return {complete:true,count:rows.length,rendered,url};
    const selected=rows.filter(r=>r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()===target.identifier
@@ -208,5 +216,5 @@ if(typeof module!=='undefined')module.exports=CCDCBossDiscovery;
 if(typeof chrome!=='undefined')chrome.runtime.onMessage.addListener((message,sender,respond)=>{
  if(message?.action!=='cc-dc-boss-capability'||sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab)return;
  try{if(new URL(sender.url).origin!=='https://charityclarity-final-four-29-2.onrender.com')return;}catch{return;}
- respond({ok:true,capability:'dc-boss-discovery-v1'});
+ respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v1'});
 });
