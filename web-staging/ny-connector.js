@@ -273,7 +273,7 @@
         let completed;
         try {
           const searchSignal = recoveryUsed ? AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(Math.max(1, lookupDeadline-Date.now()))]) : signal;
-          completed = await bridge("search", state.query, lookupId, progress => onProgress?.(progress.reconnecting ? `${label}: reconnecting and resuming this check. Other states can continue.` : progress.recovering ? "New York: refreshing the connection, then retrying this check. Other states can continue." : `${label}: the registry requested a pause. Retrying automatically.`), null, searchSignal);
+          completed = await bridge("search", state.query, lookupId, progress => onProgress?.(progress.reconnecting ? `${label}: reconnecting and resuming this check. Other states can continue.` : progress.recovering ? "New York: refreshing the connection, then retrying this check. Other states can continue." : registryState === 'NV' && progress.nv_diagnostic && !progress.retrying ? `${label}: checking the registry.` : `${label}: the registry requested a pause. Retrying automatically.`), null, searchSignal);
         } catch (error) {
           signal?.throwIfAborted();
           if (!recoveryUsed) throw error;
