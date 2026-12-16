@@ -1,0 +1,17 @@
+[
+  {
+    "image": "nv-painted-tread-20261215.jpeg",
+    "sha256": "bd0f5f68238a304bc9e315efde99d4a15276e6cd43f739251d72cabfd1f85bc3",
+    "source_original_pdf_sha256": "fcc9fea4493cd3adf6b79ac1d5d4aba80f3cb50c43fbdb19124839b17ecc5d24"
+  },
+  {
+    "image": "nv-painted-plant-20261215.jpeg",
+    "sha256": "963591d4a760ed3464fb99cf1219344a3e2f3cf5422cee205c5015884e53889d",
+    "source_original_pdf_sha256": "bdbe33e0b69b7c97708d2655b286bb62d3bbbd02a128add699a3b41068989f1c"
+  },
+  {
+    "image": "nv-painted-samaritan-20261215.jpeg",
+    "sha256": "b3f8a042b98b7bc834e0326ab9ce351936b35ed3d9547e8dc9216f01b0349305",
+    "source_original_pdf_sha256": "236d84df1be5b82370610bc917202d3a143317e83f434b965eb545d177ab260a"
+  }
+]

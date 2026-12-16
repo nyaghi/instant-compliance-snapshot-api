@@ -1,0 +1,41 @@
+{
+  "original_pdf_sha256": "b2b771ac380583a3e3228d554380fb79978d42ee1649eef7dd9d59f8911808d0",
+  "original_image_sha256": "129d21603ac8debbc487f022019ebb6ab14e2d0d57905ce0965090e60e7e8bc6",
+  "dimensions": [
+    1641,
+    927
+  ],
+  "format": "jpeg",
+  "min_channels": [
+    [
+      39,
+      255
+    ],
+    [
+      45,
+      255
+    ],
+    [
+      69,
+      255
+    ]
+  ],
+  "thumbnail_dimensions": [
+    768,
+    434
+  ],
+  "dark_pixels_below130": 0,
+  "pixels": 333312,
+  "current_guard_loading": false,
+  "blue_center_pixels": 2,
+  "old_threshold": 16.6656,
+  "visible_loading_arc_in_original_source": true,
+  "old_guard_false_negative": true,
+  "image": "nv-thin-spinner-20261215.jpeg",
+  "source": "Original MS Gift Cures YT12 Nevada published source JPEG; unchanged bytes",
+  "source_pdf": "yt-evidence-12/12-NV.pdf",
+  "guard_resampling": "BILINEAR",
+  "guard_old_blue_center_pixels": 1,
+  "guard_corrected_blue_center_pixels": 2,
+  "earlier_analysis_resampling": "BICUBIC"
+}

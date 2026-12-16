@@ -38,9 +38,11 @@ def is_loading_frame(source, *, check_detail_panel=False):
         return False
     center = small.crop((int(width*.43), int(height*.39), int(width*.57), int(height*.61)))
     values = center.tobytes()
-    blue_pixels = sum(b > 120 and b-r > 75 and b-g > 45
+    blue_pixels = sum(b > 120 and b-r > 65 and b-g > 45
                       for r, g, b in zip(values[::3], values[1::3], values[2::3]))
-    return blue_pixels >= max(8, width * height * .00005)
+    # A thin loading arc can occupy only two saturated pixels after reduction.
+    # The preceding no-dark-text check keeps ordinary populated panels intact.
+    return blue_pixels >= 2
 
 
 def prepare(master, record, *, selected=None, result=None):
