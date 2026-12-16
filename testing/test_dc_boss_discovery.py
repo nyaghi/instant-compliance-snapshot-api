@@ -1,5 +1,5 @@
 """Actual BOSS fixtures and 500 distinct recorded inputs under controlled source conditions."""
-import base64,copy,io,json,os,socket,subprocess,tempfile,time,types,unittest
+import base64,copy,io,json,os,re,socket,subprocess,tempfile,time,types,unittest
 from pathlib import Path
 from unittest.mock import patch
 import registry_snapshot_server as m
@@ -166,6 +166,43 @@ class BossDiscovery(unittest.TestCase):
         self.assertEqual(len(scope['terms']),16)
         self.assertIn('The Women',scope['terms'])
         self.assertEqual(result['request']['expires_at']-result['request']['issued_at'],90)
+
+    def test_500_boss_plans_keep_all_required_names_and_multiword_forms_without_generated_single_word_overflow(self):
+        roster=json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_bytes())
+        self.assertEqual(len({r['ein'] for r in roster}),500)
+        proof=[];owner=['local@example.test','local-device']
+        for item in roster:
+            aliases=m.normalize_reviewed_names(item.get('aliases',[]),item['ein'])
+            context=m.REVIEWED_NAME_CONTEXT.set({item['ein']:tuple(aliases)})
+            try:required,generated=m.licensed_charity_names(m.checker.Organization(item['name'],item['ein']))
+            finally:m.REVIEWED_NAME_CONTEXT.reset(context)
+            plan=d.start(m,dict(organization_name=item['name'],ein=item['ein'],alternate_names=aliases),owner)
+            signed=m.identity_review_unpack(plan['token'],*owner);terms=signed['terms']
+            self.assertTrue(set(required).issubset(terms))
+            self.assertTrue({x for x in generated if len(re.findall(r'\w+',x))>1}.issubset(terms))
+            self.assertFalse(any(x not in required and len(re.findall(r'\w+',x))<=1 for x in terms))
+            self.assertEqual(len(set(terms)),len(terms));self.assertEqual(plan['request']['terms'],terms)
+            self.assertEqual(plan['request']['expires_at']-plan['request']['issued_at'],90)
+            # A required one-word reviewed alias survives even though generic fragments do not.
+            one=d.start(m,dict(organization_name=item['name'],ein=item['ein'],alternate_names=[*aliases,'UNICEF']),owner)
+            self.assertIn('UNICEF',one['request']['terms'])
+            proof.append(dict(ein=item['ein'],name=item['name'],required=required,terms=terms,
+                              removed_generated_fragments=[x for x in generated if x not in terms],one_word_reviewed_alias_preserved=True))
+        if os.environ.get('CC_DC_BOSS_PLAN_PROOF'):
+            Path(os.environ['CC_DC_BOSS_PLAN_PROOF']).write_text(json.dumps(dict(passed=True,state='DC',distinct_organizations=500,
+                live_searches=0,all_required_names_preserved=True,all_generated_multiword_forms_preserved=True,rows=proof),indent=2))
+
+    def test_actual_children_nature_required_names_survive_without_95_and_458_unrelated_broad_license_sets(self):
+        actual=json.loads((Path(__file__).parent/'fixtures/dc-boss-children-broad-plan.json').read_bytes())
+        plan=d.start(m,dict(organization_name=actual['name'],ein=actual['ein'],alternate_names=actual['aliases']),['local@example.test','local-device'])
+        self.assertEqual(plan['request']['terms'],actual['completed_narrow_terms'])
+        self.assertIn('CNATURENET',plan['request']['terms'])
+        self.assertNotIn('Nature',plan['request']['terms']);self.assertNotIn('Network',plan['request']['terms'])
+        # These source failures must remain uncertain if a source operation is incomplete.
+        signed=m.identity_review_unpack(plan['token'],'local@example.test','local-device')
+        for reason in ['source_pagination_unverified','source_response_incomplete']:
+            result=d.unavailable(signed,dict(ok=False,reason=reason,request=d.request(signed,'discover',terms=signed['terms'])))
+            self.assertFalse(result['success']);self.assertNotEqual(result['status'],'Not Registered')
 
     def test_original_image_archives_only_its_signed_license_and_preserves_verified_status(self):
         s,outcome=model(scope(),'Society for Scholarly Publishing','Expired - Enforcement','01/31/2024')

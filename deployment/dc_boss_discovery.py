@@ -69,9 +69,10 @@ def start(master, payload, owner):
         required, generated = master.licensed_charity_names(master.checker.Organization(name.strip(), ein))
     finally:
         master.REVIEWED_NAME_CONTEXT.reset(context)
-    # BOSS's visible Contains form receives every original literal/phrase.
+    # Keep every required literal, including reviewed one-word names. Generated
+    # one-word fragments turn BOSS Contains into unrelated, unbounded searches.
     # No successful primary row discards the remaining reviewed-name searches.
-    terms = list(dict.fromkeys([*required, *generated]))
+    terms = list(dict.fromkeys([*required, *[term for term in generated if len(re.findall(r'\w+', term)) > 1]]))
     now = time.time()
     scope = checked_scope(dict(kind=KIND, id=uuid.uuid4().hex, owner=owner,
         ein=ein, name=name.strip(), alternate_names=aliases, terms=terms,

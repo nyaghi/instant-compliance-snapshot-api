@@ -1,0 +1,8 @@
+{
+  "provenance": "Actual preserved ZH organization9 firstpass and automatic recovery on 2026-12-16; same-browser public-source observations retained in durable QA live-zh/09.",
+  "name": "Children and Nature Network",
+  "ein": "141959018",
+  "aliases": ["CHILDREN & NATURE NETWORK", "CNATURENET", "Children And Nature Network"],
+  "completed_narrow_terms": ["Children and Nature Network", "CHILDREN & NATURE NETWORK", "CNATURENET", "nature network", "Children Nature Network"],
+  "broad_terms": {"Nature": {"http_status": 200, "license_rows": 95, "visible_first_page_rows": 25}, "Network": {"http_status": 200, "license_rows": 458, "charitable_license_rows": 199}}
+}
