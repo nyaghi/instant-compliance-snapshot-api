@@ -1372,15 +1372,18 @@ function registrySequenceError(job, query, guard) {
 }
 async function msRetryPartialSearch(job, query, result) {
   const evidence = result?.ms_diagnostic;
-  if (!P.TRIAL_ORIGIN || job.msPartialRetried || result?.ok !== false
+  const name = query?.state === 'MS' && query.operation === 'search' && typeof query.name === 'string' ? query.name : '';
+  if (!P.TRIAL_ORIGIN || !name.trim() || job.msPartialRetriedNames?.has(name) || result?.ok !== false
       || result.reason !== 'NY_CONNECTOR_MS_SEARCH_DENIED' || evidence?.http_status !== 403
       || !evidence.request_started || !evidence.field_still_matches || !evidence.reused_form
       || job.activeExpiresAt - Date.now() < 12000) return result;
   // Keep the signed query and the same open form. An explicit Retry-After
-  // has its own COOLDOWN reason and never enters this path.
+  // has its own COOLDOWN reason and never enters this path. Each unfinished
+  // name gets at most one retry; completed names are never replayed. The
+  // existing job deadline remains the bound across all names.
   const tab = job.tab, command = job.pending, generation = job.generation;
-  job.msPartialRetried = true;
-  diagnostic('ms-partial-retry',job,'One delayed retry of the unfinished search in the same tab');
+  (job.msPartialRetriedNames ||= new Set()).add(name);
+  diagnostic('ms-partial-retry',job,'One delayed retry per unfinished name in the same tab');
   await nap(5000);
   if (job.closed || !isActive(job) || !owned.has(tab) || job.tab !== tab
       || job.pending !== command || job.generation !== generation || Date.now() >= job.activeExpiresAt)
