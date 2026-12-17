@@ -80,7 +80,8 @@ test('actual original thin-spinner pixels reject while five populated originals 
  const load=s=>{const ctx={module:{exports:{}},chrome:{debugger:{onEvent:{addListener(){}}}}};vm.runInNewContext(s,ctx);return ctx.module.exports;};
  const api=load(source),old=load(oldSource);
  // YW scopes the first-panel faded-label guard separately against YV.
- for(const name of ['capture','coversViewport','image','nvDetailVeiled'])assert.equal(api[name].toString(),old[name].toString());
+ for(const name of ['capture','coversViewport','image'])assert.equal(api[name].toString(),old[name].toString());
+ assert.equal(api.nvDetailVeiled.toString().replace(/\r\n/g,'\n').replace("      ctx.imageSmoothingQuality='high';\n",''),old.nvDetailVeiled.toString().replace(/\r\n/g,'\n'));
  const decode=r=>zlib.inflateSync(Buffer.from(r.rgba_zlib_b64,'base64'));
  assert.equal(old.nvVeilInPixels(decode(pixels.bad),pixels.bad.width,pixels.bad.height),false);
  assert.equal(api.nvVeilInPixels(decode(pixels.bad),pixels.bad.width,pixels.bad.height),true);
@@ -92,5 +93,5 @@ test('actual original thin-spinner pixels reject while five populated originals 
 test.after(()=>{
  if(process.env.CC_NV_CAPTURE_PROOF500)fs.writeFileSync(process.env.CC_NV_CAPTURE_PROOF500,JSON.stringify({passed:completed===3,state:'NV',distinct_organizations:results.length,
   modeled_capture_scenarios:results.length*8,live_searches:0,original_capture_allowance_ms:20000,actual_healthy_original_controls:5,
-  original_thin_spinner_rejected:true,existing_focus_preserved:true,owned_renderer_restored:true,shared_capture_helper_unchanged:true,rows:results},null,2));
+  original_thin_spinner_rejected:true,existing_focus_preserved:true,owned_renderer_restored:true,shared_capture_function_unchanged:true,nv_quality_downsampling_only:true,rows:results},null,2));
 });

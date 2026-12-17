@@ -1,0 +1,22 @@
+{
+  "query_id": "gUce9xfVM6mIPmrLJZi-tSvy",
+  "ein": "042241718",
+  "source_url": "https://orion.nv.gov/portal/public/#/public/nvsos/en/CaseXscreen?screen=Manage-Business&id=59818f01-d0f5-4a26-a598-c1842bc27fd8",
+  "query": {
+    "state": "NV",
+    "operation": "detail",
+    "identifier": "NV20181318923"
+  },
+  "captured_at": 1797470611.969,
+  "sha256": "b3f1b9087270499dab1a0d7592987d097ba7a3cda0c8feb0bf2acd0d9665f015",
+  "source_dimensions": [
+    1641,
+    927
+  ],
+  "source_case": 20,
+  "original_bytes_unchanged": true,
+  "live_ZJ_server_loading_frame": true,
+  "baseline_actual_Chromium_client_rejects": false,
+  "candidate_high_quality_client_rejects": true,
+  "baseline_commit": "4503fa62b18c442352f5c5ea46bc32ba723ddb63"
+}
