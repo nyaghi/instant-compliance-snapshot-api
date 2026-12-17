@@ -79,6 +79,9 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       const {row, retryAt} = entry;
       job.current = entry;
       if (retryAt && retryAt > performance.now()) {
+        job.row = row;
+        rowBusy(row, true);
+        job.display('Waiting ' + Math.ceil((retryAt - performance.now()) / 1000) + ' seconds before retrying ' + row.state + ' (2 of 2)…');
         await new Promise(resolve => {
           const done = () => {
             clearTimeout(timer);
@@ -89,9 +92,13 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           job.signal.addEventListener('abort', done, {once:true});
         });
       }
-      if (job.signal.aborted) break;
+      if (job.signal.aborted) {
+        if (job.row === row) { job.row = undefined; rowBusy(row, false); }
+        break;
+      }
       const kind = plan(row);
       if (!kind || !contains(row) || manualInFlight.has(row)) {
+        if (job.row === row) { job.row = undefined; rowBusy(row, false); }
         job.current = undefined;
         entry.finish?.();
         continue;
@@ -151,11 +158,18 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
             reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
           outcome = 'identity_review';
         } else if (!retryAt && kind === 'status' && row.state === 'MS' && next?.state === 'MS' &&
-                   row.reason_code !== 'MS_SEARCH_ACCESS_DENIED' && next.reason_code === 'MS_SEARCH_INTERRUPTED' && plan(next) === 'status' &&
+                   ((row.reason_code !== 'MS_SEARCH_ACCESS_DENIED' && next.reason_code === 'MS_SEARCH_INTERRUPTED') ||
+                    (row.reason_code === 'MS_SEARCH_ACCESS_DENIED' && next.reason_code === 'MS_SEARCH_ACCESS_DENIED' &&
+                     [row, next].every(result => result.status === 'Site Not Reachable' && result.success === false &&
+                       result.source_availability?.schema === 1 && result.source_availability.kind === 'source_error' &&
+                       result.source_availability.signal === 'MS_SEARCH_ACCESS_DENIED' && result.source_availability.terminal === false))) &&
+                   plan(next) === 'status' &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
                    !job.signal.aborted && !next.source_availability?.terminal && contains(row)) {
-          queue.push({row, retryAt:performance.now() + 10000});
+          const delay = row.reason_code === 'MS_SEARCH_ACCESS_DENIED' ? 40000 : 10000;
+          queue.push({row, retryAt:performance.now() + delay});
           audit.second_retry_queued = true;
+          audit.second_retry_delay_ms = delay;
         } else if (kind === 'status' && row.state === 'OK' && next?.state === row.state &&
                    ['OK_FILING_IDENTITY_REVIEW','OK_FILING_PERIOD_REVIEW','OK_CERTIFICATE_READ_INCOMPLETE'].includes(next.reason_code) && next.comments &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
