@@ -108,7 +108,7 @@ function collectNyDiagnostics(job, response) {
   if(P.TRIAL_ORIGIN && job.registryState === "NY")
     job.nyDiagnostics=P.nyDiagnostics([...(job.nyDiagnostics||[]),...P.nyDiagnostics(response?.ny_diagnostics)]);
 }
-const runtimeState = () => ({ schema: 2, nextStart, laneStarts: Object.fromEntries(laneStarts), ...(P.TRIAL_ORIGIN?{tnTraffic:registryTnTrafficSnapshot()}:{}), ownedTabs: [...owned], diagnostics: [...diagnostics], queue: allJobs().filter(j => j && !j.closed).map(j => ({ id: j.lookupId, registryState: j.registryState || "NY", tabId: j.sender.tab.id, documentId: j.sender.documentId || "", enqueuedAt: j.enqueuedAt, trialDisplay: j.trialDisplay, expiresAt: j.expiresAt, active: isActive(j), activeExpiresAt: j.activeExpiresAt, duoSlot: j.duoSlot, tab: j.tab, refreshOnly: j.refreshOnly, generation: j.generation, rateRetries: j.rateRetries, timeoutRetries: j.timeoutRetries, einLightNameStop: j.einLightNameStop, ...(P.TRIAL_ORIGIN && j.registryState === "TN" ? {tnCheckboxAttempted:j.tnCheckboxAttempted===true,tnRetryAttempt:j.tnRetryAttempt===true,tnSearchCompleted:j.tnSearchCompleted===true} : {}), detailRetryUsed: j.detailRetryUsed, detailAuthRetryUsed: j.detailAuthRetryUsed, nyLastSearchQuery: j.nyLastSearchQuery, nyDiagnostics: P.nyDiagnostics(j.nyDiagnostics), retryNotBefore: j.retryNotBefore, reloadAfterRateLimit: j.reloadAfterRateLimit, verificationRetryUsed: j.verificationRetryUsed, command: j.registryState === "AL" ? null : j.command, lastResponse: j.registryState === "AL" ? null : withoutSourcePixels(j.lastResponse), snapshotCaptures: j.snapshotCaptures || 0, ...(P.TRIAL_ORIGIN?{ilSnapshotSpentMs:j.ilSnapshotSpentMs,tnSnapshotSpentMs:j.tnSnapshotSpentMs,nmSnapshotSpentMs:j.nmSnapshotSpentMs,ncSnapshotSpentMs:j.ncSnapshotSpentMs,nySnapshotSpentMs:j.nySnapshotSpentMs,msSnapshotSpentMs:j.msSnapshotSpentMs,gaDetailSnapshotSpentByRecord:j.gaDetailSnapshotSpentByRecord,requiredCaptureSpentByState:j.requiredCaptureSpentByState}:{}), ...(P.TRIAL_ORIGIN&&j.registryState==='AL'?{alEmptySnapshotSaved:j.alEmptySnapshotSaved===true}:{}), queryRepaired: j.queryRepaired, nyFreshPageRecoveryOnly: j.nyFreshPageRecoveryOnly, nvReturnRecoveryUsed: j.nvReturnRecoveryUsed, nvPrimaryCaptureUsed: j.nvPrimaryCaptureUsed===true, ...(P.TRIAL_ORIGIN && j.registryState === "AL" ? {alFinalEmptyProtocol:j.alFinalEmptyProtocol,alFinalEmptyUsed:j.alFinalEmptyUsed,alSnapshotSpentMs:j.alSnapshotSpentMs,snapshotCaptures:j.snapshotCaptures}:{}), ...(P.TRIAL_ORIGIN && j.registryState === "NV" ? {nvVisibilityAttempted:j.nvVisibilityAttempted,nvDetailVisibilityChecked:j.nvDetailVisibilityChecked,nvPreviousVisible:j.nvPreviousVisible} : {}) })) });
+const runtimeState = () => ({ schema: 2, nextStart, laneStarts: Object.fromEntries(laneStarts), ...(P.TRIAL_ORIGIN?{tnTraffic:registryTnTrafficSnapshot()}:{}), ownedTabs: [...owned], diagnostics: [...diagnostics], queue: allJobs().filter(j => j && !j.closed).map(j => ({ id: j.lookupId, registryState: j.registryState || "NY", tabId: j.sender.tab.id, documentId: j.sender.documentId || "", enqueuedAt: j.enqueuedAt, trialDisplay: j.trialDisplay, expiresAt: j.expiresAt, active: isActive(j), activeExpiresAt: j.activeExpiresAt, duoSlot: j.duoSlot, tab: j.tab, refreshOnly: j.refreshOnly, generation: j.generation, rateRetries: j.rateRetries, timeoutRetries: j.timeoutRetries, einLightNameStop: j.einLightNameStop, ...(P.TRIAL_ORIGIN && j.registryState === "TN" ? {tnCheckboxAttempted:j.tnCheckboxAttempted===true,tnRetryAttempt:j.tnRetryAttempt===true,tnSearchCompleted:j.tnSearchCompleted===true} : {}), detailRetryUsed: j.detailRetryUsed, detailAuthRetryUsed: j.detailAuthRetryUsed, nyLastSearchQuery: j.nyLastSearchQuery, nyDiagnostics: P.nyDiagnostics(j.nyDiagnostics), retryNotBefore: j.retryNotBefore, reloadAfterRateLimit: j.reloadAfterRateLimit, verificationRetryUsed: j.verificationRetryUsed, command: j.registryState === "AL" ? null : j.command, lastResponse: j.registryState === "AL" ? null : withoutSourcePixels(j.lastResponse), snapshotCaptures: j.snapshotCaptures || 0, ...(P.TRIAL_ORIGIN?{ilSnapshotSpentMs:j.ilSnapshotSpentMs,tnSnapshotSpentMs:j.tnSnapshotSpentMs,nmSnapshotSpentMs:j.nmSnapshotSpentMs,ncSnapshotSpentMs:j.ncSnapshotSpentMs,nySnapshotSpentMs:j.nySnapshotSpentMs,nySourceSpentMs:j.nySourceSpentMs,nySourceStartedAt:j.nySourceStartedAt,msSnapshotSpentMs:j.msSnapshotSpentMs,gaDetailSnapshotSpentByRecord:j.gaDetailSnapshotSpentByRecord,requiredCaptureSpentByState:j.requiredCaptureSpentByState}:{}), ...(P.TRIAL_ORIGIN&&j.registryState==='AL'?{alEmptySnapshotSaved:j.alEmptySnapshotSaved===true}:{}), queryRepaired: j.queryRepaired, nyFreshPageRecoveryOnly: j.nyFreshPageRecoveryOnly, nvReturnRecoveryUsed: j.nvReturnRecoveryUsed, nvPrimaryCaptureUsed: j.nvPrimaryCaptureUsed===true, ...(P.TRIAL_ORIGIN && j.registryState === "AL" ? {alFinalEmptyProtocol:j.alFinalEmptyProtocol,alFinalEmptyUsed:j.alFinalEmptyUsed,alSnapshotSpentMs:j.alSnapshotSpentMs,snapshotCaptures:j.snapshotCaptures}:{}), ...(P.TRIAL_ORIGIN && j.registryState === "NV" ? {nvVisibilityAttempted:j.nvVisibilityAttempted,nvDetailVisibilityChecked:j.nvDetailVisibilityChecked,nvPreviousVisible:j.nvPreviousVisible} : {}) })) });
 /* Capture the last completed empty AL page in place; no search or verification. */
 async function performAlFinalEmpty(job,query,id,action='capture_empty') {
   const selected = action === 'capture_selected';
@@ -737,12 +737,29 @@ function armEinLightNameLimit(job, query, id) {
 }
 function startNySourceWatchdog(job, id) {
   if (!P.TRIAL_ORIGIN || job.registryState !== 'NY') return () => {};
+  const started = Date.now();
+  const saved = Number.isFinite(job.nySourceSpentMs) ? Math.max(0,job.nySourceSpentMs) : 0;
+  const interrupted = Number.isFinite(job.nySourceStartedAt) ? Math.max(0,started-job.nySourceStartedAt) : 0;
+  job.nySourceSpentMs = Math.min(30000,saved+interrupted);
+  job.nySourceStartedAt = started;
+  const remaining = 30000-job.nySourceSpentMs;
   let waiting = true;
-  const timer = setTimeout(() => {
+  const expire = () => {
     if (waiting && !job.closed && isActive(job) && job.pending === id && job.command?.id === id)
       void close(job, 'NY_CONNECTOR_SOURCE_UNRESPONSIVE');
-  }, 20000);
-  return () => { waiting = false; clearTimeout(timer); };
+  };
+  // Thirty seconds of active source work across this lookup's commands.
+  // Queueing, inter-command server work and optional evidence capture do not
+  // consume it. Successful commands and worker restart never reset the budget.
+  const timer = setTimeout(expire,Math.max(0,remaining));
+  if (remaining <= 0) expire();
+  return () => {
+    if (!waiting) return;
+    if (Date.now()-started >= remaining) expire();
+    waiting = false; clearTimeout(timer);
+    job.nySourceSpentMs = Math.min(30000,job.nySourceSpentMs+Math.max(0,Date.now()-started));
+    job.nySourceStartedAt = null;
+  };
 }
 async function performSearch(job, query, id) {
   if (job.closed) return wfReturn(job,"worker.js:performSearch:477:18:return",undefined);
@@ -764,6 +781,7 @@ async function performSearch(job, query, id) {
     } else {
     let repaired = job.queryRepaired;
     stopNySourceWatchdog = startNySourceWatchdog(job, id);
+    if(P.TRIAL_ORIGIN)await saveRuntime();
     for (;;) {
       if (job.retryNotBefore > Date.now()) await wfAwait(job,"worker.js:performSearch:493:43:await",()=>(nap(job.retryNotBefore - Date.now())));
       if (job.closed) return wfReturn(job,"worker.js:performSearch:494:22:return",undefined);
@@ -808,6 +826,10 @@ async function performSearch(job, query, id) {
             && response.ny_diagnostics?.some(d=>d.stage==='search'&&d.event==='response'&&d.http_status===400)
             && job.timeoutRetries < 1 && job.activeExpiresAt-Date.now()>15000)
           throw new Error('NY_CONNECTOR_SEARCH_HTTP_RECOVERY');
+        if (P.TRIAL_ORIGIN && ["NY_CONNECTOR_VERIFY_RESPONSE_TIMEOUT", "NY_CONNECTOR_SEARCH_RESPONSE_TIMEOUT", "NY_CONNECTOR_DETAIL_RESPONSE_TIMEOUT"].includes(response?.reason)) {
+          diagnostic('ny-source-phase-timeout', job, response.reason);
+          response = {...response,reason:'NY_CONNECTOR_SOURCE_UNRESPONSIVE'}; break;
+        }
         if (["NY_CONNECTOR_VERIFY_RESPONSE_TIMEOUT", "NY_CONNECTOR_SEARCH_RESPONSE_TIMEOUT", "NY_CONNECTOR_DETAIL_RESPONSE_TIMEOUT"].includes(response?.reason)) throw new Error(response.reason);
         if (response?.reason === "NY_CONNECTOR_RATE_LIMITED") throw new Error(response.reason);
         if (!response?.ok || !P.sameQuery(response.evidence?.query, query)) response = { ok: false, reason: response?.reason || "NY_CONNECTOR_INCOMPLETE" };
@@ -924,6 +946,7 @@ async function performSearch(job, query, id) {
     response = { ok: false, reason: /^NY_CONNECTOR_[A-Z_]+$/.test(error.message) ? error.message : "NY_CONNECTOR_INCOMPLETE", ...(error.nvSequence?{nv_readiness:error.nvSequence}:{}) };
   } finally {
     stopNySourceWatchdog();
+    if(P.TRIAL_ORIGIN && job.registryState==='NY')await saveRuntime();
   }
   clearTimeout(job.einLightNameTimer);
   if (job.closed) return wfReturn(job,"worker.js:performSearch:643:18:return",undefined);

@@ -32652,7 +32652,7 @@ def ny_connector_failure(record, code):
     }
     if trial_identity():
         comments.update({
-            "NY_CONNECTOR_SOURCE_UNRESPONSIVE": "New York did not return a usable source response within 20 seconds. The lookup was stopped; no registration status was established.",
+            "NY_CONNECTOR_SOURCE_UNRESPONSIVE": "New York did not complete this check within the 30-second source time limit. The lookup was stopped; no registration status was established.",
             "NY_CONNECTOR_RETURN_FORM_TIMEOUT": "New York did not return to its search form in time.",
             "NY_CONNECTOR_CLEAR_BUTTON_TIMEOUT": "New York did not display its Clear fields control in time.",
             "NY_CONNECTOR_CLEAR_FIELDS_TIMEOUT": "New York did not finish clearing its previous search fields.",

@@ -1,13 +1,20 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const roster=JSON.parse(fs.readFileSync(process.env.CC_REPAIR_ROSTER,'utf8'));
 assert.equal(roster.length,500);assert.equal(new Set(roster.map(x=>x.ein)).size,500);
-const worker=fs.readFileSync('deployment/staging_connector/worker.js','utf8');
+const worker=fs.readFileSync(process.env.CC_NY_WORKER_SOURCE || 'deployment/staging_connector/worker.js','utf8');
 const watchdog=worker.slice(worker.indexOf('function startNySourceWatchdog('),worker.indexOf('async function performSearch('));
-function clockModel(state='NY',trial=true){let callback,cleared=false;const closed=[];const job={registryState:state,pending:'cmd',command:{id:'cmd'}};
- const ctx={P:{TRIAL_ORIGIN:trial},isActive:()=>true,close:(j,reason)=>closed.push(reason),setTimeout:(fn,ms)=>{assert.equal(ms,20000);callback=fn;return 1;},clearTimeout:id=>{assert.equal(id,1);cleared=true;}};
- vm.createContext(ctx);vm.runInContext(watchdog,ctx);return {job,ctx,closed,fire:()=>callback?.(),start:()=>ctx.startNySourceWatchdog(job,'cmd'),cleared:()=>cleared};}
-test('500 NY inputs: 20-second source watchdog closes only the owned pending NY command; completed and changed commands stay untouched',()=>{
+function clockModel(state='NY',trial=true){let now=100000,next=0,cleared=false;const timers=new Map(),closed=[];const job={registryState:state,pending:'cmd',command:{id:'cmd'}};
+ const advance=ms=>{now+=ms;for(const [id,t] of [...timers])if(t.at<=now){timers.delete(id);t.fn();}};
+ const ctx={Date:{now:()=>now},P:{TRIAL_ORIGIN:trial},isActive:()=>true,close:(j,reason)=>{closed.push(reason);j.closed=true;},setTimeout:(fn,ms)=>{assert(ms>=0&&ms<=30000);timers.set(++next,{fn,at:now+ms});return next;},clearTimeout:id=>{timers.delete(id);cleared=true;}};
+ vm.createContext(ctx);vm.runInContext(watchdog,ctx);return {job,ctx,closed,advance,jump:ms=>now+=ms,fire:()=>advance(45000),start:(id='cmd')=>ctx.startNySourceWatchdog(job,id),cleared:()=>cleared};}
+test('500 NY inputs: data-based 30s budget spans commands, excludes queue/capture, survives restart and fences late responses',()=>{
  for(const org of roster){
+  const healthy=clockModel();healthy.job.ein=org.ein;healthy.advance(90000);let finish=healthy.start();healthy.advance(24000);finish();assert.deepEqual(healthy.closed,[]);
+  healthy.advance(40000);healthy.job.pending='next';healthy.job.command={id:'next'};finish=healthy.start('next');healthy.advance(5000);finish();assert.deepEqual(healthy.closed,[]);assert.equal(healthy.job.nySourceSpentMs,29000);
+  healthy.job.pending='third';healthy.job.command={id:'third'};finish=healthy.start('third');healthy.advance(999);assert.deepEqual(healthy.closed,[]);healthy.advance(1);assert.deepEqual(healthy.closed,['NY_CONNECTOR_SOURCE_UNRESPONSIVE']);finish();
+  const stalled=clockModel();stalled.start();stalled.advance(29999);assert.deepEqual(stalled.closed,[]);stalled.advance(1);assert.deepEqual(stalled.closed,['NY_CONNECTOR_SOURCE_UNRESPONSIVE']);
+  const late=clockModel();const stopLate=late.start();late.jump(30001);stopLate();assert.deepEqual(late.closed,['NY_CONNECTOR_SOURCE_UNRESPONSIVE']);
+  const restored=clockModel();restored.job.nySourceSpentMs=10000;restored.job.nySourceStartedAt=95000;restored.start();restored.advance(14999);assert.deepEqual(restored.closed,[]);restored.advance(1);assert.deepEqual(restored.closed,['NY_CONNECTOR_SOURCE_UNRESPONSIVE']);
   const m=clockModel();m.job.ein=org.ein;const stop=m.start();m.fire();assert.deepEqual(m.closed,['NY_CONNECTOR_SOURCE_UNRESPONSIVE']);stop();assert(m.cleared());
   const done=clockModel();const clear=done.start();clear();done.fire();assert.deepEqual(done.closed,[]);
   for(const change of [j=>j.closed=true,j=>j.pending='different',j=>j.command.id='different']){const m=clockModel();m.start();change(m.job);m.fire();assert.deepEqual(m.closed,[]);}
@@ -15,6 +22,41 @@ test('500 NY inputs: 20-second source watchdog closes only the owned pending NY 
   const legacy=clockModel('NY',false);legacy.start();legacy.fire();assert.deepEqual(legacy.closed,[]);
  }
  assert(worker.includes('stopNySourceWatchdog = startNySourceWatchdog(job, id)'));assert(worker.includes('stopNySourceWatchdog();'));
+ assert(worker.includes('nySourceSpentMs:j.nySourceSpentMs,nySourceStartedAt:j.nySourceStartedAt'));assert(worker.includes("response = {...response,reason:'NY_CONNECTOR_SOURCE_UNRESPONSIVE'}; break;"));
+});
+
+test('500 NY EINs: real form adapter with 22s verification and 5s search survives the 30s worker budget',async()=>{
+ let form=fs.readFileSync('testing/run_ny_form_guardrails.cjs','utf8').replaceAll('\r\n','\n');form=form.slice(0,form.indexOf("test('trial verified form"));
+ form=form.replaceAll("'123456789'",'einValue').replace('forceMature=false}={}',"forceMature=false,searchDelay=0,einValue='123456789'}={}");
+ form=form.replace("if(m.direction==='diagnostic')checkpoints.push(m);else resolve(m);","if(m.direction==='diagnostic'){checkpoints.push(m);onNyDiagnostic(m.ny_diagnostics);}else resolve(m);");
+ form=form.replace('      searches++;status=', '      if(searchDelay)await new Promise(r=>setTimeout(r,searchDelay/1000));searches++;status=');
+ let epoch=0,serial=0;const timers=new Map();
+ const schedule=(fn,ms)=>{timers.set(++serial,{fn,at:epoch+ms});return serial;},cancel=id=>timers.delete(id);
+ class ClockDate extends Date {static now(){return 1800000000000+epoch*1000;}}
+ const ctx={require,process:{env:{...process.env,CC_TEST_TRIAL_DIR:require('node:path').resolve('deployment/staging_connector')}},__dirname:require('node:path').resolve('testing'),module:{exports:{}},URL,Date:ClockDate,setTimeout:schedule,clearTimeout:cancel,onNyDiagnostic:()=>{}};
+ vm.runInNewContext(form+'\nmodule.exports=run;',ctx);
+ for(const org of roster){
+  const closed=[],job={ein:org.ein,registryState:'NY',pending:'cmd',command:{id:'cmd'}};
+  const controller={Date:ClockDate,P:{TRIAL_ORIGIN:true},isActive:()=>true,close:(j,reason)=>{closed.push(reason);j.closed=true;},setTimeout:(fn,ms)=>schedule(fn,ms/1000),clearTimeout:cancel};
+  vm.runInNewContext(watchdog+'\nthis.start=startNySourceWatchdog;',controller);const stop=controller.start(job,'cmd');
+  let done=false;const pending=ctx.module.exports({trial:true,verificationDelay:22000,searchDelay:5000,einValue:org.ein.replace(/\D/g,'')});pending.then(()=>done=true);
+  for(let steps=0;!done&&steps<1000;steps++){
+   for(let i=0;i<32;i++)await Promise.resolve();if(done)break;
+   const [id,t]=[...timers].sort((a,b)=>a[1].at-b[1].at)[0]||[];assert(t,'Form must complete or have a bounded pending timer');timers.delete(id);epoch=t.at;t.fn();
+  }
+  assert(done,'Form did not finish within bounded clock steps');const {reply,calls}=await pending;
+  stop();assert.equal(reply.ok,true,JSON.stringify({ein:org.ein,reason:reply.reason,diagnostics:reply.ny_diagnostics}));assert.deepEqual([...calls],['verify','search']);assert.deepEqual(closed,[]);
+ }
+});
+
+test('all normal completed checks in the latest100 retained NY attempts survive a conservative replay of their complete post-queue duration',()=>{
+ const study=JSON.parse(fs.readFileSync(process.env.CC_NY_LAST100,'utf8'));
+ assert.equal(study.selected.length,100);let covered=0;
+ for(const row of study.selected){
+  if(!row.complete||!row.first_status||['Unable to Confirm','Site Not Reachable','Registry check incomplete','Review required'].includes(row.first_status))continue;
+  assert(row.lookup_seconds_excluding_queue<30);const m=clockModel();const finish=m.start();m.advance(row.lookup_seconds_excluding_queue*1000);finish();assert.deepEqual(m.closed,[]);covered++;
+ }
+ assert.equal(covered,study.summary.healthy_checks);assert.equal(covered,97);
 });
 const uiSource=fs.readFileSync('web-staging/identity-review.js','utf8');
 class El{constructor(tag){this.tag=tag;this.children=[];this.attributes={};this.handlers={};this.textContent='';}appendChild(e){this.children.push(e);return e;}setAttribute(k,v){this.attributes[k]=v;}getAttribute(k){return this.attributes[k];}addEventListener(k,fn){this.handlers[k]=fn;}}
