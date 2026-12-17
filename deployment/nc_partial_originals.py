@@ -23,11 +23,26 @@ def _finish(master, record):
     flow = record[KEY]
     token = ss.REFERENCES.set(record.get('source_snapshots', []))
     try:
-        data = review.from_failure(master, {**record, 'pending': flow['pending']}, _payload(flow))
+        context = review.from_failure(master, {**record, 'pending': flow['pending']},
+                                      _payload(flow), context_only=True)
+        if context is None:
+            return 409, {'error': 'The North Carolina candidate scope changed or expired.'}
+        data, choices = context
+        saved = {r.get('identifier') for r in record.get('source_snapshots', [])}
+        checks = []
+        for row in choices['records']:
+            observed = flow.get('profiles', {}).get(row['identifier'], {})
+            checks.append({'identifier': row['identifier'], 'source_url': row['url'],
+                'status': observed.get('status', 'not_read'),
+                'reason': observed.get('reason', ''),
+                'snapshot_available': row['identifier'] in saved})
+        # These observations enter the existing signed review before it is
+        # packed, so confirmation/rejection cannot lose their record binding.
+        data['nc_incomplete_source']['profile_checks'] = checks
+        master.attach_identity_review(data, choices)
+        data = master.confirmation_result_for_public(data)
     finally:
         ss.REFERENCES.reset(token)
-    if data is None:
-        return 409, {'error': 'The North Carolina candidate scope changed or expired.'}
     data['nc_candidate_originals'] = {'schema': 1, 'attempted': flow.get('attempted', 0),
         'saved': len({r.get('identifier') for r in record.get('source_snapshots', [])
                       if r.get('identifier') in flow['identifiers']}),
@@ -93,6 +108,11 @@ def advance(master, record, payload, action):
     if pending.get('query') != query:
         return 409, {'error': 'The North Carolina profile command changed.'}
     if action == 'fail' or time.time() >= flow['deadline']:
+        reason = ('time_limit' if time.time() >= flow['deadline'] else
+                  'source_error' if payload.get('reason') == 'NY_CONNECTOR_REGISTRY_NC_PROFILE_SOURCE_ERROR'
+                  else 'time_limit' if payload.get('reason') in
+                    {'NY_CONNECTOR_TIMEOUT', 'NY_CONNECTOR_TAB_READY_TIMEOUT'} else 'unavailable')
+        flow.setdefault('profiles', {})[row['identifier']] = {'status': 'unavailable', 'reason': reason}
         return _finish(master, record)
     try:
         evidence = master.final_four_clean_evidence(payload.get('evidence'), query)
@@ -104,5 +124,6 @@ def advance(master, record, payload, action):
     except (ValueError, TypeError, KeyError):
         return 409, {'error': 'The North Carolina original differs from the observed candidate.'}
     ss.connector_archive(record, payload, query, evidence)
+    flow.setdefault('profiles', {})[row['identifier']] = {'status': 'read', 'reason': ''}
     flow['index'] += 1
     return _next(master, record, context)

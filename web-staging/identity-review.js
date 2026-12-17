@@ -215,6 +215,12 @@
         : 'Accept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.', 'mt-1 text-xs text-slate-600');
       if (review.exclusive && ['OK','NC'].includes(result.state) && review.candidates.length > 1)
         add(box, 'p', 'Choosing one record excludes the other options. You can also explicitly reject an excluded record.', 'mt-1 text-xs text-slate-600');
+      if (result.state === 'NC' && result.nc_incomplete_source?.schema === 1) {
+        const source = result.nc_incomplete_source;
+        if ([source.displayed_total, source.returned_cards].every(n => Number.isInteger(n) && n >= 0 && n <= 100)
+            && source.displayed_total !== source.returned_cards)
+          add(box, 'p', `North Carolina reports ${source.displayed_total} results but displays ${source.returned_cards} records. The search remains incomplete.`, 'mt-2 text-xs text-amber-800 whitespace-normal');
+      }
       for (const candidate of review.candidates) {
         const card = add(box, 'div', '', 'mt-3 rounded-md border border-slate-200 p-3');
         if (review.exclusive && candidate.suggested) add(card, 'p', 'Suggested match · confirm before using its status', 'mb-1 text-xs font-semibold text-slate-900');
@@ -236,6 +242,19 @@
           add(card, 'p', `IRS metadata shows group exemption ${group.group_exemption_number}. Confirm whether this state's record applies to the entered organization; a group relationship alone does not establish coverage.`, 'mt-1 text-xs text-slate-600');
         }
         add(card, 'p', [candidate.raw_status, candidate.expiration ? `Expiration: ${candidate.expiration}` : ''].filter(Boolean).join(' · '), 'mt-1 text-xs text-slate-600');
+        if (result.state === 'NC' && result.nc_incomplete_source?.schema === 1
+            && Array.isArray(result.nc_incomplete_source.profile_checks)) {
+          const checked = result.nc_incomplete_source.profile_checks.find(item =>
+            item?.identifier === candidate.identifier && item.source_url === candidate.source_url);
+          if (checked?.status === 'unavailable') add(card, 'p', checked.reason === 'source_error'
+            ? 'Profile unavailable: North Carolina returned an error. Only the search-result card was readable; no profile snapshot is available.'
+            : checked.reason === 'time_limit'
+            ? 'Profile unavailable within this check’s time limit. Only the search-result card was readable; no profile snapshot is available.'
+            : 'Profile unavailable during this check. Only the search-result card was readable; no profile snapshot is available.', 'mt-2 text-xs text-amber-800 whitespace-normal');
+          else if (checked?.status === 'not_read') add(card, 'p', 'This profile was not read during the check. Only the search-result card is available.', 'mt-2 text-xs text-amber-800 whitespace-normal');
+          else if (checked?.status === 'read' && checked.snapshot_available === false)
+            add(card, 'p', 'Profile read successfully; its snapshot is unavailable for this check.', 'mt-2 text-xs text-slate-600 whitespace-normal');
+        }
         if (candidate.decision !== 'reject' && !(result.success === true && (result.status === 'Not Registered'
           || result.state === 'IL' && result.status === 'Not Registered / Non-Compliant'))) renderEvidence(card, candidate);
         if (candidate.decision) add(card, 'p', candidate.implicit_decision === true && ['OK','NC'].includes(result.state)
