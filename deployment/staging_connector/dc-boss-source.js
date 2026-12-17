@@ -170,13 +170,13 @@ const CCDCSource=(()=>{
  }
  async function captureOne(d,sender,signal,activeBudgetMs=30000,requireCorporate=false,corporateProof=null){
   const start=Date.now(),steps=[];let end=Math.min(start+activeBudgetMs,d.expires_at*1000),owned=null,tab=null,attached=false,closed=false,rail=null,selection=null;
-  let onCancel;
+  let onCancel,inspectionHandoffReused=false;
   const cancelled=new Promise((_,reject)=>{onCancel=()=>reject(Error('source_cancelled'));signal?.addEventListener('abort',onCancel,{once:true});});
   // Attach a handler before any source operation so an early cancellation is contained.
   cancelled.catch(()=>{});
   const check=()=>{if(signal?.aborted)throw Error('source_cancelled');};
   function limited(p,label,late,reserve=null){const at=Date.now();let timer;return Promise.race([cancelled,Promise.resolve(p).then(v=>{if(closed||signal?.aborted){late?.(v);throw Error('closed');}return v;}),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout:'+label)),Math.max(1,Math.min(reserve===null?(label==='create'?Math.max(1,end-Date.now()-3000):3000):Math.max(1,end-Date.now()-reserve),end-Date.now())));})]).finally(()=>{clearTimeout(timer);steps.push({phase:label,seconds:(Date.now()-at)/1000});});}
-  function captureTiming(finished){const seconds=(finished-start)/1000,queue_seconds=steps.find(s=>s.phase==='queue')?.seconds||0;return {seconds,queue_seconds,active_seconds:seconds-queue_seconds,steps,...(selection?{selection}: {})};}
+  function captureTiming(finished){const seconds=(finished-start)/1000,queue_seconds=steps.find(s=>s.phase==='queue')?.seconds||0;return {seconds,queue_seconds,active_seconds:seconds-queue_seconds,inspection_handoff_reused:inspectionHandoffReused,steps,...(selection?{selection}: {})};}
   const command=(method,params={},reserve=null,label=method)=>{check();return limited((async()=>{
     if(method==='Page.captureScreenshot'&&typeof CCOwnedSourcePixels!=='undefined'){
       try{return await CCOwnedSourcePixels.capture(tab.id,params,{deadline:end-(reserve||1000),alive:()=>!closed&&!signal?.aborted});}
@@ -195,7 +195,13 @@ const CCDCSource=(()=>{
    // Queue time is separate from the 30-second active capture allowance. The
    // rail keeps its three-second reserve; retain five more for useful source
    // work without extending the signed request or taking an extra window.
-   try {rail=await CCSourceRail.acquire(sender,'DC',d.deadline_schema===1?d.expires_at*1000-5000:Math.min(start+60000,d.expires_at*1000)-5000,d.run_id,signal);check();}
+   try {
+    rail=d.deadline_schema===1&&typeof CCDCBossDiscovery!=='undefined'&&typeof CCDCBossDiscovery.takeCaptureRail==='function'
+      ?await CCDCBossDiscovery.takeCaptureRail(d,sender,signal):null;
+    inspectionHandoffReused=!!rail;
+    if(!rail)rail=await CCSourceRail.acquire(sender,'DC',d.deadline_schema===1?d.expires_at*1000-5000:Math.min(start+60000,d.expires_at*1000)-5000,d.run_id,signal);
+    check();
+   }
    finally {steps.push({phase:'queue',seconds:(Date.now()-queued)/1000});}
    end=Math.min(d.deadline_schema===1?d.expires_at*1000:start+60000,Date.now()+activeBudgetMs,d.expires_at*1000);if(rail)rail.job.activeExpiresAt=end;
    if(auroraBackgroundTrial(sender)){

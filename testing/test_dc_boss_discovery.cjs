@@ -16,7 +16,7 @@ function browserModel(item,mode='healthy'){
  if(mode==='changed-name')body.data.licensingResults[0].licenseeName=item.name+' DIFFERENT';
  const emit=(method,params)=>{for(const h of handlers)h({tabId:901},method,params);};
  const chrome={runtime:{id:'local-extension',onMessage:{addListener(fn){capabilityListener=fn;}}},
-  tabs:{async create(options){assert.equal(options.active,false);log.push('create');return {id:901};},async remove(id){assert.equal(id,901);closed=true;log.push('remove');}},
+  tabs:{async get(id){assert.equal(id,700);return {id,windowId:4,url:'https://charityclarity-final-four-29-2.onrender.com/'};},async create(options){assert.equal(options.active,false);log.push('create');return {id:901};},async remove(id){assert.equal(id,901);closed=true;log.push('remove');}},
   windows:{async remove(){throw Error('No window created in the background-tab model');}},
   debugger:{onEvent:{addListener:h=>handlers.add(h),removeListener:h=>handlers.delete(h)},
    async attach(target){assert.equal(target.tabId,901);attached=true;log.push('attach');},
@@ -48,11 +48,17 @@ function browserModel(item,mode='healthy'){
  const sandbox={chrome,CCSourceRail:rail,auroraBackgroundTrial:()=>true,URL,Date,Promise,JSON,Set,Uint8Array,TextDecoder,atob,AbortController,
   setTimeout:(fn,ms)=>setTimeout(fn,ms===100?0:ms),clearTimeout,module:{exports:{}}};
  vm.runInNewContext(source,sandbox);
- return {api:sandbox.module.exports,log,state:()=>({closed,attached,handlers:handlers.size,queries,submittedAt}),
+ return {api:sandbox.module.exports,log,releaseRail:rail.release,state:()=>({closed,attached,handlers:handlers.size,queries,submittedAt}),
   capabilityReply(){let reply;capabilityListener({action:'cc-dc-boss-capability'},
     {id:'local-extension',frameId:0,tab:{id:700},url:'https://charityclarity-final-four-29-2.onrender.com/'},r=>{reply=r;});return reply;}};
 }
 const sender={tab:{id:700,windowId:4},url:'https://charityclarity-final-four-29-2.onrender.com/'};
+async function completeHandoff(model,d){
+ if(d.operation!=='inspect')return;
+ const rail=await model.api.takeCaptureRail({...d,operation:'detail',deadline_schema:1,
+  identifier:d.targets[0].identifier,name:d.targets[0].name},sender,new AbortController().signal);
+ assert.ok(rail);assert.equal(model.api.pendingCaptureRails(),0);await model.releaseRail(rail);
+}
 
 test('500 distinct actual organizations: ordinary search and exact detail share one source deadline and clean ownership',async()=>{
  assert.equal(roster.length,500);assert.equal(new Set(roster.map(x=>x.ein)).size,500);
@@ -63,6 +69,7 @@ test('500 distinct actual organizations: ordinary search and exact detail share 
    assert.equal(model.api.valid(d),true);
    const r=await model.api.capture(d,sender,new AbortController().signal);
    assert.equal(r.ok,true,JSON.stringify(r));assert.equal(r.request,d);
+   await completeHandoff(model,d);
    if(operation==='discover'){
     assert.equal(r.receipts.length,1);assert.equal(r.receipts[0].term,item.name);
     assert.equal(r.receipts[0].rows[0].licenseeName,item.name);
@@ -105,8 +112,9 @@ test('500 distinct recorded organizations: boundary whitespace completes discove
  const proof=[];
  for(const item of roster){
   for(const operation of ['discover','inspect']){
-   const model=browserModel(item,'edge-whitespace'),r=await model.api.capture(request(item,operation),sender,new AbortController().signal);
+   const model=browserModel(item,'edge-whitespace'),d=request(item,operation),r=await model.api.capture(d,sender,new AbortController().signal);
    assert.equal(r.ok,true,JSON.stringify(r));
+   await completeHandoff(model,d);
    if(operation==='discover')assert.equal(r.receipts[0].rows[0].licenseeName,item.name);
    else assert.ok(r.details[0].public_text.includes(item.name));
    assert.equal(model.state().queries,1);assert.equal(model.state().closed,true);assert.equal(model.state().handlers,0);

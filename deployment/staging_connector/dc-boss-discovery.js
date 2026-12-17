@@ -7,6 +7,49 @@ const CCDCBossDiscovery=(()=>{
  const API='https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details';
  const BASE=['discovery_schema','ein','expires_at','issued_at','name','operation','run_id','state','url'];
  const text=s=>typeof s==='string'&&s.trim().length>0&&s.length<=300;
+ const captureRails=new Map();
+ const railKey=(d,sender)=>sender?.tab?.id+':'+d.run_id;
+ async function releaseCaptureRail(held){
+  if(captureRails.get(held.key)!==held)return;
+  captureRails.delete(held.key);clearTimeout(held.timer);
+  await CCSourceRail.release(held.rail);
+ }
+ function holdCaptureRail(d,sender,rail){
+  if(!rail||d.operation!=='inspect'||!valid(d)||!auroraBackgroundTrial(sender)
+     ||!Number.isInteger(sender?.tab?.id)||!Number.isInteger(sender.tab.windowId)
+     ||typeof sender.url!=='string'||captureRails.size>=2)return false;
+  const duration=Math.min(2000,d.expires_at*1000-Date.now()-8000),key=railKey(d,sender);
+  if(duration<=0||captureRails.has(key))return false;
+  const held={key,rail,request:{...d,targets:d.targets.map(t=>({...t}))},origin:sender.tab.id,window:sender.tab.windowId,
+   url:sender.url,document:sender.documentId||'',until:Date.now()+duration,timer:null};
+  captureRails.set(key,held);
+  held.timer=setTimeout(()=>{releaseCaptureRail(held).catch(()=>{});},duration);
+  return true;
+ }
+ async function takeCaptureRail(d,sender,signal){
+  const held=captureRails.get(railKey(d,sender));if(!held)return null;
+  if(Date.now()>=held.until){await releaseCaptureRail(held);return null;}
+  const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(d.state!=='DC'||d.operation!=='detail'||d.deadline_schema!==1
+     ||d.ein!==held.request.ein||d.run_id!==held.request.run_id
+     ||d.issued_at!==held.request.issued_at||d.expires_at!==held.request.expires_at
+     ||sender?.tab?.id!==held.origin||sender.tab.windowId!==held.window
+     ||sender.url!==held.url||(sender.documentId||'')!==held.document
+     ||!held.request.targets.some(t=>t.identifier===d.identifier&&norm(t.name)===norm(d.name)))return null;
+  if(signal?.aborted){await releaseCaptureRail(held);return null;}
+  let timer;
+  try{
+   const origin=await Promise.race([chrome.tabs.get(held.origin),new Promise(resolve=>{
+    timer=setTimeout(()=>resolve(null),Math.max(1,held.until-Date.now()));
+   })]);
+   if(captureRails.get(held.key)!==held)return null;
+   if(signal?.aborted||Date.now()>=held.until||!origin||origin.url!==held.url||origin.windowId!==held.window){
+    await releaseCaptureRail(held);return null;
+   }
+  }catch{await releaseCaptureRail(held);return null;}
+  finally{clearTimeout(timer);}
+  captureRails.delete(held.key);clearTimeout(held.timer);return held.rail;
+ }
  function valid(d){
   if(!d||d.state!=='DC'||d.discovery_schema!==1||d.url!==SEARCH||!/^\d{9}$/.test(d.ein)||d.ein==='000000000'
     ||!text(d.name)||!/^[a-f0-9]{32}$/.test(d.run_id)||![d.issued_at,d.expires_at].every(Number.isFinite)
@@ -124,7 +167,7 @@ const CCDCBossDiscovery=(()=>{
  }
  async function capture(d,sender,signal){
   const started=Date.now();let tab=null,owned=null,attached=false,closed=false,rail=null,current=null,end=d.expires_at*1000;
-  const receipts=[],details=[];
+  const receipts=[],details=[];let completedInspection=false;
   const check=()=>{if(closed||signal?.aborted)throw Error('source_cancelled');if(Date.now()>=end)throw Error('source_lookup_deadline');};
   const limited=async(p,label,ms=4000,late=null)=>{
    check();let timer,onAbort;
@@ -201,7 +244,7 @@ const CCDCBossDiscovery=(()=>{
     }
     if(!completed)throw Error('source_lookup_deadline');
    }
-   check();return {ok:true,request:d,...(d.operation==='discover'?{receipts}:{details}),
+   check();completedInspection=d.operation==='inspect';return {ok:true,request:d,...(d.operation==='discover'?{receipts}:{details}),
     timing:{seconds:(Date.now()-started)/1000,queue_seconds:(queueEnded-started)/1000}};
   }catch(error){return {ok:false,reason:String(error.message||'source_unavailable').slice(0,100),request:d,
     completed_searches:receipts.length,completed_details:details.length,receipts,details};}
@@ -211,10 +254,12 @@ const CCDCBossDiscovery=(()=>{
    if(attached&&tab)cleanup.push(chrome.debugger.detach({tabId:tab.id}).catch(()=>{}));
    if(owned)cleanup.push(chrome.windows.remove(owned.id).catch(()=>{}));else if(tab)cleanup.push(chrome.tabs.remove(tab.id).catch(()=>{}));
    let cleanupTimer;await Promise.race([Promise.allSettled(cleanup),new Promise(resolve=>{cleanupTimer=setTimeout(resolve,500);})]);clearTimeout(cleanupTimer);
-   if(rail)await CCSourceRail.release(rail);
+   // Keep only the existing background position through the same run's short
+   // interpretation/capture handoff. No source tab, extra slot or new clock.
+   if(rail&&!(completedInspection&&holdCaptureRail(d,sender,rail)))await CCSourceRail.release(rail);
   }
  }
- return {valid,pageStep,publicRows,capture};
+ return {valid,pageStep,publicRows,capture,holdCaptureRail,takeCaptureRail,pendingCaptureRails:()=>captureRails.size};
 })();
 if(typeof module!=='undefined')module.exports=CCDCBossDiscovery;
 if(typeof chrome!=='undefined')chrome.runtime.onMessage.addListener((message,sender,respond)=>{
