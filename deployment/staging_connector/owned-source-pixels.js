@@ -134,10 +134,10 @@ const CCOwnedSourcePixels=(()=>{
     if(!contentVaries)return true;
     // A late white veil can outlast its blue arc. Inspect the actual labels,
     // excluding the still-painted logo, footer and chat button.
-    let faintLabels=0,readableHeaderInk=0;
+    let faintLabels=0,readableHeaderInk=0,panelInk=0;
     const readablePanel=count(.26,.30,.90,.72,(r,g,b)=>{
-      const v=luma(r,g,b);if(v>=220&&v<250)faintLabels++;
-      return v<220;
+      const v=luma(r,g,b);if(v>=150&&v<250)faintLabels++;
+      return v<150&&++panelInk>=5;
     });
     if(!readablePanel&&faintLabels>=40) {
       count(.04,.04,.94,.20,(r,g,b)=>luma(r,g,b)<130&&++readableHeaderInk>=40);

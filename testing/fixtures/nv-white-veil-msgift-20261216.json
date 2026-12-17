@@ -1,0 +1,15 @@
+{
+  "source_pdf": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\state-reliability-20261215\\focused-nv-zk\\12\\NV-ORIGINAL.pdf",
+  "source_pdf_sha256": "e42b3d20578aae5cfac4448438e293be53b4e7694ad0d8c5afab2a667a06f4b2",
+  "source_case": 12,
+  "release": "29.2ZK",
+  "baseline_commit": "8945da2",
+  "embedded_JPEG_bytes_unchanged": true,
+  "pixel_editing": false,
+  "sha256": "284d97f2dc08549d92424ef3f87a3c963b84077ca257f0f3c41607e1d7b730a6",
+  "source_dimensions": [
+    1641,
+    927
+  ],
+  "review": "record text under a white veil, no blue spinner required"
+}
