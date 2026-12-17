@@ -11039,6 +11039,8 @@ def final_four_connector_request(payload, origin):
         if (state == "NC" and mode == "standard" and trial_identity()
                 and payload.get("evidence_protocol") == "nc-selected-history-v1"):
             record["nc_selected_history"] = True
+        if state == 'NC' and mode == 'standard' and payload.get('nc_partial_originals_protocol') == 'nc-partial-originals-v1':
+            record['nc_partial_originals_protocol'] = True
         if (state == "NV" and mode == "standard" and trial_identity()
                 and payload.get("evidence_protocol") == "nv-contains-empty-v1"):
             record["nv_contains"] = True
@@ -11099,11 +11101,18 @@ def final_four_connector_request(payload, origin):
         if record.get("nd_evidence_result"):
             from deployment.nd_consensus_evidence import finish_detail
             return finish_detail(sys.modules[__name__], record, payload, action)
+        if record.get('nc_partial_originals'):
+            from deployment.nc_partial_originals import advance
+            return advance(sys.modules[__name__], record, payload, action)
         if action == "fail":
             from deployment.search_history import failed_receipt
             failed_receipt(record,payload,time.time())
             reason = payload.get("reason")
             pending = record.get("pending")
+            from deployment.nc_partial_originals import begin
+            originals = begin(sys.modules[__name__], record, payload)
+            if originals is not None:
+                return originals
             from deployment.nc_incomplete_review import from_failure as nc_incomplete_review
             review = nc_incomplete_review(sys.modules[__name__], record, payload)
             if review is not None:

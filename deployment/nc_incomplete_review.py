@@ -24,7 +24,7 @@ def policy_status(row):
     return 'Delinquent', 'conservative_incomplete_filing_information'
 
 
-def from_failure(master, record, payload):
+def from_failure(master, record, payload, *, context_only=False):
     if not (master.trial_identity() or {}).get('permanent_staging'):
         return None
     pending = record.get('pending') or {}
@@ -89,6 +89,8 @@ def from_failure(master, record, payload):
                                       'displayed_total':part['displayed_total'],'returned_cards':len(raw_rows)})
     context={'records':candidates,'search_complete':False,'exclusive':True,
              'owner':[record['email'],record['device']]}
+    if context_only:
+        return data, context
     master.attach_identity_review(data,context)
     return master.confirmation_result_for_public(data) if (data.get('identity_review') or {}).get('candidates') else None
 

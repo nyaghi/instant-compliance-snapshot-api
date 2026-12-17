@@ -1112,7 +1112,10 @@ async function performSearch(job, query, id) {
     job.tnSearchCompleted = true;
   allowTnRetry(job, query, response);
   post(job, job.lastResponse);
-  if (!response.ok) close(job);
+  const ncPartialOriginals=P.TRIAL_ORIGIN && job.registryState==='NC' && query.operation==='search'
+    && response.reason==='NY_CONNECTOR_REGISTRY_NC_RESULT_COUNT_MISMATCH'
+    && job.ncPartialProfiles?.commandId===id && P.sameQuery(job.ncPartialProfiles.query,query);
+  if (!response.ok && !ncPartialOriginals) close(job);
 }
 async function performRefresh(job, id) {
   if (job.closed) return wfReturn(job,"worker.js:performRefresh:700:18:return",undefined);
@@ -1216,7 +1219,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     return false;
   }
   if (!allowedSender(sender) || !P.validId(message?.id) || message.action !== "ping") return false;
-  boot.then(() => respond({ ok: true, version: chrome.runtime.getManifest().version, capabilities: ["lookup-tab-v1", "verification-retry-v1", "search-verification-retry-v1", "search-schema-errors-v1", "nullable-ein-v1", "queue-v1", "origin-window-v1", "connection-recovery-v1", "recovery-causes-v1", "cleanup-ack-v1", "timeout-recovery-v1", "resume-v1", "verified-detail-v1", "detail-navigation-v1", "il-ga-public-dom-v1", "ga-exempt-record-v1", "ga-legacy-rows-v1", "il-ga-complete-search-v2", "il-session-reuse-v1", "il-large-pages-v1", "il-dom-events-v1", "il-verification-visibility-v1", "aurora-alerts-exclusive-v1", "ein-light-name-20s-v1", ...(P.TRIAL_ORIGIN ? ["final-four-public-v1","al-final-empty-v1","al-selected-capture-v1","owned-source-frame-v1","nc-selected-history-v1","nd-firststop-v1","tn-co-detail-v1","tn-grid-readiness-v1"] : [])], recovery: { phase: repair.phase || "idle", nextAllowedAt: repair.nextAllowedAt || 0, verifiedAt: repair.finishedAt || 0 } }), () => respond({ ok: false, reason: "NY_CONNECTOR_INTERRUPTED" }));
+  boot.then(() => respond({ ok: true, version: chrome.runtime.getManifest().version, capabilities: ["lookup-tab-v1", "verification-retry-v1", "search-verification-retry-v1", "search-schema-errors-v1", "nullable-ein-v1", "queue-v1", "origin-window-v1", "connection-recovery-v1", "recovery-causes-v1", "cleanup-ack-v1", "timeout-recovery-v1", "resume-v1", "verified-detail-v1", "detail-navigation-v1", "il-ga-public-dom-v1", "ga-exempt-record-v1", "ga-legacy-rows-v1", "il-ga-complete-search-v2", "il-session-reuse-v1", "il-large-pages-v1", "il-dom-events-v1", "il-verification-visibility-v1", "aurora-alerts-exclusive-v1", "ein-light-name-20s-v1", ...(P.TRIAL_ORIGIN ? ["final-four-public-v1","al-final-empty-v1","al-selected-capture-v1","owned-source-frame-v1","nc-selected-history-v1","nc-partial-originals-v1","nd-firststop-v1","tn-co-detail-v1","tn-grid-readiness-v1"] : [])], recovery: { phase: repair.phase || "idle", nextAllowedAt: repair.nextAllowedAt || 0, verifiedAt: repair.finishedAt || 0 } }), () => respond({ ok: false, reason: "NY_CONNECTOR_INTERRUPTED" }));
   return true;
 });
 chrome.runtime.onConnect.addListener(port => {

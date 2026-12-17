@@ -1843,13 +1843,20 @@ async function registryNorthCarolinaQuery(job,query) {
     }
     if(result && Object.hasOwn(result,'nc_card_field'))delete result.nc_card_field;
     phase(`rows-${result?.ok?'complete':result?.reason||'incomplete'}`);
-    if(result?.ok && result.evidence?.complete===true) {
+    const partial=result?.nc_partial_candidates;
+    const partialProfiles=P.TRIAL_ORIGIN && result?.ok===false
+      && result.reason==='NY_CONNECTOR_REGISTRY_NC_RESULT_COUNT_MISMATCH'
+      && partial?.schema===1 && partial.state==='NC' && P.sameQuery(partial.query,query)
+      && partial.complete===false && partial.verification_pending===false
+      && partial.source_url==='https://www.sosnc.gov/online_services/search/Charities_Results'
+      && Array.isArray(partial.rows) && partial.rows.length>0 && partial.rows.length<=100;
+    if(result?.ok && result.evidence?.complete===true || partialProfiles) {
       for(const entry of Array.isArray(result.diagnostics)?result.diagnostics.slice(0,1):[]) {
         if(entry?.phase==='pending-count' && [entry.displayed,entry.cards,entry.groups].every(n=>Number.isInteger(n)&&n>=0&&n<=100))
           diagnostic('nc-count',job,`Pending application cards retained: displayed=${entry.displayed}; cards=${entry.cards}; groups=${entry.groups}`);
       }
       job.ncProfiles ||= Object.create(null);
-      for(const row of result.evidence.rows||[]) {
+      for(const row of (partialProfiles?partial.rows:result.evidence.rows)||[]) {
         const application=!row.License
           && (row.Status==='In-Process'&&['In-Process','Charitable Organization'].includes(row['CSL Type'])
             ||['Withdrawn','Expired License'].includes(row.Status)&&row['CSL Type']==='In-Process')
@@ -1857,6 +1864,7 @@ async function registryNorthCarolinaQuery(job,query) {
         const identifier=application?'NCAPP-'+row.profile_url.split('/').pop():row.License;
         if(identifier)job.ncProfiles[identifier]=row.profile_url;
       }
+      if(partialProfiles)job.ncPartialProfiles={commandId:job.command?.id,query:JSON.parse(JSON.stringify(query))};
     }
     return wfReturn(job,"registry-worker.js:registryNorthCarolinaQuery:1248:4:return",(result));
   }

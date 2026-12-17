@@ -565,6 +565,8 @@ def final_four_asset(name, text):
         replace('    return pending;', '')
         replace('state: registryState = "NY", signal })', 'state: registryState = "NY", signal, mode = "standard", sales_cutoff_seconds })')
         replace('...(Array.isArray(alternate_names) ? {alternate_names} : {})', '...(mode==="sales" ? {alternate_names:[]} : (Array.isArray(alternate_names) ? {alternate_names} : {}))')
+        replace('...(evidenceProtocol ? {evidence_protocol:evidenceProtocol}:{}),',
+                '...(evidenceProtocol ? {evidence_protocol:evidenceProtocol}:{}),...(registryState==="NC" && mode==="standard" && connection.capabilities?.includes("nc-partial-originals-v1") ? {nc_partial_originals_protocol:"nc-partial-originals-v1"}:{}),')
         replace('{NY:"New York",IL:"Illinois",GA:"Georgia"}', '{NY:"New York",IL:"Illinois",GA:"Georgia",AL:"Alabama",NC:"North Carolina",NV:"Nevada",TN:"Tennessee",NM:"New Mexico",MS:"Mississippi"}')
         replace('    const supported = c =>', '    const finalFour = ["AL","NC","NV","TN","NM","MS"].includes(registryState);\n    const supported = c => (!finalFour || c.capabilities?.includes("final-four-public-v1")) &&')
         replace('mode = "standard", sales_cutoff_seconds })', 'mode = "standard", sales_cutoff_seconds, alertLease, extensionRefresh, onTennesseeAdmission, onTennesseeProgress })')
@@ -625,10 +627,14 @@ def final_four_asset(name, text):
           ? state.nv_followup_ms : null;
         const nvTimeout = nvFollowup !== null && nvFollowup < lookupDeadline - Date.now()
           ? AbortSignal.timeout(nvFollowup) : null;
+        const ncOriginalsDeadline=registryState==="NC" && state.nc_partial_originals?.schema===1
+          && Number.isFinite(state.nc_partial_originals.deadline) ? state.nc_partial_originals.deadline*1000 : null;
+        const ncOriginalsTimeout=ncOriginalsDeadline!==null
+          ? AbortSignal.timeout(Math.max(1,Math.min(30000,ncOriginalsDeadline-Date.now(),lookupDeadline-Date.now()))) : null;
         let completed;
         trace("browser query started", state.query);''')
         replace('          const searchSignal = (recoveryUsed || finalFour) ? AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(Math.max(1, lookupDeadline-Date.now()))]) : signal;',
-                '          const searchSignal = (recoveryUsed || finalFour) ? AbortSignal.any([...(signal ? [signal] : []), ...(nvTimeout ? [nvTimeout] : []), AbortSignal.timeout(Math.max(1, lookupDeadline-Date.now()))]) : signal;')
+                '          const searchSignal = (recoveryUsed || finalFour) ? AbortSignal.any([...(signal ? [signal] : []), ...(nvTimeout ? [nvTimeout] : []), ...(ncOriginalsTimeout ? [ncOriginalsTimeout] : []), AbortSignal.timeout(Math.max(1, lookupDeadline-Date.now()))]) : signal;')
         replace('          completed = await bridge("search",', '''          if (nvFollowup === 0) {
             completed = {ok:false,reason:"NY_CONNECTOR_NV_FOLLOWUP_TIMEOUT"};
           } else completed = await bridge("search",''')

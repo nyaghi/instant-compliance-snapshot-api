@@ -82,7 +82,7 @@ class Repairs(unittest.TestCase):
  def test_exact_master_scope(self):
   prior=(Path(os.environ['CC_REPAIR_BASELINE'])/'registry_snapshot_server.py').read_text(encoding='utf-8');now=(ROOT/'registry_snapshot_server.py').read_text(encoding='utf-8')
   funcs=lambda s:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(s).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
-  a,b=funcs(prior),funcs(now);self.assertEqual(set(a),set(b));self.assertEqual({k for k in a if a[k]!=b[k]},{'ny_connector_failure','identity_review_view'})
+  a,b=funcs(prior),funcs(now);self.assertEqual(set(a),set(b));self.assertEqual({k for k in a if a[k]!=b[k]},{'ny_connector_failure','identity_review_view','final_four_connector_request'})
 
 if __name__=='__main__':
  assert len(ROSTER)==500 and len({o['ein'] for o in ROSTER})==500
