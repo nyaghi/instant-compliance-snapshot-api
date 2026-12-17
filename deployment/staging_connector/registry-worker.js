@@ -934,7 +934,12 @@ async function registryReady(job, oldDocument = null, path = null, budgetMs = 45
             request?.search_route===true && request.status===429))
           throw new Error('NY_CONNECTOR_NC_RATE_LIMITED');
       }
-      if(job.registryState==='NC' && value?.source_failure==='REGISTRY_NC_PROFILE_SOURCE_ERROR')
+      // A reload can briefly answer from the old warning document. Apply the
+      // source error only to the fresh document on the requested route, just
+      // as successful readiness below requires. Keep the original deadline.
+      if(job.registryState==='NC' && value?.source_failure==='REGISTRY_NC_PROFILE_SOURCE_ERROR'
+          && (!P.TRIAL_ORIGIN || typeof value.documentId==='string' && value.documentId.length>0
+            && value.documentId!==oldDocument && (!path || new URL(value.url).pathname===path)))
         throw new Error('NY_CONNECTOR_REGISTRY_NC_PROFILE_SOURCE_ERROR');
       if(job.registryState==='NM' && value?.source_failure==='REGISTRY_NM_SOURCE_ERROR')
         throw new Error('NY_CONNECTOR_REGISTRY_NM_SOURCE_ERROR');
