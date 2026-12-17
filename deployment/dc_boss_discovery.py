@@ -343,9 +343,11 @@ def unavailable(scope,outcome,*,store=None):
     reason=outcome.get('reason')
     if not same_request(observed,expected) or not isinstance(reason,str) or not re.fullmatch(r'[a-zA-Z0-9_.:-]{1,100}',reason):
         raise ValueError('DC failure belongs to another query')
-    unreachable=(reason in {'source_verification_required','source_response_failed','unexpected_source_route'}
+    timed_out=reason in {'source_response_timeout','source_lookup_deadline'}
+    unreachable=(timed_out or reason in {'source_verification_required','source_response_failed','unexpected_source_route'}
                  or bool(re.fullmatch(r'source_http_(?:401|403|408|429|500|502|503|504)',reason)))
-    explanation=('The source requested user validation.' if reason=='source_verification_required' else
+    explanation=('The state did not return a usable response within its source time allowance.' if timed_out else
+        'The source requested user validation.' if reason=='source_verification_required' else
         'The state service returned an error while searching.' if reason.startswith('source_http_') else
         'The source opened a sign-in or unexpected page.' if reason=='unexpected_source_route' else
         'The state response did not complete.' if reason=='source_response_failed' else
@@ -357,7 +359,10 @@ def unavailable(scope,outcome,*,store=None):
         success=False,reason_code='DC_BOSS_SEARCH_INCOMPLETE',status_reason='DC_BOSS_SEARCH_INCOMPLETE',
         comments=note,source_note=note,source_url=SEARCH,reviewed_alternate_names=scope['alternate_names'],
         dc_discovery_source=KIND,dc_boss_source_observation=reason)
-    if unreachable:result['source_availability']={'schema':1,'kind':'source_error','signal':'DC_BOSS_SOURCE_ERROR'}
+    if timed_out:
+        result['reason_code']='DC_BOSS_SOURCE_UNRESPONSIVE'
+        result['source_availability']={'schema':1,'kind':'deadline_exhausted','signal':reason,'terminal':True}
+    elif unreachable:result['source_availability']={'schema':1,'kind':'source_error','signal':'DC_BOSS_SOURCE_ERROR'}
     if scope.get('receipts'):
         return attach_receipts(scope,result,store=store)
     receipts=outcome.get('receipts',[])

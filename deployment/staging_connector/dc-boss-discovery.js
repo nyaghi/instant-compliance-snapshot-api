@@ -196,7 +196,7 @@ const CCDCBossDiscovery=(()=>{
    }
    if(params.requestId!==current.requestId)return;
    if(method==='Network.responseReceived')current.status=params.response?.status;
-   if(method==='Network.loadingFinished')current.finished=true;
+   if(method==='Network.loadingFinished'){current.finished=true;current.finished_at=Date.now()/1000;}
    if(method==='Network.loadingFailed')current.error='source_response_failed';
   };
   try{
@@ -217,6 +217,9 @@ const CCDCBossDiscovery=(()=>{
     let phase='type',rows=null,completed=false;
     while(Date.now()<end){
      check();if(current.error)throw Error(current.error);
+     if(current.requestId && Number.isFinite(current.submitted_at) && (current.finished
+         ? current.finished_at-current.submitted_at>20 : Date.now()/1000-current.submitted_at>=20))
+       throw Error('source_response_timeout');
      if(phase==='response'&&current.finished){
       if(current.status!==200)throw Error('source_http_'+current.status);
       const response=await command('Network.getResponseBody',{requestId:current.requestId});

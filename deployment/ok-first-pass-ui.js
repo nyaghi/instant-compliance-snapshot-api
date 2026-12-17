@@ -198,7 +198,7 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
   try {
     async function finishDocument(token, outcome, completed = []) {
       const canInspect = typeof document!=='undefined' && document.documentElement?.dataset?.ccOkSelectedDetail==='1';
-      const inspectCandidates=canInspect && ['complete','competing-filings'].includes(outcome.phase);
+      const inspectCandidates=canInspect && ['complete','competing-filings','detail'].includes(outcome.phase);
       const verifyingAt=performance.now();
       const finish = outcome => api('ok-first-finish',{token,outcome,review_unverified_certificate:finalStatusRetry === true});
       let result=await finish(inspectCandidates?{...outcome,inspect_candidates:true}:outcome);
@@ -217,7 +217,8 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
         for(const filing of result.filings){
           if(!outcome.receipts.some(r=>r.rows.some(row=>row.id===filing.id && row.name===filing.name)))
             throw Error('Oklahoma candidate differs from the completed searches.');
-          const prior=completed.find(d=>d.identifier===filing.id && d.name===filing.name);
+          const prior=completed.find(d=>d.identifier===filing.id && d.name===filing.name) ||
+            (outcome.detail?.identifier===filing.id && outcome.detail?.name===filing.name ? outcome.detail : null);
           if(prior){details.push(prior);continue;}
           let evidence;
           try{

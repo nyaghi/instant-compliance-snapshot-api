@@ -735,6 +735,15 @@ function armEinLightNameLimit(job, query, id) {
   job.einLightNameTimer = setTimeout(expire,remaining);
   return true;
 }
+function startNySourceWatchdog(job, id) {
+  if (!P.TRIAL_ORIGIN || job.registryState !== 'NY') return () => {};
+  let waiting = true;
+  const timer = setTimeout(() => {
+    if (waiting && !job.closed && isActive(job) && job.pending === id && job.command?.id === id)
+      void close(job, 'NY_CONNECTOR_SOURCE_UNRESPONSIVE');
+  }, 20000);
+  return () => { waiting = false; clearTimeout(timer); };
+}
 async function performSearch(job, query, id) {
   if (job.closed) return wfReturn(job,"worker.js:performSearch:477:18:return",undefined);
   if (job.command?.id === id && !P.sameQuery(job.command.query, query)) { post(job, { id, ...registryNvSequenceFailure(job,query,"worker-command-changed") }); return wfReturn(job,"worker.js:performSearch:478:159:return",undefined); }
@@ -746,6 +755,7 @@ async function performSearch(job, query, id) {
   job.pending = id;
   if (!armEinLightNameLimit(job,query,id)) return;
   let response;
+  let stopNySourceWatchdog = () => {};
   try {
     await wfAwait(job,"worker.js:performSearch:487:4:await",()=>(saveRuntime()));
     await wfAwait(job,"capture-cleanup-command-handoff",()=>awaitSnapshotCleanup(job,id));
@@ -753,6 +763,7 @@ async function performSearch(job, query, id) {
       response = await wfAwait(job,"worker.js:performSearch:489:17:await",()=>(performRegistryQuery(job, query)));
     } else {
     let repaired = job.queryRepaired;
+    stopNySourceWatchdog = startNySourceWatchdog(job, id);
     for (;;) {
       if (job.retryNotBefore > Date.now()) await wfAwait(job,"worker.js:performSearch:493:43:await",()=>(nap(job.retryNotBefore - Date.now())));
       if (job.closed) return wfReturn(job,"worker.js:performSearch:494:22:return",undefined);
@@ -911,6 +922,8 @@ async function performSearch(job, query, id) {
     diagnostic("lookup-error", job, /^NY_CONNECTOR_[A-Z_]+$/.test(error.message) ? error.message : error.name);
     if (repair.phase === "repairing") await wfAwait(job,"worker.js:performSearch:640:38:await",()=>(saveRepair({ ...repair, phase: "failed", reason: "NY_CONNECTOR_RECOVERY_FAILED" })));
     response = { ok: false, reason: /^NY_CONNECTOR_[A-Z_]+$/.test(error.message) ? error.message : "NY_CONNECTOR_INCOMPLETE", ...(error.nvSequence?{nv_readiness:error.nvSequence}:{}) };
+  } finally {
+    stopNySourceWatchdog();
   }
   clearTimeout(job.einLightNameTimer);
   if (job.closed) return wfReturn(job,"worker.js:performSearch:643:18:return",undefined);

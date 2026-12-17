@@ -32652,6 +32652,7 @@ def ny_connector_failure(record, code):
     }
     if trial_identity():
         comments.update({
+            "NY_CONNECTOR_SOURCE_UNRESPONSIVE": "New York did not return a usable source response within 20 seconds. The lookup was stopped; no registration status was established.",
             "NY_CONNECTOR_RETURN_FORM_TIMEOUT": "New York did not return to its search form in time.",
             "NY_CONNECTOR_CLEAR_BUTTON_TIMEOUT": "New York did not display its Clear fields control in time.",
             "NY_CONNECTOR_CLEAR_FIELDS_TIMEOUT": "New York did not finish clearing its previous search fields.",
@@ -32672,6 +32673,9 @@ def ny_connector_failure(record, code):
     data = response_data_for_lookup(result, "", org, org.organization_name, org.ein, "NY", time.perf_counter())
     data["comments"] = comments[code]
     data["connector_version"] = record.get("connector_version", "0.2.1")
+    if trial_identity() and code in {"NY_CONNECTOR_SOURCE_UNRESPONSIVE", "NY_CONNECTOR_VERIFICATION_NETWORK_ERROR", "NY_CONNECTOR_SEARCH_NETWORK_ERROR"}:
+        data.update(status="Site Not Reachable", success=False, reason_code="NY_SOURCE_UNRESPONSIVE",
+                    source_availability={"schema":1, "kind":"transport_error", "signal":code, "terminal":True})
     return data
 
 
@@ -43170,7 +43174,9 @@ def identity_review_view(record):
                 "ein": row.get("ein", ""), "group_identity": row.get("group_identity"),
                 "raw_status": row.get("raw_status", ""), "expiration": row.get("expiration", ""),
                 "suggested": row.get("suggested") is True,
-                "decision": record["decisions"].get(row["id"], {}).get("decision", "")}
+                "decision": record["decisions"].get(row["id"], {}).get("decision", ""),
+                **({"implicit_decision": True} if record["base"]["state"] in {"OK","NC"}
+                   and record.get("exclusive") and record["decisions"].get(row["id"], {}).get("implicit") is True else {})}
                 for row in record["records"] if row["reviewable"]]}
 
 

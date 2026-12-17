@@ -98,7 +98,9 @@
     const candidates = result.identity_review?.candidates;
     const accepted = candidates && candidates.filter(candidate => candidate.decision === 'accept');
     const unresolved = ['Needs Review', 'Unable to Confirm', 'Confirm Match'].includes(result.status);
-    if (accepted?.length && (candidates.some(candidate => !candidate.decision) || unresolved)) {
+    const selectedOriginal = ['OK','NC'].includes(result.state) && !source && accepted?.length === 1
+      && accepted[0].identifier === result.matched_registry_identifier && accepted[0].name === result.matched_registry_name;
+    if (accepted?.length && (candidates.some(candidate => !candidate.decision) || unresolved || selectedOriginal)) {
       for (const candidate of accepted) {
         if (/^\/state-snapshots\/[a-f0-9]{64}\.pdf$/.test(candidate.evidence_url || '')) {
           const link = add(parent, 'a', `View State Snapshot (PDF) — ${candidate.name} (identity accepted)`, 'mt-2 block text-xs underline whitespace-normal');
@@ -211,6 +213,8 @@
           ? 'The registry returned multiple possible organization records. Choose the record that belongs to your organization. No status is applied until you confirm its identity.'
           : 'The registry returned a possible organization record. Confirm whether it belongs to your organization. No status is applied until you confirm its identity.')
         : 'Accept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.', 'mt-1 text-xs text-slate-600');
+      if (review.exclusive && ['OK','NC'].includes(result.state) && review.candidates.length > 1)
+        add(box, 'p', 'Choosing one record excludes the other options. You can also explicitly reject an excluded record.', 'mt-1 text-xs text-slate-600');
       for (const candidate of review.candidates) {
         const card = add(box, 'div', '', 'mt-3 rounded-md border border-slate-200 p-3');
         if (review.exclusive && candidate.suggested) add(card, 'p', 'Suggested match · confirm before using its status', 'mb-1 text-xs font-semibold text-slate-900');
@@ -234,10 +238,11 @@
         add(card, 'p', [candidate.raw_status, candidate.expiration ? `Expiration: ${candidate.expiration}` : ''].filter(Boolean).join(' · '), 'mt-1 text-xs text-slate-600');
         if (candidate.decision !== 'reject' && !(result.success === true && (result.status === 'Not Registered'
           || result.state === 'IL' && result.status === 'Not Registered / Non-Compliant'))) renderEvidence(card, candidate);
-        if (candidate.decision) add(card, 'p', candidate.decision === 'accept' ? 'Identity accepted by user' : 'Identity rejected by user', 'mt-2 text-xs font-semibold');
+        if (candidate.decision) add(card, 'p', candidate.implicit_decision === true && ['OK','NC'].includes(result.state)
+          ? 'Excluded when another record was chosen' : candidate.decision === 'accept' ? 'Identity accepted by user' : 'Identity rejected by user', 'mt-2 text-xs font-semibold');
         const controls = add(card, 'div', '', 'mt-2 flex flex-wrap gap-2');
         action(controls, review.exclusive ? 'Confirm this record' : 'Accept match', () => decide(candidate.id, 'accept'), candidate.decision === 'accept').setAttribute('aria-pressed', String(candidate.decision === 'accept'));
-        action(controls, 'Reject match', () => decide(candidate.id, 'reject'), candidate.decision === 'reject').setAttribute('aria-pressed', String(candidate.decision === 'reject'));
+        action(controls, 'Reject match', () => decide(candidate.id, 'reject'), candidate.decision === 'reject' && !(candidate.implicit_decision === true && ['OK','NC'].includes(result.state))).setAttribute('aria-pressed', String(candidate.decision === 'reject'));
         if (candidate.decision) action(controls, 'Undo match', () => decide(candidate.id, 'clear'));
       }
     }

@@ -778,6 +778,8 @@ def final_four_asset(name, text):
         replace('    async function generateReport(packageMode = false) {',
                 '    async function generateReport(packageMode = false) {\n' + export_guard)
         replace('      const completedCheckId = crypto.randomUUID();', '      let postRunRows, releaseRecoveryExport;\n      const completedCheckId = crypto.randomUUID();\n      recoveryRunId = completedCheckId;')
+        replace('            ? `Stopped after ${completed} of ${total} states.` :',
+                '            ? `Stopped after ${completed} of ${total} states. Automatic retries were not started. Use Retry beside a completed state to retry it.` :')
         replace('        renderResults(results);', '''        renderResults(results);
         if (internalUnlocked && results.length === states.length && new Set(results.map(r => r.state)).size === states.length
             && results.every(r => states.includes(r.state))) {

@@ -43,6 +43,23 @@ def review_choices(master, scope, outcome, review, *, store=None):
                               expiration=result.get("computed_due_date", ""))
             except (ValueError, OSError, ok_verified_filing.PdfReadError):
                 pass
+            if not record.get("evidence_url"):
+                # A missing certificate interpretation must not discard the
+                # original, query-bound detail image used for identity review.
+                try:
+                    import base64
+                    from deployment import state_snapshots as ss
+                    image = detail.get("image")
+                    if (detail.get("identifier") != identifier or detail.get("url") != url
+                            or filing_name_key(str(detail.get("name", ""))) != filing_name_key(name)
+                            or not isinstance(image,str) or not 0 < len(image) <= 3000000):
+                        raise ValueError("Oklahoma candidate original is not bound to this record.")
+                    asset = ss.asset_for(base64.b64decode(image,validate=True),kind="image",state="OK",
+                        ein=scope["ein"],run_id=scope["id"],source_url=url,identifier=identifier,record_name=name)
+                    ref = ss.archive(asset,state="OK",ein=scope["ein"],run_id=scope["id"],store=store)
+                    record["evidence_url"] = ref["url"]
+                except (ValueError, OSError, TypeError, RuntimeError):
+                    pass
         records.append(record)
     master.attach_identity_review(row, dict(records=records, exclusive=True,
         search_complete=(outcome.get("phase")=="complete" and len(outcome["receipts"])==len(scope["terms"])
@@ -442,6 +459,20 @@ def finish(master, scope, outcome, *, store=None):
                                  + "; ".join(options[:5]) + (f" and {len(options)-5} more" if len(options)>5 else "") + ".")
                     by_id = {r["id"]:r for r in [*rivals, selected]}
                     review.candidates = [(i,r["name"],detail if i==selected["id"] else None) for i,r in by_id.items()]
+                    if outcome.get("inspect_candidates") is True and len(by_id) <= 3:
+                        supplied = outcome.get("candidate_details")
+                        if supplied is None:
+                            return {"phase":"inspect-filings", "filings":[{"id":i,"name":r["name"]} for i,r in by_id.items()]}
+                        if not isinstance(supplied,list) or len(supplied) != len(by_id):
+                            raise ValueError("Oklahoma did not return all requested candidate details.")
+                        checked = []
+                        for identifier, row in by_id.items():
+                            matches = [d for d in supplied if isinstance(d,dict) and d.get("identifier") == identifier]
+                            if (len(matches) != 1 or matches[0].get("url") != ok_verified_filing.DETAIL_URL + identifier
+                                    or filing_name_key(str(matches[0].get("name", ""))) != filing_name_key(row["name"])):
+                                raise ValueError("Oklahoma candidate detail differs from the requested filing.")
+                            checked.append((identifier,row["name"],matches[0]))
+                        review.candidates = checked
                     raise review
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)

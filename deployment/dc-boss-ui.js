@@ -43,10 +43,12 @@ async function dcBossLookup({apiBase,credentials,name,ein,aliases=[],signal,trac
       throw Error('DC source request identity changed.');
     trace?.('DC BOSS discovery started',{state:'DC',terms:plan.request.terms});
     const searched=await dcBossMessage(plan.request,signal);
+    trace?.('DC BOSS discovery observed',{state:'DC',ok:searched.ok===true,reason:searched.reason||'',completed_searches:searched.completed_searches??searched.receipts?.length??0});
     let response=await api('dc-boss-search',{token:plan.token,outcome:searched});
     if(response.phase==='inspect'){
       trace?.('DC BOSS license inspection started',{state:'DC',records:response.request.targets.length});
       const observed=await dcBossMessage(response.request,signal);
+      trace?.('DC BOSS inspection observed',{state:'DC',ok:observed.ok===true,reason:observed.reason||'',completed_details:observed.completed_details??observed.details?.length??0});
       response=await api('dc-boss-finish',{token:response.token,outcome:observed});
     }
     if(!bound(response.result))throw Error('DC verified result identity changed.');
