@@ -27,6 +27,22 @@ TOKEN_SECONDS = 120  # Bounded identity interpretation/archive acknowledgement; 
 CLOCK_SKEW_SECONDS = 5  # Same cross-host allowance already used by the owned BOSS request validator.
 
 
+def validation_code(error):
+    # Fixed validator messages only; never return payloads, tokens or credentials.
+    codes = {
+        'DC license detail differs from its search row': 'DC_DETAIL_ROW_MISMATCH',
+        'DC license period changed during inspection': 'DC_DETAIL_PERIOD_CHANGED',
+        'DC license fields incomplete': 'DC_DETAIL_FIELDS_INCOMPLETE',
+        'DC license labels ambiguous': 'DC_DETAIL_LABELS_AMBIGUOUS',
+        'DC required details incomplete': 'DC_REQUIRED_DETAILS_INCOMPLETE',
+        'DC detail observation outside lookup': 'DC_DETAIL_OUTSIDE_LOOKUP',
+        'DC required searches incomplete': 'DC_REQUIRED_SEARCHES_INCOMPLETE',
+        'DC returned too many charitable licenses for complete inspection': 'DC_INSPECTION_LIMIT',
+        'DC discovery scope expired or changed': 'DC_SCOPE_EXPIRED_OR_CHANGED',
+    }
+    return codes.get(str(error), 'DC_EVIDENCE_VALIDATION_FAILED')
+
+
 def same_request(actual, expected):
     return isinstance(actual,dict) and json.dumps(actual,sort_keys=True,separators=(',',':'),allow_nan=False)==json.dumps(expected,sort_keys=True,separators=(',',':'),allow_nan=False)
 
@@ -73,9 +89,12 @@ def start(master, payload, owner):
     # one-word fragments turn BOSS Contains into unrelated, unbounded searches.
     # No successful primary row discards the remaining reviewed-name searches.
     terms = list(dict.fromkeys([*required, *[term for term in generated if len(re.findall(r'\w+', term)) > 1]]))
+    original_terms = terms
+    terms, coverage = master.dc_boss_contains_plan(original_terms)
     now = time.time()
     scope = checked_scope(dict(kind=KIND, id=uuid.uuid4().hex, owner=owner,
         ein=ein, name=name.strip(), alternate_names=aliases, terms=terms,
+        original_terms=original_terms, contains_coverage=coverage,
         issued=now, source_expires=now+LOOKUP_SECONDS, expires=now+TOKEN_SECONDS, version=master.APP_VERSION))
     return dict(token=master.identity_review_pack(scope),
                 request=request(scope, 'discover', terms=terms))
@@ -122,7 +141,7 @@ def search_row(raw):
     return dict(raw, charity=bool(ACTIVITIES.intersection(activities)))
 
 
-def searches(scope, outcome):
+def searches(scope, outcome, *, master=None):
     checked_scope(scope)
     expected = request(scope, 'discover', terms=scope['terms'])
     if (not isinstance(outcome, dict) or outcome.get('ok') is not True
@@ -153,13 +172,20 @@ def searches(scope, outcome):
         receipts.append(dict(term=term, rows=rows, submitted_at=receipt['submitted_at'],
                              completed_at=receipt['completed_at']))
     targets = [row for row in union.values() if row['charity']]
+    if master is not None:
+        context = master.REVIEWED_NAME_CONTEXT.set({scope['ein']: tuple(scope['alternate_names'])})
+        try:
+            targets = master.dc_boss_inspection_candidates(
+                master.checker.Organization(scope['name'], scope['ein']), targets)
+        finally:
+            master.REVIEWED_NAME_CONTEXT.reset(context)
     if len(targets) > MAX_DETAILS:
         raise ValueError('DC returned too many charitable licenses for complete inspection')
     return receipts, targets
 
 
 def prepare_details(master, scope, outcome, *, store=None):
-    receipts, targets = searches(scope, outcome)
+    receipts, targets = searches(scope, outcome, master=master)
     scope = {**scope, 'receipts':receipts, 'targets':targets}
     if not targets:
         return dict(phase='complete', result=interpret(master, scope, [], store=store))
@@ -167,6 +193,11 @@ def prepare_details(master, scope, outcome, *, store=None):
                     license_id=r['licenseId']) for r in targets]
     return dict(phase='inspect', token=master.identity_review_pack(scope),
                 request=request(scope, 'inspect', targets=details))
+
+
+def address_format(value):
+    # Display formatting only: retain every address component and its case.
+    return re.sub(r'\s*,\s*', ',', re.sub(r'\s+', ' ', value).strip())
 
 
 def detail_fields(row, payload):
@@ -194,7 +225,7 @@ def detail_fields(row, payload):
             or fields['License Activity'] not in ACTIVITIES
             or fields['License Category'].casefold() != 'charitable services'
             or not fields['License Status'] or fields['License Status'] == 'N/A'
-            or fields.get('Premise Address') != (row['licenseeAddress']['fullAddress'] or 'N/A')):
+            or address_format(fields['Premise Address']) != address_format(row['licenseeAddress']['fullAddress'] or 'N/A')):
         raise ValueError('DC license detail differs from its search row')
     expires = source_date(fields['Expiration Date'], optional=True)
     if expires != source_date(row['licenseEndDate'], optional=True):

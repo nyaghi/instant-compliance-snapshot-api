@@ -6,8 +6,9 @@
   chrome.runtime.sendMessage({action:'cc-dc-boss-capability'}).then(reply=>{
     if(reply?.ok!==true||reply.capability!=='dc-boss-discovery-v1')return;
     const mark=()=>{if(document.documentElement){document.documentElement.dataset.ccDcBossSearch='1';
-      if(['selected-licensing-panel-v1','selected-licensing-panel-v2'].includes(reply.panel_reader))document.documentElement.dataset.ccDcBossPanel='1';
-      if(reply.panel_reader==='selected-licensing-panel-v2')document.documentElement.dataset.ccDcBossPagination='1';}};
+      if(['selected-licensing-panel-v1','selected-licensing-panel-v2','selected-licensing-panel-v3'].includes(reply.panel_reader))document.documentElement.dataset.ccDcBossPanel='1';
+      if(['selected-licensing-panel-v2','selected-licensing-panel-v3'].includes(reply.panel_reader))document.documentElement.dataset.ccDcBossPagination='1';
+      if(reply.panel_reader==='selected-licensing-panel-v3')document.documentElement.dataset.ccDcBossFullPage='1';}};
     if(document.documentElement)mark();else document.addEventListener('DOMContentLoaded',mark,{once:true});
   }).catch(()=>{});
   const pending=new Set();

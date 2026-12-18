@@ -10973,8 +10973,9 @@ def final_four_connector_request(payload, origin):
         from deployment import dc_boss_discovery
         try:
             return 200, dc_boss_discovery.handle(sys.modules[__name__], payload, [email,device])
-        except (ValueError, TypeError, KeyError):
-            return 422, {"error": "DC BOSS evidence was incomplete, changed, or expired. No new filing status was established."}
+        except (ValueError, TypeError, KeyError) as exc:
+            return 422, {"error": "DC BOSS evidence was incomplete, changed, or expired. No new filing status was established.",
+                         "diagnostic_code": dc_boss_discovery.validation_code(exc)}
     if action in {"ok-first-start", "ok-first-finish"} and identity.get("permanent_staging"):
         from deployment import ok_first_pass
         try:
@@ -11602,6 +11603,31 @@ def licensed_dash_retrieval_forms(name):
     if meaningful_prefix:
         forms.append(prefix)
     return list(dict.fromkeys(forms))
+
+
+def dc_boss_contains_plan(terms):
+    """A complete Contains result covers longer literal queries containing it.
+
+    Keep the original literals as signed coverage evidence. No punctuation,
+    spelling, word-order or incomplete-result equivalence is inferred.
+    """
+    planned = [term for i, term in enumerate(terms) if not any(
+        shorter.casefold() in term.casefold()
+        and (len(shorter) < len(term) or len(shorter) == len(term) and j < i)
+        for j, shorter in enumerate(terms))]
+    return planned, {term: [name for name in terms if term.casefold() in name.casefold()]
+                     for term in planned}
+
+
+def dc_boss_inspection_candidates(org, rows):
+    """Do not inspect licenses the existing master rejects as generic-only.
+
+    All source rows stay in the completed search receipts. Every other
+    outcome, including uncertain, related and conflicting names, still
+    requires the ordinary detail and identity checks.
+    """
+    return [row for row in rows if score_candidate(org.organization_name, org.ein,
+        {"name": row["licenseeName"], "ein": ""}).get("reason") != "REJECT_GENERIC_ONLY"]
 
 
 def licensed_charity_names(org, *, literal_suffix_priority=False, literal_name_priority=False, possessive_root_priority=False):

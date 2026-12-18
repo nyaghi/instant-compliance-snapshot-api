@@ -107,7 +107,7 @@ const CCDCBossDiscovery=(()=>{
    button.click();return {next:'response'};
   }
   if(phase==='response')return {waiting:true};
-  if(['licensing','rows','open'].includes(phase)){
+  if(['licensing','rows','open','page-size-option'].includes(phase)){
    if([...document.querySelectorAll('[role="progressbar"]')].some(visible))return {waiting:true};
    const tab=one('[role="tab"]',e=>e.innerText.trim().startsWith('Licensing Results'));
    if(!tab)return {waiting:true};
@@ -122,13 +122,27 @@ const CCDCBossDiscovery=(()=>{
    const panel=panels[0];
    if(panel.getAttribute('aria-labelledby')!==tabId)return {error:'source_licensing_panel_binding_changed'};
    if(panel.getAttribute('aria-hidden')!=='false'||!visible(panel))return {waiting:true};
+   if(phase==='page-size-option'){
+    const selects=[...panel.querySelectorAll('[role="combobox"]')].filter(e=>visible(e)&&e.getAttribute('aria-expanded')==='true');
+    if(selects.length!==1)return {waiting:true};
+    const optionsId=selects[0].getAttribute('aria-controls'),options=optionsId&&document.getElementById(optionsId);
+    if(!options)return {waiting:true};
+    const choices=[...options.querySelectorAll('[role="option"]')].filter(e=>visible(e)&&e.innerText.trim()==='100');
+    if(choices.length!==1)return {waiting:true};
+    choices[0].click();return {next:'rows'};
+   }
    const tables=panel.querySelectorAll('table');
    if(tables.length!==1)return {waiting:true};
    const table=tables[0];
    const rows=[...table.querySelectorAll('tr')].filter(r=>visible(r)&&r.querySelector('td.mat-column-licenseNumber'));
    const forward=[...panel.querySelectorAll('button,a')].filter(e=>visible(e)
       &&/next page|load more|show more results/i.test((e.getAttribute('aria-label')||'')+' '+e.innerText));
-   if(forward.some(e=>e.disabled!==true&&e.getAttribute('aria-disabled')!=='true'))return {error:'source_pagination_unverified'};
+   if(forward.some(e=>e.disabled!==true&&e.getAttribute('aria-disabled')!=='true')){
+    if(!Number.isInteger(expectedCount)||expectedCount>100)return {error:'source_pagination_unverified'};
+    const selects=[...panel.querySelectorAll('[role="combobox"]')].filter(visible);
+    if(selects.length!==1||selects[0].innerText.trim()==='100')return {error:'source_pagination_unverified'};
+    selects[0].click();return {next:'page-size-option'};
+   }
    if(expectedCount===0){
     if(rows.length||!/No Records Found/i.test(table.innerText))return {waiting:true};
     return {complete:true,count:0,url};
@@ -268,5 +282,5 @@ if(typeof module!=='undefined')module.exports=CCDCBossDiscovery;
 if(typeof chrome!=='undefined')chrome.runtime.onMessage.addListener((message,sender,respond)=>{
  if(message?.action!=='cc-dc-boss-capability'||sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab)return;
  try{if(new URL(sender.url).origin!=='https://charityclarity-final-four-29-2.onrender.com')return;}catch{return;}
- respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v2'});
+ respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v3'});
 });

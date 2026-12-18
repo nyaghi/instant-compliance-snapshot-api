@@ -1,0 +1,199 @@
+{
+  "source": "Ordinary Dec 18 diagnostic browser reproduction; public source payload only; no tokens or credentials",
+  "search": {
+    "ok": true,
+    "request": {
+      "state": "DC",
+      "operation": "discover",
+      "discovery_schema": 1,
+      "ein": "042375956",
+      "name": "Outward Bound, Inc.",
+      "run_id": "5e62f10ff23e4c1a8fb010df65d45f80",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1797612448.1244586,
+      "expires_at": 1797612538.1244586,
+      "terms": [
+        "Outward Bound, Inc.",
+        "outward bound",
+        "Outward Bound Inc"
+      ]
+    },
+    "receipts": [
+      {
+        "term": "Outward Bound, Inc.",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 0,
+        "rows": [],
+        "submitted_at": 1797612451.246,
+        "completed_at": 1797612453.626
+      },
+      {
+        "term": "outward bound",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 4,
+        "rows": [
+          {
+            "licenseId": "13b6d6b1-3bb7-4836-bdb8-05a139bed81a",
+            "licenseNumber": "400218000435",
+            "licenseeName": "Baltimore Chesapeake Bay Outward Bound School, Inc.",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2020-01-29T00:00:00",
+            "licenseEndDate": "2022-02-28T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "1900 Eagle DR",
+              "streetAddress2": null,
+              "city": "Baltimore",
+              "state": "MD",
+              "zip5": "21037",
+              "country": "USA",
+              "fullAddress": "1900 Eagle DR, Baltimore, MD, 21037, USA"
+            }
+          },
+          {
+            "licenseId": "bbb15b14-6fa4-4106-83fb-125f9beceb57",
+            "licenseNumber": "400226000189",
+            "licenseeName": "OUTWARD BOUND",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2026-02-23T00:00:00",
+            "licenseEndDate": "2028-02-29T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "1 Peale CT",
+              "streetAddress2": "NONE ",
+              "city": "Annapolis",
+              "state": "MD",
+              "zip5": "21403",
+              "country": "USA",
+              "fullAddress": "1 Peale CT, NONE , Annapolis, MD, 21403, USA"
+            }
+          },
+          {
+            "licenseId": "a7c58d1f-17f1-4ace-8758-192de99c5dc4",
+            "licenseNumber": "400218000018",
+            "licenseeName": "OUTWARD BOUND CENTER FOR PEACEBUILDING",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2017-10-20T00:00:00",
+            "licenseEndDate": "2019-09-30T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "29 Northern BLVD",
+              "streetAddress2": null,
+              "city": "Long Island City",
+              "state": "NY",
+              "zip5": "11101",
+              "country": "USA",
+              "fullAddress": "29 Northern BLVD, Long Island City, NY, 11101, USA"
+            }
+          },
+          {
+            "licenseId": "4df3dd92-15f7-4a0c-8c39-306209b9753b",
+            "licenseNumber": "400223000058",
+            "licenseeName": "Chesapeake Bay Outward Bound School,",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2024-12-23T00:00:00",
+            "licenseEndDate": "2026-10-31T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "1900 Eagle Drive",
+              "streetAddress2": null,
+              "city": "Baltimore",
+              "state": "MD",
+              "zip5": "21207",
+              "country": "USA",
+              "fullAddress": "1900 Eagle Drive, Baltimore, MD, 21207, USA"
+            }
+          }
+        ],
+        "submitted_at": 1797612454.637,
+        "completed_at": 1797612456.515
+      },
+      {
+        "term": "Outward Bound Inc",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 0,
+        "rows": [],
+        "submitted_at": 1797612457.366,
+        "completed_at": 1797612459.306
+      }
+    ],
+    "timing": {
+      "seconds": 11.624,
+      "queue_seconds": 0.955
+    }
+  },
+  "inspection": {
+    "ok": true,
+    "request": {
+      "state": "DC",
+      "operation": "inspect",
+      "discovery_schema": 1,
+      "ein": "042375956",
+      "name": "Outward Bound, Inc.",
+      "run_id": "5e62f10ff23e4c1a8fb010df65d45f80",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1797612448.1244586,
+      "expires_at": 1797612538.1244586,
+      "targets": [
+        {
+          "identifier": "400218000435",
+          "name": "Baltimore Chesapeake Bay Outward Bound School, Inc.",
+          "license_id": "13b6d6b1-3bb7-4836-bdb8-05a139bed81a"
+        },
+        {
+          "identifier": "400226000189",
+          "name": "OUTWARD BOUND",
+          "license_id": "bbb15b14-6fa4-4106-83fb-125f9beceb57"
+        },
+        {
+          "identifier": "400218000018",
+          "name": "OUTWARD BOUND CENTER FOR PEACEBUILDING",
+          "license_id": "a7c58d1f-17f1-4ace-8758-192de99c5dc4"
+        },
+        {
+          "identifier": "400223000058",
+          "name": "Chesapeake Bay Outward Bound School,",
+          "license_id": "4df3dd92-15f7-4a0c-8c39-306209b9753b"
+        }
+      ]
+    },
+    "details": [
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nBaltimore Chesapeake Bay Outward Bound School, Inc.\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400218000435\n\nPremise Address\n\n1900 Eagle DR, Baltimore, MD, 21037, USA\n\nLicense Status\n\nCancelled\n\nIssue Date\n\n01/29/2020\n\nExpiration Date\n\n02/28/2022\n\nLicensee Information\n\nLicensee Name\n\nBaltimore Chesapeake Bay Outward Bound School, Inc.\n\nRecord Name\n\nN00005890312\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nCOGENCY GLOBAL Inc.\n\nStreet Address\n\n1025 Connecticut Avenue NW, Suite 712, Washington, DC, 20036, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nstatrep@cogencyglobal.com",
+        "observed_at": 1797612463.135
+      },
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nOUTWARD BOUND\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400226000189\n\nPremise Address\n\n1 Peale CT, NONE, Annapolis, MD, 21403, USA\n\nLicense Status\n\nActive\n\nIssue Date\n\n02/23/2026\n\nExpiration Date\n\n02/29/2028\n\nLicensee Information\n\nLicensee Name\n\nOUTWARD BOUND\n\nRecord Name\n\nC00008439050\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nCOGENCY GLOBAL Inc.\n\nStreet Address\n\n1025 Connecticut Avenue NW, Suite 712, Washington, DC, 20036, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nstatrep@cogencyglobal.com",
+        "observed_at": 1797612464.824
+      },
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nOUTWARD BOUND CENTER FOR PEACEBUILDING\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400218000018\n\nPremise Address\n\n29 Northern BLVD, Long Island City, NY, 11101, USA\n\nLicense Status\n\nCancelled\n\nIssue Date\n\n10/20/2017\n\nExpiration Date\n\n09/30/2019\n\nLicensee Information\n\nLicensee Name\n\nOUTWARD BOUND CENTER FOR PEACEBUILDING\n\nRecord Name\n\nN00005699978\n\nEntity Status\n\nWithdrawn\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nTOM GLAISYER\n\nStreet Address\n\n1200 7TH STREET NW, SUITE 300, WASHINGTON, DC, 20036, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+        "observed_at": 1797612466.364
+      },
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nChesapeake Bay Outward Bound School\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400223000058\n\nPremise Address\n\n1900 Eagle Drive, Baltimore, MD, 21207, USA\n\nLicense Status\n\nExpired - 2nd Penalty\n\nIssue Date\n\n12/23/2024\n\nExpiration Date\n\n10/31/2026\n\nLicensee Information\n\nLicensee Name\n\nChesapeake Bay Outward Bound School,\n\nRecord Name\n\nN00005890312\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nCOGENCY GLOBAL Inc.\n\nStreet Address\n\n1025 Connecticut Avenue NW, Suite 712, Washington, DC, 20036, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nstatrep@cogencyglobal.com",
+        "observed_at": 1797612467.8
+      }
+    ],
+    "timing": {
+      "seconds": 8.298,
+      "queue_seconds": 0.054
+    }
+  }
+}

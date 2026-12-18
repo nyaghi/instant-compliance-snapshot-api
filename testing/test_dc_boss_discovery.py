@@ -144,7 +144,7 @@ class BossDiscovery(unittest.TestCase):
                 # Required names may have legal-suffix retrieval forms; the
                 # established planner, not this adapter, owns those forms.
                 self.assertTrue(any(m.normalized_match_name(required)==m.normalized_match_name(term)
-                    for term in signed['terms']),(required,signed['terms']))
+                    for term in signed['original_terms']),(required,signed['original_terms']))
             complete=d.handle(m,dict(action='dc-boss-search',token=plan['token'],outcome=searches(signed,[])),owner)
             self.assertEqual(complete['phase'],'complete');self.assertEqual(complete['result']['status'],'Not Registered')
             with self.assertRaises(ValueError):
@@ -162,9 +162,9 @@ class BossDiscovery(unittest.TestCase):
         result=d.handle(m,dict(action='dc-boss-start',organization_name=actual['name'],ein=actual['ein'],
             alternate_names=actual['aliases']),owner)
         scope=m.identity_review_unpack(result['token'],*owner)
-        self.assertEqual(scope['terms'],actual['terms'])
-        self.assertEqual(len(scope['terms']),16)
-        self.assertIn('The Women',scope['terms'])
+        self.assertEqual(scope['original_terms'],actual['terms'])
+        self.assertTrue(all(any(query.casefold() in term.casefold() for query in scope['terms']) for term in actual['terms']))
+        self.assertTrue(any(query.casefold() in 'The Women'.casefold() for query in scope['terms']))
         self.assertEqual(result['request']['expires_at']-result['request']['issued_at'],90)
 
     def test_500_boss_plans_keep_all_required_names_and_multiword_forms_without_generated_single_word_overflow(self):
@@ -178,8 +178,9 @@ class BossDiscovery(unittest.TestCase):
             finally:m.REVIEWED_NAME_CONTEXT.reset(context)
             plan=d.start(m,dict(organization_name=item['name'],ein=item['ein'],alternate_names=aliases),owner)
             signed=m.identity_review_unpack(plan['token'],*owner);terms=signed['terms']
-            self.assertTrue(set(required).issubset(terms))
-            self.assertTrue({x for x in generated if len(re.findall(r'\w+',x))>1}.issubset(terms))
+            self.assertTrue(set(required).issubset(signed['original_terms']))
+            self.assertTrue({x for x in generated if len(re.findall(r'\w+',x))>1}.issubset(signed['original_terms']))
+            self.assertTrue(all(any(query.casefold() in term.casefold() for query in terms) for term in signed['original_terms']))
             self.assertFalse(any(x not in required and len(re.findall(r'\w+',x))<=1 for x in terms))
             self.assertEqual(len(set(terms)),len(terms));self.assertEqual(plan['request']['terms'],terms)
             self.assertEqual(plan['request']['expires_at']-plan['request']['issued_at'],90)
@@ -195,7 +196,8 @@ class BossDiscovery(unittest.TestCase):
     def test_actual_children_nature_required_names_survive_without_95_and_458_unrelated_broad_license_sets(self):
         actual=json.loads((Path(__file__).parent/'fixtures/dc-boss-children-broad-plan.json').read_bytes())
         plan=d.start(m,dict(organization_name=actual['name'],ein=actual['ein'],alternate_names=actual['aliases']),['local@example.test','local-device'])
-        self.assertEqual(plan['request']['terms'],actual['completed_narrow_terms'])
+        signed=m.identity_review_unpack(plan['token'],'local@example.test','local-device')
+        self.assertEqual(signed['original_terms'],actual['completed_narrow_terms'])
         self.assertIn('CNATURENET',plan['request']['terms'])
         self.assertNotIn('Nature',plan['request']['terms']);self.assertNotIn('Network',plan['request']['terms'])
         # These source failures must remain uncertain if a source operation is incomplete.

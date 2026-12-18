@@ -31,7 +31,12 @@ async function dcBossLookup({apiBase,credentials,name,ein,aliases=[],signal,trac
       signal:signal?AbortSignal.any([signal,timeout]):timeout,
       body:JSON.stringify({...credentials,action,...payload})});
     const data=await response.json();
-    if(!response.ok)throw Error(data.error||'DC source evidence could not be verified.');
+    if(!response.ok){
+      const error=Error(data.error||'DC source evidence could not be verified.');
+      error.dcAction=action;
+      error.dcDiagnostic=/^DC_[A-Z_]{1,60}$/.test(data.diagnostic_code||'')?data.diagnostic_code:'DC_API_RESPONSE_FAILED';
+      throw error;
+    }
     return data;
   };
   const bound=row=>row?.state==='DC'&&String(row.ein).replace(/\D/g,'')===String(ein).replace(/\D/g,'')
@@ -74,7 +79,8 @@ async function dcBossLookup({apiBase,credentials,name,ein,aliases=[],signal,trac
     return result;
   }catch(error){
     signal?.throwIfAborted();
-    trace?.('DC BOSS source incomplete',{state:'DC',reason:error?.name||'Error'});
+    trace?.('DC BOSS source incomplete',{state:'DC',reason:error?.name||'Error',
+      action:error?.dcAction||'',diagnostic_code:error?.dcDiagnostic||''});
     // A failed optional image/archive cannot discard a completed master result.
     return result||{...base,source_note:base.comments};
   }
