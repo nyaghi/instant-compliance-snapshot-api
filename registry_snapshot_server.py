@@ -18490,7 +18490,10 @@ def search_mi_name_fallback(page, org, *, confirm_ein=False):
     result = checker.StateResult(org.organization_name, org.ein, "MI", "Unable to Verify", module.MI_SEARCH_URL)
     safe_targets = organization_match_target_variants(org.organization_name, org.ein)
     started = time.perf_counter()
-    deadline = started + 20.0
+    # Exact-EIN confirmation is a required source response, not the optional
+    # light-name fallback. Give it the existing response allowance, including
+    # opening the form, while retaining the enclosing lookup deadline below.
+    deadline = started + (MI_SEARCH_RESPONSE_TIMEOUT_MS / 1000 if confirm_ein else 20.0)
     lookup_deadline = getattr(page, "_cc_mi_lookup_deadline", None)
     if isinstance(lookup_deadline, (int, float)):
         deadline = min(deadline, lookup_deadline)

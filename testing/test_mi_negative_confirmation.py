@@ -54,7 +54,7 @@ class MichiganNegativeConfirmation(unittest.TestCase):
         self.assertEqual((result.status, result.matched_registry_identifier), ("Current", "58055"))
         self.assertEqual(result.queries_attempted, [EIN])
         page.expect_navigation.assert_called_once()
-        self.assertLessEqual(page.expect_navigation.call_args.kwargs["timeout"], 20000)
+        self.assertLessEqual(page.expect_navigation.call_args.kwargs["timeout"], cc.MI_SEARCH_RESPONSE_TIMEOUT_MS)
 
     def test_genuine_negative_with_matching_echo_and_empty_grid(self):
         result, _ = self.lookup()
