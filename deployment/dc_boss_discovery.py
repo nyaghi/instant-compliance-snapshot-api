@@ -120,7 +120,10 @@ def search_row(raw):
     if set(raw) != keys:
         raise ValueError('Unexpected DC search fields')
     if (not re.fullmatch(r'[a-fA-F0-9-]{36}', str(raw['licenseId']))
-            or not re.fullmatch(r'\d{5,16}', str(raw['licenseNumber']))
+            or not (re.fullmatch(r'\d{5,16}', str(raw['licenseNumber']))
+                    or isinstance(raw['licenseNumber'], str) and 5 <= len(raw['licenseNumber']) <= 32
+                    and re.search(r'[A-Z]', raw['licenseNumber']) and re.search(r'\d', raw['licenseNumber'])
+                    and re.fullmatch(r'[A-Z0-9]+(?:-[A-Z0-9]+)*', raw['licenseNumber']))
             or not isinstance(raw['licenseeName'], str) or not 1 <= len(raw['licenseeName'].strip()) <= 300
             or not isinstance(raw['licenseActivity'], str) or not 1 <= len(raw['licenseActivity']) <= 200):
         raise ValueError('DC search identity invalid')
@@ -131,6 +134,8 @@ def search_row(raw):
                 or any(not isinstance(v, str) or not 1 <= len(v) <= 200 for v in multiple)):
             raise ValueError('DC secondary activities require source inspection')
     activities = [raw['licenseActivity'], *(multiple or [])]
+    if ACTIVITIES.intersection(activities) and not re.fullmatch(r'\d{5,16}', str(raw['licenseNumber'])):
+        raise ValueError('DC charity license number invalid')
     address = raw['licenseeAddress']
     if not isinstance(address, dict) or set(address) != {'streetAddress1','streetAddress2','city','state','zip5','country','fullAddress'}:
         raise ValueError('DC organization address schema changed')

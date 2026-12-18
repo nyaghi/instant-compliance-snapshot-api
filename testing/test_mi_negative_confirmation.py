@@ -118,22 +118,21 @@ class MichiganNegativeConfirmation(unittest.TestCase):
                                     raw_status_text="No results found" if status == "Not Registered" else "",
                                     source_note="", source_attempts=["fresh EIN evidence"], reason_code=reason)
             name_result = SimpleNamespace(status="Not Registered", source_attempts=["name search evidence"])
-            browser = MagicMock(side_effect=[retry, name_result])
-            def probe(org, lookup_deadline, *, retry_empty_ein):
-                result = retry_empty_ein()
+            browser = MagicMock(return_value=name_result)
+            def probe(org, lookup_deadline):
+                result = retry
                 if result.reason_code == "MI_BROWSER_EIN_NO_MATCH":
                     result.reason_code = "NO_CANDIDATES_AFTER_COMPLETED_SEARCH"
                     result._cc_mi_completed_exact_ein_empty = (NAME, "631135091")
-                    result._cc_mi_browser_ein_confirmed_empty = True
                 return result
             env = dict(vars(cc), org=self.org, page=page, lookup_started=time.perf_counter(),
                        mi_progress={}, trial_identity=lambda: True, search_mi_http_completion_probe=probe,
                        search_mi_name_fallback=browser, MI_ENABLE_NAME_FALLBACK=True)
             exec(code, env)
             if status == "Not Registered":
-                self.assertEqual(browser.call_count, 2)
+                self.assertEqual(browser.call_count, 1)
                 browser.assert_called_with(page, self.org)
                 self.assertEqual(env["result"].source_attempts, ["fresh EIN evidence", "name search evidence"])
             else:
-                browser.assert_called_once_with(page, self.org, confirm_ein=True)
+                browser.assert_not_called()
                 self.assertIs(env["result"], retry)

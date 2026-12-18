@@ -19478,6 +19478,44 @@ def structured_registry_name(value: str, original: str, ein: str = "") -> str:
     return ""
 
 
+def restore_exact_ein_short_source_name(result) -> bool:
+    """Preserve a typed source name that free-text noise filtering discards.
+
+    Only same-run exact-EIN NJ form fields or AK selected-cycle image bindings
+    qualify. A reviewed acronym or an entered name alone supplies no proof.
+    """
+    if getattr(result, 'success', False) is not True or result.state not in {'AK', 'NJ'}:
+        return False
+    ein = canonical_ein_digits(result.ein)
+    if len(ein) != 9 or ein == '000000000':
+        return False
+    name = ''
+    if result.state == 'NJ':
+        fields = getattr(result, '_cc_nj_selected_fields', None)
+        if (isinstance(fields, dict) and canonical_ein_digits(fields.get('crsm_federalein', '')) == ein
+                and re.fullmatch(r'CH\d+', str(fields.get('accountnumber', '')))
+                and urlparse(result.source_url).hostname == 'charportal.dca.njoag.gov'):
+            name = fields.get('name', '')
+    else:
+        from deployment.state_snapshots import CURRENT
+        run = CURRENT.get()
+        cycle = re.search(r'\bRegistration Cycle:\s*(20\d{2})\b', result.raw_status_text or '')
+        if run is not None and run.state == 'AK' and run.ein == ein and cycle:
+            bindings = getattr(run, 'ak_selected_cycle_images', {})
+            names = {binding['name'] for _, raw, kind, *_ in run.documents
+                     if kind == 'image' and (binding := bindings.get(hashlib.sha256(raw).hexdigest()))
+                     and binding.get('ein') == ein and binding.get('year') == int(cycle[1])
+                     and not binding.get('name_is_ein')}
+            if len(names) == 1:
+                name = names.pop()
+    if (not isinstance(name, str) or not re.fullmatch(r'(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{2,4}', name)
+            or name.casefold() in {'dba', 'aka', 'ein', 'inc', 'llc', 'ltd'}):
+        return False
+    result.matched_registry_name = name
+    result.verified_registry_ein = ein
+    return True
+
+
 def literal_name_retrieval_forms(name: str) -> list[str]:
     """Bounded literal spellings for retrieval, never accepted match targets."""
     literal = canonical_name_punctuation(name).strip()
@@ -19528,6 +19566,8 @@ def apply_confirmed_feedback_correction(result) -> str:
 
 
 def fill_registry_match_from_text(result, body: str, org) -> None:
+    if restore_exact_ein_short_source_name(result):
+        return
     if preserves_selected_source_identity(result):
         return  # Retain the selected TN/NM source label before free-text cleanup.
     from deployment.ny_confirmed_evidence import preserves_confirmed_detail as preserves_ny_detail
@@ -19643,6 +19683,8 @@ def preserves_selected_source_identity(result):
 
 
 def normalize_registry_match_fields(result, org) -> None:
+    if restore_exact_ein_short_source_name(result):
+        return
     if preserves_selected_source_identity(result):
         return
     from deployment.ca_nonregistration import preserves_selected_record as preserves_ca_nonregistration
@@ -41807,11 +41849,11 @@ Object.defineProperty(navigator, 'languages', {get: () => ['en-US', 'en']});
                 mi_probe_result = workflow_call('registry_snapshot_server.py:_run_state_lookup_source:34535:34:get',progress.get,locals(), "completed_empty_ein_result")
                 if mi_probe_result is None:
                     page._cc_mi_lookup_deadline = mi_deadline
-                    mi_probe_result = search_mi_http_completion_probe(
-                        org, lookup_deadline=mi_deadline,
-                        retry_empty_ein=(lambda: search_mi_name_fallback(page, org, confirm_ein=True))
-                        if trial_identity() else None,
-                    )
+                    # A fully echoed, complete exact-EIN zero is the primary
+                    # search evidence. Spend only the existing shared name
+                    # allowance next; do not repeat that completed EIN query.
+                    # Unproved HTTP negatives still take the browser path below.
+                    mi_probe_result = search_mi_http_completion_probe(org, lookup_deadline=mi_deadline)
                     if (mi_probe_result is not None and mi_probe_result.success
                             and getattr(mi_probe_result, "reason_code", "") == "NO_CANDIDATES_AFTER_COMPLETED_SEARCH"
                             and public_status(mi_probe_result) == "Not Registered"):
@@ -41873,7 +41915,7 @@ Object.defineProperty(navigator, 'languages', {get: () => ['en-US', 'en']});
                             page.url == "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx")
                     page._cc_mi_search_progress = progress
                     result = search_mi_name_fallback(page, org)
-                    if getattr(mi_probe_result, "_cc_mi_browser_ein_confirmed_empty", False):
+                    if getattr(mi_probe_result, "_cc_mi_completed_exact_ein_empty", None) == progress["identity"]:
                         result.source_attempts = [*mi_probe_result.source_attempts, *result.source_attempts]
                 if (
                     public_status(result) == "Not Registered"
