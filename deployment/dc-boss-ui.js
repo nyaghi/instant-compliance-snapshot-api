@@ -48,12 +48,12 @@ async function dcBossLookup({apiBase,credentials,name,ein,aliases=[],signal,trac
       throw Error('DC source request identity changed.');
     trace?.('DC BOSS discovery started',{state:'DC',terms:plan.request.terms});
     const searched=await dcBossMessage(plan.request,signal);
-    trace?.('DC BOSS discovery observed',{state:'DC',ok:searched.ok===true,reason:searched.reason||'',completed_searches:searched.completed_searches??searched.receipts?.length??0});
+    trace?.('DC BOSS discovery observed',{state:'DC',ok:searched.ok===true,reason:searched.reason||'',completed_searches:searched.completed_searches??searched.receipts?.length??0,queue_seconds:searched.timing?.queue_seconds,active_seconds:searched.timing?.active_seconds});
     let response=await api('dc-boss-search',{token:plan.token,outcome:searched});
     if(response.phase==='inspect'){
       trace?.('DC BOSS license inspection started',{state:'DC',records:response.request.targets.length});
       const observed=await dcBossMessage(response.request,signal);
-      trace?.('DC BOSS inspection observed',{state:'DC',ok:observed.ok===true,reason:observed.reason||'',completed_details:observed.completed_details??observed.details?.length??0});
+      trace?.('DC BOSS inspection observed',{state:'DC',ok:observed.ok===true,reason:observed.reason||'',completed_details:observed.completed_details??observed.details?.length??0,queue_seconds:observed.timing?.queue_seconds,active_seconds:observed.timing?.active_seconds});
       response=await api('dc-boss-finish',{token:response.token,outcome:observed});
     }
     if(!bound(response.result))throw Error('DC verified result identity changed.');

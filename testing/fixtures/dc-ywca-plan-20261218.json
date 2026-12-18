@@ -1,0 +1,48 @@
+{
+  "name": "YWCA USA, Inc",
+  "ein": "13-1624103",
+  "reviewed_names": [
+    "YWCA USA, Inc",
+    "YWCA OF THE U.S.A. NATIONAL BOARD",
+    "YWCA OF THE U.S.A.",
+    "YWCA USA, INC.",
+    "NATIONAL BOARD OF THE YWCA OF THE U.S.A., INC.",
+    "Young Women's Christian Association of the United States of America, Inc."
+  ],
+  "original_terms": [
+    "YWCA USA, Inc",
+    "YWCA OF THE U.S.A. NATIONAL BOARD",
+    "YWCA OF THE U.S.A.",
+    "YWCA USA, INC.",
+    "NATIONAL BOARD OF THE YWCA OF THE U.S.A., INC.",
+    "Young Women's Christian Association of the United States of America, Inc.",
+    "YWCA USA",
+    "YWCA OF THE U",
+    "YWCA OF THE U S",
+    "ywca u s",
+    "YWCA OF THE U S A",
+    "YWCA-OF THE U.S.A.",
+    "YWCA THE U S A",
+    "NATIONAL BOARD OF",
+    "NATIONAL BOARD OF THE",
+    "NATIONAL BOARD OF THE YWCA",
+    "Young Women",
+    "Young Womens Christian Association of the United States of America, Inc.",
+    "Young Women s Christian Association of the United State of America"
+  ],
+  "baseline_plan": [
+    "YWCA USA",
+    "YWCA OF THE U",
+    "ywca u s",
+    "YWCA-OF THE U.S.A.",
+    "YWCA THE U S A",
+    "NATIONAL BOARD OF",
+    "Young Women"
+  ],
+  "new_plan": [
+    "YWCA",
+    "NATIONAL BOARD OF",
+    "Young Women"
+  ],
+  "source": "Saved current EIN-verified name review and actual DC trace; no runtime per-organization exception"
+}

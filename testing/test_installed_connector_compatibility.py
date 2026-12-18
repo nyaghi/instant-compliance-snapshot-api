@@ -5,6 +5,7 @@ from unittest.mock import patch
 import registry_snapshot_server as c
 
 VERSION=json.loads(Path('deployment/staging_connector/manifest.json').read_text(encoding='utf-8'))['version']
+FUTURE='0.6.'+str(int(VERSION.rsplit('.',1)[1])+1)
 
 class InstalledConnector(unittest.TestCase):
  def admission(self,state,name,ein,version=VERSION,trial=True,authorized=True):
@@ -17,7 +18,7 @@ class InstalledConnector(unittest.TestCase):
    return {'phase':'search',**record['pending']}
   with patch.object(c,'trial_identity',return_value={'origin':origin} if trial else None),patch.object(c,'is_verified_internal_passcode',return_value=authorized),patch.object(c,'NY_CONNECTOR_SIGNING_KEY','local-only-key-'*5),patch.object(c,'ny_connector_advance',side_effect=advance) as called:
    code,result=c.ny_connector_request(payload,origin)
-   if trial and authorized and version in {'0.6.135',VERSION}:
+   if trial and authorized and version in {'0.6.135','0.6.136',VERSION}:
     self.assertEqual(code,200,result);self.assertEqual(result['phase'],'search')
     record=c.ny_connector_unpack(result['check_token'],payload['email'],payload['device_id'])
     self.assertEqual(record['connector_version'],version)
@@ -30,12 +31,12 @@ class InstalledConnector(unittest.TestCase):
 
  def test_installed_and_previous_connector_preserve_admission_and_identity(self):
   for state in ['NY','IL','GA']:
-   for version in ['0.6.135',VERSION]:
+   for version in ['0.6.135','0.6.136',VERSION]:
     with self.subTest(state=state,version=version):self.admission(state,'Start Small. Think Big.','27-1821066',version)
 
  def test_future_malformed_nontrial_and_unauthorized_remain_rejected(self):
   for state in ['NY','IL','GA']:
-   for version in ['0.6.137','0.6.999',None,136]:
+   for version in [FUTURE,'0.6.999',None,136]:
     with self.subTest(state=state,version=version):self.admission(state,'Public Charity Example','12-3456789',version)
    self.admission(state,'Public Charity Example','12-3456789',trial=False)
    self.admission(state,'Public Charity Example','12-3456789',authorized=False)
@@ -45,7 +46,7 @@ class InstalledConnector(unittest.TestCase):
    connector_version=version,organization_name=name,ein=ein,issued=100,expires=1000,
    completed=[],al_verification_attempts=0,pending=dict(query_id='original-query',query=dict(state='AL',operation='search')))
   with patch.object(c,'trial_identity',return_value={'origin':'local'}):reply=c.al_uncertain_image_recovery(record,110)
-  if version in {'0.6.135',VERSION}:
+  if version in {'0.6.135','0.6.136',VERSION}:
    self.assertIsNotNone(reply);self.assertEqual(reply['phase'],'search')
    self.assertNotEqual(reply['query_id'],'original-query');self.assertNotIn('verification',reply['query'])
    self.assertEqual(record['expires'],1000);self.assertEqual(record['ein'],ein)
@@ -54,16 +55,16 @@ class InstalledConnector(unittest.TestCase):
   else:self.assertIsNone(reply)
 
  def test_al_preserves_existing_recovery_and_unknown_version_guards(self):
-  for version in ['0.6.135',VERSION,'0.6.137',None]:self.al_recovery('Public Charity Example','123456789',version)
+  for version in ['0.6.135',VERSION,FUTURE,None]:self.al_recovery('Public Charity Example','123456789',version)
 
  def test_il_recovery_retains_one_attempt_query_binding_and_deadline(self):
-  for version in ['0.6.135',VERSION,'0.6.137']:
+  for version in ['0.6.135',VERSION,FUTURE]:
    for wrong_query in [False,True]:
     record=dict(state='IL',purpose='registration',recovery_protocol='il-fresh-page-v1',connector_version=version,
      issued=100,expires=1000,pending=dict(query_id='original',query=dict(ein='123456789')))
     payload=dict(reason='NY_CONNECTOR_IL_VERIFICATION_PENDING',query_id='other' if wrong_query else 'original')
     with patch.object(c,'trial_identity',return_value={'origin':'local'}):reply=c.il_verification_recovery(record,payload,110)
-    if wrong_query or version=='0.6.137':self.assertIsNone(reply)
+    if wrong_query or version==FUTURE:self.assertIsNone(reply)
     else:
      self.assertEqual(reply['recovery']['attempt'],1);self.assertEqual(record['expires'],1000)
      self.assertNotEqual(reply['query_id'],'original')
@@ -71,7 +72,7 @@ class InstalledConnector(unittest.TestCase):
 
  def test_ny_detail_capability_is_preserved_for_installed_version(self):
   class ReachedLookup(Exception):pass
-  for version in ['0.6.135',VERSION]:
+  for version in ['0.6.135','0.6.136',VERSION]:
    record=dict(state='NY',purpose='registration',connector_version=version,organization_name='Public Charity Example',ein='123456789',completed=[])
    with patch.object(c,'trial_identity',return_value={'origin':'local'}),patch.object(c,'search_ny_direct',side_effect=ReachedLookup) as lookup:
     with self.assertRaises(ReachedLookup):c.ny_connector_advance(record)

@@ -77,6 +77,12 @@ const CCDCBossDiscovery=(()=>{
    if(!publicText.includes('License Information')||!(/Licensee Information|Registered\/Resident Agent Information/.test(publicText)))return {waiting:true};
    return {url,public_text:publicText};
   }
+  if(phase==='return')return ['https://boss.dc.gov/business/business-license-search','https://boss.dc.gov/homepage/business-license-search'].includes(url)?{next:'type'}:{waiting:true};
+  if(phase==='type'&&operation==='inspect'&&['https://boss.dc.gov/licensing/license-details','https://boss.dc.gov/homepage/license-details'].includes(url)){
+   const back=[...document.querySelectorAll('button')].filter(e=>visible(e)&&!e.disabled&&e.innerText.trim()==='Back');
+   if(back.length!==1)return {error:'source_return_navigation_unavailable'};
+   back[0].click();return {next:'return'};
+  }
   if(!['https://boss.dc.gov/business/business-license-search','https://boss.dc.gov/homepage/business-license-search'].includes(url))return {waiting:true};
   const one=(selector,test)=>{const found=[...document.querySelectorAll(selector)].filter(e=>visible(e)&&test(e));return found.length===1?found[0]:null;};
   const searchType=operation==='discover'?'Business Name':'License Number';
@@ -233,7 +239,8 @@ const CCDCBossDiscovery=(()=>{
    for(let i=0;i<items.length;i++){
     const target=d.operation==='inspect'?items[i]:null,query=target?target.identifier:items[i];
     current={query,searchType:target?'LicenseNumber':'BusinessName',comparison:target?'Exact':'Contains'};
-    if(i)await command('Page.navigate',{url:SEARCH});
+    // Retain the ordinary search form between queries. The detail reader uses
+    // the source's Back button before the next exact license query.
     let phase='type',rows=null,completed=false;
     while(Date.now()<end){
      check();if(current.error)throw Error(current.error);
@@ -268,7 +275,7 @@ const CCDCBossDiscovery=(()=>{
     if(!completed)throw Error('source_lookup_deadline');
    }
    check();completedInspection=d.operation==='inspect';return {ok:true,request:d,...(d.operation==='discover'?{receipts}:{details}),
-    timing:{seconds:(Date.now()-started)/1000,queue_seconds:(queueEnded-started)/1000}};
+    timing:{seconds:(Date.now()-started)/1000,queue_seconds:(queueEnded-started)/1000,active_seconds:(Date.now()-queueEnded)/1000}};
   }catch(error){return {ok:false,reason:String(error.message||'source_unavailable').slice(0,100),request:d,
     completed_searches:receipts.length,completed_details:details.length,receipts,details};}
   finally{
@@ -288,5 +295,5 @@ if(typeof module!=='undefined')module.exports=CCDCBossDiscovery;
 if(typeof chrome!=='undefined')chrome.runtime.onMessage.addListener((message,sender,respond)=>{
  if(message?.action!=='cc-dc-boss-capability'||sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab)return;
  try{if(new URL(sender.url).origin!=='https://charityclarity-final-four-29-2.onrender.com')return;}catch{return;}
- respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v4'});
+ respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v5'});
 });

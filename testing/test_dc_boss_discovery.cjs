@@ -65,7 +65,7 @@ test('500 distinct actual organizations: ordinary search and exact detail share 
  for(const item of roster){
   for(const operation of ['discover','inspect']){
    const d=request(item,operation),model=browserModel(item);
-   assert.equal(model.capabilityReply().panel_reader,'selected-licensing-panel-v4');
+   assert.equal(model.capabilityReply().panel_reader,'selected-licensing-panel-v5');
    assert.equal(model.api.valid(d),true);
    const r=await model.api.capture(d,sender,new AbortController().signal);
    assert.equal(r.ok,true,JSON.stringify(r));assert.equal(r.request,d);
@@ -89,6 +89,15 @@ test('verification, HTTP refusal and changed source rows cannot become completed
   assert.equal(r.ok,false);assert.equal(r.receipts.length,0);assert.equal(model.state().closed,true);assert.equal(model.state().handlers,0);
   assert.ok(['source_verification_required','source_http_500','source_rendered_rows_changed'].includes(r.reason));
  }
+});
+
+test('successive discovery terms stay on the owned search form without document reloads',async()=>{
+ const item=roster[0],d=request(item),model=browserModel(item);
+ d.terms=[item.name,item.name+' Foundation',item.name+' Organization'];
+ const result=await model.api.capture(d,sender,new AbortController().signal);
+ assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.receipts.length,3);
+ assert.equal(model.state().queries,3);assert.equal(model.log.includes('Page.navigate'),false);
+ assert.equal(model.state().closed,true);assert.equal(model.state().attached,false);
 });
 
 test('cancellation performs no source work and unknown scope fields are refused',async()=>{
@@ -147,7 +156,7 @@ test('actual Women in Science response agrees with rendered rows but remains unr
 
 test('the page enables BOSS only after the installed worker acknowledges the exact capability, including early document startup',async()=>{
  const bridge=fs.readFileSync('deployment/staging_connector/desktop-source-bridge.js','utf8');
- for(const [ready,early,panel]of [[true,false,'selected-licensing-panel-v4'],[true,true,'selected-licensing-panel-v4'],[true,false,'selected-licensing-panel-v3'],[true,false,'selected-licensing-panel-v2'],[true,true,'selected-licensing-panel-v2'],[true,false,'selected-licensing-panel-v1'],[true,false,null],[false,false,null]]){
+ for(const [ready,early,panel]of [[true,false,'selected-licensing-panel-v5'],[true,true,'selected-licensing-panel-v5'],[true,false,'selected-licensing-panel-v4'],[true,true,'selected-licensing-panel-v4'],[true,false,'selected-licensing-panel-v3'],[true,false,'selected-licensing-panel-v2'],[true,true,'selected-licensing-panel-v2'],[true,false,'selected-licensing-panel-v1'],[true,false,null],[false,false,null]]){
   let listener;const document={documentElement:early?null:{dataset:{}},addEventListener:(event,fn)=>{assert.equal(event,'DOMContentLoaded');listener=fn;}};
   const window={addEventListener(){}};window.top=window;
   const context={window,document,location:{origin:'https://charityclarity-final-four-29-2.onrender.com'},
@@ -156,8 +165,9 @@ test('the page enables BOSS only after the installed worker acknowledges the exa
   if(early){document.documentElement={dataset:{}};listener();}
   assert.equal(document.documentElement.dataset.ccDcBossSearch,ready?'1':undefined);
   assert.equal(document.documentElement.dataset.ccDcBossPanel,ready&&panel?'1':undefined);
-  assert.equal(document.documentElement.dataset.ccDcBossPagination,ready&&['selected-licensing-panel-v2','selected-licensing-panel-v3','selected-licensing-panel-v4'].includes(panel)?'1':undefined);
-  assert.equal(document.documentElement.dataset.ccDcBossFullPage,ready&&['selected-licensing-panel-v3','selected-licensing-panel-v4'].includes(panel)?'1':undefined);
-  assert.equal(document.documentElement.dataset.ccDcBossMixedLicenses,ready&&panel==='selected-licensing-panel-v4'?'1':undefined);
+  assert.equal(document.documentElement.dataset.ccDcBossPagination,ready&&['selected-licensing-panel-v2','selected-licensing-panel-v3','selected-licensing-panel-v4','selected-licensing-panel-v5'].includes(panel)?'1':undefined);
+  assert.equal(document.documentElement.dataset.ccDcBossFullPage,ready&&['selected-licensing-panel-v3','selected-licensing-panel-v4','selected-licensing-panel-v5'].includes(panel)?'1':undefined);
+  assert.equal(document.documentElement.dataset.ccDcBossMixedLicenses,ready&&['selected-licensing-panel-v4','selected-licensing-panel-v5'].includes(panel)?'1':undefined);
+  assert.equal(document.documentElement.dataset.ccDcBossSearchReuse,ready&&panel==='selected-licensing-panel-v5'?'1':undefined);
  }
 });

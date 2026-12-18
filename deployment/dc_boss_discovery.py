@@ -90,7 +90,7 @@ def start(master, payload, owner):
     # No successful primary row discards the remaining reviewed-name searches.
     terms = list(dict.fromkeys([*required, *[term for term in generated if len(re.findall(r'\w+', term)) > 1]]))
     original_terms = terms
-    terms, coverage = master.dc_boss_contains_plan(original_terms)
+    terms, coverage = master.dc_boss_contains_plan(original_terms, reviewed_names=required)
     now = time.time()
     scope = checked_scope(dict(kind=KIND, id=uuid.uuid4().hex, owner=owner,
         ein=ein, name=name.strip(), alternate_names=aliases, terms=terms,

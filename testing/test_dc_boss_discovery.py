@@ -181,7 +181,11 @@ class BossDiscovery(unittest.TestCase):
             self.assertTrue(set(required).issubset(signed['original_terms']))
             self.assertTrue({x for x in generated if len(re.findall(r'\w+',x))>1}.issubset(signed['original_terms']))
             self.assertTrue(all(any(query.casefold() in term.casefold() for query in terms) for term in signed['original_terms']))
-            self.assertFalse(any(x not in required and len(re.findall(r'\w+',x))<=1 for x in terms))
+            for term in terms:
+                if term not in required and len(re.findall(r'\w+',term))<=1:
+                    self.assertRegex(term,r'^[A-Z]{4,8}$')
+                    self.assertTrue(any(re.search(r'\b'+re.escape(term)+r'\b',name) for name in required))
+                    self.assertGreaterEqual(len(signed['contains_coverage'][term]),2)
             self.assertEqual(len(set(terms)),len(terms));self.assertEqual(plan['request']['terms'],terms)
             self.assertEqual(plan['request']['expires_at']-plan['request']['issued_at'],90)
             # A required one-word reviewed alias survives even though generic fragments do not.
