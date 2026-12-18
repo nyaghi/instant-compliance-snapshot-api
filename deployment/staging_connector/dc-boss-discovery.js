@@ -181,10 +181,10 @@ const CCDCBossDiscovery=(()=>{
     effectiveDate:r.effectiveDate,licenseEndDate:r.licenseEndDate,
     licenseeAddress:Object.fromEntries(['streetAddress1','streetAddress2','city','state','zip5','country','fullAddress'].map(k=>[k,address[k]??null]))};
   });
-  // Licensing includes unrelated permits with letter/hyphen numbers. Retain
+  // Licensing includes short legacy housing and letter/hyphen permits. Retain
   // them for complete grid accounting; charity targets remain strictly checked.
   if(rows.some(r=>!/^[a-fA-F0-9-]{36}$/.test(r.licenseId)
-     ||!/^\d{5,16}$/.test(r.licenseNumber)&&!(typeof r.licenseNumber==='string'
+     ||!/^\d{1,16}$/.test(r.licenseNumber)&&!(typeof r.licenseNumber==='string'
        &&r.licenseNumber.length>=5&&r.licenseNumber.length<=32&&/[A-Z]/.test(r.licenseNumber)
        &&r.licenseNumber.trim()===r.licenseNumber
        &&/\d/.test(r.licenseNumber)&&/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(r.licenseNumber))
@@ -295,5 +295,5 @@ if(typeof module!=='undefined')module.exports=CCDCBossDiscovery;
 if(typeof chrome!=='undefined')chrome.runtime.onMessage.addListener((message,sender,respond)=>{
  if(message?.action!=='cc-dc-boss-capability'||sender.id!==chrome.runtime.id||sender.frameId!==0||!sender.tab)return;
  try{if(new URL(sender.url).origin!=='https://charityclarity-final-four-29-2.onrender.com')return;}catch{return;}
- respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v5'});
+ respond({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v6'});
 });

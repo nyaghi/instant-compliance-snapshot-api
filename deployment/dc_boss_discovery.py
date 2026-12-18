@@ -120,13 +120,15 @@ def search_row(raw):
     if set(raw) != keys:
         raise ValueError('Unexpected DC search fields')
     if (not re.fullmatch(r'[a-fA-F0-9-]{36}', str(raw['licenseId']))
-            or not (re.fullmatch(r'\d{5,16}', str(raw['licenseNumber']))
+            or not (re.fullmatch(r'\d{1,16}', str(raw['licenseNumber']))
                     or isinstance(raw['licenseNumber'], str) and 5 <= len(raw['licenseNumber']) <= 32
                     and re.search(r'[A-Z]', raw['licenseNumber']) and re.search(r'\d', raw['licenseNumber'])
                     and re.fullmatch(r'[A-Z0-9]+(?:-[A-Z0-9]+)*', raw['licenseNumber']))
             or not isinstance(raw['licenseeName'], str) or not 1 <= len(raw['licenseeName'].strip()) <= 300
             or not isinstance(raw['licenseActivity'], str) or not 1 <= len(raw['licenseActivity']) <= 200):
         raise ValueError('DC search identity invalid')
+    # Short legacy housing permits remain in grid accounting. Charity numbers
+    # keep the stricter bound below, including secondary charity activities.
     # Unknown secondary-activity schemas cannot establish absence of a charity license.
     multiple = raw['licenseMultipleActivties']
     if multiple not in (None, ''):
