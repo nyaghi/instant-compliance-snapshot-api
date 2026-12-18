@@ -466,6 +466,8 @@ def remember_ca_selected(run,result):
  hint=run.source_detail_hints.get(number)
  if hint:
   hint['ca_registration_identity']=(entity_id,record.get('registrationStatus'),record.get('initialRegistrationDate'))
+  from deployment.ca_registration_extract import remember as remember_ca_registration_extract
+  remember_ca_registration_extract(run,result,record,getattr(result,'_cc_selected_entity',None))
  from deployment.ca_accepted_renewal import preserves
  if preserves(result):
   run.source_detail_hints[number]['accepted_renewal']=result._cc_ca_accepted_renewal

@@ -138,6 +138,9 @@ def validate_asset(asset, *, ein, state, run_id):
     if 'ma_status_extract' in asset:
         from deployment.ma_status_extract import validate
         meta['ma_status_extract']=validate(asset['ma_status_extract'],meta)
+    if 'ca_registration_extract' in asset:
+        from deployment.ca_registration_extract import validate
+        meta['ca_registration_extract']=validate(asset['ca_registration_extract'],meta)
     return meta,raw
 
 def asset_for(raw, *, kind, state, ein, run_id, source_url, **meta):
@@ -1020,6 +1023,10 @@ class CaptureRun:
                 asset=workflow_call('deployment/state_snapshots.py:finish:519:22:asset_for',asset_for,locals(), raw,kind=kind,state=self.state,ein=self.ein,run_id=self.run_id,source_url=url,
                     organization_name=self.name,identifier='@completed-search' if negative else identifier,
                     record_name=name,public_text=public_text[:20000],capture_note='Saved during this lookup; no new registry search occurs when this PDF is opened. '+source_note)
+                if self.state=='CA' and not negative:
+                    from deployment.ca_registration_extract import extract
+                    supporting=extract(self,row,url,public_text)
+                    if supporting:asset['ca_registration_extract']=supporting
                 if self.state=='OR' and not negative:
                     from deployment.or_export_evidence import extract
                     supporting=extract(self.ein,name,public_text,url)
@@ -1636,8 +1643,8 @@ def downloaded_record(master,result):
 def render_pdf(meta,raw):
     """Wrap original source pixels only; never redraw or brand the state page.
 
-    Original pixels remain unchanged. Oregon may append a separately labeled
-    official download extract; it is never presented as a portal screenshot.
+    Original pixels remain unchanged. Separately labeled official data extracts
+    may follow; they are never presented as portal screenshots.
     Original state PDF page bytes are returned without a cover or overlays.
     """
     if meta['kind']=='source_pdf':return raw
@@ -1662,6 +1669,9 @@ def render_pdf(meta,raw):
     if meta.get('ma_status_extract'):
         from deployment.ma_status_extract import append
         return append(out.getvalue(),meta['ma_status_extract'])
+    if meta.get('ca_registration_extract'):
+        from deployment.ca_registration_extract import append
+        return append(out.getvalue(),meta['ca_registration_extract'])
     return out.getvalue()
 
 
