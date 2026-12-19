@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "options_page": "ok-source-setup.html",
   "name": "CharityClarity — Selected Record Evidence",
-  "version": "0.6.141",
+  "version": "0.6.142",
   "minimum_chrome_version": "132",
   "description": "Existing quiet registry collectors plus explicitly requested, read-only Tennessee account history checks.",
   "permissions": [

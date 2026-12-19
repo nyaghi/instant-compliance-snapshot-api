@@ -67,7 +67,7 @@ const CCDCBossDiscovery=(()=>{
     &&/^\d{5,16}$/.test(r.identifier)&&/^[a-fA-F0-9-]{36}$/.test(r.license_id)&&text(r.name))
     &&new Set(d.targets.map(r=>r.identifier)).size===d.targets.length;
  }
- function pageStep({phase,query,operation,target,expectedCount}){
+ function pageStep({phase,query,operation,target,expectedCount,pageOffset=0}){
   const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   const body=document.body?.innerText||'',url=location.href;
   if(url==='about:blank')return {waiting:true};
@@ -118,7 +118,7 @@ const CCDCBossDiscovery=(()=>{
    button.click();return {next:'response'};
   }
   if(phase==='response')return {waiting:true};
-  if(['licensing','rows','open','page-size-option'].includes(phase)){
+  if(['licensing','rows','open','page-size-option','page-next'].includes(phase)){
    if([...document.querySelectorAll('[role="progressbar"]')].some(visible))return {waiting:true};
    const tab=one('[role="tab"]',e=>e.innerText.trim().startsWith('Licensing Results'));
    if(!tab)return {waiting:true};
@@ -148,11 +148,38 @@ const CCDCBossDiscovery=(()=>{
    const rows=[...table.querySelectorAll('tr')].filter(r=>visible(r)&&r.querySelector('td.mat-column-licenseNumber'));
    const forward=[...panel.querySelectorAll('button,a')].filter(e=>visible(e)
       &&/next page|load more|show more results/i.test((e.getAttribute('aria-label')||'')+' '+e.innerText));
-   if(forward.some(e=>e.disabled!==true&&e.getAttribute('aria-disabled')!=='true')){
-    if(!Number.isInteger(expectedCount)||expectedCount>100)return {error:'source_pagination_unverified'};
+   const hasNext=forward.some(e=>e.disabled!==true&&e.getAttribute('aria-disabled')!=='true');
+   if(hasNext&&phase!=='page-next'){
+    if(!Number.isInteger(expectedCount)||expectedCount>5000)return {error:'source_pagination_unverified'};
     const selects=[...panel.querySelectorAll('[role="combobox"]')].filter(visible);
-    if(selects.length!==1||selects[0].innerText.trim()==='100')return {error:'source_pagination_unverified'};
-    selects[0].click();return {next:'page-size-option'};
+    if(selects.length!==1)return {error:'source_pagination_unverified'};
+    if(selects[0].innerText.trim()!=='100'){selects[0].click();return {next:'page-size-option'};}
+    if(expectedCount<=100)return {error:'source_pagination_unverified'};
+   }
+   if(expectedCount>100){
+    // The response includes the complete licensing array, while the source
+    // renders at most 100 rows per page. Verify every page against that array;
+    // a short reviewed alias must not become a negative from its first page.
+    const paginator=panel.querySelector('mat-paginator');
+    const range=/(\d+)\s*[–-]\s*(\d+)\s+of\s+(\d+)/.exec(paginator?.innerText||'');
+    if(!range||+range[3]!==expectedCount)return {error:'source_pagination_unverified'};
+    const offset=+range[1]-1,end=+range[2];
+    if(phase==='page-next'){
+     if(end!==pageOffset||forward.length!==1||!hasNext)return {error:'source_pagination_unverified'};
+     forward[0].click();return {next:'rows'};
+    }
+    if(pageOffset===0&&offset>0){
+     const back=[...panel.querySelectorAll('button')].filter(e=>visible(e)&&!e.disabled
+      &&e.getAttribute('aria-disabled')!=='true'&&/previous page/i.test(e.getAttribute('aria-label')||''));
+     if(back.length!==1)return {error:'source_pagination_unverified'};
+     back[0].click();return {next:'rows'};
+    }
+    if(offset!==pageOffset)return {waiting:true};
+    if(end!==Math.min(offset+100,expectedCount)||hasNext!==(end<expectedCount))return {error:'source_pagination_unverified'};
+    if(rows.length!==end-offset)return {waiting:true};
+    if(operation!=='discover')return {error:'source_selected_license_changed'};
+    const rendered=rows.map(r=>({identifier:r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()||'',name:r.querySelector('td.mat-column-licenseeName')?.innerText.trim()||''}));
+    return {page:true,offset,count:expectedCount,rendered,hasNext,url};
    }
    if(expectedCount===0){
     if(rows.length||!/No Records Found/i.test(table.innerText))return {waiting:true};
@@ -174,7 +201,7 @@ const CCDCBossDiscovery=(()=>{
   if(!body||body.succeeded!==true||!Array.isArray(body.messages)||body.messages.length
      ||!body.data||Object.keys(body.data).sort().join(',')!=='businessResults,licensingResults'
      ||!Array.isArray(body.data.businessResults)||!Array.isArray(body.data.licensingResults)
-     ||body.data.licensingResults.length>100)throw Error('source_response_incomplete');
+     ||body.data.licensingResults.length>5000)throw Error('source_response_incomplete');
   const rows=body.data.licensingResults.map(r=>{
    if(!r||typeof r!=='object')throw Error('source_row_missing');
    const address=r.licenseeAddress;
@@ -244,7 +271,7 @@ const CCDCBossDiscovery=(()=>{
    const items=d.operation==='discover'?d.terms:d.targets;
    for(let i=0;i<items.length;i++){
     const target=d.operation==='inspect'?items[i]:null,query=target?target.identifier:items[i];
-    current={query,searchType:target?'LicenseNumber':'BusinessName',comparison:target?'Exact':'Contains'};
+    current={query,searchType:target?'LicenseNumber':'BusinessName',comparison:target?'Exact':'Contains',rendered:[]};
     // Retain the ordinary search form between queries. The detail reader uses
     // the source's Back button before the next exact license query.
     let phase='type',rows=null,completed=false;
@@ -264,9 +291,18 @@ const CCDCBossDiscovery=(()=>{
       }
      }
      let observed;
-     try{observed=await observe({phase,query,operation:d.operation,target,expectedCount:rows?.length});}
+     try{observed=await observe({phase,query,operation:d.operation,target,expectedCount:rows?.length,pageOffset:current.rendered.length});}
      catch(e){if(!/context.*destroyed|Cannot find.*context/i.test(e.message))throw e;}
      if(observed?.error)throw Error(observed.error);
+     if(!target&&observed?.page){
+      const expected=rows.slice(current.rendered.length,current.rendered.length+observed.rendered.length)
+       .map(r=>({identifier:r.licenseNumber,name:r.licenseeName}));
+      if(observed.offset!==current.rendered.length||!observed.rendered.length
+        ||JSON.stringify(observed.rendered)!==JSON.stringify(expected))throw Error('source_rendered_rows_changed');
+      current.rendered.push(...observed.rendered);
+      if(observed.hasNext)phase='page-next';
+      else observed={...observed,complete:true,rendered:current.rendered};
+     }
      if(target&&phase==='detail'&&observed?.public_text){
       details.push({...observed,observed_at:Date.now()/1000});completed=true;break;
      }
