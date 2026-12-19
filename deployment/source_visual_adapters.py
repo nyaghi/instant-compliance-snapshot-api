@@ -488,7 +488,13 @@ def ca_registration_without_expiration(text, name, number, *, revoked=False, ide
   i=lines.index(label)+1
   return lines[i] if i<len(lines) else ''
  entity=value('Entity Related')
- if 'Reporting Status' not in lines:
+ expected_status='Revoked' if revoked else 'Registered'
+ # These compact panels also omit expiration for adverse/retired records.
+ # The selected API record must corroborate every visible identity field;
+ # this only permits original pixels, never derives or changes filing status.
+ if not revoked and identity and identity[1] in {'Delinquent','Not Registered'}:
+  expected_status=identity[1]
+ if 'Reporting Status' not in lines or expected_status in {'Delinquent','Not Registered'}:
   # The compact panel omits both labels. Bind the visible values to the
   # registration already selected in this lookup before capturing its pixels.
   if not identity:return False
@@ -496,13 +502,13 @@ def ca_registration_without_expiration(text, name, number, *, revoked=False, ide
   from datetime import date
   try:shown_date=date.fromisoformat(initial).strftime('%m/%d/%Y')
   except (TypeError,ValueError):return False
-  if (status!=('Revoked' if revoked else 'Registered') or not re.fullmatch(r'\d+',entity_id)
+  if (status!=expected_status or not re.fullmatch(r'\d+',entity_id)
       or not re.fullmatch(re.escape(name)+r'\s+-\s+'+entity_id,entity,re.I)
       or value('Initial Registration Date')!=shown_date):return False
  return (bool(re.fullmatch(re.escape(name)+r'\s+-\s+\d+',entity,re.I))
          and value('Registration Number')==number
          and value('Registration Type')=='Charitable Organization'
-         and value('Registration Status')==('Revoked' if revoked else 'Registered')
+         and value('Registration Status')==expected_status
          and re.fullmatch(r'\d{2}/\d{2}/\d{4}',value('Initial Registration Date')) is not None
          and 'Current Registration Year' in lines
          and 'Compliance Status' in lines)
