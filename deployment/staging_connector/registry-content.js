@@ -2424,7 +2424,10 @@
       return {name:match[1].trim(),ein:match[2].replace('-','')};
     });
     const total=Number(count[1]),pages=Math.max(1,Math.ceil(total/1000));
-    const selected=[...grid.querySelectorAll('table span')].map(text).filter(v=>/^\d+$/.test(v));
+    // Scope to the table containing an actual numbered pager link. The grid
+    // also nests record/address tables; their numeric ZIP spans are not pages.
+    const pagerLinks=[...grid.querySelectorAll('a')].filter(a=>/^javascript:__doPostBack\('ctl00\$MainContent\$GridView1','Page\$\d+'\)$/.test(a.getAttribute('href')||''));
+    const selected=pagerLinks.flatMap(a=>[...a.closest('table').querySelectorAll('span')].map(text)).filter(v=>/^\d+$/.test(v));
     const page=pages===1?1:Number([...new Set(selected)].length===1?selected[0]:NaN);
     if(!Number.isSafeInteger(total)||!Number.isInteger(page)||page<1||page>pages
         ||rows.length!==Math.min(1000,Math.max(0,total-(page-1)*1000))

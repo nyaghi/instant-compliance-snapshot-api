@@ -9,7 +9,8 @@ function fixture(pages=source.pages,opts={}){
  const job={closed:false,activeExpiresAt:Date.now()+30000};
  const context=vm.createContext({URL,JSON,Date,Set,Number,Math,Error,location:{origin:'https://secure.nmdoj.gov'},documentId:'doc1',text:e=>e?.innerText||'',document:{querySelector(selector){
   if(selector.endsWith('GridView1'))return {querySelectorAll(s){
-   if(s==='table span')return [{innerText:String(opts.stalePage?1:page)}];
+   if(s==='table span')return [{innerText:String(opts.stalePage?1:page)},{innerText:'20005'},{innerText:'21128'}];
+   if(s==='a')return [{getAttribute:()=>"javascript:__doPostBack('ctl00$MainContent$GridView1','Page$"+(page===1?2:1)+"')",closest:()=>({querySelectorAll:()=>[{innerText:String(opts.stalePage?1:page)}]})}];
    return pages[page-1].map(r=>({innerText:r.text,href:r.href}));
   }};
   if(selector.endsWith('LabelRecCount'))return {innerText:'Charities Found: '+(opts.total??pages.flat().length)};
@@ -44,4 +45,11 @@ test('500 distinct organizations retain page2 positive and wrong-entity controls
   const h=fixture([all.slice(0,1000),all.slice(1000)]),out=await h.context.registryNmCollectPages(h.job,h.q);
   assert.equal(out.evidence.rows.filter(r=>r.ein===ein).length,1);assert.equal(out.evidence.rows.at(-1).name,org.name);assert.equal(out.evidence.total,1001);
  }
+});
+
+test('staging DOM exposes the installed connector version for reload verification',async()=>{
+ const document={documentElement:{dataset:{}}},window={addEventListener:()=>{}};window.top=window;
+ const context=vm.createContext({document,window,location:{origin:'https://charityclarity-final-four-29-2.onrender.com'},Set,chrome:{runtime:{getManifest:()=>({version:'0.6.140'}),sendMessage:async()=>({ok:true,capability:'dc-boss-discovery-v1',panel_reader:'selected-licensing-panel-v6'})}}});
+ vm.runInContext(fs.readFileSync('deployment/staging_connector/desktop-source-bridge.js','utf8'),context);await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(document.documentElement.dataset.ccRegistryConnectorVersion,'0.6.140');assert.equal(document.documentElement.dataset.ccDcBossLegacyPermitNumbers,'1');
 });

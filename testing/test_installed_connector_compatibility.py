@@ -18,7 +18,7 @@ class InstalledConnector(unittest.TestCase):
    return {'phase':'search',**record['pending']}
   with patch.object(c,'trial_identity',return_value={'origin':origin} if trial else None),patch.object(c,'is_verified_internal_passcode',return_value=authorized),patch.object(c,'NY_CONNECTOR_SIGNING_KEY','local-only-key-'*5),patch.object(c,'ny_connector_advance',side_effect=advance) as called:
    code,result=c.ny_connector_request(payload,origin)
-   if trial and authorized and version in {'0.6.135','0.6.136','0.6.137','0.6.138',VERSION}:
+   if trial and authorized and version in {'0.6.135','0.6.136','0.6.137','0.6.138','0.6.139',VERSION}:
     self.assertEqual(code,200,result);self.assertEqual(result['phase'],'search')
     record=c.ny_connector_unpack(result['check_token'],payload['email'],payload['device_id'])
     self.assertEqual(record['connector_version'],version)
@@ -31,7 +31,7 @@ class InstalledConnector(unittest.TestCase):
 
  def test_installed_and_previous_connector_preserve_admission_and_identity(self):
   for state in ['NY','IL','GA']:
-   for version in ['0.6.135','0.6.136','0.6.137','0.6.138',VERSION]:
+   for version in ['0.6.135','0.6.136','0.6.137','0.6.138','0.6.139',VERSION]:
     with self.subTest(state=state,version=version):self.admission(state,'Start Small. Think Big.','27-1821066',version)
 
  def test_future_malformed_nontrial_and_unauthorized_remain_rejected(self):
@@ -46,7 +46,7 @@ class InstalledConnector(unittest.TestCase):
    connector_version=version,organization_name=name,ein=ein,issued=100,expires=1000,
    completed=[],al_verification_attempts=0,pending=dict(query_id='original-query',query=dict(state='AL',operation='search')))
   with patch.object(c,'trial_identity',return_value={'origin':'local'}):reply=c.al_uncertain_image_recovery(record,110)
-  if version in {'0.6.135','0.6.136','0.6.137','0.6.138',VERSION}:
+  if version in {'0.6.135','0.6.136','0.6.137','0.6.138','0.6.139',VERSION}:
    self.assertIsNotNone(reply);self.assertEqual(reply['phase'],'search')
    self.assertNotEqual(reply['query_id'],'original-query');self.assertNotIn('verification',reply['query'])
    self.assertEqual(record['expires'],1000);self.assertEqual(record['ein'],ein)
@@ -72,7 +72,7 @@ class InstalledConnector(unittest.TestCase):
 
  def test_ny_detail_capability_is_preserved_for_installed_version(self):
   class ReachedLookup(Exception):pass
-  for version in ['0.6.135','0.6.136','0.6.137','0.6.138',VERSION]:
+  for version in ['0.6.135','0.6.136','0.6.137','0.6.138','0.6.139',VERSION]:
    record=dict(state='NY',purpose='registration',connector_version=version,organization_name='Public Charity Example',ein='123456789',completed=[])
    with patch.object(c,'trial_identity',return_value={'origin':'local'}),patch.object(c,'search_ny_direct',side_effect=ReachedLookup) as lookup:
     with self.assertRaises(ReachedLookup):c.ny_connector_advance(record)

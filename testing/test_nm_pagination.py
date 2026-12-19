@@ -5,6 +5,16 @@ from unittest.mock import patch
 import registry_snapshot_server as c
 
 class Pagination(unittest.TestCase):
+ def test_actual_nested_record_spans_are_not_page_numbers(self):
+  from bs4 import BeautifulSoup
+  soup=BeautifulSoup(Path('testing/fixtures/nm-pager-nested-records-20261219.html').read_text(encoding='utf-8'),'html.parser')
+  grid=soup.select_one('#MainContent_GridView1')
+  old=[s.get_text(strip=True) for s in grid.select('table span') if s.get_text(strip=True).isdigit()]
+  self.assertEqual(old,['1','20005','21128'])
+  links=[a for a in grid.select('a') if re.fullmatch(r"javascript:__doPostBack\('ctl00\$MainContent\$GridView1','Page\$\d+'\)",a.get('href',''))]
+  selected=[s.get_text(strip=True) for a in links for s in a.find_parent('table').select('span') if s.get_text(strip=True).isdigit()]
+  self.assertEqual(selected,['1'])
+
  def test_actual_grid_is_accepted_only_in_full(self):
   f=json.loads(Path('testing/fixtures/nm-paginated-grid-20261218.json').read_text(encoding='utf-8'))
   q=dict(state='NM',operation='search',ein='208084828',name=f['name'])

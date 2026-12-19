@@ -5,7 +5,7 @@
   if(location.origin!==origin||window!==window.top)return;
   chrome.runtime.sendMessage({action:'cc-dc-boss-capability'}).then(reply=>{
     if(reply?.ok!==true||reply.capability!=='dc-boss-discovery-v1')return;
-    const mark=()=>{if(document.documentElement){document.documentElement.dataset.ccDcBossSearch='1';
+    const mark=()=>{if(document.documentElement){document.documentElement.dataset.ccRegistryConnectorVersion=chrome.runtime.getManifest().version;document.documentElement.dataset.ccDcBossSearch='1';
       if(['selected-licensing-panel-v1','selected-licensing-panel-v2','selected-licensing-panel-v3','selected-licensing-panel-v4','selected-licensing-panel-v5','selected-licensing-panel-v6'].includes(reply.panel_reader))document.documentElement.dataset.ccDcBossPanel='1';
       if(['selected-licensing-panel-v2','selected-licensing-panel-v3','selected-licensing-panel-v4','selected-licensing-panel-v5','selected-licensing-panel-v6'].includes(reply.panel_reader))document.documentElement.dataset.ccDcBossPagination='1';
       if(['selected-licensing-panel-v3','selected-licensing-panel-v4','selected-licensing-panel-v5','selected-licensing-panel-v6'].includes(reply.panel_reader))document.documentElement.dataset.ccDcBossFullPage='1';
