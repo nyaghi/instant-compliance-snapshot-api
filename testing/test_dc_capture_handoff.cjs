@@ -105,3 +105,21 @@ test('500 organizations: fresh origin navigation/movement and a stalled origin c
   }
  }
 });
+
+test('500 organizations: discovery-to-inspection position is bound to the same scope and releases on cancellation, absence or changed origin',async()=>{
+ for(const item of roster){
+  for(const mode of ['healthy','cancel','absent','origin']){
+   const m=model(item),discover={...m.d.inspect,operation:'discover',terms:[item.name]};delete discover.targets;
+   const held=await m.rail.acquire();assert.equal(m.api.holdCaptureRail(discover,sender,held),true);
+   for(const patch of [{ein:'999999999'},{name:item.name+' other'},{run_id:'b'.repeat(32)},{expires_at:discover.expires_at+1}])
+    assert.equal(await m.api.takeInspectionRail({...m.d.inspect,...patch},sender,new AbortController().signal),null);
+   const controller=new AbortController();
+   if(mode==='cancel')controller.abort();
+   if(mode==='absent')await m.advance(2001);
+   if(mode==='origin')m.changeOrigin({url:'https://different.example/'});
+   const value=await m.api.takeInspectionRail(m.d.inspect,sender,controller.signal);
+   if(mode==='healthy'){assert.equal(value,held);await m.rail.release(value);}else assert.equal(value,null);
+   assert.equal(m.api.pendingCaptureRails(),0);assert.equal(m.state().released,1);assert.equal(m.state().timers,0);
+  }
+ }
+});

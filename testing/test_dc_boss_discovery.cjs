@@ -9,14 +9,14 @@ function request(item,operation='discover'){
   url:'https://boss.dc.gov/business/business-license-search',issued_at:now-1,expires_at:now+80,
   ...(operation==='discover'?{terms:[item.name]}:{targets:[{identifier:'400220000271',name:item.name,license_id:'52201114-3552-4e19-83da-d4ba86be7f0c'}]})};
 }
-function browserModel(item,mode='healthy'){
+function browserModel(item,mode='healthy',code=source){
  const handlers=new Set(),log=[];let closed=false,attached=false,queries=0,submittedAt=0,capabilityListener;
  const body=structuredClone(fixture.search);body.token='MUST-NOT-BE-EXPORTED';body.data.licensingResults[0].licenseeName=item.name;
  if(mode==='edge-whitespace')body.data.licensingResults[0].licenseeName=' \t'+item.name+' \n';
  if(mode==='changed-name')body.data.licensingResults[0].licenseeName=item.name+' DIFFERENT';
  const emit=(method,params)=>{for(const h of handlers)h({tabId:901},method,params);};
  const chrome={runtime:{id:'local-extension',onMessage:{addListener(fn){capabilityListener=fn;}}},
-  tabs:{async get(id){assert.equal(id,700);return {id,windowId:4,url:'https://charityclarity-final-four-29-2.onrender.com/'};},async create(options){assert.equal(options.active,false);log.push('create');return {id:901};},async remove(id){assert.equal(id,901);closed=true;log.push('remove');}},
+  tabs:{async get(id){assert.equal(id,700);return {id,windowId:4,url:'https://charityclarity-final-four-29-2.onrender.com/'};},async create(options){assert.equal(options.active,false);closed=false;log.push('create');return {id:901};},async remove(id){assert.equal(id,901);closed=true;log.push('remove');}},
   windows:{async remove(){throw Error('No window created in the background-tab model');}},
   debugger:{onEvent:{addListener:h=>handlers.add(h),removeListener:h=>handlers.delete(h)},
    async attach(target){assert.equal(target.tabId,901);attached=true;log.push('attach');},
@@ -44,19 +44,23 @@ function browserModel(item,mode='healthy'){
     return {result:{value:JSON.stringify(value)}};
    }}
  };
- const rail={async acquire(sender,state,until,id,signal){assert.equal(state,'DC');assert.equal(id,'a'.repeat(32));assert.ok(until<Date.now()+90000);if(signal?.aborted)throw Error('source_cancelled');log.push('acquire');return {};},async release(){log.push('release');}};
+ const rail={async acquire(sender,state,until,id,signal){assert.equal(state,'DC');assert.equal(id,'a'.repeat(32));assert.ok(until<Date.now()+90000);if(signal?.aborted)throw Error('source_cancelled');if(mode==='handoff-contention'&&log.includes('acquire'))throw Error('source_rail_wait_deadline');log.push('acquire');return {};},async release(){log.push('release');}};
  const sandbox={chrome,CCSourceRail:rail,auroraBackgroundTrial:()=>true,URL,Date,Promise,JSON,Set,Uint8Array,TextDecoder,atob,AbortController,
   setTimeout:(fn,ms)=>setTimeout(fn,ms===100?0:ms),clearTimeout,module:{exports:{}}};
- vm.runInNewContext(source,sandbox);
+ vm.runInNewContext(code,sandbox);
  return {api:sandbox.module.exports,log,releaseRail:rail.release,state:()=>({closed,attached,handlers:handlers.size,queries,submittedAt}),
   capabilityReply(){let reply;capabilityListener({action:'cc-dc-boss-capability'},
     {id:'local-extension',frameId:0,tab:{id:700},url:'https://charityclarity-final-four-29-2.onrender.com/'},r=>{reply=r;});return reply;}};
 }
 const sender={tab:{id:700,windowId:4},url:'https://charityclarity-final-four-29-2.onrender.com/'};
 async function completeHandoff(model,d){
- if(d.operation!=='inspect')return;
+ if(d.operation==='discover'){
+  const inspect={...d,operation:'inspect',targets:[{identifier:'400220000271',name:d.name,license_id:'52201114-3552-4e19-83da-d4ba86be7f0c'}]};delete inspect.terms;
+  const held=await model.api.takeInspectionRail(inspect,sender,new AbortController().signal);
+  assert.ok(held);await model.releaseRail(held);return;
+ }
  const rail=await model.api.takeCaptureRail({...d,operation:'detail',deadline_schema:1,
-  identifier:d.targets[0].identifier,name:d.targets[0].name},sender,new AbortController().signal);
+    identifier:d.targets[0].identifier,name:d.targets[0].name},sender,new AbortController().signal);
  assert.ok(rail);assert.equal(model.api.pendingCaptureRails(),0);await model.releaseRail(rail);
 }
 
@@ -81,6 +85,29 @@ test('500 distinct actual organizations: ordinary search and exact detail share 
    assert.equal(model.state().queries,1);assert.equal(model.log.at(-1),'release');
   }
  }
+});
+
+test('500 distinct organizations retain one position across discovery, inspection and capture despite a busy competing queue',async()=>{
+ for(const item of roster){
+  const model=browserModel(item,'handoff-contention'),d=request(item);
+  const searched=await model.api.capture(d,sender,new AbortController().signal);assert.equal(searched.ok,true);
+  const inspect={...d,operation:'inspect',targets:[{identifier:'400220000271',name:item.name,license_id:'52201114-3552-4e19-83da-d4ba86be7f0c'}]};delete inspect.terms;
+  const observed=await model.api.capture(inspect,sender,new AbortController().signal);
+  assert.equal(observed.ok,true,JSON.stringify(observed));assert.equal(observed.timing.inspection_handoff_reused,true);
+  assert.equal(observed.request.expires_at,d.expires_at);assert.equal(observed.details.length,1);
+  await completeHandoff(model,inspect);
+  assert.equal(model.log.filter(x=>x==='acquire').length,1);assert.equal(model.log.filter(x=>x==='release').length,1);
+  assert.equal(model.state().handlers,0);assert.equal(model.state().attached,false);
+ }
+});
+
+test('reported YWCA handoff loses its position on the deployed baseline under the same competing queue',async()=>{
+ const baseline=require('node:child_process').execFileSync('git',['show','066a38c:deployment/staging_connector/dc-boss-discovery.js'],{encoding:'utf8'});
+ const item={name:'YWCA USA, Inc',ein:'131624103'},model=browserModel(item,'handoff-contention',baseline),d=request(item);
+ assert.equal((await model.api.capture(d,sender,new AbortController().signal)).ok,true);
+ const inspect={...d,operation:'inspect',targets:[{identifier:'400220000271',name:item.name,license_id:'52201114-3552-4e19-83da-d4ba86be7f0c'}]};delete inspect.terms;
+ const result=await model.api.capture(inspect,sender,new AbortController().signal);
+ assert.equal(result.ok,false);assert.equal(result.reason,'source_rail_wait_deadline');assert.equal(result.completed_details,0);
 });
 
 test('verification, HTTP refusal and changed source rows cannot become completed searches',async()=>{
@@ -160,7 +187,7 @@ test('the page enables BOSS only after the installed worker acknowledges the exa
   let listener;const document={documentElement:early?null:{dataset:{}},addEventListener:(event,fn)=>{assert.equal(event,'DOMContentLoaded');listener=fn;}};
   const window={addEventListener(){}};window.top=window;
   const context={window,document,location:{origin:'https://charityclarity-final-four-29-2.onrender.com'},
-   chrome:{runtime:{sendMessage:async m=>{assert.equal(m.action,'cc-dc-boss-capability');return {ok:ready,capability:ready?'dc-boss-discovery-v1':'legacy',...(panel?{panel_reader:panel}:{})};}}}};
+   chrome:{runtime:{getManifest:()=>JSON.parse(fs.readFileSync('deployment/staging_connector/manifest.json','utf8')),sendMessage:async m=>{assert.equal(m.action,'cc-dc-boss-capability');return {ok:ready,capability:ready?'dc-boss-discovery-v1':'legacy',...(panel?{panel_reader:panel}:{})};}}}};
   vm.runInNewContext(bridge,context);await new Promise(setImmediate);
   if(early){document.documentElement={dataset:{}};listener();}
   assert.equal(document.documentElement.dataset.ccDcBossSearch,ready?'1':undefined);

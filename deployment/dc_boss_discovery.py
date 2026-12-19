@@ -381,7 +381,9 @@ def unavailable(scope,outcome,*,store=None):
     reason=outcome.get('reason')
     if not same_request(observed,expected) or not isinstance(reason,str) or not re.fullmatch(r'[a-zA-Z0-9_.:-]{1,100}',reason):
         raise ValueError('DC failure belongs to another query')
-    timed_out=reason in {'source_response_timeout','source_lookup_deadline'}
+    # Only an observed submitted request timeout establishes source slowness.
+    # The overall lookup clock also includes our connector's slot queue.
+    timed_out=reason == 'source_response_timeout'
     unreachable=(timed_out or reason in {'source_verification_required','source_response_failed','unexpected_source_route'}
                  or bool(re.fullmatch(r'source_http_(?:401|403|408|429|500|502|503|504)',reason)))
     explanation=('The state did not return a usable response within its source time allowance.' if timed_out else
@@ -389,6 +391,7 @@ def unavailable(scope,outcome,*,store=None):
         'The state service returned an error while searching.' if reason.startswith('source_http_') else
         'The source opened a sign-in or unexpected page.' if reason=='unexpected_source_route' else
         'The state response did not complete.' if reason=='source_response_failed' else
+        'The check exhausted its overall workflow allowance, which includes browser queue time; source unavailability was not established.' if reason=='source_lookup_deadline' else
         'The returned source information could not be verified completely.')
     note=('DC BOSS did not complete its charitable-license search or required detail inspection. '
           'No registration status was established. '+

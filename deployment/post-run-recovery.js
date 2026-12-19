@@ -148,7 +148,10 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           commit(row, {...next, _request_id:row._request_id,
             reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
           outcome = 'source_unavailable';
-        } else if (kind === 'status' && (row.state === 'NV' || (row.state === 'OK' && next?.reason_code === 'OK_CERTIFICATE_IDENTITY_REVIEW')) &&
+        } else if (kind === 'status' && (row.state === 'NV' ||
+                   (row.state === 'DC' && next?.dc_discovery_source === 'dc-boss-discovery-v1' &&
+                    next.organization_name === row.organization_name) ||
+                   (row.state === 'OK' && next?.reason_code === 'OK_CERTIFICATE_IDENTITY_REVIEW')) &&
                    next?.state === row.state &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
                    next.identity_review?.scope === 'this_snapshot' && next.identity_review.token &&

@@ -28,7 +28,7 @@ class Repairs(unittest.TestCase):
    for reason in ['source_response_timeout','source_lookup_deadline','source_rendered_rows_changed','source_rail_wait_deadline','source_http_503']:
     r=dc.unavailable(s,{'ok':False,'reason':reason,'request':dc.request(s,'discover',terms=s['terms'])})
     self.assertFalse(r['success']);self.assertNotEqual(r['status'],'Not Registered')
-    if reason in {'source_response_timeout','source_lookup_deadline'}:
+    if reason == 'source_response_timeout':
      self.assertEqual(r['status'],'Site Not Reachable');self.assertEqual(r['reason_code'],'DC_BOSS_SOURCE_UNRESPONSIVE');self.assertTrue(r['source_availability']['terminal'])
     elif reason=='source_http_503':self.assertEqual(r['status'],'Site Not Reachable')
     else:self.assertEqual(r['status'],'Unable to Confirm')
