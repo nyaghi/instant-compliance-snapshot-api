@@ -9423,21 +9423,31 @@ def nm_browser_clean_evidence(payload, query):
 
 
 def nm_browser_courtesy_names(required, generated):
-    """Bound NM's word-union courtesy search, retaining every reviewed name.
+    """Use one literal distinctive word per reviewed name in NM's OR search.
 
-    The public search unions individual words rather than searching an exact
-    phrase. Long legal names therefore expand into unrelated generic records
-    and can produce its unexpected-error page. Three leading substantive words
-    still retrieve the legal name; the requested EIN remains the sole selector.
-    This transport plan does not rewrite identity names or acceptance rules.
+    Combining words broadens this registry's result set instead of narrowing it.
+    A longest substantive word (last on ties) retains each reviewed name's
+    coverage without adding unrelated word-union results. Initialisms remain
+    separate when not covered. The EIN remains the sole identity selector;
+    existing query deadlines, completeness checks and status rules are unchanged.
     """
     names = []
     for name in required + generated:
         spelling = canonical_name_punctuation(name).replace("'", "")
-        words = distinctive_core_words(spelling)
-        literal = {word.casefold(): word for word in re.findall(r"[A-Za-z0-9]+", spelling)}
-        query = " ".join(literal.get(word.casefold(), word) for word in words[:3])
-        if query and query.casefold() not in {n.casefold() for n in names}:
+        literal_words = re.findall(r"[A-Za-z0-9]+", spelling)
+        # Inspect words individually: whole-name identity normalization can
+        # synthesize aliases that are not literal registry search terms.
+        candidates = [word for word in literal_words
+                      if len(word) >= 3 and distinctive_core_words(word)]
+        if not candidates:
+            # Keep generic-only reviewed names rather than silently omitting them.
+            candidates = [word for word in literal_words if word.casefold() not in {
+                "the", "a", "an", "inc", "incorporated", "corp", "corporation",
+                "llc", "ltd", "limited"}] or literal_words
+        if not candidates:
+            continue
+        query = max(enumerate(candidates), key=lambda pair: (len(pair[1]), pair[0]))[1]
+        if query.casefold() not in {n.casefold() for n in names}:
             names.append(query)
     return names
 

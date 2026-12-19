@@ -172,7 +172,7 @@ class Repairs(unittest.TestCase):
         with patch.object(cc,'licensed_charity_names',return_value=(['Legal Name','Reviewed Alias'],['Generated Name'])):
             result=cc.nm_browser_lookup(org,source)
         self.assertEqual(result.status,'Not Registered')
-        self.assertEqual([q['name'] for q in seen],['','Legal Name','Reviewed Alias','Generated Name'])
+        self.assertEqual([q['name'] for q in seen],['','Legal','Reviewed','Generated'])
 
     def test_nm_validated_broad_searches_stay_within_signed_evidence_bound(self):
         record={'state':'NM','ein':'46-1349584','completed':[]}
