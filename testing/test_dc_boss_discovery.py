@@ -102,7 +102,7 @@ class BossDiscovery(unittest.TestCase):
         r['licenseMultipleActivties']=None
         self.assertFalse(d.search_row(r)['charity'])
         s=scope();rows=[]
-        for i in range(21):
+        for i in range(d.MAX_DETAILS+1):
             r=row();r['licenseNumber']=str(400220000271+i);rows.append(r)
         with self.assertRaises(ValueError):d.searches(s,searches(s,rows))
 

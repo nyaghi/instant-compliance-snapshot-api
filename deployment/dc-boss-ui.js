@@ -51,10 +51,17 @@ async function dcBossLookup({apiBase,credentials,name,ein,aliases=[],signal,trac
     trace?.('DC BOSS discovery observed',{state:'DC',ok:searched.ok===true,reason:searched.reason||'',completed_searches:searched.completed_searches??searched.receipts?.length??0,queue_seconds:searched.timing?.queue_seconds,active_seconds:searched.timing?.active_seconds});
     let response=await api('dc-boss-search',{token:plan.token,outcome:searched});
     if(response.phase==='inspect'){
-      trace?.('DC BOSS license inspection started',{state:'DC',records:response.request.targets.length});
-      const observed=await dcBossMessage(response.request,signal);
-      trace?.('DC BOSS inspection observed',{state:'DC',ok:observed.ok===true,reason:observed.reason||'',completed_details:observed.completed_details??observed.details?.length??0,queue_seconds:observed.timing?.queue_seconds,active_seconds:observed.timing?.active_seconds,inspection_handoff_reused:observed.timing?.inspection_handoff_reused});
-      response=await api('dc-boss-finish',{token:response.token,outcome:observed});
+      const requests=response.requests||[response.request],batches=[];
+      if(!Array.isArray(requests)||!requests.length||requests.length>5
+         ||requests.some(r=>r?.state!=='DC'||r.name!==name||r.ein!==String(ein).replace(/\D/g,'')
+           ||!Array.isArray(r.targets)||!r.targets.length||r.targets.length>20))throw Error('DC inspection plan changed.');
+      trace?.('DC BOSS license inspection started',{state:'DC',records:requests.reduce((n,r)=>n+r.targets.length,0),batches:requests.length});
+      for(const request of requests){
+        const observed=await dcBossMessage(request,signal);batches.push(observed);
+        trace?.('DC BOSS inspection observed',{state:'DC',batch:batches.length,batches:requests.length,ok:observed.ok===true,reason:observed.reason||'',completed_details:observed.completed_details??observed.details?.length??0,queue_seconds:observed.timing?.queue_seconds,active_seconds:observed.timing?.active_seconds,inspection_handoff_reused:observed.timing?.inspection_handoff_reused});
+        if(observed.ok!==true)break;
+      }
+      response=await api('dc-boss-finish',{token:response.token,outcome:response.requests?{inspection_batches:batches}:batches[0]});
     }
     if(!bound(response.result))throw Error('DC verified result identity changed.');
     result=response.result;

@@ -21,7 +21,8 @@ KIND = 'dc-boss-discovery-v1'
 ACTIVITIES = {'Charitable Solicitation', 'Charitable Exempt'}
 MAX_TERMS = 40
 MAX_SEARCH_ROWS = 5000  # Complete, browser-verified paginated licensing grids.
-MAX_DETAILS = 20
+MAX_DETAILS = 100
+INSPECTION_BATCH_SIZE = 20  # Existing connector request bound; one lookup deadline.
 LOOKUP_SECONDS = 90
 TOKEN_SECONDS = 120  # Bounded identity interpretation/archive acknowledgement; no fresh source work.
 CLOCK_SKEW_SECONDS = 5  # Same cross-host allowance already used by the owned BOSS request validator.
@@ -196,10 +197,18 @@ def prepare_details(master, scope, outcome, *, store=None):
     scope = {**scope, 'receipts':receipts, 'targets':targets}
     if not targets:
         return dict(phase='complete', result=interpret(master, scope, [], store=store))
-    details = [dict(identifier=r['licenseNumber'], name=r['licenseeName'],
-                    license_id=r['licenseId']) for r in targets]
+    requests = inspection_requests(scope)
     return dict(phase='inspect', token=master.identity_review_pack(scope),
-                request=request(scope, 'inspect', targets=details))
+                **({'request': requests[0]} if len(requests) == 1 else {'requests': requests}))
+
+
+def inspection_requests(scope):
+    targets = scope.get('targets')
+    if not isinstance(targets, list) or not 1 <= len(targets) <= MAX_DETAILS:
+        raise ValueError('DC inspected scope missing')
+    return [request(scope, 'inspect', targets=[dict(identifier=r['licenseNumber'],
+                name=r['licenseeName'], license_id=r['licenseId']) for r in targets[i:i+INSPECTION_BATCH_SIZE]])
+            for i in range(0, len(targets), INSPECTION_BATCH_SIZE)]
 
 
 def address_format(value):
@@ -248,6 +257,16 @@ def completed_details(scope, outcome):
     targets = scope.get('targets')
     if not isinstance(targets, list) or not 1 <= len(targets) <= MAX_DETAILS:
         raise ValueError('DC inspected scope missing')
+    if len(targets) > INSPECTION_BATCH_SIZE:
+        if (not isinstance(outcome, dict) or set(outcome) != {'inspection_batches'}
+                or not isinstance(outcome['inspection_batches'], list)
+                or len(outcome['inspection_batches']) != len(inspection_requests(scope))):
+            raise ValueError('DC required details incomplete')
+        rows = []
+        for i, batch in enumerate(outcome['inspection_batches']):
+            chunk = targets[i*INSPECTION_BATCH_SIZE:(i+1)*INSPECTION_BATCH_SIZE]
+            rows.extend(completed_details({**scope, 'targets': chunk}, batch))
+        return rows
     expected = request(scope, 'inspect', targets=[dict(identifier=r['licenseNumber'],name=r['licenseeName'],license_id=r['licenseId']) for r in targets])
     if (not isinstance(outcome, dict) or outcome.get('ok') is not True or not same_request(outcome.get('request'),expected)
             or not isinstance(outcome.get('details'), list) or len(outcome['details']) != len(targets)):
@@ -260,6 +279,26 @@ def completed_details(scope, outcome):
             raise ValueError('DC detail observation outside lookup')
         rows.append((row, fields))
     return rows
+
+
+def finish_inspection(master, scope, outcome, *, store=None):
+    """All signed chunks must complete before any registration interpretation."""
+    if len(scope['targets']) > INSPECTION_BATCH_SIZE:
+        batches = outcome.get('inspection_batches') if isinstance(outcome, dict) else None
+        if (not isinstance(batches, list) or set(outcome) != {'inspection_batches'}
+                or not 1 <= len(batches) <= len(inspection_requests(scope))):
+            raise ValueError('DC required details incomplete')
+        for i, batch in enumerate(batches):
+            chunk = {**scope, 'targets': scope['targets'][i*INSPECTION_BATCH_SIZE:(i+1)*INSPECTION_BATCH_SIZE]}
+            if isinstance(batch, dict) and batch.get('ok') is False:
+                if i != len(batches)-1:
+                    raise ValueError('DC required details incomplete')
+                return dict(phase='complete', result=unavailable(chunk, batch, store=store))
+            completed_details(chunk, batch)
+        return finish(master, scope, outcome, store=store)
+    return (dict(phase='complete', result=unavailable(scope, outcome, store=store))
+            if isinstance(outcome, dict) and outcome.get('ok') is False
+            else finish(master, scope, outcome, store=store))
 
 
 def attach_receipts(scope, result, *, store=None, refs=()):
@@ -429,9 +468,7 @@ def handle(master,payload,owner,*,store=None):
                   else prepare_details(master,scope,outcome,store=store))
     elif action=='dc-boss-finish' and scope.get('targets') and scope.get('phase') is None:
         outcome=payload.get('outcome')
-        response=(dict(phase='complete',result=unavailable(scope,outcome,store=store))
-                  if isinstance(outcome,dict) and outcome.get('ok') is False
-                  else finish(master,scope,outcome,store=store))
+        response=finish_inspection(master,scope,outcome,store=store)
     elif action=='dc-boss-capture' and scope.get('phase')=='capture':
         response=dict(phase='complete',result=capture(master,scope,payload.get('completions'),store=store))
     else:
