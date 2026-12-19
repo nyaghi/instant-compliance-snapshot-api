@@ -2405,6 +2405,33 @@
     }
     return true;
   }
+  function nmSearchPage(q) {
+    // Confirm that this postback belongs to the requested search, rather
+    // than accepting the preceding page's count while ASP.NET navigates.
+    for(const [id,value] of [['CharityName',q.name],['City',''],['Zip',''],['FEIN',q.name?'':q.ein.slice(0,2)+'-'+q.ein.slice(2)]])
+      if(document.querySelector('#MainContent_TextBox'+id)?.value!==value)
+        throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
+    if(document.querySelector('#MainContent_DropDownListPageSize')?.value!=='1000')
+      throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
+    const count=text(document.querySelector('#MainContent_LabelRecCount')).match(/^Charities Found:\s*(\d+)$/);
+    const grid=document.querySelector('#MainContent_GridView1');
+    if(!count||!grid)throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
+    const rows=[...grid.querySelectorAll('a[href*="CharityDetail.aspx?FEIN="]')].map(a=>{
+      const match=text(a).match(/^(.*?)\s*\((\d{2}-\d{7})\)$/);
+      const url=new URL(a.href);
+      if(!match||url.origin!==location.origin||url.pathname!=='/CharitySearch/CharityDetail.aspx'
+          ||url.searchParams.get('FEIN')!==match[2])throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
+      return {name:match[1].trim(),ein:match[2].replace('-','')};
+    });
+    const total=Number(count[1]),pages=Math.max(1,Math.ceil(total/1000));
+    const selected=[...grid.querySelectorAll('table span')].map(text).filter(v=>/^\d+$/.test(v));
+    const page=pages===1?1:Number([...new Set(selected)].length===1?selected[0]:NaN);
+    if(!Number.isSafeInteger(total)||!Number.isInteger(page)||page<1||page>pages
+        ||rows.length!==Math.min(1000,Math.max(0,total-(page-1)*1000))
+        ||new Set(rows.map(r=>r.ein)).size!==rows.length)
+      throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
+    return {ok:true,documentId,evidence:{query:q,complete:pages===1,rows,total},pagination:{page,pages,pageSize:1000}};
+  }
   async function handle(m) {
     if(NM) {
       if(m.action==='registry-ready')return {ready:registryDocumentReady(),url:location.href,documentId,
@@ -2430,26 +2457,16 @@
         button.click();return {ok:true,documentId};
       }
       if(m.action==='registry-nm-rows'&&q.operation==='search') {
-        // Confirm that this postback belongs to the requested search, rather
-        // than accepting the preceding page's count while ASP.NET navigates.
-        for(const [id,value] of [['CharityName',q.name],['City',''],['Zip',''],['FEIN',q.name?'':q.ein.slice(0,2)+'-'+q.ein.slice(2)]])
-          if(document.querySelector('#MainContent_TextBox'+id)?.value!==value)
-            throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
-        if(document.querySelector('#MainContent_DropDownListPageSize')?.value!=='1000')
+        return nmSearchPage(q);
+      }
+      if(m.action==='registry-nm-next'&&q.operation==='search') {
+        const current=nmSearchPage(q);
+        if(m.document!==documentId||m.page!==current.pagination.page+1||m.page>current.pagination.pages)
           throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
-        const count=text(document.querySelector('#MainContent_LabelRecCount')).match(/^Charities Found:\s*(\d+)$/);
-        const grid=document.querySelector('#MainContent_GridView1');
-        if(!count||!grid)throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
-        const rows=[...grid.querySelectorAll('a[href*="CharityDetail.aspx?FEIN="]')].map(a=>{
-          const match=text(a).match(/^(.*?)\s*\((\d{2}-\d{7})\)$/);
-          const url=new URL(a.href);
-          if(!match||url.origin!==location.origin||url.pathname!=='/CharitySearch/CharityDetail.aspx'
-              ||url.searchParams.get('FEIN')!==match[2])throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
-          return {name:match[1].trim(),ein:match[2].replace('-','')};
-        });
-        if(rows.length!==Number(count[1])||new Set(rows.map(r=>r.ein)).size!==rows.length)
-          throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
-        return {ok:true,evidence:{query:q,complete:true,rows,total:Number(count[1])}};
+        const href="javascript:__doPostBack('ctl00$MainContent$GridView1','Page$"+m.page+"')";
+        const links=[...document.querySelectorAll('#MainContent_GridView1 a')].filter(a=>a.getAttribute('href')===href);
+        if(!links.length)throw new Error('REGISTRY_RESPONSE_INCOMPLETE');
+        links[0].click();return {ok:true,documentId};
       }
       if(m.action==='registry-nm-detail'&&q.operation==='detail') {
         const heading=text(document.querySelector('#MainContent_FormViewCharityDetail_LabelCharityName'));

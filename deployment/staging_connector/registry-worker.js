@@ -1398,6 +1398,33 @@ async function msRetryPartialSearch(job, query, result) {
   if (response?.ms_diagnostic) diagnostic('ms-page',job,JSON.stringify(response.ms_diagnostic));
   return response;
 }
+async function registryNmCollectPages(job,query) {
+  const rows=[],seen=new Set();let total=null,pages=null;
+  for(let page=1;page<=5;page++) {
+    if(job.closed||Date.now()>=job.activeExpiresAt)throw new Error('NY_CONNECTOR_INCOMPLETE');
+    const value=await registryMessage(job,{action:'registry-nm-rows',query});
+    if(job.closed||Date.now()>=job.activeExpiresAt)throw new Error('NY_CONNECTOR_INCOMPLETE');
+    const p=value?.pagination,e=value?.evidence;
+    if(!value?.ok||!p||!e||JSON.stringify(e.query)!==JSON.stringify(query)
+        ||p.page!==page||p.pageSize!==1000||!Number.isSafeInteger(e.total)||e.total<0
+        ||p.pages!==Math.max(1,Math.ceil(e.total/1000))||p.pages>5
+        ||(total!==null&&(e.total!==total||p.pages!==pages))
+        ||!Array.isArray(e.rows)||e.rows.length!==Math.min(1000,Math.max(0,e.total-(page-1)*1000))
+        ||typeof value.documentId!=='string'||!value.documentId)
+      throw new Error('NY_CONNECTOR_INCOMPLETE');
+    total=e.total;pages=p.pages;
+    for(const row of e.rows){
+      if(!row||!/^\d{9}$/.test(row.ein)||typeof row.name!=='string'||!row.name.trim()||seen.has(row.ein))
+        throw new Error('NY_CONNECTOR_INCOMPLETE');
+      seen.add(row.ein);rows.push(row);
+    }
+    if(page===pages)return {ok:true,evidence:{query,complete:true,rows,total}};
+    const next=await registryMessage(job,{action:'registry-nm-next',query,page:page+1,document:value.documentId});
+    if(!next?.ok||next.documentId!==value.documentId)throw new Error('NY_CONNECTOR_INCOMPLETE');
+    await registryReady(job,value.documentId,'/CharitySearch/',Math.min(30000,job.activeExpiresAt-Date.now()));
+  }
+  throw new Error('NY_CONNECTOR_INCOMPLETE');
+}
 async function performRegistryQuery(job, query) {
   try {
     await registryNevadaBackgroundBegin(job);
@@ -1535,7 +1562,7 @@ async function performRegistryQueryInner(job, query) {
         const submitted=await wfAwait(job,"registry-worker.js:performRegistryQuery:997:24:await",()=>(registryMessage(job,{action:'registry-nm-form',query})));
         if(!submitted?.ok)throw new Error('NY_CONNECTOR_INCOMPLETE');
         await wfAwait(job,"registry-worker.js:performRegistryQuery:999:8:await",()=>(registryReady(job,submitted.documentId,'/CharitySearch/',Math.min(30000,job.activeExpiresAt-Date.now()))));
-        if(submitted.phase!=='page-size')return wfReturn(job,"registry-worker.js:performRegistryQuery:1000:41:return",(registryMessage(job,{action:'registry-nm-rows',query})));
+        if(submitted.phase!=='page-size')return wfReturn(job,"registry-worker.js:performRegistryQuery:1000:41:return",(registryNmCollectPages(job,query)));
       }
       throw new Error('NY_CONNECTOR_INCOMPLETE');
     }
