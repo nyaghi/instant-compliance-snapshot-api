@@ -1029,7 +1029,7 @@ class CaptureRun:
                     if supporting:asset['ca_registration_extract']=supporting
                 if self.state=='OR' and not negative:
                     from deployment.or_export_evidence import extract
-                    supporting=extract(self.ein,name,public_text,url)
+                    supporting=extract(self.ein,name,public_text,url,reports_empty=getattr(self,'or_portal_reports_empty',False))
                     if supporting:asset['or_export_evidence']=supporting
                 if self.state=='MA' and not negative:
                     from deployment.ma_status_extract import extract

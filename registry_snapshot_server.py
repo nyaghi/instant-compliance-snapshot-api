@@ -11649,14 +11649,27 @@ def dc_boss_contains_plan(terms, *, reviewed_names=()):
 
 
 def dc_boss_inspection_candidates(org, rows):
-    """Do not inspect licenses the existing master rejects as generic-only.
+    """Keep uncertain identities; exclude proven unrelated institution scopes.
 
     All source rows stay in the completed search receipts. Every other
-    outcome, including uncertain, related and conflicting names, still
-    requires the ordinary detail and identity checks.
+    outcome still requires ordinary detail and identity checks. Explicitly
+    reviewed names take priority over name-only scope exclusions.
     """
-    return [row for row in rows if score_candidate(org.organization_name, org.ein,
-        {"name": row["licenseeName"], "ein": ""}).get("reason") != "REJECT_GENERIC_ONLY"]
+    names = [org.organization_name, *known_names_for_ein(org.ein)]
+    university_scopes = [name for name in names if re.search(
+        r"\buniversity\s+of\s+.+\s+(?:foundation|fund|association|inc|incorporated|corp|corporation|llc|ltd|limited)\b",
+        normalized_match_name(name))]
+    selected = []
+    for row in rows:
+        name = row["licenseeName"]
+        score = score_candidate(org.organization_name, org.ein, {"name": name, "ein": ""})
+        if score.get("reason") == "REJECT_GENERIC_ONLY":
+            continue
+        if (score.get("decision") != "accepted" and university_scopes
+                and all(ky_named_university_scope_conflict(target, name) for target in university_scopes)):
+            continue
+        selected.append(row)
+    return selected
 
 
 def licensed_charity_names(org, *, literal_suffix_priority=False, literal_name_priority=False, possessive_root_priority=False):

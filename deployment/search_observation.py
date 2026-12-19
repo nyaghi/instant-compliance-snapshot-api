@@ -232,21 +232,25 @@ def dataset_evaluation(names,source_url=''):
 @contextmanager
 def dataset_scope(names, *, records=None, record_name=None, name_score=None):
     run=CURRENT.get();receipts=[]
-    if run:
+    if run and run.state=='KY':
+        # One actual in-memory dataset evaluation can cover many variants.
+        # Retain every evaluated term without creating a source operation per
+        # string. Each metadata batch and the existing archive remain bounded.
+        seen=getattr(run,'ky_observed_dataset_names',set())
+        actual=[n for n in dict.fromkeys(names) if n not in seen]
+        for offset in range(0,len(actual),300):
+            batch=actual[offset:offset+300]
+            query=dict(state='KY',operation='search',name=batch[0],evaluated_names=batch,
+                source_kind='official_dataset',filter_label='Name variants evaluated together in the downloaded state list; identity reviewed separately')
+            try:receipts.append(SourceQueryReceipt(run,query))
+            except (ValueError,TypeError,KeyError):run.search_history_overflow=True
+        run.ky_observed_dataset_names=seen|set(actual)
+    elif run:
         for name in dict.fromkeys(names):
-            # KY retries evaluate many of the same names in the same dataset.
-            # The names-only report retains each actual term once; it does not
-            # need a second scoring pass or duplicate attempt rows.
-            if run.state=='KY':
-                seen=getattr(run,'ky_observed_dataset_names',set())
-                if name in seen:continue
             label='Name filter in downloaded state list; identity reviewed separately' if records is not None else 'Safe-name evaluation of official dataset'
             receipt=begin_source_query(run.state,name,label,'','official_dataset')
             if receipt:
                 receipts.append(receipt)
-                if run.state=='KY':
-                    if not hasattr(run,'ky_observed_dataset_names'):run.ky_observed_dataset_names=set()
-                    run.ky_observed_dataset_names.add(name)
     try:yield
     except BaseException:
         for receipt in receipts:receipt.incomplete()

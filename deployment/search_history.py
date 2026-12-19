@@ -16,15 +16,23 @@ SCHEMA='cc-search-history-v1'
 # Capability boundary, not a claim that every route is instrumented.
 from deployment.state_snapshots import OFFICIAL_HOSTS,completed_negative_result
 STATES=frozenset(OFFICIAL_HOSTS)
-FIELDS={'state','operation','orgName','name','ein','search_mode','identifier','orgID','url','exact_above','source_kind','filter_label'}
+FIELDS={'state','operation','orgName','name','ein','search_mode','identifier','orgID','url','exact_above','source_kind','filter_label','evaluated_names'}
 
 def public_query(query,state):
     if state=='NY' and isinstance(query,dict) and set(query) in ({'ein'},{'orgName'},{'orgID'}):
         query={'state':'NY',**query}
     if not isinstance(query,dict) or query.get('state')!=state:raise ValueError('Wrong query state')
     out={k:v for k,v in query.items() if k in FIELDS}
+    if 'evaluated_names' in out:
+        names=out['evaluated_names']
+        if (state!='KY' or out.get('operation')!='search' or out.get('source_kind')!='official_dataset'
+                or not isinstance(names,list) or not 1<=len(names)<=300
+                or any(not isinstance(n,str) or not 1<=len(n)<=1000 for n in names)
+                or len(set(names))!=len(names) or out.get('name')!=names[0]):
+            raise ValueError('Invalid observed dataset name batch')
+        out['evaluated_names']=list(names)
     if 'exact_above' in out and (state!='NV' or type(out['exact_above']) is not int or out['exact_above']!=20):raise ValueError('Invalid narrowing policy')
-    if any(not isinstance(v,str) or len(v)>1000 for k,v in out.items() if k!='exact_above'):raise ValueError('Invalid public query')
+    if any(not isinstance(v,str) or len(v)>1000 for k,v in out.items() if k not in {'exact_above','evaluated_names'}):raise ValueError('Invalid public query')
     if out.get('source_kind') not in {None,'state_portal','official_dataset'}:raise ValueError('Invalid source kind')
     if state=='NC' and out.get('operation')=='search' and out.get('search_mode') not in {None,'STARTS_WITH','ALL_WORDS','EXACT_MATCH'}:raise ValueError('Unknown NC search mode')
     if 'url' in out:
@@ -308,6 +316,9 @@ def searched_terms(doc):
             # The DC visual receipt repeats the already-submitted combined query.
             # Project its exact LIKE operands into names, then use normal deduplication.
             displays=[display]
+            if (doc.get('state')=='KY' and query.get('state')=='KY'
+                    and query.get('source_kind')=='official_dataset' and isinstance(query.get('evaluated_names'),list)):
+                displays=[' '.join(term.split()) for term in query['evaluated_names']]
             if (doc.get('state')=='DC' and query.get('state')=='DC'
                     and query.get('filter_label')=='Repeated completed query for original visual evidence'
                     and re.fullmatch(r'%[A-Z0-9]+(?:%[A-Z0-9]+)*%(?: OR %[A-Z0-9]+(?:%[A-Z0-9]+)*%)*',display)):

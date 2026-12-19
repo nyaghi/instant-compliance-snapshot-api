@@ -130,6 +130,7 @@ def capture_selected_source(master,result,run,deadline):
   if not callable(reader):return trace_return('deployment/source_visual_adapters.py:capture_selected_source:85:26:return',None)
   row=reader(run.ein);norm=lambda value:re.sub(r'[^a-z0-9]','',str(value).lower())
   if (not isinstance(row,list) or len(row)<16 or not re.fullmatch(r'\d+',str(row[0]))
+      or not re.fullmatch(r'\d+',str(row[1]))
       or re.sub(r'\D','',str(row[4]))!=run.ein):return trace_return('deployment/source_visual_adapters.py:capture_selected_source:88:82:return',None)
   detail_url='https://justice.oregon.gov/Charities/Charity/details?charityID='+str(row[0])
   if norm(str(row[6]).strip('"'))!=norm(result.get('matched_registry_name')):
@@ -192,14 +193,23 @@ def capture_selected_source(master,result,run,deadline):
      fact['outcome']='source_navigation_rejected';return trace_return('deployment/source_visual_adapters.py:capture_selected_source:133:50:return',None)
     if run.state=='OR':
      begin=time.perf_counter()
-     workflow_call('deployment/source_visual_adapters.py:capture_selected_source:136:5:wait_for_function',page.wait_for_function,locals(), '''({ein,name})=>{
+     workflow_call('deployment/source_visual_adapters.py:capture_selected_source:136:5:wait_for_function',page.wait_for_function,locals(), '''({ein,name,registration,charityID})=>{
        const norm=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');
-       const text=document.body.innerText;
-       return document.querySelector('#info')&&document.querySelector('#disclaimer')
-         &&text.replace(/\\D/g,'').includes(ein)&&norm(text).includes(norm(name))
-         &&/Fiscal Year Beginning.*Ending/.test(text)&&/Status:/.test(text);
-     }''',arg={'ein':run.ein,'name':result['matched_registry_name']},timeout=max(1,int((stop-time.monotonic()-1)*1000)))
+       const text=document.body.innerText,info=document.querySelector('#info')?.innerText||'';
+       const federal=/Federal\\s+EIN:\\s*(\\d{2}-?\\d{7})(?!\\d)/i.exec(info);
+       const registered=/Registration:\\s*#?(\\d+)(?!\\d)/i.exec(info);
+       const list=document.querySelector('#treport-'+charityID+' > ul');
+       const reportsReady=/Fiscal Year Beginning[\\s\\S]*Ending/.test(text)
+         ||document.readyState==='complete'&&list&&list.children.length===0;
+       return document.querySelector('#disclaimer')&&reportsReady
+         &&federal&&federal[1].replace(/\\D/g,'')===ein
+         &&registered&&registered[1]===registration
+         &&norm(text).includes(norm(name))&&/Status:\\s*\\S+/.test(info);
+     }''',arg={'ein':run.ein,'name':result['matched_registry_name'],'registration':str(row[1]),'charityID':str(row[0])},timeout=max(1,int((stop-time.monotonic()-1)*1000)))
      fact['selected_view_ready_ms']=round((time.perf_counter()-begin)*1000,2)
+     reports=page.locator('#reports').inner_text(timeout=max(1,int(min(.6,stop-time.monotonic())*1000)))
+     run.or_portal_reports_empty=not bool(re.search(r'Fiscal Year Beginning[\s\S]*Ending',reports))
+     fact['portal_reports_empty']=run.or_portal_reports_empty
     if run.state in {'RI','WI'}:
      begin=time.perf_counter()
      workflow_call('deployment/source_visual_adapters.py:capture_selected_source:146:5:wait_for_function',page.wait_for_function,locals(), '''({name,id})=>{
