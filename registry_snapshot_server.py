@@ -12604,6 +12604,17 @@ def select_licensed_charity(org, rows, state, deadline):
                               "CharityClarity will apply the state status rules to any accepted record; the name alone does not establish identity.")
             return None, f"{state} returned a similar name, {possible[0]['name']}, but the complete name and available identity evidence do not confirm this organization."
         return None, ""
+    if state == "DC" and all(r["status"] == "Closed / Withdrawn / Canceled" for r in accepted):
+        newer = [r for r in [*conflicts, *possible]
+                 if r["status"] in {"Current", "Upcoming Filing", "Exempt", "Pending"}
+                 and any(normalized_match_name(r["name"]) == normalized_match_name(old["name"])
+                         and (r.get("renewal") or date.min) > (old.get("renewal") or date.min)
+                         and (r.get("expiration") or date.min) > (old.get("expiration") or date.min)
+                         for old in accepted)]
+        if newer:
+            return None, ("DC returned a newer open license with the same full name, but its organization "
+                          "location could not be reconciled with the EIN-linked record. Confirm the license "
+                          "identity before using its status; the older closed license does not resolve it.")
     from deployment.gates2930_repairs import tn_primary_over_alias
     if (state == 'TN' and len(accepted) == 1 and possible and not conflicts
             and normalized_match_name(accepted[0]['name']) == normalized_match_name(org.organization_name)

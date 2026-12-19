@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+from datetime import date
 import time
 import unittest
 from pathlib import Path
@@ -40,6 +41,16 @@ class ZipPrecision(unittest.TestCase):
             result = d.interpret(m,s,details)
         self.assertEqual(result['matched_registry_identifier'],'69004892')
         self.assertEqual(result['status'],'Upcoming Filing')
+        def current_office(ein,name,location,**kwargs):
+            return {'decision':'conflict','registry_location':location,
+                    'ein_linked_location':'West Orange, NJ'} if location else {'decision':'unavailable'}
+        with patch.object(m,'irs_office_conflict',return_value=False), \
+             patch.object(m,'reconciled_registry_address',side_effect=current_office), \
+             patch.object(m,'licensed_charity_street_evidence',return_value={}):
+            unresolved,records,review = d.interpret(m,s,details,include_records=True)
+        self.assertFalse(unresolved.get('matched_registry_identifier'))
+        self.assertIsNotNone(review)
+        self.assertEqual({r['identifier'] for r in records},{'69004892','53004418'})
         for old,new in [('10006 - 3003','10007 - 3003'),('39 BROADWAY','40 BROADWAY'),
                         ('AMERICAN LIVER FOUNDATION (THE)','DIFFERENT FOUNDATION'),
                         ('69004892','69004893'),('05/31/2027','05/31/2028')]:
@@ -65,6 +76,31 @@ class ZipPrecision(unittest.TestCase):
                       'N/A','',extended+' extra']:
             self.assertFalse(d.same_source_address(extended,other),other)
         self.assertFalse(d.same_source_address(base,base.replace('USA','CAN')))
+
+    def test_500_distinct_newer_unconfirmed_licenses_cannot_be_hidden_by_old_closed_record(self):
+        roster = json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_text(encoding='utf-8'))
+        self.assertEqual(len({x['ein'] for x in roster}),500)
+        def identity(org,row,state,deadline):
+            row['match'] = {'decision':'accepted','reason':'MATCH_NAME_EXACT'}
+            row['address_evidence'] = {'decision':'conflict' if row['modeled_outcome']=='conflict' else 'unavailable'}
+            return row['modeled_outcome']
+        with patch.object(m,'licensed_charity_identity',side_effect=identity):
+            for item in roster:
+                org = m.checker.Organization(item['name'],item['ein'])
+                closed = dict(name=item['name'],identifier='10001',status='Closed / Withdrawn / Canceled',
+                              renewal=date(2005,9,1),expiration=date(2007,8,31),modeled_outcome='accepted')
+                current = dict(name=item['name']+' (THE)',identifier='10002',status='Upcoming Filing',
+                               renewal=date(2025,3,27),expiration=date(2027,5,31),modeled_outcome='conflict')
+                selected,review = m.select_licensed_charity(org,[closed,current],'DC',time.monotonic()+2)
+                self.assertIsNone(selected);self.assertIn('newer open license',review)
+                # Positively rejected different-entity records cannot obstruct the accepted closed record.
+                rejected = dict(current,modeled_outcome='rejected')
+                selected,review = m.select_licensed_charity(org,[closed,rejected],'DC',time.monotonic()+2)
+                self.assertEqual(selected['identifier'],'10001');self.assertFalse(review)
+                # A confirmed newer record remains eligible for ordinary date/status selection.
+                confirmed = dict(current,modeled_outcome='accepted')
+                selected,review = m.select_licensed_charity(org,[closed,confirmed],'DC',time.monotonic()+2)
+                self.assertEqual(selected['identifier'],'10002');self.assertFalse(review)
 
     def test_500_distinct_organizations_keep_identity_period_address_and_negative_guards(self):
         roster = json.loads(Path(os.environ['CC_DC_BOSS_ROSTER500']).read_text(encoding='utf-8'))
