@@ -2849,7 +2849,10 @@ def identity_dba_list(value: str) -> list[str]:
         # Only expand an unmistakable multi-name list; retain ambiguous fields.
         list_like = len(comma_parts) >= 3 and all(len(re.findall(r"[A-Za-z0-9]+", item)) >= 3 for item in comma_parts)
         parts.extend(comma_parts if list_like else [group])
-    return [part.strip(" ,;") for part in parts if part.strip(" ,;")]
+    # California sometimes serializes a missing DBA as the literal "null".
+    # Omit only that whole alias token; legal names and names containing Null stay.
+    return [part.strip(" ,;") for part in parts
+            if part.strip(" ,;") and part.strip(" ,;").casefold() != "null"]
 
 
 def registry_identity_preference(candidate: str, original: str, ein: str = "") -> int:
