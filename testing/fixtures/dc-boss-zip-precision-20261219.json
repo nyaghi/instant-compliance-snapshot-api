@@ -1,0 +1,120 @@
+{
+  "dc-boss-search": {
+    "ok": true,
+    "request": {
+      "state": "DC",
+      "operation": "discover",
+      "discovery_schema": 1,
+      "ein": "362883000",
+      "name": "American Liver Foundation",
+      "run_id": "9dc2e68fe8c14626bf306be8982de524",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1797723192.548418,
+      "expires_at": 1797723282.548418,
+      "terms": [
+        "American Liver Foundation"
+      ]
+    },
+    "receipts": [
+      {
+        "term": "American Liver Foundation",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 2,
+        "rows": [
+          {
+            "licenseId": "5418ebc1-4e33-4c01-b31b-03e025645692",
+            "licenseNumber": "69004892",
+            "licenseeName": "AMERICAN LIVER FOUNDATION (THE)",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2025-03-27T00:00:00",
+            "licenseEndDate": "2027-05-31T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "39 BROADWAY",
+              "streetAddress2": "2700",
+              "city": "NEW YORK",
+              "state": "NY",
+              "zip5": "10006",
+              "country": "USA",
+              "fullAddress": "39 BROADWAY, 2700, NEW YORK, NY, 10006, USA"
+            }
+          },
+          {
+            "licenseId": "3406dc76-44e1-4cf0-b8ba-55bc972d053f",
+            "licenseNumber": "53004418",
+            "licenseeName": "AMERICAN LIVER FOUNDATION",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2005-09-01T00:00:00",
+            "licenseEndDate": "2007-08-31T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "7410 GEORGIA AVE NW",
+              "streetAddress2": "SUITE 4",
+              "city": "WASHINGTON",
+              "state": "DC",
+              "zip5": "20012",
+              "country": "USA",
+              "fullAddress": "7410 GEORGIA AVE NW, SUITE 4, WASHINGTON, DC, 20012, USA"
+            }
+          }
+        ],
+        "submitted_at": 1797723192.218,
+        "completed_at": 1797723195.422
+      }
+    ],
+    "timing": {
+      "seconds": 4.386,
+      "queue_seconds": 0.002,
+      "active_seconds": 4.384,
+      "inspection_handoff_reused": false
+    }
+  },
+  "dc-boss-finish": {
+    "ok": true,
+    "request": {
+      "state": "DC",
+      "operation": "inspect",
+      "discovery_schema": 1,
+      "ein": "362883000",
+      "name": "American Liver Foundation",
+      "run_id": "9dc2e68fe8c14626bf306be8982de524",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1797723192.548418,
+      "expires_at": 1797723282.548418,
+      "targets": [
+        {
+          "identifier": "69004892",
+          "name": "AMERICAN LIVER FOUNDATION (THE)",
+          "license_id": "5418ebc1-4e33-4c01-b31b-03e025645692"
+        },
+        {
+          "identifier": "53004418",
+          "name": "AMERICAN LIVER FOUNDATION",
+          "license_id": "3406dc76-44e1-4cf0-b8ba-55bc972d053f"
+        }
+      ]
+    },
+    "details": [
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nAMERICAN LIVER FOUNDATION (THE)\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n69004892\n\nPremise Address\n\n39 BROADWAY, 2700, NEW YORK, NY, 10006 - 3003, USA\n\nLicense Status\n\nActive\n\nIssue Date\n\n03/27/2025\n\nExpiration Date\n\n05/31/2027\n\nLicensee Information\n\nLicensee Name\n\nAMERICAN LIVER FOUNDATION (THE)\n\nRecord Name\n\n810985\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nREGISTERED AGENT SOLUTIONS, INC.\n\nStreet Address\n\n1015 15th Street N.W., Suite 1000, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nnotice@rasi.com",
+        "observed_at": 1797723198.618
+      },
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nAMERICAN LIVER FOUNDATION\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n53004418\n\nPremise Address\n\n7410 GEORGIA AVE NW, SUITE 4, WASHINGTON, DC, 20012, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n09/01/2005\n\nExpiration Date\n\n08/31/2007\n\nLicensee Information\n\nLicensee Name\n\nAMERICAN LIVER FOUNDATION\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+        "observed_at": 1797723199.916
+      }
+    ],
+    "timing": {
+      "seconds": 4.339,
+      "queue_seconds": 0,
+      "active_seconds": 4.339,
+      "inspection_handoff_reused": true
+    }
+  }
+}

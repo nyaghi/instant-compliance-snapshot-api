@@ -216,6 +216,17 @@ def address_format(value):
     return re.sub(r'\s*,\s*', ',', re.sub(r'\s+', ' ', value).strip())
 
 
+def same_source_address(left, right):
+    """Permit ZIP+4 precision in just one US source view; retain conflicts."""
+    left, right = address_format(left), address_format(right)
+    if left == right:
+        return True
+    pattern = r'(.+,)(\d{5})(?:\s*-\s*(\d{4}))?(,USA)'
+    a, b = re.fullmatch(pattern, left), re.fullmatch(pattern, right)
+    return bool(a and b and a[1] == b[1] and a[2] == b[2] and a[4] == b[4]
+                and (a[3] == b[3] or bool(a[3]) != bool(b[3])))
+
+
 def detail_fields(row, payload):
     if (not isinstance(payload, dict) or payload.get('url') not in DETAILS
             or not isinstance(payload.get('public_text'), str) or not 1 <= len(payload['public_text']) <= 20000):
@@ -241,7 +252,7 @@ def detail_fields(row, payload):
             or fields['License Activity'] not in ACTIVITIES
             or fields['License Category'].casefold() != 'charitable services'
             or not fields['License Status'] or fields['License Status'] == 'N/A'
-            or address_format(fields['Premise Address']) != address_format(row['licenseeAddress']['fullAddress'] or 'N/A')):
+            or not same_source_address(fields['Premise Address'], row['licenseeAddress']['fullAddress'] or 'N/A')):
         raise ValueError('DC license detail differs from its search row')
     expires = source_date(fields['Expiration Date'], optional=True)
     if expires != source_date(row['licenseEndDate'], optional=True):
