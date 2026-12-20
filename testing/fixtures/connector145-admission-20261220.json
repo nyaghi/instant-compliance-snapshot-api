@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-12-20T19:27:04.150Z",
+  "kind": "recorded product admission failure before any registry search",
+  "endpoint": "/api/ny-connector",
+  "organization_name": "International Horn Society",
+  "ein": "930773613",
+  "connector_version": "0.6.145",
+  "states": ["IL", "GA", "NY"],
+  "prior_http_status": 400,
+  "prior_error": "The New York connector version is unsupported. Refresh or update the connector.",
+  "registry_source_coverage_count": 0,
+  "credentials_and_check_tokens_retained": false
+}

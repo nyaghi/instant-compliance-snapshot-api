@@ -8,6 +8,14 @@ VERSION=json.loads(Path('deployment/staging_connector/manifest.json').read_text(
 FUTURE='0.6.'+str(int(VERSION.rsplit('.',1)[1])+1)
 
 class InstalledConnector(unittest.TestCase):
+ def test_recorded_three_state_rejection_for_the_shipped_connector(self):
+  evidence=json.loads((Path(__file__).parent/'fixtures/connector145-admission-20261220.json').read_text(encoding='utf-8'))
+  self.assertEqual(evidence['prior_http_status'],400)
+  self.assertEqual(evidence['registry_source_coverage_count'],0)
+  for state in evidence['states']:
+   with self.subTest(state=state):
+    self.admission(state,evidence['organization_name'],evidence['ein'],VERSION)
+
  def admission(self,state,name,ein,version=VERSION,trial=True,authorized=True):
   origin=c.NY_CONNECTOR_ORIGIN
   payload=dict(action='start',state=state,organization_name=name,ein=ein,

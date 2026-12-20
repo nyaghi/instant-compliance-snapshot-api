@@ -215,7 +215,9 @@ with patch.object(c,'public_profile_for_ein',return_value={}),patch.object(c,'bu
                    'organization_name': ROW['orgName'], 'ein': ROW['ein']}
         with patch.object(c, 'trial_identity', return_value={'origin': origin}), \
                 patch.dict(os.environ, {'CE_FINAL_FOUR_TRIAL': '1'}):
-            for version in ('0.6.96', '0.6.97', '0.6.98', '0.6.100', '0.6.101', '0.6.102', '0.6.125'):
+            shipped = json.loads((Path(__file__).resolve().parents[1] /
+                                  'deployment/staging_connector/manifest.json').read_text(encoding='utf-8'))['version']
+            for version in ('0.6.96', '0.6.97', '0.6.98', '0.6.100', '0.6.101', '0.6.102', '0.6.125', shipped):
                 for state in ('NY', 'IL', 'GA'):
                     with self.subTest(version=version, state=state):
                         code, result = c.ny_connector_request(
