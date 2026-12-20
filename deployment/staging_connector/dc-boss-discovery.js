@@ -267,7 +267,10 @@ const CCDCBossDiscovery=(()=>{
    if(!Number.isInteger(tab?.id))throw Error('owned_source_unavailable');
    check();await limited(chrome.debugger.attach({tabId:tab.id},'1.3'),'attach',6000,()=>chrome.debugger.detach({tabId:tab.id}).catch(()=>{}));attached=true;
    await command('Page.enable');
-   chrome.debugger.onEvent.addListener(onEvent);await command('Network.enable');
+   // BOSS returns business and licensing data in the same response. Preserve
+   // that bounded payload until the ordinary form/response reader consumes it.
+   chrome.debugger.onEvent.addListener(onEvent);await command('Network.enable',{
+    maxTotalBufferSize:96*1024*1024,maxResourceBufferSize:64*1024*1024});
    const items=d.operation==='discover'?d.terms:d.targets;
    for(let i=0;i<items.length;i++){
     const target=d.operation==='inspect'?items[i]:null,query=target?target.identifier:items[i];

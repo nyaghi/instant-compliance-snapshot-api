@@ -10,7 +10,7 @@ function request(item,operation='discover'){
   ...(operation==='discover'?{terms:[item.name]}:{targets:[{identifier:'400220000271',name:item.name,license_id:'52201114-3552-4e19-83da-d4ba86be7f0c'}]})};
 }
 function browserModel(item,mode='healthy',code=source){
- const handlers=new Set(),log=[];let closed=false,attached=false,queries=0,submittedAt=0,capabilityListener;
+ const handlers=new Set(),log=[];let closed=false,attached=false,queries=0,submittedAt=0,capabilityListener,buffers={};
  const body=structuredClone(fixture.search);body.token='MUST-NOT-BE-EXPORTED';body.data.licensingResults[0].licenseeName=item.name;
  if(mode==='edge-whitespace')body.data.licensingResults[0].licenseeName=' \t'+item.name+' \n';
  if(mode==='changed-name')body.data.licensingResults[0].licenseeName=item.name+' DIFFERENT';
@@ -23,7 +23,11 @@ function browserModel(item,mode='healthy',code=source){
    async detach(){attached=false;log.push('detach');},
    async sendCommand(target,method,params={}){
     assert.equal(target.tabId,901);assert.equal(closed,false);assert.equal(attached,true);log.push(method);
-    if(method==='Network.getResponseBody')return {body:JSON.stringify(body),base64Encoded:false};
+    if(method==='Network.enable')buffers=params;
+    if(method==='Network.getResponseBody'){
+     if(mode==='cache-eviction'&&!(buffers.maxResourceBufferSize>=64*1024*1024&&buffers.maxTotalBufferSize===96*1024*1024))throw Error('Request content was evicted from inspector cache');
+     return {body:JSON.stringify(body),base64Encoded:false};
+    }
     if(method!=='Runtime.evaluate')return {};
     const marker=params.expression.lastIndexOf(')(')+2;
     const a=JSON.parse(params.expression.slice(marker,-2));
@@ -85,6 +89,24 @@ test('500 distinct actual organizations: ordinary search and exact detail share 
    assert.equal(model.state().queries,1);assert.equal(model.log.at(-1),'release');
   }
  }
+});
+
+test('500 distinct inputs retain response bodies without replaying searches after inspector eviction',async()=>{
+ for(const item of roster){
+  const d=request(item),model=browserModel(item,'cache-eviction');
+  const result=await model.api.capture(d,sender,new AbortController().signal);
+  assert.equal(result.ok,true,JSON.stringify(result));
+  assert.equal(result.receipts[0].term,item.name);assert.equal(model.state().queries,1);
+  await completeHandoff(model,d);
+  assert.equal(model.state().closed,true);assert.equal(model.state().attached,false);
+ }
+ const baseline=source.replace(/await command\('Network.enable',\{[\s\S]*?\}\);/,
+  "await command('Network.enable');");
+ assert.notEqual(baseline,source);
+ const old=browserModel(roster[0],'cache-eviction',baseline);
+ const failure=await old.api.capture(request(roster[0]),sender,new AbortController().signal);
+ assert.equal(failure.ok,false);assert.match(failure.reason,/evicted from inspector cache/);
+ assert.equal(old.state().queries,1);assert.equal(old.state().closed,true);
 });
 
 test('500 distinct organizations retain one position across discovery, inspection and capture despite a busy competing queue',async()=>{
