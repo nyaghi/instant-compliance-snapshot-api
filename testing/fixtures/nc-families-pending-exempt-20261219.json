@@ -1,0 +1,974 @@
+{
+  "cards": [
+    {
+      "button_html": "<button type=\"button\" autofocus=\"autofocus\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families 4 Life, Inc.\n\n                                <span>&nbsp;•&nbsp;(EX003688)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;Exempt\n                            &nbsp;•&nbsp;\n                            CSL&nbsp;Exempt&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families 4 Life, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "CSL Exempt Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired Exempt"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2013"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2013"
+        },
+        {
+          "label": "License:",
+          "value": "EX003688"
+        }
+      ],
+      "header": "Families 4 Life, Inc.  • (EX003688)",
+      "panel_html": "<div id=\"a1\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families 4 Life, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; CSL Exempt Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired Exempt</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2013</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2013</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;EX003688</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/10015477\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families 4 Life, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=10015477\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families 4 Life, Inc.</span></a>\n                        </div>\n\n                            <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/New_Renewal_Exempt?EntityId=5067846&amp;PItemId=10015477\">File an exemption renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for oNames.FirstOrDefault().EName</span></a>\n                            </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/10015477\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families 4 Life, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families 4 Life, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/10015477"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a2\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families Advocating for Campus Equality\n\n                                <span>&nbsp;•&nbsp;(SL010483)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families Advocating for Campus Equality"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2027"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL010483"
+        }
+      ],
+      "header": "Families Advocating for Campus Equality  • (SL010483)",
+      "panel_html": "<div id=\"a2\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families Advocating for Campus Equality</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2027</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL010483</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/11863065\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Advocating for Campus Equality</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=11863065\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Advocating for Campus Equality</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=8571399&amp;PItemId=11863065\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Advocating for Campus Equality</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/11863065\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families Advocating for Campus Equality</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families Advocating for Campus Equality",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/11863065"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a3\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families Against Mandatory Minimums Foundation\n\n                                <span>&nbsp;•&nbsp;(SL003492)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families Against Mandatory Minimums Foundation"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2027"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL003492"
+        }
+      ],
+      "header": "Families Against Mandatory Minimums Foundation  • (SL003492)",
+      "panel_html": "<div id=\"a3\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families Against Mandatory Minimums Foundation</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2027</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL003492</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/7740915\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Against Mandatory Minimums Foundation</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=7740915\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Against Mandatory Minimums Foundation</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=4993882&amp;PItemId=7740915\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Against Mandatory Minimums Foundation</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/7740915\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families Against Mandatory Minimums Foundation</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families Against Mandatory Minimums Foundation",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/7740915"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a4\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families and Communities Rising, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL002301)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families and Communities Rising, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "1/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL002301"
+        }
+      ],
+      "header": "Families and Communities Rising, Inc.  • (SL002301)",
+      "panel_html": "<div id=\"a4\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families and Communities Rising, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;1/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL002301</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/5701369\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families and Communities Rising, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=5701369\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families and Communities Rising, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=2284643&amp;PItemId=5701369\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families and Communities Rising, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/5701369\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families and Communities Rising, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families and Communities Rising, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/5701369"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a5\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families and Communities Together Relief Foundation\n\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            In&nbsp;-&nbsp;Process\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families and Communities Together Relief Foundation"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "In-Process"
+        }
+      ],
+      "header": "Families and Communities Together Relief Foundation",
+      "panel_html": "<div id=\"a5\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families and Communities Together Relief Foundation</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;In-Process</div>\n\n                        \n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/14206501\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families and Communities Together Relief Foundation</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=14206501\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families and Communities Together Relief Foundation</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=9645091&amp;PItemId=14206501\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families and Communities Together Relief Foundation</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/14206501\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families and Communities Together Relief Foundation</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families and Communities Together Relief Foundation",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/14206501"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a6\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families First, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL001984)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families First, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "1/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL001984"
+        }
+      ],
+      "header": "Families First, Inc.  • (SL001984)",
+      "panel_html": "<div id=\"a6\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families First, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;1/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL001984</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/5700984\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=5700984\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=2304011&amp;PItemId=5700984\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/5700984\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families First, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families First, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/5700984"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a7\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families First in Cabarrus County\n\n                                <span>&nbsp;•&nbsp;(SL011925)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families First in Cabarrus County"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "1/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL011925"
+        }
+      ],
+      "header": "Families First in Cabarrus County  • (SL011925)",
+      "panel_html": "<div id=\"a7\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families First in Cabarrus County</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;1/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL011925</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/14613230\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First in Cabarrus County</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=14613230\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First in Cabarrus County</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=9821820&amp;PItemId=14613230\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First in Cabarrus County</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/14613230\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families First in Cabarrus County</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families First in Cabarrus County",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/14613230"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a8\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families First-NC, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL001169)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families First-NC, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "1/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL001169"
+        }
+      ],
+      "header": "Families First-NC, Inc.  • (SL001169)",
+      "panel_html": "<div id=\"a8\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families First-NC, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;1/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL001169</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/5700588\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First-NC, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=5700588\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First-NC, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=2298667&amp;PItemId=5700588\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families First-NC, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/5700588\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families First-NC, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families First-NC, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/5700588"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a9\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families of Flight 93\n\n                                <span>&nbsp;•&nbsp;(SL003442)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;License\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families of Flight 93"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired License"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2012"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2012"
+        },
+        {
+          "label": "License:",
+          "value": "SL003442"
+        }
+      ],
+      "header": "Families of Flight 93  • (SL003442)",
+      "panel_html": "<div id=\"a9\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families of Flight 93</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired License</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2012</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2012</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL003442</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/7737721\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of Flight 93</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=7737721\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of Flight 93</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=4990667&amp;PItemId=7737721\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of Flight 93</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/7737721\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families of Flight 93</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families of Flight 93",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/7737721"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a10\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families Forward Charlotte, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL011613)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families Forward Charlotte, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "1/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL011613"
+        }
+      ],
+      "header": "Families Forward Charlotte, Inc.  • (SL011613)",
+      "panel_html": "<div id=\"a10\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families Forward Charlotte, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;1/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL011613</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/12761938\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Forward Charlotte, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=12761938\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Forward Charlotte, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=9075458&amp;PItemId=12761938\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Forward Charlotte, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/12761938\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families Forward Charlotte, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families Forward Charlotte, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/12761938"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a11\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families and Friends of Murder and Homicide Victims\n\n                                <span>&nbsp;•&nbsp;(EX001974)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;Exempt\n                            &nbsp;•&nbsp;\n                            CSL&nbsp;Exempt&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families and Friends of Murder and Homicide Victims"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "CSL Exempt Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired Exempt"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2010"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2010"
+        },
+        {
+          "label": "License:",
+          "value": "EX001974"
+        }
+      ],
+      "header": "Families and Friends of Murder and Homicide Victims  • (EX001974)",
+      "panel_html": "<div id=\"a11\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families and Friends of Murder and Homicide Victims</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; CSL Exempt Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired Exempt</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2010</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2010</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;EX001974</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/8955513\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families and Friends of Murder and Homicide Victims</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=8955513\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families and Friends of Murder and Homicide Victims</span></a>\n                        </div>\n\n                            <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/New_Renewal_Exempt?EntityId=6213425&amp;PItemId=8955513\">File an exemption renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for oNames.FirstOrDefault().EName</span></a>\n                            </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/8955513\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families and Friends of Murder and Homicide Victims</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families and Friends of Murder and Homicide Victims",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/8955513"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a12\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families in Global Transition\n\n                                <span>&nbsp;•&nbsp;(SL017365)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families in Global Transition"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "3/15/2027"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "5/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL017365"
+        }
+      ],
+      "header": "Families in Global Transition  • (SL017365)",
+      "panel_html": "<div id=\"a12\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families in Global Transition</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;3/15/2027</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;5/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL017365</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/17519374\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families in Global Transition</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=17519374\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families in Global Transition</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=11371862&amp;PItemId=17519374\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families in Global Transition</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/17519374\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families in Global Transition</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families in Global Transition",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/17519374"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a13\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families Living Violence - Free\n\n                                <span>&nbsp;•&nbsp;(SL006370)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families Living Violence - Free"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "1/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL006370"
+        }
+      ],
+      "header": "Families Living Violence - Free  • (SL006370)",
+      "panel_html": "<div id=\"a13\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families Living Violence - Free</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;1/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL006370</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/6510281\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Living Violence - Free</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=6510281\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Living Violence - Free</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=3712703&amp;PItemId=6510281\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Living Violence - Free</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/6510281\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families Living Violence - Free</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families Living Violence - Free",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/6510281"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a14\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families Managing Media, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL012414)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            CSL&nbsp;Exempt\n                            &nbsp;•&nbsp;\n                            CSL&nbsp;Exempt&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families Managing Media, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "CSL Exempt Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "CSL Exempt"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2027"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL012414"
+        }
+      ],
+      "header": "Families Managing Media, Inc.  • (SL012414)",
+      "panel_html": "<div id=\"a14\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families Managing Media, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; CSL Exempt Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;CSL Exempt</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2027</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL012414</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/12413494\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Managing Media, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=12413494\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Managing Media, Inc.</span></a>\n                        </div>\n\n                            <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/New_Renewal_Exempt?EntityId=8569508&amp;PItemId=12413494\">File an exemption renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for oNames.FirstOrDefault().EName</span></a>\n                            </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/12413494\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families Managing Media, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families Managing Media, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/12413494"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a15\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families Moving Forward\n\n                                <span>&nbsp;•&nbsp;(SL000714)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families Moving Forward"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2027"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL000714"
+        }
+      ],
+      "header": "Families Moving Forward  • (SL000714)",
+      "panel_html": "<div id=\"a15\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families Moving Forward</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2027</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL000714</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/5700513\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Moving Forward</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=5700513\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Moving Forward</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=2216348&amp;PItemId=5700513\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Moving Forward</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/5700513\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families Moving Forward</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families Moving Forward",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/5700513"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a16\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families of National Tragedies\n\n                                <span>&nbsp;•&nbsp;(EX001186)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;Exempt\n                            &nbsp;•&nbsp;\n                            CSL&nbsp;Exempt&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families of National Tragedies"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "CSL Exempt Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired Exempt"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/1998"
+        },
+        {
+          "label": "License:",
+          "value": "EX001186"
+        }
+      ],
+      "header": "Families of National Tragedies  • (EX001186)",
+      "panel_html": "<div id=\"a16\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families of National Tragedies</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; CSL Exempt Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired Exempt</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/1998</div>\n                        \n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;EX001186</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/7051103\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of National Tragedies</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=7051103\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of National Tragedies</span></a>\n                        </div>\n\n                            <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/New_Renewal_Exempt?EntityId=4296541&amp;PItemId=7051103\">File an exemption renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for oNames.FirstOrDefault().EName</span></a>\n                            </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/7051103\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families of National Tragedies</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families of National Tragedies",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/7051103"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a17\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            FAMILIES IN NEED, INC.\n\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            In&nbsp;-&nbsp;Process\n                            &nbsp;•&nbsp;\n                            CSL&nbsp;Exempt&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "FAMILIES IN NEED, INC."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "CSL Exempt Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "In-Process"
+        }
+      ],
+      "header": "FAMILIES IN NEED, INC.",
+      "panel_html": "<div id=\"a17\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;FAMILIES IN NEED, INC.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; CSL Exempt Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;In-Process</div>\n\n                        \n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/13079557\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for FAMILIES IN NEED, INC.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=13079557\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for FAMILIES IN NEED, INC.</span></a>\n                        </div>\n\n                            <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/New_Renewal_Exempt?EntityId=6500743&amp;PItemId=13079557\">File an exemption renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for oNames.FirstOrDefault().EName</span></a>\n                            </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/13079557\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on FAMILIES IN NEED, INC.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on FAMILIES IN NEED, INC.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/13079557"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a18\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families for P.L.A.Y.\n\n                                <span>&nbsp;•&nbsp;(SL003445)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;License\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families for P.L.A.Y."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired License"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2006"
+        },
+        {
+          "label": "License:",
+          "value": "SL003445"
+        }
+      ],
+      "header": "Families for P.L.A.Y.  • (SL003445)",
+      "panel_html": "<div id=\"a18\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families for P.L.A.Y.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired License</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2006</div>\n                        \n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL003445</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/7781466\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families for P.L.A.Y.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=7781466\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families for P.L.A.Y.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=3712227&amp;PItemId=7781466\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families for P.L.A.Y.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/7781466\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families for P.L.A.Y.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families for P.L.A.Y.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/7781466"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a19\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families Rising\n\n                                <span>&nbsp;•&nbsp;(SL000454)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families Rising"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2027"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL000454"
+        }
+      ],
+      "header": "Families Rising  • (SL000454)",
+      "panel_html": "<div id=\"a19\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families Rising</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2027</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL000454</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/5698766\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Rising</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=5698766\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Rising</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=2331481&amp;PItemId=5698766\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families Rising</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/5698766\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families Rising</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families Rising",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/5698766"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a20\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families of September 11, Inc.\n\n                                <span>&nbsp;•&nbsp;(EX001188)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;Exempt\n                            &nbsp;•&nbsp;\n                            CSL&nbsp;Exempt&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families of September 11, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "CSL Exempt Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired Exempt"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2005"
+        },
+        {
+          "label": "License:",
+          "value": "EX001188"
+        }
+      ],
+      "header": "Families of September 11, Inc.  • (EX001188)",
+      "panel_html": "<div id=\"a20\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families of September 11, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; CSL Exempt Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired Exempt</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2005</div>\n                        \n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;EX001188</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/7051110\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of September 11, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=7051110\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of September 11, Inc.</span></a>\n                        </div>\n\n                            <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/New_Renewal_Exempt?EntityId=4296551&amp;PItemId=7051110\">File an exemption renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for oNames.FirstOrDefault().EName</span></a>\n                            </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/7051110\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families of September 11, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families of September 11, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/7051110"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a21\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families of September 11, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL003179)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;License\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families of September 11, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired License"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2009"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2009"
+        },
+        {
+          "label": "License:",
+          "value": "SL003179"
+        }
+      ],
+      "header": "Families of September 11, Inc.  • (SL003179)",
+      "panel_html": "<div id=\"a21\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families of September 11, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired License</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2009</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2009</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL003179</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/6536412\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of September 11, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=6536412\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of September 11, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=3780899&amp;PItemId=6536412\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of September 11, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/6536412\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families of September 11, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families of September 11, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/6536412"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a22\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families of SMA\n\n                                <span>&nbsp;•&nbsp;(SL007298)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families of SMA"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "1/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL007298"
+        }
+      ],
+      "header": "Families of SMA  • (SL007298)",
+      "panel_html": "<div id=\"a22\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families of SMA</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;1/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL007298</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/9939475\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of SMA</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=9939475\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of SMA</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=6989960&amp;PItemId=9939475\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families of SMA</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/9939475\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families of SMA</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families of SMA",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/9939475"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a23\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            PLM Families Together, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL003844)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "PLM Families Together, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "1/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL003844"
+        }
+      ],
+      "header": "PLM Families Together, Inc.  • (SL003844)",
+      "panel_html": "<div id=\"a23\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;PLM Families Together, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;1/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL003844</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/7991916\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for PLM Families Together, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=7991916\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for PLM Families Together, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=2100351&amp;PItemId=7991916\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for PLM Families Together, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/7991916\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on PLM Families Together, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on PLM Families Together, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/7991916"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a24\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            This Nation\n\n                                <span>&nbsp;•&nbsp;(SL001443)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Cancelled\n                            &nbsp;•&nbsp;\n                            In&nbsp;-&nbsp;Process\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL DBA Name:",
+          "value": "This Nation"
+        },
+        {
+          "label": "CSL DBA Name:",
+          "value": "Families United Now"
+        },
+        {
+          "label": "CSL Legal Name:",
+          "value": "Christian Action Network - Inactive"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "In-Process"
+        },
+        {
+          "label": "Status:",
+          "value": "Cancelled"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "11/15/2008"
+        },
+        {
+          "label": "License:",
+          "value": "SL001443"
+        }
+      ],
+      "header": "This Nation  • (SL001443)",
+      "panel_html": "<div id=\"a24\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL DBA Name:</span>&nbsp;&nbsp;This Nation</div>\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL DBA Name:</span>&nbsp;&nbsp;Families United Now</div>\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Christian Action Network - Inactive</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; In-Process</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Cancelled</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;11/15/2008</div>\n                        \n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL001443</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/5698042\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for This Nation</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=5698042\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for This Nation</span></a>\n                        </div>\n\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/5698042\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on This Nation</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on This Nation",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/5698042"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a25\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families United and Protected\n\n                                <span>&nbsp;•&nbsp;(EX011130)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;Exempt\n                            &nbsp;•&nbsp;\n                            CSL&nbsp;Exempt&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families United and Protected"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "CSL Exempt Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired Exempt"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2025"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2025"
+        },
+        {
+          "label": "License:",
+          "value": "EX011130"
+        }
+      ],
+      "header": "Families United and Protected  • (EX011130)",
+      "panel_html": "<div id=\"a25\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families United and Protected</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; CSL Exempt Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired Exempt</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2025</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2025</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;EX011130</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/22164680\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families United and Protected</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=22164680\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families United and Protected</span></a>\n                        </div>\n\n                            <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/New_Renewal_Exempt?EntityId=14059968&amp;PItemId=22164680\">File an exemption renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for oNames.FirstOrDefault().EName</span></a>\n                            </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/22164680\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families United and Protected</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families United and Protected",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/22164680"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a26\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families United Serving and Embracing, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL016342)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Current&nbsp;Active\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families United Serving and Embracing, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Current Active"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2027"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "7/15/2027"
+        },
+        {
+          "label": "License:",
+          "value": "SL016342"
+        }
+      ],
+      "header": "Families United Serving and Embracing, Inc.  • (SL016342)",
+      "panel_html": "<div id=\"a26\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families United Serving and Embracing, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Current&nbsp;Active</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2027</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;7/15/2027</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL016342</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/22350775\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families United Serving and Embracing, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=22350775\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families United Serving and Embracing, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=14181012&amp;PItemId=22350775\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families United Serving and Embracing, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/22350775\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families United Serving and Embracing, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Families United Serving and Embracing, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/22350775"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"true\" aria-controls=\"a27\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Families U.S.A. Foundation, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL009861)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;License\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Families U.S.A. Foundation, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired License"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "License:",
+          "value": "SL009861"
+        }
+      ],
+      "header": "Families U.S.A. Foundation, Inc.  • (SL009861)",
+      "panel_html": "<div id=\"a27\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Families U.S.A. Foundation, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired License</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;11/15/2026</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL009861</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/11938243\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families U.S.A. Foundation, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=11938243\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families U.S.A. Foundation, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=8619716&amp;PItemId=11938243\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Families U.S.A. Foundation, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/11938243\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Families U.S.A. Foundation, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information\non Families U.S.A. Foundation, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/11938243"
+        }
+      ]
+    }
+  ],
+  "main_text": "Home  Charities  Search  Search Results\nSearch Results\nRecords Found:  27\nWords:  Starting With   Organization Name  Families of   Search Time  12/19/2026 08:10 PM\nKey:  Organization Name (License Number)\nStatus • Organization Type\nSearch Again\nFamilies 4 Life, Inc.  • (EX003688)\nExpired Exempt  •  CSL Exempt Organization\nFamilies Advocating for Campus Equality  • (SL010483)\nCurrent Active  •  Charitable Organization\nFamilies Against Mandatory Minimums Foundation  • (SL003492)\nCurrent Active  •  Charitable Organization\nFamilies and Communities Rising, Inc.  • (SL002301)\nCurrent Active  •  Charitable Organization\nFamilies and Communities Together Relief Foundation\nIn - Process  •  Charitable Organization\nFamilies First, Inc.  • (SL001984)\nCurrent Active  •  Charitable Organization\nFamilies First in Cabarrus County  • (SL011925)\nCurrent Active  •  Charitable Organization\nFamilies First-NC, Inc.  • (SL001169)\nCurrent Active  •  Charitable Organization\nFamilies of Flight 93  • (SL003442)\nExpired License  •  Charitable Organization\nFamilies Forward Charlotte, Inc.  • (SL011613)\nCurrent Active  •  Charitable Organization\nFamilies and Friends of Murder and Homicide Victims  • (EX001974)\nExpired Exempt  •  CSL Exempt Organization\nFamilies in Global Transition  • (SL017365)\nCurrent Active  •  Charitable Organization\nFamilies Living Violence - Free  • (SL006370)\nCurrent Active  •  Charitable Organization\nFamilies Managing Media, Inc.  • (SL012414)\nCSL Exempt  •  CSL Exempt Organization\nFamilies Moving Forward  • (SL000714)\nCurrent Active  •  Charitable Organization\nFamilies of National Tragedies  • (EX001186)\nExpired Exempt  •  CSL Exempt Organization\nFAMILIES IN NEED, INC.\nIn - Process  •  CSL Exempt Organization\nFamilies for P.L.A.Y.  • (SL003445)\nExpired License  •  Charitable Organization\nFamilies Rising  • (SL000454)\nCurrent Active  •  Charitable Organization\nFamilies of September 11, Inc.  • (EX001188)\nExpired Exempt  •  CSL Exempt Organization\nFamilies of September 11, Inc.  • (SL003179)\nExpired License  •  Charitable Organization\nFamilies of SMA  • (SL007298)\nCurrent Active  •  Charitable Organization\nPLM Families Together, Inc.  • (SL003844)\nCurrent Active  •  Charitable Organization\nThis Nation  • (SL001443)\nCancelled  •  In - Process\nFamilies United and Protected  • (EX011130)\nExpired Exempt  •  CSL Exempt Organization\nFamilies United Serving and Embracing, Inc.  • (SL016342)\nCurrent Active  •  Charitable Organization\nFamilies U.S.A. Foundation, Inc.  • (SL009861)\nExpired License  •  Charitable Organization\nCSL Legal Name:  Families U.S.A. Foundation, Inc.\nCSL Type:   Charitable Organization\nStatus:  Expired License\nExpiration Date:  5/15/2026\nExtension End Date:  11/15/2026\nLicense:  SL009861\nDocument filings\nfor Families U.S.A. Foundation, Inc.\nUpload an extension request\nfor Families U.S.A. Foundation, Inc.\nFile a renewal\nfor Families U.S.A. Foundation, Inc.\nMore information\non Families U.S.A. Foundation, Inc.",
+  "observed_at": "2026-12-20T01:11:23.357Z",
+  "source_url": "https://www.sosnc.gov/online_services/search/Charities_Results"
+}

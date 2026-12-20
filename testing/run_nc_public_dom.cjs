@@ -125,7 +125,9 @@ test('NC reports visible verification without collecting tokens or submitting th
  h.context.document.querySelector=()=>null;
  const r=await h.api.handle({action:'registry-ready'});
  assert.equal(r.ready,false);assert.equal(r.verification_pending,true);assert.equal(h.formClicks(),0);
- assert.deepEqual(Object.keys(r).sort(),['documentId','page_visibility','ready','url','verification_pending']);
+ // Passive source timing is already present in the deployed collector.
+ assert.deepEqual(Object.keys(r).sort(),['documentId','nc_source_observation','page_visibility','ready','url','verification_pending']);
+ assert.equal(r.nc_source_observation,null); // No source query was requested.
  assert.equal(r.page_visibility,h.context.document.visibilityState);
  h.context.document.title='Search Charities';assert.equal((await h.api.handle({action:'registry-ready'})).verification_pending,false);
 });

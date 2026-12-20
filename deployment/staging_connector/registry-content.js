@@ -1707,7 +1707,7 @@
         fields['CSL Type']==='In-Process'&&
           (fields.Status==='In-Process'||fields.Status==='Expired Inactive'||/\bWithdrawn\b/i.test(fields.Status||'')||
            /^(?:expired license|denied)$/i.test((fields.Status||'').trim()))||
-        fields['CSL Type']==='Charitable Organization'&&fields.Status==='In-Process');
+        ['Charitable Organization','CSL Exempt Organization'].includes(fields['CSL Type'])&&fields.Status==='In-Process');
       const unsupportedDenied=!fields.License&&['Not Determined','CSL Exempt Organization'].includes(fields['CSL Type'])&&fields.Status==='Denied';
       const unsupportedInactive=!fields.License&&fields['CSL Type']==='In-Process'&&fields.Status==='Expired Inactive';
       const numberless=pending||unsupportedDenied;
