@@ -10,22 +10,23 @@ function fixture(org,state='NC'){
  return {state,ein:org.ein,status:'Unable to Confirm',success:false,nc_incomplete_source:{schema:1,displayed_total:2,returned_cards:3,profile_checks:candidates.map((r,i)=>({identifier:r.identifier,source_url:r.source_url,status:i<2?'read':'unavailable',reason:i<2?'':'source_error',snapshot_available:i<2}))},identity_review:{exclusive:true,search_complete:false,candidates}};
 }
 function render(row){const root=new El('td');window.CCIdentityReview.render(root,row,async()=>{},async()=>{});return root;}
-test('500 distinct NC inputs: exact count mismatch and failed profile explanation appear only on the bound choice; working originals and controls remain',()=>{
+test('500 synthetic NC inputs: plain incomplete-source notice and bound failed-profile explanation retain working originals and controls',()=>{
  for(const org of roster){const row=fixture(org),root=render(row),nodes=walk(root);
-  assert(nodes.some(e=>e.textContent==='North Carolina reports 2 results but displays 3 records. The search remains incomplete.'));
+  assert(nodes.some(e=>e.textContent==='Not all North Carolina results could be verified. Review the available records below.'));
+  assert(!nodes.some(e=>String(e.textContent).includes('reports 2 results')||String(e.textContent).includes('result count')));
   const cards=nodes.filter(e=>e.tag==='div'&&String(e.className).includes('rounded-md'));
   assert.equal(cards.length,3);assert.equal(cards.filter(e=>walk(e).some(x=>String(x.textContent).startsWith('Profile unavailable:'))).length,1);
   assert(walk(cards[2]).some(e=>e.textContent.includes('Only the search-result card was readable')));
   for(const c of cards){assert(walk(c).some(e=>e.tag==='button'&&e.textContent==='Confirm this record'&&!e.disabled));assert(walk(c).some(e=>e.tag==='button'&&e.textContent==='Reject match'&&!e.disabled));}
   for(const c of cards.slice(0,2))assert(walk(c).some(e=>e.tag==='a'&&e.textContent==='View State Snapshot (PDF)'));
-  for(const state of ['OK','GA','NV','AL','NY','DC','MS'])assert(!walk(render(fixture(org,state))).some(e=>String(e.textContent).includes('Profile unavailable:')||String(e.textContent).startsWith('North Carolina reports')));
+  for(const state of ['OK','GA','NV','AL','NY','DC','MS'])assert(!walk(render(fixture(org,state))).some(e=>String(e.textContent).includes('Profile unavailable:')||String(e.textContent).startsWith('Not all North Carolina results')));
  }
 });
 test('wrong record/URL and malformed counts cannot display a failure note; missing image and unread profile stay distinct',()=>{
  for(const change of [r=>r.nc_incomplete_source.profile_checks[2].identifier='NCAPP-99',r=>r.nc_incomplete_source.profile_checks[2].source_url=base+'99']){
   const row=fixture(roster[0]);change(row);assert(!walk(render(row)).some(e=>String(e.textContent).startsWith('Profile unavailable:')));
  }
- const row=fixture(roster[0]);row.nc_incomplete_source.displayed_total=1000;assert(!walk(render(row)).some(e=>String(e.textContent).startsWith('North Carolina reports')));
+ const row=fixture(roster[0]);row.nc_incomplete_source.displayed_total=1000;assert(!walk(render(row)).some(e=>String(e.textContent).startsWith('Not all North Carolina results')));
  row.nc_incomplete_source.profile_checks.unshift(null);assert(walk(render(row)).some(e=>String(e.textContent).startsWith('Profile unavailable:')));
  row.nc_incomplete_source.profile_checks[2]={...row.nc_incomplete_source.profile_checks[2],status:'not_read'};assert(walk(render(row)).some(e=>String(e.textContent).startsWith('This profile was not read')));
  row.nc_incomplete_source.profile_checks[2]={...row.nc_incomplete_source.profile_checks[2],status:'read',snapshot_available:false};assert(walk(render(row)).some(e=>String(e.textContent).startsWith('Profile read successfully;')));

@@ -219,7 +219,7 @@
         const source = result.nc_incomplete_source;
         if ([source.displayed_total, source.returned_cards].every(n => Number.isInteger(n) && n >= 0 && n <= 100)
             && source.displayed_total !== source.returned_cards)
-          add(box, 'p', `North Carolina reports ${source.displayed_total} results but displays ${source.returned_cards} records. The search remains incomplete.`, 'mt-2 text-xs text-amber-800 whitespace-normal');
+          add(box, 'p', 'Not all North Carolina results could be verified. Review the available records below.', 'mt-2 text-xs text-amber-800 whitespace-normal');
       }
       // Keep the signed candidate set intact. Limiting the display must never
       // turn undisplayed, unresolved records into a completed negative.

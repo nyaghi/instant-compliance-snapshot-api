@@ -80,7 +80,7 @@ def from_failure(master, record, payload, *, context_only=False):
     if part['displayed_total'] in {len(grouped),len(registration_groups)} or not candidates:
         return None
     data=master.final_four_connector_failure(record,REASON)
-    note=('North Carolina returned possible records, but its result count is inconsistent. '
+    note=('North Carolina returned possible matches that need your confirmation. '
           'Confirm the record that belongs to your organization. In-Process is reported as Pending; '
           'insufficient filing information uses CharityClarity\'s conservative Delinquent default after confirmation.')
     data.update(status='Needs Review',success=False,reason_code=CODE,status_reason=CODE,
@@ -113,5 +113,5 @@ def apply_confirmation(data, record, accepted, note):
                 matched_registry_identifier=chosen['identifier'],source_url=chosen['url'],
                 raw_status_text=chosen['raw_status'],computed_due_date=chosen.get('expiration',''),
                 classification_basis='conservative_incomplete_filing_information' if fallback else 'user_confirmed_state_record',
-                comments=note+explanation+' The registry search remains incomplete because its result count is inconsistent.')
+                comments=note+explanation+' Not all North Carolina results could be verified. This status uses the record you confirmed.')
     return data

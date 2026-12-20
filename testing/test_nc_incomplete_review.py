@@ -78,7 +78,9 @@ class IncompleteReview(RateLimitResume):
                          {'NCAPP-19485467','NCAPP-19710710','NCAPP-21017851'})
         chosen=self.decide(data,'accept',1)
         self.assertEqual(chosen['status'],'Pending');self.assertEqual(chosen['raw_status_text'],'In-Process')
-        self.assertIn('result count is inconsistent',chosen['comments'])
+        self.assertIn('Not all North Carolina results could be verified.',chosen['comments'])
+        self.assertIn('This status uses the record you confirmed.',chosen['comments'])
+        self.assertNotIn('result count',chosen['comments'])
 
     def test_missing_information_default_requires_a_confirmed_record(self):
         self.check_case({'name':'International Documentary Association, Inc.','ein':'953911227','aliases':[]})

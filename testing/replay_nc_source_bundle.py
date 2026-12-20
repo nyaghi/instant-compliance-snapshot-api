@@ -329,7 +329,9 @@ def run(case_dir, *, worker_revision=None):
             assert result['status']==expected['interpreted_status'],checked
             if (review.get('search_complete') is False
                     and result['status'] not in {'Unable to Confirm','Needs Review'}):
-                assert 'search remains incomplete' in result['comments'].lower(),result['comments']
+                assert 'not all north carolina results could be verified' in result['comments'].lower(),result['comments']
+                assert 'This status uses the record you confirmed.' in result['comments'],result['comments']
+                assert 'result count is inconsistent' not in result['comments'],result['comments']
                 report['incomplete_confirmation_warning_checked']=True
             due=expected.get('controlling_due',expected.get('extension'))
             if due in (None,''):

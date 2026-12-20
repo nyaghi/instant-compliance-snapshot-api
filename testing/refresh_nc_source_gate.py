@@ -119,7 +119,7 @@ def refresh(root):
             conditions=list(case.get('source_condition_tags',[]))
             if replay.get('first_result',{}).get('identity_review',{}).get('search_complete') is False:
                 if (replay.get('incomplete_confirmation_warning_checked') is not True
-                        or 'search remains incomplete' not in replay['final_result']['comments'].lower()):
+                        or 'not all north carolina results could be verified' not in replay['final_result']['comments'].lower()):
                     raise ValueError('Incomplete-source warning was lost after signed confirmation')
                 conditions=list(dict.fromkeys(conditions+['incomplete_search']))
             if 'conflicting_identities' in conditions:
