@@ -68,7 +68,7 @@ async function completeHandoff(model,d){
  assert.ok(rail);assert.equal(model.api.pendingCaptureRails(),0);await model.releaseRail(rail);
 }
 
-test('500 distinct actual organizations: ordinary search and exact detail share one source deadline and clean ownership',async()=>{
+test('500 distinct roster inputs in a controlled source model: shared deadline and clean ownership',async()=>{
  assert.equal(roster.length,500);assert.equal(new Set(roster.map(x=>x.ein)).size,500);
  for(const item of roster){
   for(const operation of ['discover','inspect']){
@@ -91,7 +91,7 @@ test('500 distinct actual organizations: ordinary search and exact detail share 
  }
 });
 
-test('500 distinct inputs retain response bodies without replaying searches after inspector eviction',async()=>{
+test('500 controlled roster inputs retain modeled response bodies without replaying searches',async()=>{
  for(const item of roster){
   const d=request(item),model=browserModel(item,'cache-eviction');
   const result=await model.api.capture(d,sender,new AbortController().signal);
@@ -165,7 +165,7 @@ test('only public license fields leave the browser; incomplete source envelopes 
   {data:{businessResults:[],licensingResults:[],nextPage:'hidden'}}])assert.throws(()=>reader.publicRows({...body,...change}));
 });
 
-test('500 distinct recorded organizations: boundary whitespace completes discovery and selected inspection without weakening identity',async()=>{
+test('500 controlled roster inputs: boundary whitespace preserves discovery and identity checks',async()=>{
  assert.equal(new Set(roster.map(x=>x.ein)).size,500);
  const proof=[];
  for(const item of roster){
@@ -188,7 +188,7 @@ test('500 distinct recorded organizations: boundary whitespace completes discove
   }
   proof.push({ein:item.ein,name:item.name,discovery_and_inspection:true,changed_identity_rejected:true,raw_size_and_type_guards:true});
  }
- if(process.env.CC_DC_BOSS_WHITESPACE_PROOF)fs.writeFileSync(process.env.CC_DC_BOSS_WHITESPACE_PROOF,JSON.stringify({passed:true,state:'DC',distinct_organizations:500,live_searches:0,controlled_source_conditions:true,rows:proof},null,2));
+ if(process.env.CC_DC_BOSS_WHITESPACE_PROOF)fs.writeFileSync(process.env.CC_DC_BOSS_WHITESPACE_PROOF,JSON.stringify({passed:true,state:'DC',distinct_organization_inputs:500,independently_evidenced_organizations:0,qualifies_for_500_organization_gate:false,live_searches:0,controlled_source_conditions:true,rows:proof},null,2));
 });
 
 test('actual Women in Science response agrees with rendered rows but remains unrelated to Women in Mathematics',()=>{

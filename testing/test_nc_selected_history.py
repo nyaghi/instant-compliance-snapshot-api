@@ -18,6 +18,44 @@ def fixture(org,n=0,raw='Current Active'):
     return result,fields
 
 class SelectedHistory(unittest.TestCase):
+    def test_small_review_set_gets_bound_dates_without_accepting_any_identity(self):
+        result,fields=fixture(ROSTER[0]);row=result._cc_license_record
+        row['_identity_outcome']='possible'
+        result.success=False;result.status='Unable to Confirm'
+        result._cc_identity_review={'records':[row],'search_complete':True}
+        calls=[]
+        def collect(q):
+            calls.append(q)
+            return dict(query=q,complete=True,fields=fields,filings=dict(
+                url=q['url'].replace('/charities_profile/','/charities_filings/'),
+                complete=True,rows=[dict(type='Renewal Charity',date='10/01/2026')]))
+        enrich(c,result,collect)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(str(row['renewal']),'2026-10-01')
+        self.assertFalse(result.success)
+        self.assertEqual(result.status,'Unable to Confirm')
+        self.assertEqual(row['_identity_outcome'],'possible')
+        # Bounded review enrichment must not expand into every returned row.
+        result._cc_identity_review['records']=[copy.deepcopy(row)for _ in range(4)]
+        enrich(c,result,lambda q:self.fail('More than three choices must not fan out'))
+
+    def test_review_history_cannot_replace_identity_core_or_hide_an_incomplete_read(self):
+        result,fields=fixture(ROSTER[0]);row=result._cc_license_record
+        row['_identity_outcome']='possible'
+        result.success=False;result.status='Unable to Confirm'
+        result._cc_identity_review={'records':[row],'search_complete':True}
+        before={k:row.get(k)for k in CORE}
+        fields={**fields,'Street':'999 WRONG ROAD'}
+        def collect(q):
+            return dict(query=q,complete=True,fields=fields,filings=dict(
+                url=q['url'].replace('/charities_profile/','/charities_filings/'),
+                complete=True,rows=[dict(type='Renewal Charity',date='10/01/2026')]))
+        enrich(c,result,collect)
+        self.assertEqual({k:row.get(k)for k in CORE},before)
+        self.assertFalse(row.get('renewal'))
+        self.assertIn('history was incomplete',result.source_note)
+        self.assertFalse(result.success)
+
     def test_70_full_adapter_pairs_keep_status_identity_and_renewal_with_legacy_protocol(self):
         for n,org in enumerate(ROSTER):
             seeded,fields=fixture(org,n)

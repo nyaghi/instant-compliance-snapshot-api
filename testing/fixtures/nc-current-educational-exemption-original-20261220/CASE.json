@@ -1,0 +1,27 @@
+{
+  "organization_name": "Endicott College",
+  "ein": "042103567",
+  "source_collection": "interactive original NC search/profile/filings capture",
+  "fresh_product_validation": false,
+  "source_expected": {
+    "matching_record": "EX004906",
+    "interpreted_status": "Exempt",
+    "raw_status": "Current Active",
+    "expiration": null,
+    "extension_end": null,
+    "controlling_due": null,
+    "last_application": "2018-12-11",
+    "latest_renewal": "",
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435",
+    "region": "MA"
+  },
+  "source_condition_tags": [
+    "different_locations",
+    "filing_histories",
+    "issued_records",
+    "known_statuses_and_record_types",
+    "missing_fields",
+    "positive_matches"
+  ],
+  "counts_toward_500": false
+}

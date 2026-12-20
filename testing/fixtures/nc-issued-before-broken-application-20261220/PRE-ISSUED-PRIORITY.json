@@ -1,0 +1,6 @@
+{
+  "master_sha256": "40dd5e8a8418a6b8a5eb4270f52705b32193053fa175797780500483deaa7d9c",
+  "first_failure": "FIRST-COMPLETED-REPLAY.json",
+  "prior_function_sha256": "5e8ed93083cdf3f14cb946ae3767c1df5b547bb764a5d48d148754167d3383fc",
+  "observed_failure": "Unnumbered profile warning aborted before the accessible exact-name issued record was read."
+}

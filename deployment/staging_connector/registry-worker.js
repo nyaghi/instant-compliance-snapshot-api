@@ -1852,7 +1852,7 @@ async function registryNcSelectedHistory(job,query,profile) {
       if(history?.ok)evidence.filings=history.filings;
     }catch{/* Optional history cannot invalidate the already confirmed profile. */}
   }
-  diagnostic('nc-selected-history',job,'one selected record; no candidate filing-history requests');
+  diagnostic('nc-selected-history',job,'requested record history; original profile retained');
   return {ok:true,evidence};
 }
 async function registryNorthCarolinaQuery(job,query) {
@@ -1889,9 +1889,10 @@ async function registryNorthCarolinaQuery(job,query) {
       }
       job.ncProfiles ||= Object.create(null);
       for(const row of (partialProfiles?partial.rows:result.evidence.rows)||[]) {
+        // Route the observed official profile identity. The master selects
+        // supported detail requests and the reader binds their source fields;
+        // repeating a category allowlist here drops valid pending exemptions.
         const application=!row.License
-          && (row.Status==='In-Process'&&['In-Process','Charitable Organization'].includes(row['CSL Type'])
-            ||['Withdrawn','Expired License'].includes(row.Status)&&row['CSL Type']==='In-Process')
           && /^https:\/\/www\.sosnc\.gov\/online_services\/search\/charities_profile\/\d+$/.test(row.profile_url||'');
         const identifier=application?'NCAPP-'+row.profile_url.split('/').pop():row.License;
         if(identifier)job.ncProfiles[identifier]=row.profile_url;

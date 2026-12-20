@@ -1,0 +1,33 @@
+{
+  "organization_name": "First Responders Children's Foundation",
+  "ein": "050536854",
+  "source_collection": "interactive original NC search/profile/filings capture",
+  "fresh_product_validation": false,
+  "reviewed_alternate_names": [
+    "National Law Enforcement and Firefighters Children's Foundation"
+  ],
+  "reviewed_name_provenance": "HISTORICAL-NAME-PROVENANCE.json",
+  "source_expected": {
+    "matching_record": "SL003062",
+    "raw_status": "Expired License",
+    "expiration": "2026-05-15",
+    "extension_end": "2026-11-15",
+    "controlling_due": "2026-11-15",
+    "last_application": "2026-07-10",
+    "latest_renewal": "2025-12-02",
+    "interpreted_status": "Delinquent",
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/6471249",
+    "region": "NY"
+  },
+  "source_condition_tags": [
+    "positive_matches",
+    "issued_records",
+    "known_statuses_and_record_types",
+    "aliases_and_legal_name_changes",
+    "filing_histories",
+    "different_locations",
+    "competing_records"
+  ],
+  "counts_toward_500": false,
+  "fixture_note": "Copy of the single genuine source case034, never another organization."
+}

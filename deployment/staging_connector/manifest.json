@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "options_page": "ok-source-setup.html",
-  "name": "CharityClarity — Selected Record Evidence",
-  "version": "0.6.144",
+  "name": "CharityClarity — NC Source Evidence",
+  "version": "0.6.145",
   "minimum_chrome_version": "132",
   "description": "Existing quiet registry collectors plus explicitly requested, read-only Tennessee account history checks.",
   "permissions": [
@@ -23,7 +23,8 @@
     "https://verify.sos.ga.gov/verification/*",
     "https://charities-search.ag.ny.gov/RegistrySearch*",
     "https://charities.sos.ms.gov/online/portal/ch/page/charities-search/Portal.aspx*",
-    "https://firststop.sos.nd.gov/search/charitable"
+    "https://firststop.sos.nd.gov/search/charitable",
+    "https://business.sos.ok.gov/corp/charityDetail.aspx*"
   ],
   "incognito": "not_allowed",
   "background": {
@@ -152,7 +153,34 @@
         "registry-nd.js"
       ],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://business.sos.ok.gov/corp/charityDetail.aspx*"
+      ],
+      "js": [
+        "ok-verified-detail.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://charityclarity-final-four-29-2.onrender.com/*"
+      ],
+      "js": [
+        "ok-recovery-bridge.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://business.sos.ok.gov/corp/charityInquiryFind.aspx"
+      ],
+      "js": [
+        "ok-search-page.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
-  "version_name": "0.6.135 Quiet Alerts"
+  "version_name": "0.6.145 NC Source Evidence"
 }

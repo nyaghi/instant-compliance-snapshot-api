@@ -277,7 +277,9 @@ class ReviewRegistryControls(unittest.TestCase):
 
     def test_denied_application_is_not_pending_or_an_issued_license(self):
         row = self.nc('In-Process', 'Denied')
-        self.assertTrue(row['non_charity_scope'])
+        # A numberless denied application is now offered for identity review,
+        # rather than being excluded as a non-charity without a user decision.
+        self.assertFalse(row['non_charity_scope'])
         self.assertNotEqual(row['status'], 'Pending')
         self.assertEqual(row['raw_status'], 'Denied')
         # A denied renewal of an already issued, dated SL record stays delinquent.
@@ -285,7 +287,10 @@ class ReviewRegistryControls(unittest.TestCase):
 
     def test_incomplete_unknown_card_cannot_become_negative(self):
         for kind, status in [('Charitable Organization', 'Current Active'), ('Unknown', 'In-Process')]:
-            with self.assertRaises(ValueError): self.nc(kind, status)
+            row=self.nc(kind,status)
+            self.assertEqual(row['status'],'Unable to Confirm')
+            self.assertTrue(row['unsupported_registration_scope'])
+            self.assertFalse(row.get('non_charity_scope'))
 
     def test_hawaii_rate_limit_and_pdf_identity_failures_are_not_retried(self):
         source = '<a rel="/charity/attachments/irs/833051191/2024/return.pdf">IRSForm_990</a>'

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path'),{test}=require('node:test');
 const root=path.resolve(__dirname,'..');
-function element(tag){return {tag,children:[],textContent:'',appendChild(e){this.children.push(e)},setAttribute(){},addEventListener(){}};}
+function element(tag){return {tag,children:[],dataset:{},textContent:'',appendChild(e){this.children.push(e)},setAttribute(){},addEventListener(){}};}
 function labels(el){return [el.tag==='button'?el.textContent:null,...el.children.flatMap(labels)].filter(Boolean);}
 function rendered(state,complete,decision,status='Unable to Confirm'){const ctx={document:{createElement:element},window:{},URL};vm.runInNewContext(fs.readFileSync(path.join(root,'web-staging/identity-review.js'),'utf8'),ctx);const el=element('div');ctx.window.CCIdentityReview.render(el,{state,status,identity_review:{search_complete:complete,candidates:[{id:'c1',name:'Specific Charity',identifier:'SOURCE123',decision}]}},()=>{},()=>{});return labels(el);}
 test('incomplete NC rejection retains Retry and Undo',()=>{const buttons=rendered('NC',false,'reject');assert(buttons.includes('Retry NC'));assert(buttons.includes('Undo match'));});

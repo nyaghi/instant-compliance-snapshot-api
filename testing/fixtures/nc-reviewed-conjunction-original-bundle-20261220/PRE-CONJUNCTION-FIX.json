@@ -1,0 +1,6 @@
+{
+  "master_sha256": "fa6c507aa75a241417dd0103b2adbdcba9de6c25dddcfae29d89898d1cd5a870",
+  "failure_receipt": "FIRST-COMPLETED-REPLAY.json",
+  "prior_function_sha256": "c653683cb14e2808064c16bea37276afcc8c3dc03ec8fb617a737a188ca7aefe",
+  "demonstrated_failure": "Original two completed source grids include the historical registration but pre-fix master returns Not Registered without a detail query."
+}

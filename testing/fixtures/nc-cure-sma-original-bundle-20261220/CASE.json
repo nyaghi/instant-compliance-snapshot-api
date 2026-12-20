@@ -1,0 +1,37 @@
+{
+  "organization_name": "Families of Spinal Muscular Atrophy",
+  "ein": "363320440",
+  "source_collection": "interactive original NC search/profile/filings capture",
+  "fresh_product_validation": false,
+  "local_replay_completed": false,
+  "source_expected": {
+    "matching_record": "SL007298",
+    "raw_status": "Current Active",
+    "expiration": "2026-11-15",
+    "extension": "2027-01-15",
+    "last_application": "2026-06-22",
+    "latest_renewal": "2026-06-22",
+    "interpreted_status": "Upcoming Filing",
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/9939475",
+    "source_name": "Families of SMA",
+    "competing_record": {
+      "name": "FAMILIES IN NEED, INC.",
+      "raw_status": "In-Process",
+      "license_number": null,
+      "category": "CSL Exempt Organization"
+    },
+    "region": "IL"
+  },
+  "captured_at": "2026-12-20T12:11:57.362Z",
+  "source_condition_tags": [
+    "positive_matches",
+    "issued_records",
+    "unissued_records",
+    "competing_records",
+    "known_statuses_and_record_types",
+    "filing_histories",
+    "signed_confirmation",
+    "different_locations",
+    "abbreviated_names"
+  ]
+}

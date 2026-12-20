@@ -1,0 +1,13 @@
+{
+  "source_url": "https://1strcf.org/wp-content/uploads/2021/11/2016-2017-Form-990.pdf",
+  "response_url": "https://1strcf.org/wp-content/uploads/2021/11/2016-2017-Form-990.pdf",
+  "source_path": "IDENTITY-original-2016-2017-Form-990.pdf",
+  "sha256": "619a18a2c0562796b3fb467fd361bec9a13110416cdd58f323ccef0d06341c13",
+  "reviewed_fact": "Original Form990 from current organization website names National Law Enforcement and Firefighters Children's Foundation with same EIN05-0536854. Use as reviewed historical-name search, not state-status evidence.",
+  "counts_as_additional_organization": false,
+  "reviewed_names": [
+    "National Law Enforcement and Firefighters Children's Foundation"
+  ],
+  "original_header_visually_reviewed": true,
+  "fixture_note": "Unchanged original copied for a permanent regression; not another independently evidenced organization."
+}

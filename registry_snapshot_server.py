@@ -7100,6 +7100,29 @@ def single_token_typo_review_candidate(expected_name, registry_name):
     return any(longer[:index] + longer[index + 1:] == shorter for index in range(len(longer)))
 
 
+def embedded_acronym_review_candidate(expected_name, registry_name):
+    """Recognize a complete name with one explicit initialism; review only."""
+    expected = normalized_match_name(expected_name).split()
+    displayed = normalized_match_name(registry_name).split()
+    initials = {token.casefold() for token in re.findall(r"\b[A-Z]{2,6}\b", registry_name)}
+    ignored = {"the", "a", "an", "of", "for", "and", "to", "in", "on", "at", "by"}
+    for index, token in enumerate(displayed):
+        if token not in initials or token in ignored:
+            continue
+        prefix, suffix = displayed[:index], displayed[index + 1:]
+        if not distinctive_match_tokens(" ".join(prefix + suffix)):
+            continue
+        end = len(expected) - len(suffix)
+        if (expected[:index] != prefix or end <= index
+                or (suffix and expected[end:] != suffix)):
+            continue
+        expansion = [word for word in expected[index:end] if word not in ignored]
+        if 2 <= len(expansion) <= 6 and all(word.isalpha() for word in expansion):
+            if "".join(word[0] for word in expansion) == token:
+                return True
+    return False
+
+
 def ga_separate_foundation_history(org, required, selected, historical_names):
     """An expired unnumbered foundation must not veto its separate numbered charity."""
     name = selected.get("name", "")
@@ -7626,11 +7649,28 @@ def nc_charity_record_evidence(fields, *, search_card=False):
     unsupported_scope = kind == "Sponsor Organization" and bool(re.fullmatch(r"SL\d+", identifier))
     unsupported_denied = kind in {"Not Determined", "CSL Exempt Organization"} and raw == "Denied" and not identifier
     unsupported_inactive = kind == "In-Process" and raw == "Expired Inactive" and not identifier
-    if not name or (not valid_kind and not unissued and not non_charity_scope and not unsupported_scope and not unsupported_denied and not unsupported_inactive):
+    if (not name or not kind or not raw or len(kind) > 200 or len(raw) > 200
+            or (identifier and not re.fullmatch(r"(?:SL|EX)\d+", identifier))):
         raise ValueError("North Carolina result is not an identified charity license")
+    unsupported_observation = not (valid_kind or unissued or non_charity_scope
+                                  or unsupported_scope or unsupported_denied or unsupported_inactive)
     url = urlparse(fields["profile_url"])
     if url.scheme != "https" or url.netloc != "www.sosnc.gov" or not re.fullmatch(r"/online_services/search/charities_profile/\d+", url.path) or url.query or url.fragment:
         raise ValueError("North Carolina profile link is not an official charity record")
+    if unsupported_observation:
+        # A complete public card can be readable before its category/status is
+        # understood. Preserve it for ordinary identity screening. Unrelated
+        # rows may be rejected there; a plausible unknown record retains the
+        # existing scope hold and cannot establish registration or absence.
+        # Source dates remain observations, never inferred filing deadlines.
+        final_four_source_date(fields["Expiration Date"], "North Carolina source expiration")
+        final_four_source_date(fields.get("Extension End Date"), "North Carolina source extension")
+        return dict(name=name, identifier=identifier or "NCAPP-" + url.path.rsplit("/", 1)[1],
+                    ein="", aliases=aliases, raw_status=raw, status="Unable to Confirm",
+                    url=fields["profile_url"], license_category=kind,
+                    source_expiration=fields["Expiration Date"],
+                    source_extension_end=str(fields.get("Extension End Date") or ""),
+                    unsupported_registration_scope=True)
     if unsupported_denied or unsupported_inactive:
         # Preserve this complete source row for identity filtering only. A
         # possibly matching unknown category retains the existing scope hold.
@@ -7665,7 +7705,7 @@ def nc_charity_record_evidence(fields, *, search_card=False):
             raise ValueError("North Carolina expired numberless record has no expiration date")
         return dict(name=name, identifier="NCAPP-" + url.path.rsplit("/", 1)[1], ein="", aliases=aliases,
                     unissued_application=True, raw_status=raw,
-                    non_charity_scope=denied_application, license_category=kind,
+                    non_charity_scope=False, license_category=kind,
                     # The source categorizes this numberless record as an
                     # unissued application. An "Expired License" label and
                     # historical dates do not establish an issued license.
@@ -7769,6 +7809,16 @@ def nc_charity_profile_evidence(card, profile, filings=None):
     result.update(street=profile["Street"].strip(), region=profile["State"].strip().upper(),
                   postal_code=profile["Zip"].strip(), location=", ".join(v.strip() for v in (profile["City"], profile["State"]) if v.strip()),
                   source_last_application=final_four_source_date(profile["Last Application Date"], "North Carolina application"))
+    exemption_basis = " ".join(profile.get("CSL Exemption Type", "").split())
+    if (card["license_category"] == "CSL Exempt Organization"
+            and re.fullmatch(r"EX\d+", profile["Registration #"].strip())
+            and profile["Status"].strip() == "Current Active"
+            and result.get("expiration") is None
+            and exemption_basis == "131F-3(4) Educational Institution"):
+        result["status"] = "Exempt"
+        result["date_evidence_note"] = (
+            "The state profile explicitly lists the educational-institution exemption "
+            "under 131F-3(4), with an issued EX record and no expiration date.")
     if application:
         result["_nc_application_profile_confirmed"] = True
     result["aliases"] = list(dict.fromkeys(n for n in [card["name"], *card.get("aliases", [])] if n != result["name"]))
@@ -8392,21 +8442,28 @@ def foundation_suffix_review_candidate(original_name, registry_name):
         and score_candidate(original_name,"",{"name":registry_name})["decision"]=="possible")
 
 
-def nc_apostrophe_comparison_names(names, entered_name, ein):
-    """NC comparison only: an intra-word source backtick may be an apostrophe.
+def nc_identity_comparison_names(names, entered_name, ein):
+    """NC comparison only: retain complete reviewed punctuation equivalents.
 
     Admit only an existing exact full-name/reviewed-name match after that
-    one punctuation substitution. Preserve raw names, identity safeguards,
+    punctuation substitution. A source ampersand and the word 'and' must
+    preserve the entire ordered name; neither side becomes a new alias.
+    Preserve raw names, identity safeguards,
     source bindings, search planning, and every other state's behavior.
     """
     alternatives = []
+    reviewed = [alias for alias in known_names_for_ein(ein) if is_reviewed_alias(ein, alias)]
     for name in names:
         comparison = re.sub(r"(?<=[A-Za-z])`(?=[A-Za-z])", "'", name)
-        if comparison == name:
-            continue
-        decision = score_candidate(entered_name, ein, {"name": comparison})
-        if decision.get("reason") in {"MATCH_NAME_EXACT", "MATCH_REVIEWED_ALTERNATE_NAME"}:
-            alternatives.append(comparison)
+        if comparison != name:
+            decision = score_candidate(entered_name, ein, {"name": comparison})
+            if decision.get("reason") in {"MATCH_NAME_EXACT", "MATCH_REVIEWED_ALTERNATE_NAME"}:
+                alternatives.append(comparison)
+        for alias in reviewed:
+            if (("&" in comparison or "&" in alias)
+                    and identity_name_key(comparison.replace("&", " and "))
+                    == identity_name_key(alias.replace("&", " and "))):
+                alternatives.append(alias)
     return list(dict.fromkeys(alternatives))
 
 
@@ -8471,12 +8528,17 @@ def final_four_search_candidate_scores(name, ein, state, row):
     """Shortlist source identities without changing master acceptance rules."""
     names = [row["name"], *row.get("aliases", [])]
     if state == "NC" and trial_identity():
-        names += nc_apostrophe_comparison_names(names, name, ein)
+        names += nc_identity_comparison_names(names, name, ein)
     if state == "TN" and trial_identity():
         names += [part for value in list(names) for part in tn_reviewed_compound_names(value, name, ein)]
     if state == "NV" and trial_identity():
         names += [part for value in list(names) for part in nv_reviewed_compound_names(value, name, ein)]
     candidates = [score_candidate(name, ein, {"name": n, "ein": row.get("ein", "")}) for n in names if n]
+    if (state == "NC" and not row.get("ein") and candidates
+            and all(c["decision"] == "rejected" for c in candidates)
+            and any(embedded_acronym_review_candidate(target, observed)
+                    for target in [name, *known_names_for_ein(ein)] for observed in names)):
+        candidates.append({"score": 55, "decision": "possible", "reason": "NC_REGISTRY_ABBREVIATION_REVIEW"})
     if state == "NV" and candidates and all(c["decision"] == "rejected" for c in candidates):
         # ORION can join a legal name and another name with punctuation. Test
         # complete leading names at separator boundaries, including suffix
@@ -8539,7 +8601,10 @@ def prioritized_registry_candidates(name, ein, state, rows):
                      exact_ein,
                      normalized_match_name(row["name"]) == normalized_match_name(name),
                      state == "TN" and score["decision"] == "possible" and tn_national_headquarters_name(name, row),
-                     score["score"]) for score in scores), default=(0, False, False, False, 0))
+                     score["score"],
+                     state == "NC" and not row.get("unsupported_registration_scope")
+                     and bool(re.fullmatch(r"(?:SL|EX)\d+",row.get("identifier", ""))))
+                    for score in scores), default=(0, False, False, False, 0, False))
     return sorted(rows, key=priority, reverse=True)
 
 
@@ -8730,7 +8795,6 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
     missing_nv_business_id = False
     scope_reviews = []
     excluded_nc_entities = []
-    nc_deferred_applications = []
     nc_historical_cancellations = []
     nc_primary_name = normalized_match_name(org.organization_name) if state == "NC" else ""
     nv_scope_records = {}
@@ -8893,7 +8957,22 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
             # exact legal/EIN match before plausible affiliates; do not skip
             # any other qualifying row or change its acceptance threshold.
             rows = prioritized_registry_candidates(org.organization_name, org.ein, state, rows)
-        if state == "NC" and trial_identity() and len(distinctive_match_tokens(org.organization_name)) < 2:
+        nc_review_histories = set()
+        if (state == "NC" and trial_identity() and nc_selected_history
+                and any(row["identifier"].startswith("NCAPP-") and any(
+                    score["decision"] != "rejected" for score in final_four_search_candidate_scores(
+                        org.organization_name, org.ein, state, row)) for row in rows)):
+            issued = [row["identifier"] for row in rows
+                      if re.fullmatch(r"(?:SL|EX)\d+", row["identifier"])
+                      and not row.get("unsupported_registration_scope") and any(
+                          score["decision"] != "rejected" for score in final_four_search_candidate_scores(
+                              org.organization_name, org.ein, state, row))]
+            if 1 <= len(issued) <= 3:
+                nc_review_histories.update(issued)
+        if state == "NC" and trial_identity():
+            # Preserve usable issued evidence before an equally strong
+            # numberless profile can fail. Every qualifying record remains
+            # in scope; later failures still require conservative review.
             rows = prioritized_registry_candidates(org.organization_name, org.ein, state, rows)
         if state == "NC" and trial_identity() and any(
                 nc_short_historical_cancellation(row, nc_primary_name) for row in rows):
@@ -9005,24 +9084,20 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                                              "entity_type": row["entity_type"]})
                 seen.add(row["identifier"])
                 continue
+            if (state == "NC" and row["identifier"].startswith("NCAPP-")
+                    and not (trial_identity() and nc_application_detail_allowed(row))):
+                # A complete source-bound card without an issued number goes
+                # to identity controls when its profile format is unsupported.
+                # Supported profiles retain their original snapshot before
+                # confirmation; reading one never accepts the identity.
+                records.append(row)
+                seen.add(row["identifier"])
+                continue
             if state == "NC" and row.get("unsupported_registration_scope"):
-                if (trial_identity() and row["identifier"].startswith("NCAPP-")
-                        and row["raw_status"] in {"Denied", "Expired Inactive"}):
-                    # Read the remaining candidates before a historical
-                    # application can block a confirmed in-process application.
-                    nc_deferred_applications.append(row)
-                    seen.add(row["identifier"])
-                    continue
                 # Full identity rejection above may discard an unrelated public
                 # sponsor row. A possible/exact sponsor cannot prove registration
                 # or non-registration and must retain the conservative hold.
                 raise ValueError("North Carolina matching unsupported category needs scope confirmation")
-            if (state == "NC" and row.get("unissued_application")
-                    and (not trial_identity() or not nc_application_detail_allowed(row))):
-                # Unsupported application states retain their existing coverage rules.
-                records.append(row)
-                seen.add(row["identifier"])
-                continue
             if state == "AL" and row.get("registration_identifier_missing"):
                 unreviewed_scope = True
                 scope_reviews.append({"name": row["name"], "identifier": "No public registration number",
@@ -9151,6 +9226,12 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                         seen.add(row["identifier"])
                         continue
             records.append(record); seen.add(row["identifier"])
+            if state == "NC" and record["identifier"] in nc_review_histories:
+                # Capture this small choice set's bound dates before a later
+                # numberless profile can fail. Reuse the existing protocol,
+                # core-field checks and budget; this never accepts identity.
+                from deployment.nc_selected_history import _enrich_record
+                _enrich_record(sys.modules[__name__], SimpleNamespace(source_note=""), record, collect)
             if (tn_parent is row and record.get("expiration")
                     and record.get("status") in {"Current", "Upcoming Filing", "Exempt"}
                     and (record.get("ein") == canonical_ein_digits(org.ein)
@@ -9235,17 +9316,6 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
             for row, expected in nc_historical_cancellations]
         ids = ", ".join(row["identifier"] for row, _ in nc_historical_cancellations[:8])
         result.source_note += f" The registry also lists a separate older, canceled shorter-name license ({ids}). It does not supersede this verified current license."
-    if nc_deferred_applications:
-        selected = getattr(result, "_cc_license_record", {})
-        from deployment.nc_pending_precedence import confirmed_pending
-        if (not result.success or not confirmed_pending(selected)
-                or any(normalized_match_name(row["name"]) != normalized_match_name(selected["name"])
-                       for row in nc_deferred_applications)):
-            raise ValueError("North Carolina matching unsupported category needs scope confirmation")
-        result.source_attempts = list(getattr(result, "source_attempts", [])) + [
-            {"superseded_application": {k: row[k] for k in ("name", "identifier", "raw_status", "url")}}
-            for row in nc_deferred_applications]
-        result.source_note += " A confirmed matching In-Process application takes precedence over the other application status; CharityClarity reports Pending."
     if excluded_nc_entities:
         result.source_attempts = list(getattr(result, "source_attempts", [])) + [
             {"excluded_non_charity_record": item} for item in excluded_nc_entities[:20]]
@@ -9979,7 +10049,7 @@ def final_four_clean_evidence(payload, query):
                 raise ValueError('Unexpected name reservation history')
             nv_name_reservation_evidence(payload.get('fields'), query['identifier'], payload.get('source_url'))
             return json.loads(json.dumps(payload))
-        allowed = ({"Name", "Registration #", "Status", "Expiration Date", "Extension End Date", "Last Application Date", "Street", "City", "State", "Zip", "profile_url"} if state == "NC" else
+        allowed = ({"Name", "Registration #", "Status", "Expiration Date", "Extension End Date", "Last Application Date", "CSL Exemption Type", "Street", "City", "State", "Zip", "profile_url"} if state == "NC" else
                    {"Entity Name", "NV Business ID", "Entity Status", "Entity Type", "FEIN", "Solicits Charitable Contribution?", "IRS Registered Name", "Campaign Name", "Formation Date in Nevada", "Annual Renewal Due Date/Expiration Date"} if state == "NV" else
                    {"Name", "CO Number", "Status", "Registration Date", "Expiration Date", "Address", "financial_periods", "financial_count", "financial_history_absent", "Purpose"})
         fields = payload.get("fields")
@@ -10108,6 +10178,12 @@ def nc_completed_candidates_for_review(record):
                 elif query.get("operation") == "detail":
                     card = cards.get(query.get("identifier"))
                     if not card or query.get("url") != card.get("url"):
+                        continue
+                    previous = retained.get(query["identifier"])
+                    if previous and query.get("history") == "selected":
+                        from deployment.nc_selected_history import _enrich_record
+                        _enrich_record(sys.modules[__name__], SimpleNamespace(source_note=""),
+                                       previous, lambda requested: evidence)
                         continue
                     row = nc_charity_profile_evidence(card, evidence.get("fields"))
                     row["_identity_outcome"] = "possible"
@@ -12146,7 +12222,7 @@ def licensed_charity_identity(org, row, state, deadline):
             return "rejected"
     names = [row["name"], *row.get("aliases", [])]
     if state == "NC" and trial_identity():
-        names += nc_apostrophe_comparison_names(names, org.organization_name, org.ein)
+        names += nc_identity_comparison_names(names, org.organization_name, org.ein)
     if state == "TN" and trial_identity():
         names += [part for value in list(names) for part in tn_reviewed_compound_names(value, org.organization_name, org.ein)]
     if state == "NV" and trial_identity():
@@ -12192,6 +12268,12 @@ def licensed_charity_identity(org, row, state, deadline):
         row["match"] = {"decision": "accepted", "score": 100, "reason": "USER_CONFIRMED_IDENTITY"}
         row["address_evidence"] = {"decision": "user_confirmed", "basis": "Identity accepted by the user for this snapshot."}
         return "accepted"
+    if (state == "NC" and row.get("identifier", "").startswith("NCAPP-")
+            and decision["decision"] in {"accepted", "possible"}):
+        row["match"] = {**decision, "decision": "possible", "reason": "NC_NUMBERLESS_IDENTITY_REVIEW"}
+        row["address_evidence"] = {"decision": "unavailable", "basis":
+            "The registry record has no issued license number. Confirm or reject its identity."}
+        return "possible"
     if state == "RI" and not row.get("ein") and row.get("_ri_foundation_office"):
         row["address_evidence"] = row["_ri_foundation_office"]
         row["match"] = {"decision": "accepted", "score": 95, "reason": "RI_FOUNDATION_VERIFIED_OFFICE"}
@@ -12333,6 +12415,13 @@ def licensed_charity_identity(org, row, state, deadline):
             and foundation_suffix_review_candidate(org.organization_name,row["name"])):
         row["match"]={"decision":"possible","score":55,"reason":"REVIEW_FOUNDATION_SUFFIX"}
         row["address_evidence"]={"decision":"unavailable","basis":"The registry adds Foundation to the complete entered name; confirm or reject this identity."}
+        return "possible"
+    if (state == "NC" and decision["decision"] == "rejected" and not row.get("ein")
+            and any(embedded_acronym_review_candidate(target, observed)
+                    for target in [org.organization_name, *known_names_for_ein(org.ein)] for observed in names)):
+        row["match"] = {"decision": "possible", "score": 55, "reason": "NC_REGISTRY_ABBREVIATION_REVIEW"}
+        row["address_evidence"] = {"decision": "unavailable", "basis":
+            "The state record abbreviates part of the entered name. Confirm or reject its identity."}
         return "possible"
     if decision["decision"] == "rejected":
         return "rejected"
@@ -43298,6 +43387,11 @@ def identity_review_unpack(token, email, device):
 
 
 def identity_review_view(record):
+    # Presentation order only: preserve the complete signed set and all source
+    # selection/status rules while putting the strongest existing match first.
+    presented = sorted(record["records"], key=lambda row: (
+        record["decisions"].get(row["id"], {}).get("decision") == "accept",
+        row.get("suggested") is True, row.get("identity_score", 0)), reverse=True)
     return {"token": identity_review_pack(record), "expires_at": record["expires"],
             "search_complete": record["search_complete"], "scope": "this_snapshot",
             "exclusive": record.get("exclusive") is True,
@@ -43310,7 +43404,7 @@ def identity_review_view(record):
                 "decision": record["decisions"].get(row["id"], {}).get("decision", ""),
                 **({"implicit_decision": True} if record["base"]["state"] in {"OK","NC"}
                    and record.get("exclusive") and record["decisions"].get(row["id"], {}).get("implicit") is True else {})}
-                for row in record["records"] if row["reviewable"]]}
+                for row in presented if row["reviewable"]]}
 
 
 def attach_identity_review(data, context):
@@ -43356,12 +43450,17 @@ def attach_identity_review(data, context):
             clean['group_identity'] = row['group_identity']
             clean['interpreted_status'] = row.get('status','Unable to Confirm')
         clean["suggested"] = row.get("suggested") is True
+        score = row.get("match", {}).get("score", 0)
+        clean["identity_score"] = score if type(score) in {int, float} and 0 <= score <= 100 else 0
+        if data["state"] == "NC":
+            clean.update({key: row.get(key, "") for key in
+                          ("renewal", "renewal_type", "renewal_label", "renewal_url", "base_expiration", "extension_end")})
         if data["state"] in {"AL", "NC", "NV", "TN", "AR", "ND", "KS", "SC", "NY", "ME", "CA", "CT", "OK", "NJ", "NH", "KY", "OR", "MI"}:
             # Keep the master interpretation of complete state evidence in the
             # signed snapshot. Identity acceptance cannot substitute a generic
             # Active label for a filing-history or charity-scope decision.
             clean["interpreted_status"] = row.get("status", "Unable to Confirm")
-        for key in ("expiration", "initial"):
+        for key in (("expiration", "initial", "renewal", "base_expiration", "extension_end") if data["state"] == "NC" else ("expiration", "initial")):
             if isinstance(clean[key], date): clean[key] = clean[key].isoformat()
             elif clean[key] is None: clean[key] = ""
         clean["id"] = hashlib.sha256(json.dumps([clean[k] for k in ("name", "identifier", "url")]).encode()).hexdigest()[:24]
@@ -43640,6 +43739,19 @@ def resolve_identity_review(payload, email, device):
                         + (f"Its recorded expiration is {chosen['expiration'].isoformat()}. " if chosen["expiration"] else "")
                         + (f"Its next Wisconsin annual renewal is due {due.isoformat()}. " if due and due != chosen["expiration"] else "")
                         + f"CharityClarity computes {chosen['status']} from that record. Identity was confirmed by the user; the registry status was not overridden.")
+            if base["state"] == "NC":
+                extension = parse_due_date(chosen.get("extension_end", ""))
+                original = parse_due_date(chosen.get("base_expiration", ""))
+                if extension and due:
+                    detail = f"The state's extension end date is {extension.isoformat()}; that is the controlling deadline. "
+                    if original: detail += f"The original expiration date was {original.isoformat()}. "
+                    data["comments"] = data["comments"].replace(f"Its recorded expiration is {due.isoformat()}. ", detail, 1)
+                # Reuse the ordinary source-date formatter after identity is
+                # confirmed. Only the signed, selected history supplies dates.
+                confirmed = SimpleNamespace(**{**data, "_cc_license_record": chosen})
+                dates = final_four_date_metadata(confirmed, chosen["status"])
+                data.update(dates)
+                data.update(final_four_filing_metadata(confirmed, dates, chosen["status"]))
     freshness = record.get("freshness", "")
     if freshness and freshness not in data["comments"]: data["comments"] += " " + freshness
     data.update(source_note=data["comments"], app_version=APP_VERSION,

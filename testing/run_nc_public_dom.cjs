@@ -1,7 +1,7 @@
 /* Public NC labels observed 2026-09-29; fake DOM only, no live browser. */
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const source=fs.readFileSync(path.join(process.env.CC_TEST_TRIAL_DIR||path.join(__dirname,'../browser-connector'),'registry-content.js'),'utf8')
+const source=fs.readFileSync(path.join(process.env.CC_TEST_TRIAL_DIR||path.join(__dirname,'../deployment/staging_connector'),'registry-content.js'),'utf8')
  .replace('  async function handle(m) {','  globalThis.testNC={ncLabeled,ncForm,ncRetry,ncRows,ncProfile,ncFilings,registryDocumentReady,handle};\n  async function handle(m) {');
 const origin='https://www.sosnc.gov',profile=origin+'/online_services/search/charities_profile/5700751';
 const active={'CSL Legal Name':"America's Charities",'CSL Type':'Charitable Organization',Status:'Current Active – Filing Extension Granted',License:'SL000448','Expiration Date':'5/15/2026','Extension End Date':'11/15/2026'};
@@ -22,7 +22,7 @@ function harness({cards=[active],total=cards.length,query="America's Charities",
  for(const [i,row] of cards.entries()){
   let expanded=false;
   const panel={getClientRects:()=>expanded?[{}]:[],querySelectorAll:s=>s==='.para-small > .boldSpan'?[...labels(row),...extraLabels.flatMap(labels)]:s==='a[href]'?[{getAttribute:()=>new URL(profile).pathname.replace(/\d+$/,profileIds?.[i]||'5700751')}]:[]};
-  panels.set('a'+i,panel);buttons.push({querySelector:s=>s==='.searchHeader'?txt(!row.License&&(row['CSL Type']==='In-Process'||row['CSL Type']==='Charitable Organization'&&row.Status==='In-Process')?(displayName||row['CSL Legal Name']):`${displayName||row['CSL Legal Name']} • (${row.License})`):null,getAttribute:k=>k==='aria-controls'?'a'+i:expanded?'true':'false',click:()=>{clicks++;expanded=true;}});
+  panels.set('a'+i,panel);buttons.push({querySelector:s=>s==='.searchHeader'?txt(!row.License?(displayName||row['CSL Legal Name']):`${displayName||row['CSL Legal Name']} • (${row.License})`):null,getAttribute:k=>k==='aria-controls'?'a'+i:expanded?'true':'false',click:()=>{clicks++;expanded=true;}});
  }
  const addressValues=['14200 Park Meadow Dr Ste 330s','Chantilly','VA','20151-4210'];
  const address={innerText:'Address',parentElement:{querySelectorAll:s=>(s===':scope > .para-small > span'?addressValues:s==='.para-small > span'?['Address',...addressValues]:[]).map(txt)}};
@@ -141,8 +141,10 @@ test('NC preserves an explicitly In-Process application without inventing an iss
  const r=(await h.api.ncRows({state:'NC',operation:'search',name:'Junior'})).evidence;
  assert.equal(r.total,1);assert.equal(r.rows[0].License,'');assert.equal(r.rows[0]['Expiration Date'],'');
  assert.equal(r.rows[0].profile_url,profile);assert.equal(r.rows[0].Status,'In-Process');
- for(const bad of [{...row,Status:'Active'},{...row,'CSL Type':'Unknown'}])
-  await assert.rejects(harness({cards:[bad],query:'Junior'}).api.ncRows({state:'NC',operation:'search',name:'Junior'}),/CARD_CHANGED/);
+ for(const observed of [{...row,Status:'Active'},{...row,'CSL Type':'Unknown'}]) {
+  const read=(await harness({cards:[observed],query:'Junior'}).api.ncRows({state:'NC',operation:'search',name:'Junior'})).evidence.rows[0];
+  assert.equal(read.Status,observed.Status);assert.equal(read['CSL Type'],observed['CSL Type']);assert.equal(read.License,'');
+ } // Scope/status interpretation belongs to the master, not source-shape collection.
 });
 
 test('NC reads a numberless In-Process card with explicit Expired License evidence',async()=>{
@@ -155,8 +157,11 @@ test('NC reads a numberless In-Process card with explicit Expired License eviden
  assert.equal(row['Expiration Date'],'5/15/2025');assert.equal(row['Extension End Date'],'11/15/2025');
  assert.equal(row.profile_url,profile);
  const missingStatus={...card};delete missingStatus.Status;
- for(const changed of [{...card,Status:'Active'},{...card,'CSL Type':'Charitable Organization'},missingStatus])
-  await assert.rejects(harness({cards:[changed],query:'Sample Community Foundation'}).api.ncRows({state:'NC',operation:'search',name:'Sample Community Foundation'}),/CARD_CHANGED/);
+ for(const observed of [{...card,Status:'Active'},{...card,'CSL Type':'Charitable Organization'}]) {
+  const read=(await harness({cards:[observed],query:'Sample Community Foundation'}).api.ncRows({state:'NC',operation:'search',name:'Sample Community Foundation'})).evidence.rows[0];
+  assert.equal(read.Status,observed.Status);assert.equal(read.License,'');
+ }
+ await assert.rejects(harness({cards:[missingStatus],query:'Sample Community Foundation'}).api.ncRows({state:'NC',operation:'search',name:'Sample Community Foundation'}),/CARD_CHANGED/);
 });
 
 test('NC repeated legal names and DBAs are retained as aliases on one identified card',async()=>{

@@ -26,9 +26,15 @@ class DeniedExemptGuard(unittest.TestCase):
     def test_existing_identity_date_and_category_rejections_remain(self):
         for change in [{'Expiration Date':'1/1/2027'},{'Extension End Date':'1/1/2027'},
                        {'profile_url':'https://wrong.example/123'}, {'CSL Legal Name':''},
-                       {'CSL Type':'Unrecognized Exemption'}, {'Status':'Current Active'}]:
+                       {'CSL Type':''}, {'Status':''}, {'License':'BAD123'}]:
             with self.subTest(change=change),self.assertRaises(ValueError):
                 c.nc_charity_record_evidence({**ACTUAL,**change})
+        # Complete but uninterpreted source rows are held, not classified or
+        # dropped. Source readability no longer depends on a category list.
+        for change in [{'CSL Type':'Unrecognized Exemption'}, {'Status':'Current Active'}]:
+            observed=c.nc_charity_record_evidence({**ACTUAL,**change})
+            self.assertTrue(observed['unsupported_registration_scope'])
+            self.assertEqual(observed['status'],'Unable to Confirm')
 
     def test_thirty_retained_identities_keep_signed_positive_workflows(self):
         original=Path.read_text
@@ -40,9 +46,9 @@ class DeniedExemptGuard(unittest.TestCase):
         serialized=json.dumps(outputs)
         def read(path,*args,**kwargs):
             return serialized if path==ROOT/'testing/fixtures/oct19-nc-collector-outputs.json' else original(path,*args,**kwargs)
-        test=integration.Integration('test_actual_packaged_collector_outputs_complete_thirty_signed_positive_workflows')
+        test=integration.Integration('test_modeled_collector_outputs_complete_thirty_signed_positive_workflows')
         with patch.object(Path,'read_text',read):
-            try:test.test_actual_packaged_collector_outputs_complete_thirty_signed_positive_workflows()
+            try:test.test_modeled_collector_outputs_complete_thirty_signed_positive_workflows()
             finally:test.doCleanups()
 
 if __name__=='__main__':unittest.main()

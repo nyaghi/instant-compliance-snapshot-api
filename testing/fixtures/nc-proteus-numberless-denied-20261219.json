@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "button_html": "<button type=\"button\" autofocus=\"autofocus\" class=\"usa-accordion__button\" aria-expanded=\"false\" aria-controls=\"a1\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Proteus Action League\n\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Denied\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Proteus Action League"
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Denied"
+        }
+      ],
+      "header": "Proteus Action League",
+      "panel_html": "<div id=\"a1\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\" hidden=\"\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Proteus Action League</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Denied</div>\n\n                        \n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/25012003\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Proteus Action League</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=25012003\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Proteus Action League</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=15912492&amp;PItemId=25012003\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Proteus Action League</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/25012003\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Proteus Action League</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information on Proteus Action League",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/25012003"
+        }
+      ]
+    },
+    {
+      "button_html": "<button type=\"button\" class=\"usa-accordion__button\" aria-expanded=\"true\" aria-controls=\"a2\">\n                    <div style=\"float:left;\">\n                        <div class=\"searchHeader\">\n                            Proteus Fund, Inc.\n\n                                <span>&nbsp;•&nbsp;(SL013087)</span>\n                        </div>\n\n                        <div class=\"searchSubHeader\">\n\n                            Expired&nbsp;License\n                            &nbsp;•&nbsp;\n                            Charitable&nbsp;Organization\n                        </div>\n                    </div>\n                </button>",
+      "fields": [
+        {
+          "label": "CSL Legal Name:",
+          "value": "Proteus Fund, Inc."
+        },
+        {
+          "label": "CSL Type:",
+          "value": "Charitable Organization"
+        },
+        {
+          "label": "Status:",
+          "value": "Expired License"
+        },
+        {
+          "label": "Expiration Date:",
+          "value": "5/15/2026"
+        },
+        {
+          "label": "Extension End Date:",
+          "value": "11/15/2026"
+        },
+        {
+          "label": "License:",
+          "value": "SL013087"
+        }
+      ],
+      "header": "Proteus Fund, Inc.  • (SL013087)",
+      "panel_html": "<div id=\"a2\" class=\"usa-accordion__content usa-prose resultsBox searchAccordion__content\">\n                <div>\n\n                            \n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Legal Name:</span>&nbsp;&nbsp;Proteus Fund, Inc.</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">CSL Type:</span>&nbsp;&nbsp; Charitable Organization</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Status:</span>&nbsp;&nbsp;Expired License</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">Expiration Date:</span>&nbsp;&nbsp;5/15/2026</div>\n                        \n                            <div class=\"para-small\"><span class=\"boldSpan\">Extension End Date:</span>&nbsp;&nbsp;11/15/2026</div>\n\n                            <div class=\"para-small\"><span class=\"boldSpan\">License:</span>&nbsp;&nbsp;SL013087</div>\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_filings/15813540\">Document filings<span id=\"DissolvedDescription\" class=\"sr-only\"> for Proteus Fund, Inc.</span></a>\n                        </div>\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/charities/upload_an_extension_request?id=15813540\">Upload an extension request<span id=\"DissolvedDescription\" class=\"sr-only\"> for Proteus Fund, Inc.</span></a>\n                        </div>\n\n                                <div class=\"para-small\">\n                                <a class=\"searchResultsLink\" href=\"/online_services/charities/flow_new_renewal_charity_sponsor?EntityId=7509644&amp;PItemId=15813540\">File a renewal<span id=\"DissolvedDescription\" class=\"sr-only\"> for Proteus Fund, Inc.</span></a>\n                                </div>\n\n\n                        <div class=\"para-small\">\n                            <a class=\"searchResultsLink\" href=\"/online_services/search/charities_profile/15813540\">More information<span id=\"DissolvedDescription\" class=\"sr-only\"> on Proteus Fund, Inc.</span></a>\n                        </div>\n                </div>\n            </div>",
+      "profile_links": [
+        {
+          "label": "More information\non Proteus Fund, Inc.",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/15813540"
+        }
+      ]
+    }
+  ],
+  "main_text": "Home  Charities  Search  Search Results\nSearch Results\nRecords Found:  2\nWords:  Starting With   Organization Name  Proteus   Search Time  12/19/2026 09:09 PM\nKey:  Organization Name (License Number)\nStatus • Organization Type\nSearch Again\nProteus Action League\nDenied  •  Charitable Organization\nProteus Fund, Inc.  • (SL013087)\nExpired License  •  Charitable Organization\nCSL Legal Name:  Proteus Fund, Inc.\nCSL Type:   Charitable Organization\nStatus:  Expired License\nExpiration Date:  5/15/2026\nExtension End Date:  11/15/2026\nLicense:  SL013087\nDocument filings\nfor Proteus Fund, Inc.\nUpload an extension request\nfor Proteus Fund, Inc.\nFile a renewal\nfor Proteus Fund, Inc.\nMore information\non Proteus Fund, Inc.",
+  "observed_at": "2026-12-20T02:10:19.196Z",
+  "source_url": "https://www.sosnc.gov/online_services/search/Charities_Results"
+}

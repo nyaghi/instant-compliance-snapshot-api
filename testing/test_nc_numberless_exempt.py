@@ -64,12 +64,16 @@ class MasterPendingExemption(unittest.TestCase):
             self.assertEqual(result['status'], 'Pending')
             self.assertTrue(result['unissued_application'])
             for change in [{'Expiration Date': '1/1/2027'}, {'Extension End Date': '1/1/2027'},
-                           {'Status': 'Current Active'}, {'CSL Type': 'Unknown'},
+                           {'Status': ''}, {'CSL Type': ''}, {'License':'INVALID123'},
                            {'profile_url': 'https://wrong.example/123'}]:
                 with self.subTest(ein=org['ein'], change=change), self.assertRaises(ValueError):
                     server.nc_charity_record_evidence(row | change)
+            for change in [{'Status':'Current Active'}, {'CSL Type':'Unknown'}]:
+                observed=server.nc_charity_record_evidence(row | change)
+                self.assertTrue(observed['unsupported_registration_scope'])
+                self.assertEqual(observed['status'],'Unable to Confirm')
 
-    def test_observed_pending_exemption_does_not_change_thirty_signed_positive_workflows(self):
+    def test_observed_pending_exemption_does_not_change_thirty_modeled_signed_positive_workflows(self):
         from testing import test_oct19_integration as integration
         original = Path.read_text
         output_path = ROOT / 'testing/fixtures/oct19-nc-collector-outputs.json'
@@ -80,10 +84,10 @@ class MasterPendingExemption(unittest.TestCase):
             evidence['total'] = len(evidence['rows'])
         def read(path, *args, **kwargs):
             return json.dumps(outputs) if path == output_path else original(path, *args, **kwargs)
-        case = integration.Integration('test_actual_packaged_collector_outputs_complete_thirty_signed_positive_workflows')
+        case = integration.Integration('test_modeled_collector_outputs_complete_thirty_signed_positive_workflows')
         with patch.object(Path, 'read_text', read):
             try:
-                case.test_actual_packaged_collector_outputs_complete_thirty_signed_positive_workflows()
+                case.test_modeled_collector_outputs_complete_thirty_signed_positive_workflows()
             finally:
                 case.doCleanups()
 
@@ -140,7 +144,9 @@ class NativeObservedCards(unittest.TestCase):
                     if os.getenv('CC_NC_NUMBERLESS_PROOF'):
                         Path(os.environ['CC_NC_NUMBERLESS_PROOF']).write_text(json.dumps(dict(
                             passed=True, distinct_organization_inputs=500, actual_source_card_sets=1,
-                            actual_source_cards=27, live_searches=0, original_baseline_failed=True,
+                            actual_source_cards=27, independently_captured_source_queries=1,
+                            qualifies_for_500_organization_gate=False, synthetic_query_inputs=500,
+                            live_searches=0, original_baseline_failed=True,
                             controlled_query_inputs=True, source_names_and_statuses_unchanged=True,
                             rows=proof), indent=2), encoding='utf-8')
                 context.close()

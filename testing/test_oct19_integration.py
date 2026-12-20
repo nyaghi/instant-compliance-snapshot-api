@@ -1,4 +1,4 @@
-"""Join actual packaged collector outputs to signed master; compare exact FZ."""
+"""Join modeled collector outputs to signed master; compare exact FZ. No independent source coverage."""
 import copy,importlib.util,json,sys,time,unittest,tempfile,base64
 from pathlib import Path
 from unittest.mock import patch
@@ -11,7 +11,7 @@ COHORT=json.loads((ROOT/'testing/fixtures/oct19-cohort.json').read_text())[:30]
 RECEIPT={}
 
 class Integration(unittest.TestCase):
-    def test_actual_packaged_collector_outputs_complete_thirty_signed_positive_workflows(self):
+    def test_modeled_collector_outputs_complete_thirty_signed_positive_workflows(self):
         from deployment import state_snapshots as snapshots
         from testing.test_state_snapshots import image
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup)
@@ -54,7 +54,7 @@ class Integration(unittest.TestCase):
                     passed.append(out['ein'])
                 finally:t.doCleanups()
         self.assertEqual(len(passed),60)
-        RECEIPT['NC-collector-signed']={'distinct_organizations':len(set(passed)),'orders':len(passed)}
+        RECEIPT['NC-collector-signed']={'distinct_organization_inputs':len(set(passed)),'modeled_orders':len(passed),'independently_evidenced_organizations':0,'qualifies_for_500_organization_gate':False}
 
     def test_thirty_org_all_other_state_external_adapters_identical_to_exact_fz(self):
         spec=importlib.util.spec_from_file_location('oct19_unchanged_fz',P.parent/'fz-audit-triage-20261019/rollback-fz/registry_snapshot_server.py')

@@ -1,0 +1,276 @@
+{
+  "organization_name": "Endicott College",
+  "ein": "042103567",
+  "reviewed_alternate_names": [],
+  "identity_input_boundary": "Entered identity plus separately reviewed source-backed alternate names, where supplied; external alternate-name discovery is not replayed.",
+  "mode": "offline replay of original NC DOM and original screenshots",
+  "live_product_validation": false,
+  "source_input_mutations": [],
+  "source_files": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\nc-source-cases-20261220\\079-endicott-college\\fresh\\filings-2026-12-20T16-00-55-115Z.json",
+      "sha256": "18f63aaaa22bc23b32e7ac5d9d1fb39e91d3dcb7840d0ebf3ea71f0ba0a42e70"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\nc-source-cases-20261220\\079-endicott-college\\fresh\\profile-2026-12-20T16-00-53-404Z.json",
+      "sha256": "e78bb5973d40962ac89e1e2c1a35f1dcb5ce5c349a659daf8b252ce371f87307"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\nc-source-cases-20261220\\079-endicott-college\\fresh\\search-2026-12-20T16-00-50-104Z.json",
+      "sha256": "ee12019708a03d51e80b45c679a5e12f8cdb6324976c6940c4eeab9afc48abd8"
+    }
+  ],
+  "queries": [
+    {
+      "state": "NC",
+      "operation": "search",
+      "name": "Endicott College"
+    },
+    {
+      "state": "NC",
+      "operation": "detail",
+      "identifier": "EX004906",
+      "url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435",
+      "history": "profile"
+    },
+    {
+      "state": "NC",
+      "operation": "detail",
+      "identifier": "EX004906",
+      "url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435",
+      "history": "selected"
+    }
+  ],
+  "passed": false,
+  "selected_captures": {
+    "search:STARTS_WITH:endicott college:page1": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\nc-source-cases-20261220\\079-endicott-college\\fresh\\search-2026-12-20T16-00-50-104Z.json",
+    "https://www.sosnc.gov/online_services/search/charities_profile/10733435": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\nc-source-cases-20261220\\079-endicott-college\\fresh\\profile-2026-12-20T16-00-53-404Z.json"
+  },
+  "replay_timing_note": "Clock fixed at the latest original observation; original capture timestamps are preserved. Collection intervals and frozen lookup_seconds are not product speed measurements.",
+  "candidate_runtime_sha256": {
+    "registry_snapshot_server.py": "736db91413694fb012a04f6f6f3d00aee1a452b124efb6469312e5cedfed457b",
+    "deployment/staging_connector/registry-content.js": "3f2420f9003415f2c85d311a6e9d67bd3b2c10a3f4cafb0102a5cb5b9ed7c505",
+    "web-staging/identity-review.js": "8a49156506b86dfaad93ffc8901f3e229f814e3c8bf9ad886d3bc5700de5f43e",
+    "deployment/nc_selected_history.py": "3ecc8eb3aa9f9c04089adc25486ca333ced5a60a6933ce058f0ea6ef86c15d6e",
+    "deployment/staging_connector/registry-worker.js": "5c57c626702bc3f27b90b9f9fd66a666aa3c1fd7e3deed716dea0f5fe72da063",
+    "deployment/staging_connector/protocol.js": "bd34af9cc2c610249854062813b5d097072307f3ca624ab725182014046df2e2"
+  },
+  "replay_contract_version": 3,
+  "identity_source_replays": [],
+  "source_failures": [],
+  "worker_replay": {
+    "boundary": "Original source responses and pixels; navigation/form submission/Chrome ownership are local doubles.",
+    "revision": "candidate",
+    "steps": [
+      {
+        "query": {
+          "state": "NC",
+          "operation": "search",
+          "name": "Endicott College"
+        },
+        "trace": [
+          {
+            "operation": "navigate",
+            "url": "https://www.sosnc.gov/online_services/search/by_title/search_charities"
+          },
+          {
+            "operation": "message",
+            "action": "registry-nc-form"
+          },
+          {
+            "operation": "ready",
+            "query": {
+              "state": "NC",
+              "operation": "search",
+              "name": "Endicott College"
+            }
+          },
+          {
+            "operation": "message",
+            "action": "registry-nc-rows"
+          }
+        ],
+        "error": null,
+        "worker_source_sha256": "5c57c626702bc3f27b90b9f9fd66a666aa3c1fd7e3deed716dea0f5fe72da063"
+      },
+      {
+        "query": {
+          "state": "NC",
+          "operation": "detail",
+          "identifier": "EX004906",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435",
+          "history": "profile"
+        },
+        "trace": [
+          {
+            "operation": "navigate",
+            "url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435"
+          },
+          {
+            "operation": "message",
+            "action": "registry-nc-profile"
+          },
+          {
+            "operation": "capture",
+            "query": {
+              "state": "NC",
+              "operation": "detail",
+              "identifier": "EX004906",
+              "url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435",
+              "history": "profile"
+            }
+          }
+        ],
+        "error": null,
+        "worker_source_sha256": "5c57c626702bc3f27b90b9f9fd66a666aa3c1fd7e3deed716dea0f5fe72da063"
+      },
+      {
+        "query": {
+          "state": "NC",
+          "operation": "detail",
+          "identifier": "EX004906",
+          "url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435",
+          "history": "selected"
+        },
+        "trace": [
+          {
+            "operation": "navigate",
+            "url": "https://www.sosnc.gov/online_services/search/charities_filings/10733435"
+          },
+          {
+            "operation": "message",
+            "action": "registry-nc-filings"
+          }
+        ],
+        "error": null,
+        "worker_source_sha256": "5c57c626702bc3f27b90b9f9fd66a666aa3c1fd7e3deed716dea0f5fe72da063"
+      }
+    ]
+  },
+  "original_pagination_replays": [
+    {
+      "query": {
+        "state": "NC",
+        "operation": "search",
+        "name": "Endicott College"
+      },
+      "pages_visited": [
+        1
+      ],
+      "source_pages_available": [
+        1
+      ]
+    }
+  ],
+  "source_response_counts": [
+    {
+      "query": {
+        "state": "NC",
+        "operation": "search",
+        "name": "Endicott College"
+      },
+      "complete": true,
+      "returned_rows": 1
+    }
+  ],
+  "phase": "complete",
+  "missing_captures": [],
+  "unexpected_network_requests": [],
+  "omitted_embedded_script_assets": [
+    "https://www.sosnc.gov/assets/sos/Online_Services_search/Search_Results_Paging.js?Version=20261123.4",
+    "https://www.sosnc.gov/assets/sos/Online_Services_search/Search_Results_Charities.js?Version=20261123.4"
+  ],
+  "external_requests_sent": 0,
+  "additional_original_source_replays": [],
+  "first_result": {
+    "organization_name": "Endicott College",
+    "ein": "04-2103567",
+    "state": "NC",
+    "status": "Current",
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435",
+    "raw_status_text": "Current Active",
+    "source_note": "NC lists Endicott College (EX004906) as Current Active. CharityClarity reports Current. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence.",
+    "matched_registry_name": "Endicott College",
+    "matched_registry_identifier": "EX004906",
+    "success": true,
+    "error": "",
+    "comments": "NC lists Endicott College (EX004906) as Current Active. CharityClarity reports Current. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence. Registry match: Endicott College (ID: EX004906).",
+    "evidence_url": "/state-snapshots/790c51def10c0830580a81d76df93cbd03185ee1acd47c57c2c6a5b608017d02.pdf",
+    "lookup_seconds": 0.0,
+    "checked_at_epoch": 1797782455,
+    "app_version": "2026.09.29.1-staging",
+    "reviewed_alternate_names": [],
+    "reason_code": "MATCH_NAME_EXACT",
+    "runner_reason_code": "RUNNER_OK",
+    "identity_anchor": "MATCH_NAME_EXACT",
+    "status_reason": "LICENSED_CHARITY_SOURCE",
+    "address_evidence": {
+      "decision": "unavailable"
+    },
+    "debug_trace": "{\"accepted_candidate\": {\"decision\": \"accepted\", \"identifier\": \"EX004906\", \"name\": \"Endicott College\", \"raw_status\": \"Current Active\", \"reason\": \"MATCH_NAME_EXACT\", \"score\": 80}, \"candidates_returned\": [{\"decision\": \"accepted\", \"identifier\": \"EX004906\", \"name\": \"Endicott College\", \"raw_status\": \"Current Active\", \"reason\": \"MATCH_NAME_EXACT\", \"score\": 80}], \"computed_due_date\": \"\", \"ein\": \"04-2103567\", \"fiscal_year_end\": \"\", \"identity_anchor\": \"MATCH_NAME_EXACT\", \"identity_confidence\": \"\", \"interpreted_status\": \"Current\", \"last_year_on_record\": \"\", \"next_required_period\": \"\", \"organization_name\": \"Endicott College\", \"queries_attempted\": [], \"raw_registry_status\": \"Current Active\", \"rejected_candidates\": [], \"rejection_reason\": \"\", \"source_attempts\": [], \"source_confidence\": \"\", \"source_truth_conflict\": false, \"state\": \"NC\", \"status_reason\": \"LICENSED_CHARITY_SOURCE\", \"status_reason_code\": \"MATCH_NAME_EXACT\"}",
+    "registration_date": "",
+    "registration_date_type": "",
+    "registration_date_source_label": "",
+    "registration_date_source_url": "",
+    "registration_date_note": "",
+    "renewal_date": "",
+    "renewal_date_type": "",
+    "renewal_date_source_label": "",
+    "renewal_date_source_url": "",
+    "renewal_date_note": "",
+    "renewal_filing_value": "",
+    "renewal_filing_type": "",
+    "renewal_filing_label": "",
+    "renewal_filing_source_url": "",
+    "renewal_filing_note": "",
+    "confirmation_required": false,
+    "evidence_captured_at": 1797782453.404,
+    "evidence_capture": "saved"
+  },
+  "signed_confirmation": "not applicable: no identity choice in this scenario",
+  "final_result": {
+    "organization_name": "Endicott College",
+    "ein": "04-2103567",
+    "state": "NC",
+    "status": "Current",
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/10733435",
+    "raw_status_text": "Current Active",
+    "source_note": "NC lists Endicott College (EX004906) as Current Active. CharityClarity reports Current. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence.",
+    "matched_registry_name": "Endicott College",
+    "matched_registry_identifier": "EX004906",
+    "success": true,
+    "error": "",
+    "comments": "NC lists Endicott College (EX004906) as Current Active. CharityClarity reports Current. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence. Registry match: Endicott College (ID: EX004906).",
+    "evidence_url": "/state-snapshots/790c51def10c0830580a81d76df93cbd03185ee1acd47c57c2c6a5b608017d02.pdf",
+    "lookup_seconds": 0.0,
+    "checked_at_epoch": 1797782455,
+    "app_version": "2026.09.29.1-staging",
+    "reviewed_alternate_names": [],
+    "reason_code": "MATCH_NAME_EXACT",
+    "runner_reason_code": "RUNNER_OK",
+    "identity_anchor": "MATCH_NAME_EXACT",
+    "status_reason": "LICENSED_CHARITY_SOURCE",
+    "address_evidence": {
+      "decision": "unavailable"
+    },
+    "debug_trace": "{\"accepted_candidate\": {\"decision\": \"accepted\", \"identifier\": \"EX004906\", \"name\": \"Endicott College\", \"raw_status\": \"Current Active\", \"reason\": \"MATCH_NAME_EXACT\", \"score\": 80}, \"candidates_returned\": [{\"decision\": \"accepted\", \"identifier\": \"EX004906\", \"name\": \"Endicott College\", \"raw_status\": \"Current Active\", \"reason\": \"MATCH_NAME_EXACT\", \"score\": 80}], \"computed_due_date\": \"\", \"ein\": \"04-2103567\", \"fiscal_year_end\": \"\", \"identity_anchor\": \"MATCH_NAME_EXACT\", \"identity_confidence\": \"\", \"interpreted_status\": \"Current\", \"last_year_on_record\": \"\", \"next_required_period\": \"\", \"organization_name\": \"Endicott College\", \"queries_attempted\": [], \"raw_registry_status\": \"Current Active\", \"rejected_candidates\": [], \"rejection_reason\": \"\", \"source_attempts\": [], \"source_confidence\": \"\", \"source_truth_conflict\": false, \"state\": \"NC\", \"status_reason\": \"LICENSED_CHARITY_SOURCE\", \"status_reason_code\": \"MATCH_NAME_EXACT\"}",
+    "registration_date": "",
+    "registration_date_type": "",
+    "registration_date_source_label": "",
+    "registration_date_source_url": "",
+    "registration_date_note": "",
+    "renewal_date": "",
+    "renewal_date_type": "",
+    "renewal_date_source_label": "",
+    "renewal_date_source_url": "",
+    "renewal_date_note": "",
+    "renewal_filing_value": "",
+    "renewal_filing_type": "",
+    "renewal_filing_label": "",
+    "renewal_filing_source_url": "",
+    "renewal_filing_note": "",
+    "confirmation_required": false,
+    "evidence_captured_at": 1797782453.404,
+    "evidence_capture": "saved"
+  }
+}

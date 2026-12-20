@@ -1,0 +1,9 @@
+{
+  "source_url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=100&%24where=upper%28name%29+like+%27%25N%25A%25T%25I%25O%25N%25A%25L%25L%25A%25W%25E%25N%25F%25O%25R%25C%25E%25M%25E%25N%25T%25F%25I%25R%25E%25F%25I%25G%25H%25T%25E%25R%25S%25C%25H%25I%25L%25D%25R%25E%25N%25S%25F%25O%25U%25N%25D%25A%25T%25I%25O%25N%25%27+AND+%28%28upper%28principalstate%29+%3D+%27NY%27+AND+principalzipcode+like+%2710016%25%27%29%29&%24order=registrationapproveddate+DESC",
+  "response_url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=100&%24where=upper%28name%29+like+%27%25N%25A%25T%25I%25O%25N%25A%25L%25L%25A%25W%25E%25N%25F%25O%25R%25C%25E%25M%25E%25N%25T%25F%25I%25R%25E%25F%25I%25G%25H%25T%25E%25R%25S%25C%25H%25I%25L%25D%25R%25E%25N%25S%25F%25O%25U%25N%25D%25A%25T%25I%25O%25N%25%27+AND+%28%28upper%28principalstate%29+%3D+%27NY%27+AND+principalzipcode+like+%2710016%25%27%29%29&%24order=registrationapproveddate+DESC",
+  "observed_at": "2026-12-20T14:47:24.248503+00:00",
+  "http_status": 200,
+  "response_file": "1180b9f81ad7b111928148868d399e3551545c21ad653b96ae85c4caa03e30ec.response",
+  "response_sha256": "56db292b61cc1e146cba115ec8ddc628ddba99befd6304028e6a8404a8c9f9d6",
+  "capture_method": "Independent original response from official CO open-data source; not generated from IRS data."
+}

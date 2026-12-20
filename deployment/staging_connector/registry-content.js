@@ -1701,19 +1701,16 @@
         (key==='CSL Legal Name'?legal:other).push(value);
       }
       const headerText=text(button.querySelector('.searchHeader'));
-      // NC can retain an explicit adverse status and dates on a card
-      // categorized In-Process even though it displays no issued number.
-      const pending=!fields.License&&(
-        fields['CSL Type']==='In-Process'&&
-          (fields.Status==='In-Process'||fields.Status==='Expired Inactive'||/\bWithdrawn\b/i.test(fields.Status||'')||
-           /^(?:expired license|denied)$/i.test((fields.Status||'').trim()))||
-        ['Charitable Organization','CSL Exempt Organization'].includes(fields['CSL Type'])&&fields.Status==='In-Process');
+      // Read the source shape, not an application-status allowlist. A plain
+      // source-bound name and official profile can identify a numberless card
+      // without establishing its regulatory scope or filing status. The master
+      // interprets known categories and keeps unknown matching records on hold.
+      const header=headerText.match(/^(.+?)\s*•\s*\(((?:SL|EX)\d+)\)$/);
+      const numberless=!fields.License&&!header;
       const unsupportedDenied=!fields.License&&['Not Determined','CSL Exempt Organization'].includes(fields['CSL Type'])&&fields.Status==='Denied';
       const unsupportedInactive=!fields.License&&fields['CSL Type']==='In-Process'&&fields.Status==='Expired Inactive';
-      const numberless=pending||unsupportedDenied;
       if((unsupportedDenied||unsupportedInactive)&&(fields['Expiration Date']||fields['Extension End Date']))
         throw ncChangedCard('numberless-dates');
-      const header=headerText.match(/^(.+?)\s*•\s*\(((?:SL|EX)\d+)\)$/);
       const displayName=numberless?headerText:header?.[1].trim();
       const names=[...new Set([...legal,...other])];
       if(!legal.length||names.length>32)throw ncChangedCard('name-count');
@@ -1812,9 +1809,8 @@
       [fields.Street,fields.City,fields.State,fields.Zip]=spans;
     }
     fields.profile_url=location.href;
-    // This visible label gates the missing-date exception locally. Keep the
-    // established signed detail schema; the original profile retains the label.
-    delete fields['CSL Exemption Type'];
+    // Preserve the explicit state exemption basis for the master to interpret
+    // together with this exact profile's issued number, standing and dates.
     const links=[...main.querySelectorAll('a[href]')].filter(a=>a.getAttribute('href')===location.pathname.replace('charities_profile','charities_filings'));
     return {ok:true,evidence:{query,complete:true,fields},filings_url:links.length===1?new URL(links[0].getAttribute('href'),location.origin).href:null};
   }

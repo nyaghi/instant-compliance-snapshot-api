@@ -1,0 +1,23 @@
+{
+  "organization_name": "Ronald McDonald House Global / RMHC",
+  "ein": "362934689",
+  "source_collection": "interactive original NC paginated search/profile/filings capture",
+  "fresh_product_validation": false,
+  "source_expected": {
+    "matching_record": "EX000947",
+    "source_name": "Ronald McDonald House Charities, Inc.",
+    "raw_status": "CSL Exempt",
+    "controlling_due": null,
+    "latest_renewal": "",
+    "interpreted_status": "Exempt",
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/7051011",
+    "region": "IL"
+  },
+  "source_condition_tags": [
+    "issued_records",
+    "known_statuses_and_record_types",
+    "competing_records",
+    "pagination",
+    "different_locations"
+  ]
+}

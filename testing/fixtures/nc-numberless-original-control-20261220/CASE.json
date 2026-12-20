@@ -1,0 +1,17 @@
+{
+  "organization_name": "FAMILIES IN NEED, INC.",
+  "ein": "000000001",
+  "counts_toward_500": false,
+  "synthetic_identity_input": true,
+  "source_collection": "original source DOM/profile/filings; local dummy EIN for a supplemental path control, not an independent organization workflow",
+  "fresh_product_validation": false,
+  "source_expected": {
+    "matching_record": "NCAPP-13079557",
+    "raw_status": "In-Process",
+    "controlling_due": null,
+    "latest_renewal": "",
+    "interpreted_status": "Pending",
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/13079557",
+    "region": "NC"
+  }
+}

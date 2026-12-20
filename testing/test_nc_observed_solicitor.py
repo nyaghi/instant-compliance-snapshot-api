@@ -5,7 +5,7 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import registry_snapshot_server as c
-from testing.test_oct19_integration import Integration
+from testing import test_oct19_integration as integration
 P=ROOT.parent
 OBS=json.loads((ROOT/'testing/fixtures/oct19-nc-solicitor-source.json').read_text())
 ACTUAL=OBS['fields']
@@ -29,12 +29,18 @@ class SourceControls(unittest.TestCase):
         self.assertEqual(c.final_four_search_evidence(payload,'NC',query),[])
         RECEIPT['fresh_source_row']={'source':OBS['source_url'],'identifier':row['identifier'],'GB_rejection_reproduced':True,'candidate_excludes_only_explicit_noncharity':True,'not_raw_installed_payload':True}
 
-    def test_malformed_unknown_categories_and_dates_remain_rejected(self):
+    def test_malformed_fields_reject_and_uninterpreted_complete_records_remain_on_hold(self):
         count=0
-        for key,value in [('License',''),('License','EX101159'),('License','SLx'),('CSL Type','Unknown'),('CSL Type','Solicitor Unknown'),('Expiration Date',''),('Expiration Date','not a date'),('Status',''),('profile_url','https://wrong.example/10559313')]:
+        for key,value in [('License','SLx'),('CSL Type',''),('Expiration Date',''),('Expiration Date','not a date'),('Status',''),('profile_url','https://wrong.example/10559313')]:
             row={**ACTUAL,key:value}
             with self.subTest(field=key,value=value),self.assertRaises(ValueError):c.nc_charity_record_evidence(row)
             count+=1
+        for key,value in [('License',''),('License','EX101159'),('CSL Type','Unknown'),('CSL Type','Solicitor Unknown')]:
+            row=c.nc_charity_record_evidence({**ACTUAL,key:value})
+            self.assertTrue(row['unsupported_registration_scope'])
+            self.assertEqual(row['status'],'Unable to Confirm')
+            self.assertNotIn('non_charity_scope',row)
+            self.assertFalse(row.get('expiration'))
         RECEIPT['adverse_guards']=count
 
     def test_thirty_retained_orgs_with_actual_solicitor_joined_to_packaged_signed_workflows(self):
@@ -45,9 +51,9 @@ class SourceControls(unittest.TestCase):
         serialized=json.dumps(outputs)
         def read(path,*args,**kwargs):
             return serialized if path==ROOT/'testing/fixtures/oct19-nc-collector-outputs.json' else original(path,*args,**kwargs)
-        test=Integration('test_actual_packaged_collector_outputs_complete_thirty_signed_positive_workflows')
+        test=integration.Integration('test_modeled_collector_outputs_complete_thirty_signed_positive_workflows')
         with patch.object(Path,'read_text',read):
-            try:test.test_actual_packaged_collector_outputs_complete_thirty_signed_positive_workflows()
+            try:test.test_modeled_collector_outputs_complete_thirty_signed_positive_workflows()
             finally:test.doCleanups()
         RECEIPT['joined_workflows']={'distinct_retained_organizations':len({o['ein'] for o in outputs}),'source_order_workflows':len(outputs),'scope':'Actual packaged model outputs joined with observed official Solicitor row through actual signed master; not live searches'}
 

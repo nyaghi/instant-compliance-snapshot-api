@@ -1,0 +1,32 @@
+{
+  "organization_name": "ACOEL Foundation",
+  "ein": "823980782",
+  "source_collection": "interactive original NC search/profile/filings capture",
+  "fresh_product_validation": false,
+  "source_expected": {
+    "matching_record": "SL014190",
+    "raw_status": "Expired License",
+    "expiration": "2026-05-15",
+    "extension_end": "2026-11-15",
+    "controlling_due": "2026-11-15",
+    "last_application": "2026-07-14",
+    "latest_renewal": "2025-07-15",
+    "interpreted_status": "Delinquent",
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/15144653",
+    "region": "DC"
+  },
+  "source_condition_tags": [
+    "positive_matches",
+    "issued_records",
+    "known_statuses_and_record_types",
+    "filing_histories",
+    "different_locations",
+    "unissued_records",
+    "competing_records",
+    "source_blocks",
+    "signed_confirmation"
+  ],
+  "limitation": "The numberless same-name profile produced an original official Warning on two independent reads. It cannot establish a filing status. This case tests the actual issued record and conservative review after the other profile fails.",
+  "counts_toward_500": false,
+  "fixture_note": "Unchanged original-source copy of single case045; not another organization."
+}

@@ -221,12 +221,21 @@
             && source.displayed_total !== source.returned_cards)
           add(box, 'p', `North Carolina reports ${source.displayed_total} results but displays ${source.returned_cards} records. The search remains incomplete.`, 'mt-2 text-xs text-amber-800 whitespace-normal');
       }
-      for (const candidate of review.candidates) {
+      // Keep the signed candidate set intact. Limiting the display must never
+      // turn undisplayed, unresolved records into a completed negative.
+      const visibleCandidates = review.candidates.map((candidate, index) => ({candidate, index}))
+        .sort((a, b) => Number(b.candidate.decision === 'accept') - Number(a.candidate.decision === 'accept')
+          || Number(b.candidate.suggested === true) - Number(a.candidate.suggested === true) || a.index - b.index)
+        .slice(0, 3).map(item => item.candidate);
+      if (review.candidates.length > visibleCandidates.length)
+        add(box, 'p', 'Showing the three strongest possible matches. Other unresolved records remain part of this check.', 'mt-2 text-xs text-slate-600');
+      for (const candidate of visibleCandidates) {
         const card = add(box, 'div', '', 'mt-3 rounded-md border border-slate-200 p-3');
         if (review.exclusive && candidate.suggested) add(card, 'p', 'Suggested match · confirm before using its status', 'mb-1 text-xs font-semibold text-slate-900');
         add(card, 'p', candidate.name, 'font-semibold');
-        add(card, 'p', [result.state==='NC' && result.nc_incomplete_source?.schema===1 ? candidate.identifier.replace(/^NCAPP-/,'Application profile ') : candidate.identifier, candidate.location].filter(Boolean).join(' · '), 'mt-1 text-xs');
-        if (result.state === 'NC' && result.nc_incomplete_source?.schema === 1 &&
+        const numberlessNC = result.state === 'NC' && /^NCAPP-\d+$/.test(candidate.identifier || '');
+        add(card, 'p', [numberlessNC ? 'No license number shown' : candidate.identifier, candidate.location].filter(Boolean).join(' · '), 'mt-1 text-xs');
+        if (result.state === 'NC' && (numberlessNC || result.nc_incomplete_source?.schema === 1) &&
             /^https:\/\/www\.sosnc\.gov\/online_services\/search\/charities_profile\/\d+$/.test(candidate.source_url || '')) {
           const link=add(card,'a','Open North Carolina record','mt-1 block text-xs underline');
           link.href=candidate.source_url;link.target='_blank';link.rel='noopener noreferrer';
