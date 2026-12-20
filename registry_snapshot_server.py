@@ -43752,6 +43752,10 @@ def resolve_identity_review(payload, email, device):
                 dates = final_four_date_metadata(confirmed, chosen["status"])
                 data.update(dates)
                 data.update(final_four_filing_metadata(confirmed, dates, chosen["status"]))
+                if (not record["search_complete"]
+                        and "search remains incomplete" not in data["comments"].lower()):
+                    data["comments"] += (" The North Carolina search remains incomplete. "
+                        "This status uses the confirmed record; other results could not be fully checked.")
     freshness = record.get("freshness", "")
     if freshness and freshness not in data["comments"]: data["comments"] += " " + freshness
     data.update(source_note=data["comments"], app_version=APP_VERSION,

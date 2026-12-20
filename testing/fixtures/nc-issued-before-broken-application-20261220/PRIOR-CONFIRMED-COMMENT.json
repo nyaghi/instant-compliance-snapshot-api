@@ -1,0 +1,13 @@
+{
+  "created_at": "2026-12-20T17:36:51.426473+00:00",
+  "prior_deployed_commit": "d9a8b7c928b7f8a5dec0f21073cc5c0fce7d30c6",
+  "prior_runtime_sha256": "8ad73b68f4200f193d734904d2cf3a838887878d8970a675947902de0ce64211",
+  "prior_source_backed_test": {
+    "name": "testing.test_nc_issued_priority.IssuedPriority.test_original_broken_application_cannot_erase_available_issued_evidence",
+    "failed_before_fix": true,
+    "seconds": 26.961,
+    "assertion": "search remains incomplete absent from final comments"
+  },
+  "live_failure": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\nc-source-cases-20261220\\LIVE-COMMENT-DEFECT.json",
+  "counts_as_new_organizations": 0
+}

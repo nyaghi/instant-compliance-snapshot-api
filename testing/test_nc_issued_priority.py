@@ -32,6 +32,7 @@ class IssuedPriority(unittest.TestCase):
             self.assertFalse(current['first_result']['identity_review']['search_complete'])
             self.assertEqual(current['final_result']['matched_registry_identifier'],'SL014190')
             self.assertEqual(current['final_result']['renewal_date'],'2025-07-15')
+            self.assertIn('search remains incomplete',current['final_result']['comments'].lower())
             self.assertTrue(current['native_match_control_exercised'])
             self.assertTrue(current['comments_evidence_link_checked'])
             self.assertTrue(any(q.get('identifier')=='NCAPP-17906865'for q in current['queries']))

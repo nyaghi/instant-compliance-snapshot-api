@@ -17,7 +17,8 @@ RUNTIME=['registry_snapshot_server.py','deployment/staging_connector/registry-co
 CONDITIONS=['positive_matches','completed_negatives','issued_records','unissued_records',
             'known_statuses_and_record_types','aliases_and_legal_name_changes','different_locations',
             'filing_histories','conflicting_identities','competing_records','missing_fields',
-            'pagination','source_blocks','automatic_recovery','signed_confirmation','educational_exemption']
+            'pagination','source_blocks','automatic_recovery','signed_confirmation','educational_exemption',
+            'incomplete_search']
 
 
 def refresh(root):
@@ -116,6 +117,11 @@ def refresh(root):
                 if replay.get('native_match_control_exercised') else {'outcome':'not_applicable','reason':'No identity choice in this recorded scenario.'})
             stages['recovery']={'outcome':'not_applicable','reason':'This recorded scenario had no product recovery. Recovery coverage remains required elsewhere in the cohort.'}
             conditions=list(case.get('source_condition_tags',[]))
+            if replay.get('first_result',{}).get('identity_review',{}).get('search_complete') is False:
+                if (replay.get('incomplete_confirmation_warning_checked') is not True
+                        or 'search remains incomplete' not in replay['final_result']['comments'].lower()):
+                    raise ValueError('Incomplete-source warning was lost after signed confirmation')
+                conditions=list(dict.fromkeys(conditions+['incomplete_search']))
             if 'conflicting_identities' in conditions:
                 conflict=json.loads((directory/'IDENTITY-CONFLICT-REVIEW.json').read_text(encoding='utf-8'))
                 if (conflict.get('requested_ein')!=case['ein']

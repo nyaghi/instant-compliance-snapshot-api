@@ -327,6 +327,10 @@ def run(case_dir, *, worker_revision=None):
             assert result['matched_registry_identifier']==expected['matching_record'],checked
             assert result['raw_status_text']==expected['raw_status'],checked
             assert result['status']==expected['interpreted_status'],checked
+            if (review.get('search_complete') is False
+                    and result['status'] not in {'Unable to Confirm','Needs Review'}):
+                assert 'search remains incomplete' in result['comments'].lower(),result['comments']
+                report['incomplete_confirmation_warning_checked']=True
             due=expected.get('controlling_due',expected.get('extension'))
             if due in (None,''):
                 assert result.get('computed_due_date') in (None,''),checked
