@@ -1,0 +1,305 @@
+{
+  "scope": "Independently captured original Ohio EIN-search responses. No renamed or generated source records. Same100cohort members; fixtures do not add organizations.",
+  "cases": [
+    {
+      "ein": "812593815",
+      "condition": "role_title",
+      "file": "812593815.html",
+      "sha256": "07aaa946dd18899cb0ae49b07c0d9e19bb3d017a9c6a9fc04dd672482cd390bf",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\812593815\\attempt-1.html",
+      "provenance": {
+        "at": 1797969834.2705197,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "81-2593815"
+          ]
+        },
+        "source_sha256": "07aaa946dd18899cb0ae49b07c0d9e19bb3d017a9c6a9fc04dd672482cd390bf",
+        "bytes": 30915,
+        "elapsed_seconds": 0.6147294044494629
+      }
+    },
+    {
+      "ein": "454474704",
+      "condition": "role_title",
+      "file": "454474704.html",
+      "sha256": "ec7e875a56ace1573a81a59101bd13e4f4cf2b784bb2e840ca8e3edcb61df432",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\454474704\\attempt-1.html",
+      "provenance": {
+        "at": 1797969834.2750037,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "45-4474704"
+          ]
+        },
+        "source_sha256": "ec7e875a56ace1573a81a59101bd13e4f4cf2b784bb2e840ca8e3edcb61df432",
+        "bytes": 30926,
+        "elapsed_seconds": 0.6330583095550537
+      }
+    },
+    {
+      "ein": "231727133",
+      "condition": "lookup_instruction",
+      "file": "231727133.html",
+      "sha256": "2682c28d1f5340ca6db9ed9f0b0f10a5937e5ebc1f3f7d8f670a767a48e8fe86",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\231727133\\attempt-1.html",
+      "provenance": {
+        "at": 1797969834.901216,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "23-1727133"
+          ]
+        },
+        "source_sha256": "2682c28d1f5340ca6db9ed9f0b0f10a5937e5ebc1f3f7d8f670a767a48e8fe86",
+        "bytes": 31102,
+        "elapsed_seconds": 0.47052574157714844
+      }
+    },
+    {
+      "ein": "362166962",
+      "condition": "complete_negative",
+      "file": "362166962.html",
+      "sha256": "cb4348394b71bf9e5ecae53af111de177c10fce8f52d43eb8f182b985986a524",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\362166962\\attempt-1.html",
+      "provenance": {
+        "at": 1797969837.280635,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "36-2166962"
+          ]
+        },
+        "source_sha256": "cb4348394b71bf9e5ecae53af111de177c10fce8f52d43eb8f182b985986a524",
+        "bytes": 24569,
+        "elapsed_seconds": 0.39009666442871094
+      }
+    },
+    {
+      "ein": "521951681",
+      "condition": "complete_negative",
+      "file": "521951681.html",
+      "sha256": "d52d6f8fcf6dc8f9be34cc8198fa5d79829d50b31a8b96dbabd4367325d36dbc",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\521951681\\attempt-1.html",
+      "provenance": {
+        "at": 1797969838.6999822,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "52-1951681"
+          ]
+        },
+        "source_sha256": "d52d6f8fcf6dc8f9be34cc8198fa5d79829d50b31a8b96dbabd4367325d36dbc",
+        "bytes": 24569,
+        "elapsed_seconds": 0.5314769744873047
+      }
+    },
+    {
+      "ein": "208095826",
+      "condition": "complete_negative",
+      "file": "208095826.html",
+      "sha256": "be9cbf22165b84a93a2cd7dc1fedcbf477b93385578369bedd6fbf979e20b2de",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\208095826\\attempt-1.html",
+      "provenance": {
+        "at": 1797969839.3795254,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "20-8095826"
+          ]
+        },
+        "source_sha256": "be9cbf22165b84a93a2cd7dc1fedcbf477b93385578369bedd6fbf979e20b2de",
+        "bytes": 24569,
+        "elapsed_seconds": 0.4522387981414795
+      }
+    },
+    {
+      "ein": "237136046",
+      "condition": "role_word_legal_name",
+      "file": "237136046.html",
+      "sha256": "cc76861021a208be0081db013263def25491e791f9eff28af5f432287412f8a8",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\237136046\\attempt-1.html",
+      "provenance": {
+        "at": 1797969834.9151955,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "23-7136046"
+          ]
+        },
+        "source_sha256": "cc76861021a208be0081db013263def25491e791f9eff28af5f432287412f8a8",
+        "bytes": 30916,
+        "elapsed_seconds": 0.5176026821136475
+      }
+    },
+    {
+      "ein": "310537177",
+      "condition": "role_word_legal_name",
+      "file": "310537177.html",
+      "sha256": "a995c0c1273a38a85045ba51f3b1a7ddc043a554141c833e559ac066199d92e0",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\310537177\\attempt-1.html",
+      "provenance": {
+        "at": 1797969835.376982,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "31-0537177"
+          ]
+        },
+        "source_sha256": "a995c0c1273a38a85045ba51f3b1a7ddc043a554141c833e559ac066199d92e0",
+        "bytes": 30940,
+        "elapsed_seconds": 0.48589301109313965
+      }
+    },
+    {
+      "ein": "410906322",
+      "condition": "role_word_legal_name",
+      "file": "410906322.html",
+      "sha256": "5cd1ee1cbf11629863576c25d61f8f3cdc874f50851b0747e88e144ee4f8726d",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\410906322\\attempt-1.html",
+      "provenance": {
+        "at": 1797969835.4391825,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "41-0906322"
+          ]
+        },
+        "source_sha256": "5cd1ee1cbf11629863576c25d61f8f3cdc874f50851b0747e88e144ee4f8726d",
+        "bytes": 30940,
+        "elapsed_seconds": 0.45259523391723633
+      }
+    },
+    {
+      "ein": "131610451",
+      "condition": "short_acronym",
+      "file": "131610451.html",
+      "sha256": "8451a3637b0bf41ac8a37d468bfb05fa1294e001b55ba8c129510f90c90ad1b9",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\131610451\\attempt-1.html",
+      "provenance": {
+        "at": 1797969837.3290863,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "13-1610451"
+          ]
+        },
+        "source_sha256": "8451a3637b0bf41ac8a37d468bfb05fa1294e001b55ba8c129510f90c90ad1b9",
+        "bytes": 30904,
+        "elapsed_seconds": 0.5041429996490479
+      }
+    },
+    {
+      "ein": "133871360",
+      "condition": "short_acronym",
+      "file": "133871360.html",
+      "sha256": "953362cb9fb6c7c8634816ec514d599df6e6a46ea5853800f74ca8e90363e570",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\133871360\\attempt-1.html",
+      "provenance": {
+        "at": 1797969858.0048444,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "13-3871360"
+          ]
+        },
+        "source_sha256": "953362cb9fb6c7c8634816ec514d599df6e6a46ea5853800f74ca8e90363e570",
+        "bytes": 30936,
+        "elapsed_seconds": 0.48336219787597656
+      }
+    },
+    {
+      "ein": "953510055",
+      "condition": "short_acronym",
+      "file": "953510055.html",
+      "sha256": "dd303a7697098e7b1c5ab946eca522341a048cea9a7d0e3d59e79135769e2162",
+      "original_source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222\\native100\\953510055\\attempt-1.html",
+      "provenance": {
+        "at": 1797969848.885464,
+        "url": "https://charitableregistration.ohioago.gov/Charities/ResearchCharities",
+        "fields": {
+          "OrgNameFilterCriteria": [
+            "1"
+          ],
+          "EINFilterCriteria": [
+            "3"
+          ],
+          "EIN": [
+            "95-3510055"
+          ]
+        },
+        "source_sha256": "dd303a7697098e7b1c5ab946eca522341a048cea9a7d0e3d59e79135769e2162",
+        "bytes": 30942,
+        "elapsed_seconds": 0.44687533378601074
+      }
+    }
+  ]
+}

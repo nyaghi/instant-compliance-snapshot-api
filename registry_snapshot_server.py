@@ -3510,23 +3510,44 @@ def oh_ein_search_source(ein: str, deadline: float) -> tuple[str, str]:
     return url, source
 
 
+def identity_oh_non_name_dba(value: str) -> str:
+    """Recognize non-name content in Ohio's optional DBA field only."""
+    label = re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+    if re.fullmatch(r"(?:(?:acting|interim) )?(?:(?:executive|managing|development|program|finance|operations) director|"
+                    r"chief (?:executive|operating|financial|development|technology) officer)", label):
+        return "role_title"
+    if re.match(r"see (?:the )?organi[sz]ation['\u2019]s (?:program )?directory at https?://", value.strip(), re.I):
+        return "lookup_instruction"
+    return ""
+
+
 def identity_oh_names(ein: str, deadline: float) -> dict:
     url, source = oh_ein_search_source(ein, deadline)
-    names, rejected = [], []
+    names, rejected, excluded, source_rows = [], [], [], []
     tables = [table for table in re.findall(r"<table\b[^>]*>.*?</table>", source, re.I | re.S)
         if re.search(r"<caption>\s*Search results", table, re.I) and "DBA Name" in table and "EIN" in table]
     if len(tables) > 1: raise ValueError("Ohio identity result table is ambiguous")
     for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", tables[0] if tables else "", re.I | re.S):
         cells = [html_to_text(cell).strip() for cell in re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.I | re.S)]
+        if cells: source_rows.append(cells)
         if len(cells) < 3 or canonical_ein_digits(cells[2]) != ein: continue
         for value, kind in [(cells[0], "Registered name"), *[(value, "DBA") for value in identity_explicit_aliases(cells[1])]]:
+            if kind == "DBA" and (reason := identity_oh_non_name_dba(value)):
+                excluded.append({"value": value, "reason": reason})
+                continue
             item = identity_new_source_candidate(value, "OH", kind, url)
             if item: names.append(item)
             elif value: rejected.append(value)
     text = html_to_text(source)
     complete = bool(names) and bool(re.search(r"Page\s+1\s+of\s+1", text, re.I))
     complete |= not tables and bool(re.search(r"no (?:records|results|charities) (?:were )?found", text, re.I))
-    return {"names": names, "complete": complete, "source_url": url, "rejected_name_fields": rejected}
+    # The current public response retains the results table for a negative.
+    # Its explicit empty marker is completion evidence only when that same
+    # exact-EIN response contains no data records, including foreign records.
+    complete |= bool(tables) and len(source_rows) == 1 and len(source_rows[0]) == 1 and bool(
+        re.fullmatch(r"No organizations found", source_rows[0][0], re.I))
+    return {"names": names, "complete": complete, "source_url": url, "rejected_name_fields": rejected,
+            **({"excluded_non_name_fields": excluded} if excluded else {})}
 
 
 def identity_pa_names(ein: str, deadline: float) -> dict:
@@ -3925,7 +3946,7 @@ def identity_nm_name_review(result: dict, ein: str, deadline: float) -> dict:
 
 
 def identity_source_cache_key(source: str, ein: str) -> tuple:
-    fingerprint = json.dumps(downloadable_data_info("OR"), sort_keys=True) if source == "OR" else ("live-co-addresses-v3" if source == "CO" else "live-v2")
+    fingerprint = json.dumps(downloadable_data_info("OR"), sort_keys=True) if source == "OR" else ("live-co-addresses-v3" if source == "CO" else "live-oh-name-fields-v3" if source == "OH" else "live-v2")
     return (ein, source, fingerprint)
 
 

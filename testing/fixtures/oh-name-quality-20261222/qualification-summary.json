@@ -1,0 +1,168 @@
+{
+  "scope": "Local gate for the two demonstrated Ohio discovery fixes; exact source/aggregate/handoff replay. Not source-status accuracy or fresh deployed checks.",
+  "release": "29.2AAU",
+  "connector": "0.6.147 unchanged",
+  "independently_evidenced_distinct_organizations": 100,
+  "passed": 100,
+  "synthetic_organizations_counted": 0,
+  "source_layouts": {
+    "populated_exact_EIN_table": 88,
+    "explicit_single_cell_empty_table": 12
+  },
+  "critical_coverage": {
+    "non_organization_DBA_text": {
+      "distinct_organizations": 3,
+      "eins": [
+        "231727133",
+        "454474704",
+        "812593815"
+      ]
+    },
+    "completed_negative": {
+      "distinct_organizations": 12,
+      "eins": [
+        "141959018",
+        "208095826",
+        "301145076",
+        "330862531",
+        "362166962",
+        "381359264",
+        "521951681",
+        "590624412",
+        "640517029",
+        "860138043",
+        "951744369",
+        "953911227"
+      ]
+    },
+    "legal_names_containing_role_words": {
+      "distinct_organizations": 3,
+      "eins": [
+        "237136046",
+        "310537177",
+        "410906322"
+      ]
+    },
+    "short_acronym_DBA": {
+      "distinct_organizations": 9,
+      "eins": [
+        "131610451",
+        "133871360",
+        "135562308",
+        "237124261",
+        "271712188",
+        "351044585",
+        "410906322",
+        "430356250",
+        "953510055"
+      ]
+    },
+    "multiple_real_DBA_names": {
+      "distinct_organizations": 14,
+      "eins": [
+        "042774441",
+        "135562308",
+        "237124261",
+        "271712188",
+        "351044585",
+        "363320440",
+        "411429149",
+        "430356250",
+        "430652649",
+        "480667209",
+        "527082731",
+        "590879015",
+        "592804739",
+        "860481941"
+      ]
+    },
+    "blank_DBA": {
+      "distinct_organizations": 60,
+      "eins": [
+        "042104021",
+        "042121317",
+        "042375956",
+        "042482188",
+        "042679824",
+        "042704686",
+        "043243004",
+        "050258810",
+        "050306206",
+        "131623886",
+        "131624103",
+        "131673104",
+        "132574963",
+        "133480246",
+        "135564937",
+        "135596846",
+        "150532204",
+        "208084828",
+        "222527116",
+        "237136046",
+        "262851211",
+        "300104507",
+        "310833936",
+        "314379507",
+        "330373000",
+        "341018992",
+        "341322781",
+        "341406307",
+        "341964742",
+        "371665745",
+        "381374230",
+        "382822017",
+        "421143702",
+        "474444592",
+        "475438012",
+        "521125072",
+        "526046203",
+        "540946734",
+        "541668650",
+        "560532129",
+        "562125831",
+        "582134253",
+        "593085528",
+        "610444650",
+        "741159753",
+        "821078462",
+        "821517696",
+        "840385934",
+        "841558631",
+        "844814993",
+        "851398171",
+        "863177440",
+        "874484740",
+        "876000528",
+        "910565006",
+        "911935159",
+        "930773613",
+        "951643992",
+        "951985500",
+        "954335462"
+      ]
+    }
+  },
+  "non_name_field_subtypes": {
+    "role_title_organizations": 2,
+    "lookup_instruction_organizations": 1
+  },
+  "critical_shortfall": {},
+  "expected_existing_source_limitations": [
+    {
+      "ein": "590879015",
+      "finding": "Existing n/a DBA placeholder policy retains usable names but marks disclosure partial; unchanged and explicitly tested."
+    }
+  ],
+  "unobserved_or_inapplicable": [
+    "No independently captured exact-EIN source blocks, conflicting rows or paginated exact-EIN responses. Synthetic guards are supplemental.",
+    "License number, filing deadline, PDF evidence and signed record confirmation are downstream registry paths, not fields of this discovery adapter. No100filing-status claim."
+  ],
+  "focused_tests": {
+    "passed": 52
+  },
+  "legacy_test_limitations": "Separate old Sales/SC harness: same1failure6errors on unchanged baseline; not concealed or changed.",
+  "master_sha256": "8c04121fdc3020e893fc3f5c824e5a0b02d78f9b607cc66d4538c51549c7ebdc",
+  "local_gate_passed": true,
+  "evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\oh-name-discovery-20261222",
+  "production_authorized": false
+}

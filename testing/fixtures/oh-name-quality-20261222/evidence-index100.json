@@ -1,0 +1,702 @@
+[
+  {
+    "ein": "812593815",
+    "organization": "Young Voices",
+    "original": "native100\\812593815\\attempt-1.html",
+    "sha256": "07aaa946dd18899cb0ae49b07c0d9e19bb3d017a9c6a9fc04dd672482cd390bf",
+    "request_provenance": "native100\\812593815\\attempt-1.json"
+  },
+  {
+    "ein": "454474704",
+    "organization": "Pitzer Family Education Foundation",
+    "original": "native100\\454474704\\attempt-1.html",
+    "sha256": "ec7e875a56ace1573a81a59101bd13e4f4cf2b784bb2e840ca8e3edcb61df432",
+    "request_provenance": "native100\\454474704\\attempt-1.json"
+  },
+  {
+    "ein": "231727133",
+    "organization": "Resources For Human Development, Inc.",
+    "original": "native100\\231727133\\attempt-1.html",
+    "sha256": "2682c28d1f5340ca6db9ed9f0b0f10a5937e5ebc1f3f7d8f670a767a48e8fe86",
+    "request_provenance": "native100\\231727133\\attempt-1.json"
+  },
+  {
+    "ein": "237136046",
+    "organization": "American School Band Directors Association",
+    "original": "native100\\237136046\\attempt-1.html",
+    "sha256": "cc76861021a208be0081db013263def25491e791f9eff28af5f432287412f8a8",
+    "request_provenance": "native100\\237136046\\attempt-1.json"
+  },
+  {
+    "ein": "310537177",
+    "organization": "Board of Directors of Wittenberg College",
+    "original": "native100\\310537177\\attempt-1.html",
+    "sha256": "a995c0c1273a38a85045ba51f3b1a7ddc043a554141c833e559ac066199d92e0",
+    "request_provenance": "native100\\310537177\\attempt-1.json"
+  },
+  {
+    "ein": "410906322",
+    "organization": "National Association of Collegiate Directors of Athletics",
+    "original": "native100\\410906322\\attempt-1.html",
+    "sha256": "5cd1ee1cbf11629863576c25d61f8f3cdc874f50851b0747e88e144ee4f8726d",
+    "request_provenance": "native100\\410906322\\attempt-1.json"
+  },
+  {
+    "ein": "131624103",
+    "organization": "YWCA USA, Inc",
+    "original": "native100\\131624103\\attempt-1.html",
+    "sha256": "bfb27a3a0829037b69290afc64f1899b0f16c57786f177fb6d50aff5e4b1f853",
+    "request_provenance": "native100\\131624103\\attempt-1.json"
+  },
+  {
+    "ein": "262851211",
+    "organization": "Partnership for Civil Justice Fund",
+    "original": "native100\\262851211\\attempt-1.html",
+    "sha256": "df381200cc4c7537db6bcee7d5cea035e3eed13b0ef0c47eee6f6d7e253b39f9",
+    "request_provenance": "native100\\262851211\\attempt-1.json"
+  },
+  {
+    "ein": "042121317",
+    "organization": "Northeast Hospital Corporation",
+    "original": "native100\\042121317\\attempt-1.html",
+    "sha256": "49f4749583dbaf216480348df72e0e679d24d0d32d895f973a549ef61cdf0777",
+    "request_provenance": "native100\\042121317\\attempt-1.json"
+  },
+  {
+    "ein": "362166962",
+    "organization": "Augustana College",
+    "original": "native100\\362166962\\attempt-1.html",
+    "sha256": "cb4348394b71bf9e5ecae53af111de177c10fce8f52d43eb8f182b985986a524",
+    "request_provenance": "native100\\362166962\\attempt-1.json"
+  },
+  {
+    "ein": "131610451",
+    "organization": "United Service Organizations Inc.",
+    "original": "native100\\131610451\\attempt-1.html",
+    "sha256": "8451a3637b0bf41ac8a37d468bfb05fa1294e001b55ba8c129510f90c90ad1b9",
+    "request_provenance": "native100\\131610451\\attempt-1.json"
+  },
+  {
+    "ein": "310833936",
+    "organization": "Children's Hospital Medical Center",
+    "original": "native100\\310833936\\attempt-1.html",
+    "sha256": "9e06e39a481ff1d7a8eedde06b45f02ef1c0d58811ec0bf101af5a49f273fe87",
+    "request_provenance": "native100\\310833936\\attempt-1.json"
+  },
+  {
+    "ein": "611462062",
+    "organization": "Chronic Disease Fund, Inc.",
+    "original": "native100\\611462062\\attempt-1.html",
+    "sha256": "b66840d872f4d1d0e6c040a5432c7be3988ddf61870ba6da2bc635d898cf95f3",
+    "request_provenance": "native100\\611462062\\attempt-1.json"
+  },
+  {
+    "ein": "954335462",
+    "organization": "Children's Hunger Fund",
+    "original": "native100\\954335462\\attempt-1.html",
+    "sha256": "268d1b912a2d49b93bbb31dac7239a3dad9ce7def867f3cc6d770994969185bd",
+    "request_provenance": "native100\\954335462\\attempt-1.json"
+  },
+  {
+    "ein": "341964742",
+    "organization": "Christian Healthcare Ministries, Inc.",
+    "original": "native100\\341964742\\attempt-1.html",
+    "sha256": "cb04725ff355796cc4ff8b36e6cde24170866906e8c3a77c7da3e82564a2d92d",
+    "request_provenance": "native100\\341964742\\attempt-1.json"
+  },
+  {
+    "ein": "521951681",
+    "organization": "Annie E. Casey Foundation",
+    "original": "native100\\521951681\\attempt-1.html",
+    "sha256": "d52d6f8fcf6dc8f9be34cc8198fa5d79829d50b31a8b96dbabd4367325d36dbc",
+    "request_provenance": "native100\\521951681\\attempt-1.json"
+  },
+  {
+    "ein": "851398171",
+    "organization": "The Farmlink Project",
+    "original": "native100\\851398171\\attempt-1.html",
+    "sha256": "3f6bc4322390be17300cfcd949f1fc8f10fb544942b47bb4233eacba734c224e",
+    "request_provenance": "native100\\851398171\\attempt-1.json"
+  },
+  {
+    "ein": "300104507",
+    "organization": "Ali Forney Center",
+    "original": "native100\\300104507\\attempt-1.html",
+    "sha256": "8ddba5be3ebb58d365ab73b444ebce42417a864deabf912d8dd444d8bc6592ab",
+    "request_provenance": "native100\\300104507\\attempt-1.json"
+  },
+  {
+    "ein": "208095826",
+    "organization": "Feeding Matters, Inc.",
+    "original": "native100\\208095826\\attempt-1.html",
+    "sha256": "be9cbf22165b84a93a2cd7dc1fedcbf477b93385578369bedd6fbf979e20b2de",
+    "request_provenance": "native100\\208095826\\attempt-1.json"
+  },
+  {
+    "ein": "475438012",
+    "organization": "GreenWave Organization Corp",
+    "original": "native100\\475438012\\attempt-1.html",
+    "sha256": "f4b54b910b77a2fbf36cdfebef974a3e869fe3c749b00a13b05d05f03b7863c5",
+    "request_provenance": "native100\\475438012\\attempt-1.json"
+  },
+  {
+    "ein": "330862531",
+    "organization": "Ocean Discovery Institute",
+    "original": "native100\\330862531\\attempt-1.html",
+    "sha256": "1150ecf087bea5e99f2566c37a0ead5993e06025c01c889738fd0442fdcca9dd",
+    "request_provenance": "native100\\330862531\\attempt-1.json"
+  },
+  {
+    "ein": "527082731",
+    "organization": "Morgan Stanley Global Impact Funding Trust, Inc.",
+    "original": "native100\\527082731\\attempt-1.html",
+    "sha256": "c1e510de03a30b781c5f86602225416294e21f4a20400be2af3519920f67e6e4",
+    "request_provenance": "native100\\527082731\\attempt-1.json"
+  },
+  {
+    "ein": "560532129",
+    "organization": "DUKE UNIVERSITY",
+    "original": "native100\\560532129\\attempt-1.html",
+    "sha256": "44efd3befc10e471427ab3ebc583b86c071e2effd26eeb563700e5f4eec1c08d",
+    "request_provenance": "native100\\560532129\\attempt-1.json"
+  },
+  {
+    "ein": "371665745",
+    "organization": "Zearn",
+    "original": "native100\\371665745\\attempt-1.html",
+    "sha256": "4ffca9a5e9d3c42e580fcf895a2c7243bb2b45cbf2d1953e28e2ef2b8c02c7f1",
+    "request_provenance": "native100\\371665745\\attempt-1.json"
+  },
+  {
+    "ein": "141959018",
+    "organization": "Children and Nature Network",
+    "original": "native100\\141959018\\attempt-1.html",
+    "sha256": "eb542b432782c785310b2f2c4427bdb79fb31b831116668fc0d6cfffdf922471",
+    "request_provenance": "native100\\141959018\\attempt-1.json"
+  },
+  {
+    "ein": "953911227",
+    "organization": "International Documentary Association, Inc.",
+    "original": "native100\\953911227\\attempt-1.html",
+    "sha256": "586fdbf2041860b4fb34167b4dc77bef91011830670a5e02ad93b66f06b26418",
+    "request_provenance": "native100\\953911227\\attempt-1.json"
+  },
+  {
+    "ein": "610444650",
+    "organization": "BEREA COLLEGE",
+    "original": "native100\\610444650\\attempt-1.html",
+    "sha256": "768d480005a2917b488e2232c4df38bd382d27b571488a5441fad7f2c7b3560d",
+    "request_provenance": "native100\\610444650\\attempt-1.json"
+  },
+  {
+    "ein": "582134253",
+    "organization": "Elam Ministries, Inc.",
+    "original": "native100\\582134253\\attempt-1.html",
+    "sha256": "c11d39e5bc8d78b71825874ac97b954ec20b113f41df39a3b33b70996a7349c9",
+    "request_provenance": "native100\\582134253\\attempt-1.json"
+  },
+  {
+    "ein": "222527116",
+    "organization": "Center for Plant Conservation, Inc.",
+    "original": "native100\\222527116\\attempt-1.html",
+    "sha256": "b70c916adb6d5631640e7cb2ec7c06da5691dbdef0db575b5f1f1ae2fead7bc8",
+    "request_provenance": "native100\\222527116\\attempt-1.json"
+  },
+  {
+    "ein": "043243004",
+    "organization": "Proteus Fund, Inc.",
+    "original": "native100\\043243004\\attempt-1.html",
+    "sha256": "f95b3be3fcad565d469f21299e2d644a548da3656ec49251904cc559f02100a2",
+    "request_provenance": "native100\\043243004\\attempt-1.json"
+  },
+  {
+    "ein": "131623886",
+    "organization": "AMERICAN COMMITTEE FOR THE WEIZMANN INSTITUTE OF SCIENCE, INC.",
+    "original": "native100\\131623886\\attempt-1.html",
+    "sha256": "a528201653910310a423adecad9366d0551f0a9eee13a5d6b2017b352a7c4591",
+    "request_provenance": "native100\\131623886\\attempt-1.json"
+  },
+  {
+    "ein": "264275773",
+    "organization": "High Fives Nonprofit Foundation",
+    "original": "native100\\264275773\\attempt-1.html",
+    "sha256": "e4b28f6f6139f09530e5a462c0bdb09479c63b8e9bce16093ce18837ff04b57e",
+    "request_provenance": "native100\\264275773\\attempt-1.json"
+  },
+  {
+    "ein": "150532204",
+    "organization": "ITHACA COLLEGE",
+    "original": "native100\\150532204\\attempt-1.html",
+    "sha256": "71e217e37888b29c399ed0374dd0e6bb97f45429fe1ee6f2ff9b63339082242d",
+    "request_provenance": "native100\\150532204\\attempt-1.json"
+  },
+  {
+    "ein": "341322781",
+    "organization": "Community Foundation of Lorain County",
+    "original": "native100\\341322781\\attempt-1.html",
+    "sha256": "70a54c741ce2620aba8a4cc6a491c71bcb5166245b60797c228ae865d52ace79",
+    "request_provenance": "native100\\341322781\\attempt-1.json"
+  },
+  {
+    "ein": "562125831",
+    "organization": "Organization for Tropical Studies, Inc.",
+    "original": "native100\\562125831\\attempt-1.html",
+    "sha256": "d0e1bd43bd572c3d6729fc7f0108763acc4464764cf90920f305fa847ae3ea45",
+    "request_provenance": "native100\\562125831\\attempt-1.json"
+  },
+  {
+    "ein": "131673104",
+    "organization": "National Kidney Foundation Inc.",
+    "original": "native100\\131673104\\attempt-1.html",
+    "sha256": "80837e8a6f7c115ac9da3c521fadcbac3d8557f1f9954d40ea954e3ac1b9b840",
+    "request_provenance": "native100\\131673104\\attempt-1.json"
+  },
+  {
+    "ein": "381374230",
+    "organization": "Hillsdale College",
+    "original": "native100\\381374230\\attempt-1.html",
+    "sha256": "6a5cac29c2f1b3cd0b9eba66a90d3e0db44f8cfe4993c7db4da8fdc1729417d2",
+    "request_provenance": "native100\\381374230\\attempt-1.json"
+  },
+  {
+    "ein": "061484961",
+    "organization": "Return to Freedom",
+    "original": "native100\\061484961\\attempt-1.html",
+    "sha256": "9628504df49dda12cc00a1ceeca8b2a5f501719c9eec0944814a51ddfe9a2b2c",
+    "request_provenance": "native100\\061484961\\attempt-1.json"
+  },
+  {
+    "ein": "314379507",
+    "organization": "KENYON COLLEGE",
+    "original": "native100\\314379507\\attempt-1.html",
+    "sha256": "8ebbd64975764033d7dd81d30a7670063dda41dc1ca022ac1c6318a3a7a02796",
+    "request_provenance": "native100\\314379507\\attempt-1.json"
+  },
+  {
+    "ein": "208084828",
+    "organization": "Center for a New American Security, Inc.",
+    "original": "native100\\208084828\\attempt-1.html",
+    "sha256": "31804a5af930e73d9681cfa43aa8163c88a20449c6b7124a49b7759c53562887",
+    "request_provenance": "native100\\208084828\\attempt-1.json"
+  },
+  {
+    "ein": "592804739",
+    "organization": "VISITING NURSE ASSOCIATION & HOSPICE FOUNDATION, INC.",
+    "original": "native100\\592804739\\attempt-1.html",
+    "sha256": "159f3d9825daa4cb51b68d7eb50845350dc90f1e3a5d7819f959870511367d49",
+    "request_provenance": "native100\\592804739\\attempt-1.json"
+  },
+  {
+    "ein": "341018992",
+    "organization": "CASE WESTERN RESERVE UNIVERSITY",
+    "original": "native100\\341018992\\attempt-1.html",
+    "sha256": "efd1fb6cd64f349d72753506eea929e355563e82123beacd97f173220acdcbc7",
+    "request_provenance": "native100\\341018992\\attempt-1.json"
+  },
+  {
+    "ein": "640517029",
+    "organization": "Stonestreet-Rone Post No 1983 Veterans of Foreign Wars of the United States",
+    "original": "native100\\640517029\\attempt-1.html",
+    "sha256": "f2bd2cde24a0530dfff8e6d9526ba95b01b6aab35a72e7299b779ceeb7f4a461",
+    "request_provenance": "native100\\640517029\\attempt-1.json"
+  },
+  {
+    "ein": "540946734",
+    "organization": "LIBERTY UNIVERSITY, INC.",
+    "original": "native100\\540946734\\attempt-1.html",
+    "sha256": "bb4e6e3eb50e9550683eeae5fa6b7456aaa3b68591030d9ddf104520e670db9c",
+    "request_provenance": "native100\\540946734\\attempt-1.json"
+  },
+  {
+    "ein": "341406307",
+    "organization": "Validation Training Institute",
+    "original": "native100\\341406307\\attempt-1.html",
+    "sha256": "b0eaa9c01b1e52a5211bcf056ac0772352a587db8e296a7dee30fbdd29042b12",
+    "request_provenance": "native100\\341406307\\attempt-1.json"
+  },
+  {
+    "ein": "863177440",
+    "organization": "DAFFY CHARITABLE FUND",
+    "original": "native100\\863177440\\attempt-1.html",
+    "sha256": "c4092a20ad5e4f4edab111cbe1d8e72f7800c71828540b5795ef0e90e6f5ec49",
+    "request_provenance": "native100\\863177440\\attempt-1.json"
+  },
+  {
+    "ein": "526046203",
+    "organization": "Society for American Archaeology",
+    "original": "native100\\526046203\\attempt-1.html",
+    "sha256": "252185145c18afc737a0769517d3f18b5d30b319898f5e6c1e7ee10ff1474342",
+    "request_provenance": "native100\\526046203\\attempt-1.json"
+  },
+  {
+    "ein": "421143702",
+    "organization": "IOWA STATE UNIVERSITY FOUNDATION",
+    "original": "native100\\421143702\\attempt-1.html",
+    "sha256": "7a08e575a9b276d4dd8531ab50e1ebaa5b06cc20665619833a095a4063310983",
+    "request_provenance": "native100\\421143702\\attempt-1.json"
+  },
+  {
+    "ein": "301145076",
+    "organization": "FRIENDS OF MUSIQUE & VIN AU CLOS VOUGEOT INC",
+    "original": "native100\\301145076\\attempt-1.html",
+    "sha256": "4bf51f2bfd1c3956167fcf0b6cb8ee873c1430c73e5e6722dd513e985b7c9aac",
+    "request_provenance": "native100\\301145076\\attempt-1.json"
+  },
+  {
+    "ein": "951985500",
+    "organization": "AARP",
+    "original": "native100\\951985500\\attempt-1.html",
+    "sha256": "5ab3c1f0cb717b6e9e578ca25bd697939aed1d084d628b9ea274395af6135503",
+    "request_provenance": "native100\\951985500\\attempt-1.json"
+  },
+  {
+    "ein": "042679824",
+    "organization": "JSI RESEARCH AND TRAINING INSTITUTE, INC.",
+    "original": "native100\\042679824\\attempt-1.html",
+    "sha256": "c56514df11509bde4e2eb5e76a5e9fc3d76d18bd1d90beaa78c2920e40d6a570",
+    "request_provenance": "native100\\042679824\\attempt-1.json"
+  },
+  {
+    "ein": "741159753",
+    "organization": "BAYLOR UNIVERSITY",
+    "original": "native100\\741159753\\attempt-1.html",
+    "sha256": "b3dbd2bf228eb40bc4ce54645570fe71e5dd229c51a25e81eb3a36ec0599acff",
+    "request_provenance": "native100\\741159753\\attempt-1.json"
+  },
+  {
+    "ein": "042704686",
+    "organization": "LAHEY CLINIC HOSPITAL, INC.",
+    "original": "native100\\042704686\\attempt-1.html",
+    "sha256": "78dbe655afa611dc6609aa452dc2aed7f6161f0710dfade9e788520b1fef3837",
+    "request_provenance": "native100\\042704686\\attempt-1.json"
+  },
+  {
+    "ein": "430652649",
+    "organization": "LINDENWOOD EDUCATION SYSTEM",
+    "original": "native100\\430652649\\attempt-1.html",
+    "sha256": "a839afe700cc6fb5fc1c79c9cf01c51c8c5cbd2d16129c7bfa1799706263d04f",
+    "request_provenance": "native100\\430652649\\attempt-1.json"
+  },
+  {
+    "ein": "874484740",
+    "organization": "True Lacrosse Foundation",
+    "original": "native100\\874484740\\attempt-1.html",
+    "sha256": "34c2d21fad451892066832c656b3ade4cc83f1a5be8f029baf6f5837a5a1d602",
+    "request_provenance": "native100\\874484740\\attempt-1.json"
+  },
+  {
+    "ein": "821078462",
+    "organization": "Kids In Need Foundation",
+    "original": "native100\\821078462\\attempt-1.html",
+    "sha256": "386183abe103583f001be3440177d6ccb8b20e58e686c68312fbb0d6c63584c2",
+    "request_provenance": "native100\\821078462\\attempt-1.json"
+  },
+  {
+    "ein": "953510055",
+    "organization": "CALIFORNIA COMMUNITY FOUNDATION",
+    "original": "native100\\953510055\\attempt-1.html",
+    "sha256": "dd303a7697098e7b1c5ab946eca522341a048cea9a7d0e3d59e79135769e2162",
+    "request_provenance": "native100\\953510055\\attempt-1.json"
+  },
+  {
+    "ein": "271712188",
+    "organization": "Partnership for a Healthier America",
+    "original": "native100\\271712188\\attempt-1.html",
+    "sha256": "6681c14aa06b6c5630793d7c3c25eba634c044a195c4e96bc41878c24ba4988a",
+    "request_provenance": "native100\\271712188\\attempt-1.json"
+  },
+  {
+    "ein": "135562308",
+    "organization": "NEW YORK UNIVERSITY",
+    "original": "native100\\135562308\\attempt-1.html",
+    "sha256": "84698b94cf5337f213c9208e6779f9c289f97bfb08da7d819e99d7a530bc83ad",
+    "request_provenance": "native100\\135562308\\attempt-1.json"
+  },
+  {
+    "ein": "521125072",
+    "organization": "Society for Scholarly Publishing",
+    "original": "native100\\521125072\\attempt-1.html",
+    "sha256": "ec5b35f8eee00b6359b59be18c68b26f4c5bc3a09eb311dad5cc29f2a704cfdb",
+    "request_provenance": "native100\\521125072\\attempt-1.json"
+  },
+  {
+    "ein": "042482188",
+    "organization": "Management Sciences for Health Inc.",
+    "original": "native100\\042482188\\attempt-1.html",
+    "sha256": "aa7e67a4cfcab46a45155217c0d982c63ca969c130c475868ad2d4ed7ea3e6fa",
+    "request_provenance": "native100\\042482188\\attempt-1.json"
+  },
+  {
+    "ein": "135564934",
+    "organization": "BETH ISRAEL MEDICAL CENTER",
+    "original": "native100\\135564934\\attempt-1.html",
+    "sha256": "fd0bd4767a276631ddc75047cbdfcf679bfff32d5e14841be3b82689ab82f2a0",
+    "request_provenance": "native100\\135564934\\attempt-1.json"
+  },
+  {
+    "ein": "135564937",
+    "organization": "JEWISH BOARD OF FAMILY & CHILDREN'S SERVICES, INC",
+    "original": "native100\\135564937\\attempt-1.html",
+    "sha256": "b312cb9fdee2d2ded32f4fbde9ba45888329e871f0ffe68640ce19096165cb07",
+    "request_provenance": "native100\\135564937\\attempt-1.json"
+  },
+  {
+    "ein": "480667209",
+    "organization": "THE KANSAS STATE UNIVERSITY FOUNDATION",
+    "original": "native100\\480667209\\attempt-1.html",
+    "sha256": "9608f2008116348ac78f965ce70ed87be5276389d030b9554f27e787c2d56f42",
+    "request_provenance": "native100\\480667209\\attempt-1.json"
+  },
+  {
+    "ein": "133480246",
+    "organization": "NAF \u2014 National Academy Foundation",
+    "original": "native100\\133480246\\attempt-1.html",
+    "sha256": "57b123137c4564b56b85c318d242eaedaa9fbe9005d28e4d08135d6d8fcbcc11",
+    "request_provenance": "native100\\133480246\\attempt-1.json"
+  },
+  {
+    "ein": "593085528",
+    "organization": "The LPGA Foundation",
+    "original": "native100\\593085528\\attempt-1.html",
+    "sha256": "361f4b45884165ec023cca7564c0054c58703004b4b576486d6a6f1708302d4b",
+    "request_provenance": "native100\\593085528\\attempt-1.json"
+  },
+  {
+    "ein": "430356250",
+    "organization": "A. T. STILL UNIVERSITY OF HEALTH SCIENCES",
+    "original": "native100\\430356250\\attempt-1.html",
+    "sha256": "203adf20e9f88cf4693766b51b4602ed001e6698e7e3a4d5db051ce02f5fcc52",
+    "request_provenance": "native100\\430356250\\attempt-1.json"
+  },
+  {
+    "ein": "841558631",
+    "organization": "Pulmonary Fibrosis Foundation",
+    "original": "native100\\841558631\\attempt-1.html",
+    "sha256": "50efb670c2decf6c7eed4aa7c08286c0df3743aa6a08d01be93a50fbc0687704",
+    "request_provenance": "native100\\841558631\\attempt-1.json"
+  },
+  {
+    "ein": "050306206",
+    "organization": "JOHNSON & WALES UNIVERSITY",
+    "original": "native100\\050306206\\attempt-1.html",
+    "sha256": "6932fa8ab250545d6ac9856b85d2f855b9e3ba144e62e4f77fbb68a1a3f70d63",
+    "request_provenance": "native100\\050306206\\attempt-1.json"
+  },
+  {
+    "ein": "381359264",
+    "organization": "W. K. Kellogg Foundation",
+    "original": "native100\\381359264\\attempt-1.html",
+    "sha256": "731ea7f287432190de044c9fca0421a5149398fa500698edc166fd087ff3ea43",
+    "request_provenance": "native100\\381359264\\attempt-1.json"
+  },
+  {
+    "ein": "821517696",
+    "organization": "AMALGAMATED CHARITABLE FOUNDATION, INC.",
+    "original": "native100\\821517696\\attempt-1.html",
+    "sha256": "aaa0d2fc1d0c5b14af7bd1752cbe77a036940d7cb52cafc904dd79378c580a01",
+    "request_provenance": "native100\\821517696\\attempt-1.json"
+  },
+  {
+    "ein": "050258810",
+    "organization": "BRYANT UNIVERSITY",
+    "original": "native100\\050258810\\attempt-1.html",
+    "sha256": "fb340fcec20efa20b66f69874065d61cb8c8c57e4ce9eb19cab2e261ba78755e",
+    "request_provenance": "native100\\050258810\\attempt-1.json"
+  },
+  {
+    "ein": "541668650",
+    "organization": "KINGSWAY CHARITIES, INC.",
+    "original": "native100\\541668650\\attempt-1.html",
+    "sha256": "8a337f2eb0afaed7030fae97761f733d998338369f594de30af0d0bae6155132",
+    "request_provenance": "native100\\541668650\\attempt-1.json"
+  },
+  {
+    "ein": "876000528",
+    "organization": "UTAH STATE UNIVERSITY",
+    "original": "native100\\876000528\\attempt-1.html",
+    "sha256": "67bd1d40fddc42509882f61e9b6f2f6f37b79d93adf4611fe6a813f6b2cb7349",
+    "request_provenance": "native100\\876000528\\attempt-1.json"
+  },
+  {
+    "ein": "930773613",
+    "organization": "International Horn Society",
+    "original": "native100\\930773613\\attempt-1.html",
+    "sha256": "ae2b9670d654b4135315bc98e31efdc9d505d53672a6dbebfe9e438c0d69da7a",
+    "request_provenance": "native100\\930773613\\attempt-1.json"
+  },
+  {
+    "ein": "751216660",
+    "organization": "SPCA OF TEXAS",
+    "original": "native100\\751216660\\attempt-1.html",
+    "sha256": "b72734f1a57fec1606d648798783926c2200555a34697e7951481b84f337375c",
+    "request_provenance": "native100\\751216660\\attempt-1.json"
+  },
+  {
+    "ein": "951744369",
+    "organization": "AZUSA PACIFIC UNIVERSITY",
+    "original": "native100\\951744369\\attempt-1.html",
+    "sha256": "bcf0f0128e672a48335516f735b4712d23758bc6ae5cc30a3a238a3d3442ad97",
+    "request_provenance": "native100\\951744369\\attempt-1.json"
+  },
+  {
+    "ein": "042375956",
+    "organization": "Outward Bound, Inc.",
+    "original": "native100\\042375956\\attempt-1.html",
+    "sha256": "4a2261d45248b13b7eaa57a166969569503601dda0d3acb99968db284b1c6125",
+    "request_provenance": "native100\\042375956\\attempt-1.json"
+  },
+  {
+    "ein": "590879015",
+    "organization": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+    "original": "native100\\590879015\\attempt-1.html",
+    "sha256": "01cea1491f591ad06088a18abb892bbd4d67847473bdd617e50c0cea2d03b0a5",
+    "request_provenance": "native100\\590879015\\attempt-1.json"
+  },
+  {
+    "ein": "840385934",
+    "organization": "Young Life",
+    "original": "native100\\840385934\\attempt-1.html",
+    "sha256": "f6522bd601bad5d35eaa917cc7cc2f331913ba4f9fcd70ab4fe7fdb3aea99be1",
+    "request_provenance": "native100\\840385934\\attempt-1.json"
+  },
+  {
+    "ein": "237124261",
+    "organization": "American Kidney Fund Inc.",
+    "original": "native100\\237124261\\attempt-1.html",
+    "sha256": "996225d48e824780ef3e929170d9fb0dc3c05bd943a490485e3be42b28523111",
+    "request_provenance": "native100\\237124261\\attempt-1.json"
+  },
+  {
+    "ein": "042104021",
+    "organization": "BOSTON FOUNDATION, INC.",
+    "original": "native100\\042104021\\attempt-1.html",
+    "sha256": "d29a052a7ee8216c076ac0edd1c46d4af134a423c0ac85aff252a76360066a12",
+    "request_provenance": "native100\\042104021\\attempt-1.json"
+  },
+  {
+    "ein": "910565006",
+    "organization": "SEATTLE UNIVERSITY",
+    "original": "native100\\910565006\\attempt-1.html",
+    "sha256": "5d658ccd06c7877737a32fe876012661e550cedbf5040ce91cfa558e5b6e38a7",
+    "request_provenance": "native100\\910565006\\attempt-1.json"
+  },
+  {
+    "ein": "042774441",
+    "organization": "CHILDREN'S HOSPITAL CORPORATION",
+    "original": "native100\\042774441\\attempt-1.html",
+    "sha256": "7381fa2407766a05a679565ca1d5a5302f6504501125878819fbadf029386a0c",
+    "request_provenance": "native100\\042774441\\attempt-1.json"
+  },
+  {
+    "ein": "363320440",
+    "organization": "Families of SMA \u2014 Cure SMA",
+    "original": "native100\\363320440\\attempt-1.html",
+    "sha256": "35311d0dda418cc92d10052715d1c7da0a6b3dd1177dffa3c8393baf643b326d",
+    "request_provenance": "native100\\363320440\\attempt-1.json"
+  },
+  {
+    "ein": "351044585",
+    "organization": "AMERICAN LEBANESE SYRIAN ASSOCIATED CHARITIES, INC. DBA ST JUDE CHILDREN'S RESEARCH HOSPITAL",
+    "original": "native100\\351044585\\attempt-1.html",
+    "sha256": "ed10e3688efd8604de6e49256e956dc26567f3ea0539e57bd6fbc7c57b038c7e",
+    "request_provenance": "native100\\351044585\\attempt-1.json"
+  },
+  {
+    "ein": "911935159",
+    "organization": "Fred Hutchinson Cancer Center",
+    "original": "native100\\911935159\\attempt-1.html",
+    "sha256": "5296f71255de1c0dcd8cf0e7b017d03881bccc379b8689bb4026219dce31d925",
+    "request_provenance": "native100\\911935159\\attempt-1.json"
+  },
+  {
+    "ein": "590624412",
+    "organization": "JACKSONVILLE UNIVERSITY",
+    "original": "native100\\590624412\\attempt-1.html",
+    "sha256": "5f9d9d427bf834e1645d03ed38895f85776ca4e6447baf854e8e22f6e24e802e",
+    "request_provenance": "native100\\590624412\\attempt-1.json"
+  },
+  {
+    "ein": "411429149",
+    "organization": "Pheasants Forever Inc.",
+    "original": "native100\\411429149\\attempt-1.html",
+    "sha256": "cd7f67ff0fd688bbd12a3dc2fcb8f38719c27198acbaeb9059e0563aa0d28a35",
+    "request_provenance": "native100\\411429149\\attempt-1.json"
+  },
+  {
+    "ein": "951643992",
+    "organization": "CHAPMAN UNIVERSITY",
+    "original": "native100\\951643992\\attempt-1.html",
+    "sha256": "d72afef6f8b24339beb478dde384d6bcd536f59ed7e4b4fa9251dc69c3232eaf",
+    "request_provenance": "native100\\951643992\\attempt-1.json"
+  },
+  {
+    "ein": "530210807",
+    "organization": "National Trust for Historic Preservation in the United States",
+    "original": "native100\\530210807\\attempt-1.html",
+    "sha256": "6fe76fb138ebf270a7a217f64431e5be35c2593f65ef64a361802df2e8d75c42",
+    "request_provenance": "native100\\530210807\\attempt-1.json"
+  },
+  {
+    "ein": "135596846",
+    "organization": "AMERICAN UNIVERSITY OF BEIRUT",
+    "original": "native100\\135596846\\attempt-1.html",
+    "sha256": "32376d486650574b920c4c093cf34c0002bcf89f68aaaa30952f105e19f698ab",
+    "request_provenance": "native100\\135596846\\attempt-1.json"
+  },
+  {
+    "ein": "860138043",
+    "organization": "ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC",
+    "original": "native100\\860138043\\attempt-1.html",
+    "sha256": "69298da2f4211aad8bfc2c63988374b01f24ed9878ba76c756e0186059d9519c",
+    "request_provenance": "native100\\860138043\\attempt-1.json"
+  },
+  {
+    "ein": "860481941",
+    "organization": "Make-A-Wish Foundation of America",
+    "original": "native100\\860481941\\attempt-1.html",
+    "sha256": "d53a4e1618bedcd6e7fc66f8cc5426c7060f45478314833bf9d3f0ba68bbc8cd",
+    "request_provenance": "native100\\860481941\\attempt-1.json"
+  },
+  {
+    "ein": "133871360",
+    "organization": "AMERICAN CIVIL LIBERTIES UNION, INC.",
+    "original": "native100\\133871360\\attempt-1.html",
+    "sha256": "953362cb9fb6c7c8634816ec514d599df6e6a46ea5853800f74ca8e90363e570",
+    "request_provenance": "native100\\133871360\\attempt-1.json"
+  },
+  {
+    "ein": "474444592",
+    "organization": "CMI Employee Appreciation Fund",
+    "original": "native100\\474444592\\attempt-1.html",
+    "sha256": "8e8a8c06487ecd175cbd2490a03132657f966102c22c3ba65919d6d41e689d99",
+    "request_provenance": "native100\\474444592\\attempt-1.json"
+  },
+  {
+    "ein": "330373000",
+    "organization": "United Through Reading",
+    "original": "native100\\330373000\\attempt-1.html",
+    "sha256": "e473a2a4bbf64588cd70599ae8995f55adbb3a9c791a43796ece1024e1fd73a4",
+    "request_provenance": "native100\\330373000\\attempt-1.json"
+  },
+  {
+    "ein": "382822017",
+    "organization": "BETHANY CHRISTIAN SERVICES",
+    "original": "native100\\382822017\\attempt-1.html",
+    "sha256": "9bfb04fc5517e4ac4b32119b2f2dfc0e1b3b13bdac020ec02d9573d7246efcd4",
+    "request_provenance": "native100\\382822017\\attempt-1.json"
+  },
+  {
+    "ein": "844814993",
+    "organization": "50BY40 INC",
+    "original": "native100\\844814993\\attempt-1.html",
+    "sha256": "33fbea73af5725f6ef06cee1cf87484d72f33d6ceb4cb7a06964ea840953981f",
+    "request_provenance": "native100\\844814993\\attempt-1.json"
+  },
+  {
+    "ein": "132574963",
+    "organization": "Lutheran World Relief Inc.",
+    "original": "native100\\132574963\\attempt-1.html",
+    "sha256": "3562ada197ebb4f5dd1944af275e2eb343b5b5372125e12437d0074d3187732e",
+    "request_provenance": "native100\\132574963\\attempt-1.json"
+  }
+]
