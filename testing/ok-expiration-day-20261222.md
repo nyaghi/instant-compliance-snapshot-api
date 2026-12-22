@@ -1,0 +1,11 @@
+# Oklahoma expiration-day correction
+
+On December 21, Partnership for Civil Justice Fund's original filing 4312425547 showed In Existence. Its issued certificate 74201320002 expires December 22, 2026. On December 22 the product and its automatic retry read Expired with that same certificate. The existing `due >= today` conflict guard rejected expiration day itself, leaving an inconclusive result and no completed evidence archive.
+
+The candidate limits that conflict to a genuinely future certificate. For an explicit Expired status on the certificate's own expiration day, it calls the master's existing `licensed_charity_status` normalization, returns Delinquent, retains the actual expiration date, explains the state status and archives the original certificate through the existing path. Active/In Existence records due today remain Upcoming Filing. Future-date conflicts, certificate identity, filing selection, document/page-count checks, signatures, budgets, recovery scheduling and connector behavior are unchanged. Runtime behavior contains no organization-specific values.
+
+The original four-page source certificate is preserved byte for byte with SHA-256 provenance. The separately retained December 21 composite preserves the detail and first certificate page. Seven new test methods include the real scanned certificate in a clearly supplemental record/frozen-clock harness. Generated records are not source-backed organization coverage. All 36 applicable backend test methods pass. The previous deployed build fails the two expiration-day regressions and passes the five other new controls. The local browser tests could not start because their pinned Chromium executable is absent; their setup failures are not product passes. The unrelated old 500-model JavaScript harness requires external model inputs and is not represented as independent evidence or as passed.
+
+The 100-organization full source-backed gate is not complete. Archived PDF references and generated tests do not meet it. A one-time focused exception was requested explicitly because the user's AGENTS.md requires that gate before live validation. No deployment or live pass is authorized by this document. Any user decision and fresh results belong in the current QA note and evidence report.
+
+Candidate release: 29.2AAV. Connector: 0.6.147, unchanged. Production is outside scope.

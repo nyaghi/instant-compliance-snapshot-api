@@ -384,7 +384,7 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
                        "The certificate's identity and stated expiration could not both be confirmed."}:
             return incomplete(reading)
         raise ValueError(f"Oklahoma document {latest['document']}: {reading}")
-    if status == "Expired" and due >= date.today():
+    if status == "Expired" and due > date.today():
         raise ValueError(f"Oklahoma filing {identifier} is Expired but document {latest['document']} "
                          f"gives an expiration of {due.isoformat()}. Review the conflicting dates.")
     second = None
@@ -420,6 +420,13 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
     selected = "matched the completed registry search" if scope.get("kind") == "ok-first-pass-v1" else "was selected by the user"
     note = (f"Oklahoma filing {identifier} {selected} and lists {detail['name']} as {status}. "
             f"The latest registration certificate, document {latest['document']}, gives an expiration of {due.isoformat()}.")
+    final_status = master.status_from_calendar_date(due)
+    if status == "Expired" and due == date.today():
+        # An explicit expiry on the certificate's own expiration day is not a
+        # future-period conflict. Use the master's existing adverse-status rule.
+        final_status = master.licensed_charity_status(status, due)
+        note += (" The registry already reports Expired on the certificate's expiration date; "
+                 "CharityClarity therefore reports Delinquent from that explicit state status.")
     capture_note = "Verified entity detail followed by the original first page of its registration certificate."
     if certificate_only:
         explanation = ("The registry detail image moved during capture." if detail["capture_error"] == "layout_changed"
@@ -434,7 +441,7 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
                                       record_name=detail["name"], organization_name=name, public_text=note,
                                       capture_note=capture_note)
     ref = state_snapshots.archive(asset, state="OK", ein=scope["ein"], run_id=scope["id"], store=store)
-    return dict(state="OK", ein=scope["ein"], organization_name=name, status=master.status_from_calendar_date(due),
+    return dict(state="OK", ein=scope["ein"], organization_name=name, status=final_status,
                 reason_code="OK_VERIFIED_CERTIFICATE" if scope.get("kind") == "ok-first-pass-v1" else "OK_USER_SELECTED_VERIFIED_CERTIFICATE", success=True, comments=note, source_note=note,
                 source_url=detail["url"], matched_registry_identifier=identifier, matched_registry_name=detail["name"],
                 computed_due_date=due.isoformat(), raw_status_text=f"{status} | {latest['document']} | Certificate Expiration Date: {due.isoformat()}",

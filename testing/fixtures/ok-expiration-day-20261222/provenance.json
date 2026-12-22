@@ -1,0 +1,18 @@
+{
+  "organization": "Partnership for Civil Justice Fund",
+  "ein": "262851211",
+  "source_filing": "4312425547",
+  "source_document": "74201320002",
+  "captured_at": "2026-12-21",
+  "source_status_at_capture": "In Existence",
+  "certificate_printed_expiration": "2026-12-22",
+  "archive_sha256": "a874c64f22d400c7ab393c22c69494358610a46d70bd8f4354b9e87de61fe657",
+  "archive_scope": "Exact retained two-page composite: original detail image and original first page of four-page issued certificate. Not the entire original filing.",
+  "reported_failure": "December 22 run and automatic retry read Expired with this same certificate/expiration; old >= guard rejected it.",
+  "regression_scope": "Actual four-page source certificate interpreted by the real OCR/identity/expiration parser, in a supplemental generated-record and frozen-clock recovery harness. Does not count toward 100 complete source-search replay cases.",
+  "full_original_file": "74201320002.pdf",
+  "full_original_sha256": "a100df580304553b35e7dfefe67d7c7d7b87b894ea3acc1163a9dba31792ecbf",
+  "full_original_pages": 4,
+  "full_original_source_url": "https://business.sos.ok.gov/CharityDocs/74201320002.pdf",
+  "full_original_retained_capture": "dec11-concurrent/74201320002.pdf"
+}
