@@ -1,1 +1,2 @@
-*.html -text
+# Original response bytes include source whitespace and CRLF, not code edits.
+*.html -text -diff
