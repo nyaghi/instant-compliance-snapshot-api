@@ -1530,6 +1530,11 @@ async function performRegistryQueryInner(job, query) {
       diagnostic('ms-command',job,`reuse=${reuse} ms=${Date.now()-started} ${result?.ok?'complete':result?.reason||'incomplete'}`);
       if(P.TRIAL_ORIGIN && result?.ms_diagnostic)
         diagnostic('ms-page',job,JSON.stringify(result.ms_diagnostic));
+      if (reuse && result?.reason === 'NY_CONNECTOR_MS_SEARCH_DENIED')
+        result = await msRetryPartialSearch(job, query, result);
+      // The delayed same-form retry can itself stall. Apply the existing
+      // fresh-form recovery to that result too, under the same job deadline
+      // and source-denial/cooldown exclusions as the original submission.
       if(reuse && !result?.ok && !['NY_CONNECTOR_MS_SEARCH_UNAVAILABLE','NY_CONNECTOR_MS_SEARCH_REJECTED',
           'NY_CONNECTOR_MS_SEARCH_DENIED','NY_CONNECTOR_MS_SEARCH_INTERRUPTED','NY_CONNECTOR_MS_SEARCH_COOLDOWN'].includes(result?.reason)
           && job.activeExpiresAt-Date.now()>35000) {
@@ -1538,8 +1543,6 @@ async function performRegistryQueryInner(job, query) {
         result=await wfAwait(job,"registry-worker.js:performRegistryQuery:977:15:await",()=>(registryMessage(job,{action:'registry-ms',query,
           budgetMs:Math.max(1,Math.min(30000,job.activeExpiresAt-Date.now()))})));
       }
-      if (reuse && result?.reason === 'NY_CONNECTOR_MS_SEARCH_DENIED')
-        result = await msRetryPartialSearch(job, query, result);
       job.msReusableForm=result?.ok===true;
       return wfReturn(job,"registry-worker.js:performRegistryQuery:981:6:return",(result));
     }

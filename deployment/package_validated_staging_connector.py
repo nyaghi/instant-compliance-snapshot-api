@@ -19,13 +19,13 @@ def verified_files(source=SOURCE):
     source=Path(source)
     expected=json.loads((ROOT/'staging_connector_hashes.json').read_text())
     files={p.name:p.read_bytes() for p in source.iterdir() if p.is_file() and p.name!='.gitattributes'}
-    if set(files)!=set(expected) or len(files)!=21:
+    if set(files)!=set(expected) or len(files)!=36:
         raise ValueError('Staging connector file inventory differs from validated package')
     for name,data in files.items():
         if hashlib.sha256(data).hexdigest()!=expected[name]:
             raise ValueError('Staging connector bytes differ: '+name)
     manifest=json.loads(files['manifest.json'])
-    if (manifest['version']!='0.6.135' or manifest['name']!='CharityClarity — DC License Period'
+    if (manifest['version']!='0.6.146' or manifest['name']!='CharityClarity — MS Recovery'
             or manifest['host_permissions'][0]!=ORIGIN+'/*'
             or any('compliance-express.com' in h for h in manifest['host_permissions'])):
         raise ValueError('Staging package identity or isolation changed')
@@ -33,6 +33,7 @@ def verified_files(source=SOURCE):
     if ('const TRIAL_ORIGIN = '+json.dumps(ORIGIN)+';') not in protocol or 'const APP_ORIGINS = Object.freeze([TRIAL_ORIGIN]);' not in protocol:
         raise ValueError('Isolated staging origin binding changed')
     referenced={manifest['background']['service_worker']}
+    referenced.add(manifest['options_page'])
     referenced.update(name for script in manifest['content_scripts'] for name in script['js'])
     for name,data in files.items():
         if name.endswith('.js'):

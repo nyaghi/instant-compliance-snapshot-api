@@ -1,0 +1,35 @@
+[
+  {
+    "case": "028-208084828",
+    "name": "Center for a New American Security, Inc.",
+    "ein": "208084828",
+    "reviewed_aliases": [
+      "CENTER FOR A NEW AMERICAN SECURITY, INC.",
+      "Center For New American Security Inc",
+      "CNAS"
+    ],
+    "index": 28,
+    "proof": "CNAS"
+  },
+  {
+    "case": "063-381359264",
+    "name": "W. K. Kellogg Foundation",
+    "ein": "381359264",
+    "reviewed_aliases": [
+      "W.K. KELLOGG FOUNDATION",
+      "W K Kellogg Foundation"
+    ],
+    "index": 63,
+    "proof": "K Kellogg"
+  },
+  {
+    "case": "094-844814993",
+    "name": "50BY40 INC",
+    "ein": "844814993",
+    "reviewed_aliases": [
+      "50BY40, INC."
+    ],
+    "index": 94,
+    "proof": "50BY40 INC"
+  }
+]

@@ -9778,12 +9778,13 @@ def ms_browser_lookup(org, evidence, alternate_names=(), *, ms_recovery='', ms_s
             continue
         query = {'state': 'MS', 'operation': 'search', 'name': name}
         source_rows = ms_browser_clean_evidence(evidence(query), query)['rows']
-        # A completed empty Contains search also covers its exact repeated
-        # phrase inside a longer name. A dash *within* the phrase still needs
-        # a separate search, as do reviewed aliases without that phrase.
-        repeated_empty = (not source_rows and re.fullmatch(r'([A-Za-z]+) \1', name, re.I)
-                          and bool(distinctive_match_tokens(name)))
-        if repeated_empty or (coverage_term and name == coverage_term) or (re.fullmatch(r'[A-Za-z ]+', name) and len(distinctive_match_tokens(name)) >= 2):
+        # A complete empty Contains response covers longer literal spellings
+        # containing that same phrase, including acronym and digit-bearing
+        # names. Internal punctuation and different aliases still need their
+        # own searches. Failed or incomplete responses never reach this step.
+        empty_literal = (not source_rows and re.fullmatch(r'[A-Za-z0-9 ]+', name)
+                         and bool(distinctive_match_tokens(name)))
+        if empty_literal or (coverage_term and name == coverage_term) or (re.fullmatch(r'[A-Za-z ]+', name) and len(distinctive_match_tokens(name)) >= 2):
             completed_phrases.append(name)
         # Complete source rows remain intact in evidence. Identical repeated
         # filings are one candidate, not competing identity matches.
@@ -32774,7 +32775,7 @@ NY_TRIAL_CONNECTOR_VERSIONS = frozenset({
     '0.6.118', '0.6.119', '0.6.120', '0.6.121', '0.6.124', '0.6.125', '0.6.126', '0.6.127',
     '0.6.128', '0.6.129', '0.6.130', '0.6.131', '0.6.132', '0.6.133', '0.6.134', '0.6.135',
     '0.6.136', '0.6.137', '0.6.138', '0.6.139', '0.6.140', '0.6.141', '0.6.142', '0.6.143',
-    '0.6.144', '0.6.145',
+    '0.6.144', '0.6.145', '0.6.146',
 })
 NY_TRIAL_BROWSER_DETAIL_VERSIONS = frozenset(
     version for version in NY_TRIAL_CONNECTOR_VERSIONS

@@ -1,0 +1,159 @@
+{
+  "scope": "Exact independent native responses from three organizations. Routing regression only; not three full qualified cases. Original HTTP bodies unmodified.",
+  "captures": [
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/search-01.json",
+      "file": "native100/028-208084828/search-39735bf152505bbc3e096a7829739a089e8d5b3f05c52cb369b87b9c28477515.json",
+      "sha256": "39735bf152505bbc3e096a7829739a089e8d5b3f05c52cb369b87b9c28477515",
+      "bytes": 6524
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/search-02.json",
+      "file": "native100/028-208084828/search-1507831b1bf337216a4557c95d07c9acf268b230354c8a06ed4971641175eb24.json",
+      "sha256": "1507831b1bf337216a4557c95d07c9acf268b230354c8a06ed4971641175eb24",
+      "bytes": 6440
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/search-03.json",
+      "file": "native100/028-208084828/search-08e2c07de8d4e740c126152bf725c7c81e3892a59a3f12d543beb54f911fde3a.json",
+      "sha256": "08e2c07de8d4e740c126152bf725c7c81e3892a59a3f12d543beb54f911fde3a",
+      "bytes": 6494
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/search-04.json",
+      "file": "native100/028-208084828/search-273502ada269e62eea11a1963b507e14479ef5a0971409b393596b14a1e2c1ce.json",
+      "sha256": "273502ada269e62eea11a1963b507e14479ef5a0971409b393596b14a1e2c1ce",
+      "bytes": 6506
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-01.json",
+      "file": "native100/028-208084828/search-e500ccd1c4f82ec84ef362e1eacfaa26029a28439619483ec54b6b0f1211e14d.json",
+      "sha256": "e500ccd1c4f82ec84ef362e1eacfaa26029a28439619483ec54b6b0f1211e14d",
+      "bytes": 6511
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-02.json",
+      "file": "native100/028-208084828/search-aad327f7924744d52d484872e8778d1d82a26cb172945b818cc45539a12ae29e.json",
+      "sha256": "aad327f7924744d52d484872e8778d1d82a26cb172945b818cc45539a12ae29e",
+      "bytes": 6415
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-03.json",
+      "file": "native100/028-208084828/search-0a7440112201822baa6fe3d98202ebb5f0a4bfc246363f7b7e1de80adda40271.json",
+      "sha256": "0a7440112201822baa6fe3d98202ebb5f0a4bfc246363f7b7e1de80adda40271",
+      "bytes": 6488
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-04.json",
+      "file": "native100/028-208084828/search-e4513d7e31574c6f096d315e33776ff9961fa6301439b4074cb01893e85bfd44.json",
+      "sha256": "e4513d7e31574c6f096d315e33776ff9961fa6301439b4074cb01893e85bfd44",
+      "bytes": 6500
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-05.json",
+      "file": "native100/028-208084828/search-27675f68261cd4aed8021795b234bc787bfe622395b7602a2efd2a6756d28945.json",
+      "sha256": "27675f68261cd4aed8021795b234bc787bfe622395b7602a2efd2a6756d28945",
+      "bytes": 6500
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-06.json",
+      "file": "native100/028-208084828/search-3676694b809b5ad52ea56bee4383e1f59d573c6c6586c729e287972a44106228.json",
+      "sha256": "3676694b809b5ad52ea56bee4383e1f59d573c6c6586c729e287972a44106228",
+      "bytes": 6428
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-07.json",
+      "file": "native100/028-208084828/search-9c4561c2dfd7cc7d53f94833c73d064253546e44de9a6408a366257426657e1d.json",
+      "sha256": "9c4561c2dfd7cc7d53f94833c73d064253546e44de9a6408a366257426657e1d",
+      "bytes": 6428
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-08.json",
+      "file": "native100/028-208084828/search-ab086541416a6c7bd96ef2cd3f1a3978930763e54c523cd3502c3360b65ff7d5.json",
+      "sha256": "ab086541416a6c7bd96ef2cd3f1a3978930763e54c523cd3502c3360b65ff7d5",
+      "bytes": 6431
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-09.json",
+      "file": "native100/028-208084828/search-3d8d83fb0dd194d0dfa75ad2d2c489c3362c42df2554fc9ee2bd4a812d8d68f7.json",
+      "sha256": "3d8d83fb0dd194d0dfa75ad2d2c489c3362c42df2554fc9ee2bd4a812d8d68f7",
+      "bytes": 6430
+    },
+    {
+      "case": "028-208084828",
+      "original_relative_path": "native100/028-208084828/exact-query-supplements/search-10.json",
+      "file": "native100/028-208084828/search-cd2771afb9863173587087711e5855de96d867def52c039ac1eea19d2c0870c9.json",
+      "sha256": "cd2771afb9863173587087711e5855de96d867def52c039ac1eea19d2c0870c9",
+      "bytes": 6433
+    },
+    {
+      "case": "063-381359264",
+      "original_relative_path": "native100/063-381359264/search-01.json",
+      "file": "native100/063-381359264/search-3b9c0a81fb9bb482ef3075a771336242d33667fe85f07eab811ea1e67f3b37fb.json",
+      "sha256": "3b9c0a81fb9bb482ef3075a771336242d33667fe85f07eab811ea1e67f3b37fb",
+      "bytes": 6476
+    },
+    {
+      "case": "063-381359264",
+      "original_relative_path": "native100/063-381359264/search-02.json",
+      "file": "native100/063-381359264/search-21cdb0e48848ab00c3407edd5fb096d24c202f8beaedd151fcddc687e0fc620a.json",
+      "sha256": "21cdb0e48848ab00c3407edd5fb096d24c202f8beaedd151fcddc687e0fc620a",
+      "bytes": 6472
+    },
+    {
+      "case": "063-381359264",
+      "original_relative_path": "native100/063-381359264/search-03.json",
+      "file": "native100/063-381359264/search-dfc6a287bfbead62cf9533d1c0f9ac9ceaafbe1b03d147241a4a62f5ad8ea9c3.json",
+      "sha256": "dfc6a287bfbead62cf9533d1c0f9ac9ceaafbe1b03d147241a4a62f5ad8ea9c3",
+      "bytes": 6469
+    },
+    {
+      "case": "063-381359264",
+      "original_relative_path": "native100/063-381359264/exact-query-supplements/search-01.json",
+      "file": "native100/063-381359264/search-b8775880d756c4908f2edae740f7f0a9e3920c4d8373b080d59db936274e259e.json",
+      "sha256": "b8775880d756c4908f2edae740f7f0a9e3920c4d8373b080d59db936274e259e",
+      "bytes": 6430
+    },
+    {
+      "case": "094-844814993",
+      "original_relative_path": "native100/094-844814993/search-01.json",
+      "file": "native100/094-844814993/search-83d150549ce09e50f480d7c268975bee7fa3fb9f6c4d2cc9de9f3c52a0489b58.json",
+      "sha256": "83d150549ce09e50f480d7c268975bee7fa3fb9f6c4d2cc9de9f3c52a0489b58",
+      "bytes": 6434
+    },
+    {
+      "case": "094-844814993",
+      "original_relative_path": "native100/094-844814993/search-02.json",
+      "file": "native100/094-844814993/search-512153f22fa204ff05d04f623fcc3e35f623e5c28176fb4f5b45ae902b30c28a.json",
+      "sha256": "512153f22fa204ff05d04f623fcc3e35f623e5c28176fb4f5b45ae902b30c28a",
+      "bytes": 6440
+    },
+    {
+      "case": "094-844814993",
+      "original_relative_path": "native100/094-844814993/search-03.json",
+      "file": "native100/094-844814993/search-ec681bb7a441881623ec7fb36ca5637e1631f55f04b5c53febf28ff66185e556.json",
+      "sha256": "ec681bb7a441881623ec7fb36ca5637e1631f55f04b5c53febf28ff66185e556",
+      "bytes": 6433
+    },
+    {
+      "case": "094-844814993",
+      "original_relative_path": "native100/094-844814993/exact-query-supplements/search-01.json",
+      "file": "native100/094-844814993/search-2cb1516db9556d67bd8fc308fec653d088d4c88f6ccb3999f5e038ef953846ba.json",
+      "sha256": "2cb1516db9556d67bd8fc308fec653d088d4c88f6ccb3999f5e038ef953846ba",
+      "bytes": 6446
+    }
+  ]
+}

@@ -1,0 +1,2893 @@
+{
+  "scope": "Independent own-source evidence inventory; original captures remain preserved locally. Retries/aliases/captures do not increase the100-organization count. No synthetic records counted.",
+  "organizations": [
+    {
+      "index": 1,
+      "case": "001-851398171",
+      "ein": "851398171",
+      "organization_name": "The Farmlink Project",
+      "expected_outcome": "Current",
+      "actual_outcome": "Current",
+      "receipt_sha256": "103e7576c944719302e702a10f60a296e3d4b47ac88b19652c798e216a739e7d",
+      "native_sources": [
+        {
+          "relative_path": "native100/001-851398171/attempt-2/search-01.json",
+          "sha256": "731d763c22f42fe5e26b6676c046bf180e3f90a8738fa16a7372e7443fb3427b"
+        },
+        {
+          "relative_path": "native100/001-851398171/attempt-2/search-02.json",
+          "sha256": "e9c10f43be2acd5d3628535647e2d0f20ee3d48882015007dde8873f2b8cd7d4"
+        },
+        {
+          "relative_path": "native100/001-851398171/exact-query-supplements/search-01.json",
+          "sha256": "f38ec8c77e0c8f524719d8aa64f04be87ea67fc4d8687235738707d55ca67ec7"
+        },
+        {
+          "relative_path": "native100/001-851398171/initial-recovery-observation/search-01.json",
+          "sha256": "0cf588490fbf77ed2fbd0a9e9c140665659aae494528f3e762efbd177d68a81e"
+        },
+        {
+          "relative_path": "native100/001-851398171/search-01.json",
+          "sha256": "d9d2c9946db4e2aae33681e6621bd1024de78bb7ba256a98458788bc877b6e8b"
+        },
+        {
+          "relative_path": "native100/001-851398171/search-02.json",
+          "sha256": "b1374c0b415011f374b666a49ef86fff520a6a126745990fdac13359e0176d19"
+        },
+        {
+          "relative_path": "native100/001-851398171/attempt-2/detail-100034186.json",
+          "sha256": "e9abf204bc46439f9732c6ff94b462d5626ed23b2cd9be627066c1aa03312531",
+          "image_sha256": "7485647c4db16ca9d3832b7f243d57ac0250e62b3e9ac2e38f7d5cb360d6f226"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "case": "002-300104507",
+      "ein": "300104507",
+      "organization_name": "Ali Forney Center",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "01a3592ceae34675a0bc018ad7260aad9b4f6424ac27b29692ff982b7f6e306e",
+      "native_sources": [
+        {
+          "relative_path": "native100/002-300104507/attempt-2/search-01.json",
+          "sha256": "67f028870d997105ae85ad5f68c3e29e9298635781eee7094a9c3c809962c4c4"
+        },
+        {
+          "relative_path": "native100/002-300104507/exact-query-supplements/search-01.json",
+          "sha256": "73a08a9f4da6d427fc2d3514d2e60f55235bc5ee6e25a4788256f026d1124f32"
+        },
+        {
+          "relative_path": "native100/002-300104507/exact-query-supplements/search-02.json",
+          "sha256": "73572c9f362714cde6153a743d4bd22250773409e4b03ed2630a0025bdc49a86"
+        },
+        {
+          "relative_path": "native100/002-300104507/exact-query-supplements/search-03.json",
+          "sha256": "63e4dd0ed6bfad1e9404330d88c8b69c3693f957c3bd1dc0d44adc0dcb6d63cd"
+        },
+        {
+          "relative_path": "native100/002-300104507/exact-query-supplements/search-04.json",
+          "sha256": "e8228e219961fd44b32b99867a48de37d42a52a0cedf8a3f0b76ec8d9c782d9f"
+        },
+        {
+          "relative_path": "native100/002-300104507/exact-query-supplements/search-05.json",
+          "sha256": "3acb2583da7345d33687a26c28c514eb20785fb8788cfa889e7fd99a9077d4a5"
+        },
+        {
+          "relative_path": "native100/002-300104507/exact-query-supplements/search-06.json",
+          "sha256": "5190ef60fea3d48877d0d861bd14fdff202aba8a9a3f2f82597afbac997242a4"
+        },
+        {
+          "relative_path": "native100/002-300104507/exact-query-supplements/search-07.json",
+          "sha256": "2f2fff4f1bd333b910a2fafb239db8d51cadab648fc65d497790fe3239a6ea1b"
+        },
+        {
+          "relative_path": "native100/002-300104507/exact-query-supplements/search-08.json",
+          "sha256": "2e51b921cc114af687c64ee265fa186fb15a8aac615e035705929516c7f135e3"
+        },
+        {
+          "relative_path": "native100/002-300104507/initial-recovery-observation/search-01.json",
+          "sha256": "53b65e06e5d37460ca3a9743b85aa297a9e39d734898d065cbe839dec20ea5e9"
+        },
+        {
+          "relative_path": "native100/002-300104507/search-01.json",
+          "sha256": "8fce5fcb1e042b7d83833d72215c278b35d7ba60838667debbb4561e73828fcc"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "case": "003-208095826",
+      "ein": "208095826",
+      "organization_name": "Feeding Matters, Inc.",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "b20de041c021794059ae937c9a6eb195aafc4f03af78cef4c61a3d90c54453e2",
+      "native_sources": [
+        {
+          "relative_path": "native100/003-208095826/search-01.json",
+          "sha256": "dc6ec2821053691d0c70cfbe062f04b39eb515e3cdafa71b167214214571e9f5"
+        },
+        {
+          "relative_path": "native100/003-208095826/search-02.json",
+          "sha256": "7ccb65b173af60e7aefb8e496920e1fd93cfc10a9640fe16a7f6b1768d53e359"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "case": "004-475438012",
+      "ein": "475438012",
+      "organization_name": "GreenWave Organization Corp",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "d034deef470028cd7e4e00ac595603722829678191e9bf8cc6d68e9c763d7b60",
+      "native_sources": [
+        {
+          "relative_path": "native100/004-475438012/search-01.json",
+          "sha256": "147aac11ff2cf2a8fc517cb21487b2cfe9a1e5ae8c8e7142004ac3b3ec0d8559"
+        },
+        {
+          "relative_path": "native100/004-475438012/detail-100035559.json",
+          "sha256": "da674c65037dcf065b82b764fba2506153142a676b5955f6f306759f4bb4ee86",
+          "image_sha256": "2b4c5a6a6094754e537390f9c7cd8d6461c75113496e3678390f48c2f864c7d0"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "case": "005-330862531",
+      "ein": "330862531",
+      "organization_name": "Ocean Discovery Institute",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "e23f904e97b1dda4655bad90f802b5ac749797ba48b21889547c4e038fff87df",
+      "native_sources": [
+        {
+          "relative_path": "native100/005-330862531/initial-recovery-observation/search-01.json",
+          "sha256": "9550191a14e0bacee7d47d0a42ec35363fc1181c42d48a39dbb01d0488e44ba1"
+        },
+        {
+          "relative_path": "native100/005-330862531/search-01.json",
+          "sha256": "82b4da5ffafe3d9bb4bf4af5975befb42073cc2cf764e0c6097d7d22f7406be3"
+        },
+        {
+          "relative_path": "native100/005-330862531/search-02.json",
+          "sha256": "29a206fc4c6c60815799d9f64ae94b69eb0de6a0ffcbe92992caf664da45994d"
+        },
+        {
+          "relative_path": "native100/005-330862531/search-04.json",
+          "sha256": "092646754fa5ce19d1bb226ad9e6eb7d2f85dc71ae7c6cddc004a68a5a7a8fb7"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "case": "006-527082731",
+      "ein": "527082731",
+      "organization_name": "Morgan Stanley Global Impact Funding Trust, Inc.",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "52a917830007de05c5d83e89916a37535464e36c1e63e4a0180692d1254ed1a2",
+      "native_sources": [
+        {
+          "relative_path": "native100/006-527082731/search-01.json",
+          "sha256": "33764353eecb40b938ec63e036f9f0b3d9d803224afdaeeadf420341de9abc48"
+        },
+        {
+          "relative_path": "native100/006-527082731/detail-100001312.json",
+          "sha256": "aed153150ac0b600fa3fd4229d76f8bbe038f37fdad7a4926ec8900905d7374f",
+          "image_sha256": "b7ac8f78e24555d248e0d32bc7aeeb627c0ebced63da7b7584012e9b953862af"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "case": "007-812593815",
+      "ein": "812593815",
+      "organization_name": "Young Voices",
+      "expected_outcome": "Current",
+      "actual_outcome": "Current",
+      "receipt_sha256": "9e2513a8c1af0e737bd6cabe9e30ed08927f07776f8ee8dbb3f830cf743e6861",
+      "native_sources": [
+        {
+          "relative_path": "native100/007-812593815/search-01.json",
+          "sha256": "0ac513f05feb8be06686eabe074ee0e1a492dbee8f51eaa6d273ac1dafda48eb"
+        },
+        {
+          "relative_path": "native100/007-812593815/detail-100037201.json",
+          "sha256": "91fa51c318f2893bb6307e67aded87e1da8d638872bfa540980fbd0931fe475a",
+          "image_sha256": "bddf5de87df9f877d723079640ff17e88a3086f0f851106c301157d428b2861f"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "case": "008-560532129",
+      "ein": "560532129",
+      "organization_name": "DUKE UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "a172823eeeba3bd4d43cb2cd4919d8030859cac4f092d1031531ca1f0c87da21",
+      "native_sources": [
+        {
+          "relative_path": "native100/008-560532129/search-01.json",
+          "sha256": "0b8b3b3043d807f96dc5ddb38cee3b1497d16eb50b69526a62838d53de7ecd27"
+        },
+        {
+          "relative_path": "native100/008-560532129/detail-100016668.json",
+          "sha256": "db9446fa9c2c179127c42c8b25e0f91f9d6b05393b34d8883992758ca4a4f2af",
+          "image_sha256": "32e3621917cec1ff76b2b2b957bf9a54b02083ec28161f307b822bf63056402f"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "case": "009-371665745",
+      "ein": "371665745",
+      "organization_name": "Zearn",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "34b2991df30837f3688ea01a619ea0428ba4a29b9ccac42c26ceca6e26f2fe37",
+      "native_sources": [
+        {
+          "relative_path": "native100/009-371665745/search-01.json",
+          "sha256": "55b89215211b100ed4b231c74fd3923c4eb3730f8b0e5dc760289b2bdedf2f73"
+        },
+        {
+          "relative_path": "native100/009-371665745/search-02.json",
+          "sha256": "c8958946eb7b5884bf73d704475dddc2a44621ce918f8992eb320c93d64f95a4"
+        },
+        {
+          "relative_path": "native100/009-371665745/search-03.json",
+          "sha256": "712a92c8b8f29a3e19c8327da1eb5dd80d55363a7e4d015130bc6b17096f62b0"
+        },
+        {
+          "relative_path": "native100/009-371665745/search-04.json",
+          "sha256": "44d686108387d5f2ffc19c9ecf9e5316d618de5c2504ec3569d45088c281bce9"
+        },
+        {
+          "relative_path": "native100/009-371665745/search-05.json",
+          "sha256": "249502a62357b35135125cc2256552e4b11464806e66ef137b7c0f46791b55b6"
+        },
+        {
+          "relative_path": "native100/009-371665745/search-06.json",
+          "sha256": "b332257f56def5525dfb35a3d480dabda2eaa50944d84af58f6e7fd6bd73f1d1"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "case": "010-141959018",
+      "ein": "141959018",
+      "organization_name": "Children and Nature Network",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "5bac5bdc49a6bbcbdb081fb6a761c6e389d21c58647903c6e1524018a8ad5596",
+      "native_sources": [
+        {
+          "relative_path": "native100/010-141959018/exact-query-supplements/search-01.json",
+          "sha256": "bb82760ea528933d81bfadbafb6bbd6fc3a3e4d2f644ace41dd967d3c259397c"
+        },
+        {
+          "relative_path": "native100/010-141959018/exact-query-supplements/search-02.json",
+          "sha256": "53f8964051e826f65a53db98ef43d58e36f38703c7b2529e41890879d78eda27"
+        },
+        {
+          "relative_path": "native100/010-141959018/exact-query-supplements/search-03.json",
+          "sha256": "0f5ddb45c1989a1bfd306babbf7ac818bac7ce23bb43f376097bc9773684516c"
+        },
+        {
+          "relative_path": "native100/010-141959018/exact-query-supplements/search-04.json",
+          "sha256": "bf402ae5a83b3b64fc091e6f7345b6f052363b90baf31fbc8cd2cac1a29579c8"
+        },
+        {
+          "relative_path": "native100/010-141959018/exact-query-supplements/search-05.json",
+          "sha256": "dbc37a5022131c2ae09ef5960e521b023c559b21429f47a692d7f05acc9c0cb6"
+        },
+        {
+          "relative_path": "native100/010-141959018/exact-query-supplements/search-06.json",
+          "sha256": "7010e7f0c59ee9d932811bb13b0031b5ecc829c87d7543eda4e977801c2343f6"
+        },
+        {
+          "relative_path": "native100/010-141959018/search-01.json",
+          "sha256": "3c9c7154432a2939deb6162f533762d26564053153ebbca75dcc676de626e463"
+        },
+        {
+          "relative_path": "native100/010-141959018/search-02.json",
+          "sha256": "83cd37fcf40d9deedb3ad06256d72dfea20a170e0a5e758f9f1129a9278c9f95"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "case": "011-953911227",
+      "ein": "953911227",
+      "organization_name": "International Documentary Association, Inc.",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "b55f5633afbdec7e65bfdb0692179576fb88f596645bc79a81f1d8f71fa3a92f",
+      "native_sources": [
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-01.json",
+          "sha256": "fbbc6e8d24fd0aeab1ad9dd17dc75b2f00ff6accc43fd8ab927fdc466b4d26e6"
+        },
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-02.json",
+          "sha256": "d3a86d724867dfe5ebd8e9b52d18760399d35a520ddc1aa16487722639fd2d2d"
+        },
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-03.json",
+          "sha256": "0c7aabfe5e931324c6c3cc135986ce11f90cf63ebc5b0fe4012519f69a6f2f21"
+        },
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-04.json",
+          "sha256": "96e2c1d2ea039ab9e61cffa246c53b17035bab263ff3cd4457a466f6e4c84d20"
+        },
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-05.json",
+          "sha256": "5cc6bfd8962560b6def9fcd49ccff3bcf35e007ea09c4465eb35b006ea693495"
+        },
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-06.json",
+          "sha256": "f6f9dc5980d5ea2be2bcad5660c8b886e2792221e2d72c14d1e550e4fbe7f251"
+        },
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-07.json",
+          "sha256": "7f1d06d162ce3e025597dd3ede0685a47e08083881f52a4294e1f93d52ec2735"
+        },
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-08.json",
+          "sha256": "34350e4e30cff7f013a6b4d39c7a023bfaa0f64034d94d9a8964b80fb17c8e9b"
+        },
+        {
+          "relative_path": "native100/011-953911227/exact-query-supplements/search-09.json",
+          "sha256": "7f1f1e06f238832ef44deaef86f5aa4fed646f672ea98ce4066c4cf8b71d7941"
+        },
+        {
+          "relative_path": "native100/011-953911227/search-01.json",
+          "sha256": "47e824719fdc6d9029d4c8c0c3eb6f13fd27301f7c3696b05106b4799238d772"
+        },
+        {
+          "relative_path": "native100/011-953911227/search-02.json",
+          "sha256": "536d1d621a2a4f30ac7b42a3e70e56bbc8ee873ba86844abd74b5583ac8bd44c"
+        },
+        {
+          "relative_path": "native100/011-953911227/search-03.json",
+          "sha256": "f75c14ef721757a712f2a13e1b1287b31e4a1f348851848fabf6683764e823ff"
+        },
+        {
+          "relative_path": "native100/011-953911227/search-04.json",
+          "sha256": "8a0fab11764b59d89f3ccb2c0182fc4aef085ee9d45a3b0fddffcb36c13d4cf9"
+        },
+        {
+          "relative_path": "native100/011-953911227/search-05.json",
+          "sha256": "dbf4fa0c27ab5bd5955513faadde68d426aaf176384c672af1e2169110f514e4"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "case": "012-131624103",
+      "ein": "131624103",
+      "organization_name": "YWCA USA, Inc",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "1ed7331964aa182dd2b005379558804fdf6efa15ab729a4fbb4e1d284b24a1df",
+      "native_sources": [
+        {
+          "relative_path": "native100/012-131624103/search-01.json",
+          "sha256": "ceb7a2bea4a3a71db301fda43f788f923c017cbc15a821a0a7c792e61e873e9b"
+        },
+        {
+          "relative_path": "native100/012-131624103/detail-100000433.json",
+          "sha256": "fd3e7e901ef6b5957e76dcf5a9a3a8a99b1e1f89d5f2ed7b6724cdb046e7292a",
+          "image_sha256": "7ba0eb55e304fe78b761d63fc46f67e64a67eb0ee8e1f62ec84fb62fc747f957"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "case": "013-610444650",
+      "ein": "610444650",
+      "organization_name": "BEREA COLLEGE",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "122edcd6a5149efb93c7a0603bd639c85a89e92345c78d7e56cecfc5de5f5796",
+      "native_sources": [
+        {
+          "relative_path": "native100/013-610444650/readability-recapture/search-01.json",
+          "sha256": "bb27e3ab67ae07c7e5e3e5e0e36f2d8d48046b5956776d2ca94923700d03e4cb"
+        },
+        {
+          "relative_path": "native100/013-610444650/search-01.json",
+          "sha256": "7e59558aca73c93bd7b25e37710ae6b15e6a1a87fe74e4bc7ff9e573b2da2dcd"
+        },
+        {
+          "relative_path": "native100/013-610444650/detail-100003786.json",
+          "sha256": "20901651b6b097f62a6e2fc20e1a7482bd08962e44779732fe5af9098fb8e915",
+          "image_sha256": "39f2329dd3a8a0837435704e0aac66e424ff7504a1d8f02e78ac755286460969"
+        },
+        {
+          "relative_path": "native100/013-610444650/readability-recapture/detail-100003786.json",
+          "sha256": "adcab2c35c31297aa29efe131460dce10b618cc910701a50accb77d90d2ae2a0",
+          "image_sha256": "462e96cb8c1679aba33e7cd3e781088dd9b3298a51191f9f329ed18fc17c15b0"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "case": "014-582134253",
+      "ein": "582134253",
+      "organization_name": "Elam Ministries, Inc.",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "3a68bce0315cc505d33c7ce0d961abe0372ef3559101e25f51cea8c28fa4863e",
+      "native_sources": [
+        {
+          "relative_path": "native100/014-582134253/exact-query-supplements/search-01.json",
+          "sha256": "007d5d7bbb7fb8fb4814a80dea665d8772ae06d0dcd79d5efc6378b9f973a7d5"
+        },
+        {
+          "relative_path": "native100/014-582134253/readability-recapture/search-01.json",
+          "sha256": "8acdb6a35eafa8d1e07c7d5984659ccc4cb943e2d665c2edab77341e58841e8c"
+        },
+        {
+          "relative_path": "native100/014-582134253/search-01.json",
+          "sha256": "44f3e3ad11ac1faaaabc94bc9344e1c4363d6dd63b03bbf415500870f0fa7067"
+        },
+        {
+          "relative_path": "native100/014-582134253/search-02.json",
+          "sha256": "af1cd00dcc785d588e8c7f234d6816d082395ec5ef9fd13e12df9d43f1af0b84"
+        },
+        {
+          "relative_path": "native100/014-582134253/search-03.json",
+          "sha256": "03870f7a880a91ed59198800c46e291c0e77fee677649b2993825281f07073a0"
+        },
+        {
+          "relative_path": "native100/014-582134253/search-04.json",
+          "sha256": "3012d072c418a51b21afca2dedbc47a1c7fd6815326f6ba8b04bceba8cff1786"
+        },
+        {
+          "relative_path": "native100/014-582134253/detail-100030287.json",
+          "sha256": "ab8e6def8138e4ca5b6391968d77e6cc100dca29a002e2a7ada339c322b217e8",
+          "image_sha256": "2045d8bf521d5a8ca04c85c9100ffb978cf3d966a22f601d7fcc77e4f56e4953"
+        },
+        {
+          "relative_path": "native100/014-582134253/readability-recapture/detail-100030287.json",
+          "sha256": "efeaef22479a4cc1c3d72be1996a69c23bca55dbb502f7bf2a8730715c708031",
+          "image_sha256": "d1b3eb5fe4e1d5c665851ff9a44ec0aabb0718d18f59845a2450cf047dd06424"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "case": "015-362166962",
+      "ein": "362166962",
+      "organization_name": "Augustana College",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "d939e623de2fc6780f95f4e785cf07557237c991d075e5a4e3278766faeae00e",
+      "native_sources": [
+        {
+          "relative_path": "native100/015-362166962/readability-recapture/search-01.json",
+          "sha256": "9daf5072c60645b1ac2f60139b3ca869b7b732443ec825766bec843d6f833936"
+        },
+        {
+          "relative_path": "native100/015-362166962/search-01.json",
+          "sha256": "4ce155337210c47bb0f1e70c1132202aedfeb3ce3393a99d8a56085dead48d63"
+        },
+        {
+          "relative_path": "native100/015-362166962/detail-100025990.json",
+          "sha256": "2236824ebc662cd231f5fb053aa73b3340e82a7a059caf1ba4b6657cd26e8f7c",
+          "image_sha256": "b6ab2938b7e13d04d6f83adf025f2db35a00f53fa78e0e498d09066d8d527069"
+        },
+        {
+          "relative_path": "native100/015-362166962/readability-recapture/detail-100025990.json",
+          "sha256": "82ce123cc9227b52fc1fb50f2911eae07728d75d83499c7c86de13ea91230765",
+          "image_sha256": "63e8719fb4578c12181fe007fac19615f1f6fb148f987603ccff4aab95340b20"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "case": "016-042121317",
+      "ein": "042121317",
+      "organization_name": "Northeast Hospital Corporation",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "5b0a892a899f4aec7c1eced094cd6fb44d58d709ba10bafcb4c78fc7440e10df",
+      "native_sources": [
+        {
+          "relative_path": "native100/016-042121317/search-01.json",
+          "sha256": "be7cc34df7693db8da2520d214ffd8862647e4d8f9e24beb465c2a18350490a5"
+        },
+        {
+          "relative_path": "native100/016-042121317/search-02.json",
+          "sha256": "6de3c73fc6ae25d7dcc7b20af8322991e788ee874f70902abfd6091b7da582f2"
+        },
+        {
+          "relative_path": "native100/016-042121317/search-03.json",
+          "sha256": "e6bcaf8cb47da69c69286b3a4a0c5a6d5ec615861bc1fb5c7e90b483145f2323"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "case": "017-222527116",
+      "ein": "222527116",
+      "organization_name": "Center for Plant Conservation, Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "c4995e59bf89d205c76e46b800b58751cf4551bdb70fc7b7e74bb1fd3d5e5cea",
+      "native_sources": [
+        {
+          "relative_path": "native100/017-222527116/readability-recapture/search-01.json",
+          "sha256": "0241d43171dfa000b7af5598e733f8a82883b9a9579f0e6107ca8cbc8a120a9a"
+        },
+        {
+          "relative_path": "native100/017-222527116/search-01.json",
+          "sha256": "415ae4fa3beef4a31cd95bc1e2688ff67496062a46469354214533cb3b1dd66a"
+        },
+        {
+          "relative_path": "native100/017-222527116/search-02.json",
+          "sha256": "289c37925b84269aae6616d7996481e3d60961d2fd35981e2c05410460e6d75c"
+        },
+        {
+          "relative_path": "native100/017-222527116/detail-100030977.json",
+          "sha256": "e87ddf1e477342147dccb493f7f4285ce77f7ccd38a83069f1d5a022216a6a17",
+          "image_sha256": "950af3ef7b0f408929edff3afb4ecd59bcb5d9d41638a3e90f1a8b9a3bbd5cf8"
+        },
+        {
+          "relative_path": "native100/017-222527116/readability-recapture/detail-100030977.json",
+          "sha256": "1e0fc320bb556c2a57de948ee4a41c4a955f8b57b63f5855b741e567acd1676a",
+          "image_sha256": "cf0e8a64d04529d6cbe41af0a277cd6137435e05c73e15413a728b714058ea5f"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "case": "018-043243004",
+      "ein": "043243004",
+      "organization_name": "Proteus Fund, Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "81f906eb9df31e38dedfa988eb2419432a021cf8213c420d0d6f8ba895c44a77",
+      "native_sources": [
+        {
+          "relative_path": "native100/018-043243004/readability-recapture/search-01.json",
+          "sha256": "a605f0ec63e9791daf4c37329e2176fe94593cc37cef56a22318f78e5d436e06"
+        },
+        {
+          "relative_path": "native100/018-043243004/search-01.json",
+          "sha256": "2ccd338336a86f5c391c9845998a71c33bceb2775acbb053577c41e1242e9f28"
+        },
+        {
+          "relative_path": "native100/018-043243004/detail-100032299.json",
+          "sha256": "d0d91c142a616d2ea78d36834052b29aa74eed30ff57912af53007d123e26051",
+          "image_sha256": "faa20fa97677ff7f9cd514ecbac5a76cec1058b350f59cd3ce994d0cc61733a1"
+        },
+        {
+          "relative_path": "native100/018-043243004/readability-recapture/detail-100032299.json",
+          "sha256": "2ce452dff59023e2c2ab8616cafd47f8ed050ed0780b268f5fb710e779f1f147",
+          "image_sha256": "b065d48781853f3f76818109379a640b4527b9f47ba42ce14d27f6f65223518d"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "case": "019-131623886",
+      "ein": "131623886",
+      "organization_name": "AMERICAN COMMITTEE FOR THE WEIZMANN INSTITUTE OF SCIENCE, INC.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "0755a9709e6aa7e7fc84600dd34c7903ad461de723282cfb6977e102b456aa1c",
+      "native_sources": [
+        {
+          "relative_path": "native100/019-131623886/readability-recapture/search-01.json",
+          "sha256": "12c696e636dbe657b7bf0dbb0a61af9e02e229081219356eb312e3030938f10d"
+        },
+        {
+          "relative_path": "native100/019-131623886/search-01.json",
+          "sha256": "e54dc83ee16eb5a2175d8d1a328415dc798be42252616d8bb70227921aef3725"
+        },
+        {
+          "relative_path": "native100/019-131623886/detail-100000574.json",
+          "sha256": "88ad1210a9e0b1c4d62e4fdc0628741abbaa96ed92997376acf855898469190c",
+          "image_sha256": "edf3b290c34516764f22e3be7cb9432ebfd40d6786cce9dbf5c208984e5292fb"
+        },
+        {
+          "relative_path": "native100/019-131623886/readability-recapture/detail-100000574.json",
+          "sha256": "e381bdc5d644b35aedc7e670ffa830f7af4eb26f7be46f08f3bc622099af00de",
+          "image_sha256": "66cfe28dd232c8a57c62753c43840cf49ee959667fb28156d20720c17193e4e4"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "case": "020-264275773",
+      "ein": "264275773",
+      "organization_name": "High Fives Nonprofit Foundation",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "2d63fc89fdfecbe2ea3341734467257b5366e9a4321b6a183cac504c0a547499",
+      "native_sources": [
+        {
+          "relative_path": "native100/020-264275773/readability-recapture/search-01.json",
+          "sha256": "8fcac890f73bbfd2b0b47e170e0070f1a69cab893738af8333d9cb00e1173f73"
+        },
+        {
+          "relative_path": "native100/020-264275773/search-01.json",
+          "sha256": "193e5791bfc6700d869a2fe01c2e9ced048c27119347d5c194f1f003c2b48866"
+        },
+        {
+          "relative_path": "native100/020-264275773/detail-100025329.json",
+          "sha256": "85c8f1cde1301940ab2d1641b4175b04d43d8fd5e12d8dd7d339c8df9df8a1c6",
+          "image_sha256": "234b9e2038866eec89da2b69f3226dd1064d226a75a03de776365a0cbfda7479"
+        },
+        {
+          "relative_path": "native100/020-264275773/readability-recapture/detail-100025329.json",
+          "sha256": "b49f0314d25d9fab736f406a27d927372373a920999a1f12af4c94638fffb382",
+          "image_sha256": "20e315dfa3cb153c5ef8dff4e0646af4d06e994478709433a075d0a676277bf6"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "case": "021-150532204",
+      "ein": "150532204",
+      "organization_name": "ITHACA COLLEGE",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "748e91c1f563816a41cff7651af850fba86ec32595cc7529c56d947a22f4b297",
+      "native_sources": [
+        {
+          "relative_path": "native100/021-150532204/readability-recapture/search-01.json",
+          "sha256": "127e2ac6b505ce8bf7be144e11981be9d55b0e9852f0fa0e2c1ca032f96782cd"
+        },
+        {
+          "relative_path": "native100/021-150532204/search-01.json",
+          "sha256": "fd79c26291873c1c832916ad6bbab54c5f0566685d5672fe0b0d9f8b37720370"
+        },
+        {
+          "relative_path": "native100/021-150532204/detail-100020610.json",
+          "sha256": "848644fbb7ea88e4e2d7bcdbdfe0c464454716ee9d7f83084ae02ee3c2b9e0a5",
+          "image_sha256": "3cfdd23718174cb463e372127c7105bf287141090c87263883e7cde0e8288d2f"
+        },
+        {
+          "relative_path": "native100/021-150532204/readability-recapture/detail-100020610.json",
+          "sha256": "cc46fe3ccc2ac28fdc132cee959cf18ef6b396869628bf3c8beb7a41c6fb6a92",
+          "image_sha256": "b2401b1c6bffaf7c7aa2a4b31709a11edf9d4bf128850a18da1d91d5a71707cb"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "case": "022-341322781",
+      "ein": "341322781",
+      "organization_name": "Community Foundation of Lorain County",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "8c541676d82ac6a7aef2935333a1537eb7c106cb8710de70e1cb26e8725d7143",
+      "native_sources": [
+        {
+          "relative_path": "native100/022-341322781/exact-query-supplements/search-01.json",
+          "sha256": "d7161f1b810c2a5638e4000a7e09585a3e2c1af9c6710d484208087715de4c06"
+        },
+        {
+          "relative_path": "native100/022-341322781/exact-query-supplements/search-02.json",
+          "sha256": "e369b29fcd1b395f835092255188ebcd3387ff906ed3defcd44f16ef0530edde"
+        },
+        {
+          "relative_path": "native100/022-341322781/exact-query-supplements/search-03.json",
+          "sha256": "9cf2354f325ac64097c7a7aa67d091f79e2921cea4b1565090661583bd1ad33a"
+        },
+        {
+          "relative_path": "native100/022-341322781/exact-query-supplements/search-04.json",
+          "sha256": "46137fbc463e090512b5e59cf2f1377e3b68a9d03621f2b89121e95a57e3d3b3"
+        },
+        {
+          "relative_path": "native100/022-341322781/identity-supplement/search-01.json",
+          "sha256": "482eccc116d615be2b3b92d9ad94556521811f4dfb5c862444f97eed72d4e15d"
+        },
+        {
+          "relative_path": "native100/022-341322781/search-01.json",
+          "sha256": "571944e891b9ee729cd1678678337e5d87843d3a651e93d0f7bef2d3d1adaaf4"
+        },
+        {
+          "relative_path": "native100/022-341322781/search-02.json",
+          "sha256": "ecccb3d4f9ada9463183109f1f2d06db6df2b0f3f72ec2ce142af734c8c69c9d"
+        },
+        {
+          "relative_path": "native100/022-341322781/search-04.json",
+          "sha256": "e8d2b45d343fe1e8e5505efcb9f6460cc6976ceefe6df54a92bc8879aa815272"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "case": "023-562125831",
+      "ein": "562125831",
+      "organization_name": "Organization for Tropical Studies, Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "625c1c7997a34de763cd5c3646d732446911c7c524b236f7bdb3f0bb1db66e79",
+      "native_sources": [
+        {
+          "relative_path": "native100/023-562125831/readability-recapture/search-01.json",
+          "sha256": "28e2df611497f5ec06abbeb7e7d0d25502f6a5ba820b6eb1e159eeaa009f4a29"
+        },
+        {
+          "relative_path": "native100/023-562125831/search-01.json",
+          "sha256": "fe2908d6117ecbd709d6ddc34322029ae3e7be7136ff4f27fad3ff8aee22ed7d"
+        },
+        {
+          "relative_path": "native100/023-562125831/detail-100024053.json",
+          "sha256": "11f376717ade483bd1dec283dac3d9021da9aebb12326e2bc664b4cb77322431",
+          "image_sha256": "15caf1b0557433d2f85c66e7d2452d362dd89dc3846657f8946030ca9ebd0495"
+        },
+        {
+          "relative_path": "native100/023-562125831/readability-recapture/detail-100024053.json",
+          "sha256": "e5feb3390cc83a952e07a1e8205401d41581f6d8dbedb524933dc600698d4e11",
+          "image_sha256": "17c0b213390e1c35eb28877904610c86f2c755875f6f4a624f160416f324ce52"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "case": "024-131673104",
+      "ein": "131673104",
+      "organization_name": "National Kidney Foundation Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "56425a7bd2c004e2a7a9f45751b7adce5f46450418ddd8962b473ee86be82cf0",
+      "native_sources": [
+        {
+          "relative_path": "native100/024-131673104/exact-query-supplements/search-01.json",
+          "sha256": "1145922915196f162932eb04e73aeaaff0ebb7f4fbedf31b52b098e2c67b1d81"
+        },
+        {
+          "relative_path": "native100/024-131673104/readability-recapture/search-01.json",
+          "sha256": "e3ea24155ff7423e3b25e30f7a4b1c6b857052abac9d5b1ce7a267f9e1a66a05"
+        },
+        {
+          "relative_path": "native100/024-131673104/search-01.json",
+          "sha256": "96fa3e43a1c3ae8f921dc44adf01bcc836e04f5fdef4412599afe30f5b29710c"
+        },
+        {
+          "relative_path": "native100/024-131673104/search-02.json",
+          "sha256": "3b61104446c748c01c0588c9eccb25bfb45a03c423e238f8396775cb2b8d771f"
+        },
+        {
+          "relative_path": "native100/024-131673104/search-03.json",
+          "sha256": "202841b1f212e3d4d6eb49cdb36c52424e68f8596bbb9e2dcafb2f5ff33116f9"
+        },
+        {
+          "relative_path": "native100/024-131673104/detail-100002332.json",
+          "sha256": "423ba32d52a89b459a891a2864c10fba803abcde865f5609e83af46cc222504f",
+          "image_sha256": "4f976e11f08213cbc525ec43894b5fda4d9c337022e350ebb03092ff4da02398"
+        },
+        {
+          "relative_path": "native100/024-131673104/readability-recapture/detail-100002332.json",
+          "sha256": "43605968fcd883b31689eb3a23017ba2728e12946f7646fcefb7121f9697eefe",
+          "image_sha256": "8e0cbbc3cb101d4b69f0e050271751254fb5d73c07ba30972e62c162c41dba17"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "case": "025-381374230",
+      "ein": "381374230",
+      "organization_name": "Hillsdale College",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "3791bd0a1363c6164bc7b04c4cbc290c652fe20bfcf369bbca5dcecde91fe5c1",
+      "native_sources": [
+        {
+          "relative_path": "native100/025-381374230/readability-recapture/search-01.json",
+          "sha256": "de02930e9d5990722647f9d267f63e4aec55454bdf1d70b0f1db654205d387f7"
+        },
+        {
+          "relative_path": "native100/025-381374230/search-01.json",
+          "sha256": "287d7e9b7fb7b7344dcdd397c443169e558be2e2f4a3d9f1275082644fce2140"
+        },
+        {
+          "relative_path": "native100/025-381374230/detail-100033627.json",
+          "sha256": "1d51a44eb433e217869a39e69ef40a2ddf850187b57224e77a4d71d9315a1694",
+          "image_sha256": "c26523668f8b027e06829bb3557b0ada6c4df348654c8e15392b2670016a67ef"
+        },
+        {
+          "relative_path": "native100/025-381374230/readability-recapture/detail-100033627.json",
+          "sha256": "db5f7cc35e2a665e353d3e14b2e670d1527f60def4c611601e37b507889c57d0",
+          "image_sha256": "04156ea5c08ec17411c73f6ddffe6d2a8653a6763c4ed4fdcf78bdfcc40629f3"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "case": "026-061484961",
+      "ein": "061484961",
+      "organization_name": "Return to Freedom",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "60767c60e1f7668026a0ece4aa762b6de4746dc6603ce4cbcedc37502e9ff8e2",
+      "native_sources": [
+        {
+          "relative_path": "native100/026-061484961/readability-recapture/search-01.json",
+          "sha256": "ca79e3b0ccfc8bf09fb999fafad72290f4860593bde56431d5b6e7e7d5926e49"
+        },
+        {
+          "relative_path": "native100/026-061484961/search-01.json",
+          "sha256": "e7adb771a60a20572867d8b218ff5c2295f22538741d7856d88471d80d9f22fd"
+        },
+        {
+          "relative_path": "native100/026-061484961/detail-100016814.json",
+          "sha256": "ed580ba145c77fbf1f8ad76251a576bdded4eee7a999c32ee54d1a8fb0f418c4",
+          "image_sha256": "9d569ba9128692195cf604a73a4df64e976a4539caa5c3f86f5b9f1a8a5b41f5"
+        },
+        {
+          "relative_path": "native100/026-061484961/readability-recapture/detail-100016814.json",
+          "sha256": "a77cc0de5a61be79cb0a29c4527d37d12c6d5f9cba6f687740402d03a5caa6ec",
+          "image_sha256": "d7fe6e17b9c7e093db85195424112ad695cf0fd2d6c2235acf9ab73eaac648a4"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "case": "027-314379507",
+      "ein": "314379507",
+      "organization_name": "KENYON COLLEGE",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "9a543ce99a107c250c7c9e40c85aa0690b16ecd3782a918156d8be365ea8454c",
+      "native_sources": [
+        {
+          "relative_path": "native100/027-314379507/readability-recapture/search-01.json",
+          "sha256": "1e1a00103521a5cdd60ded5f0a28d1f8a571385c6a93fb4ee3496781f3c84502"
+        },
+        {
+          "relative_path": "native100/027-314379507/search-01.json",
+          "sha256": "415130435d6f53d08f3c46015416c492c4df1a80f425a90dd9e6b383674a10fe"
+        },
+        {
+          "relative_path": "native100/027-314379507/detail-100023795.json",
+          "sha256": "d4fa2981feea396df66eaa08aaa719645df6470f3562d0117442eb600e74803e",
+          "image_sha256": "67d1e34e1407704cb2cd023e3539b91d58e7c46190288d3ca2a81fbfbc05e60f"
+        },
+        {
+          "relative_path": "native100/027-314379507/readability-recapture/detail-100023795.json",
+          "sha256": "cb62a6d08bb5664bec0e8b54d46e2111baf34565a54c64186cef1c5f8ae9e3c5",
+          "image_sha256": "adfd3ed302782511b4cac22a3dc42ef5ce106bf8b57a44d6ce6dfcd5a38b55f4"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "case": "028-208084828",
+      "ein": "208084828",
+      "organization_name": "Center for a New American Security, Inc.",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "bc0aaa5f3248484f4a9f953233873618a2206843e0737e275dd2d16d993b1e61",
+      "native_sources": [
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-01.json",
+          "sha256": "e500ccd1c4f82ec84ef362e1eacfaa26029a28439619483ec54b6b0f1211e14d"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-02.json",
+          "sha256": "aad327f7924744d52d484872e8778d1d82a26cb172945b818cc45539a12ae29e"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-03.json",
+          "sha256": "0a7440112201822baa6fe3d98202ebb5f0a4bfc246363f7b7e1de80adda40271"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-04.json",
+          "sha256": "e4513d7e31574c6f096d315e33776ff9961fa6301439b4074cb01893e85bfd44"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-05.json",
+          "sha256": "27675f68261cd4aed8021795b234bc787bfe622395b7602a2efd2a6756d28945"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-06.json",
+          "sha256": "3676694b809b5ad52ea56bee4383e1f59d573c6c6586c729e287972a44106228"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-07.json",
+          "sha256": "9c4561c2dfd7cc7d53f94833c73d064253546e44de9a6408a366257426657e1d"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-08.json",
+          "sha256": "ab086541416a6c7bd96ef2cd3f1a3978930763e54c523cd3502c3360b65ff7d5"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-09.json",
+          "sha256": "3d8d83fb0dd194d0dfa75ad2d2c489c3362c42df2554fc9ee2bd4a812d8d68f7"
+        },
+        {
+          "relative_path": "native100/028-208084828/exact-query-supplements/search-10.json",
+          "sha256": "cd2771afb9863173587087711e5855de96d867def52c039ac1eea19d2c0870c9"
+        },
+        {
+          "relative_path": "native100/028-208084828/search-01.json",
+          "sha256": "39735bf152505bbc3e096a7829739a089e8d5b3f05c52cb369b87b9c28477515"
+        },
+        {
+          "relative_path": "native100/028-208084828/search-02.json",
+          "sha256": "1507831b1bf337216a4557c95d07c9acf268b230354c8a06ed4971641175eb24"
+        },
+        {
+          "relative_path": "native100/028-208084828/search-03.json",
+          "sha256": "08e2c07de8d4e740c126152bf725c7c81e3892a59a3f12d543beb54f911fde3a"
+        },
+        {
+          "relative_path": "native100/028-208084828/search-04.json",
+          "sha256": "273502ada269e62eea11a1963b507e14479ef5a0971409b393596b14a1e2c1ce"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "case": "029-592804739",
+      "ein": "592804739",
+      "organization_name": "VISITING NURSE ASSOCIATION & HOSPICE FOUNDATION, INC.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "9b762592f351d84e44f38de00b3c71c5347acebc35c6d217e35d6d0d02ad385c",
+      "native_sources": [
+        {
+          "relative_path": "native100/029-592804739/readability-recapture/search-01.json",
+          "sha256": "f81ebbba193b6e69d3505a9324bef5717b85aaaac135139d9325332eeb202120"
+        },
+        {
+          "relative_path": "native100/029-592804739/search-01.json",
+          "sha256": "b1bb269670aee3f74e5ccd77c9d99d888bc9bdf5a3dc6edc2cbbe0605a25215e"
+        },
+        {
+          "relative_path": "native100/029-592804739/detail-100034496.json",
+          "sha256": "f4d65710e552332b1f2027557af3678aec75e8e326286b63d1430cfce433a281",
+          "image_sha256": "c6ab88e7ea17d0948b43138710841e1fa24db079a1d075cce61cf13ab31452ec"
+        },
+        {
+          "relative_path": "native100/029-592804739/readability-recapture/detail-100034496.json",
+          "sha256": "81de0de1325a85cd881e4daf61bd04bc8fcd95ae0f6be8df3f7d502426468a06",
+          "image_sha256": "8f4accd7e9ea1fbcef35852dd69f2b4e3d16c65da58e258588fa66f0124ff054"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "case": "030-341018992",
+      "ein": "341018992",
+      "organization_name": "CASE WESTERN RESERVE UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "897c9ba59bcf6fa8030eaa7e89382dea994e1029d2b17265d7dc3a73ba2f7b1a",
+      "native_sources": [
+        {
+          "relative_path": "native100/030-341018992/readability-recapture/search-01.json",
+          "sha256": "5dbb5ba1521649273c4a8083d27dd8d8f0a3109e0823f63e43c5457b09252c70"
+        },
+        {
+          "relative_path": "native100/030-341018992/search-01.json",
+          "sha256": "f87f6135629f012ded3c18bd5d43a7bee0f144befea8702f55c2f24f10b33e80"
+        },
+        {
+          "relative_path": "native100/030-341018992/detail-100003728.json",
+          "sha256": "5a6a11a5492a07d4ccb91bc2d9eca587c3efa06d49699ae178d333b3fdcb86fc",
+          "image_sha256": "24bf55e9b07a64878df58dc7ab680d6c408550f2a5af81350c31a2488fa5998c"
+        },
+        {
+          "relative_path": "native100/030-341018992/readability-recapture/detail-100003728.json",
+          "sha256": "3051ca947a75dc2ca11fdff0e7b70a5139e7caca940b86a4bae7eb054a972d3b",
+          "image_sha256": "aa2fef1ed54e90526c11407af897343d3ac040d3154927723622c4cf50a95ada"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "case": "031-640517029",
+      "ein": "640517029",
+      "organization_name": "Stonestreet-Rone Post No 1983 Veterans of Foreign Wars of the United States",
+      "expected_outcome": "Current",
+      "actual_outcome": "Current",
+      "receipt_sha256": "6bdee4e45b88ac8a6afbfdb70128d200d5144216cf6e72eb22956ee928f1403a",
+      "native_sources": [
+        {
+          "relative_path": "native100/031-640517029/readability-recapture/search-01.json",
+          "sha256": "ac5b62490481aa5f5578dbe18a0ce328aaf8bf6465a271bc63818996db7c9654"
+        },
+        {
+          "relative_path": "native100/031-640517029/search-01.json",
+          "sha256": "f8a52166986fd2efa662b952f515e3c5b32b7714462f905b615c2f645afda0b9"
+        },
+        {
+          "relative_path": "native100/031-640517029/detail-100038445.json",
+          "sha256": "15a1e6bedb29b35a94f97398fc0f4c6c7b97677540a736bbab4d89d2bb6db46b",
+          "image_sha256": "9b74ac8d7b745bfb37e40d7a112e852521a32fddabbcf4ab7ad6e48eee76d67f"
+        },
+        {
+          "relative_path": "native100/031-640517029/readability-recapture/detail-100038445.json",
+          "sha256": "3d0901dbf5f346598c2f7d49f6396b61e32e88d4d667cbed7d654db317f8803f",
+          "image_sha256": "923e4a1e9016331078322bf0670665eaa4360986f4950e1c7d1597bffa7b6bcf"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "case": "032-540946734",
+      "ein": "540946734",
+      "organization_name": "LIBERTY UNIVERSITY, INC.",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "c77d94b17d6878ce492711623d2c93b7771827d2b49fb11d14e08fa60fa2602f",
+      "native_sources": [
+        {
+          "relative_path": "native100/032-540946734/readability-recapture/search-01.json",
+          "sha256": "6a7eea877a549395a73dec1f73c83886d3c2fe05106a71b0926ca2ffeaf57ad9"
+        },
+        {
+          "relative_path": "native100/032-540946734/search-01.json",
+          "sha256": "b5b86f50ade964dfb410fcffe6196b62285aefe83bb683ca5b58b28e032bc493"
+        },
+        {
+          "relative_path": "native100/032-540946734/search-02.json",
+          "sha256": "be7c26da5019c3c2d019210e8af97f68d9de877ffee4238edca4b0d8afead07e"
+        },
+        {
+          "relative_path": "native100/032-540946734/detail-100013056.json",
+          "sha256": "580521a391ac8da1ca16c40a509ba03b92697b2c28eeb2d6d3441bd145e29284",
+          "image_sha256": "b7d53f0e91b877528856acdba81b318444c264a02dd494798bf674f37e65cee4"
+        },
+        {
+          "relative_path": "native100/032-540946734/readability-recapture/detail-100013056.json",
+          "sha256": "bff057c3b014d3c068a16ac1cbfcc8c35f8567126a65d1ee53abd1e1570d6f7b",
+          "image_sha256": "978e2f03d7ee2d92167dcd1051e5a2a17a796d83b9b75753cac3e77b4b687fc7"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "case": "033-341406307",
+      "ein": "341406307",
+      "organization_name": "Validation Training Institute",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "396bd9b4fa3ced80335490ec965fff02f60583ee4d0c641efe186d70706dbf21",
+      "native_sources": [
+        {
+          "relative_path": "native100/033-341406307/search-01.json",
+          "sha256": "8db01c410f60f0569a18e7334f2d114c07b4cabfaca3ea86815861f498caaaa6"
+        },
+        {
+          "relative_path": "native100/033-341406307/search-03.json",
+          "sha256": "9aad85466935ce81004ec876bb480ed3f942e3a39bbdc8864c4ac08593cf2c16"
+        },
+        {
+          "relative_path": "native100/033-341406307/search-04.json",
+          "sha256": "a84af479dc9260e9a226c058a4f93c1105af81318b88ca0459bbec3f0cdf3d5b"
+        },
+        {
+          "relative_path": "native100/033-341406307/search-06.json",
+          "sha256": "0706ce08287386765bae128efce410c4aef2e1a520c16e3fbd8d98bd563f0cb1"
+        },
+        {
+          "relative_path": "native100/033-341406307/search-08.json",
+          "sha256": "7bbec97f56a01ecfad121e298ba9d96cd84d447ad997d79f5621e592538c7e86"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "case": "034-954335462",
+      "ein": "954335462",
+      "organization_name": "Children's Hunger Fund",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "0567367d966a1b348f3d6925e9cc5f800e5eb7b2fa7cf3f420a8d00f86bf8b13",
+      "native_sources": [
+        {
+          "relative_path": "native100/034-954335462/readability-recapture/search-01.json",
+          "sha256": "e4888661ae517051fa25e9b6a1f039b6beb08999c650686dbc0bd58ec1b8ed0f"
+        },
+        {
+          "relative_path": "native100/034-954335462/search-01.json",
+          "sha256": "fd0fbf7146985b424dbfda515f8e66fc8bd5584618dfb7a6a6adb79d7da9c688"
+        },
+        {
+          "relative_path": "native100/034-954335462/detail-100016544.json",
+          "sha256": "55963bad2162fa379b93a397f56cd2848a26ac37de20456ecb81844b6fe86e87",
+          "image_sha256": "8a93b7ef5c5814028b2768d500811b500aa71c4380dca4e4467f7a5ba942111d"
+        },
+        {
+          "relative_path": "native100/034-954335462/readability-recapture/detail-100016544.json",
+          "sha256": "eb95ea6bb1a665db2b879600b42dedd42bcdec9fdf50bb9761d987a0692a48bd",
+          "image_sha256": "ce541df0354434210fce914828533578a2440536bd8ee56df4f981be04228a44"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "case": "035-863177440",
+      "ein": "863177440",
+      "organization_name": "DAFFY CHARITABLE FUND",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "a1a41d466ae988c03e6741fdd9d7351a24ec2704cd4ad8678a7ca02e2f9fdf45",
+      "native_sources": [
+        {
+          "relative_path": "native100/035-863177440/readability-recapture/search-01.json",
+          "sha256": "33c15663d25a35be225c3dd338e93b8363e840174f28bbdafe3fa137345e6c49"
+        },
+        {
+          "relative_path": "native100/035-863177440/search-01.json",
+          "sha256": "e0c37e778bcf24202445b7435bc1e73d0f807e2fea57b86ac07bdf2acddcf62e"
+        },
+        {
+          "relative_path": "native100/035-863177440/detail-100034267.json",
+          "sha256": "995f0ea97b8b30ed15de5bc1543118ffab5e9d386f6d34facfd83740a20a1968",
+          "image_sha256": "1910d92fcf4d74e4cb0d11192cb98895c52772213a601e935371ff7072e77478"
+        },
+        {
+          "relative_path": "native100/035-863177440/readability-recapture/detail-100034267.json",
+          "sha256": "88a58a8fddb71f8ad17fe071f5c948bbcc551e4034e4a9d676e86cd9ac74e967",
+          "image_sha256": "fc34b2fb80a0632fa4b0e335c4b42c666f15d1c67ba34c87ec28f4d2b433a34c"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "case": "036-526046203",
+      "ein": "526046203",
+      "organization_name": "Society for American Archaeology",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "f2242a6f9ce6e18a2f057ccf0c32e51e21146a3a0462a580843223cbfb52dd57",
+      "native_sources": [
+        {
+          "relative_path": "native100/036-526046203/readability-recapture/search-01.json",
+          "sha256": "ae8f6a3151c287085e4139d4b936ab23b73fa576b483579851cea99f1f5f42db"
+        },
+        {
+          "relative_path": "native100/036-526046203/search-01.json",
+          "sha256": "ce819d2da5fe7b72d840eebee6799f157e5baa51cbd26023adb19a2d0bec3c94"
+        },
+        {
+          "relative_path": "native100/036-526046203/detail-100008823.json",
+          "sha256": "b978f30cfdb4a948ed2289022039d28e7d205535c9d0ef925124ed7ed9741073",
+          "image_sha256": "ff7d60efc6bc698ed1b6f89d3867a5f2b6438b91ef0b789d34864e482c4c104a"
+        },
+        {
+          "relative_path": "native100/036-526046203/readability-recapture/detail-100008823.json",
+          "sha256": "5140db3dfdec905efbbe4552edead6dec3c7eb80e43719afedd799ee28df2df4",
+          "image_sha256": "086a918cb278b535ec542127327853c2397a3303c4c558846793b110232bd199"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "case": "037-421143702",
+      "ein": "421143702",
+      "organization_name": "IOWA STATE UNIVERSITY FOUNDATION",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "4d6aed63d75200116202b8a0776980e1875f1bc04600a2026f44b766f17387e0",
+      "native_sources": [
+        {
+          "relative_path": "native100/037-421143702/search-01.json",
+          "sha256": "5decfd89778249134a140a0f761565e6096c0402d5fa3303acc85e7a0576d690"
+        },
+        {
+          "relative_path": "native100/037-421143702/detail-100014464.json",
+          "sha256": "a9849e2abb171a058e6c371f2174b82f92799b76d945882a137118c39d7dd89e",
+          "image_sha256": "69151d275b88023449dd54825042b268634a47d5df78ae7c687c9a70bb1c9ae4"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "case": "038-301145076",
+      "ein": "301145076",
+      "organization_name": "FRIENDS OF MUSIQUE & VIN AU CLOS VOUGEOT INC",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "56880906f60d77912023311647e1541dfdb772cc0b6b4f0ffc653fc837f5590d",
+      "native_sources": [
+        {
+          "relative_path": "native100/038-301145076/exact-query-supplements/search-01.json",
+          "sha256": "baa75a838437b6cd740d89ee5cee6a87f5f2404754fb2f23fb74cd041309590e"
+        },
+        {
+          "relative_path": "native100/038-301145076/exact-query-supplements/search-02.json",
+          "sha256": "12bab6f4312d3f18c92af9b6445bb70ccaf542acd79ebb1aa75c8aee7925d168"
+        },
+        {
+          "relative_path": "native100/038-301145076/exact-query-supplements/search-03.json",
+          "sha256": "4c5dae94fbf98bbe03b2da011d03f09bb6d71162854364bcdd4a0e9a9611d131"
+        },
+        {
+          "relative_path": "native100/038-301145076/exact-query-supplements/search-04.json",
+          "sha256": "e3383bada205a8d2d6fc896c35da7f914cba27c0d695c5f0cc75f0de9b0c9233"
+        },
+        {
+          "relative_path": "native100/038-301145076/search-01.json",
+          "sha256": "b289df9636919bdbed04b49eb29dd6b7de13d205c59cf5f7f4d4c484735870ef"
+        },
+        {
+          "relative_path": "native100/038-301145076/search-02.json",
+          "sha256": "5832825d6c0e37eacd633fa8e31724234a7806780502cff081146303f33785a5"
+        },
+        {
+          "relative_path": "native100/038-301145076/search-03.json",
+          "sha256": "21fa1447035bf2528d571ff393b7e2001bcdb88fd4666ff5960a090026d5a6e7"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "case": "039-341964742",
+      "ein": "341964742",
+      "organization_name": "Christian Healthcare Ministries, Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "5fa6ef770e38733f59774fd6d8ebda38f44a62b4e4da8d728e7eed38e70cb331",
+      "native_sources": [
+        {
+          "relative_path": "native100/039-341964742/search-01.json",
+          "sha256": "d2821c72f3523e978344823563f3e8c20da3a1f448f367f6e03dc32c73748000"
+        },
+        {
+          "relative_path": "native100/039-341964742/detail-100031426.json",
+          "sha256": "0292b6b6f179608d800af906c054c266973d31dc75b10d30a516a21713558112",
+          "image_sha256": "aafa3caa1596ba6978f30377009c0afd550893373d7904732920b27f7aa7c71b"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "case": "040-951985500",
+      "ein": "951985500",
+      "organization_name": "AARP",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "59a78c78c319a9c603f60b27ed0247576c16e35c5a4452ad88e0f3ee1d97c852",
+      "native_sources": [
+        {
+          "relative_path": "native100/040-951985500/search-01.json",
+          "sha256": "ecf7ff784fd2f6cf40f1f6d1f0f8071030fd4c8336e7793935ba2a0fe31fbf6f"
+        },
+        {
+          "relative_path": "native100/040-951985500/detail-100001532.json",
+          "sha256": "6aafe8a20ee1916ef0e0f1e880e6802f281f02e31a4e84bab8acc26503048233",
+          "image_sha256": "88577b6506ff8fb9ff63649969bac6c51d6687869045df4dffe2a3f59d55229e"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "case": "041-042679824",
+      "ein": "042679824",
+      "organization_name": "JSI RESEARCH AND TRAINING INSTITUTE, INC.",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "46edde4f0bd4c9ef5e959fa732086fa6993a4c40925e18194bfc0036be390f7d",
+      "native_sources": [
+        {
+          "relative_path": "native100/041-042679824/search-01.json",
+          "sha256": "d5901ddba843bd17a320c3a0ca91f1b6a1110f4198353686336b1b9bd50e12a7"
+        },
+        {
+          "relative_path": "native100/041-042679824/detail-100037935.json",
+          "sha256": "acdcf4257ee3e1a50e7f8a876648c74da22b61106b5f211b140007152e77c0ec",
+          "image_sha256": "c8638cdc3791cb71455d22cfc8732bb06f73a146659e06e9d81661773e8398d6"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "case": "042-131610451",
+      "ein": "131610451",
+      "organization_name": "United Service Organizations Inc.",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "15172625d4dd279382ab52f13d3c3c2dc42e8b5656e1fd117f22cd84296f3bb7",
+      "native_sources": [
+        {
+          "relative_path": "native100/042-131610451/search-01.json",
+          "sha256": "2e3a5063a877a3919acb63bd4b7d33b701fc2cd7a0a2e22598f79dccec87fe30"
+        },
+        {
+          "relative_path": "native100/042-131610451/search-02.json",
+          "sha256": "a4640865485f3871d6c9c209236003d045b0a1ba4f1fa9d26f7ba1db1f094496"
+        },
+        {
+          "relative_path": "native100/042-131610451/detail-100006181.json",
+          "sha256": "ee45e10c40b170d25fee258ae54e14f3d03008de4bcd2b61c684f5423236a8a5",
+          "image_sha256": "76e09f7bc6c6b3262284348e9c460019b4ab1ccabb9448d175041f689a92e9c8"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "case": "043-521951681",
+      "ein": "521951681",
+      "organization_name": "Annie E. Casey Foundation",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "f86cbdb8bdc8fd711964c069e959a8db01528e1f3c1b4a14e26aa15112e72157",
+      "native_sources": [
+        {
+          "relative_path": "native100/043-521951681/search-01.json",
+          "sha256": "fba85663ddebf35f59341377acb85270711d89b466ed6e08701bf80d6caca44b"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-02.json",
+          "sha256": "c4a28ca4e40f40e2724f33b345643cc321c67dea0f7057390d74eb029d2ed66a"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-03.json",
+          "sha256": "53ae58954950191de8657ef6b1ed1d98c38182100a1fc85e46137160df835b05"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-04.json",
+          "sha256": "2b416b44b64e8b8813f79447d3b861279181a9379eefe3a08d92332ade2261d8"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-05.json",
+          "sha256": "7aec1fe8bcde4806dad8624067942f5b935bcf004b2fe755821fceefdafb9b54"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-06.json",
+          "sha256": "a38aa3175db728a1804b01e458d15b5d63f67d56bad005f36acd35e9b2e1d320"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-07.json",
+          "sha256": "a552f0d57050564d6ef4cb74232da72349452c80d1a04747b3cab885172bfea4"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-11.json",
+          "sha256": "062ece31ade554999ce828b7d27c80b06ef76b0039833f51b0c34aa18d421e88"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-12.json",
+          "sha256": "3e04fa544453587dc7e3763bc69485b5cfc7699519b611fd502f615a77a998cb"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-13.json",
+          "sha256": "132dd57db909bed305282eb2db7005b3799af22ea3dcbbfd4794af8082af3028"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-14.json",
+          "sha256": "772188f33a4a5123bdfbb22dd1d06e834a187f7fce10c2009a04bb8a76be2bf4"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-15.json",
+          "sha256": "34a126f8022e07cf88f1380a5fe789b0668af57dd6f946e13962baefe1756b49"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-16.json",
+          "sha256": "74c6f42ae18c2e019594e6f358a15657505f9c5b9033b10bcb5a97e1febb6738"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-17.json",
+          "sha256": "a66507a45f00917778b17c4b1fbc30177b1860ea37c88e10569840b518a86a0b"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-18.json",
+          "sha256": "f612aa36e200285a5bf75066af9267f981bf15397ade5f3fee8a9bbbb7339c23"
+        },
+        {
+          "relative_path": "native100/043-521951681/search-19.json",
+          "sha256": "b90c6ff6d832d207a9d0d0499a1c891a72e2146d4eb682309c52ef606b2eec1c"
+        },
+        {
+          "relative_path": "native100/043-521951681/detail-100008268.json",
+          "sha256": "1fa2d227e79f5d89a553fef4cba5659bb058ace17f98c8a0901b6f3e2bdc135f",
+          "image_sha256": "96cde8748015fb096feef896604c39e7c9c39d174bcd6293686844a7d93f4804"
+        },
+        {
+          "relative_path": "native100/043-521951681/detail-100024135.json",
+          "sha256": "35a98c5b569a2c5ffa180b43f62ab964580dffb07e8fe6bc9a64fc2af6b7e7d9",
+          "image_sha256": "d0b4cfd080073dbdb5c5ee8ee70d480d4d42f3ce6a5ef81dbf811a70ebea508d"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "case": "044-611462062",
+      "ein": "611462062",
+      "organization_name": "Chronic Disease Fund, Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "5421c1ebce9ef36b155387237dd4bb88d8daac81b7930d8b559b9eb486c33cc7",
+      "native_sources": [
+        {
+          "relative_path": "native100/044-611462062/search-01.json",
+          "sha256": "facde99449e56e2a75e0627838c5c2772a424655b55c7d01d0ddbc7eff370ba1"
+        },
+        {
+          "relative_path": "native100/044-611462062/detail-100015947.json",
+          "sha256": "ab68036da57e40adb0b72c750cb0f33bd5a5ad4e5d2f05d1b3a19b8cbc0ff7ac",
+          "image_sha256": "56fce9ff3086e0a3cff42eba77eabc225f20b94ebff34da1766c7bd5bffe4808"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "case": "045-741159753",
+      "ein": "741159753",
+      "organization_name": "BAYLOR UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "f5bb0273b3ac1ad4542cbbcc075f79323a1339e2cd0ba09a4b655b65b65691ed",
+      "native_sources": [
+        {
+          "relative_path": "native100/045-741159753/attempt-2/search-01.json",
+          "sha256": "a7a1881f6b002355b2aa8c0f69302b7e9f0697eb3ca5ed1b5059e95c18f38af2"
+        },
+        {
+          "relative_path": "native100/045-741159753/attempt-2/detail-100015987.json",
+          "sha256": "f6ef0d706de8c8f85a12c0e7c67eca0a54f192441fdb715712b56513f28f1dbd",
+          "image_sha256": "0909148e2415ee79de629d0407dd706d5c1bcc5a4a06d7df62580bd0fe1bb625"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "case": "046-042704686",
+      "ein": "042704686",
+      "organization_name": "LAHEY CLINIC HOSPITAL, INC.",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "7dd139227b4c1177f840e8675df4846bdcd716a04e3770c7654a8c4745c9e918",
+      "native_sources": [
+        {
+          "relative_path": "native100/046-042704686/search-01.json",
+          "sha256": "56e9aca442386cd2207b9ea1bfd724aeb2ef9391dae8a33630bbe909576ebe3d"
+        },
+        {
+          "relative_path": "native100/046-042704686/detail-100035186.json",
+          "sha256": "7a32f7318ec8065d1e1dd50379e472e8464e74dba691d7cc9a34b6c48c7c7bf4",
+          "image_sha256": "b1a8bd6785eaa4062e90307d90766224dd2a1beb2a3e7684bf9508099ba6bfda"
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "case": "047-430652649",
+      "ein": "430652649",
+      "organization_name": "LINDENWOOD EDUCATION SYSTEM",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "14bd3df2a9f758d4c4f4498dcd0ab40cc152df62d0c03b0c2b30b7bb69844e30",
+      "native_sources": [
+        {
+          "relative_path": "native100/047-430652649/search-01.json",
+          "sha256": "a4fb132b78ecbaee3fe1679f05c17ca628364179b73bff8c8026f6fd3d5a836f"
+        },
+        {
+          "relative_path": "native100/047-430652649/search-02.json",
+          "sha256": "e735bb4fc99eba01384f78176239a306a2b313a494235c1c4c157124a46d2910"
+        },
+        {
+          "relative_path": "native100/047-430652649/search-03.json",
+          "sha256": "7e1abd44f889797a21eb3ab3b1a93a5453e6d24536e3457688b7f33de0f3d497"
+        },
+        {
+          "relative_path": "native100/047-430652649/detail-100022989.json",
+          "sha256": "8bf97da05cf307195e04c49edf31212da1e4b2d3082d392b07df3be24554da99",
+          "image_sha256": "974f6b19747b2d4e867e4445c755cefd34c49317700c4af1c80a5b0064877a02"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "case": "048-874484740",
+      "ein": "874484740",
+      "organization_name": "True Lacrosse Foundation",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "1f03fb571e488cdccc743e40d3627c9a511e47b6ea5a2956e87d9600b7d8d078",
+      "native_sources": [
+        {
+          "relative_path": "native100/048-874484740/search-01.json",
+          "sha256": "ced5c0ed3938c359e9cb0ca63f653c2b38f57a7d811d8874ae7086898b06bc27"
+        },
+        {
+          "relative_path": "native100/048-874484740/search-02.json",
+          "sha256": "ff0192b0922718fb98139738cb86a3020dc62404aff9a01e4cf18495a696e7c2"
+        },
+        {
+          "relative_path": "native100/048-874484740/search-04.json",
+          "sha256": "8b0b983a9f93e6e0bc2ac91ab563488f63faea2e16624beeb8dd7af429c6c8e8"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "case": "049-821078462",
+      "ein": "821078462",
+      "organization_name": "Kids In Need Foundation",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "20968aa42c9038b1516ca0801531e5c810e6be915d9f27a0b103525234dcab15",
+      "native_sources": [
+        {
+          "relative_path": "native100/049-821078462/search-01.json",
+          "sha256": "0784c2ed885a40dad1d92d1b2169dd5b75a31ade7cc56a05978f793e480645cd"
+        },
+        {
+          "relative_path": "native100/049-821078462/detail-100019575.json",
+          "sha256": "7818419e28cc0b19ef45d603b7167a2e2c1fa71264a8374c9ff53ded3dd02ac7",
+          "image_sha256": "1c1041cee312ffac6b36aaa70031d9164bda7ca3b6e8473ede0111c3490ff300"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "case": "050-953510055",
+      "ein": "953510055",
+      "organization_name": "CALIFORNIA COMMUNITY FOUNDATION",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "8921d3c47d03456ffb92b639d2be01db1c1842b2ec35962046f80fcb81f1ca0a",
+      "native_sources": [
+        {
+          "relative_path": "native100/050-953510055/attempt-2/search-01.json",
+          "sha256": "a0e5ccbeb9ffcb3102570105fdd7000e87dd641a498d0146d317f7a1e7039254"
+        },
+        {
+          "relative_path": "native100/050-953510055/attempt-2/detail-100016682.json",
+          "sha256": "e13a02f0dda26f85544519a90dac16e0345485b7e59ed286cf404e7318cdebd1",
+          "image_sha256": "94876fee88fab8ced865a886c581f1b498e925523c1be375f5af2a0fe7de37e4"
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "case": "051-271712188",
+      "ein": "271712188",
+      "organization_name": "Partnership for a Healthier America",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "127f10778fb639e834ff25e31cd2677d42d4edc48b66c7244387fd2eaf5ecbf3",
+      "native_sources": [
+        {
+          "relative_path": "native100/051-271712188/search-01.json",
+          "sha256": "24a32c8b64ed24f212c97612a7ac5908cbabde36bb7138e9fc6efb673aeb879b"
+        },
+        {
+          "relative_path": "native100/051-271712188/detail-100022803.json",
+          "sha256": "b9bf6d436e4d6873152a35df4c9a4bedf2939675c77b983f01da4ca469b5537d",
+          "image_sha256": "0f342d58f30dd8a96eae0eda1439578509b19669a31fa1205347c42fd24f5b6d"
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "case": "052-135562308",
+      "ein": "135562308",
+      "organization_name": "NEW YORK UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "440845c4fafd88ba37b17beff1c395ee31dc49141e8885926234b49619a554f5",
+      "native_sources": [
+        {
+          "relative_path": "native100/052-135562308/search-01.json",
+          "sha256": "f62490d45db6282dc6fd7c1314836a46ee975565ee293c379b26ed48cca1f3fb"
+        },
+        {
+          "relative_path": "native100/052-135562308/detail-100016869.json",
+          "sha256": "9170d8f75c75a81ddfcc5bab418c0cd4a1a9d1c1ba926cb3e9c22778e13e3ffe",
+          "image_sha256": "58b20ffc26e026829d7a00bf88dc82f92ef7578eab00b87fa93fd03a8134ee91"
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "case": "053-521125072",
+      "ein": "521125072",
+      "organization_name": "Society for Scholarly Publishing",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "8dff013b34ea0e1338b8849a3d0b3cc99bbeedd49d1851137f9afb2062dfa056",
+      "native_sources": [
+        {
+          "relative_path": "native100/053-521125072/search-01.json",
+          "sha256": "9e52939b40fb1497f1c58bc825815c3ee66f258b0b9bf6f02135f55a45c13ff0"
+        },
+        {
+          "relative_path": "native100/053-521125072/search-02.json",
+          "sha256": "3ca0f874f25fffea8c2ef87e47eabeb11dcdff383fa5778bad1028c7006336f2"
+        },
+        {
+          "relative_path": "native100/053-521125072/search-04.json",
+          "sha256": "effdde517149442d747c43584078c4e62800c54b17e959849a27432545609a67"
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "case": "054-042482188",
+      "ein": "042482188",
+      "organization_name": "Management Sciences for Health Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "3550d6747ecabf901bd2ace60cfc870e6e41ff0afb3eff5a036a16d1ee03c61f",
+      "native_sources": [
+        {
+          "relative_path": "native100/054-042482188/search-01.json",
+          "sha256": "5b7cce3f3c609bb7ada901e40677fb4c07c9e07993d9b06ee12cb1ebb61ed96a"
+        },
+        {
+          "relative_path": "native100/054-042482188/search-02.json",
+          "sha256": "a0af685ded3f5ce2641afd8d5f53cf1cb16a9e5df693e6951cbff66c71cdcdc6"
+        },
+        {
+          "relative_path": "native100/054-042482188/detail-100017142.json",
+          "sha256": "6c6dde4e9c053f2e0e2d86aa2cbe087743093d54d8d0e5b2fcab9fe5487de050",
+          "image_sha256": "a369288285689379ed2c535953216f7f0aab22e94da4489f3376afb0183fe89a"
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "case": "055-135564934",
+      "ein": "135564934",
+      "organization_name": "BETH ISRAEL MEDICAL CENTER",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "a661678966a6f77415db26c1a19cc8702b1bbda84dadeb56efaaa88194eb324c",
+      "native_sources": [
+        {
+          "relative_path": "native100/055-135564934/attempt-2/search-01.json",
+          "sha256": "267fb6711a89fe073b6c80acf4a88cdafb7fdf1bcd868877f0a039818254d433"
+        },
+        {
+          "relative_path": "native100/055-135564934/attempt-2/search-02.json",
+          "sha256": "460f1c0ce62b66d52f7df6083d1433d37a4de970e86238d23e3c11a9f9be3cf9"
+        },
+        {
+          "relative_path": "native100/055-135564934/attempt-2/search-03.json",
+          "sha256": "25fb6f6bf3b05b3d004c25371dab297af0f206a83e88e57b5c2ec87e90f8ab0f"
+        },
+        {
+          "relative_path": "native100/055-135564934/exact-query-supplements/search-01.json",
+          "sha256": "fa356f6ddda7afd34564dbecf294da381447f9ea1d3db379756e8bd2848d4a79"
+        },
+        {
+          "relative_path": "native100/055-135564934/exact-query-supplements/search-02.json",
+          "sha256": "8236001f18812dbd205b8d911e428a70d37a1d41ea9a83e58105646290f98b0d"
+        },
+        {
+          "relative_path": "native100/055-135564934/attempt-2/detail-100012979.json",
+          "sha256": "b904051d6ab82ed04ad0130414ca65c24527fcddfaff073e9fdbebde3e479cf2",
+          "image_sha256": "823afa4e302e52b81182c509adfc793eeb1f830cdd3175a7d8c5aed39f46554d"
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "case": "056-135564937",
+      "ein": "135564937",
+      "organization_name": "JEWISH BOARD OF FAMILY & CHILDREN'S SERVICES, INC",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "031687cbd6505e991741a71fc695606508c1396e8f5bf27671112d11227e045d",
+      "native_sources": [
+        {
+          "relative_path": "native100/056-135564937/search-01.json",
+          "sha256": "71de3e4d9df6b6f30e7d30bb2a2659cbf3d34adde137148186f3a5299dfe1b77"
+        },
+        {
+          "relative_path": "native100/056-135564937/search-02.json",
+          "sha256": "29386be52a3687a778934e09e1cdd5f9e06506a1200088563ec598eca1035213"
+        },
+        {
+          "relative_path": "native100/056-135564937/detail-100033593.json",
+          "sha256": "da60fd1b1c94b400dc50ddf8bc4b7f131615859b53d6e6217aed404b20bb3b59",
+          "image_sha256": "536fcbde198de1255432be1adf1970a157ca9dc93f9b072055b7fbf956cf4d94"
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "case": "057-480667209",
+      "ein": "480667209",
+      "organization_name": "THE KANSAS STATE UNIVERSITY FOUNDATION",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "59b159be95aa89b5ac3763adfcb8883d28f20a0530bb0b6da8c9a28c8fdb3655",
+      "native_sources": [
+        {
+          "relative_path": "native100/057-480667209/search-01.json",
+          "sha256": "8531c2a5c90adccbcc1b441f9f6c3a048449f60b91bcc5bdb3c99f302889e431"
+        },
+        {
+          "relative_path": "native100/057-480667209/search-02.json",
+          "sha256": "a2d9c84362f724f32fddf36aafa35ad3944c835f4f889abd3cecec0885093447"
+        },
+        {
+          "relative_path": "native100/057-480667209/detail-100011748.json",
+          "sha256": "68daafbd45680eeea2fe470516f2302abac4b0ea03560602681e2d6a8c819bc5",
+          "image_sha256": "2c1bdad562f103c78835f3d41680ca8a1484a198a376af90ae826f197d9e5aff"
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "case": "058-133480246",
+      "ein": "133480246",
+      "organization_name": "NAF \u2014 National Academy Foundation",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "09595dab0a21d87a7622ef798d70b670b60c73173eccdd852f876d3644f38c5a",
+      "native_sources": [
+        {
+          "relative_path": "native100/058-133480246/exact-query-supplements/search-01.json",
+          "sha256": "07d258a486ff0f9e70b32649a5fffdfdd0b14dd8ecc545ff8107c50fa63dd221"
+        },
+        {
+          "relative_path": "native100/058-133480246/exact-query-supplements/search-02.json",
+          "sha256": "413029ab13976326e00ba92228f05ce8fec236c70b35c23c1f38bcf34f330254"
+        },
+        {
+          "relative_path": "native100/058-133480246/exact-query-supplements/search-03.json",
+          "sha256": "14cb33859600a888468c7c7a0d9e027de721c4128206cb0858f60d8d052ade55"
+        },
+        {
+          "relative_path": "native100/058-133480246/exact-query-supplements/search-04.json",
+          "sha256": "d80bbb172b54dfada6d13a271f25872ffc3f9b1a5bf003a70180350179dac44e"
+        },
+        {
+          "relative_path": "native100/058-133480246/search-01.json",
+          "sha256": "db2cb906ecbe22337efa49319c28dc8bcecddc4b13779615dc36df2fdafd0567"
+        },
+        {
+          "relative_path": "native100/058-133480246/search-02.json",
+          "sha256": "4dce45bb58b12396680f7e88451cde2772b269f542a6ef90871d460807096252"
+        },
+        {
+          "relative_path": "native100/058-133480246/search-03.json",
+          "sha256": "a377da8a3b68471219784484aba65ad2418da1eb6d7ffcd65c5aaa76860aaefb"
+        },
+        {
+          "relative_path": "native100/058-133480246/search-04.json",
+          "sha256": "53b10fd82b42a6fcbaf63b729d57b2f210246f7d44cf51cfac356f84a83d6c99"
+        },
+        {
+          "relative_path": "native100/058-133480246/search-06.json",
+          "sha256": "d609684065012d4feaab09e403fff6c32a4a87817f92bda1f367531e0f86e34b"
+        },
+        {
+          "relative_path": "native100/058-133480246/search-07.json",
+          "sha256": "442b1770ad594545822c7ed82c816f92a813d5b3b92fa87430b7b2d870d20fb6"
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "case": "059-593085528",
+      "ein": "593085528",
+      "organization_name": "The LPGA Foundation",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "3d095d37ab1eefa8b3f2c9eb23ccb1ea7c9e3bd638d546f02b2d0a58266f0601",
+      "native_sources": [
+        {
+          "relative_path": "native100/059-593085528/search-01.json",
+          "sha256": "8dfc3a5739ce04c5e558cc1519b794aa358dd39c94a46fda6fc319484cce3f00"
+        },
+        {
+          "relative_path": "native100/059-593085528/detail-100032649.json",
+          "sha256": "1b0b359697e2bf3cecf59c23ef81dd81e307fa45abde92e703b708eb9ff5d860",
+          "image_sha256": "bece6aa4ce0cf0942662019514610c6c41dfa318ba2872dc431b0e9671c263de"
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "case": "060-430356250",
+      "ein": "430356250",
+      "organization_name": "A. T. STILL UNIVERSITY OF HEALTH SCIENCES",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "ec936efa28e0fa5b198ff4eb42ac8dfeeae2b847316ff87fa73c8bf20752f0ab",
+      "native_sources": [
+        {
+          "relative_path": "native100/060-430356250/search-01.json",
+          "sha256": "f35cb21b1b58c883091cd502d6389b7727802fc13db8211a7c6131ae026083fe"
+        },
+        {
+          "relative_path": "native100/060-430356250/detail-100019420.json",
+          "sha256": "76f9f95c77c80ec612f6c934fa78f7496d7a7130997ec7b8f408dccb71b3f4c0",
+          "image_sha256": "ba7d5d2ad451bf13af039549e0efc356b00096486a27451d8a7e405c39d5f9e7"
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "case": "061-841558631",
+      "ein": "841558631",
+      "organization_name": "Pulmonary Fibrosis Foundation",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "76dcbf568bb58e31f734f9b58ade452059f62e2f118e0d31cf28eed27666e0fa",
+      "native_sources": [
+        {
+          "relative_path": "native100/061-841558631/attempt-2/search-01.json",
+          "sha256": "713a19fb9fa3a51bc1d52cb8a8c8fd57631087bc7898afbc68e3117bd5706d20"
+        },
+        {
+          "relative_path": "native100/061-841558631/attempt-2/detail-100017403.json",
+          "sha256": "45dd4570ef5156731de1bd23030145a8a5b35992ab1560ecb197f31559f675b1",
+          "image_sha256": "7dcad3860affd0e3f91f434dd6ed58bef7c8bcd871e0481e5fcf295c5ff44abf"
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "case": "062-050306206",
+      "ein": "050306206",
+      "organization_name": "JOHNSON & WALES UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "49b5e5295fc280f5b098122f07a93d3cb92850b68fd2fc62ee680599389ce719",
+      "native_sources": [
+        {
+          "relative_path": "native100/062-050306206/search-01.json",
+          "sha256": "8d8dda1d6df4a0be7d815d65fabe6a1ea98cfc8fa619d58beefd643ddb6b9609"
+        },
+        {
+          "relative_path": "native100/062-050306206/detail-100017969.json",
+          "sha256": "7807fadcd8a26c2c835327f457ae8bd27cc60d63138c38f58533bc00f3fb3892",
+          "image_sha256": "e4b32542afbbbabfa90e0ce014a629efd6e0b9caa7ce334270b69aaa33711bc0"
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "case": "063-381359264",
+      "ein": "381359264",
+      "organization_name": "W. K. Kellogg Foundation",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "088de1ac9dcc105689e3faa8746790bec8f2e159c024b0ddc5e5377f83d7baa1",
+      "native_sources": [
+        {
+          "relative_path": "native100/063-381359264/exact-query-supplements/search-01.json",
+          "sha256": "b8775880d756c4908f2edae740f7f0a9e3920c4d8373b080d59db936274e259e"
+        },
+        {
+          "relative_path": "native100/063-381359264/exact-query-supplements/search-02.json",
+          "sha256": "07067fcef639af5c704ac74dc08cf44aa467fc56a2744064b24e5cc0effdc7c1"
+        },
+        {
+          "relative_path": "native100/063-381359264/exact-query-supplements/search-03.json",
+          "sha256": "7b9a2a3ee70a3d380dea49c116e6aa2aaf4d2c011fd7376dd257200fe3136a26"
+        },
+        {
+          "relative_path": "native100/063-381359264/search-01.json",
+          "sha256": "3b9c0a81fb9bb482ef3075a771336242d33667fe85f07eab811ea1e67f3b37fb"
+        },
+        {
+          "relative_path": "native100/063-381359264/search-02.json",
+          "sha256": "21cdb0e48848ab00c3407edd5fb096d24c202f8beaedd151fcddc687e0fc620a"
+        },
+        {
+          "relative_path": "native100/063-381359264/search-03.json",
+          "sha256": "dfc6a287bfbead62cf9533d1c0f9ac9ceaafbe1b03d147241a4a62f5ad8ea9c3"
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "case": "064-821517696",
+      "ein": "821517696",
+      "organization_name": "AMALGAMATED CHARITABLE FOUNDATION, INC.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "45be57dc38ef2c67b271cc78bdb9b83ff91d1b0a2aa24e9151502ba4328f7bc5",
+      "native_sources": [
+        {
+          "relative_path": "native100/064-821517696/search-01.json",
+          "sha256": "5e77df1692890e83d09329140bdf6ba5f744047514d781f449f84269cf97c021"
+        },
+        {
+          "relative_path": "native100/064-821517696/search-02.json",
+          "sha256": "c4cbd5cb76f434af4230925f8967fca912f79119f52c2934de22d4e7952a7c91"
+        },
+        {
+          "relative_path": "native100/064-821517696/search-03.json",
+          "sha256": "5cda94afc82d28d2fb4ecf4a53f87be01b5d9329f1ac00163f519c13d80bca13"
+        },
+        {
+          "relative_path": "native100/064-821517696/detail-100031964.json",
+          "sha256": "abef58126d7b1dafa4ad51b5fd5f73604a0562dd7d46e08d709130d4d48a816d",
+          "image_sha256": "3d660ce3e8eab186744a322119126425d0c6adb45a060e22f881b22148eced8e"
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "case": "065-050258810",
+      "ein": "050258810",
+      "organization_name": "BRYANT UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "1b76865e5f8f82703c73acc3bda3f14ae2c3a49793a825bf27e9857d1c57e784",
+      "native_sources": [
+        {
+          "relative_path": "native100/065-050258810/search-01.json",
+          "sha256": "7901b126f072b535adda3d012991aabbbcd114d97ede39673c6efa9c28f12c68"
+        },
+        {
+          "relative_path": "native100/065-050258810/detail-100024975.json",
+          "sha256": "83c54fe6494ea209d4c85f7fa768cbb37285f8743ce52d83d3fa0953d37a62eb",
+          "image_sha256": "b61346d48bfc0c82705958cc916432e44a215b19934e6c39a8ceba4b05ccce10"
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "case": "066-541668650",
+      "ein": "541668650",
+      "organization_name": "KINGSWAY CHARITIES, INC.",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "593c10c91865955a78e547f363a7b83b2c18474b528a8ae788fe1f68b52aaaf7",
+      "native_sources": [
+        {
+          "relative_path": "native100/066-541668650/search-01.json",
+          "sha256": "7d81fe8ac045e7e8fe8e0f237ec74e65537374d4ca0f92f33efe3c75329dac14"
+        },
+        {
+          "relative_path": "native100/066-541668650/detail-100008850.json",
+          "sha256": "c5df78cd4cf9a393d86f088339d649c83309538452a28e5efe79f512e5e0be87",
+          "image_sha256": "a708ad5495573378ba2089967585b3582f7367a1f9d60155b95d9ecf73210d8f"
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "case": "067-876000528",
+      "ein": "876000528",
+      "organization_name": "UTAH STATE UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "8b275b1fe0cbd6cd802176158c9788b684bf7dcf97decea59f4c8da18053fb44",
+      "native_sources": [
+        {
+          "relative_path": "native100/067-876000528/search-01.json",
+          "sha256": "3a67113af5b758a685eb3c711da655e7b49d0f54e9eb57572a0e50a7e73c2b24"
+        },
+        {
+          "relative_path": "native100/067-876000528/detail-100035426.json",
+          "sha256": "a9b996a5c901e0bff416df1034710284e5a7b873bc8dacb0f900d2cb90dd9709",
+          "image_sha256": "9997c4be6e1ea2cdfd2b1939bd3ac35d7f2c93f37a18df6448776a5e0af7d559"
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "case": "068-930773613",
+      "ein": "930773613",
+      "organization_name": "International Horn Society",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "48eca8af6b48f4185fd7830b5c3bb03a4232bde110c1442678960868f5f4f434",
+      "native_sources": [
+        {
+          "relative_path": "native100/068-930773613/exact-query-supplements/search-01.json",
+          "sha256": "8e919f6e7eba9a7d921f0f7e6148f54b23af5c3019d1c56e0c3225356462c590"
+        },
+        {
+          "relative_path": "native100/068-930773613/search-01.json",
+          "sha256": "e7001f31596b1b53674284e0a365c922b6d04b520219d639d513669a78123386"
+        },
+        {
+          "relative_path": "native100/068-930773613/search-02.json",
+          "sha256": "a5c3e92b146121d34af8984c8efbe7de510a5ae04db091dafd4cbc40117e1e82"
+        },
+        {
+          "relative_path": "native100/068-930773613/search-03.json",
+          "sha256": "57f287837c25d76e8ebd8cd9f245147d9124f4a5003c990d26494256dbedc9ab"
+        }
+      ]
+    },
+    {
+      "index": 69,
+      "case": "069-751216660",
+      "ein": "751216660",
+      "organization_name": "SPCA OF TEXAS",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "c976530dc1f729ec89093404597b4fed5948249e6559f50832096a3fbc24add1",
+      "native_sources": [
+        {
+          "relative_path": "native100/069-751216660/search-01.json",
+          "sha256": "e85d670e471e086d455491e448af35794d8a7a70bf68c07057028b43e13432ee"
+        },
+        {
+          "relative_path": "native100/069-751216660/detail-100032020.json",
+          "sha256": "80a6487ebb93a521e6d31b54ce55aeaa04738bb8cd889a9860359a4662ca3b7c",
+          "image_sha256": "12d7ed55f5233ee22c4d13dee571038f935ccf48c49928ef70e26a2162f24675"
+        }
+      ]
+    },
+    {
+      "index": 70,
+      "case": "070-951744369",
+      "ein": "951744369",
+      "organization_name": "AZUSA PACIFIC UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "a2fe9287ec597bc38c974dbea6433f6d1991ab7d559f1ec2b38701f000e35f9b",
+      "native_sources": [
+        {
+          "relative_path": "native100/070-951744369/search-01.json",
+          "sha256": "5d3df9b01089b330d8932a704bcaab2bfdd001a0e644567a6b273a6d45a209f4"
+        },
+        {
+          "relative_path": "native100/070-951744369/detail-100019604.json",
+          "sha256": "23c8fd1a8f1b903aa47bfc7160eba5632ec16e30086cc46d939e8d3323fb89ad",
+          "image_sha256": "8b15c89c836ab08895a53978645ea4e6bbf456ab00046a524fc976ca87026ccb"
+        }
+      ]
+    },
+    {
+      "index": 71,
+      "case": "071-042375956",
+      "ein": "042375956",
+      "organization_name": "Outward Bound, Inc.",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "bfac02d125f1e7211867463ea70c00478ad0e770c9dbed14b58eb2b44332088c",
+      "native_sources": [
+        {
+          "relative_path": "native100/071-042375956/search-01.json",
+          "sha256": "83246e12b4d49f1992498cf95eee8842a47c221e2e53bcc1ee7e50d777b4e586"
+        },
+        {
+          "relative_path": "native100/071-042375956/detail-100037272.json",
+          "sha256": "4fcfb0f9ed141b06fbdbb02fc836c29264ba0ddb7a160ef650a37cc593e8545c",
+          "image_sha256": "f238d4183716202c5151efcee2fd3587fedd9c6a085d13cda15cec0713c7c350"
+        }
+      ]
+    },
+    {
+      "index": 72,
+      "case": "072-590879015",
+      "ein": "590879015",
+      "organization_name": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "e9990ce288a36c387b864ef518c376829bc112ef748221238aa475f27023e09d",
+      "native_sources": [
+        {
+          "relative_path": "native100/072-590879015/search-01.json",
+          "sha256": "a4c53436483a65690312c1a57236f6d4ceb02427582d45fcadafc4b6b8c2682c"
+        },
+        {
+          "relative_path": "native100/072-590879015/detail-100023031.json",
+          "sha256": "0dc6d2835c00699ce812f688d8def106fa45faf37ab193e5aec91f9ed4dbc89d",
+          "image_sha256": "35e2b78486e84efc7655736521bf210a151f5117fe01fbec83c61d29db2fa994"
+        }
+      ]
+    },
+    {
+      "index": 73,
+      "case": "073-840385934",
+      "ein": "840385934",
+      "organization_name": "Young Life",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "3e8bde4938434a265b982c20d0a5e2a9621b59f394230745c3c759b34b1dac6f",
+      "native_sources": [
+        {
+          "relative_path": "native100/073-840385934/exact-query-supplements/search-01.json",
+          "sha256": "3c57c8c31ea7ddaa71034622b349c2296393aa75053fedfe16d9b04d3583bf55"
+        },
+        {
+          "relative_path": "native100/073-840385934/exact-query-supplements/search-02.json",
+          "sha256": "b47f1943e60cb822bacc2b00941141aa75194f30d2e0b6e2d1fa9a05a6d0941d"
+        },
+        {
+          "relative_path": "native100/073-840385934/exact-query-supplements/search-03.json",
+          "sha256": "dd53db90ef95f75b91153bb6f9cd8e3f107f6e9a4e7b304056144fdd2979db14"
+        },
+        {
+          "relative_path": "native100/073-840385934/exact-query-supplements/search-04.json",
+          "sha256": "52aeb4b51c6b5bb43355aa80ed254e018e864d51e140029c6939317981ff1b66"
+        },
+        {
+          "relative_path": "native100/073-840385934/exact-query-supplements/search-05.json",
+          "sha256": "66f2d5133097683281c6fc1c60ad2bd1554fb432ff5ca8d0e511818df10afc20"
+        },
+        {
+          "relative_path": "native100/073-840385934/search-01.json",
+          "sha256": "41217f5272425258c208ed4214bdeeb1c46f057210d7742b7fd7086e14ba447d"
+        },
+        {
+          "relative_path": "native100/073-840385934/search-05.json",
+          "sha256": "92ad2162aab6d78328f64ba38f491d9d0641d1bb994fe9d29327f7c52841b775"
+        },
+        {
+          "relative_path": "native100/073-840385934/search-07.json",
+          "sha256": "81ac77e898309b1754f3a682ba26c91b9b3105fdc3bc8ee0340afb6325f1328e"
+        }
+      ]
+    },
+    {
+      "index": 74,
+      "case": "074-237124261",
+      "ein": "237124261",
+      "organization_name": "American Kidney Fund Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "145ca25ac743bf5e57d798b23766e29587f4fbadbaff207679585668977cf418",
+      "native_sources": [
+        {
+          "relative_path": "native100/074-237124261/search-01.json",
+          "sha256": "e461e2ac58334d2dfef5b6ce6ace386097c5c29f646f312e0d68470d320b2294"
+        },
+        {
+          "relative_path": "native100/074-237124261/search-02.json",
+          "sha256": "44f670fadfbe92ba75562b132d7fa854a1ed8f7c17825b7c0e9722d2e0acf37a"
+        },
+        {
+          "relative_path": "native100/074-237124261/detail-100000285.json",
+          "sha256": "d00d41db6055d53cd3c3d512c20063f89ebee25a7484c97fd01fe829d19ab500",
+          "image_sha256": "d120d375513a7da7d82d9426601068449d9c9f5aa3c70f759a1f632857b194d8"
+        }
+      ]
+    },
+    {
+      "index": 75,
+      "case": "075-042104021",
+      "ein": "042104021",
+      "organization_name": "BOSTON FOUNDATION, INC.",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "387c5ef7e4ebf629bd747a0cacd289a73dde27f4077d2a087e61da4010790518",
+      "native_sources": [
+        {
+          "relative_path": "native100/075-042104021/search-01.json",
+          "sha256": "6ebef42d19b8d5e9c93a6fc520d6e81784ff0015939f399dfbaeb4970726f754"
+        },
+        {
+          "relative_path": "native100/075-042104021/detail-100022955.json",
+          "sha256": "a0e9ab9b43951e5aab0ce4661347e492e9745dae2c1763b73d68a917a9c0c245",
+          "image_sha256": "1b04e88410ece5997e5759bcfbffcace20131595daebcd312ac159bcd20da4e2"
+        }
+      ]
+    },
+    {
+      "index": 76,
+      "case": "076-262851211",
+      "ein": "262851211",
+      "organization_name": "Partnership for Civil Justice Fund",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "46627ec4b2698ca3ae1a790752ff8a2859762ce8842646b4ef97714ecce1d7ea",
+      "native_sources": [
+        {
+          "relative_path": "native100/076-262851211/search-01.json",
+          "sha256": "817a2802f1f75c9cbc0de4639c5e12c1a47586df2f4f5475197176e8e652a694"
+        },
+        {
+          "relative_path": "native100/076-262851211/detail-100021401.json",
+          "sha256": "bae678806404a2d642bf97e4e2bb1179478bc42ae48eb9161be5fcf119634bbb",
+          "image_sha256": "12ef3a5d4aa91b42d90ccf90e32f48dfca16b19d5672a214c103cf542b2be3a5"
+        }
+      ]
+    },
+    {
+      "index": 77,
+      "case": "077-910565006",
+      "ein": "910565006",
+      "organization_name": "SEATTLE UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "c81b970561ffae9527690e483e66a9a9bf3952c43a374e227f1f0efed3bcd92a",
+      "native_sources": [
+        {
+          "relative_path": "native100/077-910565006/search-01.json",
+          "sha256": "a2b7bcd57caf1db92b322d212c31043a960f116138fc9028c66cf18c3c15b091"
+        },
+        {
+          "relative_path": "native100/077-910565006/detail-100024653.json",
+          "sha256": "b9b7c8056f4cfc153d260475d288e0be1839e2ac65084468ec4f1097bd07ffb2",
+          "image_sha256": "42f2aaf8afae38e83bd67edb14dc8927c9683337a0ccfe7afa6d2adc3ef238b4"
+        }
+      ]
+    },
+    {
+      "index": 78,
+      "case": "078-042774441",
+      "ein": "042774441",
+      "organization_name": "CHILDREN'S HOSPITAL CORPORATION",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "adbba1d5303361af265ad76e2d77b206eaf9bf8c92e241ec85932a4c7db46ba8",
+      "native_sources": [
+        {
+          "relative_path": "native100/078-042774441/exact-query-supplements/search-01.json",
+          "sha256": "f6e8d97a2130dc2d56346e6fc17a51ffcba530f0fa6399e4d6bf1bf3b5abc629"
+        },
+        {
+          "relative_path": "native100/078-042774441/search-01.json",
+          "sha256": "2d1edea82945c75d54b4e816060e30def708322ea2e0c3a74b2895162fed9986"
+        },
+        {
+          "relative_path": "native100/078-042774441/search-02.json",
+          "sha256": "b2ce6b95d28fd0048512d090206ee543143cfb1a69ef33e3ccfa7e1234afe8a4"
+        },
+        {
+          "relative_path": "native100/078-042774441/search-03.json",
+          "sha256": "c2e04523de76baecc7448d137c9eec1a1fa21181446ca42ebea1dc9dc02c1d0f"
+        },
+        {
+          "relative_path": "native100/078-042774441/search-04.json",
+          "sha256": "84875a77fa0448a6b49728708809e639ce1d5bff9485db4476e03e75315caa7f"
+        },
+        {
+          "relative_path": "native100/078-042774441/search-05.json",
+          "sha256": "9493619ec24afc4c785654eda855b29344c3c1fb4f039c004877634269ab19bf"
+        },
+        {
+          "relative_path": "native100/078-042774441/search-06.json",
+          "sha256": "3fdd2db1698663a6ecd1ce9a336d8cce3fd8ea5da65c2329b76a71222d757778"
+        },
+        {
+          "relative_path": "native100/078-042774441/search-07.json",
+          "sha256": "e13e4324c888c6dc139837b42243fac846bb8b662beaacecbe973d19c34fd211"
+        },
+        {
+          "relative_path": "native100/078-042774441/search-08.json",
+          "sha256": "f242a4658b48fe901839e127cf995756aa5a31ec1b17cb98d533d047a806aba2"
+        },
+        {
+          "relative_path": "native100/078-042774441/detail-100001780.json",
+          "sha256": "03b9784f4647d4ec87b8cacdfcc5e5065d02ed393e95c4ea12e5c038191ce463",
+          "image_sha256": "915df7cae70233d29943b0f404352ad838bd2fd62a4988b7bdb875c7dbc5f43a"
+        }
+      ]
+    },
+    {
+      "index": 79,
+      "case": "079-363320440",
+      "ein": "363320440",
+      "organization_name": "Families of SMA \u2014 Cure SMA",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "f416325dd284f2ab47e391a7ac9d75ce83a724d5abacd80bded2e7890b2cb4a3",
+      "native_sources": [
+        {
+          "relative_path": "native100/079-363320440/exact-query-supplements/search-01.json",
+          "sha256": "ba29d23ceb612d15f94b4c3ee99534e6077782eeb1f6cf86ab4943102ec3934a"
+        },
+        {
+          "relative_path": "native100/079-363320440/exact-query-supplements/search-02.json",
+          "sha256": "c04079046711552b26d70b74f1296f80c8ac70c382592ef3e37f0c467add241e"
+        },
+        {
+          "relative_path": "native100/079-363320440/search-01.json",
+          "sha256": "546efb3c09e7d457066fd89176b004fdd4223dc47c1a1770f4be8cfb48474a30"
+        },
+        {
+          "relative_path": "native100/079-363320440/search-02.json",
+          "sha256": "c9b0a53db85f60f02a2ac208e9dfce50e7e9cd45cfbc0eb7fbf5a51627378892"
+        },
+        {
+          "relative_path": "native100/079-363320440/search-03.json",
+          "sha256": "ae4dc4eb1d939db0472741afcca14ce0d7d95ab63ce9d7e9c065566ae5d23fa4"
+        },
+        {
+          "relative_path": "native100/079-363320440/detail-acquisition/detail-100030432.json",
+          "sha256": "1d461f5cbb65a2f48fdc0150d20d8d90deaf8246e7475c2033fa758b04f5677c",
+          "image_sha256": "ce96aba916735fd96974e5aaa52a5953b0b8201629eddcb78d83462077c6e5a5"
+        }
+      ]
+    },
+    {
+      "index": 80,
+      "case": "080-351044585",
+      "ein": "351044585",
+      "organization_name": "AMERICAN LEBANESE SYRIAN ASSOCIATED CHARITIES, INC. DBA ST JUDE CHILDREN'S RESEARCH HOSPITAL",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "66caa7548c128db40c8dabc19cf1e155511dea793cc1804b2626da0221d7ff45",
+      "native_sources": [
+        {
+          "relative_path": "native100/080-351044585/search-01.json",
+          "sha256": "bf4f899ee44809e32fdbc2d8f1af5c129b0f99f4b4a13bfc715e56ddf441f62e"
+        },
+        {
+          "relative_path": "native100/080-351044585/search-02.json",
+          "sha256": "92166a8202b1d016b96ff0421ab122883e37190f61a894a27ac1fb31ef8b5822"
+        },
+        {
+          "relative_path": "native100/080-351044585/search-03.json",
+          "sha256": "f6243d444d961bbb0a0c5fc8345e1becce47bd6d35d6611bff843645b0a8a752"
+        },
+        {
+          "relative_path": "native100/080-351044585/detail-100000019.json",
+          "sha256": "f04f553ca73f06f05a5f4ea8b0a4c412bf9e9ee7c113da930c84d697d0ccb589",
+          "image_sha256": "ef2e7a039bfc114c35d813cf4b0daaf4396c3da7d88ab475f23a7f16e688de02"
+        }
+      ]
+    },
+    {
+      "index": 81,
+      "case": "081-911935159",
+      "ein": "911935159",
+      "organization_name": "Fred Hutchinson Cancer Center",
+      "expected_outcome": "Closed / Withdrawn / Canceled",
+      "actual_outcome": "Closed / Withdrawn / Canceled",
+      "receipt_sha256": "02f7104f1720d732e139cb989b5fa6e0622819e55e6d01ddc6c73df1661c0fbb",
+      "native_sources": [
+        {
+          "relative_path": "native100/081-911935159/search-01.json",
+          "sha256": "ebf913dd8afed603d7851b3d4d86cd48870feb3df34d23dc2ced41947e24a2af"
+        },
+        {
+          "relative_path": "native100/081-911935159/detail-100016513.json",
+          "sha256": "f9fbe6d9e4537149bcb947b56edff1dd5c3e7bd35cb01e36a9cdabfde0ada2ea",
+          "image_sha256": "971704f119587fbca22f04a71f161c0f8968713e7a2b99a16a4d74f3615361ca"
+        }
+      ]
+    },
+    {
+      "index": 82,
+      "case": "082-590624412",
+      "ein": "590624412",
+      "organization_name": "JACKSONVILLE UNIVERSITY",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "fce91e86bb2739f30d4929cbe44025432f073911399077eceec32dd3fb6627c4",
+      "native_sources": [
+        {
+          "relative_path": "native100/082-590624412/search-01.json",
+          "sha256": "ce29a15c31e04478259f22a1654430ee07c602e0a9815f81715b43441498c301"
+        },
+        {
+          "relative_path": "native100/082-590624412/search-02.json",
+          "sha256": "53a604cb4627c59d2709d218655509778331e9e612a499ffd27f6aa17eea49c7"
+        },
+        {
+          "relative_path": "native100/082-590624412/search-03.json",
+          "sha256": "c85eba81251810ef2c9590ec5d69cc7957125a0fa7102fc19037d31cbd6dcbc5"
+        },
+        {
+          "relative_path": "native100/082-590624412/detail-100006075.json",
+          "sha256": "43c8ccb876a69e2a024dee0211a3dee0a7e561b5d81ccb0d182da4ac8f7b7aef",
+          "image_sha256": "de3dcdbde8417bcedaff7077934fd7cbf6cedde07ba83a14b803d64a8622f266"
+        },
+        {
+          "relative_path": "native100/082-590624412/detail-100037178.json",
+          "sha256": "b9a12b46122054725d3831cf5939d246d7d02ea7adaa4a931b0bd0212c15c811",
+          "image_sha256": "f3588a84eac0c920068f2833905fb82cc697c9c59c238a94cb9a71c8b2444619"
+        }
+      ]
+    },
+    {
+      "index": 83,
+      "case": "083-411429149",
+      "ein": "411429149",
+      "organization_name": "Pheasants Forever Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "9eef5a27247e6be64059fcef0985349af1f7a6cb920ba29312d6c72b4580b1d0",
+      "native_sources": [
+        {
+          "relative_path": "native100/083-411429149/detail-acquisition/search-01.json",
+          "sha256": "0cc2d077322028a7dea5f783191ec3785bfbea8b5984ebfaffed44720d6bdef7"
+        },
+        {
+          "relative_path": "native100/083-411429149/exact-query-supplements/search-01.json",
+          "sha256": "49339698be30238e6a57f42aef854c259787f61d0a941c53e82e26e4f3ad92cf"
+        },
+        {
+          "relative_path": "native100/083-411429149/search-01.json",
+          "sha256": "4034b10901bce8f2cc3e349dddb0efaa477b1ff8e3c61af50014e92fe20f790c"
+        },
+        {
+          "relative_path": "native100/083-411429149/search-02.json",
+          "sha256": "3d0964fe3a736ef2f0855b9c447698ff20905d44db1b203a6f15c9e33a6674c1"
+        },
+        {
+          "relative_path": "native100/083-411429149/search-03.json",
+          "sha256": "f4643614554f46bb02505dd1a79284dfc9023c233d2aa0ea4890f74d47c07e6a"
+        },
+        {
+          "relative_path": "native100/083-411429149/detail-acquisition/detail-100018513.json",
+          "sha256": "5173910d43910acf37f34358e92a57f97c29962e6c6ac2aa5fe360c61b7265f5",
+          "image_sha256": "a7cb460329b8a49a2b880ab4602c15cdb1965da19bd312f0b09d46ab7c01d939"
+        }
+      ]
+    },
+    {
+      "index": 84,
+      "case": "084-951643992",
+      "ein": "951643992",
+      "organization_name": "CHAPMAN UNIVERSITY",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "f25e64cc5e622339696864b130fcd1e0fc8e9909c89a3617c35ec64004d82287",
+      "native_sources": [
+        {
+          "relative_path": "native100/084-951643992/search-01.json",
+          "sha256": "1587bba0448d6d3f41aa5b9e0d94c33be69c4ec77bb7e079f4fd21962c086b69"
+        },
+        {
+          "relative_path": "native100/084-951643992/detail-100024456.json",
+          "sha256": "818a14d474f99b9699a0d496d97e8b92a8b5a2073eaa32bfcb9d53865daf783e",
+          "image_sha256": "83737e90ca9862562a18de57ca4cd33a2fbff839b950c5aecd11faddfd46538b"
+        }
+      ]
+    },
+    {
+      "index": 85,
+      "case": "085-310833936",
+      "ein": "310833936",
+      "organization_name": "Children's Hospital Medical Center",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "ad2df22881987b565b33a82bb1cb491dd7e1b3d63f4858ccc56b19fdbacbd5e1",
+      "native_sources": [
+        {
+          "relative_path": "native100/085-310833936/search-01.json",
+          "sha256": "8062db17d0fea658add7144b5294c512912bea8d4c085ae5e866af5e46af83eb"
+        },
+        {
+          "relative_path": "native100/085-310833936/search-02.json",
+          "sha256": "c942897026da41c0980551602a4f9510c8fc3cb1bbe0263a1f4e0885c0444632"
+        },
+        {
+          "relative_path": "native100/085-310833936/search-03.json",
+          "sha256": "636a1a96a9ee58c98b74960b18c4823e375818f5620aa700c966a2e2cc2bf240"
+        },
+        {
+          "relative_path": "native100/085-310833936/search-07.json",
+          "sha256": "a45976bc15b3ec3bce880b6ddbe97d71864fef843b4a473be44399cee04995af"
+        },
+        {
+          "relative_path": "native100/085-310833936/search-08.json",
+          "sha256": "9264f439721bf505cd35632bda60d2151a74b9a5794fb8585ee61208aad2f7ab"
+        },
+        {
+          "relative_path": "native100/085-310833936/search-10.json",
+          "sha256": "e3eab7627caa19332b347447fa24303608ba71261c0687d92113c415f327b9fe"
+        },
+        {
+          "relative_path": "native100/085-310833936/search-11.json",
+          "sha256": "922a0e36ecea56ddde4f6eb352a6154d2e6373d0a1d65ed37520954cd4a175e8"
+        }
+      ]
+    },
+    {
+      "index": 86,
+      "case": "086-530210807",
+      "ein": "530210807",
+      "organization_name": "National Trust for Historic Preservation in the United States",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "a52c86733603f9e611dafbeafcefe31a15e4d56f30cdee3df686e7749761dca9",
+      "native_sources": [
+        {
+          "relative_path": "native100/086-530210807/search-01.json",
+          "sha256": "96bd3ee0c3e0bc75c6df612570a19f830e8c17a9a3d779c4108b21952658a0b8"
+        },
+        {
+          "relative_path": "native100/086-530210807/detail-100000210.json",
+          "sha256": "9568b4cb616bf4c3ddcdfc19096993357d06a4190162a8d46e3bfa56ec81b596",
+          "image_sha256": "2646cc76b2ec44238707c4ade459dbf3e505fef7aba73b1e94c5175c77ac1f5f"
+        }
+      ]
+    },
+    {
+      "index": 87,
+      "case": "087-135596846",
+      "ein": "135596846",
+      "organization_name": "AMERICAN UNIVERSITY OF BEIRUT",
+      "expected_outcome": "Exempt",
+      "actual_outcome": "Exempt",
+      "receipt_sha256": "8883553ccccc782e9a89ee4c207ee3caf8fb11cf87aea37296cb1a5b3bba7b84",
+      "native_sources": [
+        {
+          "relative_path": "native100/087-135596846/search-01.json",
+          "sha256": "774f9b63b7915ff08fe8fc14108a08248302a63db9482dee7a65fad2f95b2f8a"
+        },
+        {
+          "relative_path": "native100/087-135596846/detail-100023193.json",
+          "sha256": "7d515f51c11f04a0e3a9a259505e4fe6d6dfa7cc2a4b2307ef9a3283ce43b98e",
+          "image_sha256": "8799efbfdac25d08d6e1b158afc381d2e5f229ee716ac4ffa593963a44d0f9ba"
+        }
+      ]
+    },
+    {
+      "index": 88,
+      "case": "088-860138043",
+      "ein": "860138043",
+      "organization_name": "ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "9fa5c193da6d39452f5a381bee44ed0d6da7e8fb94de039ccbe1c4ac28dea728",
+      "native_sources": [
+        {
+          "relative_path": "native100/088-860138043/exact-query-supplements/search-01.json",
+          "sha256": "c241edf27fe62f27a43de8816c4fe206b52ee92c8657d2e9b25c9843aacbce53"
+        },
+        {
+          "relative_path": "native100/088-860138043/exact-query-supplements/search-02.json",
+          "sha256": "3f70b2f419e7693c7eee26b6d678bd8f147069e98c40a45c1985c61e56207c79"
+        },
+        {
+          "relative_path": "native100/088-860138043/exact-query-supplements/search-03.json",
+          "sha256": "551502f6e06cf99676a497d1a515c59b3cf2308423f7b1a3e0b788e7adc46724"
+        },
+        {
+          "relative_path": "native100/088-860138043/exact-query-supplements/search-04.json",
+          "sha256": "7e2bc5e698dcb1972b4668218dd9b7b1127ececd236640739b1bb50691f7936d"
+        },
+        {
+          "relative_path": "native100/088-860138043/search-01.json",
+          "sha256": "3e88a07a46a9b4491b97daf4ab1be672b330096930f877776f8e009e164be29e"
+        },
+        {
+          "relative_path": "native100/088-860138043/search-02.json",
+          "sha256": "127d1b2fceae1d399c16e01ce232d2731e1caa58ae35297905e48729b9edb98f"
+        },
+        {
+          "relative_path": "native100/088-860138043/search-03.json",
+          "sha256": "ce779d4db574a53ae1294028fef98d9acf0a021327ed7c261233e67ee3239de4"
+        }
+      ]
+    },
+    {
+      "index": 89,
+      "case": "089-860481941",
+      "ein": "860481941",
+      "organization_name": "Make-A-Wish Foundation of America",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "ae87fba33a6657236ddec593070930dc87ff54b400d5a00b3469a2216e96d213",
+      "native_sources": [
+        {
+          "relative_path": "native100/089-860481941/readability-recapture/search-01.json",
+          "sha256": "a1e9520a50dbe051e794c33dd0dc8e3cb39a7f42d801f61f70b995eb6e749834"
+        },
+        {
+          "relative_path": "native100/089-860481941/search-01.json",
+          "sha256": "be8041dfc880ed416530053e134d60ec8ed00c568e3264b6f4f172691ca68ef1"
+        },
+        {
+          "relative_path": "native100/089-860481941/detail-100000295.json",
+          "sha256": "0a990fd05627fb95b2685f10876b3f57eddde4663dd081f382e06d1262040937",
+          "image_sha256": "19e45be81d87745d1e4b9b82c18521eb3502eab7b12aa469b59e3bc7731aaa5b"
+        },
+        {
+          "relative_path": "native100/089-860481941/readability-recapture/detail-100000295.json",
+          "sha256": "4ef06337811a90504921c2e1c436972f47fb8994fd131f07527bb9ed68448688",
+          "image_sha256": "fad1877b14253ed683ed6511d38c0fccce0ab4c1a68a569e11d405931bea2fba"
+        }
+      ]
+    },
+    {
+      "index": 90,
+      "case": "090-133871360",
+      "ein": "133871360",
+      "organization_name": "AMERICAN CIVIL LIBERTIES UNION, INC.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "241aae6d266b177fdd6221d15a34c2f384900998b288df11fd307457aa57e4cc",
+      "native_sources": [
+        {
+          "relative_path": "native100/090-133871360/coverage-variant/search-01.json",
+          "sha256": "30175608157207a5ff30f77ad4e501fbe03dd267af495ed56502e17037aa330a"
+        },
+        {
+          "relative_path": "native100/090-133871360/search-01.json",
+          "sha256": "ba51b4bf5dce8d1d32e2a1bbe5c233d67ee3ebc3fe2646277070cb42a2f98045"
+        },
+        {
+          "relative_path": "native100/090-133871360/detail-100000634.json",
+          "sha256": "67451af584cab6b00e808e96c9159319477b855219a6dabfe5314bf8ed3651dc",
+          "image_sha256": "80338218e096be359dfe47b3b84379d49dfea4704f7b1f1c302cae32f134657c"
+        }
+      ]
+    },
+    {
+      "index": 91,
+      "case": "091-474444592",
+      "ein": "474444592",
+      "organization_name": "CMI Employee Appreciation Fund",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "659a9eb55cea01e187d2c64d0c54b033ce264fdf8dd4406320a6754e086b64f4",
+      "native_sources": [
+        {
+          "relative_path": "native100/091-474444592/search-01.json",
+          "sha256": "3f2217d99373838d2bc18689f5dd7a813920bbd0c927eb2f3ae275e5eb5499a9"
+        },
+        {
+          "relative_path": "native100/091-474444592/search-02.json",
+          "sha256": "799f3bad7ea36914ba71c4686ca907aa70fcfec293a78ac53eab3fc1bf5238bb"
+        },
+        {
+          "relative_path": "native100/091-474444592/search-04.json",
+          "sha256": "8bb7e6605ecafbab637cededf774a4176142cc06a978a6639fde9f4e56e03492"
+        }
+      ]
+    },
+    {
+      "index": 92,
+      "case": "092-330373000",
+      "ein": "330373000",
+      "organization_name": "United Through Reading",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "c34253b696dac63eb3ab420e075939eb1d68cd73d05cd1b0a136434766ff612a",
+      "native_sources": [
+        {
+          "relative_path": "native100/092-330373000/search-01.json",
+          "sha256": "836edc5415210cf3daef7aa6b188cebc8c328952ef84233d448b501ab836f137"
+        },
+        {
+          "relative_path": "native100/092-330373000/detail-100034567.json",
+          "sha256": "a62ff953c7ee5e0a3f9137947373850371f83bd31c30482677dcb48b906cfca0",
+          "image_sha256": "60e85399272ce87627a31ba6dbd25c5c0c061df38dc594cf8eefba2d64a73b85"
+        }
+      ]
+    },
+    {
+      "index": 93,
+      "case": "093-382822017",
+      "ein": "382822017",
+      "organization_name": "BETHANY CHRISTIAN SERVICES",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "695c52ba8af580b3aa735c9e74ba8806477580c9af9fd4dc7ba137ba31a6f37d",
+      "native_sources": [
+        {
+          "relative_path": "native100/093-382822017/search-01.json",
+          "sha256": "960d2aa01dfad214b278710ebbd67bf6dd4b345560d4a677c1e4d7b89b9f31f3"
+        },
+        {
+          "relative_path": "native100/093-382822017/detail-100019495.json",
+          "sha256": "b33532eb4f389ad6757f2071bab668a2fdd51f392bf8d5e6a21a9a099415d721",
+          "image_sha256": "b4dcf3b11ed8cf5a758c0a70372a4f2cb045b7e7bda79f1a12b51a6103c7a37c"
+        }
+      ]
+    },
+    {
+      "index": 94,
+      "case": "094-844814993",
+      "ein": "844814993",
+      "organization_name": "50BY40 INC",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "1c246012fa9363f9c8c3a3f4bb38f2e8e37806422aa0ec8ffb7096a6981f2d54",
+      "native_sources": [
+        {
+          "relative_path": "native100/094-844814993/exact-query-supplements/search-01.json",
+          "sha256": "2cb1516db9556d67bd8fc308fec653d088d4c88f6ccb3999f5e038ef953846ba"
+        },
+        {
+          "relative_path": "native100/094-844814993/exact-query-supplements/search-02.json",
+          "sha256": "647775602cfb5f031f47ce152e9b53e77eac9db17533487924240f0bebce7a15"
+        },
+        {
+          "relative_path": "native100/094-844814993/exact-query-supplements/search-03.json",
+          "sha256": "eb7fe141ee26949ab9c94911affbc1a74037ef110891caa36c0d31e9d11616ac"
+        },
+        {
+          "relative_path": "native100/094-844814993/exact-query-supplements/search-04.json",
+          "sha256": "072940da8a75a654f1a7cfcb12a12f98a01178a7a5b3508bff45e024fed9153c"
+        },
+        {
+          "relative_path": "native100/094-844814993/search-01.json",
+          "sha256": "83d150549ce09e50f480d7c268975bee7fa3fb9f6c4d2cc9de9f3c52a0489b58"
+        },
+        {
+          "relative_path": "native100/094-844814993/search-02.json",
+          "sha256": "512153f22fa204ff05d04f623fcc3e35f623e5c28176fb4f5b45ae902b30c28a"
+        },
+        {
+          "relative_path": "native100/094-844814993/search-03.json",
+          "sha256": "ec681bb7a441881623ec7fb36ca5637e1631f55f04b5c53febf28ff66185e556"
+        }
+      ]
+    },
+    {
+      "index": 95,
+      "case": "095-132574963",
+      "ein": "132574963",
+      "organization_name": "Lutheran World Relief Inc.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "f8ec7e3c3b199ac710d6f812d84f31f25b4d4dcd959e0d6efc3ca2d92c27a308",
+      "native_sources": [
+        {
+          "relative_path": "native100/095-132574963/search-01.json",
+          "sha256": "7882492dbb732a6c1ed43e9dad8f6663ee2327ebc8cb565f198f93abd598754d"
+        },
+        {
+          "relative_path": "native100/095-132574963/search-02.json",
+          "sha256": "d13ae80830c3a8e05836d6b9a6bf62253d9e669a654748117f66c25281c4946b"
+        },
+        {
+          "relative_path": "native100/095-132574963/detail-100005522.json",
+          "sha256": "b62008d07aee09d991018a76936adfd23a397f46bbb91a8d4b77cf8aded39670",
+          "image_sha256": "33c9e1605c114b2b948917a9d4f24ce8e25e23d3bd42488a7b9d272de6ff4065"
+        }
+      ]
+    },
+    {
+      "index": 96,
+      "case": "096-610661137",
+      "ein": "610661137",
+      "organization_name": "CHRISTIAN APPALACHIAN PROJECT, INC.",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "6b3881135b46b00aaf6b3ac1f248b7711c43c4238a0c2d52906923793fae493c",
+      "native_sources": [
+        {
+          "relative_path": "native100/096-610661137/search-01.json",
+          "sha256": "5d448eb5c1494cef4d43bdc10f950149711c04b3fdc5fdf89f195edd60fd751b"
+        },
+        {
+          "relative_path": "native100/096-610661137/detail-100000172.json",
+          "sha256": "adb19c0fdabe92eec4f15f451e4f720028a6f7206d7c15bcdcf3a5dceb9c935b",
+          "image_sha256": "af3788b96a583685f7f12a5abfef3cd2dfc715cec9af91e80c2592d489e05ca0"
+        }
+      ]
+    },
+    {
+      "index": 97,
+      "case": "097-451256761",
+      "ein": "451256761",
+      "organization_name": "Classroom Champions, Inc.",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "fd21c20440d293c4360c9644b25193a0e4a41e1d0ffe1cb21b82875a00063fa1",
+      "native_sources": [
+        {
+          "relative_path": "native100/097-451256761/search-01.json",
+          "sha256": "6c92dd81a377845931b7c5dd698b50ec7e84fd0f0f7a8bddf9f0be7bcc490100"
+        },
+        {
+          "relative_path": "native100/097-451256761/search-02.json",
+          "sha256": "4f0b5ce7a5d1c0a281c3194d92e526d1e7c4d6332b1eacc863eed1c38590771a"
+        }
+      ]
+    },
+    {
+      "index": 98,
+      "case": "098-201075143",
+      "ein": "201075143",
+      "organization_name": "The Cornucopia Institute",
+      "expected_outcome": "Upcoming Filing",
+      "actual_outcome": "Upcoming Filing",
+      "receipt_sha256": "1db2573d1a414fcfd542142a6ae357e5ca6028ba19f78630c7ca4dd7dec2c457",
+      "native_sources": [
+        {
+          "relative_path": "native100/098-201075143/search-01.json",
+          "sha256": "cc9a7a289c879ab7fb6e1fdca859bbaddca6cbd7606b1e47dac10e2279124521"
+        },
+        {
+          "relative_path": "native100/098-201075143/search-03.json",
+          "sha256": "adac318c85316de74c7399ec9e45801fa83d4145612263b46058f74125935d1e"
+        },
+        {
+          "relative_path": "native100/098-201075143/search-04.json",
+          "sha256": "41bbadefdf4abfaaacbccc5e55bf8708000c97bb58513bf44bfd9cc3720b1316"
+        },
+        {
+          "relative_path": "native100/098-201075143/detail-100024034.json",
+          "sha256": "6db165640829a13f54f0b2138d28842e359838814b2c1f8345853f5f9d909839",
+          "image_sha256": "ad0cc26c6184a55e7f01c337b8cc4937beaf7b6d2df1d2bbfc422c90dd5a5f4d"
+        }
+      ]
+    },
+    {
+      "index": 99,
+      "case": "099-952962604",
+      "ein": "952962604",
+      "organization_name": "CALIFORNIA LUTHERAN UNIVERSITY",
+      "expected_outcome": "Not Registered",
+      "actual_outcome": "Not Registered",
+      "receipt_sha256": "abc4df4d6f20bd83b0927641f15c9407e81e878daecce02555dc7390432622f7",
+      "native_sources": [
+        {
+          "relative_path": "native100/099-952962604/exact-query-supplements/search-01.json",
+          "sha256": "ac4cb550be120b6808d00bbc6bd55eec94dc58a28951af9b5cdbe7fd21d1a16d"
+        },
+        {
+          "relative_path": "native100/099-952962604/exact-query-supplements/search-02.json",
+          "sha256": "3fab12105b8fc4983f11a70837a8691903d5973a89e6d61b2bfda2fdefc02dc1"
+        },
+        {
+          "relative_path": "native100/099-952962604/exact-query-supplements/search-03.json",
+          "sha256": "b35fc9118e22c0b5a455b1f27e25012a8e480f84e11e34d4331039d3c10e0b65"
+        },
+        {
+          "relative_path": "native100/099-952962604/search-01.json",
+          "sha256": "7e53ca632ceaa253b07f047eda11d2ccabcef9bb70186f282d7259e864f5c332"
+        },
+        {
+          "relative_path": "native100/099-952962604/search-02.json",
+          "sha256": "f1e57df96434075b71d6a0152e7e99bc8882d297077c6773c00ebe7fae91ff6f"
+        },
+        {
+          "relative_path": "native100/099-952962604/search-03.json",
+          "sha256": "5c2175d1add6854da12d182725236d2674713edee57decf8a24aa33c657fc8ce"
+        }
+      ]
+    },
+    {
+      "index": 100,
+      "case": "100-911914868",
+      "ein": "911914868",
+      "organization_name": "Habitat for Humanity",
+      "expected_outcome": "Unable to Confirm",
+      "actual_outcome": "Unable to Confirm",
+      "receipt_sha256": "c3dab0e12eb820108571bc0de662d191a50732aa88a45caa14dee84533b90e75",
+      "native_sources": [
+        {
+          "relative_path": "native100/100-911914868/detail-acquisition/search-01.json",
+          "sha256": "a2798333a45ca5ddff4ac12293a2005d8a0265a664ac0fb37a85c4d4b81efc4d"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-01.json",
+          "sha256": "628b59630810cb799b503b4ca51a505e0cb056b3fa91422801120568e6dcb2aa"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-02.json",
+          "sha256": "f2a9ead7b4c500b39a55c2db7ce92af138bdbd83cad27bc203fb5c04879f6595"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-03.json",
+          "sha256": "3693ec719ba81500689f23670fa2d9f0b653242416e82aac2c8a3b5e30c66e69"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-04.json",
+          "sha256": "12b2e540b4aa3336f5f337aa715ac9d09b37aace1675dc9b97e1b171a61af521"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-05.json",
+          "sha256": "464f8928b5db36ce753b8db57e1fa4c01c67502dc1ac7471549ef8e47e037de1"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-06.json",
+          "sha256": "14656bc67a70ab3f9a89e08508e48fdc5cefc7831b2e5cca525f2abdf9b4060b"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-07.json",
+          "sha256": "d6ec89addb2f608d3202f3dce2419fa7879d085daa7506e7d9c0d07d805c5bed"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-08.json",
+          "sha256": "9c1e412c3d73fd87bfbd7740452757c9021aa881dd4e9b2fc4c12c5259ae8bc0"
+        },
+        {
+          "relative_path": "native100/100-911914868/exact-query-supplements/search-09.json",
+          "sha256": "b94cd9088bd3d9a7a37e9581db45b7532dcd88a441ff94f434c451fba739dc68"
+        },
+        {
+          "relative_path": "native100/100-911914868/search-01.json",
+          "sha256": "dbed94f8a707bae15ae48e5e4be610885255c8cb47823cfef7ae41b9fe1ed1d7"
+        },
+        {
+          "relative_path": "native100/100-911914868/detail-acquisition/detail-100005992.json",
+          "sha256": "6539b2030554b0299e9bbe3299d9594f385ff9de45f5318764eede2f5d21b5fd",
+          "image_sha256": "e08ec2d279a5b9b07e51d2a1cf3edad4fbc0a8a2b71cdf8e414aa17b5cd91bc4"
+        }
+      ]
+    }
+  ]
+}

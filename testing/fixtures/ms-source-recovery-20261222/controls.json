@@ -1,0 +1,127 @@
+[
+  {
+    "index": 2,
+    "ein": "300104507",
+    "source_workbook_sha256": "6412284e307cd5cf9af9d99264e3e358b360f17cf9cfcfcad85cc741091c0951",
+    "original_query": "Ali Forney Center",
+    "original_failure_reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+    "first": {
+      "organization_name": "Ali Forney Center",
+      "ein": "30-0104507",
+      "state": "MS",
+      "status": "Site Not Reachable",
+      "raw_status_text": "Browser evidence incomplete",
+      "matched_registry_name": "",
+      "matched_registry_identifier": "",
+      "success": false,
+      "evidence_url": "",
+      "reason_code": "MS_SEARCH_ACCESS_DENIED",
+      "status_reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+      "confirmation_required": false
+    },
+    "next": {
+      "organization_name": "Ali Forney Center",
+      "ein": "30-0104507",
+      "state": "MS",
+      "status": "Not Registered",
+      "raw_status_text": "",
+      "matched_registry_name": "",
+      "matched_registry_identifier": "",
+      "success": true,
+      "evidence_url": "",
+      "reason_code": "NO_CANDIDATES",
+      "confirmation_required": false,
+      "search_history_url": "/state-evidence/fcfdff7982660efb9ff0f0ccdfb990bf20dd89b656f296edd51154ffedc4c93b/search-history.pdf"
+    },
+    "boundary": "Counterfactual offline recovery: authentic reported denial through actual candidate master, followed by actual same-organization candidate reader/worker/master source replay. Recovery lookup transport is doubled; no fresh source or deployed recovery claim.",
+    "source_response": {
+      "file": "search-300104507.json",
+      "sha256": "53b65e06e5d37460ca3a9743b85aa297a9e39d734898d065cbe839dec20ea5e9",
+      "original_relative_path": "native100/002-300104507/initial-recovery-observation/search-01.json"
+    },
+    "normal_candidate_receipt_sha256": "01a3592ceae34675a0bc018ad7260aad9b4f6424ac27b29692ff982b7f6e306e"
+  },
+  {
+    "index": 3,
+    "ein": "208095826",
+    "source_workbook_sha256": "6cb6e9d8434e0b269c430866e8f04e6c3cc477b62e9dbc95eb0cc8ba6c47f51c",
+    "original_query": "Feeding Matters, Inc.",
+    "original_failure_reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+    "first": {
+      "organization_name": "Feeding Matters, Inc.",
+      "ein": "20-8095826",
+      "state": "MS",
+      "status": "Site Not Reachable",
+      "raw_status_text": "Browser evidence incomplete",
+      "matched_registry_name": "",
+      "matched_registry_identifier": "",
+      "success": false,
+      "evidence_url": "",
+      "reason_code": "MS_SEARCH_ACCESS_DENIED",
+      "status_reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+      "confirmation_required": false
+    },
+    "next": {
+      "organization_name": "Feeding Matters, Inc.",
+      "ein": "20-8095826",
+      "state": "MS",
+      "status": "Not Registered",
+      "raw_status_text": "",
+      "matched_registry_name": "",
+      "matched_registry_identifier": "",
+      "success": true,
+      "evidence_url": "",
+      "reason_code": "NO_CANDIDATES",
+      "confirmation_required": false,
+      "search_history_url": "/state-evidence/c8f236f6d0700f8d26adf9c6231222c9d296e5131fc832778cc3598f14cfdc2d/search-history.pdf"
+    },
+    "boundary": "Counterfactual offline recovery: authentic reported denial through actual candidate master, followed by actual same-organization candidate reader/worker/master source replay. Recovery lookup transport is doubled; no fresh source or deployed recovery claim.",
+    "source_response": {
+      "file": "search-208095826.json",
+      "sha256": "dc6ec2821053691d0c70cfbe062f04b39eb515e3cdafa71b167214214571e9f5",
+      "original_relative_path": "native100/003-208095826/search-01.json"
+    },
+    "normal_candidate_receipt_sha256": "b20de041c021794059ae937c9a6eb195aafc4f03af78cef4c61a3d90c54453e2"
+  },
+  {
+    "index": 4,
+    "ein": "475438012",
+    "source_workbook_sha256": "131b67052ab44a8e478d8f94ecf423330d65f30b11626988bfabcdbc3adce9cb",
+    "original_query": "GreenWave Organization Corp",
+    "original_failure_reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+    "first": {
+      "organization_name": "GreenWave Organization Corp",
+      "ein": "47-5438012",
+      "state": "MS",
+      "status": "Site Not Reachable",
+      "raw_status_text": "Browser evidence incomplete",
+      "matched_registry_name": "",
+      "matched_registry_identifier": "",
+      "success": false,
+      "evidence_url": "",
+      "reason_code": "MS_SEARCH_ACCESS_DENIED",
+      "status_reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+      "confirmation_required": false
+    },
+    "next": {
+      "organization_name": "GreenWave Organization Corp",
+      "ein": "47-5438012",
+      "state": "MS",
+      "status": "Upcoming Filing",
+      "raw_status_text": "Current - Registered | Expiration Date: 5/15/2027",
+      "matched_registry_name": "GreenWave Organization Corp.",
+      "matched_registry_identifier": "100035559",
+      "success": true,
+      "evidence_url": "/state-snapshots/daeda57cefbbfdc7d5265a796e43b63922b077c5ef7f197254a0db87a6c078d6.pdf",
+      "reason_code": "MATCH_NAME_EXACT",
+      "confirmation_required": false
+    },
+    "boundary": "Counterfactual offline recovery: authentic reported denial through actual candidate master, followed by actual same-organization candidate reader/worker/master source replay. Recovery lookup transport is doubled; no fresh source or deployed recovery claim.",
+    "source_response": {
+      "file": "search-475438012.json",
+      "sha256": "147aac11ff2cf2a8fc517cb21487b2cfe9a1e5ae8c8e7142004ac3b3ec0d8559",
+      "original_relative_path": "native100/004-475438012/search-01.json"
+    },
+    "normal_candidate_receipt_sha256": "d034deef470028cd7e4e00ac595603722829678191e9bf8cc6d68e9c763d7b60"
+  }
+]

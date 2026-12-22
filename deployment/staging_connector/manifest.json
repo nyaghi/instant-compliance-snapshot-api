@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "options_page": "ok-source-setup.html",
-  "name": "CharityClarity — NC Source Evidence",
-  "version": "0.6.145",
+  "name": "CharityClarity — MS Recovery",
+  "version": "0.6.146",
   "minimum_chrome_version": "132",
   "description": "Existing quiet registry collectors plus explicitly requested, read-only Tennessee account history checks.",
   "permissions": [
@@ -182,5 +182,5 @@
       "run_at": "document_idle"
     }
   ],
-  "version_name": "0.6.145 NC Source Evidence"
+  "version_name": "0.6.146 MS Recovery"
 }

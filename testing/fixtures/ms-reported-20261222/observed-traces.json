@@ -1,0 +1,495 @@
+{
+  "scope": "Five real organization-specific Dec22 exported MS traces. Transport/ordering regressions only; not the100-organization end-to-end evidence gate. No fabricated source rows or statuses.",
+  "cases": [
+    {
+      "source_file": "compliance-express-charity-clarity-2026-12-22 (1).xlsx",
+      "source_sha256": "6412284e307cd5cf9af9d99264e3e358b360f17cf9cfcfcad85cc741091c0951",
+      "exported_at": "2026-12-22T13:22:47.587Z",
+      "events": [
+        {
+          "at": 1797945672310,
+          "lookup_id": "e08e10dad1274bb1afadbbdcbbed6ba0",
+          "query_id": "l_FuyH1vlcmvUzWa2V5SEy3n",
+          "operation": "search",
+          "query": "Ali Forney Center",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797945672305,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":23}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":14,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797945685796,
+          "lookup_id": "312e6dc8027c43e1bc4e38a334e71086",
+          "query_id": "DLLHhuyrcVb2o_b6pQ13QGSJ",
+          "operation": "search",
+          "query": "Ali Forney Center",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797945685793,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":23}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":16,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797945726642,
+          "lookup_id": "b7bcbdd7e8b240d8a1a2021cd2f49cd4",
+          "query_id": "EnqWTTMDVgt5nbtT07SpyeJ6",
+          "operation": "search",
+          "query": "Ali Forney Center",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797945726639,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":24}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":16,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "compliance-express-charity-clarity-2026-12-22 (2).xlsx",
+      "source_sha256": "6cb6e9d8434e0b269c430866e8f04e6c3cc477b62e9dbc95eb0cc8ba6c47f51c",
+      "exported_at": "2026-12-22T13:26:01.898Z",
+      "events": [
+        {
+          "at": 1797945859148,
+          "lookup_id": "8ce4eeedf0e74fbf8b4b809042b7b73f",
+          "query_id": "t_Q2jzM9dv4TAJuO8zE8_lLg",
+          "operation": "search",
+          "query": "Feeding Matters, Inc.",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797945859144,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":24}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797945901145,
+          "lookup_id": "e5e6f1a23c9e41e1954a80d7cafac6cc",
+          "query_id": "MQqgsoomkcuZuu2btpONM0Fz",
+          "operation": "search",
+          "query": "Feeding Matters, Inc.",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797945901142,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":27}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":16,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797945944337,
+          "lookup_id": "5b62f47c83264c93ad6a5d780f61870b",
+          "query_id": "Uq6frB5-hjKLbvRXgtrFGNJa",
+          "operation": "search",
+          "query": "Feeding Matters, Inc.",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797945944331,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1347},{\"event\":\"ready\",\"elapsed_ms\":2147}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":16,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        },
+        {
+          "at": 1797945951348,
+          "lookup_id": "5b62f47c83264c93ad6a5d780f61870b",
+          "query_id": "SeohyiEmTksibm1HRMXDbGAO",
+          "operation": "search",
+          "query": "Feeding Matter",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797945944331,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1347},{\"event\":\"ready\",\"elapsed_ms\":2147}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":16,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            },
+            {
+              "at": 1797945944472,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":19}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":6,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            },
+            {
+              "at": 1797945944472,
+              "type": "ms-partial-retry",
+              "detail": "One delayed retry per unfinished name in the same tab"
+            },
+            {
+              "at": 1797945951339,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1159},{\"event\":\"ready\",\"elapsed_ms\":1860}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":4,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "compliance-express-charity-clarity-2026-12-22 (3).xlsx",
+      "source_sha256": "131b67052ab44a8e478d8f94ecf423330d65f30b11626988bfabcdbc3adce9cb",
+      "exported_at": "2026-12-22T13:33:34.087Z",
+      "events": [
+        {
+          "at": 1797946114365,
+          "lookup_id": "60b6f6a073e44c40ba34f941f83c5c81",
+          "query_id": "WN1XUWjDnggWysql3k15hvRz",
+          "operation": "search",
+          "query": "GreenWave Organization Corp",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797946114360,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":26}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":18,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797946147349,
+          "lookup_id": "7a6b2c2257c040bf9f0fd375c21a2a77",
+          "query_id": "ksXndb2qMUkW_1Vll9T8jlUk",
+          "operation": "search",
+          "query": "GreenWave Organization Corp",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797946147340,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1421},{\"event\":\"ready\",\"elapsed_ms\":2477}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        },
+        {
+          "at": 1797946149793,
+          "lookup_id": "7a6b2c2257c040bf9f0fd375c21a2a77",
+          "query_id": "GDL1bEfMzS_kO0SgumHrnW8P",
+          "operation": "detail",
+          "query": "",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797946147340,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1421},{\"event\":\"ready\",\"elapsed_ms\":2477}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "compliance-express-charity-clarity-2026-12-22 (4).xlsx",
+      "source_sha256": "476a4eec5034c537100b2899c1180c3b9ae786be21570630392c7973e290f8c9",
+      "exported_at": "2026-12-22T13:37:10.636Z",
+      "events": [
+        {
+          "at": 1797946491975,
+          "lookup_id": "dc2c1d6b2acf4b4d90e57fb4a7c07399",
+          "query_id": "5WYrJmpn2zc0vHW97h8nzJMJ",
+          "operation": "search",
+          "query": "Ocean Discovery Institute",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797946491971,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":23}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":16,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797946525280,
+          "lookup_id": "078c5b11584a4eca96c21fe61843ae4d",
+          "query_id": "5-BlmHu8bzqY4-0x4GfnjbVU",
+          "operation": "search",
+          "query": "Ocean Discovery Institute",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797946525277,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":20}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797946568334,
+          "lookup_id": "56f15c4ff0cd405e959bf1e9023d0352",
+          "query_id": "oMkE1Y1MfnkLk0xMXO4qgHHy",
+          "operation": "search",
+          "query": "Ocean Discovery Institute",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797946568328,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1167},{\"event\":\"ready\",\"elapsed_ms\":2300}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        },
+        {
+          "at": 1797946573527,
+          "lookup_id": "56f15c4ff0cd405e959bf1e9023d0352",
+          "query_id": "YSDbzM3HYp9cE-lzNsB-BskC",
+          "operation": "search",
+          "query": "ocean discovery",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797946568328,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1167},{\"event\":\"ready\",\"elapsed_ms\":2300}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            },
+            {
+              "at": 1797946568477,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":28}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":9,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            },
+            {
+              "at": 1797946568477,
+              "type": "ms-partial-retry",
+              "detail": "One delayed retry per unfinished name in the same tab"
+            },
+            {
+              "at": 1797946573516,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"visible\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":22}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":2,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797946580013,
+          "lookup_id": "30cc4c6405e04c4c9dbc203472eb30ac",
+          "query_id": "v-OGAXxrNWnrNCN2GeD5HPvk",
+          "operation": "search",
+          "query": "Ocean Discovery Institute",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797946580011,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":31}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":18,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797946584201,
+          "lookup_id": "f57ee33f9fe7499d9fe87b2aed6706ce",
+          "query_id": "ROx8Gdqbl58KWzxjDnqZljcl",
+          "operation": "search",
+          "query": "Ocean Discovery Institute",
+          "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+          "diagnostics": [
+            {
+              "at": 1797946584198,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":21}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":13,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            }
+          ]
+        },
+        {
+          "at": 1797946588990,
+          "lookup_id": "9b4e48e551c24c57888f0f2e9b743fb7",
+          "query_id": "3ksrpgZuWH-J9IbclYd7TpSF",
+          "operation": "search",
+          "query": "Ocean Discovery Institute",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797946588983,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":869},{\"event\":\"ready\",\"elapsed_ms\":1178}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":14,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        },
+        {
+          "at": 1797946590299,
+          "lookup_id": "9b4e48e551c24c57888f0f2e9b743fb7",
+          "query_id": "1U5NkTwb7mJbLT5bxXRS-M4g",
+          "operation": "search",
+          "query": "ocean discovery",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797946588983,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":869},{\"event\":\"ready\",\"elapsed_ms\":1178}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":14,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            },
+            {
+              "at": 1797946590295,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"visible\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":879},{\"event\":\"ready\",\"elapsed_ms\":1191}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":3,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        },
+        {
+          "at": 1797946591616,
+          "lookup_id": "9b4e48e551c24c57888f0f2e9b743fb7",
+          "query_id": "50CD4KqgzjZKdI75_BtKn0dj",
+          "operation": "search",
+          "query": "Ocean-Discovery Institute",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797946588983,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":869},{\"event\":\"ready\",\"elapsed_ms\":1178}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":14,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            },
+            {
+              "at": 1797946590295,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"visible\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":879},{\"event\":\"ready\",\"elapsed_ms\":1191}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":3,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            },
+            {
+              "at": 1797946591611,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"visible\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":861},{\"event\":\"ready\",\"elapsed_ms\":1174}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":5,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "compliance-express-charity-clarity-2026-12-22.xlsx",
+      "source_sha256": "aedbbf70720a379dac1fe7cd9339581bfb7eeafb1e32e4421d7e9dca2653d409",
+      "exported_at": "2026-12-22T13:20:02.709Z",
+      "events": [
+        {
+          "at": 1797945461599,
+          "lookup_id": "5e447bde97314787aa79c38d54cbf720",
+          "query_id": "MRP8XnYRY7MGxvHT35MkUzql",
+          "operation": "search",
+          "query": "The Farmlink Project",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797945461357,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1178},{\"event\":\"ready\",\"elapsed_ms\":1562}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":28,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        },
+        {
+          "at": 1797945474944,
+          "lookup_id": "5e447bde97314787aa79c38d54cbf720",
+          "query_id": "CfLiOf-6xohecXIU_Vh8R7rk",
+          "operation": "search",
+          "query": "FARMLINK PROJECT",
+          "reason": "NY_CONNECTOR_INCOMPLETE",
+          "diagnostics": [
+            {
+              "at": 1797945461357,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1178},{\"event\":\"ready\",\"elapsed_ms\":1562}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":28,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            },
+            {
+              "at": 1797945461926,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":34}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":4,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            },
+            {
+              "at": 1797945461926,
+              "type": "ms-partial-retry",
+              "detail": "One delayed retry per unfinished name in the same tab"
+            },
+            {
+              "at": 1797945474939,
+              "type": "ms-grid-watchdog",
+              "detail": "reuse wait_ms=8000"
+            },
+            {
+              "at": 1797945474939,
+              "type": "ms-page",
+              "detail": "{\"source_error\":\"REGISTRY_GRID_WATCHDOG\",\"reused_form\":true,\"wait_ms\":8000}"
+            }
+          ]
+        },
+        {
+          "at": 1797945483338,
+          "lookup_id": "179204273cba4cd3b18ad224a58ce178",
+          "query_id": "GED7rVjDj7YwTy7ViG1W-enP",
+          "operation": "search",
+          "query": "The Farmlink Project",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797945483334,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"interactive\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1468},{\"event\":\"ready\",\"elapsed_ms\":2335}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        },
+        {
+          "at": 1797945490340,
+          "lookup_id": "179204273cba4cd3b18ad224a58ce178",
+          "query_id": "72zNyte2KuSDCgnNLGgfoJj2",
+          "operation": "search",
+          "query": "FARMLINK PROJECT",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797945483334,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"interactive\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1468},{\"event\":\"ready\",\"elapsed_ms\":2335}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            },
+            {
+              "at": 1797945483474,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":16}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":4,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            },
+            {
+              "at": 1797945483474,
+              "type": "ms-partial-retry",
+              "detail": "One delayed retry per unfinished name in the same tab"
+            },
+            {
+              "at": 1797945490333,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":900},{\"event\":\"ready\",\"elapsed_ms\":1840}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":6,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        },
+        {
+          "at": 1797945491651,
+          "lookup_id": "179204273cba4cd3b18ad224a58ce178",
+          "query_id": "U11DQs2c5OxPN8Yi9SDiKRdx",
+          "operation": "detail",
+          "query": "",
+          "reason": "",
+          "diagnostics": [
+            {
+              "at": 1797945483334,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"interactive\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1468},{\"event\":\"ready\",\"elapsed_ms\":2335}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            },
+            {
+              "at": 1797945483474,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":16}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":4,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+            },
+            {
+              "at": 1797945483474,
+              "type": "ms-partial-retry",
+              "detail": "One delayed retry per unfinished name in the same tab"
+            },
+            {
+              "at": 1797945490333,
+              "type": "ms-page",
+              "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":900},{\"event\":\"ready\",\"elapsed_ms\":1840}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":6,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
