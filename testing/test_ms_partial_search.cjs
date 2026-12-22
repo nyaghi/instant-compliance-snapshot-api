@@ -23,9 +23,9 @@ test('partial progress recovers only the pending term, with one delay and one su
     assert.equal(await r.run(),denied);assert.deepEqual(r.calls,[org.name]);assert.deepEqual(r.delays,[5000]);
   }
 });
-test('first query, cooldown, authentication, stale input, cancellation and deadlines are respected',async()=>{
+test('cooldown, authentication, missing form provenance, stale input, cancellation and deadlines are respected',async()=>{
   for(const partial of [{reason:'NY_CONNECTOR_MS_SEARCH_COOLDOWN'},{ms_diagnostic:{...denied.ms_diagnostic,http_status:401}},
-    {ms_diagnostic:{...denied.ms_diagnostic,reused_form:false}},{ms_diagnostic:{...denied.ms_diagnostic,field_still_matches:false}},
+    {ms_diagnostic:{...denied.ms_diagnostic,reused_form:undefined}},{ms_diagnostic:{...denied.ms_diagnostic,field_still_matches:false}},
     {ms_diagnostic:{...denied.ms_diagnostic,request_started:false}}]){
     const r=runCase('sample',{}),answer={...denied,...partial};assert.equal(await r.run(answer),answer);
     assert.deepEqual(r.calls,[]);assert.deepEqual(r.delays,[]);

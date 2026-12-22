@@ -1,0 +1,170 @@
+{
+  "scope": "Actual fresh live first-pass failure and two automatic refusals on7e85d8f97ff43183cc01078977484bdbe98f5bfb. Later manual success is separate;403body was not retained. No claim of403cause.",
+  "ein": "208084828",
+  "query": "Center for a New American Security, Inc.",
+  "source_sha256": "9c128e8a33edb78459422154b89294675cf623db36e8b5f714acf8db97e7bf66",
+  "events": [
+    {
+      "at": 1797966762896,
+      "type": "admitted",
+      "detail": "MS queue_ms=3"
+    },
+    {
+      "at": 1797966763082,
+      "type": "ms-navigation-start",
+      "detail": "open fresh form"
+    },
+    {
+      "at": 1797966763298,
+      "type": "ms-tab-created",
+      "detail": "ms=216"
+    },
+    {
+      "at": 1797966764018,
+      "type": "ms-page-ready",
+      "detail": "ms=936 tab=185366047"
+    },
+    {
+      "at": 1797966764018,
+      "type": "ms-navigation-done",
+      "detail": "reuse=false ms=936"
+    },
+    {
+      "at": 1797966764158,
+      "type": "ms-command",
+      "detail": "reuse=false ms=140 NY_CONNECTOR_MS_SEARCH_DENIED"
+    },
+    {
+      "at": 1797966764158,
+      "type": "ms-page",
+      "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":122}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":115,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+    },
+    {
+      "at": 1797966767484,
+      "type": "admitted",
+      "detail": "MS queue_ms=2920"
+    },
+    {
+      "at": 1797966767781,
+      "type": "ms-navigation-start",
+      "detail": "open fresh form"
+    },
+    {
+      "at": 1797966768407,
+      "type": "ms-tab-created",
+      "detail": "ms=626"
+    },
+    {
+      "at": 1797966768444,
+      "type": "ms-page-ready",
+      "detail": "ms=663 tab=185366051"
+    },
+    {
+      "at": 1797966768444,
+      "type": "ms-navigation-done",
+      "detail": "reuse=false ms=663"
+    },
+    {
+      "at": 1797966768592,
+      "type": "ms-command",
+      "detail": "reuse=false ms=148 NY_CONNECTOR_MS_SEARCH_DENIED"
+    },
+    {
+      "at": 1797966768592,
+      "type": "ms-page",
+      "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":127}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":119,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+    },
+    {
+      "at": 1797966809016,
+      "type": "admitted",
+      "detail": "MS queue_ms=2"
+    },
+    {
+      "at": 1797966809244,
+      "type": "ms-navigation-start",
+      "detail": "open fresh form"
+    },
+    {
+      "at": 1797966809789,
+      "type": "ms-tab-created",
+      "detail": "ms=545"
+    },
+    {
+      "at": 1797966809812,
+      "type": "ms-page-ready",
+      "detail": "ms=568 tab=185366055"
+    },
+    {
+      "at": 1797966809812,
+      "type": "ms-navigation-done",
+      "detail": "reuse=false ms=568"
+    },
+    {
+      "at": 1797966809948,
+      "type": "ms-command",
+      "detail": "reuse=false ms=136 NY_CONNECTOR_MS_SEARCH_DENIED"
+    },
+    {
+      "at": 1797966809948,
+      "type": "ms-page",
+      "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":123}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":116,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+    }
+  ],
+  "outcomes": [
+    {
+      "at": 1797966764484,
+      "state": "MS",
+      "stage": "state result",
+      "elapsed_ms": 1989,
+      "status": "Site Not Reachable",
+      "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+      "reason_code": "MS_SEARCH_ACCESS_DENIED",
+      "evidence_link_present": false
+    },
+    {
+      "at": 1797966768894,
+      "stage": "post-run recovery",
+      "state": "MS",
+      "kind": "status",
+      "first_status": "Site Not Reachable",
+      "first_reason": "MS_SEARCH_ACCESS_DENIED",
+      "first_evidence": "",
+      "first_comments": "Mississippi refused access to the submitted search. Its registration result could not be read. No registration status was established. Retry this state later.",
+      "attempts": [
+        {
+          "status": "Site Not Reachable",
+          "reason": "MS_SEARCH_ACCESS_DENIED",
+          "elapsed_ms": 4357
+        }
+      ],
+      "retry_status": "Site Not Reachable",
+      "retry_reason": "MS_SEARCH_ACCESS_DENIED",
+      "second_retry_queued": true,
+      "second_retry_delay_ms": 40000,
+      "outcome": "unresolved",
+      "elapsed_ms": 4358
+    },
+    {
+      "at": 1797966810166,
+      "stage": "post-run recovery",
+      "state": "MS",
+      "kind": "status",
+      "first_status": "Site Not Reachable",
+      "first_reason": "MS_SEARCH_ACCESS_DENIED",
+      "first_evidence": "",
+      "first_comments": "Mississippi refused access to the submitted search. Its registration result could not be read. No registration status was established. Retry this state later.",
+      "retry_number": 2,
+      "attempts": [
+        {
+          "status": "Site Not Reachable",
+          "reason": "MS_SEARCH_ACCESS_DENIED",
+          "elapsed_ms": 1263
+        }
+      ],
+      "retry_status": "Site Not Reachable",
+      "retry_reason": "MS_SEARCH_ACCESS_DENIED",
+      "outcome": "unresolved",
+      "elapsed_ms": 1264
+    }
+  ]
+}

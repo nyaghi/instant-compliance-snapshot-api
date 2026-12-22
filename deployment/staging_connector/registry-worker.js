@@ -1380,12 +1380,13 @@ async function msRetryPartialSearch(job, query, result) {
   const name = query?.state === 'MS' && query.operation === 'search' && typeof query.name === 'string' ? query.name : '';
   if (!P.TRIAL_ORIGIN || !name.trim() || job.msPartialRetriedNames?.has(name) || result?.ok !== false
       || result.reason !== 'NY_CONNECTOR_MS_SEARCH_DENIED' || evidence?.http_status !== 403
-      || !evidence.request_started || !evidence.field_still_matches || !evidence.reused_form
+      || !evidence.request_started || !evidence.field_still_matches || typeof evidence.reused_form !== 'boolean'
       || job.activeExpiresAt - Date.now() < 12000) return result;
   // Keep the signed query and the same open form. An explicit Retry-After
   // has its own COOLDOWN reason and never enters this path. Each unfinished
-  // name gets at most one retry; completed names are never replayed. The
-  // existing job deadline remains the bound across all names.
+  // name gets at most one retry, including an initial submission on a fresh
+  // form; completed names are never replayed. A new confirmed response and
+  // fresh grid are mandatory. The original job deadline bounds all names.
   const tab = job.tab, command = job.pending, generation = job.generation;
   (job.msPartialRetriedNames ||= new Set()).add(name);
   diagnostic('ms-partial-retry',job,'One delayed retry per unfinished name in the same tab');
@@ -1530,7 +1531,7 @@ async function performRegistryQueryInner(job, query) {
       diagnostic('ms-command',job,`reuse=${reuse} ms=${Date.now()-started} ${result?.ok?'complete':result?.reason||'incomplete'}`);
       if(P.TRIAL_ORIGIN && result?.ms_diagnostic)
         diagnostic('ms-page',job,JSON.stringify(result.ms_diagnostic));
-      if (reuse && result?.reason === 'NY_CONNECTOR_MS_SEARCH_DENIED')
+      if (result?.reason === 'NY_CONNECTOR_MS_SEARCH_DENIED')
         result = await msRetryPartialSearch(job, query, result);
       // The delayed same-form retry can itself stall. Apply the existing
       // fresh-form recovery to that result too, under the same job deadline

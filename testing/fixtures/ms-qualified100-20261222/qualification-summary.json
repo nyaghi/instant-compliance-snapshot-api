@@ -1,7 +1,7 @@
 {
-  "scope": "Local gate for current MS completed-empty Contains coverage and retry recovery ordering. Deliberately selected evidence coverage; not a random accuracy estimate or exhaustive certification of every possible Mississippi record.",
-  "release": "29.2AAS",
-  "connector": "0.6.146",
+  "scope": "Local gate for current MS completed-empty Contains coverage, retry recovery ordering and bounded initial-form refusal retry. Deliberately selected evidence coverage; not a random accuracy estimate or exhaustive certification of every possible Mississippi record.",
+  "release": "29.2AAT",
+  "connector": "0.6.147",
   "independently_evidenced_organizations": 100,
   "independently_outcome_checked_organizations": 100,
   "local_replay": true,
@@ -161,6 +161,16 @@
         80,
         81,
         83
+      ]
+    },
+    "initial_fresh_form_HTTP403_denial": {
+      "distinct_organizations": 5,
+      "indices": [
+        2,
+        3,
+        4,
+        5,
+        28
       ]
     },
     "missing_expiration": {
@@ -523,7 +533,7 @@
     {
       "condition": "Unissued public filing without a filing number; pending/revoked/suspended status variants",
       "real_organizations": 0,
-      "assessment": "Not observed in independently obtained public evidence. The documented wildcard returned empty despite known positives and did not establish a complete status catalog. No claim these variants were independently tested or do not exist. These unavailable status/identifier variants are outside the two changed empty-response/retry-ordering behaviors; status/parser rules remain unchanged and incomplete-source controls remain conservative."
+      "assessment": "Not observed in independently obtained public evidence. The documented wildcard returned empty despite known positives and did not establish a complete status catalog. No claim these variants were independently tested or do not exist. These unavailable status/identifier variants are outside the changed empty-response/retry behaviors; status/parser rules remain unchanged and incomplete-source controls remain conservative."
     },
     {
       "condition": "Identical/conflicting duplicate public identifiers across pages",
@@ -539,10 +549,10 @@
     "Two pre-existing historical Python assertions still fail; no expectations were changed to conceal them."
   ],
   "runtime_sha256": {
-    "registry_snapshot_server.py": "e900472218778a245d81f411644ae523c5e157593928df081803b31077aa64b0",
+    "registry_snapshot_server.py": "4c17218c8401dabf8a114ca79aba041cf8c0b27df7dbb069eefb763cb494d1d4",
     "deployment/staging_connector/registry-content.js": "79d3bdcb80812b9827ca7df4458d6d976136d931ec6abaa3735fb88f997b86a5",
     "deployment/staging_connector/registry-ms-main.js": "6bd71cb2206c46757b667862e005b77b142de30f34bcd5b3df0591470e083f00",
-    "deployment/staging_connector/registry-worker.js": "3750eed8f40e50e4d45e89539834166ef3974a357006a7783e73bca1e653b32a"
+    "deployment/staging_connector/registry-worker.js": "8554aa5303c859d47368d26eaffdfc8369bb5c504cc0f5a6437d58896256f8e2"
   },
   "local_gate_passed": true,
   "deployment_performed": false,
