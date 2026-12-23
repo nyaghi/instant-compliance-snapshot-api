@@ -1,4 +1,10 @@
-Candidate: CharityClarity 29.2AAZ, staging connector 0.6.151.
+Candidate: CharityClarity 29.2ABA, unchanged staging connector 0.6.151.
+
+The preserved151live cohort reached8distinct organizations before expansion paused. RLC's automatic retry completed the approved129,038-prefix→20-exact search, but its Names Searched PDF was unavailable. The passive history recorder and archive validator still limited that prefix-count metadata to10,000. Both now use the same2,147,483,647approved seed-metadata bound as acquisition; final collected rows remain limited to10,000. This changes export availability only, with no search, retry, identity, status, scheduling, timing, connector or production changes.
+
+The exact successful live RLC source sequence reproduces the missing PDF on380be0f and passes the complete signed route plus archive/PDF generation after the repair. Three original RLC/SPLC/NLC native packets cover the recorder/archive boundary; constructed export outcomes in that isolated unit control add zero independently verified organizations. The102-organization Nevada source replay now checks27completed-negative PDF paths, including a signed rejection, for a readable list of actual observed searches. All102routes,76source-bound status/date/archive checks and4signed controls still complete.28targeted Python controls pass. First-pass outcomes and staging acceptance/rejection controls remain separate; operator controls are not independent identity-accuracy proof.
+
+Resume at organization9 after staging verification and a separate RLC export recheck. Preserve organizations1–8 and their original outcomes. The30-organization cohort has not restarted. No extension reload is needed because151connector bytes are unchanged.
 
 The 150 live RLC check completed DC in28.61seconds but left Nevada inconclusive after84.37seconds. This is a held failure, not a cohort pass. Native Nevada prefix RLC returned129,038 records on one completed request; the prior10,000-row parser guard rejected that first page before the existing exact-narrowing transition. A separate native request returnedHTTP500 after30.83seconds. Source availability and the product parser failure are distinct.
 

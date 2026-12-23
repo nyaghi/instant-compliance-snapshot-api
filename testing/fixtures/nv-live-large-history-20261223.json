@@ -1,0 +1,324 @@
+{
+  "kind": "Original source evidence observed in the completed 0.6.151 automatic retry; no substituted rows",
+  "organization": {
+    "number": 1,
+    "name": "Rescuing Leftover Cuisine, Inc.",
+    "ein": "463198412"
+  },
+  "start": {
+    "action": "start",
+    "state": "NV",
+    "organization_name": "Rescuing Leftover Cuisine, Inc.",
+    "ein": "46-3198412",
+    "alternate_names": [
+      "RESCUING LEFTOVER CUISINE, INC",
+      "RLC"
+    ],
+    "mode": "standard",
+    "connector_version": "0.6.151"
+  },
+  "evidence": [
+    {
+      "query": {
+        "state": "NV",
+        "operation": "search",
+        "name": "Rescuing Leftover Cuisine, Inc.",
+        "exact_above": 20
+      },
+      "state": "NV",
+      "complete": true,
+      "verification_pending": false,
+      "total": 0,
+      "rows": [],
+      "search_mode": "STARTS_WITH",
+      "broad_total": null
+    },
+    {
+      "query": {
+        "state": "NV",
+        "operation": "search",
+        "name": "rescuing leftover",
+        "exact_above": 20
+      },
+      "state": "NV",
+      "complete": true,
+      "verification_pending": false,
+      "total": 0,
+      "rows": [],
+      "search_mode": "STARTS_WITH",
+      "broad_total": null
+    },
+    {
+      "query": {
+        "state": "NV",
+        "operation": "search",
+        "name": "Rescuing",
+        "exact_above": 20
+      },
+      "state": "NV",
+      "complete": true,
+      "verification_pending": false,
+      "total": 0,
+      "rows": [],
+      "search_mode": "STARTS_WITH",
+      "broad_total": null
+    },
+    {
+      "query": {
+        "state": "NV",
+        "operation": "search",
+        "name": "Leftover",
+        "exact_above": 20
+      },
+      "state": "NV",
+      "complete": true,
+      "verification_pending": false,
+      "total": 10,
+      "rows": [
+        {
+          "name": "LEFTOVER BS, LLC",
+          "identifier": "NV20151324307",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "LEFTOVER CHINESE LLC",
+          "identifier": "NV20161042369",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "LEFTOVER MINISTRIES",
+          "identifier": "NV20121289764",
+          "entity_type": "Domestic Non-Profit Corporation (82)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "Leftovers Aviation LLC",
+          "identifier": "NV20253325976",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Active"
+        },
+        {
+          "name": "LEFTOVERS AVIATION LLC",
+          "identifier": "NV20181378839",
+          "entity_type": "NT7 Business License General Partnership",
+          "raw_status": "Cancelled"
+        },
+        {
+          "name": "LEFTOVERS AVIATION LLC",
+          "identifier": "NV20181379314",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Revoked"
+        },
+        {
+          "name": "LEFTOVERS, INC.",
+          "identifier": "NV19981369664",
+          "entity_type": "Domestic Corporation (78)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "Leftovers Investments LLC",
+          "identifier": "NV20243126118",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Active"
+        },
+        {
+          "name": "LEFTOVERS VENTURES, LLC",
+          "identifier": "NV20151226383",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Default"
+        },
+        {
+          "name": "THE LEFTOVERS LLC",
+          "identifier": "NV20222644462",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Revoked"
+        }
+      ],
+      "search_mode": "STARTS_WITH",
+      "broad_total": null
+    },
+    {
+      "query": {
+        "state": "NV",
+        "operation": "search",
+        "name": "RLC",
+        "exact_above": 20
+      },
+      "state": "NV",
+      "complete": true,
+      "verification_pending": false,
+      "total": 20,
+      "rows": [
+        {
+          "name": "A AND R, INC.",
+          "identifier": "NV20041360809",
+          "entity_type": "Domestic Corporation (78)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "A & A R LLC",
+          "identifier": "NV19971052309",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Active"
+        },
+        {
+          "name": "A & R CORPORATION",
+          "identifier": "NV20141017119",
+          "entity_type": "Domestic Corporation (78)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "A & R INC.",
+          "identifier": "NV20051529829",
+          "entity_type": "Domestic Corporation (78)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "A & R LIMITED PARTNERSHIP",
+          "identifier": "NV19901006691",
+          "entity_type": "Domestic Limited Partnership (88)",
+          "raw_status": "Cancelled"
+        },
+        {
+          "name": "A & R, LLC",
+          "identifier": "NV20243065105",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Active"
+        },
+        {
+          "name": "R & A LLC",
+          "identifier": "NV20222330420",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Active"
+        },
+        {
+          "name": "R & A LLC",
+          "identifier": "NV20131706407",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Dissolved"
+        },
+        {
+          "name": "RBT, LLC",
+          "identifier": "NV20031162629",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "RCO LLC",
+          "identifier": "NV20201803141",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Active"
+        },
+        {
+          "name": "R CORPORATION",
+          "identifier": "NV19781009360",
+          "entity_type": "Domestic Corporation (78)",
+          "raw_status": "Dissolved"
+        },
+        {
+          "name": "RIN CORP",
+          "identifier": "NV20071045191",
+          "entity_type": "Domestic Corporation (78)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "RINCORP, INC.",
+          "identifier": "NV20031464650",
+          "entity_type": "Domestic Close Corporation (78A)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "RLC CORPORATION",
+          "identifier": "NV19981172353",
+          "entity_type": "Domestic Corporation (78)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "RLC LIMITED PARTNERSHIP",
+          "identifier": "NV20011155116",
+          "entity_type": "Domestic Limited Partnership (88)",
+          "raw_status": "Cancelled"
+        },
+        {
+          "name": "RLLC LLC",
+          "identifier": "NV20071525351",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "RLLC LLC",
+          "identifier": "NV20181032944",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "RLP, INC.",
+          "identifier": "NV20031296057",
+          "entity_type": "Domestic Corporation (78)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "RLP LIMITED LIABILITY COMPANY",
+          "identifier": "NV20011003427",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Permanently Revoked"
+        },
+        {
+          "name": "RLP, LLC",
+          "identifier": "NV20161612058",
+          "entity_type": "Domestic Limited Liability Company (86)",
+          "raw_status": "Permanently Revoked"
+        }
+      ],
+      "search_mode": "EXACT_MATCH",
+      "broad_total": 129038
+    }
+  ],
+  "ein_profile": {
+    "organization": {
+      "id": 463198412,
+      "ein": 463198412,
+      "name": "Rescuing Leftover Cuisine Inc",
+      "careofname": "% ROBERT LEE",
+      "address": "25 BROADWAY 12TH FLOOR",
+      "city": "New York",
+      "state": "NY",
+      "zipcode": "10004-1056",
+      "exemption_number": 0,
+      "subsection_code": 3,
+      "affiliation_code": 3,
+      "classification_codes": "1000",
+      "ruling_date": "2014-01-01",
+      "deductibility_code": 1,
+      "foundation_code": 15,
+      "activity_codes": "000000000",
+      "organization_code": 1,
+      "exempt_organization_status_code": 1,
+      "tax_period": "2025-12-01",
+      "asset_code": 6,
+      "income_code": 7,
+      "filing_requirement_code": 1,
+      "pf_filing_requirement_code": 0,
+      "accounting_period": 12,
+      "asset_amount": 1429052,
+      "income_amount": 9389238,
+      "revenue_amount": 9276254,
+      "ntee_code": "K30",
+      "sort_name": null,
+      "created_at": "2023-05-09T20:24:54.208Z",
+      "updated_at": "2026-12-19T00:59:10.277Z",
+      "data_source": "current_2026_12_18",
+      "have_extracts": null,
+      "have_pdfs": null,
+      "latest_object_id": "202601479349300110"
+    }
+  },
+  "provenance": {
+    "source": "live30/001/recheck151/fresh-page API requests; earlier independent native ORION captures retained",
+    "first_pass_preserved": true,
+    "connector": "0.6.151",
+    "failing_backend": "380be0ffd092874a7432a3d652fa522efb25bfb9"
+  }
+}

@@ -67,7 +67,9 @@ def complete_receipt(record,pending,evidence,now):
                 receipt.update(returned_rows=None,outcome='Search returned rows; original name searches continued')
             elif evidence.get('probe_unavailable') is True:
                 receipt.update(returned_rows=None,outcome='Contains completion unconfirmed; original name searches continued')
-        if mode=='EXACT_MATCH' and (query.get('exact_above')!=20 or type(broad) is not int or not 20<broad<=10000):raise ValueError('NV narrowing not recorded')
+        # This is the observed first-page prefix total, not a collected row count.
+        # Match the approved narrowing seed bound; final returned rows stay capped.
+        if mode=='EXACT_MATCH' and (query.get('exact_above')!=20 or type(broad) is not int or not 20<broad<=2147483647):raise ValueError('NV narrowing not recorded')
         if mode=='STARTS_WITH' and broad is not None:raise ValueError('NV contradictory filters')
         receipt['observed_search_mode']=mode
         if broad is not None:receipt['broad_result_count']=broad
@@ -210,7 +212,7 @@ def manifest(record,result,snapshot,now):
                     or (broad is None and count!=0 and (count is not None or receipt.get('outcome')!='Contains completion unconfirmed; original name searches continued'))
                     or (broad is not None and (type(broad) is not int or not 0<broad<=10000 or count is not None))):
                 raise ValueError('NV Contains receipt changed')
-            if mode=='EXACT_MATCH' and (query.get('exact_above')!=20 or type(broad) is not int or not 20<broad<=10000):raise ValueError('NV filter receipt changed')
+            if mode=='EXACT_MATCH' and (query.get('exact_above')!=20 or type(broad) is not int or not 20<broad<=2147483647):raise ValueError('NV filter receipt changed')
             if mode=='STARTS_WITH' and broad is not None:raise ValueError('NV filter receipt contradicted')
         validate_returned_details(receipt)
         entries.append({**receipt,'sequence':len(entries)+1})
