@@ -1,5 +1,5 @@
 {
-  "build": "dc-active-transfer-evidence-20261223",
-  "version": "0.6.149",
-  "scope": "Retain DC/NV148 source/evidence fixes. DC now measures20seconds of source inactivity, recognizes matching native headers/data only, uses native timestamps to separate source time from callback delay, and preserves the original90second lookup deadline. Eight controlled cache/transfer tests passed; source-backed DC122 replay rerun. Fresh live recheck pending; first148failure remains preserved."
+  "build": "dc-native-progress-order-20261223",
+  "version": "0.6.150",
+  "scope": "Retain149active-transfer guard and priorDC/NV fixes. Native loadingFinished timestamps can precede already delivered body-event timestamps; keep the latest matching source progress without rejecting or rewinding it. Original90second lookup and20second inactivity bounds retained. Nine cache/transfer/native-event controls pass;3independently captured native streams. New fresh live recheck pending;148/149first failures preserved."
 }

@@ -1,0 +1,405 @@
+{
+  "kind": "Original organization-specific native search responses and native event timestamps; local clock rebasing only",
+  "cases": [
+    {
+      "organization": {
+        "name": "Rescuing Leftover Cuisine, Inc.",
+        "ein": "463198412"
+      },
+      "query": "rescuing leftover",
+      "capture": {
+        "query": "rescuing leftover",
+        "search_type": "Business Name",
+        "mode": "Contains",
+        "as_of": "2026-12-23T12:42:25.391Z",
+        "started_at": "2026-12-23T12:42:22.059Z",
+        "source_url": "https://boss.dc.gov/business/business-license-search",
+        "request_id": "188248.1355",
+        "http_status": 200,
+        "completed_network": true,
+        "before": {
+          "Business Results": 444731,
+          "Licensing Results": 3
+        },
+        "encoded_bytes": 1314,
+        "source_seconds": 2.650411000009626,
+        "observed_seconds": 3.338
+      },
+      "response": {
+        "succeeded": true,
+        "messages": [],
+        "data": {
+          "businessResults": [],
+          "licensingResults": []
+        }
+      },
+      "events": [
+        {
+          "method": "Network.requestWillBeSent",
+          "timestamp": 1069929.246856,
+          "wallTime": 1798029742.707852
+        },
+        {
+          "method": "Network.responseReceived",
+          "timestamp": 1069931.898029,
+          "http_status": 200,
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "method": "Network.dataReceived",
+          "timestamp": 1069931.898766,
+          "dataLength": 97
+        },
+        {
+          "method": "Network.loadingFinished",
+          "timestamp": 1069931.897267
+        }
+      ]
+    },
+    {
+      "organization": {
+        "number": 3,
+        "name": "Outward Bound, Inc.",
+        "ein": "042375956"
+      },
+      "query": "Outward Bound",
+      "capture": {
+        "query": "Outward Bound",
+        "search_type": "Business Name",
+        "mode": "Contains",
+        "as_of": "2026-12-23T12:44:05.885Z",
+        "started_at": "2026-12-23T12:44:02.736Z",
+        "source_url": "https://boss.dc.gov/business/business-license-search",
+        "request_id": "188248.1364",
+        "http_status": 200,
+        "completed_network": true,
+        "before": {
+          "Business Results": 1,
+          "Licensing Results": 0
+        },
+        "encoded_bytes": 2709,
+        "source_seconds": 2.42901899991557,
+        "observed_seconds": 3.153
+      },
+      "response": {
+        "data": {
+          "businessResults": [
+            {
+              "idBusiness": "47841b02-1e90-464f-b8cb-8d9d92b0b9c7",
+              "entityNumber": "C00008439050",
+              "businessName": "OUTWARD BOUND Inc.",
+              "entityType": "Foreign Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "4845 Pearl East Circle, Suite 118, PMB 80654",
+                "city": "Boulder",
+                "state": "CO",
+                "province": null,
+                "zip5": "80301",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "4845 Pearl East Circle, Suite 118, PMB 80654, Boulder, CO, 80301, USA",
+                "fullAddressWithoutCountry": "4845 Pearl East Circle, Suite 118, PMB 80654, Boulder, CO, 80301"
+              },
+              "effectiveDate": "2025-06-05T00:00:00"
+            },
+            {
+              "idBusiness": "b3611997-781d-48af-8d57-6f5bc13d2f01",
+              "entityNumber": "N00005699978",
+              "businessName": "OUTWARD BOUND CENTER FOR PEACEBUILDING",
+              "entityType": "Foreign Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "29-46 NORTHERN BOULEVARD",
+                "city": "LONG ISLAND CITY",
+                "state": "NY",
+                "province": null,
+                "zip5": "11101",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "29-46 NORTHERN BOULEVARD, LONG ISLAND CITY, NY, 11101, USA",
+                "fullAddressWithoutCountry": "29-46 NORTHERN BOULEVARD, LONG ISLAND CITY, NY, 11101"
+              },
+              "effectiveDate": "2017-05-10T00:00:00"
+            },
+            {
+              "idBusiness": "4d50743d-07a5-4cca-a0cd-6197af56cc00",
+              "entityNumber": "N00005890312",
+              "businessName": "Chesapeake Bay Outward Bound School, INC",
+              "entityType": "Foreign Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "1900 Eagle Drive",
+                "city": "Baltimore",
+                "state": "MD",
+                "province": null,
+                "zip5": "21207",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "1900 Eagle Drive, Baltimore, MD, 21207, USA",
+                "fullAddressWithoutCountry": "1900 Eagle Drive, Baltimore, MD, 21207"
+              },
+              "effectiveDate": "2018-03-01T00:00:00"
+            }
+          ],
+          "licensingResults": [
+            {
+              "licenseId": "13b6d6b1-3bb7-4836-bdb8-05a139bed81a",
+              "licenseNumber": "400218000435",
+              "licenseeName": "Baltimore Chesapeake Bay Outward Bound School, Inc.",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2020-01-29T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "1900 Eagle DR",
+                "city": "Baltimore",
+                "state": "MD",
+                "province": null,
+                "zip5": "21037",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "1900 Eagle DR, Baltimore, MD, 21037, USA",
+                "fullAddressWithoutCountry": "1900 Eagle DR, Baltimore, MD, 21037"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2022-02-28T00:00:00"
+            },
+            {
+              "licenseId": "bbb15b14-6fa4-4106-83fb-125f9beceb57",
+              "licenseNumber": "400226000189",
+              "licenseeName": "OUTWARD BOUND",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2026-02-23T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": "NONE ",
+                "streetAddress1": "1 Peale CT",
+                "city": "Annapolis",
+                "state": "MD",
+                "province": null,
+                "zip5": "21403",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "1 Peale CT, NONE , Annapolis, MD, 21403, USA",
+                "fullAddressWithoutCountry": "1 Peale CT, NONE , Annapolis, MD, 21403"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2028-02-29T00:00:00"
+            },
+            {
+              "licenseId": "a7c58d1f-17f1-4ace-8758-192de99c5dc4",
+              "licenseNumber": "400218000018",
+              "licenseeName": "OUTWARD BOUND CENTER FOR PEACEBUILDING",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2017-10-20T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "29 Northern BLVD",
+                "city": "Long Island City",
+                "state": "NY",
+                "province": null,
+                "zip5": "11101",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "29 Northern BLVD, Long Island City, NY, 11101, USA",
+                "fullAddressWithoutCountry": "29 Northern BLVD, Long Island City, NY, 11101"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2019-09-30T00:00:00"
+            },
+            {
+              "licenseId": "4df3dd92-15f7-4a0c-8c39-306209b9753b",
+              "licenseNumber": "400223000058",
+              "licenseeName": "Chesapeake Bay Outward Bound School,",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2024-12-23T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "1900 Eagle Drive",
+                "city": "Baltimore",
+                "state": "MD",
+                "province": null,
+                "zip5": "21207",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "1900 Eagle Drive, Baltimore, MD, 21207, USA",
+                "fullAddressWithoutCountry": "1900 Eagle Drive, Baltimore, MD, 21207"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2026-10-31T00:00:00"
+            }
+          ]
+        },
+        "messages": [],
+        "succeeded": true,
+        "token": null
+      },
+      "events": [
+        {
+          "method": "Network.requestWillBeSent",
+          "timestamp": 1070029.978107,
+          "wallTime": 1798029843.439039
+        },
+        {
+          "method": "Network.responseReceived",
+          "timestamp": 1070032.4068,
+          "http_status": 200,
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "method": "Network.dataReceived",
+          "timestamp": 1070032.406866,
+          "dataLength": 5409
+        },
+        {
+          "method": "Network.loadingFinished",
+          "timestamp": 1070032.407126
+        }
+      ]
+    },
+    {
+      "organization": {
+        "number": 4,
+        "name": "Morgan Stanley Global Impact Funding Trust, Inc.",
+        "ein": "527082731"
+      },
+      "query": "Morgan Stanley Global Impact Funding Trust, Inc.",
+      "capture": {
+        "query": "Morgan Stanley Global Impact Funding Trust, Inc.",
+        "search_type": "Business Name",
+        "mode": "Contains",
+        "as_of": "2026-12-23T12:43:33.238Z",
+        "started_at": "2026-12-23T12:43:30.249Z",
+        "source_url": "https://boss.dc.gov/business/business-license-search",
+        "request_id": "188248.1362",
+        "http_status": 200,
+        "completed_network": true,
+        "before": {
+          "Business Results": 3,
+          "Licensing Results": 0
+        },
+        "encoded_bytes": 984,
+        "source_seconds": 2.216461999807507,
+        "observed_seconds": 2.992
+      },
+      "response": {
+        "data": {
+          "businessResults": [
+            {
+              "idBusiness": "6cf859ec-ba76-48d1-ad58-c7f1a05a5f51",
+              "entityNumber": "213701",
+              "businessName": "MORGAN STANLEY GLOBAL IMPACT FUNDING TRUST, INC.",
+              "entityType": "Foreign Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "2000 Westchester Avenue",
+                "city": "Purchase",
+                "state": "NY",
+                "province": null,
+                "zip5": "10577",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "2000 Westchester Avenue, Purchase, NY, 10577, USA",
+                "fullAddressWithoutCountry": "2000 Westchester Avenue, Purchase, NY, 10577"
+              },
+              "effectiveDate": "2001-11-09T00:00:00"
+            }
+          ],
+          "licensingResults": []
+        },
+        "messages": [],
+        "succeeded": true,
+        "token": null
+      },
+      "events": [
+        {
+          "method": "Network.requestWillBeSent",
+          "timestamp": 1069997.514933,
+          "wallTime": 1798029810.975846
+        },
+        {
+          "method": "Network.responseReceived",
+          "timestamp": 1069999.732548,
+          "http_status": 200,
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "method": "Network.dataReceived",
+          "timestamp": 1069999.732624,
+          "dataLength": 810
+        },
+        {
+          "method": "Network.loadingFinished",
+          "timestamp": 1069999.731395
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "These three organizations already belong to the122-source cohort; no extra organization count.",
+    "A native query alone is not a completed organization-wide search or independently confirmed registration status.",
+    "Original product149 failures and automatic retries remain preserved in the local validation artifacts."
+  ]
+}

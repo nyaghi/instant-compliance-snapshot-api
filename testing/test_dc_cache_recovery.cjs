@@ -6,12 +6,13 @@ const sender={id:'extension',frameId:0,tab:{id:700,windowId:4},url:'https://char
 function request(){const now=Date.now()/1000;return {state:'DC',operation:'discover',discovery_schema:1,
  ein:fixture.ein,name:fixture.organization,run_id:'a'.repeat(32),url:'https://boss.dc.gov/business/business-license-search',
  issued_at:now-1,expires_at:now+80,terms:fixture.contains_queries};}
-function model(mode='healthy',source=candidate,onCancel=()=>{}){
+function model(mode='healthy',source=candidate,onCancel=()=>{},nativeCase=null){
  const handlers=new Set(),log=[];let query=null,searchType=null,queries=0,closed=false,attached=false;
  let counts={'Business Results':0,'Licensing Results':0},clockOffset=0;
  class Clock extends Date{static now(){return Date.now()+clockOffset;}}
  const emit=(method,params)=>{for(const handler of handlers)handler({tabId:901},method,params);};
  const body=()=>{
+  if(nativeCase)return structuredClone(nativeCase.response);
   if(searchType==='BusinessName')return structuredClone(fixture.completed_empty_searches[0]);
   const index=fixture.rendered.findIndex(r=>r.identifier===query);
   const result=structuredClone(fixture.license_responses[index]);
@@ -42,6 +43,18 @@ function model(mode='healthy',source=candidate,onCancel=()=>{}){
      if(queries===3&&mode==='mid-cancel')onCancel();
      if(queries===3&&mode==='expired-hydration')clockOffset=91000;
      const id='request-'+queries;
+     if(nativeCase){
+      const origin=nativeCase.events[0].timestamp,wallTime=Clock.now()/1000,offset=clockOffset;let elapsed=0;
+      counts={'Business Results':nativeCase.response.data.businessResults.length,'Licensing Results':nativeCase.response.data.licensingResults.length};
+      for(const event of nativeCase.events){
+       elapsed=Math.max(elapsed,event.timestamp-origin);clockOffset=offset+elapsed*1000;
+       emit(event.method,{requestId:id,timestamp:event.timestamp,
+        ...(event.method==='Network.requestWillBeSent'?{wallTime,request:{url:'https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details',method:'POST',postData:JSON.stringify({searchValue:query,searchType,matchType:'Contains'})}}:{}),
+        ...(event.http_status!==undefined?{response:{status:event.http_status}}:{}),
+        ...(event.dataLength!==undefined?{dataLength:event.dataLength}:{})});
+      }
+      return {result:{value:JSON.stringify({next:'response'})}};
+     }
      const progressCase=query==='RLC'&&['active-large','idle-large','unrelated-progress','expired-active','native-complete-delayed'].includes(mode);
      const nativeStart=1000,wallStart=Clock.now()/1000;
      const unavailable=mode==='http500'&&searchType==='BusinessName'&&query==='RLC'
@@ -65,7 +78,7 @@ function model(mode='healthy',source=candidate,onCancel=()=>{}){
      const observedNative=JSON.parse(fs.readFileSync('testing/fixtures/dc-rlc-live-timeout-20261223.json','utf8')).independent_native_source;
      emit('Network.loadingFinished',{requestId:id,...(progressCase?{timestamp:nativeStart+(mode==='native-complete-delayed'?observedNative.source_seconds:(mode==='expired-active'?100:30)+.1)}:{} )});value={next:'response'};
     }else if(['licensing','rows'].includes(a.phase)){
-     let rendered=searchType==='BusinessName'?(query==='RLC'?structuredClone(fixture.rendered):[]):
+     let rendered=nativeCase?nativeCase.response.data.licensingResults.map(r=>({identifier:r.licenseNumber,name:r.licenseeName.trim()})):searchType==='BusinessName'?(query==='RLC'?structuredClone(fixture.rendered):[]):
        [{identifier:query,name:body().data.licensingResults[0].licenseeName}];
      if(mode==='partial-grid'&&searchType==='BusinessName'&&query==='RLC')rendered=rendered.slice(0,2);
      value={complete:true,count:rendered.length,rendered,url:request().url};
@@ -151,4 +164,22 @@ test('native source timestamps preserve a completed response when callback deliv
  assert.equal((await before.api.capture(d,sender,new AbortController().signal)).reason,'source_response_timeout');
  const after=model('native-complete-delayed'),result=await after.api.capture(d,sender,new AbortController().signal);
  assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.request.expires_at,d.expires_at);await release(after,d);
+});
+
+test('three original native event streams retain completed responses when finish precedes dispatch timestamps',async()=>{
+ const cases=JSON.parse(fs.readFileSync('testing/fixtures/dc-native-progress-order-20261223.json','utf8')).cases;
+ assert.equal(new Set(cases.map(c=>c.organization.ein)).size,3);
+ const baseline=require('node:child_process').execFileSync('git',['show','12d13ca:deployment/staging_connector/dc-boss-discovery.js'],{encoding:'utf8'});
+ let priorFailures=0;
+ for(const native of cases){
+  assert.equal(native.capture.http_status,200);assert.equal(native.capture.completed_network,true);
+  const d={...request(),name:native.organization.name,ein:native.organization.ein,terms:[native.query]};
+  const before=model('native',baseline,()=>{},native),old=await before.api.capture(d,sender,new AbortController().signal);
+  if(!old.ok){assert.equal(old.reason,'source_response_clock_changed');priorFailures++;}else await release(before,d);
+  const after=model('native',candidate,()=>{},native),result=await after.api.capture(d,sender,new AbortController().signal);
+  assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.receipts.length,1);
+  assert.deepEqual(Array.from(result.receipts[0].rows,r=>r.licenseNumber),native.response.data.licensingResults.map(r=>r.licenseNumber));
+  assert.equal(result.request.expires_at,d.expires_at);await release(after,d);
+ }
+ assert.ok(priorFailures>=1,'Recorded deployed failure reproduced; remaining native sources are independent controls');
 });

@@ -257,7 +257,9 @@ const CCDCBossDiscovery=(()=>{
    const at=Number.isFinite(params.timestamp)&&Number.isFinite(current.native_started)
     ?current.submitted_at+params.timestamp-current.native_started:Date.now()/1000;
    const previous=current.progress_at??current.submitted_at;
-   if(at<previous-.001){current.error='source_response_clock_changed';return;}
+   // Chrome's finish timestamp can precede the dispatch timestamps of its
+   // already delivered header/body events. Older events cannot move the clock.
+   if(at<previous)return;
    if(at-previous>=20)current.stalled=true;
    current.progress_at=Math.max(previous,at);
   };
