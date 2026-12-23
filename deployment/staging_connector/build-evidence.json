@@ -1,5 +1,5 @@
 {
-  "build": "nv-large-seed-acronyms-cleanup-20261223",
-  "version": "0.6.151",
-  "scope": "Retain DC150 fixes. Nevada validates an original large first page solely to authorize existing exact narrowing; final collection caps and identity safeguards remain. Search response bound20seconds; detail bound35seconds. Completed owned Nevada pages close instead of parking; startup closes older owned orphans while preserving unrelated pages. Master defers standalone reviewed acronyms after full-name variants. Local original-source replay and separate synthetic controls do not establish fresh live performance. Held150 failure and preserved30-organization cohort remain unfinished."
+  "build": "nv-decoder-deadline-20261223",
+  "version": "0.6.152",
+  "scope": "Retain151source, order and cleanup fixes. Bound NV renderer image precheck to1second inside the existing capture allowance. A stalled precheck forwards unchanged, freshly bound source bytes to the existing mandatory master image decoder/quality guard; unusable pixels cannot be archived. Late pure decoder callbacks cannot issue source commands. No state, capture aggregate, identity or retry limit is extended.165original frames agree between client/master guards;3original packets cover modeled decoder stalls.102source-backed local replays are separate from the unfinished live30 cohort. CancerCare first pass held at organization13; fresh152recheck required."
 }

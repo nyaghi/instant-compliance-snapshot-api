@@ -197,6 +197,25 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
 
   }
 
+  async function inspectNvPixels(data,firstPanel) {
+    // This renderer precheck is advisory. The master always decodes the same
+    // original bytes and rejects loading/empty frames before archiving them.
+    // A stalled Chrome decoder must not retain the source attachment or spend
+    // the next record's capture allowance. Its late result has no browser side effects.
+    let timer;
+    const remaining=started+captureBudgetMs-Date.now()-500;
+    if(remaining<=0)throw Error('NV pixel inspection deadline');
+    try {
+      const result=await Promise.race([
+        CCOwnedSourcePixels.nvDetailVeiled(data,firstPanel),
+        new Promise(resolve=>{timer=setTimeout(()=>resolve(null),Math.min(1000,remaining));})
+      ]);
+      if(result===null){observed.pixel_quality='deferred-to-master';trace();}
+      else if(typeof result!=='boolean')throw Error('NV pixel inspection incomplete');
+      return result;
+    } finally {clearTimeout(timer);}
+  }
+
 
 
   const allowed=state==='NY' ? P.NY : registryOrigin(state);
@@ -813,7 +832,7 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
         } else image=await captureImage(screenshotOptions);
 
         if(boundNvDetail&&image?.data&&typeof CCOwnedSourcePixels!=='undefined'
-            &&await CCOwnedSourcePixels.nvDetailVeiled(image.data,completedViews===0)) {
+            &&await inspectNvPixels(image.data,completedViews===0)===true) {
           observed.phase='NV-loading-frame';
           if(retriedNvPixels||cancelled||!alive()||started+captureBudgetMs-Date.now()<1200)return null;
           retriedNvPixels=true;
@@ -863,11 +882,13 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
             }));
           } catch { /* The existing direct screenshot remains available. */ }
           if(cancelled||!alive())return null;
-          if(freshFrame?.data&&!await CCOwnedSourcePixels.nvDetailVeiled(freshFrame.data,completedViews===0))image=freshFrame;
+          if(freshFrame?.data&&await inspectNvPixels(freshFrame.data,completedViews===0)!==true)image=freshFrame;
           else image=await sampled('NV-fresh-pixels',()=>chrome.debugger.sendCommand({tabId},'Page.captureScreenshot',screenshotOptions));
-          if(!image?.data||cancelled||!alive()||await CCOwnedSourcePixels.nvDetailVeiled(image.data,completedViews===0))return null;
-          observed.phase='NV-fresh-pixels-verified';
+          if(!image?.data||cancelled||!alive()||await inspectNvPixels(image.data,completedViews===0)===true)return null;
+          observed.phase=observed.pixel_quality==='deferred-to-master'
+            ?'NV-fresh-pixels-master-check-pending':'NV-fresh-pixels-verified';
         }
+        if(state==='NV'&&(cancelled||!alive()))return null;
         if(state==='NM')wfEvent(job,'NM image validation','started',{image_characters:typeof image?.data==='string'?image.data.length:null});
         if(typeof image?.data!=='string'||image.data.length>4000000||!/^[A-Za-z0-9+/]+={0,2}$/.test(image.data))return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:397:112:return",(null));
 
