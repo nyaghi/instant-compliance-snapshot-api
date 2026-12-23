@@ -1,0 +1,114 @@
+{
+  "kind": "Actual deployed failure and independent native-source acquisition; not a candidate live pass",
+  "release": "29.2AAW",
+  "connector": "0.6.148",
+  "first_deployed_outcome": {
+    "ok": false,
+    "reason": "source_response_timeout",
+    "request": {
+      "state": "DC",
+      "operation": "discover",
+      "discovery_schema": 1,
+      "ein": "463198412",
+      "name": "Rescuing Leftover Cuisine, Inc.",
+      "run_id": "13445272f4254bb68797e77e62dae982",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1798027988.8404293,
+      "expires_at": 1798028078.8404293,
+      "terms": [
+        "rescuing leftover",
+        "RLC",
+        "Rescuing-Leftover Cuisine"
+      ]
+    },
+    "completed_searches": 1,
+    "completed_details": 0,
+    "receipts": [
+      {
+        "term": "rescuing leftover",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 0,
+        "rows": [],
+        "submitted_at": 1798027991.986,
+        "completed_at": 1798027994.774
+      }
+    ],
+    "details": [],
+    "timing": {
+      "seconds": 26.433,
+      "queue_seconds": 0.005,
+      "active_seconds": 26.428,
+      "inspection_handoff_reused": false
+    }
+  },
+  "isolated_deployed_recheck": {
+    "ok": false,
+    "reason": "source_response_timeout",
+    "request": {
+      "state": "DC",
+      "operation": "discover",
+      "discovery_schema": 1,
+      "ein": "463198412",
+      "name": "Rescuing Leftover Cuisine, Inc.",
+      "run_id": "71e8f50a678b42c1a7da89dacb0be9e4",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1798028327.1824846,
+      "expires_at": 1798028417.1824846,
+      "terms": [
+        "rescuing leftover",
+        "RLC",
+        "Rescuing-Leftover Cuisine"
+      ]
+    },
+    "completed_searches": 1,
+    "completed_details": 0,
+    "receipts": [
+      {
+        "term": "rescuing leftover",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 0,
+        "rows": [],
+        "submitted_at": 1798028329.436,
+        "completed_at": 1798028332.042
+      }
+    ],
+    "details": [],
+    "timing": {
+      "seconds": 25.844,
+      "queue_seconds": 0.203,
+      "active_seconds": 25.641,
+      "inspection_handoff_reused": false
+    }
+  },
+  "independent_native_source": {
+    "query": "RLC",
+    "search_type": "Business Name",
+    "mode": "Contains",
+    "as_of": "2026-12-23T12:20:28.238Z",
+    "started_at": "2026-12-23T12:20:10.408Z",
+    "source_url": "https://boss.dc.gov/business/business-license-search",
+    "request_id": "188248.1347",
+    "http_status": 200,
+    "completed_network": true,
+    "before": {
+      "Business Results": 444731,
+      "Licensing Results": 3
+    },
+    "encoded_bytes": 58407515,
+    "source_seconds": 16.192534000147134,
+    "observed_seconds": 17.833,
+    "capture_error": "{\"code\":-32000,\"message\":\"Request content was evicted from inspector cache\"}"
+  },
+  "limitations": [
+    "Native source and deployed requests are different attempts; do not infer an exact original transfer rate or callback delay.",
+    "Additional transfer/clock controls are explicitly synthetic, add zero independently evidenced organizations, and cannot establish fresh candidate success."
+  ]
+}

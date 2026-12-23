@@ -251,6 +251,18 @@ const CCDCBossDiscovery=(()=>{
    if(response.exceptionDetails)throw Error('source_dom_exception');
    return JSON.parse(response.result?.value||'null');
   };
+  // Large native responses can remain active beyond twenty seconds. Measure
+  // source inactivity with native timestamps; the original lookup end is final.
+  const sourceProgress=params=>{
+   const at=Number.isFinite(params.timestamp)&&Number.isFinite(current.native_started)
+    ?current.submitted_at+params.timestamp-current.native_started:Date.now()/1000;
+   const previous=current.progress_at??current.submitted_at;
+   if(at<previous-.001){current.error='source_response_clock_changed';return;}
+   if(at-previous>=20)current.stalled=true;
+   current.progress_at=Math.max(previous,at);
+  };
+  const responseStalled=()=>current.stalled||current.requestId&&!current.finished
+   &&Number.isFinite(current.submitted_at)&&Date.now()/1000-(current.progress_at??current.submitted_at)>=20;
   const onEvent=(source,method,params)=>{
    if(closed||source.tabId!==tab?.id||!current)return;
    if(method==='Network.requestWillBeSent'&&params.request?.url===API&&params.request?.method==='POST'){
@@ -258,13 +270,17 @@ const CCDCBossDiscovery=(()=>{
      const q=JSON.parse(params.request.postData||'{}');
      if(q.searchValue===current.query&&q.searchType===current.searchType&&q.matchType===current.comparison){
       if(current.requestId&&current.requestId!==params.requestId)current.error='source_duplicate_submission';
-      else {current.requestId=params.requestId;current.submitted_at=Date.now()/1000;}
+      else {current.requestId=params.requestId;current.submitted_at=Number.isFinite(params.wallTime)?params.wallTime:Date.now()/1000;
+       current.native_started=params.timestamp;current.progress_at=current.submitted_at;}
      }
     }catch{/* No matching public query; no request headers or tokens are retained. */}
    }
    if(params.requestId!==current.requestId)return;
-   if(method==='Network.responseReceived')current.status=params.response?.status;
-   if(method==='Network.loadingFinished'){current.finished=true;current.finished_at=Date.now()/1000;}
+   if(method==='Network.responseReceived'){sourceProgress(params);current.status=params.response?.status;}
+   if(method==='Network.dataReceived'&&Number.isFinite(params.dataLength)&&params.dataLength>0){
+    sourceProgress(params);current.received_bytes=(current.received_bytes||0)+params.dataLength;
+   }
+   if(method==='Network.loadingFinished'){sourceProgress(params);current.finished=true;current.finished_at=current.progress_at;}
    if(method==='Network.loadingFailed')current.error='source_response_failed';
   };
   const pause=()=>new Promise(resolve=>setTimeout(resolve,100));
@@ -311,9 +327,7 @@ const CCDCBossDiscovery=(()=>{
      let phase='type',hydrated=null,complete=false;
      while(Date.now()<end){
       check();if(current.error)throw Error(current.error);
-      if(current.requestId&&Number.isFinite(current.submitted_at)&&(current.finished
-        ?current.finished_at-current.submitted_at>20:Date.now()/1000-current.submitted_at>=20))
-       throw Error('source_response_timeout');
+      if(responseStalled())throw Error('source_response_timeout');
       if(phase==='response'&&current.finished){
        if(current.status!==200)throw Error('source_http_'+current.status);
        const found=publicRows(await responseBody());
@@ -363,9 +377,7 @@ const CCDCBossDiscovery=(()=>{
     let phase='type',rows=null,completed=false;
     while(Date.now()<end){
      check();if(current.error)throw Error(current.error);
-     if(current.requestId && Number.isFinite(current.submitted_at) && (current.finished
-         ? current.finished_at-current.submitted_at>20 : Date.now()/1000-current.submitted_at>=20))
-       throw Error('source_response_timeout');
+     if(responseStalled())throw Error('source_response_timeout');
      if(phase==='response'&&current.finished){
       if(current.status!==200)throw Error('source_http_'+current.status);
       let body;
@@ -413,6 +425,10 @@ const CCDCBossDiscovery=(()=>{
     timing:{seconds:(Date.now()-started)/1000,queue_seconds:(queueEnded-started)/1000,active_seconds:(Date.now()-queueEnded)/1000,inspection_handoff_reused:reusedInspectionRail}};
   }catch(error){return {ok:false,reason:String(error.message||'source_unavailable').slice(0,100),request:d,
     completed_searches:receipts.length,completed_details:details.length,receipts,details,
+    ...(current?.requestId?{source_response_progress:{received_bytes:current.received_bytes||0,
+     response_finished:current.finished===true,http_status:current.status??null,
+     elapsed_seconds:Date.now()/1000-current.submitted_at,
+     idle_seconds:Date.now()/1000-(current.progress_at??current.submitted_at)}}:{}),
     timing:{seconds:(Date.now()-started)/1000,queue_seconds:((queueEnded??Date.now())-started)/1000,
      active_seconds:queueEnded===null?0:(Date.now()-queueEnded)/1000,inspection_handoff_reused:reusedInspectionRail}};}
   finally{

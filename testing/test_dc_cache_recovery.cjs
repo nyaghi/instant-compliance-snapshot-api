@@ -42,14 +42,28 @@ function model(mode='healthy',source=candidate,onCancel=()=>{}){
      if(queries===3&&mode==='mid-cancel')onCancel();
      if(queries===3&&mode==='expired-hydration')clockOffset=91000;
      const id='request-'+queries;
+     const progressCase=query==='RLC'&&['active-large','idle-large','unrelated-progress','expired-active','native-complete-delayed'].includes(mode);
+     const nativeStart=1000,wallStart=Clock.now()/1000;
      const unavailable=mode==='http500'&&searchType==='BusinessName'&&query==='RLC'
        ||mode==='partial-hydration'&&searchType==='LicenseNumber'&&query===fixture.rendered[2].identifier;
      counts=searchType==='BusinessName'?{'Business Results':query==='RLC'?444728:0,'Licensing Results':query==='RLC'?3:0}:
       {'Business Results':0,'Licensing Results':1};
-     emit('Network.requestWillBeSent',{requestId:id,request:{url:'https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details',
+     emit('Network.requestWillBeSent',{requestId:id,...(progressCase?{timestamp:nativeStart,wallTime:wallStart}:{}),request:{url:'https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details',
        method:'POST',postData:JSON.stringify({searchValue:query,searchType,matchType:searchType==='BusinessName'?'Contains':'Exact',token:'NEVER-EXPORT'})}});
-     emit('Network.responseReceived',{requestId:id,response:{status:unavailable?500:200}});
-     emit('Network.loadingFinished',{requestId:id});value={next:'response'};
+     emit('Network.responseReceived',{requestId:id,...(progressCase?{timestamp:nativeStart+.1}:{}),response:{status:unavailable?500:200}});
+     if(mode==='native-complete-delayed'&&query==='RLC'){
+      clockOffset+=30000;
+      for(const timestamp of [4,8,12,16])emit('Network.dataReceived',{requestId:id,timestamp:nativeStart+timestamp,dataLength:1000000});
+     }else if(progressCase){
+      const steps=mode==='expired-active'?10:3;
+      for(let step=1;step<=steps;step++){
+       clockOffset+=10000;
+       if(mode!=='idle-large')emit('Network.dataReceived',{requestId:mode==='unrelated-progress'?'other-request':id,
+        timestamp:nativeStart+step*10,dataLength:1000000});
+      }
+     }
+     const observedNative=JSON.parse(fs.readFileSync('testing/fixtures/dc-rlc-live-timeout-20261223.json','utf8')).independent_native_source;
+     emit('Network.loadingFinished',{requestId:id,...(progressCase?{timestamp:nativeStart+(mode==='native-complete-delayed'?observedNative.source_seconds:(mode==='expired-active'?100:30)+.1)}:{} )});value={next:'response'};
     }else if(['licensing','rows'].includes(a.phase)){
      let rendered=searchType==='BusinessName'?(query==='RLC'?structuredClone(fixture.rendered):[]):
        [{identifier:query,name:body().data.licensingResults[0].licenseeName}];
@@ -108,4 +122,33 @@ test('cancellation or expiry inside recovery never starts another allowance or i
   assert.equal(result.request.expires_at,d.expires_at);assert.equal(m.state().queries,3);
   assert.equal(m.api.pendingCaptureRails(),0);assert.equal(m.state().handlers,0);
  }
+});
+
+test('active large transfer reaches complete cache recovery within the unchanged lookup deadline',async()=>{
+ const baseline=require('node:child_process').execFileSync('git',['show','2d39c2e:deployment/staging_connector/dc-boss-discovery.js'],{encoding:'utf8'});
+ const before=model('active-large',baseline),d=request(),failed=await before.api.capture(d,sender,new AbortController().signal);
+ assert.equal(failed.ok,false);assert.equal(failed.reason,'source_response_timeout');
+ const after=model('active-large'),result=await after.api.capture(d,sender,new AbortController().signal);
+ assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.receipts.length,3);
+ assert.equal(result.request.expires_at,d.expires_at);assert.equal(after.state().queries,6);await release(after,d);
+});
+
+test('idle transfer, another request activity and expiry cannot extend the allowance',async()=>{
+ for(const mode of ['idle-large','unrelated-progress','expired-active']){
+  const m=model(mode),d=request(),result=await m.api.capture(d,sender,new AbortController().signal);
+  assert.equal(result.ok,false,mode);assert.equal(result.completed_searches,1,mode);
+  assert.equal(result.request.expires_at,d.expires_at);assert.equal(m.state().queries,2,mode);
+  assert.equal(m.state().handlers,0);assert.equal(m.state().attached,false);
+ }
+});
+
+test('native source timestamps preserve a completed response when callback delivery is delayed',async()=>{
+ const native=JSON.parse(fs.readFileSync('testing/fixtures/dc-rlc-live-timeout-20261223.json','utf8')).independent_native_source;
+ assert.equal(native.http_status,200);assert.equal(native.completed_network,true);assert.ok(native.encoded_bytes>58000000);
+ assert.ok(native.source_seconds<20);assert.match(native.capture_error,/evicted/);
+ const baseline=require('node:child_process').execFileSync('git',['show','2d39c2e:deployment/staging_connector/dc-boss-discovery.js'],{encoding:'utf8'});
+ const before=model('native-complete-delayed',baseline),d=request();
+ assert.equal((await before.api.capture(d,sender,new AbortController().signal)).reason,'source_response_timeout');
+ const after=model('native-complete-delayed'),result=await after.api.capture(d,sender,new AbortController().signal);
+ assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.request.expires_at,d.expires_at);await release(after,d);
 });
