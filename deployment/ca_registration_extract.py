@@ -2,6 +2,7 @@
 import copy
 import io
 import re
+from deployment.ca_record_identity import internal_id
 from datetime import date
 from xml.sax.saxutils import escape
 
@@ -15,8 +16,8 @@ def validate(value, meta):
         or value.get('ein') != meta['ein'] or not re.fullmatch(r'\d{9}', value.get('ein', ''))
         or norm(value.get('name')) != norm(meta['record_name'])
         or not isinstance(value.get('name'), str) or not 1 <= len(value['name']) <= 500
-        or not re.fullmatch(r'\d+', value.get('entity_id', ''))
-        or not re.fullmatch(r'\d+', value.get('record_id', ''))):
+        or not internal_id(value.get('entity_id', ''))
+        or not internal_id(value.get('record_id', ''))):
         raise ValueError('California extract identity differs from selected original')
     fields = value.get('fields')
     if (not isinstance(fields, dict) or set(fields) != set(FIELDS)

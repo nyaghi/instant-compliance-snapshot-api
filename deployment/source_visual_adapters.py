@@ -6,6 +6,7 @@ Positive-record paths only; negative and candidate-review routes remain separate
 """
 import base64,hashlib,json,re,time
 from urllib.parse import urlsplit,parse_qsl,parse_qs
+from deployment.ca_record_identity import internal_id as ca_internal_id, public_entity_id as ca_public_entity_id, registration_identity as ca_registration_identity, registration_url as ca_registration_url
 
 
 def completed_names_only_result(run,result):
@@ -290,12 +291,13 @@ def remember_ca_exempt_entity(run,result):
  from deployment.ca_documented_identity import PEPPERDINE
  documented=(getattr(result,'identity_anchor','')=='CA_DOCUMENTED_STATE_ID'
              and (run.ein,identifier,source_ein)==PEPPERDINE and entity.get('sosId')=='0171635')
- if (not re.fullmatch(r'\d+',identifier) or str(entity.get('id'))!=identifier
+ if (not ca_internal_id(identifier) or not ca_public_entity_id(entity) or str(entity.get('id'))!=identifier
      or entity.get('entityStatus') not in {'Exempt', 'Exempt 990-PF'} or (source_ein!=run.ein and not documented)
      or not name or norm(entity.get('entityName') or entity.get('legalName') or entity.get('name'))!=norm(name)):return
  run.remember_detail(identifier,name,'https://ca-rcf.evokeplatform.com/app/publicPortal/entityDetails/'+identifier)
  if identifier in run.source_detail_hints:
   run.source_detail_hints[identifier]['exempt_entity_ein']=run.ein
+  run.source_detail_hints[identifier]['ca_public_entity_id']=ca_public_entity_id(entity)
   if documented:run.source_detail_hints[identifier]['exempt_source_ein']=source_ein
   run.source_detail_hints[identifier]['exempt_entity_status']=entity['entityStatus']
   run.source_detail_hints[identifier]['retired_registration_present']=bool(retired)
@@ -372,7 +374,7 @@ def wait_ca_exempt_status(page,locator,url,timeout,fact):
 def capture_ca_exempt_entity(master,result,run,deadline,hint):
  identifier=str(result.get('matched_registry_identifier') or '')
  url='https://ca-rcf.evokeplatform.com/app/publicPortal/entityDetails/'+identifier
- if (not re.fullmatch(r'\d+',identifier) or result.get('status')!='Exempt'
+ if (not ca_internal_id(identifier) or result.get('status')!='Exempt'
      or hint.get('url')!=url
      or not (hint.get('exempt_entity_ein')==run.ein or hint.get('exempt_entity_review') is True)):return
  expected_ein='' if hint.get('exempt_entity_review') is True else hint.get('exempt_source_ein',run.ein)
@@ -409,7 +411,7 @@ def capture_ca_exempt_entity(master,result,run,deadline,hint):
      if core:break
      demographic=ca_tabbed_exempt_demographics(text,result['matched_registry_name'],expected_status)
      if demographic:
-      if not ca_tabbed_exempt_ids(page,url,identifier,expected_ein,timeout):
+      if not ca_tabbed_exempt_ids(page,url,hint.get('ca_public_entity_id',identifier),expected_ein,timeout):
        fact['outcome']='entity_id_fields_do_not_match';return
       core=ca_tabbed_exempt_demographics(page.inner_text('body',timeout=timeout()),result['matched_registry_name'],expected_status)
       if core!=demographic:fact['outcome']='source_changed_during_identity_check';return
@@ -466,16 +468,14 @@ def remember_ca_selected(run,result):
  records=getattr(result,'_cc_registration_records',[])
  selected=[r for r in records if isinstance(r,dict) and str(r.get('registrationNumber') or '')==number]
  if len(selected)!=1 or not number or not name:return
- record=selected[0];identifier=str(record.get('id') or '')
- related=record.get('entityRelated') or {};entity_id=str(related.get('id') or '')
- norm=lambda s:re.sub(r'[^a-z0-9]','',str(s).lower())
- if (not re.fullmatch(r'\d+',identifier) or not re.fullmatch(r'\d+',entity_id)
-     or norm(related.get('name'))!=norm(name+' - '+entity_id)
-     or str(record.get('registrationType') or '')!='Charitable Organization'):return
+ record=selected[0]
+ identity=ca_registration_identity(record,getattr(result,'_cc_selected_entity',None),name)
+ if not identity or str(record.get('registrationType') or '')!='Charitable Organization':return
+ identifier,entity_id,displayed_id=identity
  run.remember_detail(number,name,'https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/'+identifier)
  hint=run.source_detail_hints.get(number)
  if hint:
-  hint['ca_registration_identity']=(entity_id,record.get('registrationStatus'),record.get('initialRegistrationDate'))
+  hint['ca_registration_identity']=(displayed_id,record.get('registrationStatus'),record.get('initialRegistrationDate'))
   from deployment.ca_registration_extract import remember as remember_ca_registration_extract
   remember_ca_registration_extract(run,result,record,getattr(result,'_cc_selected_entity',None))
  from deployment.ca_accepted_renewal import preserves
@@ -502,9 +502,9 @@ def ca_registration_without_expiration(text, name, number, *, revoked=False, ide
  # These compact panels also omit expiration for adverse/retired records.
  # The selected API record must corroborate every visible identity field;
  # this only permits original pixels, never derives or changes filing status.
- if not revoked and identity and identity[1] in {'Delinquent','Not Registered'}:
+ if not revoked and identity and identity[1] in {'Delinquent','Not Registered','Not Registered Merged Out'}:
   expected_status=identity[1]
- if 'Reporting Status' not in lines or expected_status in {'Delinquent','Not Registered'}:
+ if 'Reporting Status' not in lines or expected_status in {'Delinquent','Not Registered','Not Registered Merged Out'}:
   # The compact panel omits both labels. Bind the visible values to the
   # registration already selected in this lookup before capturing its pixels.
   if not identity:return False
@@ -678,7 +678,7 @@ def retry_selected_blank_initialization(master,page,fact,url,stop):
 
 def ca_selected_object_retry_stop(fact,url,old_stop,state_deadline,now):
  """Budget one reload for a loaded shell waiting on this exact registration."""
- route=re.fullmatch(r'https://ca-rcf\.evokeplatform\.com(?::443)?/app/publicPortal/registrationDetails/(\d+)',url)
+ route=ca_registration_url(url)
  obs=fact.get('selected_readiness_observation',{});terminal=obs.get('terminal',{})
  required=terminal.get('required',[])
  if (not route or fact.get('adapter')!='CA-selected-registration-detail'
@@ -704,7 +704,7 @@ def ca_selected_object_retry_stop(fact,url,old_stop,state_deadline,now):
 
 def ca_widget_shell_stalled(fact, url):
  """Recognize the empty selected detail shell with both widget modules stalled."""
- if not re.fullmatch(r'https://ca-rcf\.evokeplatform\.com/app/publicPortal/registrationDetails/\d+',url):return False
+ if not ca_registration_url(url):return False
  obs=fact.get('selected_readiness_observation',{})
  terminal=obs.get('terminal',{})
  if (obs.get('route_matches') is not True or obs.get('terminal_read')!='completed'
@@ -729,7 +729,7 @@ def capture_selected_ca_source(master,result,run,deadline):
  identifier=str(workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:227:16:get',result.get,locals(), 'matched_registry_identifier') or '')
  hint=workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:228:6:get',getattr(run,'source_detail_hints',{}).get,locals(), identifier)
  norm=lambda s:re.sub(r'[^a-z0-9]','',str(s).lower())
- if not hint or not re.fullmatch(r'(?:CT)?\d+',identifier) or norm(workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:230:67:get',hint.get,locals(), 'name'))!=norm(result['matched_registry_name']):return trace_return('deployment/source_visual_adapters.py:capture_selected_ca_source:230:124:return',None)
+ if not hint or not (re.fullmatch(r'(?:CT)?\d+',identifier) or ca_internal_id(identifier)) or norm(workflow_call('deployment/source_visual_adapters.py:capture_selected_ca_source:230:67:get',hint.get,locals(), 'name'))!=norm(result['matched_registry_name']):return trace_return('deployment/source_visual_adapters.py:capture_selected_ca_source:230:124:return',None)
  proof=hint.get('ca_explicit_nonregistration')
  if result.get('status')=='Not Registered' and not proof:return
  if proof:
@@ -744,7 +744,7 @@ def capture_selected_ca_source(master,result,run,deadline):
   u=urlsplit(hint['url'])
   if (u.scheme!='https' or u.hostname!='ca-rcf.evokeplatform.com' or u.port not in (None,443)
       or u.username or u.password or u.query or u.fragment
-      or not re.fullmatch(r'/app/publicPortal/registrationDetails/\d+',u.path)):return trace_return('deployment/source_visual_adapters.py:capture_selected_ca_source:235:80:return',None)
+      or not ca_registration_url(hint['url'])):return trace_return('deployment/source_visual_adapters.py:capture_selected_ca_source:235:80:return',None)
  except (ValueError,TypeError,KeyError):return trace_return('deployment/source_visual_adapters.py:capture_selected_ca_source:236:40:return',None)
  run.selected_visual_attempted=True
  start=time.perf_counter();held=False;browser=context=None
@@ -773,6 +773,10 @@ def capture_selected_ca_source(master,result,run,deadline):
     # Source CSP disallows wait_for_function's eval. Visible source locators
     # preserve that policy; no CSP bypass or security setting is used.
     for label in ['Registration Number','Registration Type','Registration Status','Initial Registration Date','Current Expiration Date']:
+     # A bound explicit nonregistration record has no issued dates. Its
+     # original panel must still pass ca_nonregistration_core before capture.
+     if proof and label in {'Initial Registration Date','Current Expiration Date'}:
+      continue
      if label=='Current Expiration Date' and not proof and not page.get_by_text(label,exact=True).count():
       rendered=page.inner_text('body',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
       if ca_registration_without_expiration(rendered,result['matched_registry_name'],identifier,

@@ -1,0 +1,178 @@
+{
+  "cases": [
+    {
+      "ein": "851398171",
+      "first": {
+        "organization_name": "The Farmlink Project",
+        "ein": "85-1398171",
+        "state": "MS",
+        "status": "Unable to Confirm",
+        "source_note": "Mississippi answered 1 search, then denied the search for \u201cFARMLINK PROJECT\u201d. Registration remains unconfirmed.",
+        "matched_registry_name": "",
+        "matched_registry_identifier": "",
+        "success": false,
+        "comments": "Mississippi answered 1 search, then denied the search for \u201cFARMLINK PROJECT\u201d. Registration remains unconfirmed.",
+        "evidence_url": "",
+        "reason_code": "MS_PARTIAL_SEARCH_DENIED",
+        "status_reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+        "reviewed_alternate_names": [
+          "FARMLINK PROJECT"
+        ]
+      },
+      "next": {
+        "organization_name": "The Farmlink Project",
+        "ein": "85-1398171",
+        "state": "MS",
+        "status": "Current",
+        "source_note": "The public Mississippi search row and detail filing number matched; status uses the displayed Filing Status and Expiration Date.",
+        "matched_registry_name": "Farmlink Project",
+        "matched_registry_identifier": "100034186",
+        "success": true,
+        "comments": "The state registry shows an expiration date of 8/15/2027. This date is more than six months away, so CharityClarity classifies the status as Current. Registry match: Farmlink Project (ID: 100034186).",
+        "evidence_url": "/state-snapshots/5739327036f32d583941a94a018dfd642d7fae4eedc3c88f29fb3ac314f26adc.pdf",
+        "reviewed_alternate_names": [
+          "FARMLINK PROJECT"
+        ],
+        "reason_code": "MATCH_NAME_EXACT"
+      },
+      "source_workbook_sha256": "aedbbf70720a379dac1fe7cd9339581bfb7eeafb1e32e4421d7e9dca2653d409",
+      "source_event": {
+        "at": 1797945474944,
+        "lookup_id": "5e447bde97314787aa79c38d54cbf720",
+        "query_id": "CfLiOf-6xohecXIU_Vh8R7rk",
+        "operation": "search",
+        "query": "FARMLINK PROJECT",
+        "reason": "NY_CONNECTOR_INCOMPLETE",
+        "diagnostics": [
+          {
+            "at": 1797945461357,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1178},{\"event\":\"ready\",\"elapsed_ms\":1562}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":28,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+          },
+          {
+            "at": 1797945461926,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":34}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":4,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+          },
+          {
+            "at": 1797945461926,
+            "type": "ms-partial-retry",
+            "detail": "One delayed retry per unfinished name in the same tab"
+          },
+          {
+            "at": 1797945474939,
+            "type": "ms-grid-watchdog",
+            "detail": "reuse wait_ms=8000"
+          },
+          {
+            "at": 1797945474939,
+            "type": "ms-page",
+            "detail": "{\"source_error\":\"REGISTRY_GRID_WATCHDOG\",\"reused_form\":true,\"wait_ms\":8000}"
+          }
+        ]
+      },
+      "boundary": "Original successful prefix and403 projected through current master failure handler; own original-source replay supplies recovery output. Lookup transport doubled; not fresh recovery."
+    },
+    {
+      "ein": "330862531",
+      "first": {
+        "organization_name": "Ocean Discovery Institute",
+        "ein": "33-0862531",
+        "state": "MS",
+        "status": "Unable to Confirm",
+        "source_note": "Mississippi answered 1 search, then denied the search for \u201cocean discovery\u201d. Registration remains unconfirmed.",
+        "matched_registry_name": "",
+        "matched_registry_identifier": "",
+        "success": false,
+        "comments": "Mississippi answered 1 search, then denied the search for \u201cocean discovery\u201d. Registration remains unconfirmed.",
+        "evidence_url": "",
+        "reason_code": "MS_PARTIAL_SEARCH_DENIED",
+        "status_reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+        "reviewed_alternate_names": [
+          "OCEAN DISCOVERY INSTITUTE"
+        ]
+      },
+      "next": {
+        "organization_name": "Ocean Discovery Institute",
+        "ein": "33-0862531",
+        "state": "MS",
+        "status": "Not Registered",
+        "source_note": "Mississippi completed all planned public name searches without a qualifying registration record.",
+        "matched_registry_name": "",
+        "matched_registry_identifier": "",
+        "success": true,
+        "comments": "The search of the state registry completed without finding a qualifying registration for this organization, so CharityClarity classifies the result as Not Registered.",
+        "evidence_url": "",
+        "reviewed_alternate_names": [
+          "OCEAN DISCOVERY INSTITUTE"
+        ],
+        "reason_code": "NO_CANDIDATES",
+        "search_history_url": "/state-evidence/cc01729577c41223375d3d126ac9e1446e1905f18cfe20846af22a47cdb5f982/search-history.pdf"
+      },
+      "source_workbook_sha256": "476a4eec5034c537100b2899c1180c3b9ae786be21570630392c7973e290f8c9",
+      "source_event": {
+        "at": 1797946573527,
+        "lookup_id": "56f15c4ff0cd405e959bf1e9023d0352",
+        "query_id": "YSDbzM3HYp9cE-lzNsB-BskC",
+        "operation": "search",
+        "query": "ocean discovery",
+        "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+        "diagnostics": [
+          {
+            "at": 1797946568328,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1167},{\"event\":\"ready\",\"elapsed_ms\":2300}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":15,\"response_confirmed\":true,\"rows\":0,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+          },
+          {
+            "at": 1797946568477,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":28}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":9,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+          },
+          {
+            "at": 1797946568477,
+            "type": "ms-partial-retry",
+            "detail": "One delayed retry per unfinished name in the same tab"
+          },
+          {
+            "at": 1797946573516,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"visible\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":false,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":22}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":2,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+          }
+        ]
+      },
+      "boundary": "Original successful prefix and403 projected through current master failure handler; own original-source replay supplies recovery output. Lookup transport doubled; not fresh recovery."
+    },
+    {
+      "ein": "455026246",
+      "first": {
+        "state": "MS",
+        "ein": "455026246",
+        "organization_name": "Project TF dba Code2040",
+        "status": "Unable to Confirm",
+        "success": false,
+        "reason_code": "MS_PARTIAL_SEARCH_DENIED",
+        "status_reason": "NY_CONNECTOR_MS_SEARCH_DENIED"
+      },
+      "next": {
+        "state": "MS",
+        "ein": "455026246",
+        "organization_name": "Project TF dba Code2040",
+        "status": "Not Registered",
+        "success": true,
+        "reason_code": "NO_CANDIDATES"
+      },
+      "source_workbook_sha256": "20b303fb61801c079220b946ae4126314c2e5e4f16edb32c4a58c42afb8fcd43",
+      "source_event": {
+        "at": 1798042690621,
+        "state": "MS",
+        "stage": "state result",
+        "elapsed_ms": 52719,
+        "status": "Unable to Confirm",
+        "reason": "NY_CONNECTOR_MS_SEARCH_DENIED",
+        "reason_code": "MS_PARTIAL_SEARCH_DENIED",
+        "evidence_link_present": false
+      },
+      "boundary": "Original exported partial denial and later manual completed-negative row. Policy transport doubled; not fresh recovery."
+    }
+  ]
+}

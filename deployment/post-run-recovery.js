@@ -12,7 +12,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     return !!(row.identity_review?.candidates?.length || row.identity_review_decision || row.confirmation_required ||
       (row.state === 'OK' && ['OK_FILING_IDENTITY_REVIEW','OK_FILING_PERIOD_REVIEW'].includes(row.reason_code)) ||
       (row.state === 'MA' && [row.reason_code, row.status_reason].includes('MA_SELECTED_ACCOUNT_MISSING_EIN')) ||
-      (row.state === 'MS' && ['MS_SEARCH_COOLDOWN','MS_PARTIAL_SEARCH_DENIED'].includes(row.reason_code)) ||
+      (row.state === 'MS' && row.reason_code === 'MS_SEARCH_COOLDOWN') ||
       (row.state === 'NY' && row.reason_code === 'NY_SOURCE_UNRESPONSIVE') ||
       (row.state === 'DC' && row.reason_code === 'DC_BOSS_SOURCE_UNRESPONSIVE') ||
       (row.state === 'NC' && row.success === false && row.source_availability?.schema === 1 && row.source_availability.kind === 'rate_limited' &&
@@ -160,7 +160,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           commit(row, {...next, _request_id:row._request_id,
             reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
           outcome = 'identity_review';
-        } else if (!retryAt && kind === 'status' && row.state === 'MS' && next?.state === 'MS' &&
+        } else if (!retryAt && kind === 'status' && row.state === 'MS' && row.reason_code !== 'MS_PARTIAL_SEARCH_DENIED' && next?.state === 'MS' &&
                    ((row.reason_code !== 'MS_SEARCH_ACCESS_DENIED' && next.reason_code === 'MS_SEARCH_INTERRUPTED') ||
                     (row.reason_code === 'MS_SEARCH_ACCESS_DENIED' && next.reason_code === 'MS_SEARCH_ACCESS_DENIED' &&
                      [row, next].every(result => result.status === 'Site Not Reachable' && result.success === false &&

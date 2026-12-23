@@ -2,6 +2,7 @@
 import re
 import time
 from types import SimpleNamespace
+from deployment.ca_record_identity import internal_id, public_entity_id
 
 
 def remember(run, result):
@@ -35,12 +36,13 @@ def remember(run, result):
             _cc_registration_records=registrations, _cc_selected_entity=entity)
         if (row.get("status") == "Exempt" and entity.get("entityStatus") == "Exempt"
                 and registrations == [] and str(entity.get("id")) == number
-                and re.fullmatch(r"\d+", number) and not ein):
+                and internal_id(number) and public_entity_id(entity) and not ein):
             run.remember_detail(number, name,
                 "https://ca-rcf.evokeplatform.com/app/publicPortal/entityDetails/" + number)
             hint = run.source_detail_hints.get(number)
             if hint:
                 hint["exempt_entity_review"] = True
+                hint["ca_public_entity_id"] = public_entity_id(entity)
         else:
             remember_ca_selected(run, proxy)
         if number in run.source_detail_hints:

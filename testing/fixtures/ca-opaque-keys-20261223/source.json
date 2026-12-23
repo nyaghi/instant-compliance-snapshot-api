@@ -1,0 +1,73 @@
+{
+  "kind": "Original per-EIN public California API responses, unchanged; no generated identities",
+  "cases": [
+    {
+      "ein": "851274248",
+      "entity_file": "851274248-entity.json",
+      "registrations_file": "851274248-registrations.json",
+      "provenance": [
+        {
+          "file": "entities.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2285-1274248%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+          "sha256": "3f93346f25b451d624a740feba2b2a8dd07853b2f65320217a84eb754b9451a9"
+        },
+        {
+          "file": "registrations-0.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%229vcemr47wC32SSyQC7qz6%22%7D%2C%22limit%22%3A200%7D",
+          "sha256": "89ea4dd583fb60f87dfcb948c435443c462dbe654f04304388552b7d81b77672"
+        }
+      ]
+    },
+    {
+      "ein": "880967420",
+      "entity_file": "880967420-entity.json",
+      "registrations_file": "880967420-registrations.json",
+      "provenance": [
+        {
+          "file": "entities.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2288-0967420%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+          "sha256": "814500fe4a5d8bce94f13e3166cd8c9a0ebe5f36fb70e9ea4b63a8febd239f97"
+        },
+        {
+          "file": "registrations-0.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%22VxKnV4WKXeSrgQap36f4P%22%7D%2C%22limit%22%3A200%7D",
+          "sha256": "e7ad84856f389890c93841d7ec6c852a02b58395e3a2a53f9185b4cf74f60c91"
+        }
+      ]
+    },
+    {
+      "ein": "394283996",
+      "entity_file": "394283996-entity.json",
+      "registrations_file": "394283996-registrations.json",
+      "provenance": [
+        {
+          "file": "entities.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2239-4283996%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+          "sha256": "cfccd87e9f11553e04a772d95544f9f81f2811257d80e75af3e0b6e09bcbd94a"
+        },
+        {
+          "file": "registrations-0.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%227DYwsUekTxR3ohvAJaVst%22%7D%2C%22limit%22%3A200%7D",
+          "sha256": "8d6240de59231656e152ad3cc66e8e755330e798a196c389863bdd1f8890db02"
+        }
+      ]
+    },
+    {
+      "ein": "873146794",
+      "entity_file": "873146794-entity.json",
+      "registrations_file": "873146794-registrations.json",
+      "provenance": [
+        {
+          "file": "entities.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2287-3146794%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+          "sha256": "41bd1a995e80ea5061d22e0d1e096a32c8780b8c2eea6135a18243974c5a7e41"
+        },
+        {
+          "file": "registrations-0.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%226629624%22%7D%2C%22limit%22%3A200%7D",
+          "sha256": "d03a0db33df785509ef9f092829dd47713b0d7cc82cca1ba7a7b51b42c316524"
+        }
+      ]
+    }
+  ]
+}

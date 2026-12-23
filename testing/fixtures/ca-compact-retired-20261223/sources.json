@@ -1,0 +1,188 @@
+{
+  "kind": "Original distinct official retired-registration API records and visible DOM, 2026-12-23; no generated records. Original images retained in local QA.",
+  "cases": [
+    {
+      "organization": {
+        "category": "closed",
+        "name": "JAQUISH AND KENNINGER FOUNDATION",
+        "ein": "330759830"
+      },
+      "entity": {
+        "id": "5291960",
+        "objectId": "entity",
+        "version": 2,
+        "entityType": "Business",
+        "entityName": "JAQUISH AND KENNINGER FOUNDATION",
+        "entityStatus": "Merged Out",
+        "fein": "33-0759830",
+        "legalName": "JAQUISH AND KENNINGER FOUNDATION",
+        "outOfState": "Yes",
+        "entityId": "5291960",
+        "sosId": "2013483",
+        "registrations": "107530,",
+        "officialAddress": {
+          "line1": "PO BOX 129",
+          "city": "ZEPHYR COVE",
+          "state": "NV",
+          "zipCode": "894480129"
+        },
+        "mailingAddress": {
+          "line1": "PO BOX 129",
+          "city": "ZEPHYR COVE",
+          "state": "NV",
+          "zipCode": "894480129"
+        },
+        "converted": true
+      },
+      "record": {
+        "id": "1001847",
+        "objectId": "registrations",
+        "version": 4,
+        "entityRelated": {
+          "id": "5291960",
+          "name": "JAQUISH AND KENNINGER FOUNDATION  - 5291960"
+        },
+        "registrationType": "Charitable Organization",
+        "registrationNumber": "107530",
+        "registrationStatus": "Not Registered Merged Out",
+        "initialRegistrationDate": "2005-08-31",
+        "complianceStatus": [],
+        "currentIssuanceDate": "2005-08-31",
+        "renewalEvaluationDate": "2008-01-13",
+        "currentExpirationDate": "2007-01-13",
+        "is990Required": "Yes",
+        "fiscalYearDate": "2005-08-31",
+        "termBond": "Continuous",
+        "solicitations": []
+      },
+      "url": "https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/1001847",
+      "source_sha256": "d3a8d2bf16a799d055d8818a67f1bde744328950fe1a1240d9cb9fbad453f63b",
+      "text_sha256": "6a33cb893738f16432c3b12cbaf584b958c5777edf8683b926cd10729ece3099",
+      "text_file": "330759830.txt"
+    },
+    {
+      "organization": {
+        "category": "closed",
+        "name": "BERG FAMILY FOUNDATION, INC.",
+        "ein": "954606409"
+      },
+      "entity": {
+        "id": "5085763",
+        "objectId": "entity",
+        "version": 2,
+        "entityType": "Business",
+        "entityName": "BERG FAMILY FOUNDATION, INC.",
+        "entityStatus": "Merged Out",
+        "fein": "95-4606409",
+        "legalName": "BERG FAMILY FOUNDATION, INC.",
+        "businessType": "Charitable Organization or Nonprofit Corporation",
+        "outOfState": "Yes",
+        "entityId": "5085763",
+        "sosId": "1994145",
+        "registrations": "104859,",
+        "officialAddress": {
+          "line1": "655 OCEAN BLVD",
+          "city": "GOLDEN BEACH",
+          "state": "FL",
+          "zipCode": "33160",
+          "county": "MIAMI-DADE"
+        },
+        "mailingAddress": {
+          "line1": "655 OCEAN BOULEVARD",
+          "city": "NORTH MIAMI BEACH",
+          "state": "FL",
+          "zipCode": "331602217",
+          "county": "MIAMI-DADE"
+        },
+        "converted": true
+      },
+      "record": {
+        "id": "1001110",
+        "objectId": "registrations",
+        "version": 4,
+        "entityRelated": {
+          "id": "5085763",
+          "name": "BERG FAMILY FOUNDATION, INC.  - 5085763"
+        },
+        "registrationType": "Charitable Organization",
+        "registrationNumber": "104859",
+        "registrationStatus": "Not Registered Merged Out",
+        "initialRegistrationDate": "2005-12-31",
+        "complianceStatus": [],
+        "currentIssuanceDate": "2005-12-31",
+        "renewalEvaluationDate": "2020-05-15",
+        "currentExpirationDate": "2019-05-15",
+        "is990Required": "Yes",
+        "fiscalYearDate": "2017-12-31",
+        "termBond": "Continuous",
+        "solicitations": []
+      },
+      "url": "https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/1001110",
+      "source_sha256": "fb408c717dec884fc362e3def1c93a5a05e5a84bb25166e51f82ec27e48559f0",
+      "text_sha256": "4b53eba585efd5fdd8ab4270a6d14be7fc043e6fa766ae52a20fd623cab81463",
+      "text_file": "954606409.txt"
+    },
+    {
+      "organization": {
+        "category": "closed",
+        "name": "SASCO FOUNDATION",
+        "ein": "954633158"
+      },
+      "entity": {
+        "id": "5087145",
+        "objectId": "entity",
+        "version": 2,
+        "entityType": "Business",
+        "entityName": "SASCO FOUNDATION",
+        "entityStatus": "Merged Out",
+        "fein": "95-4633158",
+        "legalName": "SASCO FOUNDATION",
+        "businessType": "Charitable Organization or Nonprofit Corporation",
+        "outOfState": "No",
+        "entityId": "5087145",
+        "sosId": "2009434",
+        "registrations": "106826,",
+        "officialAddress": {
+          "line1": "2750 MOORE AVENUE",
+          "city": "FULLERTON",
+          "state": "CA",
+          "zipCode": "92833",
+          "county": "ORANGE"
+        },
+        "mailingAddress": {
+          "line1": "2750 MOORE AVENUE",
+          "city": "FULLERTON",
+          "state": "CA",
+          "zipCode": "92833",
+          "county": "ORANGE"
+        },
+        "converted": true
+      },
+      "record": {
+        "id": "1001647",
+        "objectId": "registrations",
+        "version": 5,
+        "entityRelated": {
+          "id": "5087145",
+          "name": "SASCO FOUNDATION  - 5087145"
+        },
+        "registrationType": "Charitable Organization",
+        "registrationNumber": "106826",
+        "registrationStatus": "Not Registered Merged Out",
+        "initialRegistrationDate": "2006-06-30",
+        "complianceStatus": [],
+        "currentIssuanceDate": "2006-06-30",
+        "renewalEvaluationDate": "2012-11-15",
+        "currentExpirationDate": "2011-11-15",
+        "is990Required": "Yes",
+        "fiscalYearDate": "2011-06-27",
+        "termBond": "Continuous",
+        "solicitations": []
+      },
+      "url": "https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/1001647",
+      "source_sha256": "3e2e77d8d4539c01afd03695ddfaf53f83a824622c3a45092940f02637b9438d",
+      "text_sha256": "44696ae95561a7319f3a185c3c6d32e2a34d92494c4a09ef7488865a122bab4b",
+      "text_file": "954633158.txt"
+    }
+  ]
+}

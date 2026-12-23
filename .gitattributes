@@ -2,3 +2,4 @@ KS_weekly_checker.py -text
 Charity_OR.txt -text
 registered-charities.pdf -text
 downloadable-data/* -text
+testing/fixtures/ca-unissued-20261223/*-source.txt -text

@@ -1,0 +1,110 @@
+{
+  "kind": "Three independent source API inputs plus original source pixels and visible text, 2026-12-23.",
+  "cases": [
+    {
+      "ein": "841029228",
+      "name": "NAROPA UNIVERSITY",
+      "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/1039171",
+      "provenance": [
+        {
+          "file": "entities.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2284-1029228%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+          "sha256": "42511ba58ec554f60c5f90a2f3bf8b66215e5cf42c152a7d70cccc1c9d9f6194"
+        },
+        {
+          "file": "registrations-0.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%225293111%22%7D%2C%22limit%22%3A200%7D",
+          "sha256": "fa0340338cc35cf26c4c09ae9228a7031cb247515687caf6e3308cff4f2838aa"
+        }
+      ],
+      "files": {
+        "entity.json": {
+          "path": "841029228-entity.json",
+          "sha256": "42511ba58ec554f60c5f90a2f3bf8b66215e5cf42c152a7d70cccc1c9d9f6194"
+        },
+        "registrations.json": {
+          "path": "841029228-registrations.json",
+          "sha256": "fa0340338cc35cf26c4c09ae9228a7031cb247515687caf6e3308cff4f2838aa"
+        },
+        "source.jpg": {
+          "path": "841029228-source.jpg",
+          "sha256": "dfd4b109e0345475d98b6ed7d753e37a4d22c346c863696bce00aa66efe2910d"
+        },
+        "source.txt": {
+          "path": "841029228-source.txt",
+          "sha256": "7c15a70c0b08c30c51c37e01fa1791dd2e8434319c66a3fc51240ca47fb799ab"
+        }
+      }
+    },
+    {
+      "ein": "952209265",
+      "name": "SANTA MARTA HOSPITAL",
+      "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/1092241",
+      "provenance": [
+        {
+          "file": "entities.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2295-2209265%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+          "sha256": "cee1a58dedd0343614cf45ffb4e40574c54378a1ff487e770c3045d6fda9e789"
+        },
+        {
+          "file": "registrations-0.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%225000471%22%7D%2C%22limit%22%3A200%7D",
+          "sha256": "115bc10eb6c62865138f4e73c8a3425fa906a1c188705b707cc09cf3cf1ba32e"
+        }
+      ],
+      "files": {
+        "entity.json": {
+          "path": "952209265-entity.json",
+          "sha256": "cee1a58dedd0343614cf45ffb4e40574c54378a1ff487e770c3045d6fda9e789"
+        },
+        "registrations.json": {
+          "path": "952209265-registrations.json",
+          "sha256": "115bc10eb6c62865138f4e73c8a3425fa906a1c188705b707cc09cf3cf1ba32e"
+        },
+        "source.jpg": {
+          "path": "952209265-source.jpg",
+          "sha256": "4bda6c6cfed002ca91bfd38c388e2d47c03c6579af6b8b0fbff40092424a383f"
+        },
+        "source.txt": {
+          "path": "952209265-source.txt",
+          "sha256": "fe7243b04c1faf07348f2c17d4a17c65a67b4850b3dafb15826a5e9c84409fe1"
+        }
+      }
+    },
+    {
+      "ein": "956205035",
+      "name": "LAKE CENTER PARENT-TEACHER ASSOCIATION",
+      "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/1093651",
+      "provenance": [
+        {
+          "file": "entities.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2295-6205035%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+          "sha256": "c777bfbb2781d0cea44f6d3191b76fee52fac6f56b7977b1faf847f1a9ac498a"
+        },
+        {
+          "file": "registrations-0.json",
+          "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%225003198%22%7D%2C%22limit%22%3A200%7D",
+          "sha256": "49b71b1798479c3b9bbbceece5ae50d30d328d0dee9643912ec99ec8a3d9ee0f"
+        }
+      ],
+      "files": {
+        "entity.json": {
+          "path": "956205035-entity.json",
+          "sha256": "c777bfbb2781d0cea44f6d3191b76fee52fac6f56b7977b1faf847f1a9ac498a"
+        },
+        "registrations.json": {
+          "path": "956205035-registrations.json",
+          "sha256": "49b71b1798479c3b9bbbceece5ae50d30d328d0dee9643912ec99ec8a3d9ee0f"
+        },
+        "source.jpg": {
+          "path": "956205035-source.jpg",
+          "sha256": "06a0b2de4c5a410afdbf5ae6ee18c73d1482cc71ca2381a3dcd5eb49a1b0f4b4"
+        },
+        "source.txt": {
+          "path": "956205035-source.txt",
+          "sha256": "94e466ff4ad8150abbd5bc1ca091253c65291be68c4c02b31753c7d0929c69c5"
+        }
+      }
+    }
+  ]
+}

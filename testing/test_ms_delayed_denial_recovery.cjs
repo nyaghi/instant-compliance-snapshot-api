@@ -29,7 +29,7 @@ test('500 distinct MS inputs: successful and completed no-record first retry nev
 });
 test('cooldown,partial coverage,identity,wrong EIN/state,terminal or unbound denial cannot receive the new retry; other states retain their policy',async()=>{
  const first=failure(roster[0]);
- for(const patch of [{reason_code:'MS_SEARCH_COOLDOWN'},{reason_code:'MS_PARTIAL_SEARCH_DENIED'},{identity_review:{candidates:[{id:'x'}]}},{confirmation_required:true}]){
+ for(const patch of [{reason_code:'MS_SEARCH_COOLDOWN'},{identity_review:{candidates:[{id:'x'}]}},{confirmation_required:true}]){
   const row={...first,...patch},f=fixture(row,[first]);await f.runner.start([row],{});assert.equal(f.calls.length,0);
  }
  for(const patch of [{reason_code:'MS_SEARCH_COOLDOWN'},{reason_code:'MS_PARTIAL_SEARCH_DENIED'},{identity_review:{candidates:[{id:'x'}]}},{confirmation_required:true},{ein:'000000000'},{state:'NC'},{source_availability:{...first.source_availability,terminal:true}},{source_availability:{...first.source_availability,signal:'OTHER'}},{source_availability:undefined}]){

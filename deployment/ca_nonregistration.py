@@ -1,5 +1,6 @@
 """Explicit CA nonregistration, distinct from corporate entity standing."""
 import re
+from deployment.ca_record_identity import internal_id, registration_identity
 
 
 def explicit_absence(entity, registrations):
@@ -55,9 +56,9 @@ def remember_detail(run, result):
     detail_id = str(record.get('id') or '')
     related = record.get('entityRelated') or {}
     source_ein = re.sub(r'\D', '', str(entity.get('fein') or ''))
-    if (not name or not re.fullmatch(r'\d+', identifier) or str(entity.get('id')) != identifier
-            or not re.fullmatch(r'\d+', detail_id) or str(related.get('id')) != identifier
-            or norm(related.get('name')) != norm(name + ' - ' + identifier)
+    identity = registration_identity(record, entity, name)
+    if (not name or not internal_id(identifier) or str(entity.get('id')) != identifier
+            or not identity or identity[1] != identifier
             or norm(entity.get('entityName') or entity.get('legalName') or entity.get('name')) != norm(name)
             or source_ein and source_ein != run.ein):
         return
@@ -65,7 +66,8 @@ def remember_detail(run, result):
         'https://ca-rcf.evokeplatform.com/app/publicPortal/registrationDetails/' + detail_id)
     hint = run.source_detail_hints.get(identifier)
     if hint:
-        hint['ca_explicit_nonregistration'] = dict(entity_id=identifier, detail_id=detail_id, name=name)
+        hint['ca_explicit_nonregistration'] = dict(entity_id=identifier, detail_id=detail_id, name=name,
+            public_entity_id=identity[2])
 
 
 def selected_result(result):
@@ -73,7 +75,7 @@ def selected_result(result):
     return (isinstance(result, dict) and result.get('state') == 'CA'
             and result.get('success') is True
             and bool(result.get('matched_registry_name'))
-            and bool(re.fullmatch(r'\d+', str(result.get('matched_registry_identifier') or '')))
+            and internal_id(str(result.get('matched_registry_identifier') or ''))
             and review_status(dict(interpreted_status=result.get('status'),
                 raw_status=result.get('raw_status_text'), expiration=result.get('computed_due_date'))))
 
@@ -103,7 +105,7 @@ def bound_core(text, proof):
     core = sections[0]
     related = re.search(r'Entity Related\s+(.*?)\s+(?:Email\s+)?Registration Number\b', core, re.S)
     norm = lambda value: re.sub(r'[^a-z0-9]', '', str(value).lower())
-    if (not related or norm(related[1]) != norm(proof.get('name', '') + ' - ' + proof.get('entity_id', ''))
+    if (not related or norm(related[1]) != norm(proof.get('name', '') + ' - ' + proof.get('public_entity_id', proof.get('entity_id', '')))
             or not re.search(r'Registration Number\s+Registration Type\s+Charitable Organization\b', core)
             or not re.search(r'Registration Status\s+Not Registered\s+(?:Initial Registration Date|Reporting Status)\b', core)
             or re.search(r'\b(?:suspended|revoked|enforcement|verify you are human|access denied)\b', core, re.I)
