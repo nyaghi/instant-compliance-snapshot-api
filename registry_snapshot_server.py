@@ -12703,10 +12703,18 @@ def select_licensed_charity(org, rows, state, deadline):
     if state == "NC":
         nc_prepare_foreign_evidence(org, rows, deadline)
     accepted, conflicts, possible = [], [], []
-    for row in rows:
+    for row_index, row in enumerate(rows):
         if time.monotonic() >= deadline:
             raise TimeoutError("Registry candidate evaluation did not finish within this lookup's budget")
-        outcome = licensed_charity_identity(org, row, state, deadline)
+        identity_deadline = deadline
+        if state == "DC":
+            # Optional corroboration for one affiliate must not consume the
+            # whole signed inspection's identity allowance. Keep the original
+            # outer deadline and reserve an equal share for every remaining
+            # record; unavailable corroboration still requires identity review.
+            now = time.monotonic()
+            identity_deadline = now + max(0, deadline - now - 0.05) / (len(rows) - row_index)
+        outcome = licensed_charity_identity(org, row, state, identity_deadline)
         if (state == "TN" and outcome == "rejected"
                 and row.get("match", {}).get("reason") not in {
                     "USER_REJECTED_IDENTITY", "DIFFERENT_EIN_CORROBORATED", "REJECT_DIFFERENT_EIN"}

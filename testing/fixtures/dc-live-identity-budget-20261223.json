@@ -1,0 +1,571 @@
+{
+  "kind": "original public live source observations; budget stalls are supplemental modeled controls",
+  "cases": [
+    {
+      "cohort_number": 8,
+      "search": {
+        "ok": true,
+        "request": {
+          "state": "DC",
+          "operation": "discover",
+          "discovery_schema": 1,
+          "ein": "264035461",
+          "name": "Esperanza Education Fund Inc",
+          "run_id": "77b8f0bf799941869bf7f88247d0ac2d",
+          "url": "https://boss.dc.gov/business/business-license-search",
+          "issued_at": 1798034973.724267,
+          "expires_at": 1798035063.724267,
+          "terms": [
+            "esperanza education",
+            "Esperanza-Education Fund"
+          ]
+        },
+        "receipts": [
+          {
+            "term": "esperanza education",
+            "url": "https://boss.dc.gov/business/business-license-search",
+            "search_type": "Business Name",
+            "comparison": "Contains",
+            "http_status": 200,
+            "complete": true,
+            "count": 4,
+            "rows": [
+              {
+                "licenseId": "e0132071-b11e-48d1-a98a-24fc3eb63bfe",
+                "licenseNumber": "400321805247",
+                "licenseeName": "ESPERANZA EDUCATION FUND, INC. (THE)",
+                "licenseActivity": "General Business",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2021-04-08T00:00:00",
+                "licenseEndDate": "2025-03-31T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "5012 2ND ST NW",
+                  "streetAddress2": " 4",
+                  "city": "WASHINGTON",
+                  "state": "DC",
+                  "zip5": "20011",
+                  "country": "USA",
+                  "fullAddress": "5012 2ND ST NW,  4, WASHINGTON, DC, 20011, USA"
+                }
+              },
+              {
+                "licenseId": "b9c9370a-fdba-44e7-9bf1-4958dcafc1ec",
+                "licenseNumber": "400226000047",
+                "licenseeName": "ESPERANZA EDUCATION FUND, INC. (THE)",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2025-11-05T00:00:00",
+                "licenseEndDate": "2027-11-30T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "8560 2nd Avenue,",
+                  "streetAddress2": "#1407",
+                  "city": "Silver Spring",
+                  "state": "MD",
+                  "zip5": "20910",
+                  "country": "USA",
+                  "fullAddress": "8560 2nd Avenue,, #1407, Silver Spring, MD, 20910, USA"
+                }
+              },
+              {
+                "licenseId": "22099dee-81be-4c32-9aae-96b5bb847ab9",
+                "licenseNumber": "400212000061",
+                "licenseeName": "ESPERANZA EDUCATION FUND, INC. (THE)",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2013-08-28T00:00:00",
+                "licenseEndDate": "2015-10-31T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "1014 SPRING RD NW",
+                  "streetAddress2": null,
+                  "city": "WASHINGTON",
+                  "state": "DC",
+                  "zip5": "20010",
+                  "country": "USA",
+                  "fullAddress": "1014 SPRING RD NW, WASHINGTON, DC, 20010, USA"
+                }
+              },
+              {
+                "licenseId": "b7d0039c-c851-4617-ac3b-d443a90ec020",
+                "licenseNumber": "69001536",
+                "licenseeName": "ESPERANZA EDUCATION FUND INC (THE)",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2009-03-01T00:00:00",
+                "licenseEndDate": "2011-02-28T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "1427 CHAPIN ST NW",
+                  "streetAddress2": "202",
+                  "city": "WASHINGTON",
+                  "state": "DC",
+                  "zip5": "20009",
+                  "country": "USA",
+                  "fullAddress": "1427 CHAPIN ST NW, 202, WASHINGTON, DC, 20009, USA"
+                }
+              }
+            ],
+            "submitted_at": 1798034975.94064,
+            "completed_at": 1798034979.115
+          },
+          {
+            "term": "Esperanza-Education Fund",
+            "url": "https://boss.dc.gov/business/business-license-search",
+            "search_type": "Business Name",
+            "comparison": "Contains",
+            "http_status": 200,
+            "complete": true,
+            "count": 0,
+            "rows": [],
+            "submitted_at": 1798034979.351547,
+            "completed_at": 1798034981.827
+          }
+        ],
+        "timing": {
+          "seconds": 8.178,
+          "queue_seconds": 0.003,
+          "active_seconds": 8.175,
+          "inspection_handoff_reused": false
+        }
+      },
+      "inspection": {
+        "ok": true,
+        "request": {
+          "state": "DC",
+          "operation": "inspect",
+          "discovery_schema": 1,
+          "ein": "264035461",
+          "name": "Esperanza Education Fund Inc",
+          "run_id": "77b8f0bf799941869bf7f88247d0ac2d",
+          "url": "https://boss.dc.gov/business/business-license-search",
+          "issued_at": 1798034973.724267,
+          "expires_at": 1798035063.724267,
+          "targets": [
+            {
+              "identifier": "400226000047",
+              "name": "ESPERANZA EDUCATION FUND, INC. (THE)",
+              "license_id": "b9c9370a-fdba-44e7-9bf1-4958dcafc1ec"
+            },
+            {
+              "identifier": "400212000061",
+              "name": "ESPERANZA EDUCATION FUND, INC. (THE)",
+              "license_id": "22099dee-81be-4c32-9aae-96b5bb847ab9"
+            },
+            {
+              "identifier": "69001536",
+              "name": "ESPERANZA EDUCATION FUND INC (THE)",
+              "license_id": "b7d0039c-c851-4617-ac3b-d443a90ec020"
+            }
+          ]
+        },
+        "details": [
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nESPERANZA EDUCATION FUND, INC. (THE)\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400226000047\n\nPremise Address\n\n8560 2nd Avenue,, #1407, Silver Spring, MD, 20910, USA\n\nLicense Status\n\nActive\n\nIssue Date\n\n11/05/2025\n\nExpiration Date\n\n11/30/2027\n\nLicensee Information\n\nLicensee Name\n\nESPERANZA EDUCATION FUND, INC. (THE)\n\nRecord Name\n\n290032\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nREGISTERED AGENTS INC.\n\nStreet Address\n\n1717 N STREET NW, SUITE 1, Washington, DC, 20036, USA\n\nPhone Number\n\nN/A\n\nEmail\n\neastern@registeredagentsinc.com",
+            "observed_at": 1798034985.302
+          },
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nESPERANZA EDUCATION FUND, INC. (THE)\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400212000061\n\nPremise Address\n\n1014 SPRING RD NW, WASHINGTON, DC, 20010, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n08/28/2013\n\nExpiration Date\n\n10/31/2015\n\nLicensee Information\n\nLicensee Name\n\nESPERANZA EDUCATION FUND, INC. (THE)\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+            "observed_at": 1798034986.417
+          },
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nESPERANZA EDUCATION FUND INC (THE)\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n69001536\n\nPremise Address\n\n1427 CHAPIN ST NW, 202, WASHINGTON, DC, 20009, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n03/01/2009\n\nExpiration Date\n\n02/28/2011\n\nLicensee Information\n\nLicensee Name\n\nESPERANZA EDUCATION FUND INC (THE)\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+            "observed_at": 1798034987.731
+          }
+        ],
+        "timing": {
+          "seconds": 5.645,
+          "queue_seconds": 0.001,
+          "active_seconds": 5.644,
+          "inspection_handoff_reused": true
+        }
+      },
+      "entered": {
+        "action": "dc-boss-start",
+        "organization_name": "Esperanza Education Fund Inc",
+        "ein": "264035461",
+        "alternate_names": [
+          "The Esperanza Education Fund Inc"
+        ],
+        "mode": "standard"
+      }
+    },
+    {
+      "cohort_number": 13,
+      "search": {
+        "ok": true,
+        "request": {
+          "state": "DC",
+          "operation": "discover",
+          "discovery_schema": 1,
+          "ein": "131825919",
+          "name": "Cancer Care Inc",
+          "run_id": "44bec73fc75f49509e4cbf0082479580",
+          "url": "https://boss.dc.gov/business/business-license-search",
+          "issued_at": 1798036060.1055417,
+          "expires_at": 1798036150.1055417,
+          "terms": [
+            "Cancer Care",
+            "CancerCare"
+          ]
+        },
+        "receipts": [
+          {
+            "term": "Cancer Care",
+            "url": "https://boss.dc.gov/business/business-license-search",
+            "search_type": "Business Name",
+            "comparison": "Contains",
+            "http_status": 200,
+            "complete": true,
+            "count": 3,
+            "rows": [
+              {
+                "licenseId": "e497d3b4-6fea-495c-b756-1a8111942744",
+                "licenseNumber": "400212000220",
+                "licenseeName": "CANCER CARE INC",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2022-04-09T00:00:00",
+                "licenseEndDate": "2024-04-30T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "275 SEVENTH AVE",
+                  "streetAddress2": null,
+                  "city": "NEW YORK",
+                  "state": "NY",
+                  "zip5": "10001",
+                  "country": "USA",
+                  "fullAddress": "275 SEVENTH AVE, NEW YORK, NY, 10001, USA"
+                }
+              },
+              {
+                "licenseId": "80a7e85a-b77e-4431-a013-58178be175a6",
+                "licenseNumber": "400223000209",
+                "licenseeName": "Cancer Care Co-Payment Assistance Foundation,",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2025-03-31T00:00:00",
+                "licenseEndDate": "2027-03-31T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "275 Seventh AVE",
+                  "streetAddress2": null,
+                  "city": "New York",
+                  "state": "NY",
+                  "zip5": "10001",
+                  "country": "USA",
+                  "fullAddress": "275 Seventh AVE, New York, NY, 10001, USA"
+                }
+              },
+              {
+                "licenseId": "6b86c088-daeb-4e36-8081-7bd8cc648693",
+                "licenseNumber": "41001176",
+                "licenseeName": "CANCER CARE INC",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2010-10-05T00:00:00",
+                "licenseEndDate": null,
+                "licenseeAddress": {
+                  "streetAddress1": "275 7TH AVE",
+                  "streetAddress2": null,
+                  "city": "NEW YORK",
+                  "state": "NY",
+                  "zip5": "10001",
+                  "country": "USA",
+                  "fullAddress": "275 7TH AVE, NEW YORK, NY, 10001, USA"
+                }
+              }
+            ],
+            "submitted_at": 1798036064.596279,
+            "completed_at": 1798036083.663
+          },
+          {
+            "term": "CancerCare",
+            "url": "https://boss.dc.gov/business/business-license-search",
+            "search_type": "Business Name",
+            "comparison": "Contains",
+            "http_status": 200,
+            "complete": true,
+            "count": 0,
+            "rows": [],
+            "submitted_at": 1798036086.920191,
+            "completed_at": 1798036103.547
+          }
+        ],
+        "timing": {
+          "seconds": 43.509,
+          "queue_seconds": 0.017,
+          "active_seconds": 43.493,
+          "inspection_handoff_reused": false
+        }
+      },
+      "inspection": {
+        "ok": true,
+        "request": {
+          "state": "DC",
+          "operation": "inspect",
+          "discovery_schema": 1,
+          "ein": "131825919",
+          "name": "Cancer Care Inc",
+          "run_id": "42184eb4993346c387eb48f780115940",
+          "url": "https://boss.dc.gov/business/business-license-search",
+          "issued_at": 1798036186.235971,
+          "expires_at": 1798036276.235971,
+          "targets": [
+            {
+              "identifier": "400212000220",
+              "name": "CANCER CARE INC",
+              "license_id": "e497d3b4-6fea-495c-b756-1a8111942744"
+            },
+            {
+              "identifier": "41001176",
+              "name": "CANCER CARE INC",
+              "license_id": "6b86c088-daeb-4e36-8081-7bd8cc648693"
+            }
+          ]
+        },
+        "details": [
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nCANCER CARE INC\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400212000220\n\nPremise Address\n\n275 SEVENTH AVE, NEW YORK, NY, 10001, USA\n\nLicense Status\n\nExpired - Enforcement\n\nIssue Date\n\n04/09/2022\n\nExpiration Date\n\n04/30/2024\n\nLicensee Information\n\nLicensee Name\n\nCANCER CARE INC\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+            "observed_at": 1798036206.706
+          },
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nCANCER CARE INC\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n41001176\n\nPremise Address\n\n275 7TH AVE, NEW YORK, NY, 10001, USA\n\nLicense Status\n\nExpired\n\nIssue Date\n\n10/05/2010\n\nExpiration Date\n\nN/A\n\nLicensee Information\n\nLicensee Name\n\nCANCER CARE INC\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+            "observed_at": 1798036207.893
+          }
+        ],
+        "timing": {
+          "seconds": 4.427,
+          "queue_seconds": 0.001,
+          "active_seconds": 4.426,
+          "inspection_handoff_reused": true
+        }
+      },
+      "entered": {
+        "action": "dc-boss-start",
+        "organization_name": "Cancer Care Inc",
+        "ein": "131825919",
+        "alternate_names": [
+          "CANCER CARE, INC.",
+          "NATIONAL CANCER CARE FOUNDATION",
+          "CancerCare"
+        ],
+        "mode": "standard"
+      }
+    },
+    {
+      "cohort_number": 14,
+      "search": {
+        "ok": true,
+        "request": {
+          "state": "DC",
+          "operation": "discover",
+          "discovery_schema": 1,
+          "ein": "560532129",
+          "name": "DUKE UNIVERSITY",
+          "run_id": "8616b8c60569487b8ffb87f0978da7a3",
+          "url": "https://boss.dc.gov/business/business-license-search",
+          "issued_at": 1798037840.5402021,
+          "expires_at": 1798037930.5402021,
+          "terms": [
+            "DUKE UNIVERSITY"
+          ]
+        },
+        "receipts": [
+          {
+            "term": "DUKE UNIVERSITY",
+            "url": "https://boss.dc.gov/business/business-license-search",
+            "search_type": "Business Name",
+            "comparison": "Contains",
+            "http_status": 200,
+            "complete": true,
+            "count": 5,
+            "rows": [
+              {
+                "licenseId": "918fd9f4-00a3-465e-b264-135616cf63cf",
+                "licenseNumber": "71101373",
+                "licenseeName": "DUKE UNIVERSITY HEALTH SYSTEM INC.",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2015-02-20T00:00:00",
+                "licenseEndDate": "2017-01-31T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "614 W. MAIN ST",
+                  "streetAddress2": "250",
+                  "city": "DURHAM",
+                  "state": "NC",
+                  "zip5": "27701",
+                  "country": "USA",
+                  "fullAddress": "614 W. MAIN ST, 250, DURHAM, NC, 27701, USA"
+                }
+              },
+              {
+                "licenseId": "e42fd30b-3e57-4765-811c-30baab4a093c",
+                "licenseNumber": "400211002072",
+                "licenseeName": "DUKE UNIVERSITY",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2021-08-09T00:00:00",
+                "licenseEndDate": "2023-08-31T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "614 W. MAIN ST",
+                  "streetAddress2": null,
+                  "city": "DURHAM",
+                  "state": "NC",
+                  "zip5": "27701",
+                  "country": "USA",
+                  "fullAddress": "614 W. MAIN ST, DURHAM, NC, 27701, USA"
+                }
+              },
+              {
+                "licenseId": "15193843-0b3d-404b-8599-63574d3f81e9",
+                "licenseNumber": "400225000097",
+                "licenseeName": "DUKE UNIVERSITY",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2024-12-11T00:00:00",
+                "licenseEndDate": "2026-11-30T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "2200 Main ST",
+                  "streetAddress2": "STE 300",
+                  "city": "Durham",
+                  "state": "NC",
+                  "zip5": "27705",
+                  "country": "USA",
+                  "fullAddress": "2200 Main ST, STE 300, Durham, NC, 27705, USA"
+                }
+              },
+              {
+                "licenseId": "542816be-6ab2-4be2-9285-708d8ed9ef4b",
+                "licenseNumber": "400224000656",
+                "licenseeName": "DUKE UNIVERSITY HEALTH SYSTEM",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2026-06-17T00:00:00",
+                "licenseEndDate": "2028-07-31T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "2200 Main ST",
+                  "streetAddress2": null,
+                  "city": "Durham",
+                  "state": "NC",
+                  "zip5": "27705",
+                  "country": "USA",
+                  "fullAddress": "2200 Main ST, Durham, NC, 27705, USA"
+                }
+              },
+              {
+                "licenseId": "af12621e-8ea9-48bf-909f-7dc66a04588b",
+                "licenseNumber": "400220000175",
+                "licenseeName": "DUKE UNIVERSITY HEALTH SYSTEM INC.",
+                "licenseActivity": "Charitable Solicitation",
+                "licenseMultipleActivties": null,
+                "effectiveDate": "2020-01-17T00:00:00",
+                "licenseEndDate": "2021-12-31T00:00:00",
+                "licenseeAddress": {
+                  "streetAddress1": "324 BLACKWELL WASHINGTON BLDG ST",
+                  "streetAddress2": "850",
+                  "city": "DURHAM",
+                  "state": "NC",
+                  "zip5": "27701",
+                  "country": "USA",
+                  "fullAddress": "324 BLACKWELL WASHINGTON BLDG ST, 850, DURHAM, NC, 27701, USA"
+                }
+              }
+            ],
+            "submitted_at": 1798037850.315573,
+            "completed_at": 1798037854.168
+          }
+        ],
+        "timing": {
+          "seconds": 13.532,
+          "queue_seconds": 1.945,
+          "active_seconds": 11.587,
+          "inspection_handoff_reused": false
+        }
+      },
+      "inspection": {
+        "ok": true,
+        "request": {
+          "state": "DC",
+          "operation": "inspect",
+          "discovery_schema": 1,
+          "ein": "560532129",
+          "name": "DUKE UNIVERSITY",
+          "run_id": "8616b8c60569487b8ffb87f0978da7a3",
+          "url": "https://boss.dc.gov/business/business-license-search",
+          "issued_at": 1798037840.5402021,
+          "expires_at": 1798037930.5402021,
+          "targets": [
+            {
+              "identifier": "71101373",
+              "name": "DUKE UNIVERSITY HEALTH SYSTEM INC.",
+              "license_id": "918fd9f4-00a3-465e-b264-135616cf63cf"
+            },
+            {
+              "identifier": "400211002072",
+              "name": "DUKE UNIVERSITY",
+              "license_id": "e42fd30b-3e57-4765-811c-30baab4a093c"
+            },
+            {
+              "identifier": "400225000097",
+              "name": "DUKE UNIVERSITY",
+              "license_id": "15193843-0b3d-404b-8599-63574d3f81e9"
+            },
+            {
+              "identifier": "400224000656",
+              "name": "DUKE UNIVERSITY HEALTH SYSTEM",
+              "license_id": "542816be-6ab2-4be2-9285-708d8ed9ef4b"
+            },
+            {
+              "identifier": "400220000175",
+              "name": "DUKE UNIVERSITY HEALTH SYSTEM INC.",
+              "license_id": "af12621e-8ea9-48bf-909f-7dc66a04588b"
+            }
+          ]
+        },
+        "details": [
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nDUKE UNIVERSITY HEALTH SYSTEM INC.\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n71101373\n\nPremise Address\n\n614 W. MAIN ST, 250, DURHAM, NC, 27701, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n02/20/2015\n\nExpiration Date\n\n01/31/2017\n\nLicensee Information\n\nLicensee Name\n\nDUKE UNIVERSITY HEALTH SYSTEM INC.\n\nRecord Name\n\n299182\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nC T CORPORATION SYSTEM\n\nStreet Address\n\n1015 15TH STREET NW, Suite 1000, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nCLS-CTWashingtonDCFulfillment@wolterskluwer.com",
+            "observed_at": 1798037868.731
+          },
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nDUKE UNIVERSITY\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400211002072\n\nPremise Address\n\n614 W. MAIN ST, DURHAM, NC, 27701, USA\n\nLicense Status\n\nExpired - Enforcement\n\nIssue Date\n\n08/09/2021\n\nExpiration Date\n\n08/31/2023\n\nLicensee Information\n\nLicensee Name\n\nDUKE UNIVERSITY\n\nRecord Name\n\n299907\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nC T CORPORATION SYSTEM\n\nStreet Address\n\n1015 15TH STREET NW, Suite 1000, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nCLS-CTWashingtonDCFulfillment@wolterskluwer.com",
+            "observed_at": 1798037870.446
+          },
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nDUKE UNIVERSITY\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400225000097\n\nPremise Address\n\n2200 Main ST, STE 300, Durham, NC, 27705, USA\n\nLicense Status\n\nExpired - 1st Penalty\n\nIssue Date\n\n12/11/2024\n\nExpiration Date\n\n11/30/2026\n\nLicensee Information\n\nLicensee Name\n\nDUKE UNIVERSITY\n\nRecord Name\n\n299907\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nC T CORPORATION SYSTEM\n\nStreet Address\n\n1015 15TH STREET NW, Suite 1000, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nCLS-CTWashingtonDCFulfillment@wolterskluwer.com",
+            "observed_at": 1798037873.255
+          },
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nDUKE UNIVERSITY HEALTH SYSTEM\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400224000656\n\nPremise Address\n\n2200 Main ST, Durham, NC, 27705, USA\n\nLicense Status\n\nActive\n\nIssue Date\n\n06/17/2026\n\nExpiration Date\n\n07/31/2028\n\nLicensee Information\n\nLicensee Name\n\nDUKE UNIVERSITY HEALTH SYSTEM\n\nRecord Name\n\n299182\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nC T CORPORATION SYSTEM\n\nStreet Address\n\n1015 15TH STREET NW, Suite 1000, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nCLS-CTWashingtonDCFulfillment@wolterskluwer.com",
+            "observed_at": 1798037875.349
+          },
+          {
+            "url": "https://boss.dc.gov/licensing/license-details",
+            "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nDUKE UNIVERSITY HEALTH SYSTEM INC.\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400220000175\n\nPremise Address\n\n324 BLACKWELL WASHINGTON BLDG ST, 850, DURHAM, NC, 27701, USA\n\nLicense Status\n\nExpired - Enforcement\n\nIssue Date\n\n01/17/2020\n\nExpiration Date\n\n12/31/2021\n\nLicensee Information\n\nLicensee Name\n\nDUKE UNIVERSITY HEALTH SYSTEM INC.\n\nRecord Name\n\n299182\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nC T CORPORATION SYSTEM\n\nStreet Address\n\n1015 15TH STREET NW, Suite 1000, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nCLS-CTWashingtonDCFulfillment@wolterskluwer.com",
+            "observed_at": 1798037878.418
+          }
+        ],
+        "timing": {
+          "seconds": 23.986,
+          "queue_seconds": 0.001,
+          "active_seconds": 23.985,
+          "inspection_handoff_reused": true
+        }
+      },
+      "entered": {
+        "action": "dc-boss-start",
+        "organization_name": "DUKE UNIVERSITY",
+        "ein": "560532129",
+        "alternate_names": [
+          "DUKE UNIVERSITY"
+        ],
+        "mode": "standard"
+      }
+    }
+  ]
+}
