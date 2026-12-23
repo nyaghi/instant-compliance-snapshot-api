@@ -3,7 +3,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const original=fs.readFileSync(process.env.CC_TEST_TRIAL_DIR?path.join(process.env.CC_TEST_TRIAL_DIR,'registry-content.js'):path.join(__dirname,'../browser-connector/registry-content.js'),'utf8');
-const source=original.replace('  async function handle(m) {','  globalThis.testNV = {wait,nvInputSettle,setNvDiagnosticId:value=>nvDiagnosticId=value,nvSelectSearchMode,nvPage,nvPages,nvExpandSearchPage,nvFields,nvReservationFields,nvChanged,nvSearch,nvDetail,nvReturnSearch,registryDocumentReady,handle};\n  async function handle(m) {');
+const expose=code=>code.replace('  async function handle(m) {','  globalThis.testNV = {wait,nvInputSettle,setNvDiagnosticId:value=>nvDiagnosticId=value,nvSelectSearchMode,nvPage,nvPages,nvExpandSearchPage,nvFields,nvReservationFields,nvChanged,nvSearch,nvDetail,nvReturnSearch,registryDocumentReady,handle};\n  async function handle(m) {');
+const source=expose(original);
 
 test('invalid completed pager reports its exact structural predicate and stays inconclusive',async()=>{
  const h=fixture(),table=h.context.document.querySelectorAll('casex-data-table')[0];
@@ -119,10 +120,11 @@ test('Nevada visible inputs and search type are not ready while the initial load
  assert.equal(h.api.registryDocumentReady(),false);
  h.context.document.querySelectorAll=read;assert.equal(h.api.registryDocumentReady(),true);
 });
-function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,truncate=false,duplicate=false,oldPageDelay=80,detailId=null,returnFormDelay=600,returnName=null,returnRows=null,returnAttribute=null,repeatSearchActivity=true,replaceSearchOnInput=false,returnGridDelay=0,resetOnReturn=false,transientBlankMs=0,replayButtonDelay=0,idResult=null,unrelatedMutations=false,ignoredSearches=0,changedQueryBeforeRetry=false,pageSizeControl=false,initialPageSize=2,pagingMissing=0,resizeIgnored=false,resizeTotalDrift=false,reservation=false,exactRows=null,ignoreModeChange=false,ignoredDetailClicks=0,changedDetailQuery=false,detailRenderDelay=0}={}) {
+function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,truncate=false,duplicate=false,oldPageDelay=80,detailId=null,returnFormDelay=600,returnName=null,returnRows=null,returnAttribute=null,repeatSearchActivity=true,replaceSearchOnInput=false,returnGridDelay=0,resetOnReturn=false,transientBlankMs=0,replayButtonDelay=0,idResult=null,unrelatedMutations=false,ignoredSearches=0,changedQueryBeforeRetry=false,pageSizeControl=false,initialPageSize=2,pagingMissing=0,resizeIgnored=false,resizeTotalDrift=false,reservation=false,exactRows=null,ignoreModeChange=false,ignoredDetailClicks=0,changedDetailQuery=false,detailRenderDelay=0,nativeBroadTotal=null,script=source}={}) {
  let clock=1000,serial=0,listener,loading=false,rendered=[],page=1,detail=false,searchClicks=0,opened=[],formReady=true,returnResultsClicks=0,returnSearchClicks=0;
  let pageSize=initialPageSize,sizeMenu=false,resizeClicks=0,detailClicks=0;
  let broadRows=rows;const submitted=[];let searchMode='STARTS_WITH',modeMenu=false,modeClicks=0,pagingClicks=0;
+ const totalRows=()=>searchMode==='STARTS_WITH'&&nativeBroadTotal!==null?nativeBroadTotal:rows.length;
  const tasks=new Map(),observers=new Set(),root={hasAttribute:()=>false};
  const schedule=(fn,ms)=>{let id=++serial;tasks.set(id,{at:clock+ms,fn});return id;};
  const node=selector=>({nodeType:1,matches:s=>s.split(',').map(x=>x.trim()).includes(selector),querySelector:()=>null,closest:s=>s.includes(selector)?{}:null});
@@ -204,7 +206,7 @@ function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,tru
    });
    throw Error('Unexpected grid selector '+q);
   }};
- const pager={getAttribute:k=>k==='aria-label'?`Page ${page} of ${Math.max(1,Math.ceil(rows.length/pageSize))}`:null};
+ const pager={getAttribute:k=>k==='aria-label'?`Page ${page} of ${Math.max(1,Math.ceil(totalRows()/pageSize))}`:null};
  const sizeCombo={getClientRects:()=>[{}],querySelector:q=>q==='.k-input-value-text'?textEl(String(pageSize)):null,
   getAttribute:k=>k==='aria-controls'&&sizeMenu?'page-sizes':null,click:()=>{sizeMenu=true;mutate();}};
  const sizeOptions={getClientRects:()=>sizeMenu?[{}]:[],getAttribute:k=>k==='role'?'listbox':null,
@@ -214,7 +216,7 @@ function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,tru
  const table={querySelectorAll:q=>q==='h4'?[textEl('Search Results')]:[],querySelector:q=>{
   if(q==='[role="grid"]')return grid;
   if(q==='kendo-datapager')return rendered.length?pager:null;
-  if(q==='kendo-datapager-info')return textEl(`${(page-1)*pageSize+1} - ${(page-1)*pageSize+rendered.length} of ${rows.length+(resizeTotalDrift&&resizeClicks?1:0)} items`);
+  if(q==='kendo-datapager-info')return textEl(`${(page-1)*pageSize+1} - ${(page-1)*pageSize+rendered.length} of ${totalRows()+(resizeTotalDrift&&resizeClicks?1:0)} items`);
   if(q==='kendo-datapager [role="combobox"][aria-label="items per page"]')return pageSizeControl?sizeCombo:null;
   if(q==='button[aria-label="Go to the next page"]')return {disabled:truncate,getAttribute:()=>truncate?'true':'false',click:()=>{
    page++;pagingClicks++;mutate();schedule(render,oldPageDelay);
@@ -249,7 +251,7 @@ function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,tru
   MutationObserver:class{constructor(fn){this.fn=fn;}observe(root,options){this.options=options;observers.add(this);}disconnect(){observers.delete(this);}},
   setTimeout:(fn,ms)=>schedule(fn,Math.max(ms,timerClamp)),clearTimeout:id=>tasks.delete(id),
   chrome:{runtime:{id:'test-extension',sendMessage:message=>new Promise(resolve=>schedule(()=>resolve({ok:message.action==='nv-input-settle'}),200)),onMessage:{addListener:fn=>listener=fn}}}};
- vm.createContext(context);vm.runInContext(source,context);
+ vm.createContext(context);vm.runInContext(script,context);
  async function drive(promise) {
   let done=false,value,error;promise.then(v=>{value=v;done=true;},e=>{error=e;done=true;});
   for(let n=0;!done&&n<1000;n++) {
@@ -631,7 +633,7 @@ test('Nevada missing HTTP observer cannot certify an empty response',async()=>{
  await assert.rejects(h.search(),/REGISTRY_NV_HTTP_OBSERVER_UNAVAILABLE/);assert.equal(h.clicks,0);
 });
 test('healthy Nevada positive and zero responses retain their results below the limit',async()=>{
- for(const rows of [[],observed]) for(const responseDelay of [100,10000,30000,54000,65000]) {
+ for(const rows of [[],observed]) for(const responseDelay of [100,10000,19000]) {
   const f=fixture({rows,responseDelay}); const r=await f.search(150000);
   assert.equal(r.complete,true);assert.equal(r.total,rows.length);assert.equal(f.clicks,1);
  }
@@ -643,6 +645,33 @@ test('Nevada broad and exact searches retain the original parent deadline',async
  const bounded=fixture({rows:manyPublicRows(25),exactRows:[],responseDelay:10000});
  await assert.rejects(bounded.drive(bounded.api.nvSearch(query,bounded.time+15000)),/SEARCH_RESPONSE_TIMEOUT/);
  assert.equal(bounded.clicks,2);assert.ok(bounded.time<=16000);
+});
+
+test('three original native large first pages reach approved exact narrowing without enumerating the broad set',async()=>{
+ const cases=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/nv-native-large-first-page-20261223.json'),'utf8')).cases;
+ const before=expose(require('node:child_process').execFileSync('git',['show','99a61b1:deployment/staging_connector/registry-content.js'],{encoding:'utf8'}));
+ const cells=r=>[r.entityName,r.nvBusinessId,r.entityNo,r.entityType,r.registeredAgentName,r.creationDate,r.status];
+ assert.equal(new Set(cases.map(c=>c.organization.ein)).size,3);
+ for(const c of cases){
+  const options={rows:c.broad.items.map(cells),nativeBroadTotal:c.broad.totalItemCount,exactRows:c.exact.items.map(cells),initialPageSize:c.broad.pageSize};
+  const old=fixture({...options,script:before});
+  await assert.rejects(old.drive(old.api.nvSearch({state:'NV',operation:'search',name:c.query,exact_above:20},old.time+150000)),/PAGINATION_INCOMPLETE/);
+  assert.equal(old.clicks,1);
+  const h=fixture(options),result=await h.drive(h.api.nvSearch({state:'NV',operation:'search',name:c.query,exact_above:20},h.time+150000));
+  assert.equal(result.total,c.exact.totalItemCount);assert.equal(result.broad_total,c.broad.totalItemCount);assert.equal(result.search_mode,'EXACT_MATCH');
+  assert.deepEqual(Array.from(result.rows,r=>r.identifier),c.exact.items.map(r=>r.nvBusinessId));
+  assert.equal(h.clicks,2);assert.equal(h.pagingClicks,0);assert.ok(h.time<3000);
+ }
+});
+
+test('slow Nevada responses stop within twenty seconds and cannot manufacture a completed negative',async()=>{
+ for(const responseDelay of [21000,30000,54000,65000]){
+  const h=fixture({rows:[],responseDelay});await assert.rejects(h.search(150000),/SEARCH_RESPONSE_TIMEOUT/);
+  assert.equal(h.clicks,1);assert.ok(h.time<=22000);
+ }
+ const c=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/nv-native-large-first-page-20261223.json'),'utf8')).cases[0];
+ const h=fixture({rows:c.broad.items.map(r=>[r.entityName,r.nvBusinessId,r.entityNo,r.entityType,r.registeredAgentName,r.creationDate,r.status]),nativeBroadTotal:c.broad.totalItemCount,initialPageSize:25});
+ await assert.rejects(h.search(),/PAGINATION_INCOMPLETE/);assert.equal(h.clicks,1);assert.equal(h.pagingClicks,0);
 });
 
 test('zero-result response observed only after timer throttling is not invented',async()=>{const f=fixture({activity:false,timerClamp:60000,rows:[]});await assert.rejects(f.search(),/SEARCH_NOT_STARTED/);});

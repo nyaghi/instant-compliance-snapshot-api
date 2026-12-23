@@ -337,12 +337,8 @@ const boot = (async () => {
     }
   }
   for (const id of previous?.ownedTabs || []) if (Number.isInteger(id)) owned.add(id);
-  const held = previous?.nvIdle;
-  if (P.TRIAL_ORIGIN && held && owned.has(held.id) && !allJobs().some(job => job?.tab === held.id)) {
-    nvIdle = held;
-    if (held.expiresAt <= Date.now()) await discardNvIdle();
-    else await chrome.alarms.create(nvIdleAlarm, {when:held.expiresAt});
-  }
+  // Completed Nevada pages are no longer parked between checks. Restore only
+  // active jobs; the ordinary owned-tab sweep also closes older parked pages.
   for (const id of [...owned]) if (!allJobs().some(j => j?.tab === id) && nvIdle?.id!==id && trialAlIdle?.id!==id && trialTnIdle?.id!==id && trialNyIdle?.id!==id) {
     await removeOwned(id);
     while(P.TRIAL_ORIGIN && owned.has(id)) { await nap(1000); await removeOwned(id); }
@@ -503,20 +499,6 @@ async function close(job, reason, finishId) {
     if (job.creating) await wfAwait(job,"worker.js:close:293:22:await",()=>(job.creating.catch(() => {})));
     if (job.registryState==='NV') try {await registryNevadaBackgroundEnd(job);}catch{}
     if (P.TRIAL_ORIGIN && job.registryState==='NV') try { await wfAwait(job,"worker.js:close:294:52:await",()=>(registryRestoreNevadaVisibility(job))); } catch { diagnostic('visibility-restore-failed',job,'Continuing owned-page cleanup'); }
-    if (finishId && !reason && job.registryState==='NV' && !job.nvBackgroundLease
-        && !job.pending && job.lastResponse?.ok && job.finalFourSearchComplete && job.nvDocument
-        && !nvIdle && owned.has(job.tab) && job.sender.documentId && auroraBackgroundTrial(job.sender)) {
-      const held = {id:job.tab, sourceTab:job.sender.tab.id, sourceDocument:job.sender.documentId,
-        document:job.nvDocument, expiresAt:Date.now()+15*60*1000};
-      // Transfer ownership before awaiting the alarm; a concurrent job can claim immediately.
-      job.tab = null;
-      nvIdle = held;
-      try {
-        await chrome.alarms.create(nvIdleAlarm,{when:held.expiresAt});
-      } catch {
-        if (nvIdle === held) await discardNvIdle();
-      }
-    }
     const tabId = job.tab; job.tab = null;
     if (tabId !== null) await wfAwait(job,"worker.js:close:321:31:await",()=>(removeOwned(tabId, !P.TRIAL_ORIGIN, job.registryState==='TN' && job.tnInitialTab===tabId)));
     // A failed Chrome remove acknowledgement retains ownership. Keep the slot

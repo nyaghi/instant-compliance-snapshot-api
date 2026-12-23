@@ -1,11 +1,11 @@
 {
   "alerts-background.js": "6f1d682fa5aa7529d9dc8976facca61e02922c9c98d70c60efe03488bbd9df67",
-  "build-evidence.json": "e2c5e9c694244bb7d4d319b2db1c09e77dd6ad03312d796a3d4931950c232783",
+  "build-evidence.json": "e520c14d47f3b9ce03939ad64d157160ea688a0a15418a9d26102c95df4cd631",
   "dc-boss-discovery.js": "371fb11dc561a5a079839742597c82b42a11ad6f9e082f1d7b92da3cdd1b4fa1",
   "dc-boss-source.js": "f6efecd529781a7df8ba91d9a66fbc405d2672b553e3f6fdff3c3c352f8442d6",
   "desktop-source-bridge.js": "70d7b51d7e8c26e968e3965f47e8a7f1cf5657bda1a16a1192fe28e74f9b5e85",
   "desktop-source-worker.js": "b1608407aa2f4fc94339fb862f177a1873d90d245df63ddfd6242ffff2d4300d",
-  "manifest.json": "525285d73d7264aa5386b105368e18f43475764af1ed8b4f2037a551a1c4e041",
+  "manifest.json": "7418766d00c06ec577ff6483bbce18eccbb0a8e6c9afb30a255e7002dcc6a902",
   "ms-original-document.js": "cd3f5aabfa71b547b8770699dbad9e6ed964dd5f85cad93db75204f6be7a9932",
   "nm-registration-document.js": "64bafad0e264f37dec2fb99dbac27c767caa4676be4c5b6e965244723625919c",
   "ny-content.js": "44dd8f169988893d17260e89507290e73dc20e741b829edc115841e7e1e3c963",
@@ -20,7 +20,7 @@
   "owned-source-pixels.js": "7af92bae7d4ecb4414c1957c1546f8a4714163b5155dcc6149c9ed444171b425",
   "protocol.js": "bd34af9cc2c610249854062813b5d097072307f3ca624ab725182014046df2e2",
   "recovery.js": "18763a72e1222f0045f803566d9901b41e07d376114bbba8330ab4163a0c01f2",
-  "registry-content.js": "21b8a5e7fda45fcbd438361951a0a3060cef86492ea91fd4d8b08738c9a9af39",
+  "registry-content.js": "5eb5f8762ee30c8fe3e6020f17765547d2c9f099653752dd70fdbf94aa8b64a7",
   "registry-ga-main.js": "b3223ff6c67b05f79160349e02e1860282024985bf3f3e75ed7196bacdb3fe0c",
   "registry-ms-main.js": "6bd71cb2206c46757b667862e005b77b142de30f34bcd5b3df0591470e083f00",
   "registry-nd.js": "95e442579b2573a9aa6c3bbaca19d3d17b824470482ea92e5e66750a660b980f",
@@ -33,6 +33,6 @@
   "state-snapshot-worker.js": "c1ad24e2bed494d2801e1cb25c89382864cff6f74b72e63af1b4dd9eb8d1036a",
   "tn-extension-account-worker.js": "73abf836d9fc38c09a91c403929e2ed9d14d987a0b9f50ec0a0e0f313ec0cb17",
   "two-window-page.js": "4bf85ec59f5b1f2783c79c38fad74615c002b070fbcfd4a83df3d5ebad022a1e",
-  "worker.js": "8617b32863229d49591c04e8f4773d07a10c9b9217cac822d141a763a1d587ee",
+  "worker.js": "69ff2d9bbfdb9f7109b19a8a6e2bb985e66ccd4b23c3578af4faa3a53c1911d0",
   "workflow-observation.js": "e67cacbdd8ab2d20ae4cff3d4b2c4e9fb9997ad87821ec5fe3cbec3f00188f05"
 }

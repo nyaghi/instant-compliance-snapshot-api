@@ -1,5 +1,5 @@
 {
-  "build": "dc-native-progress-order-20261223",
-  "version": "0.6.150",
-  "scope": "Retain149active-transfer guard and priorDC/NV fixes. Native loadingFinished timestamps can precede already delivered body-event timestamps; keep the latest matching source progress without rejecting or rewinding it. Original90second lookup and20second inactivity bounds retained. Nine cache/transfer/native-event controls pass;3independently captured native streams. New fresh live recheck pending;148/149first failures preserved."
+  "build": "nv-large-seed-acronyms-cleanup-20261223",
+  "version": "0.6.151",
+  "scope": "Retain DC150 fixes. Nevada validates an original large first page solely to authorize existing exact narrowing; final collection caps and identity safeguards remain. Search response bound20seconds; detail bound35seconds. Completed owned Nevada pages close instead of parking; startup closes older owned orphans while preserving unrelated pages. Master defers standalone reviewed acronyms after full-name variants. Local original-source replay and separate synthetic controls do not establish fresh live performance. Held150 failure and preserved30-organization cohort remain unfinished."
 }

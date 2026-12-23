@@ -8383,7 +8383,7 @@ def final_four_search_evidence(payload, state, query):
         mode, broad = payload.get("search_mode"), payload.get("broad_total")
         if (query.get("exact_above") != 20 or mode not in {"STARTS_WITH", "EXACT_MATCH"}
                 or (mode == "STARTS_WITH" and broad is not None)
-                or (mode == "EXACT_MATCH" and (type(broad) is not int or not 20 < broad <= 10000))):
+                or (mode == "EXACT_MATCH" and (type(broad) is not int or not 20 < broad <= 2147483647))):
             raise ValueError("Nevada search mode is not bound to the approved narrowing plan")
     if state == "NC":
         expected_mode = query.get("search_mode", "STARTS_WITH")
@@ -8656,6 +8656,18 @@ def nv_order_covering_searches(required, generated):
     return ordered, promoted
 
 
+def nv_acronyms_last(required, generated):
+    """Keep the entered name first; defer standalone reviewed abbreviations."""
+    key = lambda value: re.sub(r'[^a-z0-9]', '', value.casefold())
+    primary = key(required[0])
+    late = {key(name) for name in required[1:]
+            if re.fullmatch(r'[A-Z0-9][A-Z0-9 .&/-]{1,17}', name.strip())
+            and 2 <= len(key(name)) <= 6 and key(name) != primary}
+    plan = required + generated
+    return ([name for name in plan if key(name) not in late]
+            + [name for name in plan if key(name) in late])
+
+
 def nv_empty_contains_probe(required, generated):
     """Choose a literal phrase that covers three otherwise distinct prefixes."""
     if not required[0].isascii():
@@ -8847,7 +8859,13 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
     primary_region = ""
     confirmed_selection = None
     planned_names = required + generated
+    nv_required_names = set(required) if state == "NV" and trial_identity() else None
+    if nv_required_names is not None:
+        planned_names = nv_acronyms_last(required, generated)
     for index, name in enumerate(planned_names):
+        required_search = name in nv_required_names if nv_required_names is not None else index < len(required)
+        reviewed_plan_complete = (not any(probe in nv_required_names for probe in planned_names[index+1:])
+                                  if nv_required_names is not None else index >= len(required)-1)
         if (index == 1 and state == "TN" and trial_identity() and not tn_deferred_detail
                 and records and not unreviewed_scope
                 and all(record.get("status") == "Delinquent" for record in records)):
@@ -8857,10 +8875,10 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
             planned_names[:len(required)] = tn_order_chapter_aliases(required)
             name = planned_names[index]
         if nv_empty_phrase and name.isascii() and nv_empty_phrase.lower() in name.lower():
-            if index < len(required) and name not in nv_promoted:
+            if required_search and name not in nv_promoted:
                 covered_reviewed_names.append({"name": name, "completed_contains": nv_empty_phrase})
             continue
-        nv_covering_probe = index < len(required) and name in nv_promoted
+        nv_covering_probe = required_search and name in nv_promoted
         if state == "NV":
             if name in nv_submitted_names:
                 continue
@@ -8891,7 +8909,8 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
         if (state == "NC" and trial_identity() and index >= len(required)
                 and nc_redundant_broad_query(name, required, records)):
             continue
-        if state in {"AL", "NC", "NV", "TN"} and trial_identity() and index >= len(required) and records and not unreviewed_scope:
+        if (state in {"AL", "NC", "NV", "TN"} and trial_identity() and not required_search
+                and (state != "NV" or reviewed_plan_complete) and records and not unreviewed_scope):
             # Every reviewed identity has now completed (or was covered by a
             # complete literal prefix). Generated probes retrieve a missing
             # record; they are not additional accepted identities. Preserve
@@ -8924,7 +8943,7 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                 covering = next((prior for prior in nv_completed_prefixes
                                  if nv_literal_prefix_covers(prior, name)), None)
             if covering is not None:
-                if state == "NV" and index < len(required):
+                if state == "NV" and required_search:
                     covered_reviewed_names.append({"name": name, "completed_starts_with": covering})
                 continue
         if state == "TN" and (index >= len(required) or trial_identity()):
@@ -9304,7 +9323,7 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
         if state == "NC" and nc_retrieval_coverage:
             primary_positive = False
         if (records and not nv_covering_probe
-                and (index >= len(required) - 1 or (primary_positive and not unreviewed_scope))
+                and (reviewed_plan_complete or (primary_positive and not unreviewed_scope))
                 and (state != "TN" or any(row.get("status") in {"Current", "Upcoming Filing", "Exempt"} for row in records))):
             # This is only an early-positive exit. With no positive TN record,
             # defer identity work to final selection after the same full plan.
@@ -9312,7 +9331,7 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
             ranked_records = al_prioritize_plausible_office(org, records) if state == "AL" and trial_identity() else records
             selected, review = select_licensed_charity(org, ranked_records, state, deadline)
             if selected and not review and selected["status"] in {"Current", "Upcoming Filing", "Exempt"}:
-                if index >= len(required) - 1 or licensed_primary_positive_complete(
+                if reviewed_plan_complete or licensed_primary_positive_complete(
                         org, selected, records, unreviewed_scope=unreviewed_scope, state=state,
                         completed_searches=completed_searches):
                     break
@@ -10024,6 +10043,10 @@ def final_four_clean_evidence(payload, query):
         if value is None or isinstance(value, bool):
             return
         if type(value) is int and -1 <= value <= 10000:
+            return
+        if (state == "NV" and query.get("operation") == "search" and query.get("exact_above") == 20
+                and depth == 1 and field == "broad_total" and payload.get("search_mode") == "EXACT_MATCH"
+                and type(value) is int and 20 < value <= 2147483647):
             return
         if (isinstance(value, str) and len(value) <= (6000
                 if state == "TN" and query.get("operation") == "detail" and depth == 2 and field == "Purpose"
@@ -32796,7 +32819,7 @@ NY_TRIAL_CONNECTOR_VERSIONS = frozenset({
     '0.6.118', '0.6.119', '0.6.120', '0.6.121', '0.6.124', '0.6.125', '0.6.126', '0.6.127',
     '0.6.128', '0.6.129', '0.6.130', '0.6.131', '0.6.132', '0.6.133', '0.6.134', '0.6.135',
     '0.6.136', '0.6.137', '0.6.138', '0.6.139', '0.6.140', '0.6.141', '0.6.142', '0.6.143',
-    '0.6.144', '0.6.145', '0.6.146', '0.6.147', '0.6.148', '0.6.149', '0.6.150',
+    '0.6.144', '0.6.145', '0.6.146', '0.6.147', '0.6.148', '0.6.149', '0.6.150', '0.6.151',
 })
 NY_TRIAL_BROWSER_DETAIL_VERSIONS = frozenset(
     version for version in NY_TRIAL_CONNECTOR_VERSIONS

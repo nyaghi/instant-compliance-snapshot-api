@@ -482,7 +482,7 @@
       throw new Error("REGISTRY_NV_COLUMNS_CHANGED");
     return {table, grid};
   }
-  function nvPage(title, headers) {
+  function nvPage(title, headers, narrowingSeed=false) {
     const {table, grid} = nvTable(title, headers);
     const rows = [...grid.querySelectorAll('tbody > tr[role="row"]')].filter(tr => tr.querySelector('[role="gridcell"]'));
     const values = rows.map(tr => {
@@ -522,7 +522,14 @@
       && navLabels.every(label=>{const buttons=[...table.querySelectorAll('button[aria-label]')].filter(b=>b.getAttribute('aria-label')===label);return buttons.length===1&&buttons[0].disabled&&buttons[0].getAttribute('aria-disabled')==='true';})
       && ![...document.querySelectorAll('.app-loader-pane .circle-loader')].some(visible);
     if(loneExemption)return {table,rows,values,total:1,page:1,pages:1,source_pager:'zero-count-single-exemption'};
-    const maximum = title === 'Search Results' ? 10000 : 500;
+    // This first page only authorizes the already approved Exact Match step.
+    // It never enters pagination or becomes complete broad-search evidence.
+    const seed=title==='Search Results'&&narrowingSeed&&info&&pages
+      &&Number(info[1])===1&&Number(pages[1])===1&&rows.length>0&&rows.length<=100
+      &&Number(info[2])===rows.length&&Number(info[3])>20
+      &&Number.isSafeInteger(Number(info[3]))&&Number(info[3])<=2147483647
+      &&Number(pages[2])===Math.ceil(Number(info[3])/rows.length);
+    const maximum = title === 'Search Results' ? (seed?2147483647:10000) : 500;
     const mismatch = !info ? 'pager_range_missing' : !pages ? 'pager_page_missing'
       : Number(info[2])-Number(info[1])+1 !== rows.length ? 'visible_range_mismatch'
       : Number(info[3]) < rows.length ? 'total_below_visible' : Number(info[3]) > maximum ? 'total_over_limit' : null;
@@ -535,7 +542,7 @@
   }
   async function nvChanged(action, read, deadline, {requireLoading=false, previous=null, retryNotStarted=null, settle=200, pendingGraceMs=0, validateSearch=null, searchResponse=false, signal=null}={}) {
     let loadingSeen = false, lastParseError = '', lastGridContract = null, retryTimer;
-    const responseBudget=searchResponse?75000:35000;
+    const responseBudget=searchResponse?20000:35000;
     const responseEnd = Math.min(deadline, Date.now()+responseBudget+pendingGraceMs);
     const loading = () => [...document.querySelectorAll('.app-loader-pane .circle-loader')].some(visible);
     const start = () => {
@@ -777,7 +784,8 @@
           }
           if (nvRequireNewGrid && (!boundButton() || oldCells.some(([node,value]) =>
               node.isConnected && visible(node) && text(node)===value))) return false;
-          return nvPage('Search Results', nvSearchHeaders);
+          return nvPage('Search Results', nvSearchHeaders,
+            !replay&&query.exact_above===20&&searchMode==='STARTS_WITH');
         };
         return await nvChanged(() => {
           if (boundButton() !== search || request.started) throw new Error('REGISTRY_NV_FORM_NOT_SETTLED');
