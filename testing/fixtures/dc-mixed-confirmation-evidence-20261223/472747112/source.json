@@ -1,0 +1,248 @@
+{
+  "purpose": "Independent original mixed confirmed/pending record image regression",
+  "organization": {
+    "name": "RHF Charitable Foundation",
+    "ein": "472747112",
+    "aliases": [
+      "RHF CHARITABLE FOUNDATION"
+    ]
+  },
+  "searches": [
+    {
+      "term": "rhf charitable",
+      "captured_at": "2026-12-23T02:06:26.051Z",
+      "source_url": "https://boss.dc.gov/business/business-license-search",
+      "source_sha256": "c8344f60acac9a8882ef1fdc804aebb0d9735112b57bb9fac77c2a5b52e70613",
+      "body": {
+        "succeeded": true,
+        "messages": [],
+        "data": {
+          "businessResults": [
+            {
+              "idBusiness": "f2ae3b76-0d99-409e-94cd-89a5138d097a",
+              "entityNumber": "N00005299693",
+              "businessName": "RHF Charitable Foundation",
+              "entityType": "Foreign Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "911 N. Studebaker Road",
+                "city": "Long Beach",
+                "state": "CA",
+                "province": null,
+                "zip5": "90815",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "911 N. Studebaker Road, Long Beach, CA, 90815, USA",
+                "fullAddressWithoutCountry": "911 N. Studebaker Road, Long Beach, CA, 90815"
+              },
+              "effectiveDate": "2015-11-24T00:00:00"
+            }
+          ],
+          "licensingResults": [
+            {
+              "licenseId": "7a3c01ce-6d5a-438b-a6a0-55fd3bb8ca2c",
+              "licenseNumber": "400220000522",
+              "licenseeName": "RHF CHARITABLE FOUNDATION",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2026-07-20T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "911 N. STUDEBAKER RD",
+                "city": "LONG BEACHQ",
+                "state": "CA",
+                "province": null,
+                "zip5": "90815",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "911 N. STUDEBAKER RD, LONG BEACHQ, CA, 90815, USA",
+                "fullAddressWithoutCountry": "911 N. STUDEBAKER RD, LONG BEACHQ, CA, 90815"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2028-08-31T00:00:00"
+            },
+            {
+              "licenseId": "d173d2eb-6d38-4fd3-bf42-c6bca3eb8c88",
+              "licenseNumber": "400217000129",
+              "licenseeName": "RHF CHARITABLE FOUNDATION",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2017-01-13T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "911 N.STUDEBAKER RD",
+                "city": "LONG BEACH",
+                "state": "CA",
+                "province": null,
+                "zip5": "90815",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "911 N.STUDEBAKER RD, LONG BEACH, CA, 90815, USA",
+                "fullAddressWithoutCountry": "911 N.STUDEBAKER RD, LONG BEACH, CA, 90815"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2018-11-30T00:00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "term": "RHF-Charitable Foundation",
+      "captured_at": "2026-12-23T02:06:29.877Z",
+      "source_url": "https://boss.dc.gov/business/business-license-search",
+      "source_sha256": "cd35c01068ce73956394181f7490b5dc0299c1b55ba28f0beb464847703e5b58",
+      "body": {
+        "succeeded": true,
+        "messages": [],
+        "data": {
+          "businessResults": [
+            {
+              "idBusiness": "f2ae3b76-0d99-409e-94cd-89a5138d097a",
+              "entityNumber": "N00005299693",
+              "businessName": "RHF Charitable Foundation",
+              "entityType": "Foreign Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "911 N. Studebaker Road",
+                "city": "Long Beach",
+                "state": "CA",
+                "province": null,
+                "zip5": "90815",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "911 N. Studebaker Road, Long Beach, CA, 90815, USA",
+                "fullAddressWithoutCountry": "911 N. Studebaker Road, Long Beach, CA, 90815"
+              },
+              "effectiveDate": "2015-11-24T00:00:00"
+            }
+          ],
+          "licensingResults": []
+        }
+      }
+    }
+  ],
+  "details": [
+    {
+      "identifier": "400220000522",
+      "source_url": "https://boss.dc.gov/licensing/license-details",
+      "captured_at": "2026-12-23T02:40:51.933Z",
+      "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nRHF CHARITABLE FOUNDATION\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400220000522\n\nPremise Address\n\n911 N. STUDEBAKER RD, LONG BEACHQ, CA, 90815, USA\n\nLicense Status\n\nActive\n\nIssue Date\n\n07/20/2026\n\nExpiration Date\n\n08/31/2028\n\nLicensee Information\n\nLicensee Name\n\nRHF CHARITABLE FOUNDATION\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+      "source_fields": {
+        "Licensee": "RHF CHARITABLE FOUNDATION",
+        "Trade Name": "N/A",
+        "License Category": "Charitable Services",
+        "License Activity": "Charitable Solicitation",
+        "License Number": "400220000522",
+        "Premise Address": "911 N. STUDEBAKER RD, LONG BEACHQ, CA, 90815, USA",
+        "License Status": "Active",
+        "Issue Date": "07/20/2026",
+        "Expiration Date": "08/31/2028"
+      },
+      "image": "400220000522.png",
+      "image_sha256": "582d3a23a326d44e8aef5acb75935ef352b4748ba7c24da0082adfb7d58093d3"
+    },
+    {
+      "identifier": "400217000129",
+      "source_url": "https://boss.dc.gov/licensing/license-details",
+      "captured_at": "2026-12-23T02:40:55.533Z",
+      "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nRHF CHARITABLE FOUNDATION\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400217000129\n\nPremise Address\n\n911 N.STUDEBAKER RD, LONG BEACH, CA, 90815, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n01/13/2017\n\nExpiration Date\n\n11/30/2018\n\nLicensee Information\n\nLicensee Name\n\nRHF CHARITABLE FOUNDATION\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+      "source_fields": {
+        "Licensee": "RHF CHARITABLE FOUNDATION",
+        "Trade Name": "N/A",
+        "License Category": "Charitable Services",
+        "License Activity": "Charitable Solicitation",
+        "License Number": "400217000129",
+        "Premise Address": "911 N.STUDEBAKER RD, LONG BEACH, CA, 90815, USA",
+        "License Status": "Closed",
+        "Issue Date": "01/13/2017",
+        "Expiration Date": "11/30/2018"
+      },
+      "image": "400217000129.png",
+      "image_sha256": "46c3e1fa13946728e7f58b3881a1f11b54e7e4135f89ae0f8b45083da5568597"
+    }
+  ],
+  "ein_profile": {
+    "capture": {
+      "ein": "472747112",
+      "organization_name": "RHF Charitable Foundation",
+      "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/472747112.json",
+      "captured_at": "2026-12-23T02:29:20.244410+00:00",
+      "http_status": 200,
+      "ein_bound": true,
+      "sha256": "faf4cb3e02e133fd1dc64641d78b39fa982c7ab3b42192eda08749dc71ab9fd5",
+      "bytes": 14012
+    },
+    "organization": {
+      "id": 472747112,
+      "ein": 472747112,
+      "name": "Rhf Charitable Foundation",
+      "careofname": "% RHF",
+      "address": "911 N STUDEBAKER ROAD",
+      "city": "Long Beach",
+      "state": "CA",
+      "zipcode": "90815-4900",
+      "exemption_number": 0,
+      "subsection_code": 3,
+      "affiliation_code": 3,
+      "classification_codes": "1000",
+      "ruling_date": "2015-08-01",
+      "deductibility_code": 1,
+      "foundation_code": 21,
+      "activity_codes": "000000000",
+      "organization_code": 1,
+      "exempt_organization_status_code": 1,
+      "tax_period": "2025-09-01",
+      "asset_code": 8,
+      "income_code": 6,
+      "filing_requirement_code": 1,
+      "pf_filing_requirement_code": 0,
+      "accounting_period": 9,
+      "asset_amount": 11692830,
+      "income_amount": 1483260,
+      "revenue_amount": 1483260,
+      "ntee_code": "L11",
+      "sort_name": null,
+      "created_at": "2023-05-09T20:39:03.523Z",
+      "updated_at": "2026-12-19T01:04:48.217Z",
+      "data_source": "current_2026_12_18",
+      "have_extracts": null,
+      "have_pdfs": null,
+      "latest_object_id": "202620299349300742"
+    }
+  },
+  "expected_choices": [
+    "400220000522"
+  ],
+  "expected_selected": "400217000129",
+  "expected_status": "Closed / Withdrawn / Canceled",
+  "expected_selection_basis": "Newest issue date among the already confirmed records; source standing is explicitly closed/canceled/inactive"
+}

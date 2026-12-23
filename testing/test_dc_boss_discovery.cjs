@@ -100,7 +100,8 @@ test('500 controlled roster inputs retain modeled response bodies without replay
   await completeHandoff(model,d);
   assert.equal(model.state().closed,true);assert.equal(model.state().attached,false);
  }
- const baseline=source.replace(/await command\('Network.enable',\{[\s\S]*?\}\);/,
+ const deployed=require('node:child_process').execFileSync('git',['show','192e52d2a2bf841f420669fac3c6b32369c0fe4e:deployment/staging_connector/dc-boss-discovery.js'],{encoding:'utf8'});
+ const baseline=deployed.replace(/await command\('Network.enable',\{[\s\S]*?\}\);/,
   "await command('Network.enable');");
  assert.notEqual(baseline,source);
  const old=browserModel(roster[0],'cache-eviction',baseline);

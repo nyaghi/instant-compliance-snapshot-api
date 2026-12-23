@@ -1,0 +1,42 @@
+{
+  "kind": "One original returned row, not a reconstructed complete search",
+  "observed_in_query": {
+    "name": "CARE",
+    "ein": "131685039",
+    "mode": "Contains"
+  },
+  "raw_row": {
+    "licenseId": "59979f1a-b529-4616-9354-a4c1366a7a74",
+    "licenseNumber": "8613",
+    "licenseeName": "NATIONAL CHILD DAY CARE ASSOCIATION INC",
+    "licenseActivity": "Charitable Solicitation",
+    "licenseMultipleActivties": null,
+    "effectiveDate": "2001-09-01T00:00:00",
+    "licenseeAddress": {
+      "idBusinessAddress": 0,
+      "sameAsBusinessAddress": null,
+      "streetAddress2": "LOWER LEVE",
+      "streetAddress1": "1501 BENNING RD NE",
+      "city": "WASHINGTON",
+      "state": "DC",
+      "province": null,
+      "zip5": "20002",
+      "zip4": null,
+      "postalCode": null,
+      "country": "USA",
+      "county": null,
+      "isPremisesAddressChanged": null,
+      "isBilingAddressChanged": null,
+      "homesteadDeduction": null,
+      "fullAddress": "1501 BENNING RD NE, LOWER LEVE, WASHINGTON, DC, 20002, USA",
+      "fullAddressWithoutCountry": "1501 BENNING RD NE, LOWER LEVE, WASHINGTON, DC, 20002"
+    },
+    "strLicenseType": null,
+    "licenseEndDate": "2003-08-31T00:00:00"
+  },
+  "detail_url": "https://boss.dc.gov/licensing/license-details",
+  "captured_at": "2026-12-23T03:52:10.230Z",
+  "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nNATIONAL CHILD DAY CARE ASSOCIATION INC\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n8613\n\nPremise Address\n\n1501 BENNING RD NE, LOWER LEVE, WASHINGTON, DC, 20002, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n09/01/2001\n\nExpiration Date\n\n08/31/2003\n\nLicensee Information\n\nLicensee Name\n\nNATIONAL CHILD DAY CARE ASSOCIATION INC\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+  "image": "source.png",
+  "image_sha256": "e9b4311bb662d0e6b5bcc1c03352513c27b4999144f5977c21ebc60f0d3af024"
+}

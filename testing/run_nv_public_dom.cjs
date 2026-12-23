@@ -5,6 +5,21 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const original=fs.readFileSync(process.env.CC_TEST_TRIAL_DIR?path.join(process.env.CC_TEST_TRIAL_DIR,'registry-content.js'):path.join(__dirname,'../browser-connector/registry-content.js'),'utf8');
 const source=original.replace('  async function handle(m) {','  globalThis.testNV = {wait,nvInputSettle,setNvDiagnosticId:value=>nvDiagnosticId=value,nvSelectSearchMode,nvPage,nvPages,nvExpandSearchPage,nvFields,nvReservationFields,nvChanged,nvSearch,nvDetail,nvReturnSearch,registryDocumentReady,handle};\n  async function handle(m) {');
 
+test('invalid completed pager reports its exact structural predicate and stays inconclusive',async()=>{
+ const h=fixture(),table=h.context.document.querySelectorAll('casex-data-table')[0];
+ const read=table.querySelector;
+ table.querySelector=q=>q==='kendo-datapager-info'?{innerText:'unrecognized pager'}:read(q);
+ await assert.rejects(h.search(),error=>{
+  assert.match(error.message,/REGISTRY_NV_PAGINATION_INCOMPLETE/);
+  assert.equal(error.nvSearchDispatch.http_status,200);
+  assert.equal(error.nvSearchDispatch.grid_contract.reason,'pager_range_missing');
+  assert.equal(error.nvSearchDispatch.grid_contract.rows,2);
+  assert.equal(Object.hasOwn(error.nvSearchDispatch.grid_contract,'name'),false);
+  return true;
+ });
+ assert.equal(h.clicks,1);
+});
+
 test('initial search clicks the currently bound button after the HTTP observer attaches',async()=>{
  const orgs=process.env.CC_OK_TEST_ROSTER
    ? JSON.parse(fs.readFileSync(process.env.CC_OK_TEST_ROSTER,'utf8').replace(/^\uFEFF/,'')) : [{name:'YWCA USA, Inc'}];
@@ -31,15 +46,12 @@ test('Nevada detail and transitional routes are not ready public search forms',(
   assert.equal(h.api.registryDocumentReady(),false,hash);
  }
 });
-test('NV Contains requires a completed grid and records a positive count without claiming coverage',async()=>{
+test('NV rejects the retired Contains command without claiming search coverage',async()=>{
  const query={state:'NV',operation:'search',name:'Casey Foundation',search_mode:'CONTAINS'};
  for(const rows of [[],observed]) {
   const h=fixture({rows});
-  const result=await h.drive(h.api.nvSearch(query,h.time+45000));
-  assert.equal(result.complete,true);
-  assert.equal(result.search_mode,'CONTAINS');
-  assert.equal(result.broad_total,rows.length||null);
-  assert.equal(result.total,0);
+  await assert.rejects(h.drive(h.api.nvSearch(query,h.time+45000)),/REGISTRY_COMMAND_INVALID/);
+  assert.equal(h.clicks,0);
   assert.equal(h.pagingClicks,0);
   const ordinary=await h.drive(h.api.nvSearch({state:'NV',operation:'search',name:'Annie E. Casey Foundation'},h.time+45000));
   assert.equal(ordinary.total,rows.length);
@@ -92,8 +104,8 @@ test('Nevada form readiness includes the hydrated Starts With search-type contro
 
 test('Nevada accepts a restored STARTS_WITH label only with the selected public choice identity',async()=>{
  const h=fixture(),read=h.context.document.querySelectorAll;
- const selected={getAttribute:k=>k==='data-value'?'STARTS_WITH':null,querySelector:()=>({})};
- const raw={innerText:'STARTS_WITH\nRemove item',querySelector:()=>selected};
+ const selected={options:[],getAttribute:k=>k==='data-value'?'STARTS_WITH':null,querySelector:()=>({})};
+ const raw={innerText:'STARTS_WITH\nRemove item',getAttribute:()=>null,querySelector:()=>selected};
  h.context.document.querySelectorAll=q=>q==='[role="combobox"]'?[raw]:read(q);
  assert.equal(h.api.registryDocumentReady(),true);
  const result=await h.search();assert.equal(result.total,4);assert.equal(h.clicks,1);
@@ -111,7 +123,7 @@ function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,tru
  let clock=1000,serial=0,listener,loading=false,rendered=[],page=1,detail=false,searchClicks=0,opened=[],formReady=true,returnResultsClicks=0,returnSearchClicks=0;
  let pageSize=initialPageSize,sizeMenu=false,resizeClicks=0,detailClicks=0;
  let broadRows=rows;const submitted=[];let searchMode='STARTS_WITH',modeMenu=false,modeClicks=0,pagingClicks=0;
- const tasks=new Map(),observers=new Set(),root={};
+ const tasks=new Map(),observers=new Set(),root={hasAttribute:()=>false};
  const schedule=(fn,ms)=>{let id=++serial;tasks.set(id,{at:clock+ms,fn});return id;};
  const node=selector=>({nodeType:1,matches:s=>s.split(',').map(x=>x.trim()).includes(selector),querySelector:()=>null,closest:s=>s.includes(selector)?{}:null});
  const gridTarget=node('casex-data-table'),loader=node('.circle-loader');
@@ -134,10 +146,11 @@ function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,tru
   if(searchClicks>ignoredSearches&&(searchClicks===1||repeatSearchActivity))begin();
  }};
  const staleButton={...searchButton,click:()=>staleClicks++};
- const textEl=innerText=>({innerText});
+ const textEl=innerText=>({innerText,querySelector:()=>null,getAttribute:()=>null});
  const labels={STARTS_WITH:'Starts With',EXACT_MATCH:'Exact Match',CONTAINS:'Contains'};
  const searchCombo={isConnected:true,get innerText(){return labels[searchMode];},
-  querySelector:q=>q==='select[name="data[searchType]"]'?{}:null,
+  getClientRects:()=>!detail&&formReady?[{}]:[],getAttribute:()=>null,
+  querySelector:q=>q==='select[name="data[searchType]"]'?{disabled:false,options:Object.keys(labels).map(value=>({value,disabled:false}))}:null,
   click:()=>{modeMenu=true;mutate();},querySelectorAll:q=>q==='[role="option"]'?Object.keys(labels).map(mode=>({
     textContent:labels[mode],
     getAttribute:k=>k==='data-value'?mode:null,getClientRects:()=>modeMenu?[{}]:[],click:()=>{modeMenu=!modeMenu;mutate();},
@@ -209,7 +222,12 @@ function fixture({rows=observed,activity=true,responseDelay=100,timerClamp=0,tru
   if(q==='button[aria-label="Go to the previous page"]')return {disabled:false,click:()=>{page--;schedule(render,oldPageDelay);}};
   return null;
  }};
- const doc={documentElement:root,readyState:'complete',getElementById:id=>id==='page-sizes'&&sizeMenu?sizeOptions:null,querySelectorAll:q=>{
+ // Native ORION readiness also checks visible geometry and hit targets. Model
+ // these DOM methods rather than allowing an absent mock method to abort it.
+ const interactive=[searchCombo,inputs.entityName,searchButton];
+ interactive.forEach((el,i)=>{el.getBoundingClientRect=()=>({left:i*100,top:0,width:80,height:20});el.contains=other=>other===el;});
+ for(const input of Object.values(inputs))input.getClientRects=()=>!detail&&formReady?[{}]:[];
+ const doc={documentElement:root,readyState:'complete',elementFromPoint:x=>doc.querySelectorAll('.app-loader-pane .circle-loader').length?loader:interactive[Math.floor(x/100)]||null,getElementById:id=>id==='page-sizes'&&sizeMenu?sizeOptions:null,querySelectorAll:q=>{
   if(q==='casex-data-table tbody tr[role="row"], casex-data-table .k-grid-norecords')return [];
   if(q==='casex-data-table')return detail?[]:[table];
   if(q==='[role="tab"]')return [{innerText:'Business',getAttribute:()=> 'true'}];
@@ -603,10 +621,10 @@ test('Nevada HTTP failures cannot turn a rendered empty grid into Not Registered
   assert.equal(h.clicks,1);assert.ok(h.time<5000);
  }
 });
-test('Nevada Contains errors terminate instead of starting the name fallback',async()=>{
+test('Nevada unsupported Contains cannot issue a request or start a name fallback',async()=>{
  const h=fixture({rows:[],responseDelay:2000});h.setHttpStatus(500);
- await assert.rejects(h.drive(h.api.nvSearch({state:'NV',operation:'search',name:'Casey',search_mode:'CONTAINS'},h.time+150000)),/REGISTRY_NV_SEARCH_SOURCE_ERROR/);
- assert.equal(h.clicks,1);
+ await assert.rejects(h.drive(h.api.nvSearch({state:'NV',operation:'search',name:'Casey',search_mode:'CONTAINS'},h.time+150000)),/REGISTRY_COMMAND_INVALID/);
+ assert.equal(h.clicks,0);
 });
 test('Nevada missing HTTP observer cannot certify an empty response',async()=>{
  const h=fixture({rows:[]});delete h.context.window.postMessage;
@@ -864,7 +882,12 @@ test('Nevada does not search a partially mounted return form beyond its command 
  assert.equal(f.clicks,1);
 });
 test('extra search filters are refused rather than narrowing the search invisibly',async()=>{const f=fixture();await assert.rejects(f.drive(f.api.nvSearch({state:'NV',operation:'search',name:'MAKE-A-WISH',status:'Active'},45000)),/COMMAND_INVALID/);assert.equal(f.clicks,0);});
-test('candidate Nevada access remains absent from the approved connector manifest',()=>{const m=JSON.parse(fs.readFileSync(path.join(__dirname,'../browser-connector/manifest.json'),'utf8'));assert.equal(m.version,'0.5.10');assert.ok(!JSON.stringify(m).includes('orion.nv.gov'));});
+test('Nevada collector uses the approved public ORION connector scope',()=>{
+ const folder=process.env.CC_TEST_TRIAL_DIR||path.join(__dirname,'../deployment/staging_connector');
+ const m=JSON.parse(fs.readFileSync(path.join(folder,'manifest.json'),'utf8'));
+ assert.ok(m.host_permissions.includes('https://orion.nv.gov/portal/public/*'));
+ assert.ok(m.content_scripts.some(entry=>entry.matches.includes('https://orion.nv.gov/portal/public/*')&&entry.js.includes('registry-content.js')));
+});
 
 test('NV streams click and filing checkpoints with real frontend command IDs without altering results',async()=>{
  const h=fixture({rows:observed.slice(0,2)}),messages=[];

@@ -1,0 +1,325 @@
+{
+  "purpose": "Independent original mixed confirmed/pending record image regression",
+  "organization": {
+    "name": "Esperanza Education Fund Inc",
+    "ein": "264035461",
+    "aliases": [
+      "The Esperanza Education Fund Inc"
+    ]
+  },
+  "searches": [
+    {
+      "term": "esperanza education",
+      "captured_at": "2026-12-23T05:30:42.860Z",
+      "source_url": "https://boss.dc.gov/business/business-license-search",
+      "source_sha256": "54753cce510bb02c7c808f1abe56ecc16181d4c35fd1531f39a28c3e9e88090a",
+      "body": {
+        "succeeded": true,
+        "messages": [],
+        "data": {
+          "businessResults": [
+            {
+              "idBusiness": "4490fe72-c170-4582-ade6-231bdebb7c8a",
+              "entityNumber": "290032",
+              "businessName": "ESPERANZA EDUCATION FUND, INC. (THE)",
+              "entityType": "Domestic Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": "Apt 1 PMB 3081",
+                "streetAddress1": "6218 Georgia Ave NW",
+                "city": "Washington",
+                "state": "DC",
+                "province": null,
+                "zip5": "20011",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "6218 Georgia Ave NW, Apt 1 PMB 3081, Washington, DC, 20011, USA",
+                "fullAddressWithoutCountry": "6218 Georgia Ave NW, Apt 1 PMB 3081, Washington, DC, 20011"
+              },
+              "effectiveDate": "2009-01-08T00:00:00"
+            }
+          ],
+          "licensingResults": [
+            {
+              "licenseId": "e0132071-b11e-48d1-a98a-24fc3eb63bfe",
+              "licenseNumber": "400321805247",
+              "licenseeName": "ESPERANZA EDUCATION FUND, INC. (THE)",
+              "licenseActivity": "General Business",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2021-04-08T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": " 4",
+                "streetAddress1": "5012 2ND ST NW",
+                "city": "WASHINGTON",
+                "state": "DC",
+                "province": null,
+                "zip5": "20011",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "5012 2ND ST NW,  4, WASHINGTON, DC, 20011, USA",
+                "fullAddressWithoutCountry": "5012 2ND ST NW,  4, WASHINGTON, DC, 20011"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2025-03-31T00:00:00"
+            },
+            {
+              "licenseId": "b9c9370a-fdba-44e7-9bf1-4958dcafc1ec",
+              "licenseNumber": "400226000047",
+              "licenseeName": "ESPERANZA EDUCATION FUND, INC. (THE)",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2025-11-05T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": "#1407",
+                "streetAddress1": "8560 2nd Avenue,",
+                "city": "Silver Spring",
+                "state": "MD",
+                "province": null,
+                "zip5": "20910",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "8560 2nd Avenue,, #1407, Silver Spring, MD, 20910, USA",
+                "fullAddressWithoutCountry": "8560 2nd Avenue,, #1407, Silver Spring, MD, 20910"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2027-11-30T00:00:00"
+            },
+            {
+              "licenseId": "22099dee-81be-4c32-9aae-96b5bb847ab9",
+              "licenseNumber": "400212000061",
+              "licenseeName": "ESPERANZA EDUCATION FUND, INC. (THE)",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2013-08-28T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": null,
+                "streetAddress1": "1014 SPRING RD NW",
+                "city": "WASHINGTON",
+                "state": "DC",
+                "province": null,
+                "zip5": "20010",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "1014 SPRING RD NW, WASHINGTON, DC, 20010, USA",
+                "fullAddressWithoutCountry": "1014 SPRING RD NW, WASHINGTON, DC, 20010"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2015-10-31T00:00:00"
+            },
+            {
+              "licenseId": "b7d0039c-c851-4617-ac3b-d443a90ec020",
+              "licenseNumber": "69001536",
+              "licenseeName": "ESPERANZA EDUCATION FUND INC (THE)",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2009-03-01T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": "202",
+                "streetAddress1": "1427 CHAPIN ST NW",
+                "city": "WASHINGTON",
+                "state": "DC",
+                "province": null,
+                "zip5": "20009",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "1427 CHAPIN ST NW, 202, WASHINGTON, DC, 20009, USA",
+                "fullAddressWithoutCountry": "1427 CHAPIN ST NW, 202, WASHINGTON, DC, 20009"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2011-02-28T00:00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "term": "Esperanza-Education Fund",
+      "captured_at": "2026-12-23T05:30:47.258Z",
+      "source_url": "https://boss.dc.gov/business/business-license-search",
+      "source_sha256": "536d735b920e9fd79d2c3fac325c7658be71e90e9c431dac2a5a0a091babfb96",
+      "body": {
+        "succeeded": true,
+        "messages": [],
+        "data": {
+          "businessResults": [
+            {
+              "idBusiness": "4490fe72-c170-4582-ade6-231bdebb7c8a",
+              "entityNumber": "290032",
+              "businessName": "ESPERANZA EDUCATION FUND, INC. (THE)",
+              "entityType": "Domestic Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": "Apt 1 PMB 3081",
+                "streetAddress1": "6218 Georgia Ave NW",
+                "city": "Washington",
+                "state": "DC",
+                "province": null,
+                "zip5": "20011",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "6218 Georgia Ave NW, Apt 1 PMB 3081, Washington, DC, 20011, USA",
+                "fullAddressWithoutCountry": "6218 Georgia Ave NW, Apt 1 PMB 3081, Washington, DC, 20011"
+              },
+              "effectiveDate": "2009-01-08T00:00:00"
+            }
+          ],
+          "licensingResults": []
+        }
+      }
+    }
+  ],
+  "details": [
+    {
+      "identifier": "400226000047",
+      "source_url": "https://boss.dc.gov/licensing/license-details",
+      "captured_at": "2026-12-23T05:32:14.199Z",
+      "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nESPERANZA EDUCATION FUND, INC. (THE)\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400226000047\n\nPremise Address\n\n8560 2nd Avenue,, #1407, Silver Spring, MD, 20910, USA\n\nLicense Status\n\nActive\n\nIssue Date\n\n11/05/2025\n\nExpiration Date\n\n11/30/2027\n\nLicensee Information\n\nLicensee Name\n\nESPERANZA EDUCATION FUND, INC. (THE)\n\nRecord Name\n\n290032\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nREGISTERED AGENTS INC.\n\nStreet Address\n\n1717 N STREET NW, SUITE 1, Washington, DC, 20036, USA\n\nPhone Number\n\nN/A\n\nEmail\n\neastern@registeredagentsinc.com",
+      "source_fields": {
+        "Licensee": "ESPERANZA EDUCATION FUND, INC. (THE)",
+        "Trade Name": "N/A",
+        "License Category": "Charitable Services",
+        "License Activity": "Charitable Solicitation",
+        "License Number": "400226000047",
+        "Premise Address": "8560 2nd Avenue,, #1407, Silver Spring, MD, 20910, USA",
+        "License Status": "Active",
+        "Issue Date": "11/05/2025",
+        "Expiration Date": "11/30/2027"
+      },
+      "image": "400226000047.png",
+      "image_sha256": "20dbbe1aacc4c96c9ee49a3fe68f87299f1a789f5d554da5b7719d5c4862a526"
+    },
+    {
+      "identifier": "400212000061",
+      "source_url": "https://boss.dc.gov/licensing/license-details",
+      "captured_at": "2026-12-23T05:32:17.621Z",
+      "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nESPERANZA EDUCATION FUND, INC. (THE)\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400212000061\n\nPremise Address\n\n1014 SPRING RD NW, WASHINGTON, DC, 20010, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n08/28/2013\n\nExpiration Date\n\n10/31/2015\n\nLicensee Information\n\nLicensee Name\n\nESPERANZA EDUCATION FUND, INC. (THE)\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+      "source_fields": {
+        "Licensee": "ESPERANZA EDUCATION FUND, INC. (THE)",
+        "Trade Name": "N/A",
+        "License Category": "Charitable Services",
+        "License Activity": "Charitable Solicitation",
+        "License Number": "400212000061",
+        "Premise Address": "1014 SPRING RD NW, WASHINGTON, DC, 20010, USA",
+        "License Status": "Closed",
+        "Issue Date": "08/28/2013",
+        "Expiration Date": "10/31/2015"
+      },
+      "image": "400212000061.png",
+      "image_sha256": "4120f9deb2c6f91a9bd21bc7a911fa5029b60e7bad6d52d92c67557a034d2e6d"
+    },
+    {
+      "identifier": "69001536",
+      "source_url": "https://boss.dc.gov/licensing/license-details",
+      "captured_at": "2026-12-23T05:32:20.555Z",
+      "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nESPERANZA EDUCATION FUND INC (THE)\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n69001536\n\nPremise Address\n\n1427 CHAPIN ST NW, 202, WASHINGTON, DC, 20009, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n03/01/2009\n\nExpiration Date\n\n02/28/2011\n\nLicensee Information\n\nLicensee Name\n\nESPERANZA EDUCATION FUND INC (THE)\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+      "source_fields": {
+        "Licensee": "ESPERANZA EDUCATION FUND INC (THE)",
+        "Trade Name": "N/A",
+        "License Category": "Charitable Services",
+        "License Activity": "Charitable Solicitation",
+        "License Number": "69001536",
+        "Premise Address": "1427 CHAPIN ST NW, 202, WASHINGTON, DC, 20009, USA",
+        "License Status": "Closed",
+        "Issue Date": "03/01/2009",
+        "Expiration Date": "02/28/2011"
+      },
+      "image": "69001536.png",
+      "image_sha256": "a61ad99add2fedb508867d965a19de6d3eb19521b6e8925e16d9b97c1b30a9d7"
+    }
+  ],
+  "ein_profile": {
+    "capture": {
+      "ein": "264035461",
+      "organization_name": "Esperanza Education Fund Inc",
+      "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/264035461.json",
+      "captured_at": "2026-12-23T05:30:38.882726+00:00",
+      "http_status": 200,
+      "ein_bound": true,
+      "sha256": "3495e39de0c3008c6d0428e31d3e3f046e1c63ede1ebcb778baa52433a68e603",
+      "bytes": 19998
+    },
+    "organization": {
+      "id": 264035461,
+      "ein": 264035461,
+      "name": "The Esperanza Education Fund Inc",
+      "careofname": null,
+      "address": "6218 GEORGIA AVE NW APT 1 PMB 3081",
+      "city": "Washington",
+      "state": "DC",
+      "zipcode": "20011-5125",
+      "exemption_number": 0,
+      "subsection_code": 3,
+      "affiliation_code": 3,
+      "classification_codes": "2000",
+      "ruling_date": "2014-01-01",
+      "deductibility_code": 1,
+      "foundation_code": 15,
+      "activity_codes": "000000000",
+      "organization_code": 1,
+      "exempt_organization_status_code": 1,
+      "tax_period": "2025-12-01",
+      "asset_code": 4,
+      "income_code": 4,
+      "filing_requirement_code": 1,
+      "pf_filing_requirement_code": 0,
+      "accounting_period": 12,
+      "asset_amount": 139591,
+      "income_amount": 132538,
+      "revenue_amount": 132538,
+      "ntee_code": "B82",
+      "sort_name": null,
+      "created_at": "2023-05-09T20:27:45.994Z",
+      "updated_at": "2026-12-19T01:00:22.186Z",
+      "data_source": "current_2026_12_18",
+      "have_extracts": null,
+      "have_pdfs": null,
+      "latest_object_id": "202621329349201037"
+    }
+  },
+  "expected_choices": [
+    "400226000047"
+  ],
+  "expected_selected": "400212000061",
+  "expected_status": "Closed / Withdrawn / Canceled",
+  "expected_selection_basis": "Newest issue date among the already confirmed records; source standing is explicitly closed/canceled/inactive"
+}

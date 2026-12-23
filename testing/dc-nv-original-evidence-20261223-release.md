@@ -1,0 +1,13 @@
+Candidate: CharityClarity 29.2AAW, staging connector 0.6.148.
+
+DC keeps the original Contains plan when Chrome evicts an oversized public response. Recovery requires a fresh, complete licensing grid of at most twenty records and a full exact-license response for each enumerated record within the existing allowance. Mixed confirmed/pending records retain their original images through signed rejection. Native four-digit licenses and an empty terminal address delimiter retain strict record binding. Complete large search histories use bounded compression without changing signature or token limits.
+
+Nevada retains failed-grid diagnostics and binds an evidence-only recovered original photo into the existing signed identity choice. Status, identity, deadlines and automatic retry counts are unchanged. The native RLC Starts With request returned HTTP 500; a completed narrower negative cannot replace that failed scope.
+
+Local evidence: 122 distinct DC organizations and 100 distinct Nevada organizations replayed from independently acquired, owner-bound public sources. Original DOM replay: DC357 grid pages; Nevada458 grid pages and112 detail forms. Replays rebase transport clocks locally; they are neither fresh live checks nor speed/independent-accuracy estimates. Original PNGs, public fields, complete search scopes, conflicting identities, signed acceptance/rejection and archived PDFs were checked. Nevada includes38 clear source rechecks after original loading frames; original frames remain preserved.
+
+DC critical gap acquisition: mixed confirmed/pending families3; missing-expiration families3; cache eviction1 natural plus2 deliberately reduced native inspector buffers with real organization-specific source payloads. The latter are controlled native faults, not three naturally oversized responses. One observed four-digit issued record and one empty terminal address delimiter are retained as source regressions with separate adverse controls; do not infer broader variant diversity.
+
+Forty-two selected Python tests and120 Nevada DOM controls passed. Synthetic controls and historical roster iterations add zero independently evidenced organizations. The new recovered-choice and address-delimiter regressions reproduce failure on192e52d2 and pass on the candidate. Source-backed DC mixed-choice failures cover three independent organizations.
+
+Fresh staging validation: pending. No production deployment or promotion is authorized by this note. The current live target is30 distinct organizations across the affected DC/NV paths; preserve first passes separately from recovery and signed decisions.

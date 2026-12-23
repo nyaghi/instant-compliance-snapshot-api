@@ -1,5 +1,5 @@
 {
-  "build": "ms-initial-form-recovery-20261222",
-  "version": "0.6.147",
-  "scope": "Extend the existing one delayed same-form retry to an initial confirmed403 refusal, requiring a new response and fresh grid under the original deadline. Preserve source cooldown, identity and status rules. Previous MS146 fixes retained. Independent local replay and fresh deployed validation reported separately."
+  "build": "dc-nv-original-evidence-20261223",
+  "version": "0.6.148",
+  "scope": "Bounded BOSS inspector-cache recovery preserving Contains and complete exact-license hydration; mixed signed-choice original evidence; native legacy licenses; complete bounded source receipts; empty address delimiter formatting; NV failed-grid diagnostics. Backend retains recovered NV signed-choice photos. Local source replay: DC122, NV100, distinct organizations per state. Fresh deployed validation is separate and pending; replay is not live accuracy or speed evidence."
 }

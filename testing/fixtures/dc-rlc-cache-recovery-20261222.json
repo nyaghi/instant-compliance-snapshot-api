@@ -1,0 +1,201 @@
+{
+  "provenance": [
+    {
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\dc-nv-short-alias-20261222\\source-capture\\DC-RLC-HYDRATED\\500522001422\\response.json",
+      "sha256": "3dc6c177b71ac9099be58147b0664a8532b8b25989ddd81bf4d2c73552e155cc",
+      "capture": {
+        "state": "DC",
+        "query": "500522001422",
+        "search_type": "License Number",
+        "mode": "Exact Match",
+        "as_of": "2026-12-23T01:13:36.341Z",
+        "http_status": 200,
+        "seconds": 1.265
+      }
+    },
+    {
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\dc-nv-short-alias-20261222\\source-capture\\DC-RLC-HYDRATED\\70107544\\response.json",
+      "sha256": "7c016c0ff38b34f35abb0c929c2d904d49030ab3eacdb1fbb403b68afc5e9b00",
+      "capture": {
+        "state": "DC",
+        "query": "70107544",
+        "search_type": "License Number",
+        "mode": "Exact Match",
+        "as_of": "2026-12-23T01:13:38.063Z",
+        "http_status": 200,
+        "seconds": 1.685
+      }
+    },
+    {
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\dc-nv-short-alias-20261222\\source-capture\\DC-RLC-HYDRATED\\400323808946\\response.json",
+      "sha256": "7170b8f47123bf232c2695a9bf3a87ded864ecc34b73397159b2c360143ce847",
+      "capture": {
+        "state": "DC",
+        "query": "400323808946",
+        "search_type": "License Number",
+        "mode": "Exact Match",
+        "as_of": "2026-12-23T01:13:39.723Z",
+        "http_status": 200,
+        "seconds": 1.623
+      }
+    }
+  ],
+  "organization": "Rescuing Leftover Cuisine, Inc.",
+  "ein": "463198412",
+  "native_contains_business_count": 444728,
+  "native_contains_licensing_count": 3,
+  "native_encoded_bytes": 57892356,
+  "contains_queries": [
+    "rescuing leftover",
+    "RLC",
+    "Rescuing-Leftover Cuisine"
+  ],
+  "rendered": [
+    {
+      "identifier": "500522001422",
+      "name": "arlcon"
+    },
+    {
+      "identifier": "70107544",
+      "name": "ROSS SCHOOL P T A & HISTORIC DUPONT CIRLCE MAIN STREETS"
+    },
+    {
+      "identifier": "400323808946",
+      "name": "RLC"
+    }
+  ],
+  "license_responses": [
+    {
+      "succeeded": true,
+      "messages": [],
+      "data": {
+        "businessResults": [],
+        "licensingResults": [
+          {
+            "licenseId": "b36a2bf1-348c-4a2e-8ed1-6cbc79f83523",
+            "licenseNumber": "500522001422",
+            "licenseeName": "arlcon",
+            "licenseActivity": "One Family Rental",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2026-01-14T00:00:00",
+            "licenseeAddress": {
+              "idBusinessAddress": 0,
+              "sameAsBusinessAddress": null,
+              "streetAddress2": null,
+              "streetAddress1": "2709 NORTH CAPITOL ST NE",
+              "city": "Washington",
+              "state": "DC",
+              "province": null,
+              "zip5": "20002",
+              "zip4": null,
+              "postalCode": null,
+              "country": "USA",
+              "county": null,
+              "isPremisesAddressChanged": null,
+              "isBilingAddressChanged": null,
+              "homesteadDeduction": null,
+              "fullAddress": "2709 NORTH CAPITOL ST NE, Washington, DC, 20002, USA",
+              "fullAddressWithoutCountry": "2709 NORTH CAPITOL ST NE, Washington, DC, 20002"
+            },
+            "strLicenseType": null,
+            "licenseEndDate": "2028-02-28T00:00:00"
+          }
+        ]
+      }
+    },
+    {
+      "succeeded": true,
+      "messages": [],
+      "data": {
+        "businessResults": [],
+        "licensingResults": [
+          {
+            "licenseId": "ad88a9ff-8204-4d9b-8f70-a7305980edad",
+            "licenseNumber": "70107544",
+            "licenseeName": "ROSS SCHOOL P T A & HISTORIC DUPONT CIRLCE MAIN STREETS",
+            "licenseActivity": "Special Event",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2010-09-15T00:00:00",
+            "licenseeAddress": {
+              "idBusinessAddress": 0,
+              "sameAsBusinessAddress": null,
+              "streetAddress2": null,
+              "streetAddress1": "17TH ST NW",
+              "city": "WASHINGTON",
+              "state": "DC",
+              "province": null,
+              "zip5": null,
+              "zip4": null,
+              "postalCode": null,
+              "country": "USA",
+              "county": null,
+              "isPremisesAddressChanged": null,
+              "isBilingAddressChanged": null,
+              "homesteadDeduction": null,
+              "fullAddress": "17TH ST NW, WASHINGTON, DC, USA",
+              "fullAddressWithoutCountry": "17TH ST NW, WASHINGTON, DC"
+            },
+            "strLicenseType": null,
+            "licenseEndDate": "2010-09-25T00:00:00"
+          }
+        ]
+      }
+    },
+    {
+      "succeeded": true,
+      "messages": [],
+      "data": {
+        "businessResults": [],
+        "licensingResults": [
+          {
+            "licenseId": "905e9d00-a5a2-437c-ad87-a8d0743ce39c",
+            "licenseNumber": "400323808946",
+            "licenseeName": "RLC",
+            "licenseActivity": "General Business",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2023-07-25T00:00:00",
+            "licenseeAddress": {
+              "idBusinessAddress": 0,
+              "sameAsBusinessAddress": null,
+              "streetAddress2": null,
+              "streetAddress1": "1730 M ST NW",
+              "city": "WASHINGTON",
+              "state": "DC",
+              "province": null,
+              "zip5": "20036",
+              "zip4": null,
+              "postalCode": null,
+              "country": "USA",
+              "county": null,
+              "isPremisesAddressChanged": null,
+              "isBilingAddressChanged": null,
+              "homesteadDeduction": null,
+              "fullAddress": "1730 M ST NW, WASHINGTON, DC, 20036, USA",
+              "fullAddressWithoutCountry": "1730 M ST NW, WASHINGTON, DC, 20036"
+            },
+            "strLicenseType": null,
+            "licenseEndDate": "2027-06-30T00:00:00"
+          }
+        ]
+      }
+    }
+  ],
+  "completed_empty_searches": [
+    {
+      "succeeded": true,
+      "messages": [],
+      "data": {
+        "businessResults": [],
+        "licensingResults": []
+      }
+    },
+    {
+      "succeeded": true,
+      "messages": [],
+      "data": {
+        "businessResults": [],
+        "licensingResults": []
+      }
+    }
+  ]
+}

@@ -120,5 +120,18 @@ def finish(master, record, payload, action):
             evidence = None
         if evidence == item["evidence"] and evidence is not None:
             connector_archive(record, payload, item["query"], evidence)
+            # Selection preceded this evidence-only second photo. Keep its
+            # verified signed choice in sync with the newly archived original.
+            result = record.get("nv_settled_result") or {}
+            review = result.get("identity_review")
+            if review:
+                from deployment.state_snapshots import matching_reference, retain_references
+                signed = master.identity_review_unpack(review["token"], record["email"], record["device"])
+                for row in signed["records"]:
+                    ref = matching_reference({**row, "state": record["state"], "ein": record["ein"]},
+                                             record.get("source_snapshots", []))
+                    if ref and not retain_references([ref]):
+                        row["evidence_url"] = ref["url"]
+                result["identity_review"] = master.identity_review_view(signed)
     del record["nv_pixel_receipt"]
     return True

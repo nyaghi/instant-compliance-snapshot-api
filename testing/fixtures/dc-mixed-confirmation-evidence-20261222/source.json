@@ -1,0 +1,197 @@
+{
+  "purpose": "Original two-record DC source regression: rejection retains a confirmed record and its image.",
+  "organization": {
+    "name": "American Liver Foundation",
+    "ein": "362883000",
+    "aliases": [
+      "AMERICAN LIVER FOUNDATION",
+      "THE AMERICAN LIVER FOUNDATION",
+      "American Liver Foundation, The",
+      "AMERICAN LIVER FOUNDATION-DELAWARE VALLEY CHAPTER"
+    ]
+  },
+  "searches": [
+    {
+      "term": "American Liver Foundation",
+      "captured_at": "2026-12-23T01:59:26.390Z",
+      "source_url": "https://boss.dc.gov/business/business-license-search",
+      "source_sha256": "e32aeec44f2f5d7c658de3e38efecfabaac59638afc0809ab3f12ae4561c3bee",
+      "body": {
+        "succeeded": true,
+        "messages": [],
+        "data": {
+          "businessResults": [
+            {
+              "idBusiness": "56ce0c46-76b1-48c8-94da-9d2d2a184564",
+              "entityNumber": "810985",
+              "businessName": "AMERICAN LIVER FOUNDATION (THE)",
+              "entityType": "Foreign Nonprofit Corporation",
+              "businessAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": "STE#100",
+                "streetAddress1": "155 Passaic Ave A",
+                "city": "FAIRFEILD",
+                "state": "NJ",
+                "province": null,
+                "zip5": "07004",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "155 Passaic Ave A, STE#100, FAIRFEILD, NJ, 07004, USA",
+                "fullAddressWithoutCountry": "155 Passaic Ave A, STE#100, FAIRFEILD, NJ, 07004"
+              },
+              "effectiveDate": "1981-03-06T00:00:00"
+            }
+          ],
+          "licensingResults": [
+            {
+              "licenseId": "5418ebc1-4e33-4c01-b31b-03e025645692",
+              "licenseNumber": "69004892",
+              "licenseeName": "AMERICAN LIVER FOUNDATION (THE)",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2025-03-27T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": "2700",
+                "streetAddress1": "39 BROADWAY",
+                "city": "NEW YORK",
+                "state": "NY",
+                "province": null,
+                "zip5": "10006",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "39 BROADWAY, 2700, NEW YORK, NY, 10006, USA",
+                "fullAddressWithoutCountry": "39 BROADWAY, 2700, NEW YORK, NY, 10006"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2027-05-31T00:00:00"
+            },
+            {
+              "licenseId": "3406dc76-44e1-4cf0-b8ba-55bc972d053f",
+              "licenseNumber": "53004418",
+              "licenseeName": "AMERICAN LIVER FOUNDATION",
+              "licenseActivity": "Charitable Solicitation",
+              "licenseMultipleActivties": null,
+              "effectiveDate": "2005-09-01T00:00:00",
+              "licenseeAddress": {
+                "idBusinessAddress": 0,
+                "sameAsBusinessAddress": null,
+                "streetAddress2": "SUITE 4",
+                "streetAddress1": "7410 GEORGIA AVE NW",
+                "city": "WASHINGTON",
+                "state": "DC",
+                "province": null,
+                "zip5": "20012",
+                "zip4": null,
+                "postalCode": null,
+                "country": "USA",
+                "county": null,
+                "isPremisesAddressChanged": null,
+                "isBilingAddressChanged": null,
+                "homesteadDeduction": null,
+                "fullAddress": "7410 GEORGIA AVE NW, SUITE 4, WASHINGTON, DC, 20012, USA",
+                "fullAddressWithoutCountry": "7410 GEORGIA AVE NW, SUITE 4, WASHINGTON, DC, 20012"
+              },
+              "strLicenseType": null,
+              "licenseEndDate": "2007-08-31T00:00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "term": "liver delaware valley",
+      "captured_at": "2026-12-23T01:59:30.249Z",
+      "source_url": "https://boss.dc.gov/business/business-license-search",
+      "source_sha256": "13fb7019ff6e9b038c4aadd7ea288d081cd4a3ef05f399512443582fe492b4d9",
+      "body": {
+        "succeeded": true,
+        "messages": [],
+        "data": {
+          "businessResults": [],
+          "licensingResults": []
+        }
+      }
+    }
+  ],
+  "details": [
+    {
+      "identifier": "69004892",
+      "source_url": "https://boss.dc.gov/licensing/license-details",
+      "captured_at": "2026-12-23T02:27:34.516Z",
+      "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nAMERICAN LIVER FOUNDATION (THE)\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n69004892\n\nPremise Address\n\n39 BROADWAY, 2700, NEW YORK, NY, 10006 - 3003, USA\n\nLicense Status\n\nActive\n\nIssue Date\n\n03/27/2025\n\nExpiration Date\n\n05/31/2027\n\nLicensee Information\n\nLicensee Name\n\nAMERICAN LIVER FOUNDATION (THE)\n\nRecord Name\n\n810985\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nREGISTERED AGENT SOLUTIONS, INC.\n\nStreet Address\n\n1015 15th Street N.W., Suite 1000, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\nnotice@rasi.com",
+      "image": "69004892.png",
+      "image_sha256": "0043b2815af3967b24d2caaf5b9352cdd72ecef7d50cdcb34a7b1bdfcb447fbb"
+    },
+    {
+      "identifier": "53004418",
+      "source_url": "https://boss.dc.gov/licensing/license-details",
+      "captured_at": "2026-12-23T02:27:37.694Z",
+      "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nAMERICAN LIVER FOUNDATION\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n53004418\n\nPremise Address\n\n7410 GEORGIA AVE NW, SUITE 4, WASHINGTON, DC, 20012, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n09/01/2005\n\nExpiration Date\n\n08/31/2007\n\nLicensee Information\n\nLicensee Name\n\nAMERICAN LIVER FOUNDATION\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+      "image": "53004418.png",
+      "image_sha256": "b18be3cdf0da749cad8b85b52b960398455e1b04cf3ee996c798f2add829c697"
+    }
+  ],
+  "ein_profile": {
+    "projection": "Original organization field; financial filing arrays omitted.",
+    "source": {
+      "ein": "362883000",
+      "organization_name": "American Liver Foundation",
+      "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/362883000.json",
+      "captured_at": "2026-12-23T02:29:19.301447+00:00",
+      "http_status": 200,
+      "ein_bound": true,
+      "sha256": "eb418b43958c815063ae126793e29bc4faba36a2930c5ed9faad5b3d93bf4483",
+      "bytes": 26218
+    },
+    "organization": {
+      "id": 362883000,
+      "ein": 362883000,
+      "name": "American Liver Foundation",
+      "careofname": "% DAVID TICKER",
+      "address": "PO BOX 299",
+      "city": "West Orange",
+      "state": "NJ",
+      "zipcode": "07052-0299",
+      "exemption_number": 0,
+      "subsection_code": 3,
+      "affiliation_code": 3,
+      "classification_codes": "1000",
+      "ruling_date": "1977-03-01",
+      "deductibility_code": 1,
+      "foundation_code": 15,
+      "activity_codes": "329000000",
+      "organization_code": 1,
+      "exempt_organization_status_code": 1,
+      "tax_period": "2025-03-01",
+      "asset_code": 7,
+      "income_code": 6,
+      "filing_requirement_code": 1,
+      "pf_filing_requirement_code": 0,
+      "accounting_period": 3,
+      "asset_amount": 9476651,
+      "income_amount": 2929507,
+      "revenue_amount": 2118604,
+      "ntee_code": "G47Z",
+      "sort_name": null,
+      "created_at": "2023-05-09T20:24:42.029Z",
+      "updated_at": "2026-12-19T00:59:02.462Z",
+      "data_source": "current_2026_12_18",
+      "have_extracts": null,
+      "have_pdfs": null,
+      "latest_object_id": "202522389349301307"
+    }
+  }
+}

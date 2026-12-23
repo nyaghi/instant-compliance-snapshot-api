@@ -523,12 +523,18 @@
       && ![...document.querySelectorAll('.app-loader-pane .circle-loader')].some(visible);
     if(loneExemption)return {table,rows,values,total:1,page:1,pages:1,source_pager:'zero-count-single-exemption'};
     const maximum = title === 'Search Results' ? 10000 : 500;
-    if (!info || !pages || Number(info[2])-Number(info[1])+1 !== rows.length || Number(info[3]) < rows.length || Number(info[3]) > maximum)
-      throw new Error("REGISTRY_NV_PAGINATION_INCOMPLETE");
+    const mismatch = !info ? 'pager_range_missing' : !pages ? 'pager_page_missing'
+      : Number(info[2])-Number(info[1])+1 !== rows.length ? 'visible_range_mismatch'
+      : Number(info[3]) < rows.length ? 'total_below_visible' : Number(info[3]) > maximum ? 'total_over_limit' : null;
+    if (mismatch) throw Object.assign(new Error('REGISTRY_NV_PAGINATION_INCOMPLETE'), {
+      nvGridContract:{reason:mismatch,rows:rows.length,maximum,
+        ...(info?{first:Number(info[1]),last:Number(info[2]),total:Number(info[3])}:{}),
+        ...(pages?{page:Number(pages[1]),pages:Number(pages[2])}:{})}
+    });
     return {table, rows, values, total:Number(info[3]), page:Number(pages[1]), pages:Number(pages[2])};
   }
   async function nvChanged(action, read, deadline, {requireLoading=false, previous=null, retryNotStarted=null, settle=200, pendingGraceMs=0, validateSearch=null, searchResponse=false, signal=null}={}) {
-    let loadingSeen = false, lastParseError = '', retryTimer;
+    let loadingSeen = false, lastParseError = '', lastGridContract = null, retryTimer;
     const responseBudget=searchResponse?75000:35000;
     const responseEnd = Math.min(deadline, Date.now()+responseBudget+pendingGraceMs);
     const loading = () => [...document.querySelectorAll('.app-loader-pane .circle-loader')].some(visible);
@@ -547,10 +553,10 @@
       loadingSeen ||= loading();
       if (loading() || requireLoading && !loadingSeen) return false;
       try {
-        const value = read(); lastParseError = '';
+        const value = read(); lastParseError = ''; lastGridContract = null;
         if (!value || previous !== null && JSON.stringify(value.values) === previous) return false;
         return value;
-      } catch (error) { lastParseError = error.message; return false; } // Partial renders are not completed responses.
+      } catch (error) { lastParseError = error.message; lastGridContract = error.nvGridContract || null; return false; } // Partial renders are not completed responses.
     };
     const relevant = mutations => {
       validateSearch?.();
@@ -575,9 +581,11 @@
       }
     } catch (error) {
       if (error.message !== 'REGISTRY_RESPONSE_INCOMPLETE') throw error;
-      throw new Error(lastParseError || (searchResponse && loadingSeen ? 'REGISTRY_NV_SEARCH_RESPONSE_TIMEOUT'
+      const failure = new Error(lastParseError || (searchResponse && loadingSeen ? 'REGISTRY_NV_SEARCH_RESPONSE_TIMEOUT'
         : requireLoading && !loadingSeen ? 'REGISTRY_NV_SEARCH_NOT_STARTED'
         : loading() ? 'REGISTRY_NV_RESPONSE_PENDING' : 'REGISTRY_NV_RESPONSE_INCOMPLETE'));
+      if (lastGridContract) failure.nvGridContract = lastGridContract;
+      throw failure;
     } finally { clearTimeout(retryTimer); }
   }
   async function nvPages(title, headers, deadline, first) {
@@ -801,7 +809,8 @@
         });
       } catch (error) {
         error.nvSearchDispatch = {clicks, request_started:request.started, request_finished:request.finished,
-          http_status:request.http_status};
+          http_status:request.http_status,
+          ...(error.nvGridContract ? {grid_contract:error.nvGridContract} : {})};
         throw error;
       } finally {
         if (replay) {

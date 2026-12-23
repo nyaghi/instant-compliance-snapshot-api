@@ -1,0 +1,18 @@
+{
+  "organization": "Rescuing Leftover Cuisine, Inc.",
+  "ein": "463198412",
+  "release": "29.2AAV",
+  "provenance": "Original user export compliance-express-charity-clarity-2026-12-22 (75).xlsx; cc-diagnostics.json",
+  "original_export_sha256": "e30b24cac9fdc54e3d90f7229ec610c166c23cdddd3b3edc12039feb20145f23",
+  "dc_failed_terms": ["rescuing leftover", "RLC", "Rescuing-Leftover Cuisine"],
+  "dc_completed_searches": 1,
+  "dc_failed_method": "Network.getResponseBody",
+  "dc_error": "Request content was evicted from inspector cache",
+  "dc_auto_retry_error": "Request content was evicted from inspector cache",
+  "dc_manual_success_terms": ["Rescuing Leftover Cuisine", "Rescuing-Leftover Cuisine"],
+  "nv_alias": "RLC",
+  "nv_recorded_http_statuses": [500, 500, 500, 200],
+  "nv_last_error": "REGISTRY_NV_PAGINATION_INCOMPLETE",
+  "nv_last_error_location": "initial Search Results grid, before page traversal",
+  "limits": "The failed response body, exact byte size, result count and NV pager predicate were not retained. These observations support transport and incomplete-search regressions, not a reconstructed real source response or a qualifying organization gate pass."
+}

@@ -3,12 +3,14 @@
 Only ordinary browser searches supply these public fields. No account tokens,
 cookies, API authentication, corporate standing, or GIS fallback is interpreted.
 """
+import base64
 import copy
 import json
 import math
 import re
 import time
 import uuid
+import zlib
 from datetime import date, datetime
 
 from deployment.dc_boss_evidence import LABELS, norm
@@ -26,6 +28,40 @@ INSPECTION_BATCH_SIZE = 20  # Existing connector request bound; one lookup deadl
 LOOKUP_SECONDS = 90
 TOKEN_SECONDS = 120  # Bounded identity interpretation/archive acknowledgement; no fresh source work.
 CLOCK_SKEW_SECONDS = 5  # Same cross-host allowance already used by the owned BOSS request validator.
+MAX_RECEIPT_BYTES = 4_000_000  # Validated source history; bounded before and after decompression.
+
+
+def compact_receipts(receipts):
+    """Keep complete validated history without enlarging the signed-token bound."""
+    raw = json.dumps(receipts,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf8')
+    if len(raw) > MAX_RECEIPT_BYTES:
+        raise ValueError('DC source history exceeds bounded continuation')
+    if len(raw) <= 50000:
+        return receipts
+    return dict(encoding='zlib-json-v1',size=len(raw),content=base64.b64encode(zlib.compress(raw,9)).decode('ascii'))
+
+
+def retained_receipts(scope):
+    value = scope['receipts']
+    if isinstance(value,list):
+        return value
+    if (not isinstance(value,dict) or set(value) != {'encoding','size','content'}
+            or value['encoding'] != 'zlib-json-v1' or type(value['size']) is not int
+            or not 1 <= value['size'] <= MAX_RECEIPT_BYTES
+            or not isinstance(value['content'],str) or len(value['content']) > 250000):
+        raise ValueError('DC source history continuation changed')
+    try:
+        decoder=zlib.decompressobj()
+        raw=decoder.decompress(base64.b64decode(value['content'],validate=True),MAX_RECEIPT_BYTES+1)
+        if (len(raw) != value['size'] or len(raw) > MAX_RECEIPT_BYTES or not decoder.eof
+                or decoder.unused_data or decoder.unconsumed_tail):
+            raise ValueError('DC source history continuation changed')
+        receipts=json.loads(raw)
+        if not isinstance(receipts,list) or not 1 <= len(receipts) <= MAX_TERMS:
+            raise ValueError('DC source history continuation changed')
+        return receipts
+    except (ValueError,TypeError,zlib.error) as exc:
+        raise ValueError('DC source history continuation changed') from exc
 
 
 def validation_code(error):
@@ -137,7 +173,9 @@ def search_row(raw):
                 or any(not isinstance(v, str) or not 1 <= len(v) <= 200 for v in multiple)):
             raise ValueError('DC secondary activities require source inspection')
     activities = [raw['licenseActivity'], *(multiple or [])]
-    if ACTIVITIES.intersection(activities) and not re.fullmatch(r'\d{5,16}', str(raw['licenseNumber'])):
+    # Issued legacy charitable licenses can have four digits. The UUID, full
+    # row and ordinary exact-number detail must still agree before use.
+    if ACTIVITIES.intersection(activities) and not re.fullmatch(r'\d{4,16}', str(raw['licenseNumber'])):
         raise ValueError('DC charity license number invalid')
     address = raw['licenseeAddress']
     if not isinstance(address, dict) or set(address) != {'streetAddress1','streetAddress2','city','state','zip5','country','fullAddress'}:
@@ -147,6 +185,41 @@ def search_row(raw):
     source_date(raw['licenseEndDate'], optional=True)
     source_date(raw['effectiveDate'], optional=True)
     return dict(raw, charity=bool(ACTIVITIES.intersection(activities)))
+
+
+def checked_cache_recovery(receipt):
+    """Complete public grid followed by bound, full exact-number responses."""
+    proof = receipt.get('cache_recovery')
+    if proof is None:
+        return None
+    if (not isinstance(proof, dict) or set(proof) != {'kind','before','after','enumerated_at','enumerated','licenses'}
+            or proof['kind'] != 'rendered-grid-exact-licenses-v1' or not 0 <= receipt['count'] <= 20):
+        raise ValueError('DC cache recovery incomplete')
+    keys = {'Business Results','Licensing Results'}
+    before, after = proof['before'], proof['after']
+    if (not isinstance(before, dict) or set(before) != keys
+            or any(v is not None and (type(v) is not int or v < 0) for v in before.values())
+            or not isinstance(after, dict) or set(after) != keys
+            or any(type(v) is not int or v < 0 for v in after.values())
+            or after['Licensing Results'] != receipt['count'] or before == after
+            or type(proof['enumerated_at']) not in (int,float)
+            or not receipt['submitted_at'] <= proof['enumerated_at'] <= receipt['completed_at']):
+        raise ValueError('DC cache recovery grid changed')
+    expected = [dict(identifier=row['licenseNumber'],name=row['licenseeName']) for row in receipt['rows']]
+    if (proof['enumerated'] != expected or not isinstance(proof['licenses'], list)
+            or len(proof['licenses']) != len(expected)):
+        raise ValueError('DC cache recovery licenses incomplete')
+    previous = proof['enumerated_at']
+    for ref, item in zip(expected,proof['licenses']):
+        if (not isinstance(item, dict) or set(item) != {'identifier','name','http_status','comparison','search_type','count','submitted_at','completed_at'}
+                or any(item.get(k) != v for k,v in ref.items())
+                or item['http_status'] != 200 or item['comparison'] != 'Exact Match'
+                or item['search_type'] != 'License Number' or type(item['count']) is not int or item['count'] != 1
+                or any(type(item[k]) not in (int,float) for k in ('submitted_at','completed_at'))
+                or not previous <= item['submitted_at'] <= item['completed_at'] <= receipt['completed_at']):
+            raise ValueError('DC cache recovery license changed')
+        previous = item['completed_at']
+    return proof
 
 
 def searches(scope, outcome, *, master=None):
@@ -177,8 +250,9 @@ def searches(scope, outcome, *, master=None):
             seen.add(key); union[key] = row
             rows.append(dict(name=row['licenseeName'], identifier=key,
                              licenseCategory=row['licenseActivity'], expiration=row['licenseEndDate'] or ''))
+        recovery = checked_cache_recovery(receipt)
         receipts.append(dict(term=term, rows=rows, submitted_at=receipt['submitted_at'],
-                             completed_at=receipt['completed_at']))
+                             completed_at=receipt['completed_at'], **({'cache_recovery': recovery} if recovery else {})))
     targets = [row for row in union.values() if row['charity']]
     if master is not None:
         context = master.REVIEWED_NAME_CONTEXT.set({scope['ein']: tuple(scope['alternate_names'])})
@@ -194,7 +268,7 @@ def searches(scope, outcome, *, master=None):
 
 def prepare_details(master, scope, outcome, *, store=None):
     receipts, targets = searches(scope, outcome, master=master)
-    scope = {**scope, 'receipts':receipts, 'targets':targets}
+    scope = {**scope, 'receipts':compact_receipts(receipts), 'targets':targets}
     if not targets:
         return dict(phase='complete', result=interpret(master, scope, [], store=store))
     requests = inspection_requests(scope)
@@ -213,7 +287,7 @@ def inspection_requests(scope):
 
 def address_format(value):
     # Display formatting only: retain every address component and its case.
-    return re.sub(r'\s*,\s*', ',', re.sub(r'\s+', ' ', value).strip())
+    return re.sub(r'\s*,\s*', ',', re.sub(r'\s+', ' ', value).strip()).rstrip(',')
 
 
 def same_source_address(left, right):
@@ -317,7 +391,7 @@ def attach_receipts(scope, result, *, store=None, refs=()):
     record = dict(state='DC', purpose='registration', organization_name=scope['name'],
         ein=scope['ein'], issued=scope['issued'], alternate_names=scope['alternate_names'],
         source_archive_run_id=scope['id'], completed=[], source_snapshots=list(refs))
-    for i, receipt in enumerate(scope['receipts']):
+    for i, receipt in enumerate(retained_receipts(scope)):
         pending = dict(query_id=str(i+1), history_issued_at=receipt['submitted_at'],
             query=dict(state='DC',operation='search',name=receipt['term'],url=SEARCH,
                        filter_label='Business Name; Contains; Licensing Results',source_kind='state_portal'))
@@ -365,8 +439,11 @@ def finish(master, scope, outcome, *, store=None):
     details=completed_details(scope,outcome)
     data,records,review=interpret(master,scope,details,store=store,include_records=True)
     selected=data.get('matched_registry_identifier') if data.get('success') is True else None
+    # A pending choice can coexist with an already confirmed record. Rejecting
+    # that choice may select the confirmed record, so retain its source image
+    # through the same signed review instead of returning a status without it.
     targets=[r for r in records if r['identifier']==selected] if selected else [
-        r for r in records if r.get('_identity_outcome') in {'possible','conflict'}]
+        r for r in records if r.get('_identity_outcome') in {'accepted','possible','conflict'}]
     requests=[]
     for row in targets:
         # Preserve all identity choices even when the bounded image allowance

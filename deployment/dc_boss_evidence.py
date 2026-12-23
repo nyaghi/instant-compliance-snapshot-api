@@ -39,7 +39,7 @@ def describe(result):
  if isinstance(d,dict) and 'deadline_schema' in d and (type(d['deadline_schema']) is not int or d['deadline_schema']!=1):return None
  if not eligible(result) or result.get('evidence_url') or not isinstance(d,dict):return None
  if d.get('state')!='DC' or d.get('operation')!='detail' or d.get('url')!=SEARCH:return None
- if not re.fullmatch(r'\d{5,16}',str(d.get('identifier',''))) or not re.fullmatch(r'[a-f0-9]{32}',str(d.get('run_id',''))):return None
+ if not re.fullmatch(r'\d{4,16}',str(d.get('identifier',''))) or not re.fullmatch(r'[a-f0-9]{32}',str(d.get('run_id',''))):return None
  if not re.fullmatch(r'\d{9}',str(d.get('ein',''))) or d['ein']!=re.sub(r'\D','',str(result.get('ein',''))):return None
  if not isinstance(d.get('name'),str) or not 1<=len(d['name'])<=300 or not isinstance(d.get('raw_status'),str) or not 1<=len(d['raw_status'])<=100:return None
  from deployment.dc_review_evidence import request_matches

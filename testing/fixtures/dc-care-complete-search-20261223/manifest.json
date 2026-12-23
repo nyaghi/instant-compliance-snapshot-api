@@ -1,0 +1,126 @@
+{
+  "organization": {
+    "number": 104,
+    "name": "CARE",
+    "ein": "131685039",
+    "aliases": [
+      "Cooperative For Assistance And Relief Everywhere Inc"
+    ],
+    "reason": "Short reviewed name with independently evidenced full legal registration",
+    "DC": {
+      "queries": [
+        {
+          "name": "CARE",
+          "mode": "Contains",
+          "capture_ref": "cohort/DC-supplemental/104/q01"
+        },
+        {
+          "name": "Cooperative For Assistance",
+          "mode": "Contains",
+          "capture_ref": "cohort/DC-supplemental/104/q02"
+        }
+      ]
+    }
+  },
+  "searches": [
+    {
+      "term": "CARE",
+      "file": "q01.json.gz",
+      "source_sha256": "ab9d33265143e96277b0f4592ed336de26ef740fb328be97cd5bf9dd396d2464",
+      "capture": {
+        "query": "CARE",
+        "search_type": "Business Name",
+        "mode": "Contains",
+        "as_of": "2026-12-23T03:49:26.213Z",
+        "started_at": "2026-12-23T03:49:23.010Z",
+        "source_url": "https://boss.dc.gov/business/business-license-search",
+        "request_id": "188248.209",
+        "http_status": 200,
+        "completed_network": true,
+        "before": {
+          "Business Results": 32,
+          "Licensing Results": 30
+        },
+        "encoded_bytes": 1202639,
+        "source_seconds": 2.7321569999912754,
+        "observed_seconds": 3.206,
+        "organization": "CARE",
+        "ein": "131685039",
+        "tag": "cohort/DC-supplemental/104/q01",
+        "state": "DC",
+        "licensing_count": 1532,
+        "business_count": 7019,
+        "visible_rows_reconciled": true,
+        "source_capture_complete": true
+      }
+    },
+    {
+      "term": "Cooperative For Assistance",
+      "file": "q02.json.gz",
+      "source_sha256": "8149edc497a3c285b2a5da278fdda810e0e63d842247e570f9b7db4b8f44ddb8",
+      "capture": {
+        "query": "Cooperative For Assistance",
+        "search_type": "Business Name",
+        "mode": "Contains",
+        "as_of": "2026-12-23T03:49:41.164Z",
+        "started_at": "2026-12-23T03:49:38.113Z",
+        "source_url": "https://boss.dc.gov/business/business-license-search",
+        "request_id": "188248.211",
+        "http_status": 200,
+        "completed_network": true,
+        "before": {
+          "Business Results": 7019,
+          "Licensing Results": 1532
+        },
+        "encoded_bytes": 1380,
+        "source_seconds": 2.626814000075683,
+        "observed_seconds": 3.059,
+        "organization": "CARE",
+        "ein": "131685039",
+        "tag": "cohort/DC-supplemental/104/q02",
+        "state": "DC",
+        "licensing_count": 2,
+        "business_count": 1,
+        "visible_rows_reconciled": true,
+        "source_capture_complete": true
+      }
+    }
+  ],
+  "profile": {
+    "id": 131685039,
+    "ein": 131685039,
+    "name": "Cooperative For Assistance And Relief Everywhere Inc",
+    "careofname": "% JOANNE STRIVERO",
+    "address": "151 ELLIS STREET NE",
+    "city": "Atlanta",
+    "state": "GA",
+    "zipcode": "30303-2420",
+    "exemption_number": 0,
+    "subsection_code": 3,
+    "affiliation_code": 3,
+    "classification_codes": "1000",
+    "ruling_date": "1993-09-01",
+    "deductibility_code": 1,
+    "foundation_code": 15,
+    "activity_codes": "602000000",
+    "organization_code": 1,
+    "exempt_organization_status_code": 1,
+    "tax_period": "2025-06-01",
+    "asset_code": 9,
+    "income_code": 9,
+    "filing_requirement_code": 1,
+    "pf_filing_requirement_code": 0,
+    "accounting_period": 6,
+    "asset_amount": 612669143,
+    "income_amount": 893913535,
+    "revenue_amount": 832911696,
+    "ntee_code": "Q300",
+    "sort_name": null,
+    "created_at": "2023-05-09T20:35:34.807Z",
+    "updated_at": "2026-12-19T01:03:12.978Z",
+    "data_source": "current_2026_12_18",
+    "have_extracts": null,
+    "have_pdfs": null,
+    "latest_object_id": "202523579349300712"
+  }
+}

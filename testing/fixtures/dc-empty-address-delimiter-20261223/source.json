@@ -1,0 +1,56 @@
+{
+  "row": {
+    "licenseId": "83756ab6-ec47-4d69-a6b0-fbc01254dd41",
+    "licenseNumber": "400225000554",
+    "licenseeName": "AMERICAN CIVIL LIBERTIES UNION FUND OF THE DISTRICT OF COLUMBIA",
+    "licenseActivity": "Charitable Solicitation",
+    "licenseMultipleActivties": null,
+    "effectiveDate": "2025-08-15T00:00:00",
+    "licenseEndDate": "2029-09-30T00:00:00",
+    "licenseeAddress": {
+      "streetAddress1": "529 14th ST NW",
+      "streetAddress2": null,
+      "city": null,
+      "state": null,
+      "zip5": null,
+      "country": null,
+      "fullAddress": "529 14th ST NW, "
+    }
+  },
+  "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nAMERICAN CIVIL LIBERTIES UNION FUND OF THE DISTRICT OF COLUMBIA\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400225000554\n\nPremise Address\n\n529 14th ST NW\n\nLicense Status\n\nActive\n\nIssue Date\n\n08/15/2025\n\nExpiration Date\n\n09/30/2029\n\nLicensee Information\n\nLicensee Name\n\nAMERICAN CIVIL LIBERTIES UNION FUND OF THE DISTRICT OF COLUMBIA\n\nRecord Name\n\n670146\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nBrigid Slipka\n\nStreet Address\n\n529 14th St. NW, Ste 722, Washington\n\nPhone Number\n\n202-714-5098\n\nEmail\n\nbslipka@acludc.org",
+  "image_sha256": "87fec76ed3d306675eeeb512d4dd87329ca038c280bcccbdc3183f61d11ec485",
+  "provenance": {
+    "identifier": "400225000554",
+    "name": "AMERICAN CIVIL LIBERTIES UNION FUND OF THE DISTRICT OF COLUMBIA",
+    "owners": [
+      {
+        "ein": "133871360",
+        "number": 115
+      }
+    ],
+    "source_url": "https://boss.dc.gov/licensing/license-details",
+    "captured_at": "2026-12-23T04:58:56.315Z",
+    "query": {
+      "query": "400225000554",
+      "search_type": "License Number",
+      "mode": "Exact Match",
+      "as_of": "2026-12-23T04:58:54.597Z",
+      "started_at": "2026-12-23T04:58:53.494Z",
+      "source_url": "https://boss.dc.gov/business/business-license-search",
+      "request_id": "188248.800",
+      "http_status": 200,
+      "completed_network": true,
+      "before": {
+        "Business Results": 0,
+        "Licensing Results": 1
+      },
+      "encoded_bytes": 1679,
+      "source_seconds": 0.4522649999707937,
+      "observed_seconds": 1.106
+    },
+    "source_detail_acquired": true,
+    "observed_seconds": 3.013,
+    "original_image": "detail.png",
+    "original_text": "detail.txt"
+  }
+}

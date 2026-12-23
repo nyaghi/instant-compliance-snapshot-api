@@ -64,13 +64,23 @@ const CCDCBossDiscovery=(()=>{
   if(d.operation!=='inspect'||Object.keys(d).sort().join(',')!==[...BASE,'targets'].sort().join(',')||!Array.isArray(d.targets)
     ||!d.targets.length||d.targets.length>20)return false;
   return d.targets.every(r=>r&&Object.keys(r).sort().join(',')==='identifier,license_id,name'
-    &&/^\d{5,16}$/.test(r.identifier)&&/^[a-fA-F0-9-]{36}$/.test(r.license_id)&&text(r.name))
+    &&/^\d{4,16}$/.test(r.identifier)&&/^[a-fA-F0-9-]{36}$/.test(r.license_id)&&text(r.name))
     &&new Set(d.targets.map(r=>r.identifier)).size===d.targets.length;
  }
  function pageStep({phase,query,operation,target,expectedCount,pageOffset=0}){
   const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
   const body=document.body?.innerText||'',url=location.href;
   if(url==='about:blank')return {waiting:true};
+  if(phase==='grid-seed'||phase==='grid-count'){
+   const counts={};
+   for(const label of ['Business Results','Licensing Results']){
+    const tabs=[...document.querySelectorAll('[role="tab"]')].filter(e=>visible(e)&&e.innerText.trim().startsWith(label));
+    const match=tabs.length===1&&new RegExp(label+'\\s*\\((\\d+)\\)').exec(tabs[0].innerText);
+    counts[label]=match?Number(match[1]):null;
+   }
+   if(phase==='grid-count'&&[...document.querySelectorAll('[role="progressbar"]')].some(visible))return {waiting:true};
+   return {counts,url};
+  }
   if(!['https://boss.dc.gov/business/business-license-search','https://boss.dc.gov/homepage/business-license-search',
        'https://boss.dc.gov/licensing/license-details','https://boss.dc.gov/homepage/license-details'].includes(url))return {error:'unexpected_source_route'};
   if(/user validation required|verify you are human|recaptcha timeout|access denied/i.test(body)
@@ -187,7 +197,7 @@ const CCDCBossDiscovery=(()=>{
    }
    if(rows.length!==expectedCount)return {waiting:true};
    const rendered=rows.map(r=>({identifier:r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()||'',name:r.querySelector('td.mat-column-licenseeName')?.innerText.trim()||''}));
-   if(operation==='discover')return {complete:true,count:rows.length,rendered,url};
+   if(operation==='discover'||operation==='hydrate')return {complete:true,count:rows.length,rendered,url};
    const selected=rows.filter(r=>r.querySelector('td.mat-column-licenseNumber')?.innerText.trim()===target.identifier
       &&r.querySelector('td.mat-column-licenseeName')?.innerText.trim()===target.name);
    if(selected.length!==1)return {error:'source_selected_license_changed'};
@@ -257,6 +267,78 @@ const CCDCBossDiscovery=(()=>{
    if(method==='Network.loadingFinished'){current.finished=true;current.finished_at=Date.now()/1000;}
    if(method==='Network.loadingFailed')current.error='source_response_failed';
   };
+  const pause=()=>new Promise(resolve=>setTimeout(resolve,100));
+  const responseBody=async()=>{
+   const response=await command('Network.getResponseBody',{requestId:current.requestId});
+   return JSON.parse(response.base64Encoded?new TextDecoder('utf-8',{fatal:true})
+    .decode(Uint8Array.from(atob(response.body),c=>c.charCodeAt(0))):response.body);
+  };
+  async function recoverLicensingGrid(original,seed){
+   // BOSS can attach its entire corporate database to a small licensing
+   // search. Keep the original Contains scope and enumerate that fresh grid;
+   // retrieve every full license through the ordinary exact-number form.
+   if(!seed?.counts)throw Error('source_cache_grid_unverified');
+   let countObservation;const gridEnd=Math.min(end,Date.now()+4000);
+   while(Date.now()<gridEnd){
+    check();countObservation=await observe({phase:'grid-count'});
+    if(countObservation?.error)throw Error(countObservation.error);
+    const next=countObservation?.counts;
+    if(Number.isSafeInteger(next?.['Licensing Results'])&&Number.isSafeInteger(next?.['Business Results'])
+       &&JSON.stringify(next)!==JSON.stringify(seed.counts))break;
+    await pause();
+   }
+   const counts=countObservation?.counts,count=counts?.['Licensing Results'];
+   if(!seed?.counts||!Number.isSafeInteger(count)||count<0||count>20
+      ||!Number.isSafeInteger(counts?.['Business Results'])||counts['Business Results']<0
+      ||JSON.stringify(counts)===JSON.stringify(seed.counts))throw Error('source_cache_grid_unverified');
+   let phase='licensing',enumerated=null;
+   while(Date.now()<end){
+    check();const value=await observe({phase,query:original.query,operation:'discover',expectedCount:count});
+    if(value?.error)throw Error(value.error);
+    if(value?.complete){if(value.count!==count)throw Error('source_cache_grid_unverified');enumerated=value.rendered||[];break;}
+    if(value?.next){phase=value.next;continue;}
+    await pause();
+   }
+   if(!enumerated||enumerated.length!==count||new Set(enumerated.map(r=>r.identifier)).size!==count
+      ||enumerated.some(r=>!text(r.name)||!/^\d{1,16}$/.test(r.identifier)
+       &&!(typeof r.identifier==='string'&&r.identifier.length<=32&&/[A-Z]/.test(r.identifier)
+        &&/\d/.test(r.identifier)&&/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(r.identifier))))
+    throw Error('source_cache_grid_unverified');
+   const enumeratedAt=Date.now()/1000,rows=[],proofs=[];
+   try{
+    for(const ref of enumerated){
+     current={query:ref.identifier,searchType:'LicenseNumber',comparison:'Exact',rendered:[]};
+     let phase='type',hydrated=null,complete=false;
+     while(Date.now()<end){
+      check();if(current.error)throw Error(current.error);
+      if(current.requestId&&Number.isFinite(current.submitted_at)&&(current.finished
+        ?current.finished_at-current.submitted_at>20:Date.now()/1000-current.submitted_at>=20))
+       throw Error('source_response_timeout');
+      if(phase==='response'&&current.finished){
+       if(current.status!==200)throw Error('source_http_'+current.status);
+       const found=publicRows(await responseBody());
+       if(found.length!==1||found[0].licenseNumber!==ref.identifier||found[0].licenseeName!==ref.name)
+        throw Error('source_cache_license_changed');
+       hydrated=found[0];phase='licensing';
+      }
+      const value=await observe({phase,query:ref.identifier,operation:'hydrate',expectedCount:hydrated?1:undefined});
+      if(value?.error)throw Error(value.error);
+      if(value?.complete){
+       if(!hydrated||value.count!==1||JSON.stringify(value.rendered)!==JSON.stringify([ref]))
+        throw Error('source_cache_license_changed');
+       rows.push(hydrated);proofs.push({identifier:ref.identifier,name:ref.name,http_status:200,
+        comparison:'Exact Match',search_type:'License Number',count:1,
+        submitted_at:current.submitted_at,completed_at:Date.now()/1000});complete=true;break;
+      }
+      if(value?.next){phase=value.next;continue;}
+      await pause();
+     }
+     if(!complete)throw Error('source_lookup_deadline');
+    }
+   }finally{current=original;}
+   check();return {rows,proof:{kind:'rendered-grid-exact-licenses-v1',before:seed.counts,after:counts,
+    enumerated_at:enumeratedAt,enumerated,licenses:proofs}};
+  }
   try{
    if(!valid(d))throw Error('invalid_source_request');
    rail=await takeInspectionRail(d,sender,signal);reusedInspectionRail=!!rail;
@@ -275,6 +357,7 @@ const CCDCBossDiscovery=(()=>{
    for(let i=0;i<items.length;i++){
     const target=d.operation==='inspect'?items[i]:null,query=target?target.identifier:items[i];
     current={query,searchType:target?'LicenseNumber':'BusinessName',comparison:target?'Exact':'Contains',rendered:[]};
+    const seed=target?null:await observe({phase:'grid-seed'});
     // Retain the ordinary search form between queries. The detail reader uses
     // the source's Back button before the next exact license query.
     let phase='type',rows=null,completed=false;
@@ -285,8 +368,15 @@ const CCDCBossDiscovery=(()=>{
        throw Error('source_response_timeout');
      if(phase==='response'&&current.finished){
       if(current.status!==200)throw Error('source_http_'+current.status);
-      const response=await command('Network.getResponseBody',{requestId:current.requestId});
-      const body=JSON.parse(response.base64Encoded?new TextDecoder().decode(Uint8Array.from(atob(response.body),c=>c.charCodeAt(0))):response.body);
+      let body;
+      try{body=await responseBody();}
+      catch(error){
+       if(target||!/Request content was evicted from inspector cache/.test(String(error.message)))throw error;
+       const original=current,recovered=await recoverLicensingGrid(original,seed);
+       receipts.push({term:query,url:SEARCH,search_type:'Business Name',comparison:'Contains',http_status:200,
+        complete:true,count:recovered.rows.length,rows:recovered.rows,submitted_at:original.submitted_at,
+        completed_at:Date.now()/1000,cache_recovery:recovered.proof});completed=true;break;
+      }
       rows=publicRows(body);phase='licensing';
       if(target){
        const matches=rows.filter(r=>r.licenseNumber===target.identifier&&r.licenseeName===target.name&&r.licenseId===target.license_id);
