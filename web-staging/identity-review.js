@@ -303,7 +303,15 @@
       return 'Identity confirmed; expiration unverified';
     if (maActivityOnly(result)) return 'Not Doing Business in Massachusetts';
     const inconclusive = unresolvedStatuses.has(result.status);
+    if (result.status === 'Unable to Confirm' && result.state === 'ME'
+        && !result.identity_review?.candidates?.some(candidate => !candidate.decision)
+        && result.identity_review?.candidates?.some(candidate => candidate.decision === 'accept'
+          && candidate.identifier === result.matched_registry_identifier))
+      return 'Identity confirmed; filing status unverified';
     if (inconclusive && result.identity_review?.candidates?.some(candidate => !candidate.decision)) return 'Confirm match';
+    if (inconclusive && result.state === 'ME' && result.identity_review?.search_complete === false
+        && result.identity_review.candidates?.some(candidate => candidate.decision === 'reject'))
+      return 'Registry check incomplete';
     if (inconclusive && result.state === 'RI') {
       return result.status_reason === 'RI_LOOKUP_TIMEOUT' || result.reason_code === 'RUNNER_TIMEOUT'
         ? 'Search timed out' : 'Registry check incomplete';

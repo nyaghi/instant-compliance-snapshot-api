@@ -1,0 +1,6720 @@
+{
+  "organization_name": "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+  "ein": "540678752",
+  "state": "SC",
+  "status": "Unable to Confirm",
+  "source_url": "https://search.scsos.com/charities",
+  "raw_status_text": "",
+  "source_note": "SC returned specific plausible organization records whose identities remain unconfirmed. Accept or reject each match before its registration status is applied.",
+  "matched_registry_name": "",
+  "matched_registry_identifier": "",
+  "success": false,
+  "error": "",
+  "comments": "The available registry records could not be reliably matched to this organization, so CharityClarity reports Unable to Confirm. Missing information alone does not establish delinquency or non-registration.",
+  "evidence_url": "",
+  "lookup_seconds": 23.75,
+  "checked_at_epoch": 1798079660,
+  "app_version": "2026.09.29.2-performance-lab",
+  "reviewed_alternate_names": [
+    "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+    "CHRISTIAN BROADCASTING NETWORK INC",
+    "Christian Broadcasting Network, Inc. (the)",
+    "CBN",
+    "ORPHAN'S PROMISE",
+    "THE 700 CLUB",
+    "CBN ISRAEL"
+  ],
+  "reason_code": "SC_SCOPE_CANDIDATE_REVIEW",
+  "runner_reason_code": "RUNNER_OK",
+  "identity_anchor": "",
+  "registration_date": "",
+  "registration_date_type": "",
+  "registration_date_source_label": "",
+  "registration_date_source_url": "",
+  "registration_date_note": "",
+  "renewal_date": "",
+  "renewal_date_type": "",
+  "renewal_date_source_label": "",
+  "renewal_date_source_url": "",
+  "renewal_date_note": "",
+  "renewal_filing_value": "",
+  "renewal_filing_type": "",
+  "renewal_filing_label": "",
+  "renewal_filing_source_url": "",
+  "renewal_filing_note": "",
+  "_worker_identity_review": {
+    "records": [
+      {
+        "name": "Christian Broadcasting Network, Inc.",
+        "identifier": "P12402",
+        "ein": "",
+        "location": "977 Centerville Turnpike, Virginia Beach, VA 23463",
+        "url": "https://search.scsos.com/charities",
+        "raw_status": "Registered",
+        "status": "Upcoming Filing",
+        "expiration": "2027-02-15",
+        "initial": null,
+        "_identity_outcome": "possible",
+        "match": {
+          "score": 80,
+          "decision": "accepted",
+          "reason": "MATCH_NAME_EXACT"
+        }
+      }
+    ],
+    "search_complete": true,
+    "freshness": ""
+  },
+  "confirmation_required": false,
+  "_worker_source_archives": [
+    {
+      "organization_name": "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+      "identifier": "P12402",
+      "record_name": "Christian Broadcasting Network, Inc.",
+      "public_text": "\u00a0\nSouth Carolina\nSecretary of State\n\nMark Hammond\n\nSearch\nSearch Charities\nCharities Search Home\n\n\n\n<< Back to Search Results\n\u00a0\nChristian Broadcasting Network, Inc.\nPublic Id: P12402\nMr. Gordon P Robertson , CEO\n977 Centerville Turnpike\nVirginia Beach, VA 23463\n\nStatus:\u00a0\u00a0 Registered. \u00a0Information from this organization's annual financial report is listed below.\n\nThe following financial information has been provided to the Secretary of State's Office by the above named organization. The Secretary of State's Office has not independently verified this financial information. If a charity has recently registered with the Secretary of State's Office for the first time, there may not be any financial data available. Below are figures for the organization's fiscal year 4/1/2024 - 3/31/2025.\n\n\nFinancial Report\nTOTAL REVENUE:\t$282,382,500.00\nPROGRAM EXPENSES:\t$217,636,177.00\nTOTAL EXPENSES:\t$267,499,245.00\nNET ASSETS:\t$234,751,573.00\nFUNDRAISER COSTS:\t$33,343,397.00\n\n\u00a0\tFinancial Report File\n\n\tCBN Form 990 for Tax Year Ended March 31 2025.pdf\n\n\tCBN - KPMG Audited Financial Statements for the year ended March 31 2025.pdf\n\nNext Report: 04/01/2025 - 03/31/2026 \u00a0 Due Date: 02/15/2027\n\n\nAccording to the financial information filed with this office, this organization devoted 81.4% of its total expenses to program services during the year reported.\n\n\n\n\nDisclaimer: The South Carolina Secretary of State\u2019s Charities Search Webpage is provided as a service to customers to research charitable organizations on file with our office, or that have been the subject of an administrative action.\u00a0\u00a0 Users are advised that the Secretary of State, the State of South Carolina, or any agency, office, or employee of the State of South Carolina do not guarantee the accuracy, reliability, or timeliness of the information provided, as it is the responsibility of the charity to inform the Secretary of State of any updated information.\u00a0\u00a0 Furthermore, the information provided does not constitute legal advice.\nSOS.SC.gov Home Privacy Policy Contact Us\nCopyright \u00a9 2026 South Carolina Secretary of State",
+      "capture_note": "Saved during this lookup; no new registry search occurs when this PDF is opened. ",
+      "kind": "image",
+      "state": "SC",
+      "ein": "540678752",
+      "run_id": "243290ab7f892a8b8d6b19520117f6eb",
+      "source_url": "https://search.scsos.com/charities",
+      "captured_at": 1798079663.7253232,
+      "original_image": "sc-540678752-original.jpg"
+    }
+  ],
+  "evidence_capture_ms": 176.48,
+  "evidence_capture": "captured",
+  "evidence_metrics": {
+    "lookup_and_visual_ms": 27907.94,
+    "capture_ms": 176.48,
+    "visual_adapter_ms": 4153.69,
+    "status_lookup_excluding_inline_visual_ms": 23748.61,
+    "source_call_wall_ms": 23748.64,
+    "source_pdf_extract_ms": 0.01,
+    "archive_ms": 0,
+    "documents_collected": 1,
+    "visual_documents": 1,
+    "bound_original_assets": 1,
+    "capture_errors": [
+      "source_page_capture_unavailable"
+    ],
+    "visual_adapters": [
+      {
+        "adapter": "SC-selected-original-detail",
+        "outcome": "captured",
+        "navigation_ms": 1097.95,
+        "search_ms": 399.24,
+        "detail_ms": 222.84,
+        "capture_ms": 176.67,
+        "total_ms": 4153.69,
+        "phase": "capture",
+        "finish_allowance_ms": 0,
+        "visual_name_queries": 1,
+        "visual_query_name": "Christian Broadcasting Network, Inc.",
+        "visual_query_mode": "BeginsWith",
+        "page_capture_observations": [
+          {
+            "phase": "post_capture_binding",
+            "outcome": "returned",
+            "elapsed_seconds": 0.17301,
+            "total_seconds": 0.176442
+          }
+        ]
+      }
+    ],
+    "missing_stage": ""
+  },
+  "_worker_search_history": {
+    "state": "SC",
+    "ein": "540678752",
+    "organization_name": "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+    "purpose": "registration",
+    "issued": 1798079638.2865922,
+    "alternate_names": [
+      "CHRISTIAN BROADCASTING NETWORK INC",
+      "Christian Broadcasting Network, Inc. (the)",
+      "CBN",
+      "ORPHAN'S PROMISE",
+      "THE 700 CLUB",
+      "CBN ISRAEL"
+    ],
+    "source_archive_run_id": "243290ab7f892a8b8d6b19520117f6eb",
+    "history_order": "issued-sequence-v1",
+    "completed": [
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE CHRISTIAN BROADCASTING NETWORK",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "15f49f274491fdfbc9b2fdde",
+          "source_order": 1,
+          "issued_at": 1798079638.2865922,
+          "completed_at": 1798079638.3685548,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "a50d3d5f615ae9c51e726081518134e74e95626f38a5e77b014adb32c14cad45"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "dad208fcbc3c9d8f117902c5",
+          "source_order": 2,
+          "issued_at": 1798079638.398342,
+          "completed_at": 1798079638.4801757,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "9ada8dd08d94b2897b16ec99c51c64646a4bece45e731327a4bd594d2cf2a780"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "CHRISTIAN BROADCASTING NETWORK INC",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "e4d47436b886645a40bd6a07",
+          "source_order": 3,
+          "issued_at": 1798079638.5089815,
+          "completed_at": 1798079638.5920072,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "10b64692c09a5858654d949affaf516e5031a740338418e905abfc9e726d647e"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Christian Broadcasting Network, Inc. (the)",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "c60b3db730e6a0b8655761ab",
+          "source_order": 4,
+          "issued_at": 1798079638.6249259,
+          "completed_at": 1798079638.7141833,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "5db8a14c59c91ecb68e67f81f3d1aadc4c64f7329dce7ecf9c01c8f68b414961"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "CBN",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "c3cb8465737d6b54bdf0c67c",
+          "source_order": 5,
+          "issued_at": 1798079638.7462158,
+          "completed_at": 1798079638.847938,
+          "outcome": "Completed source response",
+          "returned_rows": 6,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "24603"
+                ],
+                [
+                  "Name",
+                  "ABS CBN Foundation International"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "CBN"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "CBN Animation"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "CBN Films"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "CBN Israel"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "CBN News"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "7dd6cb10e99d453216dc80c70e81ca2ebe6840f01e987a0411e171c885184546"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "ORPHAN'S PROMISE",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "8be9db6f84ec2a34116546b9",
+          "source_order": 6,
+          "issued_at": 1798079652.3148413,
+          "completed_at": 1798079653.9003654,
+          "outcome": "Completed source response",
+          "returned_rows": 2,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "11493"
+                ],
+                [
+                  "Name",
+                  "Orphan's Promise"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Orphan's Promise"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "52c960fc0f27ed51152f3a83e8ee34f33d0bf9ef2579775c3ca3dc544ada5ac4"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE 700 CLUB",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "0752b8d6380b61787ac5adae",
+          "source_order": 7,
+          "issued_at": 1798079654.4453444,
+          "completed_at": 1798079654.5368443,
+          "outcome": "Completed source response",
+          "returned_rows": 1,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "The 700 Club"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "123975fb36a6b87c5f9e28e3a4b86eb455590ca92dd4fa59754aa0f10e68d107"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "CBN ISRAEL",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "e45b4d19a3b25a23a325a16b",
+          "source_order": 8,
+          "issued_at": 1798079654.5631378,
+          "completed_at": 1798079654.654992,
+          "outcome": "Completed source response",
+          "returned_rows": 1,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "CBN Israel"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "d608305d7900c800cae457b5de67d5522fcb47ebb58050cfdd08b668ead5dd48"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "CHRISTIAN BROADCASTING NETWORK",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "c09180641c55f790f0d6ab4f",
+          "source_order": 9,
+          "issued_at": 1798079654.684005,
+          "completed_at": 1798079654.7886271,
+          "outcome": "Completed source response",
+          "returned_rows": 2,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "2a69621b49aa5148e0eb28ad48f732e146c49749052af629483bcaad40e16734"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "broadcasting network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "99f3aa6c2be27ac00f67d05f",
+          "source_order": 10,
+          "issued_at": 1798079654.8160908,
+          "completed_at": 1798079654.9196372,
+          "outcome": "Completed source response",
+          "returned_rows": 3,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "34232"
+                ],
+                [
+                  "Name",
+                  "Bible Broadcasting Network, Incorporated"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "b134518acd2079328afab0116c294101d85cff63ddcd44ed343a110711b0c27b"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE-CHRISTIAN BROADCASTING NETWORK",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "b2298d895891c1536990c1b8",
+          "source_order": 11,
+          "issued_at": 1798079654.9522688,
+          "completed_at": 1798079655.039093,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "78a76acae6a7f5ff85bc760a624d417823340a6ecb4f70db1fb295e369c98634"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE CHRISTIAN BROADCASTING NETWORK INC",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "34e3c4751da13b0257b98065",
+          "source_order": 12,
+          "issued_at": 1798079655.0631306,
+          "completed_at": 1798079655.1511738,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "9f637044950915c4e42b2a62bc690227682b3d0f11e4d3fd70132b54644b55b3"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Broadcasting",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "80f73c54a57a971e19bcd052",
+          "source_order": 13,
+          "issued_at": 1798079655.1818047,
+          "completed_at": 1798079655.2959154,
+          "outcome": "Completed source response",
+          "returned_rows": 13,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "34232"
+                ],
+                [
+                  "Name",
+                  "Bible Broadcasting Network, Incorporated"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "45143"
+                ],
+                [
+                  "Name",
+                  "Calvary Broadcasting, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "202"
+                ],
+                [
+                  "Name",
+                  "Dove Broadcasting"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "202"
+                ],
+                [
+                  "Name",
+                  "Dove Broadcasting Corporation"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "30059"
+                ],
+                [
+                  "Name",
+                  "Far East Broadcasting Company, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "7278"
+                ],
+                [
+                  "Name",
+                  "Foundation for Public Broadcasting in Georgia, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "76429"
+                ],
+                [
+                  "Name",
+                  "Friends of South Dakota Public Broadcasting"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "7278"
+                ],
+                [
+                  "Name",
+                  "Georgia Public Broadcasting"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "42591"
+                ],
+                [
+                  "Name",
+                  "JBS Jewish Broadcasting Service"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "102812"
+                ],
+                [
+                  "Name",
+                  "Oregon Public Broadcasting"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "30694"
+                ],
+                [
+                  "Name",
+                  "The Good News Broadcasting Association, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "0c3d8abae403430aa71a35c59cd289fe0a913b59164c1593195662fa81260046"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "5c34d7be6e7cbbe535ee4d51",
+          "source_order": 14,
+          "issued_at": 1798079655.330802,
+          "completed_at": 1798079655.4683022,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "94178"
+                ],
+                [
+                  "Name",
+                  "95 Network NFP"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "62372"
+                ],
+                [
+                  "Name",
+                  "A Second Chance Resource Center Network United, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "15764"
+                ],
+                [
+                  "Name",
+                  "Abortion Care Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "42362"
+                ],
+                [
+                  "Name",
+                  "Acacia Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "28957"
+                ],
+                [
+                  "Name",
+                  "Accion, The U.S. Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "95237"
+                ],
+                [
+                  "Name",
+                  "Advancing Sight Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "59135"
+                ],
+                [
+                  "Name",
+                  "African American Prosperity Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "83302"
+                ],
+                [
+                  "Name",
+                  "AgriSafe Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "79789"
+                ],
+                [
+                  "Name",
+                  "Aiken TNR Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "75463"
+                ],
+                [
+                  "Name",
+                  "Al-Shabaka: The Palestinian Policy Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "15673"
+                ],
+                [
+                  "Name",
+                  "Albert Einstein Healthcare Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "37776"
+                ],
+                [
+                  "Name",
+                  "Alcohol & Drug Abuse Self-Help Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "30631"
+                ],
+                [
+                  "Name",
+                  "Alexander Youth Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "3180"
+                ],
+                [
+                  "Name",
+                  "America's Second Harvest, The Nation's Food Bank Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "9637"
+                ],
+                [
+                  "Name",
+                  "American Cancer Society Cancer Action Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "34503c900cbb4691ae1363b4",
+          "source_order": 15,
+          "issued_at": 1798079655.4910178,
+          "completed_at": 1798079655.6252434,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "American Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "93575"
+                ],
+                [
+                  "Name",
+                  "Angel Mom Entrepreneurs Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "Arkansas Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "63407"
+                ],
+                [
+                  "Name",
+                  "Asset Funders Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "23706"
+                ],
+                [
+                  "Name",
+                  "Autistic Self-Advocacy Network Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "23706"
+                ],
+                [
+                  "Name",
+                  "Autistic Self-Advocacy Network Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "70632"
+                ],
+                [
+                  "Name",
+                  "Autistic Women & Nonbinary Network Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "72570"
+                ],
+                [
+                  "Name",
+                  "Backman Community Development Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "73702"
+                ],
+                [
+                  "Name",
+                  "Barnabas Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "34232"
+                ],
+                [
+                  "Name",
+                  "Bible Broadcasting Network, Incorporated"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "63926"
+                ],
+                [
+                  "Name",
+                  "Black Lives Matter Global Network Foundation Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "19353"
+                ],
+                [
+                  "Name",
+                  "Bladder Cancer Advocacy Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "73257"
+                ],
+                [
+                  "Name",
+                  "BOLD Leadership Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "74442"
+                ],
+                [
+                  "Name",
+                  "Breast Cancer African American, Sisters Network Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "14447"
+                ],
+                [
+                  "Name",
+                  "Breast Cancer Relief Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "6cea12501fd2b44ba7f13156",
+          "source_order": 16,
+          "issued_at": 1798079655.635247,
+          "completed_at": 1798079655.774438,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "87401"
+                ],
+                [
+                  "Name",
+                  "Builders Network Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "77915"
+                ],
+                [
+                  "Name",
+                  "Business Leaders Network Collective"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "77422"
+                ],
+                [
+                  "Name",
+                  "Cancer Hope Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "64610"
+                ],
+                [
+                  "Name",
+                  "Care4U Network Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "64610"
+                ],
+                [
+                  "Name",
+                  "Care4U Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "92042"
+                ],
+                [
+                  "Name",
+                  "Caring Network of Illinois"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "92042"
+                ],
+                [
+                  "Name",
+                  "Caring Network of Illinois, NFP"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "92042"
+                ],
+                [
+                  "Name",
+                  "Caring Network, NFP"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "46299"
+                ],
+                [
+                  "Name",
+                  "Carolina Pro-Life Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "87108"
+                ],
+                [
+                  "Name",
+                  "Carolinas Academic Leadership Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "28923"
+                ],
+                [
+                  "Name",
+                  "Catholic Legal Immigration Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "88791"
+                ],
+                [
+                  "Name",
+                  "CCCD Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "38213"
+                ],
+                [
+                  "Name",
+                  "CCHS NETWORK, INC"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "32132"
+                ],
+                [
+                  "Name",
+                  "Cerebral Palsy Research Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "34607"
+                ],
+                [
+                  "Name",
+                  "Champion Autism Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "d56f2769b78ceb039bfd6603",
+          "source_order": 17,
+          "issued_at": 1798079655.7887068,
+          "completed_at": 1798079655.9106061,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "84981"
+                ],
+                [
+                  "Name",
+                  "Charlotte Mason Parents Educational Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "54367"
+                ],
+                [
+                  "Name",
+                  "Chesapeake Climate Action Network Action Fund, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "50660"
+                ],
+                [
+                  "Name",
+                  "Chesapeake Climate Action Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "81224"
+                ],
+                [
+                  "Name",
+                  "Child Safety and Protection Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "12156"
+                ],
+                [
+                  "Name",
+                  "Childhood Anxiety Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "12156"
+                ],
+                [
+                  "Name",
+                  "Childhood Anxiety Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "17078"
+                ],
+                [
+                  "Name",
+                  "Children's Cancer Dream Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "11693"
+                ],
+                [
+                  "Name",
+                  "Children's Miracle Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "11693"
+                ],
+                [
+                  "Name",
+                  "Childrens Miracle Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "78721"
+                ],
+                [
+                  "Name",
+                  "CHOOCHOO PET PARTNERS NETWORK"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "78721"
+                ],
+                [
+                  "Name",
+                  "CHOOCHOOS SPECIAL PEOPLE NETWORK"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "9690"
+                ],
+                [
+                  "Name",
+                  "Christian Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "9690"
+                ],
+                [
+                  "Name",
+                  "Christian Action Network Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "31f9dfbd2148891d6d3c4e97",
+          "source_order": 18,
+          "issued_at": 1798079655.9106061,
+          "completed_at": 1798079656.0448868,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "77720"
+                ],
+                [
+                  "Name",
+                  "Christian ERG Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "81801"
+                ],
+                [
+                  "Name",
+                  "CHRISTIAN GRANDPARENTING NETWORK"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "99308"
+                ],
+                [
+                  "Name",
+                  "Church of God Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "22718"
+                ],
+                [
+                  "Name",
+                  "Coastal Network Cooperative"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "13945"
+                ],
+                [
+                  "Name",
+                  "Coastal Plain Rural Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "49727"
+                ],
+                [
+                  "Name",
+                  "Cohen Veterans Network Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "49727"
+                ],
+                [
+                  "Name",
+                  "Cohen Veterans Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "50402"
+                ],
+                [
+                  "Name",
+                  "Coming Home Network International"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "88791"
+                ],
+                [
+                  "Name",
+                  "COMMONCENTS COMMUNITY DEVELOPMENT NETWORK, INC"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "54488"
+                ],
+                [
+                  "Name",
+                  "Community Healing Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "37790"
+                ],
+                [
+                  "Name",
+                  "Community Support Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "17863"
+                ],
+                [
+                  "Name",
+                  "Compassion & Choices Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "17864"
+                ],
+                [
+                  "Name",
+                  "Compassion & Choices Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "54988"
+                ],
+                [
+                  "Name",
+                  "Compassion Advocacy Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "98379"
+                ],
+                [
+                  "Name",
+                  "Conservative Energy Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "07acfab3aedbcd9972ef97d6",
+          "source_order": 19,
+          "issued_at": 1798079656.0610309,
+          "completed_at": 1798079656.205973,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "57321"
+                ],
+                [
+                  "Name",
+                  "Consumer Action Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "89494"
+                ],
+                [
+                  "Name",
+                  "Crime Advocacy Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "14447"
+                ],
+                [
+                  "Name",
+                  "Crisis Relief Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "14447"
+                ],
+                [
+                  "Name",
+                  "Crisis Relief Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "29439"
+                ],
+                [
+                  "Name",
+                  "Cross Connecting Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "91531"
+                ],
+                [
+                  "Name",
+                  "DAFpay Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "73231"
+                ],
+                [
+                  "Name",
+                  "Dasvandh Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "58528"
+                ],
+                [
+                  "Name",
+                  "Demos: A Network for Ideas & Action, LTD"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "40746"
+                ],
+                [
+                  "Name",
+                  "Dental Lifeline Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "40746"
+                ],
+                [
+                  "Name",
+                  "Dental Lifeline Network-SC"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "73831"
+                ],
+                [
+                  "Name",
+                  "Detention Watch Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "66817"
+                ],
+                [
+                  "Name",
+                  "Discipleship Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "3892"
+                ],
+                [
+                  "Name",
+                  "Divers Alert Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "3892"
+                ],
+                [
+                  "Name",
+                  "Divers Alert Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "49690"
+                ],
+                [
+                  "Name",
+                  "Down Syndrome Diagnosis Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "33b0f3db0a31bca43ab8dc13",
+          "source_order": 20,
+          "issued_at": 1798079656.3038664,
+          "completed_at": 1798079656.4295661,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "3178"
+                ],
+                [
+                  "Name",
+                  "Earth Day Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "25122"
+                ],
+                [
+                  "Name",
+                  "East Cooper Ecumenical Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "25122"
+                ],
+                [
+                  "Name",
+                  "East Cooper Faith Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "80181"
+                ],
+                [
+                  "Name",
+                  "ecan.orgEsophageal Cancer Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "26555"
+                ],
+                [
+                  "Name",
+                  "Egypt Cancer Network, 57357 and AFNCI a NJ Nonprofit Corporation"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "73350"
+                ],
+                [
+                  "Name",
+                  "Elders Action Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "94961"
+                ],
+                [
+                  "Name",
+                  "Election Integrity Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "61488"
+                ],
+                [
+                  "Name",
+                  "Employers Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "88195"
+                ],
+                [
+                  "Name",
+                  "Environmental Justice Indigenous Peoples Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "80181"
+                ],
+                [
+                  "Name",
+                  "Esophageal Cancer Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "70764"
+                ],
+                [
+                  "Name",
+                  "Face to Face Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "22246"
+                ],
+                [
+                  "Name",
+                  "Faith in Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "4192"
+                ],
+                [
+                  "Name",
+                  "Fetter Health Care Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "35105"
+                ],
+                [
+                  "Name",
+                  "FIRST SHORE TOURISM AND EDUCATIONAL NETWORK INC"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "67015"
+                ],
+                [
+                  "Name",
+                  "First Steps Directors Network - SC"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "06ca19f5b32c161278ae37b8",
+          "source_order": 21,
+          "issued_at": 1798079656.4492812,
+          "completed_at": 1798079656.577531,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "82630"
+                ],
+                [
+                  "Name",
+                  "Food Recovery Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "83787"
+                ],
+                [
+                  "Name",
+                  "Found House-Interfaith Housing Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "97916"
+                ],
+                [
+                  "Name",
+                  "Franciscan Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "37919"
+                ],
+                [
+                  "Name",
+                  "Freedom Action Network of South Carolina"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "97891"
+                ],
+                [
+                  "Name",
+                  "Freethinkers Radio Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "36420"
+                ],
+                [
+                  "Name",
+                  "Full Strength Network_Full Strength Ministries"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "7348"
+                ],
+                [
+                  "Name",
+                  "Gay, Lesbian and Straight Education Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "69942"
+                ],
+                [
+                  "Name",
+                  "Generation to Generation Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "Georgia Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "102013"
+                ],
+                [
+                  "Name",
+                  "Global Advocacy and Leadership Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "38484"
+                ],
+                [
+                  "Name",
+                  "Global Developers Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "83426"
+                ],
+                [
+                  "Name",
+                  "Global Emancipation Network Ltd"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "16366"
+                ],
+                [
+                  "Name",
+                  "Global Foodbanking Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "90568"
+                ],
+                [
+                  "Name",
+                  "Global Impact Investing Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "17107"
+                ],
+                [
+                  "Name",
+                  "Global Service Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "e06bf2658e42777ce12d732a",
+          "source_order": 22,
+          "issued_at": 1798079656.5921907,
+          "completed_at": 1798079656.7240202,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "53844"
+                ],
+                [
+                  "Name",
+                  "Good News | Renew Network | Transforming Congregations"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "51994"
+                ],
+                [
+                  "Name",
+                  "Good Shepherd Rehabilitation Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "68737"
+                ],
+                [
+                  "Name",
+                  "Gospel Reformation Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "49200"
+                ],
+                [
+                  "Name",
+                  "Grace Fellowship International Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "97276"
+                ],
+                [
+                  "Name",
+                  "Greenhouse Gas Experts Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "85999"
+                ],
+                [
+                  "Name",
+                  "Guardian Research Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "16516"
+                ],
+                [
+                  "Name",
+                  "Gulf Restoration Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "12010"
+                ],
+                [
+                  "Name",
+                  "Gullah Geechee Angel Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "12010"
+                ],
+                [
+                  "Name",
+                  "Gullah Geecheeangelnetwork"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "12010"
+                ],
+                [
+                  "Name",
+                  "gullahgeecheeangelnetwork"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "65537"
+                ],
+                [
+                  "Name",
+                  "GURLS EMPOWERMENT NETWORK"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "14337"
+                ],
+                [
+                  "Name",
+                  "Hadiya Development & Rehab Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "14337"
+                ],
+                [
+                  "Name",
+                  "Hadiyah Development & Rehab Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "14337"
+                ],
+                [
+                  "Name",
+                  "Hadiyah Development & Rehabilitation Network (HDRN)"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "57650"
+                ],
+                [
+                  "Name",
+                  "Harvesters - The Community Food Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "225aa70665befc6ba5221e1d",
+          "source_order": 23,
+          "issued_at": 1798079656.7329843,
+          "completed_at": 1798079656.8730202,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "70639"
+                ],
+                [
+                  "Name",
+                  "HCU Network America"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "86157"
+                ],
+                [
+                  "Name",
+                  "Healing Horizons Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "68612"
+                ],
+                [
+                  "Name",
+                  "Health Network Laboratories, LLC"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "68612"
+                ],
+                [
+                  "Name",
+                  "Health Network Laboratories, LP"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "77986"
+                ],
+                [
+                  "Name",
+                  "Healthcare Anchor Network Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "77986"
+                ],
+                [
+                  "Name",
+                  "Healthcare Anchor Network Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "25675"
+                ],
+                [
+                  "Name",
+                  "Healthly Lifestyle Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "16516"
+                ],
+                [
+                  "Name",
+                  "Healthy Gulf dba Gulf Restoration Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "25675"
+                ],
+                [
+                  "Name",
+                  "Healthy Lifestyle Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "25675"
+                ],
+                [
+                  "Name",
+                  "Healthy Lifestyle Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "100920"
+                ],
+                [
+                  "Name",
+                  "Hope Abounds Cancer Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "69569"
+                ],
+                [
+                  "Name",
+                  "Informed Consent Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "101628"
+                ],
+                [
+                  "Name",
+                  "Inner-City Muslim Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "14231"
+                ],
+                [
+                  "Name",
+                  "Interfaith Hospitality Network of York County"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "33029"
+                ],
+                [
+                  "Name",
+                  "International Cesarean Awareness Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "0fc39b89c219586f1146f11a",
+          "source_order": 24,
+          "issued_at": 1798079656.8816752,
+          "completed_at": 1798079657.0143836,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "75154"
+                ],
+                [
+                  "Name",
+                  "International Conservation Caucus Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "25181"
+                ],
+                [
+                  "Name",
+                  "International Rivers Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "12956"
+                ],
+                [
+                  "Name",
+                  "Internews Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "27729"
+                ],
+                [
+                  "Name",
+                  "Investigative News Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "98055"
+                ],
+                [
+                  "Name",
+                  "Iowa Donor Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "48270"
+                ],
+                [
+                  "Name",
+                  "ISSA Hygieia Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "11113"
+                ],
+                [
+                  "Name",
+                  "JDW Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "26135"
+                ],
+                [
+                  "Name",
+                  "Job Creaters Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "26135"
+                ],
+                [
+                  "Name",
+                  "Job Creators Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "21222"
+                ],
+                [
+                  "Name",
+                  "Job Creators Network Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "80886"
+                ],
+                [
+                  "Name",
+                  "Journalism Development Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "99249"
+                ],
+                [
+                  "Name",
+                  "JOYFUL JOURNEY HOPE NETWORK"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "84193"
+                ],
+                [
+                  "Name",
+                  "Judicial Crisis Network Fund"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "30537"
+                ],
+                [
+                  "Name",
+                  "Jus Us Girlz Empowerment Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "Kentucky Pastors Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "774716ea50911d95b8e32df8",
+          "source_order": 25,
+          "issued_at": 1798079657.0358603,
+          "completed_at": 1798079657.166683,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "94269"
+                ],
+                [
+                  "Name",
+                  "KHCB NETWORK"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "7468"
+                ],
+                [
+                  "Name",
+                  "Kids Wish Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "68612"
+                ],
+                [
+                  "Name",
+                  "Lehigh Valley Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "68612"
+                ],
+                [
+                  "Name",
+                  "Lehigh Valley Health Network Realty Holding Co."
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "79675"
+                ],
+                [
+                  "Name",
+                  "Lexington Network of Female Executives"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "86793"
+                ],
+                [
+                  "Name",
+                  "Libertas Network, FKA Libertas Institute"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "38785"
+                ],
+                [
+                  "Name",
+                  "Lighthouse Immigration Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "38785"
+                ],
+                [
+                  "Name",
+                  "Lighthouse Immigration Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "42784"
+                ],
+                [
+                  "Name",
+                  "Lincoln Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "19118"
+                ],
+                [
+                  "Name",
+                  "Livestock and Equine Awareness and Rescue Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "58416"
+                ],
+                [
+                  "Name",
+                  "Lowcountry Marine Mammal Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "8409"
+                ],
+                [
+                  "Name",
+                  "Lyme Disease Network of South Carolina"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "7270"
+                ],
+                [
+                  "Name",
+                  "Lymphatic Education & Research Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "Michigan Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "75463"
+                ],
+                [
+                  "Name",
+                  "Middle East Policy Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "86c6d40042edc3dd950ea0cf",
+          "source_order": 26,
+          "issued_at": 1798079657.1875966,
+          "completed_at": 1798079657.3148296,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "98763"
+                ],
+                [
+                  "Name",
+                  "Migrant Clinicians Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "50495"
+                ],
+                [
+                  "Name",
+                  "MILITARY FAMILY ADVISORY NETWORK, INC."
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "38484"
+                ],
+                [
+                  "Name",
+                  "Ministry Developers Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "77915"
+                ],
+                [
+                  "Name",
+                  "Minority Business Leaders Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "81308"
+                ],
+                [
+                  "Name",
+                  "Missio Christi Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "81308"
+                ],
+                [
+                  "Name",
+                  "Mission of Christ Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "24064"
+                ],
+                [
+                  "Name",
+                  "Missionary Supply Network Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "Missouri Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "82516"
+                ],
+                [
+                  "Name",
+                  "MODERATION MANAGEMENT NETWORK, INC."
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "40536"
+                ],
+                [
+                  "Name",
+                  "Mustard Seed Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "9461"
+                ],
+                [
+                  "Name",
+                  "Narcolepsy Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "38798"
+                ],
+                [
+                  "Name",
+                  "National Action Network Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "38798"
+                ],
+                [
+                  "Name",
+                  "National Action Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "94330"
+                ],
+                [
+                  "Name",
+                  "National Brittany Rescue and Adoption Network Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "19311"
+                ],
+                [
+                  "Name",
+                  "National Comprehensive Cancer Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "97d0183041abc5b92a3a31cb",
+          "source_order": 27,
+          "issued_at": 1798079657.3283727,
+          "completed_at": 1798079657.4673386,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "20862"
+                ],
+                [
+                  "Name",
+                  "National Comprehensive Cancer Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "20862"
+                ],
+                [
+                  "Name",
+                  "National Comprehensive Cancer Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "19311"
+                ],
+                [
+                  "Name",
+                  "National Comprehensive Cancer Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "29624"
+                ],
+                [
+                  "Name",
+                  "National Diaper Bank Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "29624"
+                ],
+                [
+                  "Name",
+                  "National Diaper Bank Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "98679"
+                ],
+                [
+                  "Name",
+                  "National Instrumentalist Mentoring and Advancement Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "69919"
+                ],
+                [
+                  "Name",
+                  "National Network of Abortion Funds"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "74022"
+                ],
+                [
+                  "Name",
+                  "National Network of State Teachers of the Year, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "102298"
+                ],
+                [
+                  "Name",
+                  "National Network of Youth Ministries"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "15996"
+                ],
+                [
+                  "Name",
+                  "National Network to End Domestic Violence Fund"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "15996"
+                ],
+                [
+                  "Name",
+                  "National Network to End Domestic Violence, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "44604"
+                ],
+                [
+                  "Name",
+                  "National Student Legal Defense Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "44604"
+                ],
+                [
+                  "Name",
+                  "National Student Legla Defense Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "5675"
+                ],
+                [
+                  "Name",
+                  "National Women's Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "5675"
+                ],
+                [
+                  "Name",
+                  "National Women's Health Network, Inc"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "a7edf539f376fcc6672e7ec9",
+          "source_order": 28,
+          "issued_at": 1798079657.4880645,
+          "completed_at": 1798079657.6162422,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "85595"
+                ],
+                [
+                  "Name",
+                  "National Women's Shelter Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "44395"
+                ],
+                [
+                  "Name",
+                  "NETWORK Advocates for Catholic Social Justice"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "44395"
+                ],
+                [
+                  "Name",
+                  "NETWORK Education Program"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "93608"
+                ],
+                [
+                  "Name",
+                  "Network for Animals USA, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "12204"
+                ],
+                [
+                  "Name",
+                  "Network for Good, DAF"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "12204"
+                ],
+                [
+                  "Name",
+                  "Network for Good, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "13278"
+                ],
+                [
+                  "Name",
+                  "Network For Teaching Entrepreneurship"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "7960"
+                ],
+                [
+                  "Name",
+                  "NETWORK Lobby for Catholic Social Justice"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "12984"
+                ],
+                [
+                  "Name",
+                  "Network of International Christian Schools"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "12984"
+                ],
+                [
+                  "Name",
+                  "Network of International Christian Schools/Oasis International Schools, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "53596"
+                ],
+                [
+                  "Name",
+                  "Network of Open Instrument Studios - NOIS"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "7960"
+                ],
+                [
+                  "Name",
+                  "NETWORK, A National Catholic Social Justice Lobby"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "64528"
+                ],
+                [
+                  "Name",
+                  "NEUROENDOCRINE CANCER AWARENESS NETWORK INC"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "37807"
+                ],
+                [
+                  "Name",
+                  "newSouth Carolina Environmental Justice Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "27746"
+                ],
+                [
+                  "Name",
+                  "Non-Profit Technology Enterprise Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "cc4f2907f91735ab6d32c59b",
+          "source_order": 29,
+          "issued_at": 1798079657.6243072,
+          "completed_at": 1798079657.7560086,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "46036"
+                ],
+                [
+                  "Name",
+                  "Nonprofit Information Networking Association"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "91000"
+                ],
+                [
+                  "Name",
+                  "North Carolina AIDS Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "North Carolina Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "16311"
+                ],
+                [
+                  "Name",
+                  "Northeastern Rural Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "37527"
+                ],
+                [
+                  "Name",
+                  "NRB Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "63901"
+                ],
+                [
+                  "Name",
+                  "On Purpose Education Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "93025"
+                ],
+                [
+                  "Name",
+                  "OnPoint EMS Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "21204"
+                ],
+                [
+                  "Name",
+                  "Opportunity Finance Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "30347"
+                ],
+                [
+                  "Name",
+                  "P.A.N.D.A.S Network.org"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "44777"
+                ],
+                [
+                  "Name",
+                  "Palmetto Amateur Linking System Network Association"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "80570"
+                ],
+                [
+                  "Name",
+                  "Palmetto Hope Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "28777"
+                ],
+                [
+                  "Name",
+                  "Pan-African Family Empowerment & Land Preservation Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "11691"
+                ],
+                [
+                  "Name",
+                  "PANCREATIC CANCER ACTION NETWORK"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "11691"
+                ],
+                [
+                  "Name",
+                  "Pancreatic Cancer Action Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "30347"
+                ],
+                [
+                  "Name",
+                  "Pandas Network.org"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "a63fe94cedcc4367f1719680",
+          "source_order": 30,
+          "issued_at": 1798079657.7703452,
+          "completed_at": 1798079657.899072,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "30347"
+                ],
+                [
+                  "Name",
+                  "PANDASnetwork.org"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "12621"
+                ],
+                [
+                  "Name",
+                  "Patient Access Network Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "55115"
+                ],
+                [
+                  "Name",
+                  "Patient Empowerment Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "Pennsylvania Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "13874"
+                ],
+                [
+                  "Name",
+                  "Pesticide Action Network North America Regional Center"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "13874"
+                ],
+                [
+                  "Name",
+                  "Pesticide Action Network North America, Pesticide Action & Agroecology Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "22246"
+                ],
+                [
+                  "Name",
+                  "PICO National Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "46696"
+                ],
+                [
+                  "Name",
+                  "Pine Hill Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "50053"
+                ],
+                [
+                  "Name",
+                  "Pine Hill Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "75950"
+                ],
+                [
+                  "Name",
+                  "Playful Learning Landscapes Action Network, Playful Learning Landscapes"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "63475"
+                ],
+                [
+                  "Name",
+                  "Positive Futures Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "95237"
+                ],
+                [
+                  "Name",
+                  "Precision Ocular Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "55133"
+                ],
+                [
+                  "Name",
+                  "Progressive Familial Intrahepatic Cholestasis Advocacy and Resource Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "75750"
+                ],
+                [
+                  "Name",
+                  "Quad Investors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "61833"
+                ],
+                [
+                  "Name",
+                  "Racial Justice Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "b44a082a96dbb31ccf091db1",
+          "source_order": 31,
+          "issued_at": 1798079657.9091964,
+          "completed_at": 1798079658.0335426,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "14146"
+                ],
+                [
+                  "Name",
+                  "Radio Training Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "4510"
+                ],
+                [
+                  "Name",
+                  "Rainforest Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "2369"
+                ],
+                [
+                  "Name",
+                  "Rape Crisis Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "15480"
+                ],
+                [
+                  "Name",
+                  "Rape, Abuse & Incest National Network (RAINN)"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "15480"
+                ],
+                [
+                  "Name",
+                  "Rape, Abuse and Incest National Network (RAINN)"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "21474"
+                ],
+                [
+                  "Name",
+                  "Reconciling Ministries Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "81357"
+                ],
+                [
+                  "Name",
+                  "Red's House Rescue Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "92486"
+                ],
+                [
+                  "Name",
+                  "Resound Future Bilingual Educators Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "86520"
+                ],
+                [
+                  "Name",
+                  "Rio Chiquito Mission Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "16197"
+                ],
+                [
+                  "Name",
+                  "River Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "1031"
+                ],
+                [
+                  "Name",
+                  "S C Victim Assistance Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "97630"
+                ],
+                [
+                  "Name",
+                  "Salvation Poem Project, Prayz Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "34771"
+                ],
+                [
+                  "Name",
+                  "Save the Children Action Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "8472"
+                ],
+                [
+                  "Name",
+                  "Save the Family Inc Neighborhood Comsortium Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "8472"
+                ],
+                [
+                  "Name",
+                  "Save the Family Inc Neighborhood Consortium Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "3182cbc6e290c32815d7b551",
+          "source_order": 32,
+          "issued_at": 1798079658.0416284,
+          "completed_at": 1798079658.1736524,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "13125"
+                ],
+                [
+                  "Name",
+                  "SC Network of Children's Advocacy Centers"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "5737"
+                ],
+                [
+                  "Name",
+                  "SC Nonprofit Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "27460"
+                ],
+                [
+                  "Name",
+                  "SC Progressive Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "6453"
+                ],
+                [
+                  "Name",
+                  "SC Progressive Network Education Fund"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "30386"
+                ],
+                [
+                  "Name",
+                  "SC Women's Leadership Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "30386"
+                ],
+                [
+                  "Name",
+                  "SC Womens Leadership Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "98762"
+                ],
+                [
+                  "Name",
+                  "Schizophrenia Policy Action Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "15594"
+                ],
+                [
+                  "Name",
+                  "SCXA Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "79035"
+                ],
+                [
+                  "Name",
+                  "Secure Community Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "75110"
+                ],
+                [
+                  "Name",
+                  "SENTINEL BROADCAST NETWORK, INC."
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "10889"
+                ],
+                [
+                  "Name",
+                  "SERIOUSFUN CHILDREN'S NETWORK"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "10889"
+                ],
+                [
+                  "Name",
+                  "SeriousFun Children's Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "83963"
+                ],
+                [
+                  "Name",
+                  "Servants Heart Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "58059"
+                ],
+                [
+                  "Name",
+                  "Service Women's Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "6367"
+                ],
+                [
+                  "Name",
+                  "Servicemembers Legal Defense Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "4fbe6676511d3f1e3f14682d",
+          "source_order": 33,
+          "issued_at": 1798079658.187594,
+          "completed_at": 1798079658.3145287,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "6367"
+                ],
+                [
+                  "Name",
+                  "Servicemembers Legal Defense Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "77774"
+                ],
+                [
+                  "Name",
+                  "Shelter Volunteer Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "74442"
+                ],
+                [
+                  "Name",
+                  "Sister's Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "90843"
+                ],
+                [
+                  "Name",
+                  "Sisters Network Greenville SC"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "90843"
+                ],
+                [
+                  "Name",
+                  "Sisters Network Inc. Greenville, SC"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "64173"
+                ],
+                [
+                  "Name",
+                  "Solidaire Network Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "66237"
+                ],
+                [
+                  "Name",
+                  "South Carolina Communities Action Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "22989"
+                ],
+                [
+                  "Name",
+                  "South Carolina EMS Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "37807"
+                ],
+                [
+                  "Name",
+                  "South Carolina Environmental Justice Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "93119"
+                ],
+                [
+                  "Name",
+                  "South Carolina Food Systems Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "7850"
+                ],
+                [
+                  "Name",
+                  "South Carolina History Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "91090"
+                ],
+                [
+                  "Name",
+                  "South Carolina Land Trust Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "89600"
+                ],
+                [
+                  "Name",
+                  "South Carolina Multilingual Learner Educator Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "13125"
+                ],
+                [
+                  "Name",
+                  "South Carolina Network Of Children's Advocacy Centers"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "13125"
+                ],
+                [
+                  "Name",
+                  "South Carolina Network Of Childrens Advocacy Centers"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "1e02d9d42c98444e8b1ef5c7",
+          "source_order": 34,
+          "issued_at": 1798079658.3243382,
+          "completed_at": 1798079658.4534535,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "6453"
+                ],
+                [
+                  "Name",
+                  "South Carolina Progressive Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "27460"
+                ],
+                [
+                  "Name",
+                  "South Carolina Progressive Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "27460"
+                ],
+                [
+                  "Name",
+                  "South Carolina Progressive Network Action Faction"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "6453"
+                ],
+                [
+                  "Name",
+                  "South Carolina Progressive Network Education Fund"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "82147"
+                ],
+                [
+                  "Name",
+                  "South Carolina Reconciling Ministries Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "10657"
+                ],
+                [
+                  "Name",
+                  "South Carolina Storytelling Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "1031"
+                ],
+                [
+                  "Name",
+                  "South Carolina Victim Assistance Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "85240"
+                ],
+                [
+                  "Name",
+                  "South Carolinas Rural Innovation Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "101631"
+                ],
+                [
+                  "Name",
+                  "Southeast Sustainability Directors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "34981"
+                ],
+                [
+                  "Name",
+                  "Southern BBQ Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "5633"
+                ],
+                [
+                  "Name",
+                  "Spartanburg County SAFE Homes Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "12109"
+                ],
+                [
+                  "Name",
+                  "Spartanburg Interfaith Hospitality Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "76635"
+                ],
+                [
+                  "Name",
+                  "SPIRAL GIVING NETWORK, INC"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "44398"
+                ],
+                [
+                  "Name",
+                  "State Child Care Administrators Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "86380"
+                ],
+                [
+                  "Name",
+                  "State Freedom Caucus Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "3e951f092cee319286b0db4f",
+          "source_order": 35,
+          "issued_at": 1798079658.4679193,
+          "completed_at": 1798079658.5961723,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "13919"
+                ],
+                [
+                  "Name",
+                  "State Policy Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "28759"
+                ],
+                [
+                  "Name",
+                  "Step Up Women's Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "48423"
+                ],
+                [
+                  "Name",
+                  "Successful Practices Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "21122"
+                ],
+                [
+                  "Name",
+                  "Survivors Network of Those Abused by Priests"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "75125"
+                ],
+                [
+                  "Name",
+                  "Tee Professional Connections Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "Tennessee Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "75824"
+                ],
+                [
+                  "Name",
+                  "The Abortion Survivors Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "89890"
+                ],
+                [
+                  "Name",
+                  "The Avalon Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "44168"
+                ],
+                [
+                  "Name",
+                  "The Brain Tumor Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "29439"
+                ],
+                [
+                  "Name",
+                  "The Cross Connecting Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "29439"
+                ],
+                [
+                  "Name",
+                  "The Cross Connecting Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "92784"
+                ],
+                [
+                  "Name",
+                  "The David Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "103631"
+                ],
+                [
+                  "Name",
+                  "The Foodbank Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "16366"
+                ],
+                [
+                  "Name",
+                  "The Global FoodBanking Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "66554"
+                ],
+                [
+                  "Name",
+                  "The Honor Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "4eb2f70a5e457bfb97121aaf",
+          "source_order": 36,
+          "issued_at": 1798079658.6056862,
+          "completed_at": 1798079658.815434,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "33041"
+                ],
+                [
+                  "Name",
+                  "The Inspirational Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "81093"
+                ],
+                [
+                  "Name",
+                  "The International Policy Network US, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "80127"
+                ],
+                [
+                  "Name",
+                  "The LIFE Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "62208"
+                ],
+                [
+                  "Name",
+                  "The Men's Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "57704"
+                ],
+                [
+                  "Name",
+                  "The Myalgic Encephalomyelitis Action Network a NJ Corporation"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "74022"
+                ],
+                [
+                  "Name",
+                  "The National Network of State Teachers of the Year"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "42734"
+                ],
+                [
+                  "Name",
+                  "THE NETWORK FOR STRATEGIC MISSIONS"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "9188"
+                ],
+                [
+                  "Name",
+                  "The Network Members Only"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "61717"
+                ],
+                [
+                  "Name",
+                  "The NOLA Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "48166"
+                ],
+                [
+                  "Name",
+                  "The ORPHANetwork"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "28777"
+                ],
+                [
+                  "Name",
+                  "The Pan-African Family Empowerment & Land Preservation Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "89110"
+                ],
+                [
+                  "Name",
+                  "The PeaceWorks Network Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "97630"
+                ],
+                [
+                  "Name",
+                  "The Prayz Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "69120"
+                ],
+                [
+                  "Name",
+                  "The Seminar Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "72663"
+                ],
+                [
+                  "Name",
+                  "The Tavern Network Inc"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "f85d5c94774b919291cc110f",
+          "source_order": 37,
+          "issued_at": 1798079658.8297477,
+          "completed_at": 1798079658.9656363,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "37976"
+                ],
+                [
+                  "Name",
+                  "The XLH Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "83503"
+                ],
+                [
+                  "Name",
+                  "Therapist Resource Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "83107"
+                ],
+                [
+                  "Name",
+                  "Tides Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "83980"
+                ],
+                [
+                  "Name",
+                  "Transformative Liberation Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "63371"
+                ],
+                [
+                  "Name",
+                  "Tri-County Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "24808"
+                ],
+                [
+                  "Name",
+                  "Tri-County Veterans Support Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "44904"
+                ],
+                [
+                  "Name",
+                  "Tribe of Judah Kingdom Builders Ministry Networking"
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "92660"
+                ],
+                [
+                  "Name",
+                  "UndocuBlack Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "31921"
+                ],
+                [
+                  "Name",
+                  "United Network for Organ Sharing"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "44666"
+                ],
+                [
+                  "Name",
+                  "UNITED WE DREAM NETWORK, INC"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "44666"
+                ],
+                [
+                  "Name",
+                  "United We Dream Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "30331"
+                ],
+                [
+                  "Name",
+                  "Upper Midlands Rural Health Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "21076"
+                ],
+                [
+                  "Name",
+                  "USAgainstAlzheimer's Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "89626"
+                ],
+                [
+                  "Name",
+                  "Veterans Interstate Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "20662"
+                ],
+                [
+                  "Name",
+                  "Veterans Relief Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "aa4a01c0e3e20de521b46dd3",
+          "source_order": 38,
+          "issued_at": 1798079658.981545,
+          "completed_at": 1798079659.1081173,
+          "outcome": "Completed source response",
+          "returned_rows": 15,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "14447"
+                ],
+                [
+                  "Name",
+                  "Veterans Trauma Support Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "Virginia Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "70984"
+                ],
+                [
+                  "Name",
+                  "Warriors Healing Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "10411"
+                ],
+                [
+                  "Name",
+                  "Wateree Pregnancy Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "16170"
+                ],
+                [
+                  "Name",
+                  "West Gate Training and Consultation Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "18387"
+                ],
+                [
+                  "Name",
+                  "West Virginia Pastors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 7,
+              "fields": [
+                [
+                  "ID",
+                  "16170"
+                ],
+                [
+                  "Name",
+                  "WestGate Training & Consultation Network Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 8,
+              "fields": [
+                [
+                  "ID",
+                  "13978"
+                ],
+                [
+                  "Name",
+                  "Wild Earth Society, Inc, dba Wildlands Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 9,
+              "fields": [
+                [
+                  "ID",
+                  "13978"
+                ],
+                [
+                  "Name",
+                  "Wildlands Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 10,
+              "fields": [
+                [
+                  "ID",
+                  "28881"
+                ],
+                [
+                  "Name",
+                  "Wildlife Conservation Network, Inc"
+                ]
+              ]
+            },
+            {
+              "row_number": 11,
+              "fields": [
+                [
+                  "ID",
+                  "74409"
+                ],
+                [
+                  "Name",
+                  "Witness 360 International Network, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 12,
+              "fields": [
+                [
+                  "ID",
+                  "88664"
+                ],
+                [
+                  "Name",
+                  "Women Donors Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 13,
+              "fields": [
+                [
+                  "ID",
+                  "64051"
+                ],
+                [
+                  "Name",
+                  "Women's Influential Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 14,
+              "fields": [
+                [
+                  "ID",
+                  "64840"
+                ],
+                [
+                  "Name",
+                  "Women's Influential Network Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 15,
+              "fields": [
+                [
+                  "ID",
+                  "15791"
+                ],
+                [
+                  "Name",
+                  "Women's Initiative Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Network",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "bec181fbef789aa74f47a906",
+          "source_order": 39,
+          "issued_at": 1798079659.1213963,
+          "completed_at": 1798079659.2484696,
+          "outcome": "Completed source response",
+          "returned_rows": 6,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "64960"
+                ],
+                [
+                  "Name",
+                  "WOMEN'S INTERNATIONAL NETWORK FOR GUATEMALAN SOLUTIONS, INC."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "35806"
+                ],
+                [
+                  "Name",
+                  "Women's Rights and Empowerment Network"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "35806"
+                ],
+                [
+                  "Name",
+                  "Women's Rights and Empowerment Network (WREN)"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "64960"
+                ],
+                [
+                  "Name",
+                  "Women\u2019s International Network for Guatemalan Solutions, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "68129"
+                ],
+                [
+                  "Name",
+                  "Wrestlers in Business Network, Foundation for Obesity Prevention"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "57630"
+                ],
+                [
+                  "Name",
+                  "Young Onset Parkinson\u2019S Network"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "dcc592411aade57bfeea85ddc939fd84b3fb9f193e7f1528ae8d320b1abcb519"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Inc. (the)",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "5cb0595a28702da24fcc7fdd",
+          "source_order": 40,
+          "issued_at": 1798079659.278444,
+          "completed_at": 1798079659.3759692,
+          "outcome": "Completed source response",
+          "returned_rows": 6,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "34836"
+                ],
+                [
+                  "Name",
+                  "ATLANTIC COUNCIL OF THE UNITED STATES, INC. (THE)"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "40228"
+                ],
+                [
+                  "Name",
+                  "CAMPAIGN LEGAL CENTER, INC. (THE)"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "3038"
+                ],
+                [
+                  "Name",
+                  "DIAN FOSSEY GORILLA FUND INTERNATIONAL, INC. (THE)"
+                ]
+              ]
+            },
+            {
+              "row_number": 4,
+              "fields": [
+                [
+                  "ID",
+                  "3311"
+                ],
+                [
+                  "Name",
+                  "LINKS FOUNDATION, INC. (THE)"
+                ]
+              ]
+            },
+            {
+              "row_number": 5,
+              "fields": [
+                [
+                  "ID",
+                  "4429"
+                ],
+                [
+                  "Name",
+                  "MARTIN LUTHER KING, JR. CENTER FOR NONVIOLENT SOCIAL CHANGE, INC. (THE)"
+                ]
+              ]
+            },
+            {
+              "row_number": 6,
+              "fields": [
+                [
+                  "ID",
+                  "3486"
+                ],
+                [
+                  "Name",
+                  "National Association For The Exchange of Industrial Resources, Inc. (The)"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "ccb877cdbb7c9e66d7c07258026e7258eebf35aa18b583e5a98f96013d090758"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Christian Broadcasting Network, Inc.",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "a4adbac2ba3ac9ddece9316a",
+          "source_order": 41,
+          "issued_at": 1798079659.4147182,
+          "completed_at": 1798079659.505961,
+          "outcome": "Completed source response",
+          "returned_rows": 1,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "12402"
+                ],
+                [
+                  "Name",
+                  "Christian Broadcasting Network, Inc."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "c28abba8ce8903193ce7772ad4325707bfdcfe3e9d92067f1869844877a972d4"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE CHRISTIAN BROADCASTING NETWORK INC.",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "43b748686b6f0eeb70f6db93",
+          "source_order": 42,
+          "issued_at": 1798079659.5298316,
+          "completed_at": 1798079659.6165607,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "96cbb1b57d0094575831005404ab6a0e799000cad87aa2a4ff22480f80d6309e"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE-CHRISTIAN BROADCASTING NETWORK, INC.",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "0f7a9227df6a0c160b16e139",
+          "source_order": 43,
+          "issued_at": 1798079659.646642,
+          "completed_at": 1798079659.7322466,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "e8caa73c649eef7d3925c88abb1b0674ff58bd8d87f2f7d275140ee1d97e4370"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Christian Broadcasting Network, Inc.",
+          "filter_label": "Organization name; search method not captured",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "2bbc7c908049f3b021244baf",
+          "source_order": 44,
+          "issued_at": 1798079663.0697403,
+          "completed_at": 1798079663.1755648,
+          "outcome": "Transport response received; source validation not recorded",
+          "returned_rows": null,
+          "observation_kind": "transport_response",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "d124a550dba1154f1e9b1c793f926307e25cdf6ec9b5ee825764b20eb17cc3b0"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Christian Broadcasting Network, Inc.",
+          "filter_label": "Organization name; search method not captured",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "0a520b3888ab6bdc74528287",
+          "source_order": 45,
+          "issued_at": 1798079663.3927436,
+          "completed_at": 1798079663.4653082,
+          "outcome": "Transport response received; source validation not recorded",
+          "returned_rows": null,
+          "observation_kind": "transport_response",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "d124a550dba1154f1e9b1c793f926307e25cdf6ec9b5ee825764b20eb17cc3b0"
+        }
+      }
+    ],
+    "search_failed_receipts": []
+  }
+}

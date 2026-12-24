@@ -1,0 +1,295 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+    'gtm.start':
+    new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-TQR7FTH');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144818325-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'UA-144818325-1');
+    </script>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>
+	SCSOS Charity Search  Search
+</title><script src="/bundles/modernizr?v=wBEWDufH_8Md-Pbioxomt90vm6tJN2Pyy9u9zHtWsPo1"></script>
+<link href="/Content/css?v=4sush3lrozrluYXViZHa2xuikgLUqVRpakj9Yd2YNfY1" rel="stylesheet"/>
+<link href="favicon.ico" rel="shortcut icon" type="image/x-icon" /></head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQR7FTH"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <form method="post" action="./charities" id="ctl01">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="fi79D0KBCz5glaZR4YVBD1Jq9wDK1PvVNfIRBfcaBarRJ0LuHW97XTBkXKzvKiS2E43UhjYzX3MHh/D4eKxkowRBlEJdIAGVMAFA+PrIKLNqGs7ABsjnPw5aBEEPluirr9Kqpp2oagv1l8DI6FMbV3br/26atrU/7dTZL0DhblR1F+dTVa34BZW0oqE9kK6TOs05amW7xdgmgNGhF0ygYnj7CR4HLhIqPRqRnq695AYOMEoKtEWmQ42VtldcfTjNmFinWCx96jAR/A+gdtHoAyG/RNupYxiudCnjQhHer7LKsyAZ5Jq00DAC+UATUSk1D5mkXn3Me18AY6ZSo8zkDyELkvctTSuoX2jJnEVv72V3lK1tmcAin1kBx44WVmdOv6hI0Pqc2hulcc8x09a5spho9Q8x4S9wkyKLy6rN6jSghJ93uYA0W3JWI2AEf+W0XP6JSc23JpmdMZL136xzfxw4njRoIPkMq1GqiN9KKV609dSgBptI/Fqdj+/XSjYz4bNk9obUHey4STdylygT08MVk3sSHPdvSTTUeHOzZBxt6YKrxgQUzTF6iLDAMjE0/KuTFp4OUJsA34zN57jfX/WDIHdkx5MQX9yxYhUat1bgEmYaAjpLMvO1bGpEEvtsOMhmxorTQG3cJHZZ2baCvl1O2L3yY4eWxNNzydWMZ/IUkyVrJWHueaZPmfLhOMEZNTzCxIHBRgfyI1Dr+RJUNjMHA4xNdvtXDxgz7vXqVE00VOiM3jmryADIm5WJ/EXpBT1H9OkYtXf9o9W/v4BZyz0HiW9H84eqD9P2/h6pJt7F4SVda9NB43/ZH2WeT/+hEpRovnKzkOojcl3KDBaO25MCG/QXalNUf0qJJwQ9hWq/u2XaUyhivOsU+6feOEfCZ/WkqfsExoJb1WStjaB75DnmtxEkk+4no8xBWoqzsZ8lFxt887Om90FRIbWViRXj+8IGddjn44B5yrBjr027JkxdM9FOj0IqWJ8oM5sITqIuuuC9bKtREkZb75JwemhK775PGroWSrsXP9mQFU+vgFTc+5E2kYlb7BVZzXZAUjMgmB6WwmmdLAaoCgSl9CPSj7vzyLrjxHDPmVVe50+Y3AuoKsGxgIk0gJVuKk5O5dypxTU5p+237OhRpeyYFBlNUGFrVrWRUwkski3OY6ZPyYC4ACNimOsT4n6T3OMOVs2aTIS3QsSy5l2zDk5qZSf0f1hVAshDBqpHaYcCqaG8dGizTG32evxxSfQPLvksfdf38H1HYq/z/yYPvQ/wVeAp2Puif0GW5fdwN47BBUCabcDu5XWD83gSPRzoGlwq+YEjIrLF7mtHRof2EzDb5gG4+v+4ulRqwQcZkZB0Izlh7Dmx/j2N1SnkE1eL/BK3iZACTQJM8aO0Rks3JI/SzMl4gZiTD0q8W2Jk5u38ZsTNS9+DWYT04DMe4bhrXcuoLDBG6nGMboNqVy+RoUhcb90uKAa/2dDjJsYnu/oTPlHxHL4mK1MbuOLlRnpPjhFwS/u0IMUEEu874eWH8dZfdR0HMq2/2tFZwTNtFGRYwjvE/e3tzcGPAA6UTtx3EyGjKKcCMzHDtofhE1p/QVS2UZIGKjrspyub32iVKHGWMzD0hOwOhXhg4PbKtSVilgVKHsCxwwLkpeP7wM8IimHi8wgf3ekXGLuqpASq6eBwpjjkfkwnm21WypDNyUs0gx2a2tHoj67Uzb+mNC2SDAxE5LRsfWtE0O0tRse7/oNJBlAHP2hggiCLTER2JNGvx+JtE98qVNpklnEuFvSCsioB87r2wxVYOrYc//eIjd8EQv85QJ2VgfsRjYgPTrCLX2bYXVM3EaSKYCuZZ/7/GedT7pNWAm0f9Ml8pg3F9DmDa29+JHoaCqmAUUKk2txwxXZmJMlFF42VZ8DF2MdB7W3KtrLiyIASYCAO+R1tB/k1yxilOqlCr0o/EkgQPusMfLqiJJHKm7srFP8S+PLFxIrrH0zxAM1XjkR/rkGw8ZqwfZSbjjCisIHLOzEdf0lriFCw7ZkyqCXZxnNg9Ak3UEMHkEC8+H1mcCoNseCjJztPGG1WlfCHWoeUtMDEw8zqM946xOkGHbLCpHFojqiRyyejG9cuXtiTxXyNgjFhUwwpP8mhcU9cFqUEAa0oI7jp8PKKuCO7Iq9/p3VOeVwrw516cCmEsMtJsQKu5rvqQx2bRHaoi93FjlBDsOL2jgs1w8RSS2ItNApK8UHuu3tkyadD4wAFWLh5iuCj8eWe4RKBSNMO3VPuRWumXQ6cDo440acZ7ODPJdCR7cJVQYFuRmPF6JEIJ5+U1zEr0UnYG1nQxot1aysnp7/k8ntPv+NyWYO95DKVfe2h75PoczbhhUrMDAQIQrv/FHGK1DF4v1I7WSr9OnbtjIBs8cSASodT6vZw+OjzUeTHc0zoV075R/3s8/q5EtmXChM5GFmn30yvpcQA4ZDWFMrqeoZE8QNMvumEr83hSWbusrmjEyIYOsiynv8G2BJDsegDA9drnL6uFavcB9pk/1AkPj45DC5XQ0KQT3Y+vUgq74zx2eTWOHSQAkWmhcP5a3mnpM10HLfWZr3QthcEsDpKZQAXN0WhNULlhRKJa5Mgs9POZ0P5oy6mtNk9/fse4v2Dj56CiEUPrxJYu1ZupHiTCGA2BscRW/PKAEqJEdKkOsYWK8TsIbuIbVil1cVcovOV6vxNRo17c8TrNg==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['ctl01'];
+if (!theForm) {
+    theForm = document.ctl01;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+
+<script src="/bundles/MsAjaxJs?v=c42ygB2U07n37m_Sfa8ZbLGVu4Rr2gsBo7MvUEnJeZ81" type="text/javascript"></script>
+<script src="Scripts/jquery-1.10.2.min.js" type="text/javascript"></script>
+<script src="Scripts/bootstrap.min.js" type="text/javascript"></script>
+<script src="Scripts/respond.min.js" type="text/javascript"></script>
+<script src="/bundles/WebFormsJs?v=AAyiAYwMfvmwjNSBfIMrBAqfU5exDukMVhrRuZ-PDU01" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="54257D3F" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="Wyeyr8EibJZSN1fcPSy6lWh+5Yh35iI4qFn2hfJA1CejN5Cs86Uvcx0OBGkvNcGDk1ymmh7SwaJQsa3tJ91QkU13s2hHy4ht5hRwWh8VERKlXF/KI8VkU+SB8bt59ykTlKt58eu1SUH54L4rZdPztSn5PdKC66wmRollu3Dlw1XqgTlantjjNnp0YrxWSHcw" />
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ctl09', 'ctl01', ['tctl00$MainContent$UpdatePanel1','MainContent_UpdatePanel1'], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+
+<div class="partnerSite group">
+
+        <div class="headerAndQuickLinks" id="pHeader">
+          <header class="partnerBranding group">
+            <div class="brandingContainer group">
+              <div class="partnerName group">
+                  <div>&nbsp; </div>
+				        <h1>
+                          <a href="https://sos.sc.gov/" title="Agency Home" class="partnerLogo">
+        		                <span class="subTitle">South Carolina</span>
+        		                <span class="title">Secretary of State</span>
+        	                </a>
+				        </h1>
+                          <div class="headerContent group">
+          	                  <div>
+                                <div id="block-headercontent">
+                                    <div><p>Mark Hammond</p></div>
+                                </div>
+                              </div>
+                        </div>
+                </div>
+                <div class="searchContainer group">
+                     <label class="visually-hidden">Search</label>
+                </div>
+            </div>
+          </header>
+         </div>
+
+     <!-------------------------------------------->  
+
+   <div class="pageHeading group" style="margin-left: -5px">
+        <div class="container" >
+            <div>
+                <div id="block-palmetto-page-title" style="margin-left: -5px">
+                    <h1><span id ="contentPageHeader"></span></h1>
+              </div>
+            </div>
+        </div>
+   </div>
+
+
+    <!-------------------------------------------->  
+        
+        <div class="container body-content" id ="BodyContent">
+            
+
+    
+    <div id="MainContent_UpdatePanel1">
+	 
+        <div class="copy"> 
+    <!--------------------------------------------------------------------->
+        
+
+    <!--------------------------------------------------------------------->
+
+        <div id="MainContent_Panel_Print">
+		
+            <!--a onclick="javascript:window.print()"><img src="Images/print.gif" width="49" height="27" border="0" class="noprint"  style="float:right;position:relative;top:5px;margin:5px;"/></a-->          
+            <div id="div_searchHome" style="height:31px;line-height:31px;float:left;display:block; ">
+                <a id="MainContent_LinkButton_NewSearch" href="javascript:__doPostBack(&#39;ctl00$MainContent$LinkButton_NewSearch&#39;,&#39;&#39;)"> Charities Search Home</a>
+            </div> 
+                <br/> <br/>
+        
+	</div>
+
+        <div id="MainContent_Panel_SearchNav">
+		
+            <div id="div_searchNav" style="background-color: #EAF4FF" class="textLeft">  
+                <a id="MainContent_LinkButton_Back" href="javascript:__doPostBack(&#39;ctl00$MainContent$LinkButton_Back&#39;,&#39;&#39;)">&lt;&lt; Back to Search Results</a>
+            </div>
+        
+	</div>
+
+  
+        <div class="cycleContainer">
+            <span id="MainContent_lbl_errorMSG" style="color:Red;font-weight:normal;"></span>
+        </div>
+        
+        <!------------------------------------------------------------------------------------------->
+           
+       <div id="MainContent_Panel_SearchResult" style="text-align:center;">
+		
+            
+          
+            &nbsp;
+            
+        
+	</div>
+        <div id="MainContent_Panel_CharityDetail">
+		
+           <h4 style="margin:10px;">
+                 <span id="MainContent_lbl_CharityName">Pee Dee Area Council of Boy Scouts of America, Inc.</span>
+           </h4>
+            <div class="copy">
+                    Public Id:
+                    <span id="MainContent_lblCharityID">P2000</span>
+            </div>
+            <div class="copy" >
+                    <span id="MainContent_lblCharity_Contact"> Rodney  Carpenter , CEO</span>
+                    <br  />
+                    <span id="MainContent_lblCharity_Contact_Address1">702 S. Coit St. </span>
+                    <br  />
+                    <span id="MainContent_lblCharity_Contact_Address2">Florence, SC 29501</span>
+                    <br  />
+                    <br  />
+
+                    <b >Status:</b>&nbsp;&nbsp;
+                    <span id="MainContent_lblCharityDetail_Status">Terminated</span>
+                    
+                    <br  />
+                    <br  />
+                    
+                    
+                    
+                 
+                <br />
+        
+	</div> <!------------------>
+
+              <div style ="display:none">
+               <input type="submit" name="ctl00$MainContent$hButt_GetCharityDetail" value="Get Charity Detail" id="MainContent_hButt_GetCharityDetail" />
+               <input type="hidden" name="ctl00$MainContent$Hidden_CharityID" id="MainContent_Hidden_CharityID" value="2000" />
+             </div>
+
+           <div class ="disclaimer">
+                  Disclaimer: The South Carolina Secretary of State’s Charities Search Webpage is provided as a service to customers to research charitable organizations on file with our office, or that have been the subject of an administrative action.&nbsp;&nbsp; Users are advised that the Secretary of State, the State of South Carolina, or any agency, office, or employee of the State of South Carolina do not guarantee the accuracy, reliability, or timeliness of the information provided, as it is the responsibility of the charity to inform the Secretary of State of any updated information.&nbsp;&nbsp; Furthermore, the information provided does not constitute legal advice.   
+           </div>
+    </div>
+
+    
+</div> 
+
+
+    <script type="text/javascript">
+      document.getElementById("contentPageHeader").innerText = "Search Charities";
+
+      function CharityInfo(CharityID) {
+         // alert(CharityID);
+          document.getElementById("MainContent_Hidden_CharityID").value = CharityID;
+          document.getElementById("MainContent_hButt_GetCharityDetail").click();
+      }
+      
+    </script>
+
+            <!--hr /-->
+            <div id="vSpacer"></div>
+         </div>
+
+        <footer class="scGovFooter group" id="pFooter">
+	        <div class="footerContainer group">
+		        <section class="links">
+			        <span><a href="https://sos.sc.gov" title="South Carolina Secretary of State Home Page">SOS.SC.gov Home</a></span>
+			        <span><a href="https://sos.sc.gov/privacy-policy">Privacy Policy</a></span>
+			        
+			        <span><a href="https://sos.sc.gov/contact-and-feedback" title="Contact Us">Contact Us</a></span>
+			       <!-- <span><a href="https://get.adobe.com/reader/" target="_blank">Download Adobe Reader</a></span> -->
+		        </section>
+
+		        <section class="copyright">
+			        Copyright ©
+			        <script type="text/javascript">
+			            var dteNow = new Date();
+			            var intYear = dteNow.getFullYear();
+			            document.write(intYear);
+			        </script> South Carolina Secretary of State
+		        </section>
+	        </div>
+        </footer>
+    <!-------------------------------------------------------------------------->
+</div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+Set_vSpacer(); Set_vSpacer2();//]]>
+</script>
+</form>
+    <script>
+        
+        function Set_vSpacer3() {
+            var f = document.getElementById("pFooter");
+            var hh = $("#pHeader").height();
+            var mch = $("#MainContent_UpdatePanel1").height();
+            var fh = $("#pFooter").height();
+
+            var vSpacer = screen.height - (hh + mch + fh);
+            //alert("screen.height:" + screen.height + "; vSpacer:" + vSpacer + "; mch:" + mch + "; hh:" + hh + "; fh:" + fh);
+            //if (vSpacer <= 0) {
+            if (fh + 27 > vSpacer) {
+                f.classList.remove("fixedBottom");
+            } else {
+                f.classList.add("fixedBottom");
+            }         
+        }
+
+        function Set_vSpacer() {
+            var f = document.getElementById("pFooter");
+            var fPosition = f.getBoundingClientRect();
+            f.classList.remove("fixedBottom");
+            //alert("window.innerHeight:" + window.innerHeight + "; " + "fPosition.bottom: " + Math.floor(fPosition.bottom));
+            if (Math.floor(fPosition.bottom)+1 < window.innerHeight) {
+                f.classList.add("fixedBottom");
+            } 
+        }
+        
+        function Set_vSpacer2() {
+            //alert("window.innerHeight:" + window.innerHeight + "; " + "fPosition.bottom: " + Math.floor(document.getElementById("pFooter").getBoundingClientRect().bottom));
+            var f = document.getElementById("pFooter");
+            f.classList.remove("fixedBottom");
+            Set_vSpacer();
+        }
+
+        Set_vSpacer();
+    </script>
+</body>
+</html>

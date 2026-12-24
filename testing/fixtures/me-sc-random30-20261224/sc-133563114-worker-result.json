@@ -1,0 +1,753 @@
+{
+  "organization_name": "Cosmetic Executive Women Foundation \u2014 Cancer and Careers",
+  "ein": "133563114",
+  "state": "SC",
+  "status": "Unable to Confirm",
+  "source_url": "https://search.scsos.com/charities",
+  "raw_status_text": "",
+  "source_note": "SC returned specific plausible organization records whose identities remain unconfirmed. Accept or reject each match before its registration status is applied.",
+  "matched_registry_name": "",
+  "matched_registry_identifier": "",
+  "success": false,
+  "error": "",
+  "comments": "The available registry records could not be reliably matched to this organization, so CharityClarity reports Unable to Confirm. Missing information alone does not establish delinquency or non-registration.",
+  "evidence_url": "",
+  "lookup_seconds": 21.65,
+  "checked_at_epoch": 1798079770,
+  "app_version": "2026.09.29.2-performance-lab",
+  "reviewed_alternate_names": [],
+  "reason_code": "SC_SCOPE_CANDIDATE_REVIEW",
+  "runner_reason_code": "RUNNER_OK",
+  "identity_anchor": "",
+  "registration_date": "",
+  "registration_date_type": "",
+  "registration_date_source_label": "",
+  "registration_date_source_url": "",
+  "registration_date_note": "",
+  "renewal_date": "",
+  "renewal_date_type": "",
+  "renewal_date_source_label": "",
+  "renewal_date_source_url": "",
+  "renewal_date_note": "",
+  "renewal_filing_value": "",
+  "renewal_filing_type": "",
+  "renewal_filing_label": "",
+  "renewal_filing_source_url": "",
+  "renewal_filing_note": "",
+  "_worker_identity_review": {
+    "records": [
+      {
+        "name": "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD.",
+        "identifier": "P19537",
+        "ein": "",
+        "location": "250 W 57TH ST STE 918, NEW YORK, NY 10107-0999",
+        "url": "https://search.scsos.com/charities",
+        "raw_status": "Registered",
+        "status": "Delinquent",
+        "expiration": "2026-11-15",
+        "initial": null,
+        "_identity_outcome": "possible",
+        "match": {
+          "score": 0,
+          "decision": "rejected",
+          "reason": "REJECT_WEAK_IDENTITY"
+        }
+      }
+    ],
+    "search_complete": true,
+    "freshness": ""
+  },
+  "confirmation_required": false,
+  "_worker_source_archives": [
+    {
+      "organization_name": "Cosmetic Executive Women Foundation \u2014 Cancer and Careers",
+      "identifier": "P19537",
+      "record_name": "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD.",
+      "public_text": "\u00a0\nSouth Carolina\nSecretary of State\n\nMark Hammond\n\nSearch\nSearch Charities\nCharities Search Home\n\n\n\n<< Back to Search Results\n\u00a0\nTHE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD.\nPublic Id: P19537\nMs Rebecca Nellis , CEO\n250 W 57TH ST STE 918\nNEW YORK, NY 10107-0999\n\nStatus:\u00a0\u00a0 Registered. \u00a0Information from this organization's annual financial report is listed below.\n\nThe following financial information has been provided to the Secretary of State's Office by the above named organization. The Secretary of State's Office has not independently verified this financial information. If a charity has recently registered with the Secretary of State's Office for the first time, there may not be any financial data available. Below are figures for the organization's fiscal year 1/1/2024 - 12/31/2024.\n\n\nFinancial Report\nTOTAL REVENUE:\t$1,522,936.00\nPROGRAM EXPENSES:\t$1,496,316.00\nTOTAL EXPENSES:\t$2,517,772.00\nNET ASSETS:\t$6,739,916.00\nFUNDRAISER COSTS:\t$614,945.00\n\n\u00a0\tFinancial Report File\n\n\tFYE 2024 990 Signed CEW.pdf\n\nNext Report: 01/01/2025 - 12/31/2025 \u00a0 Due Date: 11/15/2026\n\n\nAccording to the financial information filed with this office, this organization devoted 59.4% of its total expenses to program services during the year reported.\n\n\n\n\nDisclaimer: The South Carolina Secretary of State\u2019s Charities Search Webpage is provided as a service to customers to research charitable organizations on file with our office, or that have been the subject of an administrative action.\u00a0\u00a0 Users are advised that the Secretary of State, the State of South Carolina, or any agency, office, or employee of the State of South Carolina do not guarantee the accuracy, reliability, or timeliness of the information provided, as it is the responsibility of the charity to inform the Secretary of State of any updated information.\u00a0\u00a0 Furthermore, the information provided does not constitute legal advice.\nSOS.SC.gov Home Privacy Policy Contact Us\nCopyright \u00a9 2026 South Carolina Secretary of State",
+      "capture_note": "Saved during this lookup; no new registry search occurs when this PDF is opened. ",
+      "kind": "image",
+      "state": "SC",
+      "ein": "133563114",
+      "run_id": "2d0844246cfa14454b586c6a23b51c63",
+      "source_url": "https://search.scsos.com/charities",
+      "captured_at": 1798079773.113818,
+      "original_image": "sc-133563114-original.jpg"
+    }
+  ],
+  "evidence_capture_ms": 130.85,
+  "evidence_capture": "captured",
+  "evidence_metrics": {
+    "lookup_and_visual_ms": 24567.17,
+    "capture_ms": 130.85,
+    "visual_adapter_ms": 2910.65,
+    "status_lookup_excluding_inline_visual_ms": 21650.79,
+    "source_call_wall_ms": 21650.82,
+    "source_pdf_extract_ms": 0.01,
+    "archive_ms": 0,
+    "documents_collected": 1,
+    "visual_documents": 1,
+    "bound_original_assets": 1,
+    "capture_errors": [
+      "source_page_capture_unavailable"
+    ],
+    "visual_adapters": [
+      {
+        "adapter": "SC-selected-original-detail",
+        "outcome": "captured",
+        "navigation_ms": 966.97,
+        "search_ms": 293.91,
+        "detail_ms": 152.34,
+        "capture_ms": 130.96,
+        "total_ms": 2910.65,
+        "phase": "capture",
+        "finish_allowance_ms": 0,
+        "visual_name_queries": 1,
+        "visual_query_name": "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD.",
+        "visual_query_mode": "BeginsWith",
+        "page_capture_observations": [
+          {
+            "phase": "post_capture_binding",
+            "outcome": "returned",
+            "elapsed_seconds": 0.123989,
+            "total_seconds": 0.130821
+          }
+        ]
+      }
+    ],
+    "missing_stage": ""
+  },
+  "_worker_search_history": {
+    "state": "SC",
+    "ein": "133563114",
+    "organization_name": "Cosmetic Executive Women Foundation \u2014 Cancer and Careers",
+    "purpose": "registration",
+    "issued": 1798079750.4846516,
+    "alternate_names": [],
+    "source_archive_run_id": "2d0844246cfa14454b586c6a23b51c63",
+    "history_order": "issued-sequence-v1",
+    "completed": [
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women Foundation \u2014 Cancer and Careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "191d412c74db48667a02dfde",
+          "source_order": 1,
+          "issued_at": 1798079750.4846516,
+          "completed_at": 1798079750.617443,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "e4fd98a5f01246e328f3cad68931e35e773674575f48515404b09400c3bc440b"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women Foundation \u2014 Cancer & Careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "17fbe000a0766013f72769ac",
+          "source_order": 2,
+          "issued_at": 1798079750.6482565,
+          "completed_at": 1798079750.7336397,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "ba18a14d0197eb49356f3f18134183221b097d0497e44b549b5f22227584deb3"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women Foundation Cancer and Career",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "75270eaa16a730b0f4640338",
+          "source_order": 3,
+          "issued_at": 1798079750.765635,
+          "completed_at": 1798079750.8488395,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "944019b1ca6bb50504da25280bcf6d495210bdb5eff464d8cf6c211d24c87c6d"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "1b8cf0838a4b4d4b93413a0f",
+          "source_order": 4,
+          "issued_at": 1798079750.8810337,
+          "completed_at": 1798079750.979217,
+          "outcome": "Completed source response",
+          "returned_rows": 2,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "19537"
+                ],
+                [
+                  "Name",
+                  "Cosmetic Executive Women Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "19537"
+                ],
+                [
+                  "Name",
+                  "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "fe3018f06375c303532260f8a924eba4ec4f96e1f456afbd9a852b731b70b3c6"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women Foundation",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "a2f1f25ec30abac4eda7c0c7",
+          "source_order": 5,
+          "issued_at": 1798079768.46954,
+          "completed_at": 1798079768.5716805,
+          "outcome": "Completed source response",
+          "returned_rows": 2,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "19537"
+                ],
+                [
+                  "Name",
+                  "Cosmetic Executive Women Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "19537"
+                ],
+                [
+                  "Name",
+                  "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "bda3288ef35a877528b2cdb8e67d4c91e74128041fa036089d0b123d51731a54"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women Foundation Cancer",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "57624515bae50937275d4b03",
+          "source_order": 6,
+          "issued_at": 1798079768.598354,
+          "completed_at": 1798079768.682285,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "6956936dbcf16adee8a5467ba91a36a9be50725f77daacd6adf53cbccbb01351"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "cosmetic executive women cancer",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "fc21c11a962ed420958443ec",
+          "source_order": 7,
+          "issued_at": 1798079768.7142155,
+          "completed_at": 1798079768.7962472,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "cb84ad8451d7b1210a6a4a3b48848ddafa43ca9d233b2e2bb23eed55e7d86d88"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "cosmetic executive women cancer careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "7c8bb8d7196ae40a1f85e095",
+          "source_order": 8,
+          "issued_at": 1798079768.8267968,
+          "completed_at": 1798079768.8966854,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "11449fa37f79e7b87229e1f2958ac986acea58f02eaa333850c26dca87908f68"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women Foundation Cancer and Careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "4d6629960265fec22b5882bd",
+          "source_order": 9,
+          "issued_at": 1798079768.9420722,
+          "completed_at": 1798079769.0116503,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "bdb4364f00833810dee41c00f5f70347550ab83710450afde22a3b35b39f1fb9"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic-Executive Women Foundation \u2014 Cancer and Careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "db2c29658752f59a434690f8",
+          "source_order": 10,
+          "issued_at": 1798079769.0508673,
+          "completed_at": 1798079769.133569,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "a52e181715015f344e810cf47aae84df1407c0bef8ac41736451d76799c164da"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women Foundation Cancer Careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "02b93039aa47221279348094",
+          "source_order": 11,
+          "issued_at": 1798079769.1647537,
+          "completed_at": 1798079769.257838,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "46b4a22b2c24c4053a24ecd1d6cf511a962821818cad0c06e6300a694c990eed"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic Executive Women Foundation \u2014 Cancer",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "6108cee33ad1c7ec844d8a4b",
+          "source_order": 12,
+          "issued_at": 1798079769.277778,
+          "completed_at": 1798079769.3710048,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "d959cdae0692448933b822d2bc570319fa5472fe36b4794ca069e9b405b8cbc6"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "548a095e17e6752373af65cf",
+          "source_order": 13,
+          "issued_at": 1798079769.4062712,
+          "completed_at": 1798079769.505295,
+          "outcome": "Completed source response",
+          "returned_rows": 3,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "80091"
+                ],
+                [
+                  "Name",
+                  "COOP Careers, Inc."
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "88219"
+                ],
+                [
+                  "Name",
+                  "Developing Veterinary Medicine Careers"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "6272"
+                ],
+                [
+                  "Name",
+                  "EIF Careers Program"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "519a595a54debe645cd6d85647fd33c0e77e4485582ad3768ac5ffbb72e361e4"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "cosmetic careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "81a9e967ea2c0752e32989ba",
+          "source_order": 14,
+          "issued_at": 1798079769.5386832,
+          "completed_at": 1798079769.6170776,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "0277fd2f9a74b74a9782f6105c86534def67b0554811ac086c59b828cdfaba46"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "cosmetic executive",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "2a13635d6d5d43381a88b89a",
+          "source_order": 15,
+          "issued_at": 1798079769.6499844,
+          "completed_at": 1798079769.7468405,
+          "outcome": "Completed source response",
+          "returned_rows": 2,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "19537"
+                ],
+                [
+                  "Name",
+                  "Cosmetic Executive Women Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "19537"
+                ],
+                [
+                  "Name",
+                  "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "eeec4e513a398d9bdd4ac973b192205413eb1d3e6e7e18d42d5d736958fb0c2a"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "women cancer careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "1f785e50a0d462115fd1a838",
+          "source_order": 16,
+          "issued_at": 1798079769.779342,
+          "completed_at": 1798079769.8668756,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "fd591fbd93d202bb425e0f1c36f4ca3929b0444f017edbedaa46cf1cc190d1a5"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "cancer careers",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "505380e15e7a7b73de6af0e0",
+          "source_order": 17,
+          "issued_at": 1798079769.8993654,
+          "completed_at": 1798079769.9864736,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "4ce8d3b74462f47f467cafd6416931bbb181fd81021853308b90c50f38c79b96"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "Cosmetic",
+          "filter_label": "Contains; rows returned on this result page",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "d0ae9bb8684be741cd96874b",
+          "source_order": 18,
+          "issued_at": 1798079770.012991,
+          "completed_at": 1798079770.1190479,
+          "outcome": "Completed source response",
+          "returned_rows": 3,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "19537"
+                ],
+                [
+                  "Name",
+                  "Cosmetic Executive Women Foundation"
+                ]
+              ]
+            },
+            {
+              "row_number": 2,
+              "fields": [
+                [
+                  "ID",
+                  "62022"
+                ],
+                [
+                  "Name",
+                  "South Carolina Association of Cosmetic Arts"
+                ]
+              ]
+            },
+            {
+              "row_number": 3,
+              "fields": [
+                [
+                  "ID",
+                  "19537"
+                ],
+                [
+                  "Name",
+                  "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD."
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "3ae98660e1fb412ed0eb09591c561678a6a36b6114c86fe1fc5a5ed2ff4acb7f"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD.",
+          "filter_label": "Organization name; search method not captured",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "51b24af7b8453357fd10e803",
+          "source_order": 19,
+          "issued_at": 1798079772.700959,
+          "completed_at": 1798079772.78087,
+          "outcome": "Transport response received; source validation not recorded",
+          "returned_rows": null,
+          "observation_kind": "transport_response",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "6d68fea2b25da4b82dcfa4d48a43680a222a587d36f84f5645f3a4aecd6fac05"
+        }
+      },
+      {
+        "query": {
+          "state": "SC",
+          "operation": "search",
+          "name": "THE COSMETIC EXECUTIVE WOMEN FOUNDATION LTD.",
+          "filter_label": "Organization name; search method not captured",
+          "source_kind": "state_portal",
+          "url": "https://search.scsos.com/charities"
+        },
+        "search_receipt": {
+          "query_id": "1b5b62fbe59009a3ae222f3b",
+          "source_order": 20,
+          "issued_at": 1798079772.8733835,
+          "completed_at": 1798079772.9425008,
+          "outcome": "Transport response received; source validation not recorded",
+          "returned_rows": null,
+          "observation_kind": "transport_response",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "6d68fea2b25da4b82dcfa4d48a43680a222a587d36f84f5645f3a4aecd6fac05"
+        }
+      }
+    ],
+    "search_failed_receipts": []
+  }
+}

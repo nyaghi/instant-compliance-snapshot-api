@@ -14690,6 +14690,7 @@ def form990_pdf_organization_ein(body: bytes, deadline: float) -> str:
     """Read the organization's header EIN, excluding the paid-preparer block."""
     global IRS_HEADER_OCR
     picture = None
+    scanned_headers = []
     if not body.startswith(b"%PDF") or not IRS_PDF_TEXT_LOCK.acquire(timeout=1): return ""
     try:
         import pypdfium2 as pdfium
@@ -14700,6 +14701,21 @@ def form990_pdf_organization_ein(body: bytes, deadline: float) -> str:
                 try:
                     header = textpage.get_text_bounded(left=0, bottom=page.get_height()*.65,
                         right=page.get_width(), top=page.get_height())
+                    # A scanned return may retain only a short inspection-copy
+                    # overlay as text; that is not a readable employer header.
+                    if index < 3 and len(header.strip()) < 100:
+                        width, height = page.get_size()
+                        if 0.70 < width / height < 0.82:
+                            bitmap = page.render(scale=980 / width, crop=(0, height*.65, 0, 0))
+                            try:
+                                header_image = bitmap.to_pil().copy()
+                            finally:
+                                bitmap.close()
+                            bitmap = page.render(scale=1960 / width, crop=(0, height*.65, 0, 0))
+                            try:
+                                scanned_headers.append((header_image, bitmap.to_pil().copy()))
+                            finally:
+                                bitmap.close()
                     if (picture is None and index < 3 and len(header) >= 100
                             and sum(ord(c) < 32 and c not in "\r\n\t" for c in header) > len(header) * .04):
                         width, height = page.get_size()
@@ -14719,16 +14735,24 @@ def form990_pdf_organization_ein(body: bytes, deadline: float) -> str:
         return ""
     finally:
         IRS_PDF_TEXT_LOCK.release()
-    if picture is None or deadline - time.monotonic() < 1:
+    if (picture is None and not scanned_headers) or deadline - time.monotonic() < 1:
         return ""
     if not IRS_HEADER_OCR_LOCK.acquire(timeout=min(.25, deadline - time.monotonic())):
         return ""
     try:
         from rapidocr_onnxruntime import RapidOCR
-        from deployment.sc_form990_header import employer_ein
+        from deployment.sc_form990_header import employer_ein, scanned_employer_ein
         if IRS_HEADER_OCR is None:
             IRS_HEADER_OCR = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
-        return employer_ein(IRS_HEADER_OCR, picture, deadline)
+        if picture is not None:
+            identifier = employer_ein(IRS_HEADER_OCR, picture, deadline)
+            if identifier:
+                return identifier
+        for header, high_resolution in scanned_headers:
+            identifier = scanned_employer_ein(IRS_HEADER_OCR, header, deadline, high_resolution=high_resolution)
+            if identifier:
+                return identifier
+        return ""
     except Exception:
         return ""
     finally:
@@ -15177,6 +15201,12 @@ def sc_official_detail_lookup(org) -> object | None:
                             if not changed_heading and not scope_review and sc_reordered_broad_name(
                                     original_name, registry_name, query, org.ein):
                                 unrelated_alias = True
+                            if (not filing_ein and not unrelated_alias and
+                                    len(distinctive_match_tokens(registry_name)) >= 2):
+                                # A source-bound plausible filing without EIN proof is
+                                # reviewable; it is neither an accepted identity nor
+                                # a source outage. Explicit foreign EINs stay excluded.
+                                scope_review = True
                             if unrelated_alias:
                                 unrelated_alias_excluded = True
                             if not filing_ein and not unrelated_alias and not scope_review:
@@ -15231,9 +15261,15 @@ def sc_official_detail_lookup(org) -> object | None:
                         success=interpreted not in {"Site Not Reachable", "Unknown", ""},
                     )
                     if scope_review and not filing_ein and not (same_record_alias or foundation_office):
-                        scope_candidates[public_id] = dict(name=registry_name, identifier=public_id, ein="", location="",
+                        addresses = []
+                        for suffix in ("Address1", "Address2"):
+                            values = re.findall(rf'<span\b[^>]*\bid=["\']MainContent_lblCharity_Contact_{suffix}["\'][^>]*>(.*?)</span>', detail_html, re.I | re.S)
+                            if len(values) == 1:
+                                addresses.append(sc_html_to_text(values[0]))
+                        match = score_candidate(original_name, org.ein, dict(name=registry_name, ein=""))
+                        scope_candidates[public_id] = dict(name=registry_name, identifier=public_id, ein="", location=", ".join(filter(None, addresses)),
                             url=url, raw_status=raw_status, status=interpreted, expiration=due_date, initial=None,
-                            _identity_outcome="possible")
+                            _identity_outcome="possible", match=dict(match, score=min(100, max(0, match['score']))))
                         if sc_exempt_office_review(original_name, registry_name, raw_status, detail_text):
                             scope_candidates[public_id]["sc_exempt_office"] = True
                         continue
@@ -16440,12 +16476,11 @@ class MaineRegistrySession:
 
 def me_raise_public_application_error(result_html):
     """Recognize the same explicit public error on entry and result pages."""
-    if lab_me_application_recovery_enabled():
-        title = re.search(r'<title\b[^>]*>(.*?)</title>', result_html, re.I | re.S)
-        text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', result_html))).strip()
-        if (title and re.sub(r'\s+', ' ', title[1]).strip() == 'ALMS License Information : Error'
-                and 'An error has been encountered while processing your request. Please try again at a later time.' in text):
-            raise MainePublicApplicationError('Maine returned its public application-error page and requested a later retry')
+    title = re.search(r'<title\b[^>]*>(.*?)</title>', result_html, re.I | re.S)
+    text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', result_html))).strip()
+    if (title and re.sub(r'\s+', ' ', title[1]).strip() == 'ALMS License Information : Error'
+            and 'An error has been encountered while processing your request. Please try again at a later time.' in text):
+        raise MainePublicApplicationError('Maine returned its public application-error page and requested a later retry')
 
 
 def me_parse_search_rows(result_html):
@@ -16808,25 +16843,43 @@ def me_result_from_search(org, best_row, best_opener, checked_any, last_error):
         result.error = detail_error
     result.address_evidence = address
     setattr(result, "_cc_detail_body", " ".join(part for part in [detail_text, " ".join(value for value in best_row.values() if isinstance(value, str))] if part))
-    if address_conflict:
+    from deployment.me_alias_review import bound_legal_name, source_continuation, unconfirmed_legal_identity
+    legal_name = bound_legal_name(sys.modules[__name__], detail_html, best_row.get("name", ""), selected_credential)
+    alias_identity_unconfirmed = unconfirmed_legal_identity(sys.modules[__name__], org, legal_name, best_row.get("name", ""))
+    if address_conflict or alias_identity_unconfirmed:
         headings = [html_to_text(value) for value in re.findall(r"<h[12]\b[^>]*>(.*?)</h[12]>", detail_html, re.I | re.S)]
         bound_name = any(identity_name_key(value) == identity_name_key(best_row.get("name", "")) for value in headings)
         bound_credential = bool(selected_credential and best_row.get("number", "").upper() == selected_credential.upper()
             and re.search(r"\bLicense\s+Number:\s*" + re.escape(selected_credential) + r"\b", detail_text, re.I))
         complete_standing = bool(status_text and (not re.fullmatch(r"active|current|registered", status_text, re.I) or parse_due_date(expiration_text)))
         interpreted = true_status_from_body(result, getattr(result, "_cc_detail_body", ""))
+        continuation = source_continuation(detail_text)
+        if continuation:
+            interpreted = "Unable to Confirm"
         result.status = "Unable to Confirm"
-        result.status_reason = "REGISTRY_ADDRESS_CONFLICT"
-        result.raw_status_text = "Matching name with unresolved organization-address conflict"
-        result.source_note = (f"Maine lists {address['registry_location']}, but the IRS organization record retrieved through ProPublica lists "
-                              f"{address['ein_linked_location']}. The name-only match requires identity confirmation.")
+        result.status_reason = "REGISTRY_ADDRESS_CONFLICT" if address_conflict else "REGISTRY_ALIAS_IDENTITY_UNCONFIRMED"
+        result.raw_status_text = ("Matching name with unresolved organization-address conflict" if address_conflict
+                                  else "Matching indexed alias with unconfirmed legal entity")
+        result.source_note = ((f"Maine lists {address['registry_location']}, but the IRS organization record retrieved through ProPublica lists "
+                              f"{address['ein_linked_location']}. The name-only match requires identity confirmation.") if address_conflict else
+                              "Maine's indexed alias opens a different legal heading. The available same-EIN names do not confirm that legal identity.")
         result.success = False
-        if not detail_error and bound_name and bound_credential and complete_standing and interpreted not in {"Unknown", "Unable to Confirm", "Unable to Verify", "Needs Review"}:
+        if (not detail_error and (bound_name or legal_name) and bound_credential and complete_standing
+                and (continuation or interpreted not in {"Unknown", "Unable to Confirm", "Unable to Verify", "Needs Review"})):
             result.status = "Needs Review"
+            if legal_name:
+                result.reason_code = "ME_BOUND_ALIAS_IDENTITY_REVIEW"
+                result.source_note += f" The same credential's legal heading is {legal_name}; its indexed name is {best_row['name']}."
+            if continuation:
+                result.source_note += (" The source states that the license continues until the agency's final determination. "
+                    "Its printed expiration is not a verified controlling deadline; confirming identity will leave filing status unverified.")
             result._cc_identity_review = {"search_complete": False, "freshness": "", "records": [{
-                "name": best_row["name"], "identifier": selected_credential, "ein": "", "url": detail_url,
-                "location": best_row.get("location", ""), "raw_status": status_text, "expiration": expiration_text,
-                "license_category": best_row.get("profession", ""), "status": interpreted, "_identity_outcome": "conflict"}]}
+                "name": legal_name or best_row["name"], "identifier": selected_credential, "ein": "", "url": detail_url,
+                "location": best_row.get("location", ""), "raw_status": status_text + (
+                    f"; source-stated continuation; printed expiration {expiration_text}; controlling filing deadline unverified" if continuation else ""),
+                "expiration": "" if continuation else expiration_text,
+                "license_category": best_row.get("profession", ""), "status": interpreted, "_identity_outcome": "conflict",
+                "_me_bound_alias": bool(legal_name), "_me_source_standing": status_text}]}
     return result
 
 
@@ -42286,14 +42339,15 @@ Object.defineProperty(navigator, 'languages', {get: () => ['en-US', 'en']});
                     from deployment.state_snapshots import CURRENT,DEADLINE
                     from deployment.source_visual_adapters import capture_owned_me_page
                     from deployment.short_alias_identity import apply as guard_me_alias, visual_result
+                    from deployment.me_alias_review import visual_result as me_review_visual
                     guard_me_alias(result, org, body, sys.modules[__name__])
-                    workflow_call('registry_snapshot_server.py:_run_state_lookup_source:34729:20:capture_owned_me_page',capture_owned_me_page,locals(), workflow_call('registry_snapshot_server.py:_run_state_lookup_source:34729:42:get',CURRENT.get,locals()),visual_result({
+                    workflow_call('registry_snapshot_server.py:_run_state_lookup_source:34729:20:capture_owned_me_page',capture_owned_me_page,locals(), workflow_call('registry_snapshot_server.py:_run_state_lookup_source:34729:42:get',CURRENT.get,locals()),me_review_visual(visual_result({
                         'state':'ME','ein':ein,'status':public_status(result),'success':result.success,
                         'matched_registry_name':result.matched_registry_name,
                         'matched_registry_identifier':result.matched_registry_identifier,
                         'source_url':result.source_url,'reason_code':getattr(result,'reason_code',''),
                         'status_reason':getattr(result,'status_reason',''),
-                        '_worker_identity_review':getattr(result,'_cc_identity_review',None)}),page,context,workflow_call('registry_snapshot_server.py:_run_state_lookup_source:34733:69:get',DEADLINE.get,locals()))
+                        '_worker_identity_review':getattr(result,'_cc_identity_review',None)})),page,context,workflow_call('registry_snapshot_server.py:_run_state_lookup_source:34733:69:get',DEADLINE.get,locals()))
                 except Exception:pass
             elif state == "ND":
                 result = search_nd_completed(page, org)

@@ -1,0 +1,320 @@
+{
+  "organization_name": "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+  "ein": "540678752",
+  "state": "ME",
+  "status": "Unable to Confirm",
+  "source_url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/ShowDetail.aspx?SearchResultToken=399C48AB6DFF0FE18921D2C8D896ADB4D0646B9D3DD3521A018863E144CC9880",
+  "raw_status_text": "Matching name with unresolved organization-address conflict",
+  "source_note": "Maine lists VIRGINIA BEACH, VA 23463, but the IRS organization record retrieved through ProPublica lists Virginia Bch, VA. The name-only match requires identity confirmation. The same credential's legal heading is OPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP; its indexed name is ORPHAN'S PROMISE. The source states that the license continues until the agency's final determination. Its printed expiration is not a verified controlling deadline; confirming identity will leave filing status unverified.",
+  "matched_registry_name": "",
+  "matched_registry_identifier": "",
+  "success": false,
+  "error": "",
+  "comments": "Maine lists VIRGINIA BEACH, VA 23463, but the IRS organization record retrieved through ProPublica lists Virginia Bch, VA. The name-only match requires identity confirmation. The same credential's legal heading is OPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP; its indexed name is ORPHAN'S PROMISE. The source states that the license continues until the agency's final determination. Its printed expiration is not a verified controlling deadline; confirming identity will leave filing status unverified.",
+  "evidence_url": "",
+  "lookup_seconds": 39.69,
+  "checked_at_epoch": 1798081329,
+  "app_version": "2026.09.29.2-performance-lab",
+  "reviewed_alternate_names": [
+    "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+    "CHRISTIAN BROADCASTING NETWORK INC",
+    "Christian Broadcasting Network, Inc. (the)",
+    "CBN",
+    "ORPHAN'S PROMISE",
+    "THE 700 CLUB",
+    "CBN ISRAEL"
+  ],
+  "reason_code": "ME_BOUND_ALIAS_IDENTITY_REVIEW",
+  "runner_reason_code": "RUNNER_OK",
+  "identity_anchor": "",
+  "source_attempts": [],
+  "status_reason": "REGISTRY_ADDRESS_CONFLICT",
+  "address_evidence": {
+    "decision": "conflict",
+    "registry_location": "VIRGINIA BEACH, VA 23463",
+    "ein_linked_location": "Virginia Bch, VA",
+    "source_url": "https://projects.propublica.org/nonprofits/organizations/540678752",
+    "basis": "Organization location compared with same-EIN IRS organization metadata; address alone does not establish identity."
+  },
+  "registration_date": "",
+  "registration_date_type": "",
+  "registration_date_source_label": "",
+  "registration_date_source_url": "",
+  "registration_date_note": "",
+  "renewal_date": "",
+  "renewal_date_type": "",
+  "renewal_date_source_label": "",
+  "renewal_date_source_url": "",
+  "renewal_date_note": "",
+  "renewal_filing_value": "",
+  "renewal_filing_type": "",
+  "renewal_filing_label": "",
+  "renewal_filing_source_url": "",
+  "renewal_filing_note": "",
+  "_worker_identity_review": {
+    "search_complete": false,
+    "freshness": "",
+    "records": [
+      {
+        "name": "OPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP",
+        "identifier": "CO5310",
+        "ein": "",
+        "url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/ShowDetail.aspx?SearchResultToken=399C48AB6DFF0FE18921D2C8D896ADB4D0646B9D3DD3521A018863E144CC9880",
+        "location": "VIRGINIA BEACH, VA 23463",
+        "raw_status": "Active This license has been placed under Title 5. According to Maine Law Title 5 contained in Chapter 375, Sub Chapter 5, Section 10002, the existing license shall not expire until final determination is made by the Agency.; source-stated continuation; printed expiration 11/30/2026; controlling filing deadline unverified",
+        "expiration": "",
+        "license_category": "CHARITABLE ORGANIZATION",
+        "status": "Unable to Confirm",
+        "_identity_outcome": "conflict",
+        "_me_bound_alias": true,
+        "_me_source_standing": "Active This license has been placed under Title 5. According to Maine Law Title 5 contained in Chapter 375, Sub Chapter 5, Section 10002, the existing license shall not expire until final determination is made by the Agency."
+      }
+    ]
+  },
+  "confirmation_required": false,
+  "_worker_source_archives": [
+    {
+      "organization_name": "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+      "identifier": "CO5310",
+      "record_name": "OPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP",
+      "public_text": "Skip All Navigation\nMaine.gov\nA secure, online service provided by the State of Maine\nRegulatory Licensing & Permitting\n\nSearch \u2192 OPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP\n\nDEPARTMENT OF PROFESSIONAL AND FINANCIAL REGULATION\nOFFICE OF PROFESSIONAL AND OCCUPATIONAL REGULATION\nCHARITABLE SOLICITATIONS\nOPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP\nCHARITABLE ORGANIZATION\nLicense Number:\n\tCO5310\n\nStatus:\n\tActive\nThis license has been placed under Title 5. According to Maine Law Title 5 contained in Chapter 375, Sub Chapter 5, Section 10002, the existing license shall not expire until final determination is made by the Agency.\n\nExpiration Date:\n\t11/30/2026\n\nLicensed By:\n\tOther\n\n\t\n\n\nStreet Location:\n\tJAMES R BARR, JR\n977 CENTERVILLE TPKE\nVIRGINIA BEACH, VA 23463-1001\n\n\nMailing:\n\tJAMES R BARR, JR\n977 CENTERVILLE TPKE\nVIRGINIA BEACH, VA 23463-1001\n\n\nPhone:\n\t+1 (757) 226-3401\nHistory\nLicense Type\tStart Date\tEnd Date\nCHARITABLE ORGANIZATION\t02/15/2022\t11/30/2026\n*** NOT ACTIVE ***\t12/01/2021\t02/14/2022\nCHARITABLE ORGANIZATION\t02/18/2021\t11/30/2021\n*** NOT ACTIVE ***\t12/01/2020\t02/17/2021\nCHARITABLE ORGANIZATION\t02/22/2018\t11/30/2020\n*** NOT ACTIVE ***\t12/01/2017\t02/21/2018\nCHARITABLE ORGANIZATION\t02/14/2017\t11/30/2017\n*** NOT ACTIVE ***\t12/01/2016\t02/13/2017\nCHARITABLE ORGANIZATION\t02/12/2016\t11/30/2016\n*** NOT ACTIVE ***\t12/01/2015\t02/11/2016\nCHARITABLE ORGANIZATION\t03/09/2015\t11/30/2015\n*** NOT ACTIVE ***\t12/01/2014\t03/08/2015\nCHARITABLE ORGANIZATION\t04/28/2014\t11/30/2014\n*** NOT ACTIVE ***\t12/01/2013\t04/27/2014\nCHARITABLE ORGANIZATION\t01/31/2011\t11/30/2013\n*** NOT ACTIVE ***\t12/01/2009\t01/30/2011\nCHARITABLE ORGANIZATION\t05/13/2005\t11/30/2009\nAlias, DBA or Trade Name(5 records) hide\nName\nOB\nOPERATION BLESSING\nOPERATION BLESSING INTERNATIONAL\nOPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP\nORPHAN'S PROMISE\nPurpose(1 record) hide\nDescription\tIssue Date\nHUMANITARIAN RELIEF\t03/09/2015\nLicense/Disciplinary Action\n\nNone.\n\nGENERAL INFORMATION\nFiscal Year\n\t\n\n\nDate Incorporated\n\t\n\n\nState of Incorporation\n\t\n\nFiling(14 records) hide\nType\tStatus\tReceived Date\nCO Annual Fundraising Activity Report\tRECEIVED\t12/19/2025\n\nFiling Documents(1 record) hide\nName\tStatus\n2025_Fundraising_Form_-_Executed.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t11/19/2024\n\nFiling Documents(1 record) hide\nName\tStatus\n2024_Fundraising_Form_-_Executed.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t11/28/2023\n\nFiling Documents(1 record) hide\nName\tStatus\n2023_Fundraising_Form_-_Executed.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t11/14/2022\n\nFiling Documents(1 record) hide\nName\tStatus\n2022_Fundraising_Form-executed.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t02/15/2022\n\nFiling Documents(1 record) hide\nName\tStatus\nCO5310.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t02/15/2021\n\nFiling Documents(1 record) hide\nName\tStatus\n2020_Fundraising_Form_Executed.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t11/11/2019\n\nFiling Documents(1 record) hide\nName\tStatus\n2019_Fundraising_Form_Executed.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t11/29/2018\n\nFiling Documents(1 record) hide\nName\tStatus\n2018_Fundraising_Form_Executed.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t02/21/2018\n\nFiling Documents(1 record) hide\nName\tStatus\nco5310.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t02/14/2017\n\nFiling Documents(1 record) hide\nName\tStatus\nCO5310.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t02/11/2016\n\nFiling Documents(1 record) hide\nName\tStatus\n2015_Fundraising_Form_Executed.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t03/05/2015\n\nFiling Documents(1 record) hide\nName\tStatus\nCO5310.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t12/05/2013\n\nFiling Documents(1 record) hide\nName\tStatus\nCO5310.pdf\tReceived\n\nCO Annual Fundraising Activity Report\tRECEIVED\t01/16/2013\n\nFiling Documents(1 record) hide\nName\tStatus\nCO5310.pdf\tReceived\n\nThe Office of Professional and Occupational Regulation is providing information about this licensee as a public service. The information on this page is a secure, primary source for license verification. The information on this page is maintained by Office staff and is updated immediately upon a change to our licensing database. The information may not show a complete history. Licensing history prior to January 1, 2000 is unavailable online.\n\nIf you need further information, contact us directly.\n\nDate: 12/23/2026 10:02:08 PM\nCredits\n\nCopyright \u00a9 2001 to the present,\nSauper Associates, Inc., All rights reserved.\n\nInformation\nMaine.gov\nContact Us\nPolicies\nTransaction Security",
+      "capture_note": "Saved during this lookup; no new registry search occurs when this PDF is opened. ",
+      "kind": "image",
+      "state": "ME",
+      "ein": "540678752",
+      "run_id": "175bd831835f961ec94efb89329d369e",
+      "source_url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/ShowDetail.aspx",
+      "captured_at": 1798081328.513206,
+      "original_image": "me-540678752-original.jpg"
+    }
+  ],
+  "evidence_capture_ms": 210.94,
+  "evidence_capture": "captured",
+  "evidence_metrics": {
+    "lookup_and_visual_ms": 39740.21,
+    "capture_ms": 210.94,
+    "visual_adapter_ms": 1457.75,
+    "status_lookup_excluding_inline_visual_ms": 38246.16,
+    "source_call_wall_ms": 39703.91,
+    "source_pdf_extract_ms": 0.01,
+    "archive_ms": 0,
+    "documents_collected": 1,
+    "visual_documents": 1,
+    "bound_original_assets": 1,
+    "capture_errors": [],
+    "visual_adapters": [
+      {
+        "adapter": "ME-owned-selected-detail",
+        "outcome": "captured",
+        "navigation_ms": 1114.68,
+        "capture_ms": 211.2,
+        "total_ms": 1457.75
+      }
+    ],
+    "missing_stage": ""
+  },
+  "_worker_search_history": {
+    "state": "ME",
+    "ein": "540678752",
+    "organization_name": "THE CHRISTIAN BROADCASTING NETWORK, INC.",
+    "purpose": "registration",
+    "issued": 1798081292.3296616,
+    "alternate_names": [
+      "CHRISTIAN BROADCASTING NETWORK INC",
+      "Christian Broadcasting Network, Inc. (the)",
+      "CBN",
+      "ORPHAN'S PROMISE",
+      "THE 700 CLUB",
+      "CBN ISRAEL"
+    ],
+    "source_archive_run_id": "175bd831835f961ec94efb89329d369e",
+    "history_order": "issued-sequence-v1",
+    "completed": [
+      {
+        "query": {
+          "state": "ME",
+          "operation": "search",
+          "name": "THE CHRISTIAN BROADCASTING NET",
+          "filter_label": "Begins With; charity category; all completed result pages",
+          "source_kind": "state_portal",
+          "url": "https://www.pfr.maine.gov/almsonline/almsquery/SearchCompany.aspx"
+        },
+        "search_receipt": {
+          "query_id": "6263914ff3f5c1b04abdd51c",
+          "source_order": 1,
+          "issued_at": 1798081292.3296616,
+          "completed_at": 1798081296.3572593,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "59749fcac53c849141bc97486741debfb5767397c22b3c5b1661d613929861eb"
+        }
+      },
+      {
+        "query": {
+          "state": "ME",
+          "operation": "search",
+          "name": "CHRISTIAN BROADCASTING NETWORK",
+          "filter_label": "Begins With; charity category; all completed result pages",
+          "source_kind": "state_portal",
+          "url": "https://www.pfr.maine.gov/almsonline/almsquery/SearchCompany.aspx"
+        },
+        "search_receipt": {
+          "query_id": "d468cc112e3383fb893186d9",
+          "source_order": 2,
+          "issued_at": 1798081296.3592744,
+          "completed_at": 1798081301.0987196,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "977a1f58b4abee0c1cab0e503271fddafcac2f18f87c646dbfa37c283c505431"
+        }
+      },
+      {
+        "query": {
+          "state": "ME",
+          "operation": "search",
+          "name": "CHRISTIAN BROADCASTING NETWORK",
+          "filter_label": "Begins With; charity category; all completed result pages",
+          "source_kind": "state_portal",
+          "url": "https://www.pfr.maine.gov/almsonline/almsquery/SearchCompany.aspx"
+        },
+        "search_receipt": {
+          "query_id": "3c0771a1d9bdd7fb996d4274",
+          "source_order": 3,
+          "issued_at": 1798081301.1017377,
+          "completed_at": 1798081307.27894,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "977a1f58b4abee0c1cab0e503271fddafcac2f18f87c646dbfa37c283c505431"
+        }
+      },
+      {
+        "query": {
+          "state": "ME",
+          "operation": "search",
+          "name": "CBN",
+          "filter_label": "Begins With; charity category; all completed result pages",
+          "source_kind": "state_portal",
+          "url": "https://www.pfr.maine.gov/almsonline/almsquery/SearchCompany.aspx"
+        },
+        "search_receipt": {
+          "query_id": "2e5c7451ffa751c11e485b88",
+          "source_order": 4,
+          "issued_at": 1798081307.280055,
+          "completed_at": 1798081312.7569804,
+          "outcome": "Completed source response",
+          "returned_rows": 1,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "name",
+                  "CBN LOTTERY & GAMING INC."
+                ],
+                [
+                  "number",
+                  "PS17219"
+                ],
+                [
+                  "location",
+                  "DANVILLE, VA 24540"
+                ],
+                [
+                  "status",
+                  "ACTIVE"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "e45b43d9ca3f86a4ee141ddc621c643a98e7ba36d100f1594bfaf59203f4a257"
+        }
+      },
+      {
+        "query": {
+          "state": "ME",
+          "operation": "search",
+          "name": "ORPHAN'S PROMISE",
+          "filter_label": "Begins With; charity category; all completed result pages",
+          "source_kind": "state_portal",
+          "url": "https://www.pfr.maine.gov/almsonline/almsquery/SearchCompany.aspx"
+        },
+        "search_receipt": {
+          "query_id": "e6c43ccbc4fa8ce14c240bc2",
+          "source_order": 5,
+          "issued_at": 1798081312.7986689,
+          "completed_at": 1798081316.8387122,
+          "outcome": "Completed source response",
+          "returned_rows": 1,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "name",
+                  "ORPHAN'S PROMISE"
+                ],
+                [
+                  "number",
+                  "CO5310"
+                ],
+                [
+                  "location",
+                  "VIRGINIA BEACH, VA 23463"
+                ],
+                [
+                  "status",
+                  "ACTIVE"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "ba2a89b6d3c6a63dcc98bf0fc35a2d34fee623b55b2357744a10d9fac2087e37"
+        }
+      },
+      {
+        "query": {
+          "state": "ME",
+          "operation": "search",
+          "name": "THE 700 CLUB",
+          "filter_label": "Begins With; charity category; all completed result pages",
+          "source_kind": "state_portal",
+          "url": "https://www.pfr.maine.gov/almsonline/almsquery/SearchCompany.aspx"
+        },
+        "search_receipt": {
+          "query_id": "f5b45f2b558af09230a8b85e",
+          "source_order": 6,
+          "issued_at": 1798081320.6061375,
+          "completed_at": 1798081325.8735926,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "bbe5d075a71de6d1d822b86d7d01d2b364de2c53b08d2e73750f8f0f8f8c8aa5"
+        }
+      }
+    ],
+    "search_failed_receipts": []
+  }
+}

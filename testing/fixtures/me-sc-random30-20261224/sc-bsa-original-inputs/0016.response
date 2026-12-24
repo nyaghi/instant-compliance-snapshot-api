@@ -1,0 +1,362 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+    'gtm.start':
+    new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-TQR7FTH');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-144818325-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'UA-144818325-1');
+    </script>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>
+	SCSOS Charity Search  Search
+</title><script src="/bundles/modernizr?v=wBEWDufH_8Md-Pbioxomt90vm6tJN2Pyy9u9zHtWsPo1"></script>
+<link href="/Content/css?v=4sush3lrozrluYXViZHa2xuikgLUqVRpakj9Yd2YNfY1" rel="stylesheet"/>
+<link href="favicon.ico" rel="shortcut icon" type="image/x-icon" /></head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TQR7FTH"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <form method="post" action="./charities" onsubmit="javascript:return WebForm_OnSubmit();" id="ctl01">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="XAZD20bzPgf/bZyKjxaOZMyJVquREMhlc6wLsFVk9qc6dEpk3LuXlWnYXNx5XH0kYXeyzzwYxd6yPXWXEGKCmcx1AFInFIWwNGlyyEg7P5vmJ3Vb4rC6KiK+Z3yBq8Wb0JOJKKNl7wq6KzlLD2NjMA2UBOgbEl2Lp2Qp9ep2C/iihSAyvR4HeyU7TcS4h9qxQmNOqkqjUDkzRdZaRFzEQMz1UIGO95736M6NBKsmbTWhiQ6EjQPGCEwgOEnsF7/EbACJq+WFJG7FXtBlqnYUjFtZn4KQdJSWqW9l44RcB7hZrxKXT0aqqq4wCQ9X+YN2dHjU/EENbp0cKenKBSs1kG2RQ5AtB4Io4Z9Vld9CkOtGynzwZdzcPIFs6L8yjbyiQUphcH+1rMaY9hm8hAKqs04iCXZm5n7UaVHMt6NResn1sWabRpaC3TNwi6UvNqdTT/5oEaBXcvsTVvkd4UmmyoqoyBul2PC9fZfXxS9A+JOvZCZEe+qnVGiX4AAr13e9JXXcMNDQUV31O2rO2kokNNwLndP5Cib/3fckl9sxJJput69RikOJN4hm3vEyYnE9WAVOdMeZ/aXyc/ZrhCv3a5AI3+5AsAtKxyChovQ+QwDaE83B0j0iq8Kvc4y8SlTpdko0Ev1wR/NOgg9JHPoBhuReQ6mjonRsblEV6DwHdBVxXhx4VTZgrKlpxP5t+JbU6fsj2Qd3NI5BKHzZkjla5pcw6CdlXvT0k6mqUf2KLtgMoaNl6DVQI0KmtwfTy+8aCOOSqhmBhjFBQkgKIj9VRh++bpCqKrM/uivCt+FJkxZjVDmrIQAu7vhUF8JK+TkPZNWGPHdhIXkMAwcN1fqmPT1ypnKRDzd36yrnj43j8yqC0HfB/0H58iUuR6k0sMK+1xQQVOkuOeOYwtCUk897y0D1gNgUezuPSup86EQ99NtNBq8sEWWPH0LevAVFe7e/cKHBBQHmIICrx9zKhr9mZpHawGggo7hlZITp3BPAA9CbSEvawfIdDcOw/vloASKnvBsTR333dktgSOFtX0h5wFVPFWvrnkK5g+FS5xK6ljMgyoel5BTH5Q4Pg1Cd0lZrRLtw/60D4S14rtq6RXlilkgDSix6eTZphtCzW6OqlznL+71fpI7XJU3bUIqA0EU2+WwKQ5CX2MQjFSOkJnfD6PTQd/6PfdHywbM5X86pFikcCudjMPIgS+mjfQUw39xAcfOmQWwemAOr3MaBHUG9SAWLLZNTna+/6xfSxF1sBF/ZVCZNWD7caoqMvsOHxONn4Sn/xFE1bg3gYGvlwDecgiEr0bCBXr4cea0vmtpmB19mgzaYll7S8aNWiwH3Fnt3ZM/QtTwk+vU9ANF6EtM6x/8XgMDw9+Hy7itraNcULgLPKLRy7/+q0U3q7+csbzCYU370rZo5uzVYPBL9fumXF2KJyaqB3jqtatTxdVWhz82AiCs6XYpdPek8DeHd1loqZuPVDpK4ZMN0nECTbeOLQU/3hsZNX5tBS2n+nQ+p8cf3RqY0EGqu6Mxw4EnncPEu5w6Ptt2Ff5JUKz0Rx0GpMp2uNw1+kmO2MCqkYpu+8+rkB13vGsFE0RiAMrhwZhSlr78FXOpaIMU23QXVhAm/5yHtK2vMM6RajS+lNXfXMEDDoekFm87rApkjh8i2OcasSt815zYDHO7e0M5gjhseRg==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['ctl01'];
+if (!theForm) {
+    theForm = document.ctl01;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+
+<script src="/bundles/MsAjaxJs?v=c42ygB2U07n37m_Sfa8ZbLGVu4Rr2gsBo7MvUEnJeZ81" type="text/javascript"></script>
+<script src="Scripts/jquery-1.10.2.min.js" type="text/javascript"></script>
+<script src="Scripts/bootstrap.min.js" type="text/javascript"></script>
+<script src="Scripts/respond.min.js" type="text/javascript"></script>
+<script src="/bundles/WebFormsJs?v=AAyiAYwMfvmwjNSBfIMrBAqfU5exDukMVhrRuZ-PDU01" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="54257D3F" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="pa92zl+YE3mRQlgROQsEJo9J20NfnONWge2jYswaylm7c3/Uj1l93M4oTO7g1e0XBJwyty2k4yTdfSQzCsuNGDbdQFi2jAdi9GUOyH8sbKrZGo0VksqQTevKT/k45L/v1lb+lEbIC86rOoEQ2oXRdwwHsAHdNMbRg2x9KZI3l+XZZ8nl4dB/qtWccl4h0sNSw9Yum1r7Oj3z39oxHj+NEQEvP6VSJ8mUmw4aVK33s7OYk3Rf0I/wLmFimMhGnyipamgOAL4AlWDAxAL33h4eVw==" />
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ctl09', 'ctl01', ['tctl00$MainContent$UpdatePanel1','MainContent_UpdatePanel1'], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+
+<div class="partnerSite group">
+
+        <div class="headerAndQuickLinks" id="pHeader">
+          <header class="partnerBranding group">
+            <div class="brandingContainer group">
+              <div class="partnerName group">
+                  <div>&nbsp; </div>
+				        <h1>
+                          <a href="https://sos.sc.gov/" title="Agency Home" class="partnerLogo">
+        		                <span class="subTitle">South Carolina</span>
+        		                <span class="title">Secretary of State</span>
+        	                </a>
+				        </h1>
+                          <div class="headerContent group">
+          	                  <div>
+                                <div id="block-headercontent">
+                                    <div><p>Mark Hammond</p></div>
+                                </div>
+                              </div>
+                        </div>
+                </div>
+                <div class="searchContainer group">
+                     <label class="visually-hidden">Search</label>
+                </div>
+            </div>
+          </header>
+         </div>
+
+     <!-------------------------------------------->  
+
+   <div class="pageHeading group" style="margin-left: -5px">
+        <div class="container" >
+            <div>
+                <div id="block-palmetto-page-title" style="margin-left: -5px">
+                    <h1><span id ="contentPageHeader"></span></h1>
+              </div>
+            </div>
+        </div>
+   </div>
+
+
+    <!-------------------------------------------->  
+        
+        <div class="container body-content" id ="BodyContent">
+            
+
+    
+    <div id="MainContent_UpdatePanel1">
+	 
+        <div class="copy"> 
+    <!--------------------------------------------------------------------->
+        
+
+    <!--------------------------------------------------------------------->
+
+        <div id="MainContent_Panel_Print">
+		
+            <!--a onclick="javascript:window.print()"><img src="Images/print.gif" width="49" height="27" border="0" class="noprint"  style="float:right;position:relative;top:5px;margin:5px;"/></a-->          
+            <div id="div_searchHome" style="height:31px;line-height:31px;float:left;display:block; ">
+                <a id="MainContent_LinkButton_NewSearch" href="javascript:__doPostBack(&#39;ctl00$MainContent$LinkButton_NewSearch&#39;,&#39;&#39;)"> Charities Search Home</a>
+            </div> 
+                <br/> <br/>
+        
+	</div>
+
+        
+
+  
+        <div class="cycleContainer">
+            <span id="MainContent_lbl_errorMSG" style="color:Red;font-weight:normal;"></span>
+        </div>
+        <div id="MainContent_Panel_CharitySearch">
+		
+            <div class="container"  >
+              <div class="row">
+                <div class="col-md-1 col-lg-1" >                  
+                </div>
+                <div class="col-xs-11 col-sm-12 col-md-11 col-lg-11 ">
+                     Name of Charity:
+                     <select name="ctl00$MainContent$dd_CharitySearchOperator" id="MainContent_dd_CharitySearchOperator" style="width:245px;">
+			<option selected="selected" value="Contains">Contains</option>
+			<option value="BeginsWith">Begins with</option>
+
+		</select>          
+                    <input name="ctl00$MainContent$txt_CharitySearchName" type="text" value="Scouts" id="MainContent_txt_CharitySearchName" style="width:250px;" />
+                    <span data-val-controltovalidate="MainContent_txt_CharitySearchName" data-val-errormessage="*" id="MainContent_RequiredFieldValidator_SearchBoardName" data-val="true" data-val-evaluationfunction="RequiredFieldValidatorEvaluateIsValid" data-val-initialvalue="" style="color:Red;visibility:hidden;">*</span>    
+                    <input type="submit" name="ctl00$MainContent$butt_Search" value="Search" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$MainContent$butt_Search&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="MainContent_butt_Search" />
+                </div>
+                
+              </div>
+            </div>
+        
+	</div>
+        <!------------------------------------------------------------------------------------------->
+           
+       <div id="MainContent_Panel_SearchResult" style="text-align:center;">
+		
+            <div>
+			<table cellspacing="2" cellpadding="4" align="Center" rules="all" border="1" id="MainContent_GridView_SearchResult" style="border-color:#DADCE0;">
+				<tr>
+					<th scope="col">&nbsp;</th><th scope="col">Search Results</th>
+				</tr><tr style="border-color:#DADCE0;">
+					<td>
+                            16
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(2054)">Girl Scouts of South Carolina- Mountains to Midlands, Inc.</a>
+                        </td>
+				</tr><tr style="background-color:#F3F3F3;border-color:#DADCE0;">
+					<td>
+                            17
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(2054)">Girl Scouts of the Congaree Area, Inc.</a>
+                        </td>
+				</tr><tr style="border-color:#DADCE0;">
+					<td>
+                            18
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(11801)">Girl Scouts of the United States of America</a>
+                        </td>
+				</tr><tr style="background-color:#F3F3F3;border-color:#DADCE0;">
+					<td>
+                            19
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(5263)">Indian Waters Council Boy Scouts of America, Inc</a>
+                        </td>
+				</tr><tr style="border-color:#DADCE0;">
+					<td>
+                            20
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(5263)">Indian Waters Council, Boy Scouts of America</a>
+                        </td>
+				</tr><tr style="background-color:#F3F3F3;border-color:#DADCE0;">
+					<td>
+                            21
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(14367)">National Boy Scouts of America Foundation</a>
+                        </td>
+				</tr><tr style="border-color:#DADCE0;">
+					<td>
+                            22
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(5019)">Palmetto Council Boy Scouts of America</a>
+                        </td>
+				</tr><tr style="background-color:#F3F3F3;border-color:#DADCE0;">
+					<td>
+                            23
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(5019)">Palmetto Council, Boy Scouts of America</a>
+                        </td>
+				</tr><tr style="border-color:#DADCE0;">
+					<td>
+                            24
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(2000)">Pee Dee Area Council of Boy Scouts of America, Inc.</a>
+                        </td>
+				</tr><tr style="background-color:#F3F3F3;border-color:#DADCE0;">
+					<td>
+                            25
+                        </td><td align="left" style="width:550px;"> 
+                             <a href="javascript:CharityInfo(2000)">Pee Dee Area Council, Boy Scouts of America #552</a>
+                        </td>
+				</tr><tr align="center">
+					<td colspan="2"><table>
+						<tr>
+							<td><a href="javascript:__doPostBack(&#39;ctl00$MainContent$GridView_SearchResult&#39;,&#39;Page$1&#39;)">1</a></td><td><span>2</span></td>
+						</tr>
+					</table></td>
+				</tr>
+			</table>
+		</div>
+          
+            &nbsp;
+            
+        
+	</div>
+         <!------------------>
+
+              <div style ="display:none">
+               <input type="submit" name="ctl00$MainContent$hButt_GetCharityDetail" value="Get Charity Detail" id="MainContent_hButt_GetCharityDetail" />
+               <input type="hidden" name="ctl00$MainContent$Hidden_CharityID" id="MainContent_Hidden_CharityID" value="0" />
+             </div>
+
+           <div class ="disclaimer">
+                  Disclaimer: The South Carolina Secretary of State’s Charities Search Webpage is provided as a service to customers to research charitable organizations on file with our office, or that have been the subject of an administrative action.&nbsp;&nbsp; Users are advised that the Secretary of State, the State of South Carolina, or any agency, office, or employee of the State of South Carolina do not guarantee the accuracy, reliability, or timeliness of the information provided, as it is the responsibility of the charity to inform the Secretary of State of any updated information.&nbsp;&nbsp; Furthermore, the information provided does not constitute legal advice.   
+           </div>
+    </div>
+
+    
+</div> 
+
+
+    <script type="text/javascript">
+      document.getElementById("contentPageHeader").innerText = "Search Charities";
+
+      function CharityInfo(CharityID) {
+         // alert(CharityID);
+          document.getElementById("MainContent_Hidden_CharityID").value = CharityID;
+          document.getElementById("MainContent_hButt_GetCharityDetail").click();
+      }
+      
+    </script>
+
+            <!--hr /-->
+            <div id="vSpacer"></div>
+         </div>
+
+        <footer class="scGovFooter group" id="pFooter">
+	        <div class="footerContainer group">
+		        <section class="links">
+			        <span><a href="https://sos.sc.gov" title="South Carolina Secretary of State Home Page">SOS.SC.gov Home</a></span>
+			        <span><a href="https://sos.sc.gov/privacy-policy">Privacy Policy</a></span>
+			        
+			        <span><a href="https://sos.sc.gov/contact-and-feedback" title="Contact Us">Contact Us</a></span>
+			       <!-- <span><a href="https://get.adobe.com/reader/" target="_blank">Download Adobe Reader</a></span> -->
+		        </section>
+
+		        <section class="copyright">
+			        Copyright ©
+			        <script type="text/javascript">
+			            var dteNow = new Date();
+			            var intYear = dteNow.getFullYear();
+			            document.write(intYear);
+			        </script> South Carolina Secretary of State
+		        </section>
+	        </div>
+        </footer>
+    <!-------------------------------------------------------------------------->
+</div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+Set_vSpacer(); Set_vSpacer2();//]]>
+</script>
+</form>
+    <script>
+        
+        function Set_vSpacer3() {
+            var f = document.getElementById("pFooter");
+            var hh = $("#pHeader").height();
+            var mch = $("#MainContent_UpdatePanel1").height();
+            var fh = $("#pFooter").height();
+
+            var vSpacer = screen.height - (hh + mch + fh);
+            //alert("screen.height:" + screen.height + "; vSpacer:" + vSpacer + "; mch:" + mch + "; hh:" + hh + "; fh:" + fh);
+            //if (vSpacer <= 0) {
+            if (fh + 27 > vSpacer) {
+                f.classList.remove("fixedBottom");
+            } else {
+                f.classList.add("fixedBottom");
+            }         
+        }
+
+        function Set_vSpacer() {
+            var f = document.getElementById("pFooter");
+            var fPosition = f.getBoundingClientRect();
+            f.classList.remove("fixedBottom");
+            //alert("window.innerHeight:" + window.innerHeight + "; " + "fPosition.bottom: " + Math.floor(fPosition.bottom));
+            if (Math.floor(fPosition.bottom)+1 < window.innerHeight) {
+                f.classList.add("fixedBottom");
+            } 
+        }
+        
+        function Set_vSpacer2() {
+            //alert("window.innerHeight:" + window.innerHeight + "; " + "fPosition.bottom: " + Math.floor(document.getElementById("pFooter").getBoundingClientRect().bottom));
+            var f = document.getElementById("pFooter");
+            f.classList.remove("fixedBottom");
+            Set_vSpacer();
+        }
+
+        Set_vSpacer();
+    </script>
+</body>
+</html>

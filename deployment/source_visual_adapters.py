@@ -20,6 +20,9 @@ def completed_names_only_result(run,result):
 def capture_result_visuals(master,result,run,deadline):
  """Measure visual-only requests separately; never alter a completed status."""
  if completed_names_only_result(run,result):return None
+ if run is not None and run.state=='SC' and result.get('_worker_identity_review'):
+  from deployment.sc_review_evidence import capture as capture_sc_review
+  if capture_sc_review(master,result,run,deadline):return None
  if run is not None and run.state=='RI' and result.get('_worker_identity_review'):
   capture_ri_review_sources(master,result,run,deadline)
   return None

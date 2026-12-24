@@ -1,0 +1,183 @@
+[
+  {
+    "file": "sc-scanned-employer-first-page.pdf",
+    "kind": "original first page excerpt, page content and original image unchanged",
+    "original_url": "https://search.scsos.com/DisplayFinancialReport?ReportType=Charity&CopyID=225496",
+    "full_source_sha256": "4bc0f7a23b483fc5e9bf0d1b83df246d67250229e82375234ffb0c2a35d8d257",
+    "expected_employer_ein": "540678752",
+    "independent_reading": "Visually read the original Form990 page1 D Employer identification number, distinct from paid preparer EIN at bottom.",
+    "fixture_sha256": "ea51b55c9836fac49932f938136a7d70c4f4207c1f8fd4d6d97909d6fbea0589"
+  },
+  {
+    "file": "me-official-alias-detail.html",
+    "source_url": "https://www.pfr.maine.gov:443/ALMSOnline/ALMSQuery/ShowDetail.aspx?DetailToken=0D7F46CC8FD6D38906BEDB4FE08ECD981110D7C11F4EE0B891B187326B58484E",
+    "source_sha256": "5b38970a8b602d5596ec25e9e6cba87e43551f88e344cedbb85ba842031a5a2b",
+    "kind": "unchanged originalHTML",
+    "organization_ein": "540678752",
+    "credential": "CO5310",
+    "indexed_name": "ORPHAN'S PROMISE",
+    "actual_legal_heading": "OPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP",
+    "fixture_sha256": "5b38970a8b602d5596ec25e9e6cba87e43551f88e344cedbb85ba842031a5a2b"
+  },
+  {
+    "file": "me-requested-organization.json",
+    "kind": "own original public-profile organization object excerpt",
+    "full_source_sha256": "43a785e735c9ab6538c38899af5ed877a55a1f4b04cec2f7ee46e8164259406f",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/540678752.json",
+    "fixture_sha256": "0d17641663589deda8b40a8d0d65c6f1222cb76ea77ab1e630c37bed9cef4184"
+  },
+  {
+    "file": "me-indexed-source-row.json",
+    "kind": "actual existing parser extraction of own original source row, no substituted fields",
+    "source_sha256": "4691878e5949c2be3c3e8d1f823493ae00777430b5c442b75f264f31b8dfbe86",
+    "source_url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/SearchResults.aspx",
+    "fixture_sha256": "d0b86691910af5873f7415d07ac3297dd362700c2dfd829da36dbae5a833738b"
+  },
+  {
+    "file": "original-reviewed-request.json",
+    "kind": "actual captured app request, credentials removed",
+    "original_file_sha256": "ea109c5eaa207af359df7259e80643fd4650e5c3ea4917b8e068f6a263fb5e95"
+  },
+  {
+    "file": "sc-original-form.html",
+    "kind": "unchanged original publicHTML",
+    "source_url": "https://search.scsos.com/charities",
+    "sha256": "ad1bce685682ec0f8cb29387ba7859fa14f8288e2db1b497d310f5f9d76da22b"
+  },
+  {
+    "file": "sc-indexed-alias-result.html",
+    "kind": "unchanged original publicHTML",
+    "source_url": "https://search.scsos.com/charities",
+    "sha256": "682bc0254c63b2648659715d23b4e4c85c1f0023f61da42e652557c73cfecd38"
+  },
+  {
+    "file": "sc-original-legal-detail.html",
+    "kind": "unchanged original publicHTML",
+    "source_url": "https://search.scsos.com/charities",
+    "sha256": "5b503e53de1dc5e0b32e03db1871a56d3086086a803a464a09916e61a0a2fb67"
+  },
+  {
+    "file": "me-article-index-detail.html",
+    "kind": "unchanged original public HTML",
+    "requested_ein": "522275294",
+    "source_url": "https://www.pfr.maine.gov:443/ALMSOnline/ALMSQuery/ShowDetail.aspx?DetailToken=492BF6E5CE301D39A995F5B36B4DE2FACCB28E0EA19060803A450E4975B39619",
+    "source_sha256": "e1f9b048a2bd209d657e00be73c891db5cbd4520f38bc2b59f36a55adf5f1188",
+    "captured_epoch": 1798077704.9033337
+  },
+  {
+    "file": "me-application-error-731386920.html",
+    "kind": "unchanged original public HTML",
+    "requested_ein": "731386920",
+    "source_url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/Error.aspx",
+    "source_sha256": "61a193c897ebbf33923f72bae38129469c70362d1705eb3788f10667552e4743",
+    "captured_epoch": 1798078006.0981498
+  },
+  {
+    "file": "me-application-error-272258044.html",
+    "kind": "unchanged original public HTML",
+    "requested_ein": "272258044",
+    "source_url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/Error.aspx",
+    "source_sha256": "61a193c897ebbf33923f72bae38129469c70362d1705eb3788f10667552e4743",
+    "captured_epoch": 1798078007.4982684
+  },
+  {
+    "file": "me-application-error-132896345.html",
+    "kind": "unchanged original public HTML",
+    "requested_ein": "132896345",
+    "source_url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/Error.aspx",
+    "source_sha256": "61a193c897ebbf33923f72bae38129469c70362d1705eb3788f10667552e4743",
+    "captured_epoch": 1798078008.78623
+  },
+  {
+    "file": "sc-original-scanned-header-ocr.json",
+    "kind": "actual OCR observations of original first-page header; confidence and boxes unchanged",
+    "source_file": "sc-scanned-employer-first-page.pdf",
+    "fixture_sha256": "adc3a40ceb2cdb0ce4711cf52284c40c1526fdbdee863eca744e26301e222f7b"
+  },
+  {
+    "file": "sc-540678752-original.jpg",
+    "kind": "unchanged original public browser pixels from own normal local worker-path source check",
+    "source_url": "https://search.scsos.com/charities",
+    "record_identifier": "P12402",
+    "requested_ein": "540678752",
+    "captured_epoch": 1798079663.7253232,
+    "source_sha256": "24287d676f78d792975c8266fef415bb6cfafe84ccf509ea12f57e8e7f055296",
+    "original_worker_result_sha256": "87a761ccc3db21d7a473a5c0c5907ba2bb8a286295e3f857138991acf494a1b2"
+  },
+  {
+    "file": "sc-540678752-worker-result.json",
+    "kind": "own original local worker result; original image stored separately, workflow diagnostics omitted",
+    "original_worker_result_sha256": "87a761ccc3db21d7a473a5c0c5907ba2bb8a286295e3f857138991acf494a1b2",
+    "fixture_sha256": "0bd28df97e860e8bfb59bc301479666d31470505cb2a5aa39c1faaf5d4296f1f"
+  },
+  {
+    "file": "sc-133563114-original.jpg",
+    "kind": "unchanged original public browser pixels from own normal local worker-path source check",
+    "source_url": "https://search.scsos.com/charities",
+    "record_identifier": "P19537",
+    "requested_ein": "133563114",
+    "captured_epoch": 1798079773.113818,
+    "source_sha256": "1075290d6cfbc2c0fd8904766ee65f2c1848efbc0495eccba9f01ce692e8b847",
+    "original_worker_result_sha256": "4752acd2d25f6f42892ef0abbcf632c1fe078612655e0bc80fe5537b1dfc826c"
+  },
+  {
+    "file": "sc-133563114-worker-result.json",
+    "kind": "own original local worker result; original image stored separately, workflow diagnostics omitted",
+    "original_worker_result_sha256": "4752acd2d25f6f42892ef0abbcf632c1fe078612655e0bc80fe5537b1dfc826c",
+    "fixture_sha256": "62c3507798e58d1fc2e25c503cef6d92c11f9cd7251b2cc6c642af5515e2d0b6"
+  },
+  {
+    "file": "sc-iona-original-scanned-990-page.pdf",
+    "kind": "original page 2 excerpt; source images and page content unchanged",
+    "requested_ein": "133508093",
+    "source_url": "https://search.scsos.com/DisplayFinancialReport?ReportType=Charity&CopyID=232931",
+    "full_source_sha256": "edc090cc12bf620440006224440e2cc5c281a2f5fa20fd3b621229d867699ddd",
+    "fixture_sha256": "5cba85ace338ebc40873fb54c838989fa7638cca5c83f1d648ca3155afad6f6b",
+    "independent_reading": "Original scanned Form 990 employer field D visibly reads 13-3508093; paid-preparer Firm EIN 13-5381990 is excluded."
+  },
+  {
+    "file": "sc-iona-original-header-ocr.json",
+    "kind": "actual OCR observation of original Iona Form 990 image, boxes/confidences unchanged",
+    "original_page": "sc-iona-original-scanned-990-page.pdf",
+    "fixture_sha256": "5eccec353a8c1a76f32427d77d56a8883975974350b5a0558c9ac29157060990"
+  },
+  {
+    "file": "sc-iona-original-label-highres-ocr.json",
+    "kind": "actual OCR observation of original Iona Form 990 image, boxes/confidences unchanged",
+    "original_page": "sc-iona-original-scanned-990-page.pdf",
+    "fixture_sha256": "1218b04f3f6c1027cf7bb20025665915091fb168ca67ad054c3317ee168aefc1"
+  },
+  {
+    "file": "me-540678752-original.jpg",
+    "kind": "unchanged original ME source browser pixels after source recovery",
+    "source_url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/ShowDetail.aspx",
+    "record_identifier": "CO5310",
+    "requested_ein": "540678752",
+    "captured_epoch": 1798081328.513206,
+    "source_sha256": "4571910f35e951a638a9c11b49aaafdd20c922eb8a9555044b8b71358018beae",
+    "original_worker_result_sha256": "f766729408d3d4a6cbb7fcd2d609ccd2f1afda71fa9fb99c22d41c8ff1ef8bf7"
+  },
+  {
+    "file": "me-540678752-worker-result.json",
+    "kind": "own original local worker result; original image stored separately, workflow diagnostics omitted",
+    "fixture_sha256": "a5aa5c4211780a10965a3f9c9d78f9a7a61da9e80b45a8f4bcb44cb04036a1e5",
+    "original_worker_result_sha256": "f766729408d3d4a6cbb7fcd2d609ccd2f1afda71fa9fb99c22d41c8ff1ef8bf7"
+  },
+  {
+    "file": "sc-affiliate-original-sparse-text-990-page.pdf",
+    "kind": "original first-page excerpt; page text overlay and original scanned image unchanged",
+    "source_url": "https://search.scsos.com/DisplayFinancialReport?ReportType=Charity&CopyID=225498",
+    "full_source_sha256": "f7e75a9fd9c3cd2e51339954c927a070c138a124273b52b02e474fe7149f3365",
+    "fixture_sha256": "c44f16f9593ffad7b320f2bc779ddff7a6e214eb28d910d4a0afa22dbfdd8d1b",
+    "requested_ein": "540678752",
+    "actual_employer_ein": "541382657",
+    "independent_reading": "Original Operation Blessing employer field D visibly reads 54-1382657; paid preparer 13-5565207 excluded. The text layer contains only Public Inspection Copy."
+  },
+  {
+    "file": "sc-bsa-original-inputs/CAPTURE.json",
+    "kind": "complete own original public HTTP search sequence; no headers, cookies or credentials",
+    "requested_ein": "221576300",
+    "fixture_sha256": "4313622bdc893c61b437bf73647f7f5ad14fa37ba1ff3f15ec652e6038639388",
+    "expected": "Unproven identity may offer the source-bound P2000 record but cannot autoaccept it."
+  }
+]
