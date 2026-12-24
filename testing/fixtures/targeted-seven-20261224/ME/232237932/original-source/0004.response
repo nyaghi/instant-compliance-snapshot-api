@@ -1,0 +1,640 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head id="Head1"><meta charset="utf-8" /><title>
+	ALMS License Information : CHILDREN'S HOSPITAL OF PHILADELPHIA FOUNDATION
+</title>
+	<link rel="stylesheet" type="text/css" href="Content/themes/base/jquery-ui.min.css?Version=2.61.2" />
+	<link rel="stylesheet" type="text/css" href="Content/font-awesome.min.css?Version=2.61.2" />
+	<link rel="stylesheet" type="text/css" href="Sauper/css?Version=2.61.2" />
+	<script type="text/javascript" src="Sauper/js?Version=2.61.2"></script>
+	<meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" />
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.9/jspdf.plugin.autotable.min.js"></script>
+	<script type="text/javascript" src="ALMSQuery/js?Version=2.61.2"></script>
+	<link rel="stylesheet" type="text/css" href="ALMSQuery/css?Version=2.61.2" />
+</head>
+<body id="section">
+	<!-- Start Skip Navigation: Accessibility Requirement -->
+	<!-- <a class="offscreen" href="#tabs" accesskey="S" title="Skip First Level Navigation: Alt+S">Skip First Level Navigation</a> -->
+	
+	<a class="offscreen" href="#page-body" accesskey="C" title="Skip All Navigation: Alt+C">Skip All Navigation</a>
+	<!-- End Skip Navigation: Accessibility Requirement -->
+	<!-- Sliver Start -->
+	<div class="statewide_message">
+		<!-- insert citizen alert -->
+	</div>
+	<div id="sliver_container">
+		<div class="sliver">
+			<h2><a href="http://www.maine.gov/">Maine.gov</a></h2>
+			<ul>
+				<li>A secure,
+				online service provided by the <span class="provided">State of Maine</span></li>
+			</ul>
+		</div>
+	</div>
+	<!-- Sliver End -->
+	<div id="container">
+		<div class="application_header">
+			<h2 class="logo"><a href="/ALMSOnline/Welcome.aspx" id="HeaderLinkText">Regulatory Licensing &amp; Permitting</a></h2>
+		</div>
+		
+		<div id="content" class="clearfix">
+			
+			<div class="crumb_trail">
+				<p>
+					<a href="Welcome.aspx">Search</a> &rarr; <a href="SearchCompany.aspx">Search Companies</a> &rarr; <a href="SearchResults.aspx">Search Result</a> &rarr; CHILDREN'S HOSPITAL OF PHILADELPHIA FOUNDATION
+				</p>
+			</div>
+			
+			<div id="page-body" class="pb" tabindex="-1">
+					<div id="maincontent1" class="article" role="main">
+						
+	
+	<input type="button" value="Print" onClick="window.print();" class="hidden_during_print">
+	<div id="detailPage">
+  <div class="relativeContainer">
+    <div class="topleft"><img src="images/state_seal_bw.gif" alt="black and white state seal" width="82" height="92"></div>
+    <div class="regulatorHeader">
+      <h2 class="regulatorName">DEPARTMENT OF PROFESSIONAL AND FINANCIAL REGULATION<br>OFFICE OF PROFESSIONAL AND OCCUPATIONAL REGULATION<br>CHARITABLE SOLICITATIONS</h2>
+      <h2 class="Name">CHILDREN'S HOSPITAL OF PHILADELPHIA FOUNDATION</h2>
+    </div>
+    <div>
+      <h2>CHARITABLE ORGANIZATION</h2>
+      <div class="DetailGroup Attributes">
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>License Number:</div>
+          </div>
+          <div class="attributeCell">CO7341</div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>Status:</div>
+          </div>
+          <div class="attributeCell"><a href="LicenseStatusDefinitions.aspx?BOARD=4076" target="_blank" title="This link opens another browser window.">Active</a><br>This license has been placed under Title 5. According to Maine Law Title 5 contained in Chapter 375, Sub Chapter 5, Section 10002, the existing license shall not expire until final determination is made by the Agency.</div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>Expiration Date:</div>
+          </div>
+          <div class="attributeCell">11/30/2026</div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>Licensed By:</div>
+          </div>
+          <div class="attributeCell">Other</div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>
+            </div>
+          </div>
+          <div class="attributeCell"><br></div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>Street Location:</div>
+          </div>
+          <div class="attributeCell">2716 SOUTH ST FL 12<br>PHILADELPHIA, PA 19146-2305<br></div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>Mailing:</div>
+          </div>
+          <div class="attributeCell">812 N PRINCE ST<br>LANCASTER, PA 17603-2732<br></div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div> Phone:</div>
+          </div>
+          <div class="attributeCell">+1 (267) 425-7526</div>
+        </div>
+      </div>
+      <div class="DetailGroup InterpretedLicenseHistory">
+        <table class="tbstriped collapsible">
+          <caption><input type="hidden" class="collapsibleCount" value="13"><input type="hidden" class="neverCollapse" value="1"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">History</h3>
+          </caption>
+          <thead class="collapsehere">
+            <tr>
+              <th>License Type</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+            </tr>
+          </thead>
+          <tbody class="collapsehere">
+            <tr>
+              <td style="background: #eee">CHARITABLE ORGANIZATION</td>
+              <td style="background: #eee">03/05/2026</td>
+              <td style="background: #eee">11/30/2026</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">*** NOT ACTIVE ***</td>
+              <td style="background: #FFF">12/01/2025</td>
+              <td style="background: #FFF">03/04/2026</td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CHARITABLE ORGANIZATION</td>
+              <td style="background: #eee">12/10/2018</td>
+              <td style="background: #eee">11/30/2025</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">*** NOT ACTIVE ***</td>
+              <td style="background: #FFF">12/01/2018</td>
+              <td style="background: #FFF">12/09/2018</td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CHARITABLE ORGANIZATION</td>
+              <td style="background: #eee">01/19/2012</td>
+              <td style="background: #eee">11/30/2018</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">*** NOT ACTIVE ***</td>
+              <td style="background: #FFF">12/01/2011</td>
+              <td style="background: #FFF">01/18/2012</td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CHARITABLE ORGANIZATION</td>
+              <td style="background: #eee">01/26/2011</td>
+              <td style="background: #eee">11/30/2011</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">*** NOT ACTIVE ***</td>
+              <td style="background: #FFF">12/01/2010</td>
+              <td style="background: #FFF">01/25/2011</td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CHARITABLE ORGANIZATION</td>
+              <td style="background: #eee">01/28/2010</td>
+              <td style="background: #eee">11/30/2010</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">*** NOT ACTIVE ***</td>
+              <td style="background: #FFF">12/01/2009</td>
+              <td style="background: #FFF">01/27/2010</td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CHARITABLE ORGANIZATION</td>
+              <td style="background: #eee">01/30/2009</td>
+              <td style="background: #eee">11/30/2009</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">*** NOT ACTIVE ***</td>
+              <td style="background: #FFF">12/01/2008</td>
+              <td style="background: #FFF">01/29/2009</td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CHARITABLE ORGANIZATION</td>
+              <td style="background: #eee">06/09/2008</td>
+              <td style="background: #eee">11/30/2008</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="DetailGroup Resolutions">
+        <h3 class="SectionHeader collapseLinkAfterMe">License/Disciplinary Action</h3>
+        <p>None.</p>
+      </div>
+    </div>
+    <div>
+      <h2>GENERAL INFORMATION</h2>
+      <div class="DetailGroup Attributes">
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>Fiscal Year</div>
+          </div>
+          <div class="attributeCell"><br></div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>Date Incorporated</div>
+          </div>
+          <div class="attributeCell"><br></div>
+        </div>
+        <div class="attributeRow">
+          <div class="attributeCell">
+            <div>State of Incorporation</div>
+          </div>
+          <div class="attributeCell"><br></div>
+        </div>
+      </div>
+      <div class="DetailGroup Filings/FILING">
+        <table class="tbstriped collapsible">
+          <caption><input type="hidden" class="collapsibleCount" value="13"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing</h3>
+          </caption>
+          <thead class="collapsehere">
+            <tr>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Received Date</th>
+            </tr>
+          </thead>
+          <tbody class="collapsehere">
+            <tr>
+              <td style="background: #eee">CO Annual Fundraising Activity Report</td>
+              <td style="background: #eee">RECEIVED</td>
+              <td style="background: #eee">03/05/2026</td>
+            </tr>
+            <tr>
+              <td style="background: #eee" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #eee"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=4B4F6400D43B87697AB6DAD00134BEBDC3B2FF521B6B9A2E5458521F0168BB27" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">The_Children39s_Hospital_of_Philadelphia_Foundation_Signed.pdf</a></td>
+                        <td style="background: #eee">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">CO Annual Fundraising Activity Report</td>
+              <td style="background: #FFF">RECEIVED</td>
+              <td style="background: #FFF">10/30/2024</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #FFF"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=2ADD18E29F2FC8F56646F973F62994E7641F0EE15CCBBAE58700536FBC87AB18" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">CHPF_AFAR.pdf</a></td>
+                        <td style="background: #FFF">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CO Annual Fundraising Activity Report</td>
+              <td style="background: #eee">RECEIVED</td>
+              <td style="background: #eee">11/07/2022</td>
+            </tr>
+            <tr>
+              <td style="background: #eee" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #eee"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=F2B8DFD20C9DD0EDD6945E6BA4F5CB9969E6E43CD97350003F48B2990EBB7CD6" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">DOC110722.pdf</a></td>
+                        <td style="background: #eee">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">CO Annual Fundraising Activity Report</td>
+              <td style="background: #FFF">RECEIVED</td>
+              <td style="background: #FFF">11/02/2021</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #FFF"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=0834C1D7A07BCA6D23695A39C6EBF3CAD4B6CD9782C008A054D3FAA7D09B75B5" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">20211102_16410201.pdf</a></td>
+                        <td style="background: #FFF">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CO Annual Fundraising Activity Report</td>
+              <td style="background: #eee">RECEIVED</td>
+              <td style="background: #eee">09/28/2020</td>
+            </tr>
+            <tr>
+              <td style="background: #eee" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #eee"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=77CBA0E2300F4E2D6FCD6CC2378BC06EF60CBAE6DF1A97D21198627A20730DFB" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">Maine_AFAR_signed_09.2020.pdf</a></td>
+                        <td style="background: #eee">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">CO Annual Fundraising Activity Report</td>
+              <td style="background: #FFF">RECEIVED</td>
+              <td style="background: #FFF">07/24/2019</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #FFF"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=2D146A31581E6C5BF1970D1BC790C476CF034B235694A7A1F015702FD25B52C4" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">CO7341.pdf</a></td>
+                        <td style="background: #FFF">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CO Annual Fundraising Activity Report</td>
+              <td style="background: #eee">RECEIVED</td>
+              <td style="background: #eee">09/14/2018</td>
+            </tr>
+            <tr>
+              <td style="background: #eee" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #eee"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=A2143DA67C3D3C502C1D3207F8CCE4AF334095D342E6FACB6DF8EC603A7D566D" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">co7341.pdf</a></td>
+                        <td style="background: #eee">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">CO Annual Fundraising Activity Report</td>
+              <td style="background: #FFF">RECEIVED</td>
+              <td style="background: #FFF">08/14/2017</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #FFF"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=7F3D712E015BF1F19D23A4C66435441A5E834B186685CD82684D6DC3741A262F" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">CO7341.pdf</a></td>
+                        <td style="background: #FFF">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CO Annual Fundraising Activity Report</td>
+              <td style="background: #eee">RECEIVED</td>
+              <td style="background: #eee">09/30/2016</td>
+            </tr>
+            <tr>
+              <td style="background: #eee" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #eee"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=E118AF82DDD1439ED173F3FD3AF638B045BE423661E5835497E2DBF0AAD96A3A" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">CO7341.pdf</a></td>
+                        <td style="background: #eee">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">CO Annual Fundraising Activity Report</td>
+              <td style="background: #FFF">RECEIVED</td>
+              <td style="background: #FFF">10/14/2015</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #FFF"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=4E385C82282F9DBB5C68EADB153575D09DB4F9A00DA4D9E6759E724AD80633FA" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">CO7341.pdf</a></td>
+                        <td style="background: #FFF">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CO Annual Fundraising Activity Report</td>
+              <td style="background: #eee">RECEIVED</td>
+              <td style="background: #eee">06/09/2014</td>
+            </tr>
+            <tr>
+              <td style="background: #eee" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #eee"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=526597BA98BC5E445A2F319FCBC3F275778FE57E0C584166609ABDACA2EA8F01" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">CO7341.pdf</a></td>
+                        <td style="background: #eee">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #FFF">CO Annual Fundraising Activity Report</td>
+              <td style="background: #FFF">RECEIVED</td>
+              <td style="background: #FFF">09/30/2013</td>
+            </tr>
+            <tr>
+              <td style="background: #FFF" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #FFF"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=19846E32C03569888EF444FD186557B1BB10103504C37132C4ECF43F742A507F" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">CO7341.pdf</a></td>
+                        <td style="background: #FFF">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background: #eee">CO Annual Fundraising Activity Report</td>
+              <td style="background: #eee">RECEIVED</td>
+              <td style="background: #eee">09/27/2012</td>
+            </tr>
+            <tr>
+              <td style="background: #eee" colspan="4">
+                <div class="DetailGroup FilingDocuments">
+                  <table class="tbstriped collapsible">
+                    <caption><input type="hidden" class="collapsibleCount" value="1"><input type="hidden" class="neverCollapse" value="0"><input type="hidden" class="autoCollapseCount" value="-1"><h3 class="SectionHeader collapseLinkAfterMe">Filing Documents</h3>
+                    </caption>
+                    <thead class="collapsehere">
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="collapsehere">
+                      <tr>
+                        <td style="background: #eee"><a href="ShowFilingDocumentDetail.aspx?SearchResultToken=1C930B3340265E546D0243DFA73B875DF33536F383984FB8050B4C1D0D1CB96E" target="_blank" title="This link opens another browser window. If you require an accessible version of this document, please contact the CHARITABLE SOLICITATIONS.">CO7341.pdf</a></td>
+                        <td style="background: #eee">Received</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div><p>The Office of Professional and Occupational Regulation is providing information about this licensee as a public service. The information on this page is a secure, primary source for license verification. The information on this page is maintained by Office staff and is updated immediately upon a change to our licensing database. The information may not show a complete history. Licensing history prior to January 1, 2000 is unavailable online.</p><p>If you need further information, contact us directly.</p></div>
+</div>
+	<div id="dataTimeStamp">
+		Date: 12/24/2026 06:17:04 AM
+	</div>
+
+
+					</div>
+			</div>
+			
+		</div>
+		<div id="pagefooter" class="clearfix">
+			<div class="footer_column">
+				<h4>Credits</h4>
+				<p>
+					<img id="SauperLogo" src="images/SauperAssociatesLogo.png?Version=2.61.2" alt="Sauper Associates, Inc. logo" width="100" height="33" />
+				</p>
+				<p>
+					Copyright © 2001 to the present,<br />
+					Sauper Associates, Inc., All rights reserved.
+				</p>
+			</div>
+			
+			<div class="footer_column">
+				
+	<h4>Information</h4>
+	<ul>
+		<li><a href="http://www.maine.gov/">Maine.gov</a></li>
+		<li><a href="https://www.pfr.maine.gov/ALMSOnline/ContactUs.aspx">Contact Us</a></li>
+		<li><a href="http://www.maine.gov/portal/policies/index.html">Policies</a></li>
+
+	</ul>
+
+			</div>
+			
+			<div class="footer_column">
+				
+				<h4>Transaction Security</h4>
+				<ul>
+					<li>
+						<a href="http://www.maine.gov/portal/policies/security.html">
+							<img id="SecurityIcon" src="images/security.gif?Version=2.61.2" width="110" height="33" alt="Transaction Security Icon" />
+						</a>
+					</li>
+				</ul>
+				
+			</div>
+		</div>
+	</div>
+	
+</body>
+</html>

@@ -4,3 +4,5 @@ registered-charities.pdf -text
 downloadable-data/* -text
 testing/fixtures/ca-unissued-20261223/*-source.txt -text
 testing/fixtures/me-sc-random30-20261224/** -text
+
+testing/fixtures/targeted-seven-20261224/** -text

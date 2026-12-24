@@ -1,0 +1,31 @@
+{
+  "query": "University of Lynchburg",
+  "tables": [
+    [
+      [
+        "Entity Name\nnorth",
+        "NV Business Id #\nnorth",
+        "Entity No.\nnorth",
+        "Entity Type\nnorth",
+        "Registered Agent Name\nnorth",
+        "Formation Date\nnorth",
+        "Status\nnorth"
+      ]
+    ],
+    [
+      [
+        "University of Lynchburg",
+        "",
+        "E19791792021-0",
+        "Foreign Entities Not Required to Register In Nevada",
+        "",
+        "12/13/2021 12:00 AM",
+        "Expired"
+      ]
+    ]
+  ],
+  "text": "PROD\nLogin\nshopping_cart\n0\nBusiness\nNotary\nMark\nRegistered Agent\nSearch for a Business\nTo proceed with your filing, please search for your entity and select it from the list of results.\nAfter searching, you should be able to:\n⭐ View Business Information\n⭐ Submit a Change\n⭐ Purchase Documents\nSearch Type\nStarts With\nRemove item\nEntity Name\nEntity Number\nNV Business ID Number\nAdvanced Search\n Reset\n Search\n\nSearch Results\nEntity Name\nnorth\n\t\nNV Business Id #\nnorth\n\t\nEntity No.\nnorth\n\t\nEntity Type\nnorth\n\t\nRegistered Agent Name\nnorth\n\t\nFormation Date\nnorth\n\t\nStatus\nnorth\nUniversity of Lynchburg\n\t\n\t\nE19791792021-0\n\t\nForeign Entities Not Required to Register In Nevada\n\t\n\t\n12/13/2021 12:00 AM\n\t\n\nExpired\n\n1\n25\nitems per page\n1 - 1 of 1 items\n\n© 2026 All Rights Reserved.\n\nPowered By",
+  "url": "https://orion.nv.gov/portal/public/#/public/nvsos/en/CaseXscreen?screen=external-GenericFilingsSearch&tabRoute=business",
+  "captured_at": "2026-12-24T11:44:30.066Z",
+  "mode": "STARTS_WITH"
+}

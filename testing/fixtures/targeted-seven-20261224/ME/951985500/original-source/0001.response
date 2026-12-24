@@ -1,0 +1,791 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head id="Head1"><meta charset="utf-8" /><title>
+	ALMS License Information : Search Companies
+</title>
+	<link rel="stylesheet" type="text/css" href="Content/themes/base/jquery-ui.min.css?Version=2.61.2" />
+	<link rel="stylesheet" type="text/css" href="Content/font-awesome.min.css?Version=2.61.2" />
+	<link rel="stylesheet" type="text/css" href="Sauper/css?Version=2.61.2" />
+	<script type="text/javascript" src="Sauper/js?Version=2.61.2"></script>
+	<meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" />
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.9/jspdf.plugin.autotable.min.js"></script>
+	<script type="text/javascript" src="ALMSQuery/js?Version=2.61.2"></script>
+	<link rel="stylesheet" type="text/css" href="ALMSQuery/css?Version=2.61.2" />
+</head>
+<body id="section">
+	<!-- Start Skip Navigation: Accessibility Requirement -->
+	<!-- <a class="offscreen" href="#tabs" accesskey="S" title="Skip First Level Navigation: Alt+S">Skip First Level Navigation</a> -->
+	
+	<a class="offscreen" href="#page-body" accesskey="C" title="Skip All Navigation: Alt+C">Skip All Navigation</a>
+	<!-- End Skip Navigation: Accessibility Requirement -->
+	<!-- Sliver Start -->
+	<div class="statewide_message">
+		<!-- insert citizen alert -->
+	</div>
+	<div id="sliver_container">
+		<div class="sliver">
+			<h2><a href="http://www.maine.gov/">Maine.gov</a></h2>
+			<ul>
+				<li>A secure,
+				online service provided by the <span class="provided">State of Maine</span></li>
+			</ul>
+		</div>
+	</div>
+	<!-- Sliver End -->
+	<div id="container">
+		<div class="application_header">
+			<h2 class="logo"><a href="/ALMSOnline/Welcome.aspx" id="HeaderLinkText">Regulatory Licensing &amp; Permitting</a></h2>
+		</div>
+		
+		<div id="content" class="clearfix">
+			
+			<div class="crumb_trail">
+				<p>
+					<a href="Welcome.aspx">Search</a> &rarr; Search Companies
+				</p>
+			</div>
+			
+			<div id="sectionnav" class="nav" role="navigation">
+				
+	
+	<h3>Search</h3>
+	<ul class="mainnav">
+		<li><a href="SearchIndividual.aspx">Individuals</a></li>
+		<li><a href="SearchCompany.aspx">Companies</a></li>
+		<li><a href="SearchSecurity.aspx">Securities</a></li>
+		<li><a href="SearchLocation.aspx">Worksite Permits</a></li>
+		<li><a href="SearchEvent.aspx">Events</a></li>
+		<li><a href="SearchUnit.aspx">Other Licenses/Permits</a></li>
+		<li><a href="SearchCase.aspx">Disciplinary Actions</a></li>
+		<li><a href="SearchCourse.aspx">Courses</a></li>
+		<li><a href="SearchProvider.aspx">Course Providers</a></li>
+
+	</ul>
+
+
+			</div>
+			
+			<div id="page-body" class="pb" tabindex="-1">
+					<div id="maincontent3" class="article" role="main">
+						
+	
+	<form method="post" action="./SearchCompany.aspx?AspxAutoDetectCookieSupport=1" onsubmit="javascript:return WebForm_OnSubmit();" id="SearchForm">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__VIEWSTATEFIELDCOUNT" id="__VIEWSTATEFIELDCOUNT" value="11" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="mArrHt8Ik00SNw95NoBJL6TEPYm00WpxhKrIX4ItFeNcM/i5EsAtc0bLtJMhqggu4ecMn8ikwdj5yuxcFVyWbjGMEGD/UP4S5foVajGLAiaEef0eEWVyBTxtkxH71UlcqehowT1lovhwVeVAWvIhO1wIrWQPW9N/6PyVjGXObjU8MZWP46uTNz4RYySl8DfKUp0QncfRji9hDu1QsgQ3CPU+gVAt/duZKRuJClAnahND9jz1xZRXE8YGCp14nCcpTslNgTGqebvs4/wdzky9admZl2QSnW0bNOb2m/UWLA63pz3SQrpTGYDOKyOz85MO2uqrIvNjnZ1zqbxMws4G80BuI3dtyJmorNhKxQpGaqEJee6f+M+d02g4ul/mHuQGZrDFrzTbki8xh63xfI9Pv4bdsVC7uZ8N8mcakQap2PkIL2dWz2uZ7KKUuyk5FQPoUSOY07lhKCgjFEskPrYq99GulLCjFJoG3mvewDNlU8KYbwwdBi6RqgcWmJ/WgF/QPcpBVxMBO/epVQ4k6Qhzu6faHph6le6l+rl4BzD6O59NnjVT5NlWhMofv+q6+g3vHlYYoI3dcx8xmEVu1hXvs7A7aDXlQ6jlzUr9BUYuISwJlBBSIo2mD/gza4ZCnELtU38QUsrnXdc63kLE1gDYLhGjzZ5COYY3tSaXf4Rl8FJ2oFgVGEMoiOT2xyZ5SxnDkCtqXH7AXhPDR8kQ1CKunAmiNrnKThO2Fvbrlzz/OYqhbpotHJG/tjFSBe7OlflyruUiPJgp+7tRM6pbittxOIsJY26iccOFei5fX1ok2CRXfzX2E/k3c4YGpogCltmTbpU1mnELBmfTYLfhokdujroCD53zXbtCL1/7PXtkLm+dznp4QI39DLtEKXR472dDI58Hfn/rYJ7MPWZW0wJHkXn5jUh+aym7JsxhrRBmWClPi/lfuOaoH+Wr5su9kY3m4jXqSmnfxZpY8rsRqLWYRHec1ecDI/wl8rfDxrRGq9Pc5ho8pwqMY4hQdbK2Lpfj" />
+<input type="hidden" name="__VIEWSTATE1" id="__VIEWSTATE1" value="cOsQq53HW7Sh3I61k/ImL/V24PqjwpG2FfddOqb9hnUGf04VutHelm87zlMyViffLKYWSg2u8nnc+WyS3+vN96nWL9WQ8GlXxreysF5AbpzQQFcQgcPfg+XmBAaIK0m17XX4SE2dm6cke7G5pF/Bg+nC07C5AZ51aLd17uBe63PFJ13mHSGHXVtQ8XUaaTsgTNHRqjxvMr80Ph13++pFk40Lr4x7gwL88vuJAGh4G8W2LsDeBLE/C88ZBioJ9MzxY9djEqoxmlAQE5Z932Pjawc0eeWH/+lEHDuMin5LmJzjXxJ4PGTK3E/R/4R/ikksYfBQKXgs7HryaG0S80sIuV+4bmH5k8OAzXvt3p03vk3+o7ky4OZvgJX0I7Usv7WHoRhkShfqQNO0V9HBuwnCWU4+NKRMv10evnW1JuZ1NutM/0QehGLsTPGF3KUyPnlGLEq3ybJuJLXSJXR9fwZWcjkwy1NwqAdrsaRlJenvN+YX4czHmrMY5HGBBxHQ5OTqEq48paFxEXWWYRu3Tt0KV7mPkFycYGQr7XT0/vAHdqXc/loc4Rsi5HJkUsZHAIqFqWqiBtuQxJU9kq3WrfLZhMl3/chE2wUk9NFnG7cpYrD8AcxvahnoB5OWXdrqv64XPI/s6ziWTo7x8HxKkybzuHhUJrt8gQk6mBsYpsk06GdRUiHZEaCvF9FZ9AVJ5jqIBbUfyzbY4lS70BXOkxBrp2PvvLwObKjQ9r0SYjcPscXZfEmu3Cd6mcDa7nNUeJARedmwtHHXUauO6Wh2LtW8KSYtkTpC8Sss0gIBL1yf0DBBPsaeurllbScDKidRFY0Jt4N/BaYr+3LHu+bBj4gpSUJyFlyriKFHpg4/WhFgGi4r8IILOMrSC0UItL++fJTqlWDn3l1qVK/yuSpMWq4uw7LfO8QbhkEVMaAWJjyLzHvaDU0C1hgUTzJOHKRbyiVO8ptkksKfxDRZL89jek+rzopIYrXRXQdJcxqFNIocvuBNHoluIUEHX/CBBKspD4Fe" />
+<input type="hidden" name="__VIEWSTATE2" id="__VIEWSTATE2" value="jGlKPluP0pahE9Y7NCAUIXZmjruvVMKX/VKlNzmU6HyeEiTW+pEbSXf4WwvyddhfvAaQcroVqalCKkjaB89xVYxRYgzqmDrQXcHvMYCaEwCn51MplW/jDE77UjDaqO/ASL9DSB/ettAtcv7XmnSKS2IOmzTQslVnRdJqD5ekQwyNlnkekZ7Noe6hfjkZR7qJt1dNBSE/g12w9QpK/NWbF+lofwNKdBCjQCBP6nd9aKjc1z5HjS0FvHoNi8zlKSAS7maq9IHHYMn0wpbQXAOOrdW3FnSIa0Mq2p7NUI+Vmpqy1S2aDMjDoDDJTuNyaTlpJz6HZgsoM+uZD6APTzhKxGQULtBY1D6kPKLHQ1OnfawXsN7WzaRTUr0LPvJUsIFil/g4cgrcB6AVX8m2//W9khBOIz3052q+v/ScvWFK3NzFQ1F95Au7Rdnnu/cZWuzkvCk7gXB96w/yJsBIkEfKZ17hgEWXymakxupKE6JBjGgfIXJPcnyXdIkoN0qgbTVJo8iyC6DbrP9Az/nb8lG2RiqkcWKMGRkfWHJKTjWQnk0LcGDTMAqeHY3CrIm4SQIp+4SL8uW1djf8AiPO66z2Hgu6/rZyR4iHh8XC9zkhhA9W1G+tfdIXc8fdIdWsBZSCC+wkdNxrlwkDUayNkuhoUIV369UlQCD2cP4W63BkKpnxTZkpK7EycfxPWnhf5kV05YJyptWwCrnVdr3WQ9H39bepEOXn0eu8BYXNqlNfoysOoiZRKo+rsp1kSQpCBKXDywXhMhvUDPWb/CvqpnloLLdw0BkNa7v9sLj4Wmny7xXviRSiKWvKtuDJaIOqKv2wABWEmRXaKGFptEy5Hz5Wx87mF9q0dmEER6kTHSyJ4nk5+d327q7xK9GNNDV576XRnc+2bn2KxgqGAG2mQikL8H9DRu8Dms9tCzz+LZlibCCGBW+FnZQTmQUvOLcRljqp7vaj0m3SOrBJoK5G2NNtbTDnpX5QIpxpar2r67QDYM82V166UBl2ffVig/aDwAId" />
+<input type="hidden" name="__VIEWSTATE3" id="__VIEWSTATE3" value="zozcKFecGyPFCBzoF+D2lrz+o1GLL0dF9yxpkrUEsWm0sQyax3A0haE3OdDpoJ/kUwYdSKhQ3EhhnEpT8Tmw7EMG8iB3ynty/nnKFMgQHXj3w4NLmP0a5YsWgZbCMGZFeubVY0LbbwzfB9bUddnpVkqONQn5/uHDIFnZ7oT8R3JDzw6qZG3IxDZbLTSA/P3G57AoslM/1pKYyhMSwWZ3X6HVAJDR/uS6s4GiZz08RT/7EmKRzF5WAyKeFnUpkl/HUqI2wcNufqY6Fytl9NpukVw5VfSzPIDnCMQsRQbr8tAc6h9GUobYXqqWej22Gq7yj4MklFngxfiMNNyMF715Y8pnJck0lHByfKnos2/IYPHCJmnlixyL8QCCVdN5YQ72G+16Ae/J3EWhW/xloe0htHnFOJh6NCdbSdlMorHsatWwNmupgBKV59nr2/AdS85sZjAfJh8uTwgA6NXh1m6HulpIz6dDMCm6pEwr1/Q8K5Ym8IlMv4zVnX3D66FaRua+Of3H1lrqBunkwFm2EqWLlgsYd0jKXD28S6HkZCiMW0zcLxmKMmHE03ombXFzGrqxY+NtgWFn4MmLz972zAh/Lq8Cxvuc5kkjFnV5ru+gLyYOshXeUA2SOLrVlpMpbWHR3gO2I7P0Mi4BzEgDbRCVxjspMOeyFIYYps7uZQdMa2BW4Tq3tdOPxIOFfIUcvPrNqMYbn/GCpqYrn9pXoPh3Sce4eQuY6i9ewk+dfr64O2AQNcPnwz4dvo8NFwiLVh6wK741JiKd7MRoAI2pZzJTjsG29t9rmZwcSIvW4UC7vjwCQN0RdhdR6jxTHQ41p6hv9JgnkY2sCS5UYQBJUaRdycbk/qqdAykaemqQETJwv/cKDK2WBT3cHVgsDbbswOSWLAHZ3KIsM7LmtJNykf7wmK+eJRnZM93vvCKU7aDO7xnEh04f54Nc7b7eMpWnm5V5TltDZYTanYOjJCkfBo0wwe7Npes76lY6ePR+Imc5uz57mKWjHmExrTlNJStarWhr" />
+<input type="hidden" name="__VIEWSTATE4" id="__VIEWSTATE4" value="73a1mnjnbUqgGJyLAKNgcto3BM7RJVr4LFziCSBTcJTJy9P1secFCSJi6WmWJOv4V1BcSRbgmgbcZTjlLdR8ogf+5N/mIIBjRZmlndkEO5joJOVT5jqG4CVlKWbwYSRIuVzTRwTE7VRa2R+vPy9wUp2/mRFwggzsG+naiX9RYQvwA9debNLDG/q3Lqzw6HzPnr0LPFThEHIAxXJ2f748R+GwjbosdbtvnpaQubWqx7y2qFF/uSqGm6m75ejhPrhXiz8g7hs53XnS1GRRMJx8csa+dsrcTtONtzWF71XC3pBYQbymhhtwwBqAaeuaDYolqF6LYywb1z6pHnxjGx40PCmhxz98RaX1dI1/LlIGt2ECXEihO50TGFl51UDcRO6kxGwKi77jqRfoFIOt7ZfhZaCkfvOv1+awMuauyobJj3oKp055omDJLGcPAOeqKDuj27oc6G3uu9RPhytXHnVXFga5Ovrgf1e/NrBYx/S9rYrD8skhzn4yo1/0+Op8adF2JDtkuAAISyQhfefZOSJCfKBiVbZRjddV5XZO+Z+8DuzVrU0WusrcqUz9fBhl8zC7xU5Wj+2B/TH78t1u+FJ5/Jes9p0tTJjpl2I+YwgtsWvI9lAXAmQ4P6unwTdEm3xPBVZ9xS5ov1VyLRwvmVoT/WAOJRtp0gsqKAUgBMsJXudLUh5r+bbjXoD+A5H3eLXPBm2RAxlIOrWSUevZ+DCKCCXCfRCgVfZ+c8T0ysE62Z0L/s589DbpNq8B/BKBUFikTEO9eCo/A5HZEMQbdMNEXDbit0qRDJY/IekuUn05ew9Eq9cTg+uoHh8/kaEHsjUYRibXQk++H4yoGN6DR86HVG4WmlIzkKvf5hBb4WjweWCO6U9GSvt8waaQRrAXcOeafUbk5xpMhPjQXsUxSvkuVAhGSWoSQuQovQG4UNbo+iCo4CrlHZ9Vi4wchR7fdpZkxtKpsw0kPGbz//0BVf/UNvLvHFbQCXNTEa76AfPph/0H5L/oO+XvfB9y3Cz25Ax5" />
+<input type="hidden" name="__VIEWSTATE5" id="__VIEWSTATE5" value="jMd/uDdb1vDLKAVRm6QaqBx6X1CT4GVqBhg8XQh+6Vqfm9b0C/B/lvNFpW/Ye1UtvHpjYStkhkof5uOQz7NLvVLyMouR91RoRUNnxwbhBbOL3g2gigr3ObvI3nwcbq7ExL/xqnYxJVuoMQ6pAiM69CT67daEU4VQZwnlbA5c5aQ9ien+eWNbfoCJomACyEuVygFBiGn+axA+bh2UBp34Wh0A7/OBLvN6FVVdtSieyDKyEKDAizS4mMzMImCAb0CUSoPKmNy8/ePh1b63gEuTZLePwgprSP8GvKzjiiQancPix624kSjvkEPzNvWTqEn2IFk+i3mFr6OCY8MNi1ue8LRDQwEa2egmYI9qW20DY9snm7bvxIbrs3xVVjn4NGozW7QEE8lwhXZmhgxu3hhII3mcQoZEC8iHcvydkv/j6yLJiDkpdjQb9+oAzvV523ueYhOgFWKZB+dix5btwu5VAcONkgAuLhV4RUijXWTas4BJYP9vFsUdNF97QgfIv9vtxPIZfF6werB0g5RFQxN+dLQMcn4hALhjG98vMjrim+5uCWkviyE+GdGrLAggAP6rFkiUEn/LFVf3xFxiqBo3Qr5Shd7oqXJe8bfw+n9UPHsEv8ZLMwxUQzH/layf/SP/7dNJxlvdWflDTtM0uCavh9oxF+G10zidgxg4qZdJmn5VM0tjOgWIGiDYZruBZc7IIokfvqXgZ2mbxRnNACqJqujZ1ZnVEL+EM6oarBDSzAQu5UkImLUFbbzPGyAw6j91y1kyXzoN5B0ZKaR4e8eOsRba1QyPUqaJIr/tLSrkcORLPzrzekYDzWPOtk3LU2Q+kXo7h+DGf9j2GB4s9ZOpehtJ0DsVU3dAcluWYBxa8I9zFHlwALrT3C7DLuPLAE5Vn+csv9L4SVHdMOlvzfUuCQ/zT+zxPZEL8u1+SiVLtcQ9zI7x8VF1nIQRXr0WNZo7M8k0zXB3QaU4hR7Aj9C6AFkqCYgWtRToGXDI1yJoTVPUPeVlIgQCmukLpBoPCk1J" />
+<input type="hidden" name="__VIEWSTATE6" id="__VIEWSTATE6" value="vfN1nIzN3iTuR9Je9DhvND2M5zyBFvkOHk3BnfHa5juAL/cud7S+dSFibPMcP8rhsVHLtuzLzacqgURk3PSG0/Arv7B1Tn8XC1MfAkjKpnK/btzeFBzaKyac63pLnx2aXjwBZ2EdOZPXAIwOM7bdzen7GNj+oTtN8HHJpKkF+QCfflkdxvEVdrcwfnR50rimGQMPXAbZKPzzUUz7O5xu17xO7ZolmG/6FjK6ktCsamxTxe23ca5l/DPIUSsE1z+rqwj4zXWq1phnvNkN1tDYp7NLkfSDCsoB3nXxmvYrkRno/Vm4DhaO1NMnXwmkAtGPMV1QtBjcTIfW9exVjWn6QTD5Nm+lEi7o85q1uscQ7H9hsMwwJo2IvwnhIKwVx9FWUz1+z6JAKWU20EaKaHbFX1I96YaGBBRn3nFNoJ6prXnyIrUXdi9XAq8K482F7JvUTxzIpRwp+mNVMrcA/VPlkmqvAu8NPXqm8pod2lHaz3kqtQVmYM+3WLwlSVCVt7uZeejH7ukb+MOlcXEeHzZUP5ZgNku+VZKAfHqKGiBG+u44Ji0w9adzNJJlNQDAZQHiQ69jY0p7SYSEz1mfU8blXgVl25S4LcopRZOeDbPeC2AHf/SSZM8DV/omNIF6wgt4bf7hOo4LP6Zj/NUwtryKtOCJovifrD9ifJad5R5lBRpkEusttiX31IwhS5QYGIWTOtTQa534aQMznYHx59UNz3f48dYTVrROswz14i8nJldIUkv2ciF5AU/+VC2h2nRsqsHAQSAqabHv21kbGuJLhbpeDKXNWcuQ5f65psLyrHZs3KxzeEKBeRsKbydH894nDqLEZpt2Y9AuES9zY9jK3n/cGOl3UhH0rhtgVMJAiENtLnu0C+12DBHN4kpOCABQB5q5mEksLNqnpdPLhpbMR4WWJlfoAFPu8DFGQjfZS74d9V5fMRUUkx/k+LYMMQjRj78t2DjkRK55x1dQkPnI6JZdx6Ai1vpiEp9DkvHV2mJR20dHEBrNIwvfVRV7WtCt" />
+<input type="hidden" name="__VIEWSTATE7" id="__VIEWSTATE7" value="fq5239BBiBOzEkK9T8R9yXu4AsjUxlTix7ezrAJvyfefKcQoLRHQLJywlCB8bxfq4xQ3/ss8QzNBbZYpbLaJpsEg/2uGayNlnYeM8YzASBlwBs7xHAftUWnVxQdV2z5XyJzJumVahAW8e6sht/an8UwMCwgyY31plVpujFKDxQF4oPbSznjQknsCpX+i4jpfJvjDvOafFUYlxpJZgZbGGIhVHiNuI/n2Cr3HyXdrNUtF0JBR6r1hSADtXDlJocS5LPp9BmSdDmddlt1dVXU2mDSU1m5JWU+jjvZMOIhgNWSE7xblN8oNjGGbw56LXHgku7ZkTjQQ5Xz/b310c09FP3Ci9lMqTg/VvTxHnN8pk/Dzox0KHdesXxgvE1FsURpGq0SX3pBueh4sTx4X0P0sqEhxpOe1/O5cRKwFbnsbjzbiczCNv28+ID4EbNta4o//nqk/AqffjYfPpE/8/b1rhVNdVq9bJZizx+efLaS0lKm5RYsotLTreBkk6BJDGZbAx2XugLl04keTb4tZ/3tH7JqE29mcgINiWHbug34JWcM2EvKcOOA4fYRzbW0LQhp7m5ptCi/qvOtUeqQBrgMHtXTL8A1RVwgAROX012xI+ooKch8Eox2JQP4nvE4efubhIs3l0OsEROSUFzXoRubpmGas17NzdqNDtji+LCOfa99WAsPWqo7ILn5MdaOPDf9oG2t2wbJLZjVru16cMyTWY1Gn2AfhHdFiJ8woAk2DX+CJd1eJ6s6Cdg7rsMA1x6Zuz6qwrrV9bKgWQeSnq/ov6Gt8y/XnF88PrxxIqFRRKimtttuniPJ5qquwvx/pfXtBPkudkVFp/PwrwdLm+p1SbquXqkL5nRJWzdI0LZ2F6/pwMxkdsL8IEZQoZsc9wxucHoI5v0Un5cJAJ8nO3p7+JqyPcSycyiYIzIH0vBkdppyX3ZaLAHu+jVjG3dBeGmLF7hODCcLzbmxUKfI60zpjGc5bm+7w7hla/zchS2XnD2jl+i24mrHaMsInJJH3Obkm" />
+<input type="hidden" name="__VIEWSTATE8" id="__VIEWSTATE8" value="XiETbgfSvppSsFllEXHVSm99e06HARTHvUEx3X2NzHVG+/wpw7G5QKOd2fteCy/g/sCZpGSrtDPrsVzNfeJ+M603lnpmTztqcy3aDsjsSyY4/WMPTMSRsz5rRpaJYQXaVmp0WET7sm3lz/DVxwn8ttHojzR1l8dY2TvHZskKh/8t1585i4b1NByboqi3mXAbFKqLpeEuB3kHVXCyWMhy+aN27X8LooXVG9c3yNq1Y5zQHBz2xRYfRBHCZLcaYd6LUz+sqraTRs7uU2sy6VFDjUjVuutOnn8XLxsxd8mFLYetjW4IY1eEmStAVHOUsySiM1Y71+kLPqKimsfAo6UdOtU8iu8AB6Yr2uJgdMbcDt3gLSxCN/OrSR4BqaAUXiYB8vmBemPmPbbUPxBfTCDNrYD81YjQPlrYa4YF59+6uu+hyJLkShOYSO0sKFHOgf3L7lrec+b+UkkOYiu5M+w2vz/s5avxEmQCfA7dgec33MPJCx8z1CKxmb96f92sZB0HckXH6Yqj1qFlyzOKPJVCHYYaG0jEqoyodpz4V/uEbceQsmkmRARDbo03hn4C3jPJTpdMyyzFhDjPALkPqS9wzI0r6qd8Lm3qhUKu4TF0XM0r7g4bp4KkyzJ1/QPHhiJYGigQYyNbfYL8hqOc4IgMgJrM+XYlXaMqbqYUMvEldHfWdUPTLlm/zJhLfokFSR55SnJDXBW6k4g24ddyfDuO9lqVMRM3ExwHuNsKFCMD1lWEicIf5vD/VHsQDxl3bGH0yfD0J5B70G1VZlGMfj0xyB3kaRdqXL/iSpp19kOpkWhM+4i6WGvCv37/5hcCBgnU4gnx0jyRnEFOzXGpRSD1Ti1N3qIhhfkl1pqsIiIZxwaojiSSYbNWn9N1ivN1r8EqMY7Bnu+D8ljoUiSKRlhQTp8SsT0iUa+g9sBjEbxhSV9vzR+Q0UMBHoPwsEzM4E52ftiZDkPfvyLJzV4c9ce/7AWo+sojrCFSwhWwmDtFxGUzRnx3CtTBEbA/te7G0Kba" />
+<input type="hidden" name="__VIEWSTATE9" id="__VIEWSTATE9" value="r80wfSEojWWsrqhqwUI+9AgFtDJ8AIgNepaa6A0SqmPAzSM29mSE9YoF/QBk14EcpxcnfU3+lL5s3MHdQ2GakSWjmBIAkfOha1FOQxKfnC1dxQLIsBxPGyLUM4U6A+D/YOvNMIawoDTpqb3KFP9HG4wvq390kE8SnR09rfQu7o6Q1tCWBuPyjuXQQHdkhRmtcw/uDtvIZ+D5BgDjE60J9FeCD94vhQqjje4TOgjSEAZo0noFy0U3YdQJZZ3hNokrUuiBvZE3VkiykWt2WL2fCfw6Yjm/6e3f6p4QMwFMOELURTk6W7yeiCcQzhaBq+jDTzBWOHsH2G1Kwo/oZAlfcpUGP5IwpXIkI/aHD6I4KxmQjq5yI6nEZf0aeayBgUA71ZjIrXGrPT1swHqFoExPfgeTttakJE+PYKptexljJWia05rhc8ovxmeHdrfYN8Y/ceC7KVLKjb5jMqbvNbn0INrtGltj2fk/Swh7A7Po+RinDjKxwEB74n80qdYzEC02c+EqAk1pB4jOrF+xyYeLWpxEY8Z26HuL1JkBWnnZJB0EAyqjVdYchJRCExCeBvuuUFTtfLjAeloqEYMoIRIS2YBOQvZXJESoNrHa7CW5d2Js+4Uw2LDPqNlfXJI/NMvftU3YuYv1cyz6mX74boh9eZww4/ogLvRz+CKmqx+Mp04RK3JljNS4RecrtYzeWxPcYbLWPTB1soPCAi0tRzA9GD3vRYn0y/WzhRARVCMq0FA4pp3e9teso0dKPMakRdkxNo3A5Ug4YRfEovwsphuecOtAgjo1cY0RAuL5t+99UQqrEOfyGRrZNH6o6E7fu7Yo3b2pSRK6eJqgoaZ4rlWW0+t36CMxtBVWDkRQTD63SYbv6ySl+jFcO7PbjYqFXEgO59NIuPZgelccxLz3t1YDwqWUhthTbkLQAJIJACM76s4k7QeLdtJMyM5/CUG8ZDSuSWhq2zbV1pQcCdQjYBhZ0ruDslaO2DdOatjGLsZplQuKAfJqHz/TL2Mi/zXBJx0m" />
+<input type="hidden" name="__VIEWSTATE10" id="__VIEWSTATE10" value="BM5dGkOnfPJimi06Ic0DBPeEsnb2r+3aiwpeQW3y8DLAGEBeJaZnIZv4x4+qStRpPx4Wctqzf9owr5A61hgXGqF/ACFda6yH7m6ugymnR71VSeMQkPkm+nvT4EBfJUurHwRidRZ7KZXUhbXwkdQvJkD/xZTGD7MAmX0GrBej9wF4n5UVNHZhQ+NXIGVeWpLD1uSh1aUXzYX6c+8aalO7q3xUZo0uFYZIXgCnl2qlR1Ln1oE942mC/MrSLKB/dkFsQuNvK3JDb0O94x/YTzaWxXKx8nngVmrGHw8zYu1ByfWPzqvOiAtqSnQA1z3coNiTEVP9MoQR99W5Xw1EmJUpMA==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['SearchForm'];
+if (!theForm) {
+    theForm = document.SearchForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/ALMSOnline/ALMSQuery/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZCaq-lMjJyOZOvTLVwAG31Mwtjh9lIi2yCY1Z8A-teBTZ9iLMjka8GanrkZ0GwwdWCyW8OS0XiUKY7Qd9-dxpPM_JeE5AlYx9P-D-d80nneN0&amp;t=639319914987442921" type="text/javascript"></script>
+
+
+<script src="/ALMSOnline/ALMSQuery/WebResource.axd?d=x2nkrMJGXkMELz33nwnakFncGUp1hFnQDzzlxThDSX3ymsKmmNNPTHEk5BAktAeEADfho7EwXtZAoA3L9bh1armjy6rs_24p9mrELJt6dRcSA2YOfYFRTWWClcxKvWFCUXL7tJ4YgYnAWSK7GuEO5w2&amp;t=639319914987442921" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="EA6B06E7" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__PREVIOUSPAGE" id="__PREVIOUSPAGE" value="iXW7D_j4l3yQNbMsHG6R9BKaZjeqMSffYdBT-rEeHtsGRVW_-DVi5M6nKe8bH6hcLwKPM6BN0B46HOZNmpRNL-sQ03t3C1cqSj8mblbb1bJOJrcXmhmmLAXrssCnTebEioqRBc35dwjJNFq3gkpIiPG6Pa7KpYzi5NjjvGGtKvM1" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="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" />
+</div>
+		<h2>
+			Search Companies</h2>
+		<p>
+			
+		</p>
+		<div id="searchPanel" onkeypress="javascript:return WebForm_FireDefaultButton(event, &#39;btnSearch&#39;)">
+	
+			
+			<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scDepartment" id="label_scDepartment">Department</label>
+		</div><div class="form_input">
+			<select name="ctl00$ctl00$mainContent$mainContent$scDepartment" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ctl00$mainContent$mainContent$scDepartment\&#39;,\&#39;\&#39;)&#39;, 0)" id="scDepartment">
+				<option selected="selected" value="">ALL</option>
+				<option value="DAFS">ADMIN. AND FINANCIAL SERVICES</option>
+				<option value="DHHS">HEALTH AND HUMAN SERVICES</option>
+				<option value="MOCA">OFFICE OF COMMUNITY AFFAIRS</option>
+				<option value="DPFR">PROF. AND FINANCIAL REGULATION</option>
+				<option value="DPS">PUBLIC SAFETY</option>
+
+			</select><noscript>
+				<input type="submit" name="ctl00$ctl00$mainContent$mainContent$ctl99" value="Refresh Department" />
+			</noscript>
+		</div>
+	</div>
+	
+			<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scAgency" id="label_scAgency">Agency</label>
+		</div><div class="form_input">
+			<select name="ctl00$ctl00$mainContent$mainContent$scAgency" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ctl00$mainContent$mainContent$scAgency\&#39;,\&#39;\&#39;)&#39;, 0)" id="scAgency">
+				<option selected="selected" value="">ALL</option>
+				<option value="BCHO">BLDG CODES &amp; HOUSING OPPORTNTY</option>
+				<option value="DBCS">BUILDING CODES AND STANDARDS</option>
+				<option value="OMP">CANNABIS POLICY</option>
+				<option value="CCP">CONSUMER CREDIT PROTECTION</option>
+				<option value="RCP">DIV OF ENVIRONMENTAL HEALTH</option>
+				<option value="DLRS">DIV OF LICENSING AND REG.</option>
+				<option value="FMO">FIRE MARSHAL&#39;S OFFICE</option>
+				<option value="GCU">GAMBLING CONTROL UNIT</option>
+				<option value="HIP">HEALTH INSPECTION PROGRAM</option>
+				<option value="HHO">HOME HEATING OIL CONTRACTS</option>
+				<option value="INS">INSURANCE</option>
+				<option value="MSP">MAINE STATE POLICE</option>
+				<option value="OLR">OFFICE OF PROF. AND OCC. REG.</option>
+
+			</select><noscript>
+				<input type="submit" name="ctl00$ctl00$mainContent$mainContent$ctl101" value="Refresh Agency" />
+			</noscript>
+		</div>
+	</div>
+	
+			<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scRegulator" id="label_scRegulator">Regulator (required)<span id="scRegulator_cv" class="error" style="display:none;"> (*)</span></label>
+		</div><div class="form_input">
+			<select name="ctl00$ctl00$mainContent$mainContent$scRegulator" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ctl00$mainContent$mainContent$scRegulator\&#39;,\&#39;\&#39;)&#39;, 0)" id="scRegulator">
+				<option selected="selected" value="-1">&#160;</option>
+				<option value="">ALL</option>
+				<option value="4110">ACCOUNTANCY</option>
+				<option value="6711|AD">ADULT DAY SERVICES FACILITIES</option>
+				<option value="421">ADULT USE CANNABIS PROGRAM</option>
+				<option value="4350">ALCOHOL &amp; DRUG COUNSELORS</option>
+				<option value="6711">ASSISTED HOUSING</option>
+				<option value="6711|AL">ASSISTED LIVING FACILITIES</option>
+				<option value="4702">BARBERING AND COSMETOLOGY</option>
+				<option value="6706">BEHAVIORAL HEALTH</option>
+				<option value="4520">BOILER AND PRESSURE VESSEL</option>
+				<option value="4076">CHARITABLE SOLICITATION</option>
+				<option value="1300">CODE ENFORCEMENT</option>
+				<option value="1030">CONSUMER CREDIT PROTECTION</option>
+				<option value="4220">ELECTRICIANS</option>
+				<option value="4530">ELEVATOR AND TRAMWAY</option>
+				<option value="8004">FANTASY CONTESTS</option>
+				<option value="5021">FMO ENTERTAINMENT</option>
+				<option value="5031">FMO FIRE SPRINKLERS</option>
+				<option value="5022">FMO FIREWORKS AND EXPLOSIVES</option>
+				<option value="4320">FUEL</option>
+				<option value="4230">FUNERAL SERVICES</option>
+				<option value="6715">HOME AND COMMUNITY SERVICES</option>
+				<option value="6713|HHA">HOME HEALTH AGENCIES</option>
+				<option value="2025">HOME HEATING OIL CONTRACTS</option>
+				<option value="6713|HSA">HOSPICE AGENCIES - VOLUNTEER AND STATE</option>
+				<option value="1040">INSURANCE</option>
+				<option value="4360">MANUFACTURED HOUSING</option>
+				<option value="420">MEDICAL CANNABIS PROGRAM</option>
+				<option value="6713">MEDICAL FACILITIES</option>
+				<option value="6706|MH">MENTAL HEALTH AGENCIES AND SITES</option>
+				<option value="329">MOTOR VEHICLE INSPECTION UNIT</option>
+				<option value="6725">PERSONAL CARE</option>
+				<option value="4380">PHARMACY</option>
+				<option value="4460">PLUMBERS</option>
+				<option value="2458">RADON SERVICE PROVIDER</option>
+				<option value="4695">REAL ESTATE APPRAISERS</option>
+				<option value="4060">REAL ESTATE COMMISSION</option>
+				<option value="4077">REGULATION OF TRANSIENT SALES</option>
+				<option value="6711|RC">RESIDENTIAL CARE FACILITIES</option>
+				<option value="6706|SA">SUBSTANCE USE DISORDER AGENCIES AND SITES</option>
+				<option value="6714">TEMPORARY NURSE AGENCIES</option>
+				<option value="2450">TOBACCO RETAIL LICENSING</option>
+				<option value="8000">XRAY REGISTRATION</option>
+
+			</select><noscript>
+				<input type="submit" name="ctl00$ctl00$mainContent$mainContent$ctl103" value="Refresh Regulator " />
+			</noscript>
+		</div>
+	</div>
+	
+			<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scCompanyName" id="label_scCompanyName">Company Name</label>
+		</div><div class="form_input">
+			<input name="ctl00$ctl00$mainContent$mainContent$scCompanyName" type="text" maxlength="30" id="scCompanyName" /><span><input id="ctl00_ctl00_mainContent_mainContent_ctl24_0" type="radio" name="ctl00$ctl00$mainContent$mainContent$ctl24" value="BW" checked="checked" /><label for="ctl00_ctl00_mainContent_mainContent_ctl24_0">Begins with</label><input id="ctl00_ctl00_mainContent_mainContent_ctl24_1" type="radio" name="ctl00$ctl00$mainContent$mainContent$ctl24" value="C" /><label for="ctl00_ctl00_mainContent_mainContent_ctl24_1">Contains</label></span>
+		</div>
+	</div>
+	
+			<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scLicenseNo" id="label_scLicenseNo">License Number</label>
+		</div><div class="form_input">
+			<input name="ctl00$ctl00$mainContent$mainContent$scLicenseNo" type="text" maxlength="15" id="scLicenseNo" />
+		</div>
+	</div>
+	
+			<div class="pnlAdditionalOptions">
+				<input name="ctl00$ctl00$mainContent$mainContent$iShowAdditionalOptions" type="hidden" id="iShowAdditionalOptions" class="showAdditionalOptions" value="false" />
+				<input name="ctl00$ctl00$mainContent$mainContent$iAdditionalOptionsSaved" type="hidden" id="iAdditionalOptionsSaved" class="additionalOptionsSaved" value="false" />
+				<div id="pnlBoardAttributes" style="font-weight:bold;">
+
+	</div>
+				<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scProfessionCategory" id="label_scProfessionCategory">Business Type</label>
+		</div><div class="form_input">
+			<select name="ctl00$ctl00$mainContent$mainContent$scProfessionCategory" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ctl00$mainContent$mainContent$scProfessionCategory\&#39;,\&#39;\&#39;)&#39;, 0)" id="scProfessionCategory" disabled="disabled" class="aspNetDisabled">
+				<option selected="selected" value="">ALL</option>
+
+			</select><noscript>
+				<input type="submit" name="ctl00$ctl00$mainContent$mainContent$ctl105" value="Refresh Business Type" />
+			</noscript>
+		</div>
+	</div>
+	
+				
+				<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scCountry" id="label_scCountry">Country</label>
+		</div><div class="form_input">
+			<select name="ctl00$ctl00$mainContent$mainContent$scCountry" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ctl00$mainContent$mainContent$scCountry\&#39;,\&#39;\&#39;)&#39;, 0)" id="scCountry">
+				<option selected="selected" value="">ALL</option>
+				<option value="US">UNITED STATES</option>
+				<option value="CA">CANADA</option>
+				<option value="AF">AFGHANISTAN</option>
+				<option value="AX">ALAND ISLANDS</option>
+				<option value="AL">ALBANIA</option>
+				<option value="DZ">ALGERIA</option>
+				<option value="AS">AMERICAN SAMOA</option>
+				<option value="AD">ANDORRA</option>
+				<option value="AO">ANGOLA</option>
+				<option value="AI">ANGUILLA</option>
+				<option value="AQ">ANTARCTICA</option>
+				<option value="AG">ANTIGUA AND BARBUDA</option>
+				<option value="AR">ARGENTINA</option>
+				<option value="AM">ARMENIA</option>
+				<option value="AW">ARUBA</option>
+				<option value="AU">AUSTRALIA</option>
+				<option value="AT">AUSTRIA</option>
+				<option value="AZ">AZERBAIJAN</option>
+				<option value="BS">BAHAMAS</option>
+				<option value="BH">BAHRAIN</option>
+				<option value="BD">BANGLADESH</option>
+				<option value="BB">BARBADOS</option>
+				<option value="BY">BELARUS</option>
+				<option value="BE">BELGIUM</option>
+				<option value="BZ">BELIZE</option>
+				<option value="BJ">BENIN</option>
+				<option value="BM">BERMUDA</option>
+				<option value="BT">BHUTAN</option>
+				<option value="BO">BOLIVIA, PLURINATIONAL STATE OF</option>
+				<option value="BQ">BONAIRE, SINT EUSTATIUS AND SABA</option>
+				<option value="BA">BOSNIA AND HERZEGOVINA</option>
+				<option value="BW">BOTSWANA</option>
+				<option value="BV">BOUVET ISLAND</option>
+				<option value="BR">BRAZIL</option>
+				<option value="IO">BRITISH INDIAN OCEAN TERRITORY</option>
+				<option value="BN">BRUNEI DARUSSALAM</option>
+				<option value="BG">BULGARIA</option>
+				<option value="BF">BURKINA FASO</option>
+				<option value="BI">BURUNDI</option>
+				<option value="KH">CAMBODIA</option>
+				<option value="CM">CAMEROON</option>
+				<option value="CV">CAPE VERDE</option>
+				<option value="KY">CAYMAN ISLANDS</option>
+				<option value="CF">CENTRAL AFRICAN REPUBLIC</option>
+				<option value="TD">CHAD</option>
+				<option value="CL">CHILE</option>
+				<option value="CN">CHINA</option>
+				<option value="CX">CHRISTMAS ISLAND</option>
+				<option value="CC">COCOS (KEELING) ISLANDS</option>
+				<option value="CO">COLOMBIA</option>
+				<option value="KM">COMOROS</option>
+				<option value="CG">CONGO</option>
+				<option value="CD">CONGO, DEMOCRATIC REPUBLIC OF THE</option>
+				<option value="CK">COOK ISLANDS</option>
+				<option value="CR">COSTA RICA</option>
+				<option value="CI">COTE D&#39;IVOIRE</option>
+				<option value="HR">CROATIA</option>
+				<option value="CU">CUBA</option>
+				<option value="CW">CURACAO</option>
+				<option value="CY">CYPRUS</option>
+				<option value="CZ">CZECH REPUBLIC</option>
+				<option value="DK">DENMARK</option>
+				<option value="DJ">DJIBOUTI</option>
+				<option value="DM">DOMINICA</option>
+				<option value="DO">DOMINICAN REPUBLIC</option>
+				<option value="EC">ECUADOR</option>
+				<option value="EG">EGYPT</option>
+				<option value="SV">EL SALVADOR</option>
+				<option value="GQ">EQUATORIAL GUINEA</option>
+				<option value="ER">ERITREA</option>
+				<option value="EE">ESTONIA</option>
+				<option value="ET">ETHIOPIA</option>
+				<option value="FK">FALKLAND ISLANDS (MALVINAS)</option>
+				<option value="FO">FAROE ISLANDS</option>
+				<option value="FJ">FIJI</option>
+				<option value="FI">FINLAND</option>
+				<option value="FR">FRANCE</option>
+				<option value="GF">FRENCH GUIANA</option>
+				<option value="PF">FRENCH POLYNESIA</option>
+				<option value="TF">FRENCH SOUTHERN TERRITORIES</option>
+				<option value="GA">GABON</option>
+				<option value="GM">GAMBIA</option>
+				<option value="GE">GEORGIA</option>
+				<option value="DE">GERMANY</option>
+				<option value="GH">GHANA</option>
+				<option value="GI">GIBRALTAR</option>
+				<option value="GR">GREECE</option>
+				<option value="GL">GREENLAND</option>
+				<option value="GD">GRENADA</option>
+				<option value="GP">GUADELOUPE</option>
+				<option value="GU">GUAM</option>
+				<option value="GT">GUATEMALA</option>
+				<option value="GG">GUERNSEY</option>
+				<option value="GN">GUINEA</option>
+				<option value="GW">GUINEA-BISSAU</option>
+				<option value="GY">GUYANA</option>
+				<option value="HT">HAITI</option>
+				<option value="HM">HEARD ISLAND AND MCDONALD ISLANDS</option>
+				<option value="VA">HOLY SEE (VATICAN CITY STATE)</option>
+				<option value="HN">HONDURAS</option>
+				<option value="HK">HONG KONG</option>
+				<option value="HU">HUNGARY</option>
+				<option value="IS">ICELAND</option>
+				<option value="IN">INDIA</option>
+				<option value="ID">INDONESIA</option>
+				<option value="IR">IRAN, ISLAMIC REPUBLIC OF</option>
+				<option value="IQ">IRAQ</option>
+				<option value="IE">IRELAND</option>
+				<option value="IM">ISLE OF MAN</option>
+				<option value="IL">ISRAEL</option>
+				<option value="IT">ITALY</option>
+				<option value="JM">JAMAICA</option>
+				<option value="JP">JAPAN</option>
+				<option value="JE">JERSEY</option>
+				<option value="JO">JORDAN</option>
+				<option value="KZ">KAZAKHSTAN</option>
+				<option value="KE">KENYA</option>
+				<option value="KI">KIRIBATI</option>
+				<option value="KP">KOREA, DEM PEOPLE&#39;S REPUBLIC OF</option>
+				<option value="KR">KOREA, REPUBLIC OF</option>
+				<option value="KW">KUWAIT</option>
+				<option value="KG">KYRGYZSTAN</option>
+				<option value="LA">LAO PEOPLE&#39;S DEMOCRATIC REPUBLIC</option>
+				<option value="LV">LATVIA</option>
+				<option value="LB">LEBANON</option>
+				<option value="LS">LESOTHO</option>
+				<option value="LR">LIBERIA</option>
+				<option value="LY">LIBYA</option>
+				<option value="LI">LIECHTENSTEIN</option>
+				<option value="LT">LITHUANIA</option>
+				<option value="LU">LUXEMBOURG</option>
+				<option value="MO">MACAO</option>
+				<option value="MK">MACEDONIA</option>
+				<option value="MG">MADAGASCAR</option>
+				<option value="MW">MALAWI</option>
+				<option value="MY">MALAYSIA</option>
+				<option value="MV">MALDIVES</option>
+				<option value="ML">MALI</option>
+				<option value="MT">MALTA</option>
+				<option value="MH">MARSHALL ISLANDS</option>
+				<option value="MQ">MARTINIQUE</option>
+				<option value="MR">MAURITANIA</option>
+				<option value="MU">MAURITIUS</option>
+				<option value="YT">MAYOTTE</option>
+				<option value="MX">MEXICO</option>
+				<option value="FM">MICRONESIA, FEDERATED STATES OF</option>
+				<option value="MD">MOLDOVA, REPUBLIC OF</option>
+				<option value="MC">MONACO</option>
+				<option value="MN">MONGOLIA</option>
+				<option value="ME">MONTENEGRO</option>
+				<option value="MS">MONTSERRAT</option>
+				<option value="MA">MOROCCO</option>
+				<option value="MZ">MOZAMBIQUE</option>
+				<option value="MM">MYANMAR</option>
+				<option value="NA">NAMIBIA</option>
+				<option value="NR">NAURU</option>
+				<option value="NP">NEPAL</option>
+				<option value="NL">NETHERLANDS</option>
+				<option value="AN">NETHERLANDS ANTILLES</option>
+				<option value="NC">NEW CALEDONIA</option>
+				<option value="NZ">NEW ZEALAND</option>
+				<option value="NI">NICARAGUA</option>
+				<option value="NE">NIGER</option>
+				<option value="NG">NIGERIA</option>
+				<option value="NU">NIUE</option>
+				<option value="NF">NORFOLK ISLAND</option>
+				<option value="MP">NORTHERN MARIANA ISLANDS</option>
+				<option value="NO">NORWAY</option>
+				<option value="OM">OMAN</option>
+				<option value="PK">PAKISTAN</option>
+				<option value="PW">PALAU</option>
+				<option value="PS">PALESTINE, STATE OF</option>
+				<option value="PA">PANAMA</option>
+				<option value="PG">PAPUA NEW GUINEA</option>
+				<option value="PY">PARAGUAY</option>
+				<option value="PE">PERU</option>
+				<option value="PH">PHILIPPINES</option>
+				<option value="PN">PITCAIRN</option>
+				<option value="PL">POLAND</option>
+				<option value="PT">PORTUGAL</option>
+				<option value="PR">PUERTO RICO</option>
+				<option value="QA">QATAR</option>
+				<option value="RE">REUNION</option>
+				<option value="RO">ROMANIA</option>
+				<option value="RU">RUSSIAN FEDERATION</option>
+				<option value="RW">RWANDA</option>
+				<option value="BL">SAINT BARTHELEMY</option>
+				<option value="SH">SAINT HELENA</option>
+				<option value="KN">SAINT KITTS AND NEVIS</option>
+				<option value="LC">SAINT LUCIA</option>
+				<option value="MF">SAINT MARTIN (FRENCH PART)</option>
+				<option value="PM">SAINT PIERRE AND MIQUELON</option>
+				<option value="VC">SAINT VINCENT AND THE GRENADINES</option>
+				<option value="WS">SAMOA</option>
+				<option value="SM">SAN MARINO</option>
+				<option value="ST">SAO TOME AND PRINCIPE</option>
+				<option value="SA">SAUDI ARABIA</option>
+				<option value="SN">SENEGAL</option>
+				<option value="RS">SERBIA</option>
+				<option value="SC">SEYCHELLES</option>
+				<option value="SL">SIERRA LEONE</option>
+				<option value="SG">SINGAPORE</option>
+				<option value="SX">SINT MAARTEN</option>
+				<option value="SK">SLOVAKIA</option>
+				<option value="SI">SLOVENIA</option>
+				<option value="SB">SOLOMON ISLANDS</option>
+				<option value="SO">SOMALIA</option>
+				<option value="ZA">SOUTH AFRICA</option>
+				<option value="GS">SOUTH GEORGIA &amp; S SANDWICH ISLANDS</option>
+				<option value="SS">SOUTH SUDAN</option>
+				<option value="ES">SPAIN</option>
+				<option value="LK">SRI LANKA</option>
+				<option value="SD">SUDAN</option>
+				<option value="SR">SURINAME</option>
+				<option value="SJ">SVALBARD AND JAN MAYEN</option>
+				<option value="SZ">SWAZILAND</option>
+				<option value="SE">SWEDEN</option>
+				<option value="CH">SWITZERLAND</option>
+				<option value="SY">SYRIAN ARAB REPUBLIC</option>
+				<option value="TW">TAIWAN</option>
+				<option value="TJ">TAJIKISTAN</option>
+				<option value="TZ">TANZANIA, UNITED REPUBLIC OF</option>
+				<option value="TH">THAILAND</option>
+				<option value="TL">TIMOR-LESTE</option>
+				<option value="TG">TOGO</option>
+				<option value="TK">TOKELAU</option>
+				<option value="TO">TONGA</option>
+				<option value="TT">TRINIDAD AND TOBAGO</option>
+				<option value="TN">TUNISIA</option>
+				<option value="TR">TURKEY</option>
+				<option value="TM">TURKMENISTAN</option>
+				<option value="TC">TURKS AND CAICOS ISLANDS</option>
+				<option value="TV">TUVALU</option>
+				<option value="UM">U.S. MINOR OUTLYING ISLANDS</option>
+				<option value="UG">UGANDA</option>
+				<option value="UA">UKRAINE</option>
+				<option value="AE">UNITED ARAB EMIRATES</option>
+				<option value="GB">UNITED KINGDOM</option>
+				<option value="UY">URUGUAY</option>
+				<option value="UZ">UZBEKISTAN</option>
+				<option value="VU">VANUATU</option>
+				<option value="VE">VENEZUELA, BOLIVARIAN REPUBLIC OF</option>
+				<option value="VN">VIET NAM</option>
+				<option value="VG">VIRGIN ISLANDS, BRITISH</option>
+				<option value="VI">VIRGIN ISLANDS, U.S.</option>
+				<option value="WF">WALLIS AND FUTUNA</option>
+				<option value="EH">WESTERN SAHARA</option>
+				<option value="YE">YEMEN</option>
+				<option value="ZR">ZAIRE</option>
+				<option value="ZM">ZAMBIA</option>
+				<option value="ZW">ZIMBABWE</option>
+
+			</select><noscript>
+				<input type="submit" name="ctl00$ctl00$mainContent$mainContent$ctl107" value="Refresh Country" />
+			</noscript>
+		</div>
+	</div>
+	
+				<fieldset class="on form_item_fieldset">
+					<legend class="form_title">
+						<b>U.S. States and Territories</b>
+					</legend>
+					<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scCity" id="label_scCity">City</label>
+		</div><div class="form_input">
+			<input name="ctl00$ctl00$mainContent$mainContent$scCity" type="text" maxlength="30" id="scCity" />
+		</div>
+	</div>
+	
+					<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scState" id="label_scState">State</label>
+		</div><div class="form_input">
+			<select name="ctl00$ctl00$mainContent$mainContent$scState" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ctl00$mainContent$mainContent$scState\&#39;,\&#39;\&#39;)&#39;, 0)" id="scState">
+				<option selected="selected" value="">ALL</option>
+				<option value="AL">ALABAMA</option>
+				<option value="AK">ALASKA</option>
+				<option value="AS">AMERICAN SAMOA</option>
+				<option value="AA">APO/FPO AMERICAS</option>
+				<option value="AP">APO/FPO ASIA, PACIFIC</option>
+				<option value="AE">APO/FPO EUR, CAN, AFR, MIDEAST</option>
+				<option value="AZ">ARIZONA</option>
+				<option value="AR">ARKANSAS</option>
+				<option value="CA">CALIFORNIA</option>
+				<option value="CO">COLORADO</option>
+				<option value="CT">CONNECTICUT</option>
+				<option value="DE">DELAWARE</option>
+				<option value="DC">DISTRICT OF COLUMBIA</option>
+				<option value="FM">FED STATES OF MICRONESIA</option>
+				<option value="FL">FLORIDA</option>
+				<option value="GA">GEORGIA</option>
+				<option value="GU">GUAM</option>
+				<option value="HI">HAWAII</option>
+				<option value="ID">IDAHO</option>
+				<option value="IL">ILLINOIS</option>
+				<option value="IN">INDIANA</option>
+				<option value="IA">IOWA</option>
+				<option value="KS">KANSAS</option>
+				<option value="KY">KENTUCKY</option>
+				<option value="LA">LOUISIANA</option>
+				<option value="ME">MAINE</option>
+				<option value="MH">MARSHALL ISLANDS</option>
+				<option value="MD">MARYLAND</option>
+				<option value="MA">MASSACHUSETTS</option>
+				<option value="MI">MICHIGAN</option>
+				<option value="MN">MINNESOTA</option>
+				<option value="MS">MISSISSIPPI</option>
+				<option value="MO">MISSOURI</option>
+				<option value="MT">MONTANA</option>
+				<option value="NE">NEBRASKA</option>
+				<option value="NV">NEVADA</option>
+				<option value="NH">NEW HAMPSHIRE</option>
+				<option value="NJ">NEW JERSEY</option>
+				<option value="NM">NEW MEXICO</option>
+				<option value="NY">NEW YORK</option>
+				<option value="NC">NORTH CAROLINA</option>
+				<option value="ND">NORTH DAKOTA</option>
+				<option value="MP">NORTHERN MARIANA ISLANDS</option>
+				<option value="OH">OHIO</option>
+				<option value="OK">OKLAHOMA</option>
+				<option value="OR">OREGON</option>
+				<option value="PW">PALUA</option>
+				<option value="PA">PENNSYLVANIA</option>
+				<option value="PR">PUERTO RICO</option>
+				<option value="RI">RHODE ISLAND</option>
+				<option value="SC">SOUTH CAROLINA</option>
+				<option value="SD">SOUTH DAKOTA</option>
+				<option value="TN">TENNESSEE</option>
+				<option value="TX">TEXAS</option>
+				<option value="UM">U.S. MINOR OUTLYING ISLANDS</option>
+				<option value="UT">UTAH</option>
+				<option value="VT">VERMONT</option>
+				<option value="VI">VIRGIN ISLANDS</option>
+				<option value="VA">VIRGINIA</option>
+				<option value="WA">WASHINGTON</option>
+				<option value="WV">WEST VIRGINIA</option>
+				<option value="WI">WISCONSIN</option>
+				<option value="WY">WYOMING</option>
+
+			</select><noscript>
+				<input type="submit" name="ctl00$ctl00$mainContent$mainContent$ctl109" value="Refresh State" />
+			</noscript>
+		</div>
+	</div>
+	
+					<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scCounty" id="label_scCounty">County</label>
+		</div><div class="form_input">
+			<select name="ctl00$ctl00$mainContent$mainContent$scCounty" id="scCounty">
+				<option selected="selected" value="">ALL</option>
+				<option value="23001">ANDROSCOGGIN</option>
+				<option value="23003">AROOSTOOK</option>
+				<option value="23005">CUMBERLAND</option>
+				<option value="23007">FRANKLIN</option>
+				<option value="23009">HANCOCK</option>
+				<option value="23011">KENNEBEC</option>
+				<option value="23013">KNOX</option>
+				<option value="23015">LINCOLN</option>
+				<option value="23017">OXFORD</option>
+				<option value="23019">PENOBSCOT</option>
+				<option value="23021">PISCATAQUIS</option>
+				<option value="23023">SAGADAHOC</option>
+				<option value="23025">SOMERSET</option>
+				<option value="23027">WALDO</option>
+				<option value="23029">WASHINGTON</option>
+				<option value="23031">YORK</option>
+
+			</select>
+		</div>
+	</div>
+	
+					<div class="form_item_nf">
+		<div class="form_title">
+			<label for="scZip" id="label_scZip">Zip</label>
+		</div><div class="form_input">
+			<input name="ctl00$ctl00$mainContent$mainContent$scZip" type="text" maxlength="5" id="scZip" />
+		</div>
+	</div>
+	
+				</fieldset>
+				
+				<div class="form_item_nf">
+		<div class="form_input">
+			<input id="scShowHistory" type="checkbox" name="ctl00$ctl00$mainContent$mainContent$scShowHistory" /><label for="scShowHistory">Include prior names in search</label>
+		</div>
+	</div>
+	
+				<div class="form_item_nf">
+		<div class="form_input">
+			<input id="scOnlyActive" type="checkbox" name="ctl00$ctl00$mainContent$mainContent$scOnlyActive" /><label for="scOnlyActive">Search active licenses only</label>
+		</div>
+	</div>
+	
+			</div>
+			<div class="BoardCustomMessage">
+				
+			</div>
+			<div class="form_item_bbuttons">
+				<div class="form_input">
+					<div class="progressive">
+						<input type="submit" name="ctl00$ctl00$mainContent$mainContent$btnSearch" value="Search" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ctl00$mainContent$mainContent$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;SearchCompany.aspx#validationSummary&quot;, false, false))" id="btnSearch" />
+						<input type="submit" name="ctl00$ctl00$mainContent$mainContent$btnReset" value="Reset" id="btnReset" />
+					</div>
+				</div>
+			</div>
+		
+</div>
+		<p class="topright"><a href="Help.aspx#Co" id="haHelp" target="_blank" title="This link opens another browser window.">Help with Searching</a></p>
+	
+<script type="text/javascript">
+//<![CDATA[
+var Page_Validators =  new Array(document.getElementById("scRegulator_cv"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var scRegulator_cv = document.all ? document.all["scRegulator_cv"] : document.getElementById("scRegulator_cv");
+scRegulator_cv.errormessage = "<a href=./SearchCompany.aspx#scRegulator>Regulator</a> selection is required.";
+scRegulator_cv.display = "Dynamic";
+scRegulator_cv.evaluationfunction = "CustomValidatorEvaluateIsValid";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+var Page_ValidationActive = false;
+if (typeof(ValidatorOnLoad) == "function") {
+    ValidatorOnLoad();
+}
+
+function ValidatorOnSubmit() {
+    if (Page_ValidationActive) {
+        return ValidatorCommonOnSubmit();
+    }
+    else {
+        return true;
+    }
+}
+        //]]>
+</script>
+</form>
+
+
+					</div>
+			</div>
+			
+			<div id="pageaside" class="aside">
+				
+					
+	<h3>Related Services</h3>
+	<ul>
+
+	</ul>
+
+	<h3>For Licensees</h3>
+	<ul>
+		<li><a href="https://www1.maine.gov/cgi-bin/online/licensing/index.pl">Renew or Apply for License Online</a></li>
+		<li><a href="https://www1.maine.gov/cgi-bin/online/licensing/index.pl">Change Contact Information</a></li>
+
+	</ul>
+
+				
+			</div>
+			
+		</div>
+		<div id="pagefooter" class="clearfix">
+			<div class="footer_column">
+				<h4>Credits</h4>
+				<p>
+					<img id="SauperLogo" src="images/SauperAssociatesLogo.png?Version=2.61.2" alt="Sauper Associates, Inc. logo" width="100" height="33" />
+				</p>
+				<p>
+					Copyright © 2001 to the present,<br />
+					Sauper Associates, Inc., All rights reserved.
+				</p>
+			</div>
+			
+			<div class="footer_column">
+				
+	<h4>Information</h4>
+	<ul>
+		<li><a href="http://www.maine.gov/">Maine.gov</a></li>
+		<li><a href="https://www.pfr.maine.gov/ALMSOnline/ContactUs.aspx">Contact Us</a></li>
+		<li><a href="http://www.maine.gov/portal/policies/index.html">Policies</a></li>
+
+	</ul>
+
+			</div>
+			
+			<div class="footer_column">
+				
+				<h4>Transaction Security</h4>
+				<ul>
+					<li>
+						<a href="http://www.maine.gov/portal/policies/security.html">
+							<img id="SecurityIcon" src="images/security.gif?Version=2.61.2" width="110" height="33" alt="Transaction Security Icon" />
+						</a>
+					</li>
+				</ul>
+				
+			</div>
+		</div>
+	</div>
+	
+</body>
+</html>

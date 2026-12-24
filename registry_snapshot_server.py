@@ -8259,7 +8259,17 @@ def nv_charity_filings_evidence(record, payload):
             # Limit the newly supported entity-number path to an unopposed,
             # dated exemption in the complete same-entity history. A corporate
             # category or an old exemption preceding a CSR is insufficient.
-            if (solicitation_dates or record.get("raw_status", "").casefold() != "registered"
+            raw = record.get("raw_status", "").casefold()
+            if (raw in {"expired", "default"} and record.get("expiration")
+                    and record["expiration"] < date.today()):
+                result.update(status="Delinquent", solicitation_exemption_filed=max(exemption_dates))
+                result["date_evidence_note"] = (
+                    "Nevada's complete same-entity history contains a charitable-solicitation exemption, "
+                    f"last filed {max(exemption_dates).isoformat()}. The registry now displays "
+                    f"{record['raw_status']} and an expiration of {record['expiration'].isoformat()}; "
+                    "the historical declaration does not establish a current exemption.")
+                return result
+            if (solicitation_dates or raw != "registered"
                     or not record.get("expiration") or record["expiration"] < date.today()):
                 raise ValueError("Nevada exemption standing is unconfirmed")
             result.update(status="Exempt", solicitation_exemption_filed=max(exemption_dates))
@@ -16846,6 +16856,16 @@ def me_result_from_search(org, best_row, best_opener, checked_any, last_error):
     from deployment.me_alias_review import bound_legal_name, source_continuation, unconfirmed_legal_identity
     legal_name = bound_legal_name(sys.modules[__name__], detail_html, best_row.get("name", ""), selected_credential)
     alias_identity_unconfirmed = unconfirmed_legal_identity(sys.modules[__name__], org, legal_name, best_row.get("name", ""))
+    continuation = (not detail_error and bool(re.match(r"^Active\b", status_text, re.I))
+                    and source_continuation(detail_text))
+    if continuation:
+        result.status = "Pending"
+        result.reason_code = result.status_reason = "ME_RENEWAL_PENDING_DETERMINATION"
+        result.computed_due_date = ""
+        result.source_note = ("Maine reports an Active license continued under Title 5 while the agency determines the renewal. "
+            "CharityClarity reports Pending / In Process. "
+            f"The printed expiration {expiration_text or 'is not supplied'} is retained as source history, "
+            "not used as a controlling overdue deadline. No next filing deadline has been verified.")
     if address_conflict or alias_identity_unconfirmed:
         headings = [html_to_text(value) for value in re.findall(r"<h[12]\b[^>]*>(.*?)</h[12]>", detail_html, re.I | re.S)]
         bound_name = any(identity_name_key(value) == identity_name_key(best_row.get("name", "")) for value in headings)
@@ -16853,9 +16873,8 @@ def me_result_from_search(org, best_row, best_opener, checked_any, last_error):
             and re.search(r"\bLicense\s+Number:\s*" + re.escape(selected_credential) + r"\b", detail_text, re.I))
         complete_standing = bool(status_text and (not re.fullmatch(r"active|current|registered", status_text, re.I) or parse_due_date(expiration_text)))
         interpreted = true_status_from_body(result, getattr(result, "_cc_detail_body", ""))
-        continuation = source_continuation(detail_text)
         if continuation:
-            interpreted = "Unable to Confirm"
+            interpreted = "Pending"
         result.status = "Unable to Confirm"
         result.status_reason = "REGISTRY_ADDRESS_CONFLICT" if address_conflict else "REGISTRY_ALIAS_IDENTITY_UNCONFIRMED"
         result.raw_status_text = ("Matching name with unresolved organization-address conflict" if address_conflict
@@ -16872,7 +16891,8 @@ def me_result_from_search(org, best_row, best_opener, checked_any, last_error):
                 result.source_note += f" The same credential's legal heading is {legal_name}; its indexed name is {best_row['name']}."
             if continuation:
                 result.source_note += (" The source states that the license continues until the agency's final determination. "
-                    "Its printed expiration is not a verified controlling deadline; confirming identity will leave filing status unverified.")
+                    "Its printed expiration is not a verified controlling deadline. Confirming identity retains Pending / In Process "
+                    "from the source-stated renewal review; it does not verify a next filing deadline.")
             result._cc_identity_review = {"search_complete": False, "freshness": "", "records": [{
                 "name": legal_name or best_row["name"], "identifier": selected_credential, "ein": "", "url": detail_url,
                 "location": best_row.get("location", ""), "raw_status": status_text + (
@@ -33779,6 +33799,12 @@ def ca_explicit_primary_registry_status(result) -> str:
 
 
 def true_status_from_body(result, body: str) -> str:
+    if (result.state == "ME" and getattr(result, "status_reason", "") == "ME_RENEWAL_PENDING_DETERMINATION"
+            and result.success and result.status == "Pending" and result.matched_registry_identifier
+            and re.match(r"^Active\b", result.raw_status_text or "", re.I)):
+        from deployment.me_alias_review import source_continuation
+        if source_continuation(result.raw_status_text):
+            return "Pending"
     from deployment.ca_accepted_renewal import preserves
     if preserves(result):
         return result.status
@@ -34231,6 +34257,9 @@ def comment_registry_status(raw: str, status: str) -> str:
 
 
 def comments_for_result_base(result, body: str, public_facing_status: str) -> str:
+    if (result.state == "ME" and public_facing_status == "Pending"
+            and getattr(result, "status_reason", "") == "ME_RENEWAL_PENDING_DETERMINATION"):
+        return result.source_note
     if result.state == "MA" and getattr(result, "status_reason", "") == "MA_STATUTORY_EXEMPTION_VERIFIED":
         return result.source_note
     if (result.state == "NV" and public_facing_status == "Not Registered"

@@ -107,12 +107,12 @@ def regional_university_variant(name, known_names):
     return False
 
 
-def incomplete_identity(scope, detail, error):
+def incomplete_identity(scope, detail, error, *, candidates=None):
     note = (f"Oklahoma returned filing {detail['identifier']} for {detail['name']}. "
             f"Its identity is unconfirmed because the state document could not be read: {error}")
-    return dict(state="OK", ein=scope["ein"], organization_name=scope["name"], status="Unable to Confirm",
-                success=False, reason_code="OK_CERTIFICATE_READ_INCOMPLETE", comments=note, source_note=note,
-                retry_filing_identifier=detail["identifier"], source_url=detail["url"])
+    review = FilingIdentityReview(note + " Confirming identity does not verify the unavailable certificate or filing deadline.")
+    review.candidates = candidates or [(detail["identifier"], detail["name"], detail)]
+    raise review
 
 
 def filing_name_key(name):
@@ -451,7 +451,9 @@ def finish(master, scope, outcome, *, store=None):
                         else:
                             tax_id, source = ok_verified_filing.filing_tax_id(master, detail, limit, scope=scope)
                     except ok_verified_filing.CertificateUnavailable as exc:
-                        return incomplete_identity(scope, detail, exc)
+                        return incomplete_identity(scope, detail, exc, candidates=[
+                            (detail["identifier"], detail["name"], detail),
+                            *((row["id"], row["name"], None) for row in rivals)])
                     except (ValueError, OSError):
                         tax_id, source = None, ""
                     if tax_id == scope["ein"]:
@@ -617,7 +619,7 @@ def finish(master, scope, outcome, *, store=None):
                 if unresolved:
                     pending, error = unresolved[0]
                     if isinstance(error, ok_verified_filing.CertificateUnavailable):
-                        return incomplete_identity(scope, pending, error)
+                        return incomplete_identity(scope, pending, error, candidates=review.candidates)
                     review.args = (f"{review} Filing {pending['identifier']} supplied no verifiable EIN or corroborated legal name and full office address.",)
                     raise review
                 if len(positives) > 1:

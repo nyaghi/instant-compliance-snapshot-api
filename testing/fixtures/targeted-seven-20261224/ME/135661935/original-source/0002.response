@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head id="Head1"><meta charset="utf-8" /><title>
+	ALMS License Information : Search Result
+</title>
+	<link rel="stylesheet" type="text/css" href="Content/themes/base/jquery-ui.min.css?Version=2.61.2" />
+	<link rel="stylesheet" type="text/css" href="Content/font-awesome.min.css?Version=2.61.2" />
+	<link rel="stylesheet" type="text/css" href="Sauper/css?Version=2.61.2" />
+	<script type="text/javascript" src="Sauper/js?Version=2.61.2"></script>
+	<meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" />
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.9/jspdf.plugin.autotable.min.js"></script>
+	<script type="text/javascript" src="ALMSQuery/js?Version=2.61.2"></script>
+	<link rel="stylesheet" type="text/css" href="ALMSQuery/css?Version=2.61.2" />
+</head>
+<body id="section">
+	<!-- Start Skip Navigation: Accessibility Requirement -->
+	<!-- <a class="offscreen" href="#tabs" accesskey="S" title="Skip First Level Navigation: Alt+S">Skip First Level Navigation</a> -->
+	
+	<a class="offscreen" href="#page-body" accesskey="C" title="Skip All Navigation: Alt+C">Skip All Navigation</a>
+	<!-- End Skip Navigation: Accessibility Requirement -->
+	<!-- Sliver Start -->
+	<div class="statewide_message">
+		<!-- insert citizen alert -->
+	</div>
+	<div id="sliver_container">
+		<div class="sliver">
+			<h2><a href="http://www.maine.gov/">Maine.gov</a></h2>
+			<ul>
+				<li>A secure,
+				online service provided by the <span class="provided">State of Maine</span></li>
+			</ul>
+		</div>
+	</div>
+	<!-- Sliver End -->
+	<div id="container">
+		<div class="application_header">
+			<h2 class="logo"><a href="/ALMSOnline/Welcome.aspx" id="HeaderLinkText">Regulatory Licensing &amp; Permitting</a></h2>
+		</div>
+		
+		<div id="content" class="clearfix">
+			
+			<div class="crumb_trail">
+				<p>
+					<a href="Welcome.aspx">Search</a> &rarr; <a href="SearchCompany.aspx">Search Companies</a> &rarr; Search Result
+				</p>
+			</div>
+			
+			<div id="page-body" class="pb" tabindex="-1">
+					<div id="maincontent1" class="article" role="main">
+						
+	
+	<form method="post" action="./SearchResults.aspx" id="ResultsFilterForm">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__gvgvLicensees__hidden" id="__gvgvLicensees__hidden" value="" />
+<input type="hidden" name="__VIEWSTATEFIELDCOUNT" id="__VIEWSTATEFIELDCOUNT" value="3" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="oYb7f3Y0eaMHQre3I0zw1ycPWQKI4My0l1iDATFY8nkRbA1fZbhoVmLMwUusqmxB/SV1S7qfitKXcIY3Ywr80jVustujIgtfwqHKwffIgigAJpdSTfePwUbHivsDCb0r4UVWmKg3e14bBqV2LbCysFhMmjBuTaL5gPt0q/7C3NP04ADvxp/TzFGMZr8FCRyFhLa2KuuY546mnpUVf8n8LlyqjUFKHMKeg5HEUdRiEByyRPMxEfoz7ZEqPYYp0BoF8LE4aCPscNgz9gCAio8WFvvn5JIChwcNop9ewrZ5GTO+/NRiQB5UnnQPEez2IEgWnW8NlSFQoNlEOAYsmKpbtHiGPxXs7sz/P6qc/jeIyOhdYLDR0xD2vAXDxcL+Ab79EGKL9T26RHitvGsNkfs4iDLmxkey+qzyXh+gUbCUjgae5N0kZywB+RxPbLbe6hKsjmU9T0wZcr35E4OdbYXvw2/Z5mLJEKJmkNVhkyCzd1bjYcBOKXO20MzwH+QPVHYSU7ufazdtKyvmPO6C7y/W7XzrltHaqSraQwWVMhMdw2loo8jbNUyw94g8onkmDq7PQ84erA9e56ETYIUq1Ab6dLKutvNF2R3TF9DAc2xxGoLf4FhAhAh0PKID2a2muS+73fprjVPSyEIsKEfV0xO2humHyaLagaMyQK1HCIXF018Xzmbzr73GtrPOQ5XSaP8Z2V0w+7O5yHlv/cIJN+gUE15CWElP/r5zrAHQaAmL1NWf4wNuZh+Aolnx+LIcnRJB3zmggxWEHLal4L0/igGN1XkDZP9B0btdaeu9mTgpUYQzHIepxgq3qIQ8rILAE2vATJYfROeUzyal+cv2Eg9x9To6Qx75+7y2rIxd3NQBgkmJaQ7/A6Y34yAjWpcqy6czB3Z7mV7jSTAw7QUgrfTFnFI/vFFIMtPiYRlSXLCkyu0jVs2feyInkeYNvxw+eas8EkDyE1p+L3sRrjZjT8ingmwccjcvhNJX6YIYcXwwsypAEf71x5vBKYW7DJKXC1Qe" />
+<input type="hidden" name="__VIEWSTATE1" id="__VIEWSTATE1" value="LyZZW1CBMenN+w5RqXnkNKvFOhzmEm8grDkIGFIJ/Jok5JWyrjSWTDd+ozCtQuxmT8BxGjUiS+LX50WBHwCZQ2TPSyNuOU/zg8rdz91VSk3vSvDYYvj4BK4KlhrGB8FHB1MDJumYE7xA0lid502+EuBDC6LZdJXRNFpUMyDgHsFxsnVBwoPwFfHiAQkPF8blu7jiy/c+9S/gMKr7Ol8qEwdKni16pkW+tY5fFQbf7EkEoHLszdjTF4sxtNzlOzuO9n+gfwfvE6JijZjQBdwMHeQ5HCZWRYAonlR7/XM4kgLQn95nQpqMbpj+UB/dE8PN8achadZFWfmZqKoahcGP6M/BK6pLXnFzrLPcFOKANeXS7D+N7glYsIkzg3nOmbz4ACN++fGd2ojzK1C6Yg5/0O8rO+IqXB8Hzw2x4a08//5GXkjQO5PgEPwGb5hZZv4I4E6nDm4e2kOtESi5qG426blnf7Fkm3QcQcb59Uk2rlaDyUP6soP7FdzwVoa7E22kYus3ATeGrKv1unCPS4sx9YN45zOVMqUWUtK/78nVnHwbHSA/sHg11BQuEccyxOWiMkpiH8YJ8Kp/sxPPb6jgcM4zVPJPa4t8B551UUDo7K5mbZQ/FVKKeb8IS2FmJd61NfPS+q2qWp3dQarAuNhw02qVVa7Li5MzsgTc/2gqK7Ncvy/3gx/51/4h4tsRDs2vIRveSEDIGZ+o6xHJRsRO2kAvawK+brfA2ph4tBMrJaKSQo438uTLF66HCo6iWO9uSiQoi9fwi6pU7dhVgNLuMXv43YcXFE4482X32cftjUpfO8qQwBlNnPLG0ODs+pdpDi3i6tJIXdXZBbWQjS22B5afbSWdfbd3tBMJx7sSOUJbWSiZ4FDnO/QI1PTS8Y26TRDt4/uocOdCTyhXAwhFwgYy7qgQhlXuYDluo85GhhQbJ2QhJBilRLOajQl2D00QauJgjYfN7b0r/rQ4ipND36FXC5tyTzOGjYFYS5o9T+IRJ+MlmnXCS/lhTQTiJAhx" />
+<input type="hidden" name="__VIEWSTATE2" id="__VIEWSTATE2" value="8z0W8ULibIKwC6kz84QzEumAkFZMxDaDm2/MeAJPoy+N1wvNembsO0kv5bS3BGM0hlIjP52ZrPQ03FcJQd0fj/QMiFnOvqrXV83IQtahW5Nd4WOQRJuCVwKW67jzxV4i2Wdc7on45cOc2Ub2FZZYplAoZWn+2EnSV9RmLIEhXkz8tHNne8DPI6GUqH93Jaj1EHeAJxbslkoqk1camuGgUll1xYaec0hIex5ag5RqrisfjzAzFsUxrds6vbt5NZY9Tc4sCvwYzqxQ3wfj/F5kiyRrq/R+rLCFW+hllbidTLam9O05q0H+U0bYsRslooQlfJdTyECIBSgq8eMRhkkU78GDZueenQVj2UjXaa8mmKrIM/XlIsngEkJaK9Jhn+yAG28yiBrm35LoqbX643wy5UT1Zm+PUw1rvFcoiFlRUZTJnhGB5Rox+UBLbw/dH1mnA2rZF8jSPp5YhYJWIz/kHLczrPI17Onj2CsnA70c9DQIG8i+rBiqHojvQSEAnne4lvTM0ADe3xWuThKcCXDClUaE1VhGr/gK8LNHHZf7xcyPXQMXdxq+iY4xMTINKScXscPgroeygMlbBZqsgCxuh8KOD1DKiu/1LBDaKdoyBA54jkozQVzas6aKKqEZguxy1XHVELfXhNmP5fYl2ADtJsgZ5e4KT0N9KERd8WUPn3C0l0inIAcNxEJFE/RgoZf+kOz8y8b/LMaBsXRheOf/YcMvGKes/46j+Ul37Pxnyb1bpdhmaE5srPZPGBdY7O/p" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['ResultsFilterForm'];
+if (!theForm) {
+    theForm = document.ResultsFilterForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/ALMSOnline/ALMSQuery/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZCaq-lMjJyOZOvTLVwAG31Mwtjh9lIi2yCY1Z8A-teBTZ9iLMjka8GanrkZ0GwwdWCyW8OS0XiUKY7Qd9-dxpPM_JeE5AlYx9P-D-d80nneN0&amp;t=639319914987442921" type="text/javascript"></script>
+
+
+<script src="/ALMSOnline/ALMSQuery/WebResource.axd?d=8AXVPyMhTrwiXQzs1DSCOKkV8_Lk4EQnBhTGq3OEJBdmR31zPbwfROPa1fKFe9oOaEh7Pgms6j5KpDpNpO-Vegcds44lS6kcgO5Lunjoc8IcgdPcVq7JuPUchog6kzO00&amp;t=639319914987442921" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="BDBC9B44" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="Md3RWjwzsU48EBJ/X7AiqFKTGwl95peM04eZDZh05AjSMvCVnMyvYBIklexjD1ekUY5EVSSVytVIGgLXUNoJ44ePgvOXaSZFvqXJZxc2xDmX9REREFRLiBbKIc5yddW++HnlOe9/4Vp9OyOLBs7F3vFqeCdwNfCx/FOSFmySKOWxLCVS4Zj+nVY5J9WCg1T8xH0Y2P6v6XKA7rkwW2nfvmrdOpMtXsjxqlmDnGdYij9JPDZIgsr3Q/05+WIKVhvdq90/rKMeDR5r49/O7MUCZL+rQQyuVLgt+wlkeqpuTHPSUdeUNdho6e1MqxAsqLLH5xJ96JlTDB63XMjeXJI3a0NEybsOOm3Er1r6D4HTkOfIWHrnVrfqA0yFpABekyxEsfazYFe5s1LR3tx9RsBy3XXCJ0OjlxULgpnqewmAowYvh9bE6sreeX7Ylv43E2FT1ERYyBv8GgVRS3palpkLQQ==" />
+</div>
+		<div class="clearfix">
+			<div class="ResultsHeaderLeft">
+				<h2>
+					<span id="lblTitle">Search Result</span></h2>
+			</div>
+			<div class="ResultsHeaderCenter">
+				<p>
+					
+					2 records found.
+					
+				</p>
+			</div>
+			<div class="ResultsHeaderRight">
+				<p class="export_links">
+					Download a <a class="export_link" href="ExportToCSV.aspx">spreadsheet</a> or <a class="export_link" href="ExportToPDF.aspx">PDF</a> file
+				</p>
+			</div>
+		</div>
+		<div id="form_item_bbuttons" class="clearfix">
+			<div class="ResultsFilterLeft">
+				<div class="form_input">
+					<label for="ddlSorting" id="lblSorting">Sort by:</label>
+					<select name="ctl00$ctl00$mainContent$mainContent$ddlSorting" id="ddlSorting">
+	<option selected="selected" value="FullName">Name</option>
+	<option value="LicenseNumber">Number</option>
+	<option value="City">City</option>
+	<option value="State">State</option>
+	<option value="Zip">Zip</option>
+	<option value="Profession">Profession</option>
+	<option value="LicenseStatus">Status</option>
+
+</select>
+					<input type="submit" name="ctl00$ctl00$mainContent$mainContent$btnSorting" value="Sort" id="btnSorting" />
+				</div>
+			</div>
+			<div class="ResultsFilterRight">
+				<div class="form_input">
+					<label for="ddlPageSize" id="lblPageSize">Number of records per page:</label>
+					<select name="ctl00$ctl00$mainContent$mainContent$ddlPageSize" id="ddlPageSize">
+	<option selected="selected" value="25">25</option>
+	<option value="50">50</option>
+	<option value="100">100</option>
+	<option value="500">500</option>
+	<option value="1000">1000</option>
+
+</select>
+					<input id="cbActiveOnly" type="checkbox" name="ctl00$ctl00$mainContent$mainContent$cbActiveOnly" /><label for="cbActiveOnly">Active Only</label>
+					<input type="submit" name="ctl00$ctl00$mainContent$mainContent$btnPageSize" value="Refresh" id="btnPageSize" />
+				</div>
+			</div>
+		</div>
+		<div class="resultsGrid">
+			<div id="pnlLicensees">
+	
+				<div id="__gvgvLicensees__div">
+		<div class="pager">
+			Page: 1 
+		</div><table class="tbstriped" id="gvLicensees">
+			<thead>
+				<tr>
+					<th scope="col">Name</th><th scope="col">Number</th><th scope="col">Location</th><th scope="col">Profession</th><th scope="col">Status</th>
+				</tr>
+			</thead><tbody>
+				<tr>
+					<td style="width:40%;"><a href="ShowDetail.aspx?SearchResultToken=57DEDBBA7E2A6A903F520AED36FBB89DE3453525A65602537C237380D8517638">NATIONAL MULTIPLE SCLEROSIS SOCIETY</a></td><td style="width:1%;white-space:nowrap;">CO2550</td><td style="width:20%;white-space:nowrap;">*MULTIPLE LOCATIONS</td><td style="width:20%;">CHARITABLE ORGANIZATION</td><td style="width:20%;">ACTIVE</td>
+				</tr><tr>
+					<td style="width:40%;"><a href="ShowDetail.aspx?SearchResultToken=CEC5A40B0E9FCC1808C658FAC1E04641E3C29AB3EBDCF3CCCAD0AC3C4186E894">NATIONAL MULTIPLE SCLEROSIS SOCIETY, GREATER  NE CHAPTER</a></td><td style="width:1%;white-space:nowrap;">CO9483</td><td style="width:20%;white-space:nowrap;">WALTHAM, MA 02451</td><td style="width:20%;">CHARITABLE ORGANIZATION</td><td style="width:20%;">WITHDRAWN/TERMINATED BY LICENSEE</td>
+				</tr>
+			</tbody>
+		</table><div class="pager">
+			Page: 1 
+		</div>
+	</div>
+				
+			
+</div>
+			
+			
+			
+			
+		</div>
+	
+
+<script type="text/javascript">
+//<![CDATA[
+__doPostBack('GetHashMarkPostBack', window.location.hash);
+var callBackFrameUrl='/ALMSOnline/ALMSQuery/WebResource.axd?d=beToSAE3vdsL1QUQUxjWdSmEL4kvcGVOSO8XsY4wMIPnLsv2waQ3okWvtMgJYlxNZUqzejblbpQSy7hVsIs59v-WvwCxJfIySxrTks17Zo83W1d53CcxLl11itnpvG3m0&t=639319914987442921';
+WebForm_InitCallback();
+var __gvgvLicensees = new GridView();
+__gvgvLicensees.stateField = document.getElementById('__gvgvLicensees__hidden');
+__gvgvLicensees.panelElement = document.getElementById('__gvgvLicensees__div');
+__gvgvLicensees.pageIndex = 0;
+__gvgvLicensees.sortExpression = "eAtPtY0bAT2jEUv+bSnb7sfPLzG0dXFHi1MBXeAxJ9fIwH0L756+2RS7IffjavUFMBRdkm9xYmK1U6BnPnaWnhAf+HerWvLAZjvhMlhK2gd1PZCvB4LwUohCK5bCI347";
+__gvgvLicensees.sortDirection = 0;
+__gvgvLicensees.setStateField();
+__gvgvLicensees.callback = function(arg) {
+    WebForm_DoCallback('ctl00$ctl00$mainContent$mainContent$gvLicensees',__gvgvLicensees.getHiddenFieldContents(arg),GridView_OnCallback,__gvgvLicensees,null,false);
+};//]]>
+</script>
+</form>
+	<div id="dataTimeStamp">
+		Date: 12/24/2026 06:17:15 AM
+	</div>
+
+
+					</div>
+			</div>
+			
+		</div>
+		<div id="pagefooter" class="clearfix">
+			<div class="footer_column">
+				<h4>Credits</h4>
+				<p>
+					<img id="SauperLogo" src="images/SauperAssociatesLogo.png?Version=2.61.2" alt="Sauper Associates, Inc. logo" width="100" height="33" />
+				</p>
+				<p>
+					Copyright © 2001 to the present,<br />
+					Sauper Associates, Inc., All rights reserved.
+				</p>
+			</div>
+			
+			<div class="footer_column">
+				
+	<h4>Information</h4>
+	<ul>
+		<li><a href="http://www.maine.gov/">Maine.gov</a></li>
+		<li><a href="https://www.pfr.maine.gov/ALMSOnline/ContactUs.aspx">Contact Us</a></li>
+		<li><a href="http://www.maine.gov/portal/policies/index.html">Policies</a></li>
+
+	</ul>
+
+			</div>
+			
+			<div class="footer_column">
+				
+				<h4>Transaction Security</h4>
+				<ul>
+					<li>
+						<a href="http://www.maine.gov/portal/policies/security.html">
+							<img id="SecurityIcon" src="images/security.gif?Version=2.61.2" width="110" height="33" alt="Transaction Security Icon" />
+						</a>
+					</li>
+				</ul>
+				
+			</div>
+		</div>
+	</div>
+	
+</body>
+</html>

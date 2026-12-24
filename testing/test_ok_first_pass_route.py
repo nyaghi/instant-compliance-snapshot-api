@@ -159,9 +159,10 @@ class FirstPassRoute(unittest.TestCase):
                 with self.assertRaises(ok_first_pass.FilingIdentityReview):
                     ok_first_pass.finish(master,scope,packet)
                 read.side_effect=ok_first_pass.ok_verified_filing.CertificateUnavailable("HTTP 403")
-                incomplete=ok_first_pass.finish(master,scope,packet)
-                self.assertEqual(incomplete["retry_filing_identifier"],"1234")
-                self.assertNotIn("matched_registry_identifier",incomplete)
+                with self.assertRaises(ok_first_pass.FilingIdentityReview) as unavailable:
+                    ok_first_pass.finish(master,scope,packet)
+                self.assertEqual({c[0] for c in unavailable.exception.candidates},{"1234","5678"})
+                self.assertIn("unavailable certificate",str(unavailable.exception))
                 self.assertEqual(recover.call_count,1)
 
     def test_later_same_name_after_cancellation_and_competing_offices(self):

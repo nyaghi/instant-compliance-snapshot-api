@@ -1,0 +1,240 @@
+{
+  "as_of": "2026-12-24",
+  "originals": [
+    {
+      "file": "ok-tulsa-original-packets.json",
+      "sha256": "bd2184a5f26e0a947e1b75cad71f3e936956170b284875a78ca0b771f8d855c7",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "NV/tulsa-original-advance.json",
+      "sha256": "e225298eb69ca8e47837ca7253531f7a59d7c878172bd01c5e30435a53bc0e2d",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/135661935/WORKER-RESULT.json",
+      "sha256": "8c7b4c841537f6cbd16add31040836b91a950c478ee85693d416ca571a7f3d4f",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "ME/232237932/WORKER-RESULT.json",
+      "sha256": "b2b172655a510eefe9380b209e2d360bc8129365fdf81db27fea6fb8eca3fa5c",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "ME/810421425/WORKER-RESULT.json",
+      "sha256": "97975999a5cb0a54a60b37630e12f8912549aa07ce532a6c1d3b06e7527b20e8",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "ME/951985500/WORKER-RESULT.json",
+      "sha256": "467f295d45a10e4ee3a7407bf5ee47443ac787c99b400208bb26c2a194e8e67c",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "ME/135661935/original-source/0001.response",
+      "sha256": "2ec70ab2f9b9f311d2a14e92520492f063aab30535963fc587e7708d76f6d7d8",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/135661935/original-source/0002.response",
+      "sha256": "9bdfb311208e3d271ac81dea0734382cccfd0b285241a3b52f50f3b72763ce46",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/135661935/original-source/0003.response",
+      "sha256": "19def4bac436a5447280893909a407d16ebaa4cc195de417dff70923f8a37dcf",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/135661935/original-source/CAPTURE.json",
+      "sha256": "11ab2db36f5bb5b8ceb96c247e02a41c470ff9783ef40da84710eedc9988e8d7",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "ME/232237932/original-source/0001.response",
+      "sha256": "2a5cce481017d4af1698cb3ec92f50f8d9ae31f7d710d7e15fdc440a8eb12d52",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/232237932/original-source/0002.response",
+      "sha256": "0a33f7c53da216b4692b2fe1da8914ac460a72fb5a5d504cc5ebb088e010dc85",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/232237932/original-source/0003.response",
+      "sha256": "102e45a3a7932dc4712e5dbdf1d8eb90cf25e532ca68c02dfc839221a69c4b92",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/232237932/original-source/0004.response",
+      "sha256": "3593e853514bec50d347099e286594bbb97a039e9576f314976d757e62b2b272",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/232237932/original-source/CAPTURE.json",
+      "sha256": "295f22e26d72317cd811359d74719d00c9a0dfea1759e1bf643729a9500f18f5",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "ME/810421425/original-source/0001.response",
+      "sha256": "1143762f5c2419cd0e4c9d02884c46e74b57c0c622fb6b78a7169c93690e135d",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/810421425/original-source/0002.response",
+      "sha256": "1623ab05c23752764bb6963f0106b90696bc9fc015dd76f41361a423a65dc997",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/810421425/original-source/0003.response",
+      "sha256": "a3868b15ace5c6796a527305e0917991ece6df7dc5463e76148049812421ec4b",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/810421425/original-source/CAPTURE.json",
+      "sha256": "14b88e6d36d141e8276ba9017b7b9cd8cc0d33284d601e9e716cfc60e7abe614",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "ME/810421425/original-source/profile-810421425.json",
+      "sha256": "6abd3f5f3bdf72c3b1f24725a9a264c3cd71dab446c513ad97396b5255138347",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "ME/951985500/original-source/0001.response",
+      "sha256": "74bc7bffa59589cdab7e48cd1c561654a71dbc51073f88e2d139f8fe1625fca1",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/951985500/original-source/0002.response",
+      "sha256": "25449b5f21c811c404ccc233a057096144b5135ea4db06e579daf45e9f5192aa",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/951985500/original-source/0003.response",
+      "sha256": "f5799ba305a08fea56d741275f1646e215e33d0f5f6699c9324097df48eaaae4",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "ME/951985500/original-source/CAPTURE.json",
+      "sha256": "d44d2db8d25415fcfdce56ef7fae3f48a9b3586dc34cb323d8e7b47cccdfc3bb",
+      "kind": "preserved capture metadata or worker/input observation; not independent source truth"
+    },
+    {
+      "file": "NV/730579298/current-source.json",
+      "sha256": "162fd3a5945188338b723cb9ead809ccec43607061ee52a966c7ddc2e490da5f",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/730579298/current-source.png",
+      "sha256": "92fe1f28b1bae18565a56dd1daa350b1cde1b835d7bda140c68cd6f2b618f07b",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/730579298/own-ein-profile-provenance.json",
+      "sha256": "8cd8b948344b8cb9eb6f324b5b3e67c235b3bb6677c2c4a130c54acba9bcb290",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/730579298/own-ein-profile.json",
+      "sha256": "1da176aadb168be2a74f975896c2c8491375777d83888ea0721f0eabf320905f",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/comparison-search/page2.json",
+      "sha256": "871c62a57cdc2b826b27e670914996f5d199a188242d600eacd65148b41f87de",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/comparison-search/search.json",
+      "sha256": "bbc09d45a3241fcffe4b6acbb5c02f52e492e8525968c6c9b72e873f5c3c7e81",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/lynchburg-exemption/current-source.json",
+      "sha256": "a9da66ad788949159ce2a054d3b8a6f756f1f7e160c50165e1a8e98f25116475",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/lynchburg-exemption/current-source.png",
+      "sha256": "16e8288538c6e600390787b5cb5ac573a7a382d01c46120e93b3c0782af112f9",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/lynchburg-exemption/own-ein-profile-provenance.json",
+      "sha256": "59bb105233f3d3e53829f04d2fd3666f1d8b2f2e17f4e88a278cbc9649d41b11",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/lynchburg-exemption/own-ein-profile.json",
+      "sha256": "0428d6f4f3c01c8133be9307fda5db8741022c32682312afb0beb47b8c4984ec",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/lynchburg-exemption/own-search.json",
+      "sha256": "470b71db7099eae3037849716b1fcf0e5ca6647e4165e752b1ed3286f14eda10",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/lynchburg-exemption/own-search.png",
+      "sha256": "7c09e0a71b515e987764e57ed7ca386ce0cfa70ea2a6fbbe8a6e00ceaf287389",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/virginia-exemption/competing-source.json",
+      "sha256": "155b58bc453817942ce8702a89dda48a735837425ef3fe66835c79601a5b955d",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/virginia-exemption/competing-source.png",
+      "sha256": "23c90c4969572b09ad4cfe301d5302e205cfa1f2fa60a17a46b1e6dbb3951128",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/virginia-exemption/current-source.json",
+      "sha256": "5bff9c64f3e02ea73f3fb9a9b343a2087b5d2a368d1b12af3e584fb5d0a1e60c",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/virginia-exemption/current-source.png",
+      "sha256": "e6aafa1a567e3991427baeae3179d686d8ec18ea0a6b5f3efc33657e54d2af6b",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/virginia-exemption/own-ein-profile-provenance.json",
+      "sha256": "d5c13e91c44008b13b12dc180731d2f212e6f1018d5eedf24367ef728ec92e67",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/virginia-exemption/own-ein-profile.json",
+      "sha256": "350727b48dfef0046f0c3ffab70b34e9eb31e02def139514a6a76b82c8526f88",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/virginia-exemption/own-search.json",
+      "sha256": "895dadb6edcbb8ba0a4c0a50ed80deba6492846e31c1ca36f85208c3bf5e87b0",
+      "kind": "original public source capture"
+    },
+    {
+      "file": "NV/virginia-exemption/own-search.png",
+      "sha256": "6938dd1427a24b0efa9ca3ad3eddc0baf46d9c6dbd1ad00ee4dc7490d86fdd41",
+      "kind": "original public source capture"
+    }
+  ],
+  "limitations": [
+    "Saved-source replay is not fresh live validation.",
+    "Four new Maine native source/product checks; three independently obtained Nevada exemption histories.",
+    "Generated adverse controls are supplemental and never counted toward the organization gate."
+  ],
+  "source_paths": {
+    "ME": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random30-all38-20261223-abe\\me-sc-fullpath\\ME",
+    "NV": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random30-all38-20261223-abe\\targeted-seven-20261224\\source\\NV",
+    "OK": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random30-all38-20261223-abe\\live30\\random-ABF-11"
+  },
+  "scope_notes": [
+    "Virginia source classification covers the third actual expired sole-exemption record. Its broader retrieval replay is incomplete and excluded from complete-path organization counts.",
+    "Two additional own-query signed local Nevada route replays passed for Tulsa and Lynchburg.",
+    "Manual Michigan observations are separate diagnosis; no Michigan code change or 100-case Michigan claim."
+  ]
+}

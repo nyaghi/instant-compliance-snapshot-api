@@ -29,12 +29,12 @@ class CategoryLabelControls(EntityNumberControls):
 
     def test_grid_detail_case_difference_is_allowed_but_changed_type_is_not(self):
         parse = cc.nv_charity_detail_evidence
-        def changed(fields, identifier):
-            return {**parse(fields, identifier), 'entity_type': fields['Entity Type'].upper()}
+        def changed(fields, identifier, filings=None):
+            return {**parse(fields, identifier, filings), 'entity_type': fields['Entity Type'].upper()}
         with patch.object(cc, 'nv_charity_detail_evidence', side_effect=changed):
             self.assertEqual(self.lookup().status, 'Exempt')
-        def wrong_type(fields, identifier):
-            return {**parse(fields, identifier), 'entity_type': 'Charitable Solicitation Registration Statement'}
+        def wrong_type(fields, identifier, filings=None):
+            return {**parse(fields, identifier, filings), 'entity_type': 'Charitable Solicitation Registration Statement'}
         with patch.object(cc, 'nv_charity_detail_evidence', side_effect=wrong_type):
             with self.assertRaises(ValueError):
                 self.lookup()

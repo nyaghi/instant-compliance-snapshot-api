@@ -1,5 +1,5 @@
 """Original source regressions. Synthetic adverse controls count separately."""
-import ast,hashlib,io,json,subprocess,time,types,unittest
+import os,ast,hashlib,io,json,subprocess,time,types,unittest
 from pathlib import Path
 from unittest.mock import patch,Mock
 import registry_snapshot_server as m
@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 F=ROOT/'testing/fixtures/me-sc-random30-20261224'
 
 def old_function(name):
-    source=subprocess.check_output(['git','show','11cd0f1:registry_snapshot_server.py'],cwd=ROOT).decode('utf8')
+    source=subprocess.check_output(['git','show','11cd0f1:registry_snapshot_server.py'],cwd=ROOT,env={k:v for k,v in os.environ.items()if not k.startswith('GIT_CONFIG_')}).decode('utf8')
     node=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)and n.name==name)
     namespace=dict(vars(m));exec(compile(ast.Module(body=[node],type_ignores=[]),'prior-source','exec'),namespace)
     return namespace[name]
@@ -51,7 +51,7 @@ class SourceRegressions(unittest.TestCase):
         after=self.maine(m.me_result_from_search)
         row=after._cc_identity_review['records'][0]
         self.assertEqual(row['name'],"OPERATION BLESSING INT'L. RELIEF & DEVELOPMENT CORP")
-        self.assertEqual(row['identifier'],'CO5310');self.assertEqual(row['status'],'Unable to Confirm')
+        self.assertEqual(row['identifier'],'CO5310');self.assertEqual(row['status'],'Pending')
         self.assertEqual(row['expiration'],'');self.assertFalse(after.success)
         self.assertFalse(after._cc_identity_review['search_complete'])
         self.assertIn('license continues',after.source_note)
@@ -69,7 +69,7 @@ class SourceRegressions(unittest.TestCase):
         preserved=json.loads(json.dumps(data));view=me_alias_review.visual_result(data)
         self.assertEqual(data,preserved);self.assertTrue(view['success'])
         self.assertEqual(view['matched_registry_identifier'],'CO5310')
-        self.assertEqual(data['_worker_identity_review']['records'][0]['status'],'Unable to Confirm')
+        self.assertEqual(data['_worker_identity_review']['records'][0]['status'],'Pending')
         self.assertIs(me_alias_review.visual_result({**data,'state':'SC'}).get('_worker_identity_review'),data['_worker_identity_review'])
 
     def test_original_maine_index_article_order_does_not_create_a_new_identity_conflict(self):
@@ -96,7 +96,7 @@ class SourceRegressions(unittest.TestCase):
             m.attach_identity_review(data,context)
             payload=dict(token=data['identity_review']['token'],candidate_id=data['identity_review']['candidates'][0]['id'],state='ME',ein=data['ein'])
             accepted=m.resolve_identity_review({**payload,'action':'accept'},'local-qa@example.test','device')
-            self.assertEqual(accepted['status'],'Unable to Confirm');self.assertFalse(accepted['success'])
+            self.assertEqual(accepted['status'],'Pending');self.assertTrue(accepted['success'])
             self.assertEqual(accepted['matched_registry_identifier'],'CO5310')
             self.assertFalse(accepted.get('computed_due_date'))
             rejected=m.resolve_identity_review({**payload,'action':'reject'},'local-qa@example.test','device')
@@ -108,7 +108,7 @@ class SourceRegressions(unittest.TestCase):
             # interpretation fields are intentionally absent from the cards.
             program="global.window={};require('./web-staging/identity-review.js');let s='';process.stdin.on('data',d=>s+=d);process.stdin.on('end',()=>console.log(JSON.stringify(JSON.parse(s).map(window.CCIdentityReview.statusLabel))));"
             labels=json.loads(subprocess.check_output(['node','-e',program],cwd=ROOT,input=json.dumps([data,accepted,rejected,cleared]).encode()))
-            self.assertEqual(labels,['Confirm match','Identity confirmed; filing status unverified','Registry check incomplete','Confirm match'])
+            self.assertEqual(labels,['Confirm match','Pending','Registry check incomplete','Confirm match'])
 
     def test_sc_retains_a_bound_unproven_identity_but_excludes_an_explicit_foreign_ein(self):
         # Supplemental transport/filing controls; the HTML is the original source.
