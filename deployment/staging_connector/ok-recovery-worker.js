@@ -76,20 +76,46 @@ async function captureOklahomaDetail(tabId, row, allowCertificateOnly = false) {
     }
     await chrome.debugger.attach(target,'1.3');
     const deadline = Date.now() + 6000;
+    let fittedViewport = false;
     try {
       for (let attempt = 0; attempt < 2; attempt++) {
-        const clip = await current();
+        let clip = await current();
         const remaining = deadline - Date.now();
         if (remaining <= 0) throw Error('The Oklahoma detail capture timed out.');
         let timer;
         let data;
         const timeout = Error('The Oklahoma detail capture timed out.');
         try {
-          const requiresCard = allowCertificateOnly && row.status === 'Expired' &&
-            row.rows?.length === 1 && row.rows[0].type === 'Notice of Registration Exemption';
           const pixels = async () => {
-            if (requiresCard && typeof CCOwnedSourcePixels !== 'undefined') {
-              const frame = await visibleOklahomaCard(tabId, clip, Math.min(deadline,Date.now()+1800)).catch(() => null);
+            if (typeof CCOwnedSourcePixels !== 'undefined') {
+              const layout = (await chrome.debugger.sendCommand(target,'Page.getLayoutMetrics')).cssVisualViewport;
+              // A long filing history can stall captureBeyondViewport even
+              // when the selected card is fully loaded. Fit that unchanged
+              // card in this request-owned renderer, then use the existing
+              // original-frame reader. Never shrink the source or substitute
+              // a partial viewport for its complete filing card.
+              if (layout && layout.scale === 1 && clip.scale === 1 &&
+                  [clip.x,clip.y,clip.width,clip.height,layout.pageX,layout.pageY,
+                    layout.clientWidth,layout.clientHeight].every(Number.isFinite) &&
+                  clip.x >= layout.pageX && clip.y >= layout.pageY &&
+                  clip.x + clip.width <= layout.pageX + layout.clientWidth &&
+                  clip.y + clip.height > layout.pageY + layout.clientHeight) {
+                const viewport = (await chrome.debugger.sendCommand(target,'Runtime.evaluate',{
+                  expression:'({width:innerWidth,ratio:devicePixelRatio})',returnByValue:true
+                }))?.result?.value;
+                const height = Math.ceil(clip.y + clip.height - layout.pageY + 2);
+                if (viewport && Number.isFinite(viewport.width) && viewport.width >= layout.clientWidth &&
+                    viewport.width <= 4096 && height <= 8192 && viewport.width * height <= 20000000 &&
+                    Number.isFinite(viewport.ratio) && viewport.ratio > 0 && viewport.ratio <= 4 &&
+                    Date.now() < deadline) {
+                  await chrome.debugger.sendCommand(target,'Emulation.setDeviceMetricsOverride',{
+                    width:Math.ceil(viewport.width),height,deviceScaleFactor:viewport.ratio,mobile:false
+                  });
+                  fittedViewport = true;
+                  clip = await current();
+                }
+              }
+              const frame = await visibleOklahomaCard(tabId, clip, Math.min(deadline,Date.now()+2500)).catch(() => null);
               if (frame && frame.length <= 3000000) return {data:frame};
               if (Date.now() >= deadline) throw timeout;
               // A slow or moved tab must still belong to this exact filing.
@@ -119,6 +145,7 @@ async function captureOklahomaDetail(tabId, row, allowCertificateOnly = false) {
           'The Oklahoma image exceeded the evidence size limit.' : 'The Oklahoma page layout moved during both captures.');
       }
     } finally {
+      if (fittedViewport) await chrome.debugger.sendCommand(target,'Emulation.clearDeviceMetricsOverride').catch(() => {});
       await chrome.debugger.detach(target).catch(() => {});
     }
 }

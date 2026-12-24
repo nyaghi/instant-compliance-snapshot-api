@@ -1,5 +1,5 @@
 {
-  "build": "nv-decoder-deadline-20261223",
-  "version": "0.6.152",
-  "scope": "Retain151source, order and cleanup fixes. Bound NV renderer image precheck to1second inside the existing capture allowance. A stalled precheck forwards unchanged, freshly bound source bytes to the existing mandatory master image decoder/quality guard; unusable pixels cannot be archived. Late pure decoder callbacks cannot issue source commands. No state, capture aggregate, identity or retry limit is extended.165original frames agree between client/master guards;3original packets cover modeled decoder stalls.102source-backed local replays are separate from the unfinished live30 cohort. CancerCare first pass held at organization13; fresh152recheck required."
+  "build": "ok-tall-original-card-20261224",
+  "version": "0.6.153",
+  "scope": "Preserve152. Fit a long, unchanged Oklahoma card in its request-owned renderer and use the existing original-frame reader. Restore renderer metrics on success/failure. Retain six-second total capture deadline, complete-card requirement, source URL/identity/status/history postchecks, original pixels, image bounds, signed confirmation and tab cleanup. No search or identity rule changes."
 }

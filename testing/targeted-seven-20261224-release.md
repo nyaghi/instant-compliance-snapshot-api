@@ -1,4 +1,4 @@
-# Seven targeted results — 29.2ABG
+# Seven targeted results — 29.2ABH
 
 Preserve the completed 30-organization, 38-state cohort. This repair covers
 Tulsa NV/OK, AARP MI, and the Maine credentials for AARP, Children's Hospital
@@ -66,3 +66,31 @@ source interpretation; identity and source availability remain separate.
 Fresh checks on the exact staging API, worker, frontend and loaded connector
 remain a separate release gate. Local replay is not live timing evidence or an
 independent accuracy certificate. No production promotion is authorized here.
+
+## First live finding and bounded capture correction
+
+The preserved ABG Tulsa run returned Nevada Delinquent with evidence, and
+Oklahoma's two signed confirmation choices. Both Oklahoma source-panel captures
+reported `screenshot_timeout`; only the current record's original certificate
+supplied evidence. This is a product capture defect, separate from the expired
+record's genuine certificate HTTP403.
+
+Connector153 fits the complete selected Oklahoma card in the request-owned
+renderer and uses the existing original-frame reader. The source is not scaled
+down, reconstructed or replaced with a partial viewport. Identity, status and
+the complete filing history must agree before and after capture. Renderer
+metrics are restored in `finally`. The six-second capture deadline, original
+image bounds, ownership, signing and cleanup remain unchanged.
+
+Local replay covers 87 unchanged original cards from 81 distinct organizations;
+the other21 qualified cohort organizations had no applicable card capture.
+Three independent long-card source controls reproduce the prior timeout and
+pass the candidate coordinator. Browser transport/frame-output controls are
+explicit simulations, not fresh native capture or additional organizations.
+The prior102-organization source-backed state qualification remains separate.
+Twenty-three affected backend regression tests also pass. The existing isolated
+connector was backed up, its36 files hash-verified, then reloaded through its
+existing native Chrome Extensions window; loaded version153 was visibly checked.
+
+Recheck Tulsa Oklahoma separately, then resume the four pending organizations.
+Do not replace its original ABG run or restart the completed30 all-state cohort.
