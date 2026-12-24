@@ -105,7 +105,7 @@ def filing_header_lines(lines):
     return "\n".join(text)
 
 
-def control_sheet_tax_id(lines, registry_name, width, height):
+def control_sheet_tax_id(lines, registry_name, width, height, *, name_lines=()):
     """Read the charity header, never a fundraiser's name/EIN in its table.
 
     The control-sheet template prints its charity identifier at upper right
@@ -132,6 +132,13 @@ def control_sheet_tax_id(lines, registry_name, width, height):
              and min(y for _, y in box) >= height*.08
              and max(y for _, y in box) <= height*.105
              and key(value) == key(registry_name)]
+    # A short typed name can overlap the italic instruction immediately above
+    # it. Re-reading only that original field keeps the instruction out of OCR.
+    # The independent header anchors and upper-right EIN remain mandatory.
+    if not names and len(name_lines or ()) == 1:
+        _, value, confidence = name_lines[0]
+        if float(confidence) >= .90 and key(str(value)) == key(registry_name):
+            names = [str(value)]
     return identifiers[0] if len(identifiers) == 1 and len(names) == 1 else None
 
 
@@ -287,6 +294,15 @@ def filing_tax_id(master, detail, deadline, *, scope=None, control_headers=False
                     header = image.crop((0, 0, image.width, round(image.height*.105)))
                     lines, _ = _CONTROL_SHEET_OCR(header)
                     control = control_sheet_tax_id(lines, detail['name'], image.width, image.height)
+                    if (not control and time.monotonic() < deadline
+                            and any('professional' in str(value).casefold()
+                                    and 'co-venturers' in str(value).casefold()
+                                    for _, value, confidence in lines or [] if float(confidence) >= .90)):
+                        field = image.crop((round(image.width*.125), round(image.height*.085),
+                                            round(image.width*.50), round(image.height*.103)))
+                        name_lines, _ = _CONTROL_SHEET_OCR(field)
+                        control = control_sheet_tax_id(lines, detail['name'], image.width, image.height,
+                                                       name_lines=name_lines)
                     text = ('Entity Name: ' + detail['name'] + '\nFEIN: ' + control
                             if control else filing_header_lines(lines))
                 else:
