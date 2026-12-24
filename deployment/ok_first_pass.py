@@ -28,6 +28,9 @@ def review_choices(master, scope, outcome, review, *, store=None):
         url = ok_verified_filing.DETAIL_URL + identifier
         record = dict(name=name, identifier=identifier, url=url, _identity_outcome="possible",
                       status="Unable to Confirm")
+        match = master.score_candidate(scope["name"], scope["ein"],
+            dict(name=name, ein=detail.get("ein", "") if detail else ""))
+        record["match"] = dict(match, score=min(100, max(0, match["score"])))
         if detail:
             if detail.get("ein") and str(detail["ein"]).replace("-", "") != scope["ein"]:
                 continue

@@ -1,0 +1,715 @@
+[
+  {
+    "organization": {
+      "sourceRow": 19,
+      "name": "Focus on the Family",
+      "ein": "520901863",
+      "number": 18
+    },
+    "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\018\\api-193720-7179.json",
+    "original_sha256": "5420479706476f936cefd8f2a6e02ccff042da65a088d4d267be98fad947ebbc",
+    "public_scope": {
+      "kind": "ok-first-pass-v1",
+      "id": "aada9bb4-8756-4822-a787-feba517186da",
+      "ein": "520901863",
+      "name": "Focus on the Family",
+      "terms": [
+        "Focus on the Family",
+        "ENVIRONMENTAL LAW INSTITUTE",
+        "ELI"
+      ],
+      "alternate_names": [
+        "THE ENVIRONMENTAL LAW INSTITUTE",
+        "ELI",
+        "ENVIRONMENTAL LAW INSTITUTE",
+        "Earthshare-workplace campaign",
+        "Environmental Law Institute, The",
+        "EARTHSHARE"
+      ],
+      "issued": 1798060102.3544102,
+      "expires": 1798060702.3544102,
+      "version": "2026.09.29.2-performance-lab",
+      "first_page_limit": 3,
+      "office": {
+        "address": "1730 M ST NW STE 700",
+        "city": "Washington",
+        "ein": "520901863",
+        "name": "Environmental Law Institute Inc",
+        "state": "DC",
+        "zipcode": "20036-4553"
+      },
+      "registry_name": "Environmental Law Institute Inc"
+    },
+    "outcome": {
+      "phase": "competing-filings",
+      "receipts": [
+        {
+          "term": "Focus on the Family",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4312242799",
+              "name": "FOCUS ON THE FAMILY ACTION INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312448393",
+              "name": "FOCUS ON HEALTH, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312788564",
+              "name": "FOCUS ON HOME, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312354120",
+              "name": "FOCUS NORTH AMERICA",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313920234",
+              "name": "FAMILY FOCUS",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312052268",
+              "name": "FOCUS FOUNDATION INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313799421",
+              "name": "FOCUS FOR DEMOCRACY ACTION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313791219",
+              "name": "FOCUS FOR DEMOCRACY FUND",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312897547",
+              "name": "FOCUS ON TANZANIAN COMMUNITIES, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312407503",
+              "name": "FOCUSED ULTRASOUND FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313998701",
+              "name": "VOICES OF TALENT INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312478806",
+              "name": "OKMULGEE COUNTY FAMILY YMCA",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312258877",
+              "name": "FEED'N THE FELLAS, INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312436146",
+              "name": "FACE AUTISM NOW FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312366982",
+              "name": "REDEEMING THE FAMILY, INC.",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "ENVIRONMENTAL LAW INSTITUTE",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4312646751",
+              "name": "ENVIRONMENTAL LAW INSTITUTE",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312213969",
+              "name": "ENVIRONMENTAL LAW INSTITUTE",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312799506",
+              "name": "WESTERN ENVIRONMENTAL LAW CENTER",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312474191",
+              "name": "SOUTHERN ENVIRONMENTAL LAW CENTER, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312176177",
+              "name": "ENVIRONMENTAL WORKING GROUP",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312097827",
+              "name": "ENVIRONMENTAL DEFENSE, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312805699",
+              "name": "CENTER FOR INTERNATIONAL ENVIRONMENTAL LAW, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312024251",
+              "name": "ENVIRONMENTAL DEFENSE ACTION FUND",
+              "legalNameStatus": "legal former"
+            },
+            {
+              "id": "4313061025",
+              "name": "ENVIRONMENTAL INVESTIGATION AGENCY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312809178",
+              "name": "ENVIRONMENTAL DEFENSE ACTION FOUND",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313828019",
+              "name": "ENVIRONMENTAL INTEGRITY PROJECT",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300593285",
+              "name": "THE AMERICAN LAW INSTITUTE",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300596603",
+              "name": "ENVIRONMENTAL FEDERATION OF AMERICA",
+              "legalNameStatus": "legal former"
+            },
+            {
+              "id": "4300596603",
+              "name": "ENVIRONMENTAL FEDERATION OF AMERICA",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312024251",
+              "name": "ENVIRONMENTAL DEFENSE FUND, INCORPORATED",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        }
+      ]
+    },
+    "before": {
+      "state": "OK",
+      "ein": "520901863",
+      "organization_name": "Focus on the Family",
+      "success": false,
+      "status": "Unable to Confirm",
+      "reason_code": "OK_FILING_IDENTITY_REVIEW",
+      "status_reason": "OK_FILING_IDENTITY_REVIEW",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "Oklahoma returned plausible filings: ENVIRONMENTAL LAW INSTITUTE (4312213969); ENVIRONMENTAL LAW INSTITUTE (4312646751); FAMILY FOCUS (4313920234). Compare the filing EIN with the requested organization. Filing 4312213969 supplied no verifiable EIN or corroborated legal name and full office address.",
+      "source_note": "Oklahoma returned plausible filings: ENVIRONMENTAL LAW INSTITUTE (4312213969); ENVIRONMENTAL LAW INSTITUTE (4312646751); FAMILY FOCUS (4313920234). Compare the filing EIN with the requested organization. Filing 4312213969 supplied no verifiable EIN or corroborated legal name and full office address.",
+      "search_history_url": "/state-evidence/4fe5b235bb1479fa0d3588187ba3d0791833956e3b3468185010be29205309f5/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot",
+      "identity_review": {
+        "expires_at": 1798070400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": true,
+        "candidates": [
+          {
+            "id": "c3a1ab1357aac2fc08416bef",
+            "name": "ENVIRONMENTAL LAW INSTITUTE",
+            "identifier": "4312213969",
+            "location": "2000 L ST NW STE 620, WASHINGTON, DC, 20036, USA",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312213969",
+            "evidence_url": "/state-snapshots/2aa14401dddf64ac918269ec721b4820f8c806023b975cb2f8800c05a3decd91.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "Expired",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "b95dd403b1ff3cec58d5eb1a",
+            "name": "ENVIRONMENTAL LAW INSTITUTE",
+            "identifier": "4312646751",
+            "location": "1730 M ST NW STE 700, WASHINGTON, DC, 20036, USA",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312646751",
+            "evidence_url": "/state-snapshots/862d86bb1bf0a5713b7f6429c2d239d7fbd13642c922748fd80537fb99d3f56c.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "In Existence",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "95f8f7e67726a03c949622f0",
+            "name": "FAMILY FOCUS",
+            "identifier": "4313920234",
+            "location": "3675 CRESTWOOD PARKWAY, SUITE 350, DULUTH, GA, 30096, USA",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4313920234",
+            "evidence_url": "/state-snapshots/a1628b44a767679b6f5c664770de0690d78e288c5e38f47d37d8621f77d5e377.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "In Existence",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          }
+        ]
+      },
+      "app_version": "2026.09.29.2-performance-lab",
+      "execution_version": "2026.09.29.2-performance-lab"
+    },
+    "limitation": "Ranking-only regression reuses actual captured candidate names/IDs; full original-document and status handling are tested by the complete native-source replay."
+  },
+  {
+    "organization": {
+      "name": "DUKE UNIVERSITY",
+      "ein": "560532129",
+      "prior_status": "Confirm match",
+      "comment": "Oklahoma returned plausible filings: DUKE UNIVERSITY (4312292524); DUKE UNIVERSITY (4313930620). Compare the filing EIN with the requested organization. Filing 4312292524 supplied no verifiable EIN or corroborated legal name and full office address.\nView Search Attempts (PDF)\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nThe registry returned multiple possible organization records. Choose the record that belongs to your organization. No status is applied until you confirm its identity.\n\nChoosing one record excludes the other options. You can also explicitly reject an excluded record.\n\nDUKE UNIVERSITY\n\n43",
+      "source": "C:/Users/nyagh/AppData/Local/CharityClarityQA/all38-random30-20261219-aah/attempt-01/01/FINAL-UI.json",
+      "selectionReason": "Original source-backed Confirm match case; adverse/competing/renamed/missing-certificate coverage",
+      "number": 93,
+      "prior_status_is_reference_only": true
+    },
+    "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\093\\api-207188-409.json",
+    "original_sha256": "3f5971745657a3c086a865db54d8aa0b8c8ed52e53255a03ea532c9783f78c4f",
+    "public_scope": {
+      "kind": "ok-first-pass-v1",
+      "id": "8acfd0c9-4811-4d3c-b160-6450fe8f0f66",
+      "ein": "560532129",
+      "name": "DUKE UNIVERSITY",
+      "terms": [
+        "DUKE UNIVERSITY",
+        "DUKE UNIVERSITY Inc",
+        "duke"
+      ],
+      "alternate_names": [
+        "DUKE UNIVERSITY"
+      ],
+      "issued": 1798066204.0876477,
+      "expires": 1798066804.0876477,
+      "version": "2026.09.29.2-performance-lab",
+      "first_page_limit": 3,
+      "office": {
+        "address": "2200 W MAIN ST STE 300",
+        "city": "Durham",
+        "ein": "560532129",
+        "name": "Duke University",
+        "state": "NC",
+        "zipcode": "27705-4677"
+      }
+    },
+    "outcome": {
+      "phase": "competing-filings",
+      "receipts": [
+        {
+          "term": "DUKE UNIVERSITY",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4313930620",
+              "name": "DUKE UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312292524",
+              "name": "DUKE UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312281521",
+              "name": "DUKE UNIVERSITY HEALTH SYSTEM, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312325555",
+              "name": "DRURY UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312847773",
+              "name": "DREW UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312539880",
+              "name": "PACE UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313959179",
+              "name": "DEPAUW UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312034461",
+              "name": "DEPAUW UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312880387",
+              "name": "ELON UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312345675",
+              "name": "BUCKNELL UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312391545",
+              "name": "BUTLER UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312304988",
+              "name": "RIDER UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313421788",
+              "name": "SALUS UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4314006647",
+              "name": "SUFFOLK UNIVERSITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312417530",
+              "name": "LASELL UNIVERSITY",
+              "legalNameStatus": "legal former"
+            }
+          ],
+          "assisted": false
+        }
+      ]
+    },
+    "before": {
+      "state": "OK",
+      "ein": "560532129",
+      "organization_name": "DUKE UNIVERSITY",
+      "success": false,
+      "status": "Unable to Confirm",
+      "reason_code": "OK_FILING_IDENTITY_REVIEW",
+      "status_reason": "OK_FILING_IDENTITY_REVIEW",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "Oklahoma returned plausible filings: DUKE UNIVERSITY (4312292524); DUKE UNIVERSITY (4313930620). Compare the filing EIN with the requested organization. Filing 4312292524 supplied no verifiable EIN or corroborated legal name and full office address.",
+      "source_note": "Oklahoma returned plausible filings: DUKE UNIVERSITY (4312292524); DUKE UNIVERSITY (4313930620). Compare the filing EIN with the requested organization. Filing 4312292524 supplied no verifiable EIN or corroborated legal name and full office address.",
+      "search_history_url": "/state-evidence/74c5d949495dce8c3dd023074942d03ba24afefe34cc5e18b5e4653e1989f73e/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot",
+      "identity_review": {
+        "expires_at": 1798070400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": true,
+        "candidates": [
+          {
+            "id": "6950acca66b7144c71c14e09",
+            "name": "DUKE UNIVERSITY",
+            "identifier": "4312292524",
+            "location": "1855 W BASELIN RD STE 250, MESA, AZ, 85202, USA",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312292524",
+            "evidence_url": "/state-snapshots/9698c16fc18e6ac2e15744f32f7a095caefb47a0837cfd6170371bcf3b572128.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "Expired",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "453796cfe6d948cc26b4ea07",
+            "name": "DUKE UNIVERSITY",
+            "identifier": "4313930620",
+            "location": "C/O PERLMAN & PERLMAN LLP, 1201 S. ALMA SCHOOL RD, SUITE 11100 MESA, AZ, 85210, USA",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4313930620",
+            "evidence_url": "/state-snapshots/3e032448dedd5908f24102cac44f89bb4ca72fb8ec3e1b0c0951f6754f61e1a1.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "In Existence",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          }
+        ]
+      },
+      "app_version": "2026.09.29.2-performance-lab",
+      "execution_version": "2026.09.29.2-performance-lab"
+    },
+    "limitation": "Ranking-only regression reuses actual captured candidate names/IDs; full original-document and status handling are tested by the complete native-source replay."
+  },
+  {
+    "organization": {
+      "name": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+      "ein": "590879015",
+      "prior_status": "Confirm match",
+      "comment": "Oklahoma returned multiple plausible filings. Compare the EIN and organization address for UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC. (4312471105); UNIVERSITY OF WEST FLORIDA FOUNDATION, INC (4312246510); UNIVERSITY OF FLORIDA FOUNDATION, INC. (4312702174); UNIVERSITY OF FLORIDA FOUNDATION, INC. (4300629788); UNIVERSITY OF CENTRAL FLORIDA FOUNDATION, INCORPORATED (4312412125) and 2 more.\nView Search Attempts (PDF)\n\nConfirm the organization\n\nThe registry returned multiple possible organization records. Choose the record that belongs to your organization. No status is applied until you confirm its identity.\n\nChoosing one record excludes the o",
+      "source": "C:/Users/nyagh/AppData/Local/CharityClarityQA/all38-random30-20261219-aah/attempt-01/11/FINAL-UI.json",
+      "selectionReason": "Original source-backed Confirm match case; adverse/competing/renamed/missing-certificate coverage",
+      "number": 96,
+      "prior_status_is_reference_only": true
+    },
+    "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\096\\api-207188-434.json",
+    "original_sha256": "f266609ece1ecb973aef63e748073a4916aaeff8fee724c4316ae0da2bebe458",
+    "public_scope": {
+      "kind": "ok-first-pass-v1",
+      "id": "b6466a39-3a8f-4b1b-8261-a49e8a673f67",
+      "ein": "590879015",
+      "name": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+      "terms": [
+        "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC",
+        "USF Foundation",
+        "UNIVERSITY OF SOUTH FLORIDA"
+      ],
+      "alternate_names": [
+        "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+        "USF Foundation"
+      ],
+      "issued": 1798066361.3227344,
+      "expires": 1798066961.3227344,
+      "version": "2026.09.29.2-performance-lab",
+      "first_page_limit": 3,
+      "office": {
+        "address": "4202 EAST FOWLER AVENUE ALC 100",
+        "city": "Tampa",
+        "ein": "590879015",
+        "name": "University Of South Florida Foundation Inc",
+        "state": "FL",
+        "zipcode": "33620-9951"
+      }
+    },
+    "outcome": {
+      "phase": "detail",
+      "receipts": [
+        {
+          "term": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4312471105",
+              "name": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312246510",
+              "name": "UNIVERSITY OF WEST FLORIDA FOUNDATION, INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312702174",
+              "name": "UNIVERSITY OF FLORIDA FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300629788",
+              "name": "UNIVERSITY OF FLORIDA FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312293825",
+              "name": "UNIVERSITY OF SOUTH DAKOTA FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312431004",
+              "name": "UNIVERSITY OF SOUTHERN MS FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312412125",
+              "name": "UNIVERSITY OF CENTRAL FLORIDA FOUNDATION, INCORPORATED",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312626578",
+              "name": "UNIVERSITY OF SOUTHERN INDIANA FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312410443",
+              "name": "UNIVERSITY OF SOUTHERN MISSISSIPPI FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313570983",
+              "name": "UNIVERSITY OF SOUTH CAROLINA EDUCATIONAL FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312695193",
+              "name": "UNIVERSITY OF NORTH GEORGIA FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312462152",
+              "name": "UNIVERSITY OF NORTHERN COLORADO FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312942230",
+              "name": "UNIVERSITY OF NORTH GEORGIA FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313707382",
+              "name": "UNIVERSITY OF SOUTH CAROLINA - BUSINESS PARTNERSHIP FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312105009",
+              "name": "UNIVERSITY OF OKLAHOMA FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        }
+      ]
+    },
+    "before": {
+      "state": "OK",
+      "ein": "590879015",
+      "organization_name": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+      "success": false,
+      "status": "Unable to Confirm",
+      "reason_code": "OK_FILING_IDENTITY_REVIEW",
+      "status_reason": "OK_FILING_IDENTITY_REVIEW",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "Oklahoma returned multiple plausible filings. Compare the EIN and organization address for UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC. (4312471105); UNIVERSITY OF WEST FLORIDA FOUNDATION, INC (4312246510); UNIVERSITY OF FLORIDA FOUNDATION, INC. (4312702174); UNIVERSITY OF FLORIDA FOUNDATION, INC. (4300629788); UNIVERSITY OF CENTRAL FLORIDA FOUNDATION, INCORPORATED (4312412125) and 2 more.",
+      "source_note": "Oklahoma returned multiple plausible filings. Compare the EIN and organization address for UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC. (4312471105); UNIVERSITY OF WEST FLORIDA FOUNDATION, INC (4312246510); UNIVERSITY OF FLORIDA FOUNDATION, INC. (4312702174); UNIVERSITY OF FLORIDA FOUNDATION, INC. (4300629788); UNIVERSITY OF CENTRAL FLORIDA FOUNDATION, INCORPORATED (4312412125) and 2 more.",
+      "search_history_url": "/state-evidence/25a14856c60a83ce720b35b6d563da2f51926333d4ddfa0b35f631a94fb690e5/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot",
+      "identity_review": {
+        "expires_at": 1798070400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": true,
+        "candidates": [
+          {
+            "id": "b2dc9d779095c97f142dce00",
+            "name": "UNIVERSITY OF WEST FLORIDA FOUNDATION, INC",
+            "identifier": "4312246510",
+            "location": "",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312246510",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "3e36bd0c982e5608204efd84",
+            "name": "UNIVERSITY OF FLORIDA FOUNDATION, INC.",
+            "identifier": "4312702174",
+            "location": "",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312702174",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "d54189d3476b8439b0ca8a86",
+            "name": "UNIVERSITY OF FLORIDA FOUNDATION, INC.",
+            "identifier": "4300629788",
+            "location": "",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4300629788",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "db52b8a5f4d97835d9867b43",
+            "name": "UNIVERSITY OF CENTRAL FLORIDA FOUNDATION, INCORPORATED",
+            "identifier": "4312412125",
+            "location": "",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312412125",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "b000e5a779aac544a4278594",
+            "name": "UNIVERSITY OF SOUTH CAROLINA EDUCATIONAL FOUNDATION",
+            "identifier": "4313570983",
+            "location": "",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4313570983",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "9138fc7461533662fa3f7005",
+            "name": "UNIVERSITY OF SOUTH CAROLINA - BUSINESS PARTNERSHIP FOUNDATION",
+            "identifier": "4313707382",
+            "location": "",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4313707382",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          },
+          {
+            "id": "5f851470551ac177478766a4",
+            "name": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+            "identifier": "4312471105",
+            "location": "4202 E FOWLER AVE, ALC 100 TAMPA, FL, 33620, USA",
+            "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312471105",
+            "evidence_url": "/state-snapshots/d4a56b9414b447cecadf82abcb12140d2ac6898a471412c959dbd573bea51fd9.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "In Existence",
+            "expiration": "2027-05-15",
+            "suggested": false,
+            "decision": ""
+          }
+        ]
+      },
+      "app_version": "2026.09.29.2-performance-lab",
+      "execution_version": "2026.09.29.2-performance-lab"
+    },
+    "limitation": "Ranking-only regression reuses actual captured candidate names/IDs; full original-document and status handling are tested by the complete native-source replay."
+  }
+]

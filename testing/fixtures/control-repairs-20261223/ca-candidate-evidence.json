@@ -1,0 +1,388 @@
+[
+  {
+    "name": "Northeast Hospital actual timeout and manual recovery",
+    "failure_kind": "demonstrated live missing snapshot",
+    "first": {
+      "state": "CA",
+      "ein": "04-2121317",
+      "organization_name": "Northeast Hospital Corporation",
+      "status": "Unable to Confirm",
+      "success": false,
+      "reason_code": "PORTAL_ERROR",
+      "confirmation_required": true,
+      "registration_date": "",
+      "renewal_date": "",
+      "matched_registry_identifier": "",
+      "matched_registry_name": "",
+      "identity_review": {
+        "expires_at": 1798070400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": false,
+        "candidates": [
+          {
+            "id": "e379a82565b6318ebdf65432",
+            "name": "NORTHEAST HOSPITAL CORPORATION",
+            "identifier": "6632288",
+            "location": "",
+            "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/verification",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "Entity Status: Exempt",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          }
+        ],
+        "token": "offline-signed-review-first"
+      },
+      "evidence_url": "",
+      "evidence_metrics": {
+        "archive_ms": 0,
+        "capture_ms": 56.96,
+        "missing_stage": "source_visual_not_collected",
+        "capture_errors": [],
+        "visual_adapters": [
+          {
+            "phase": "capture",
+            "adapter": "CA-exempt-entity-detail",
+            "outcome": "source_visual_unavailable",
+            "total_ms": 28170.72,
+            "error_type": "TimeoutError",
+            "error_summary": "Locator.click: Timeout 1ms exceeded.",
+            "waiting_for_field": "",
+            "blank_entity_reload": 1
+          }
+        ],
+        "visual_documents": 0,
+        "visual_adapter_ms": 28170.72,
+        "history_archive_ms": 5.8,
+        "documents_collected": 0,
+        "source_call_wall_ms": 1419.78,
+        "lookup_and_visual_ms": 29591.83,
+        "bound_original_assets": 0,
+        "source_pdf_extract_ms": 0.02,
+        "status_lookup_excluding_inline_visual_ms": 1419.78
+      }
+    },
+    "next": {
+      "state": "CA",
+      "ein": "04-2121317",
+      "organization_name": "Northeast Hospital Corporation",
+      "status": "Unable to Confirm",
+      "success": false,
+      "reason_code": "PORTAL_ERROR",
+      "confirmation_required": true,
+      "registration_date": "",
+      "renewal_date": "",
+      "matched_registry_identifier": "",
+      "matched_registry_name": "",
+      "identity_review": {
+        "expires_at": 1798070400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": false,
+        "candidates": [
+          {
+            "id": "e379a82565b6318ebdf65432",
+            "name": "NORTHEAST HOSPITAL CORPORATION",
+            "identifier": "6632288",
+            "location": "",
+            "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/verification",
+            "evidence_url": "/state-snapshots/6aeb51338f4dc46a7ddac212d4b9318e8a5d310dbf52277e8da7e73040921f7c.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "Entity Status: Exempt",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          }
+        ],
+        "token": "offline-signed-review-next"
+      },
+      "evidence_url": "",
+      "evidence_metrics": {
+        "row_link": false,
+        "archive_ms": 14.93,
+        "capture_ms": 62.09,
+        "missing_stage": "",
+        "capture_errors": [],
+        "archived_assets": 1,
+        "visual_adapters": [
+          {
+            "phase": "capture",
+            "adapter": "CA-exempt-entity-detail",
+            "outcome": "captured",
+            "total_ms": 11543.92,
+            "waiting_for_field": ""
+          }
+        ],
+        "visual_documents": 1,
+        "visual_adapter_ms": 11543.92,
+        "history_archive_ms": 11.43,
+        "documents_collected": 1,
+        "source_call_wall_ms": 1485.58,
+        "lookup_and_visual_ms": 13032.33,
+        "bound_original_assets": 1,
+        "source_pdf_extract_ms": 0.03,
+        "status_lookup_excluding_inline_visual_ms": 1485.58
+      }
+    },
+    "provenance": [
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/003/api-193720-5860.json",
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/003-ca-manual-diagnostic/api-193720-5900.json"
+    ]
+  },
+  {
+    "name": "Cincinnati independently captured exempt candidate",
+    "failure_kind": "supplemental missing-image injection over own captured record",
+    "next": {
+      "state": "CA",
+      "ein": "31-0833936",
+      "organization_name": "Children's Hospital Medical Center",
+      "status": "Unable to Confirm",
+      "success": false,
+      "reason_code": "PORTAL_ERROR",
+      "confirmation_required": true,
+      "registration_date": "",
+      "renewal_date": "",
+      "matched_registry_identifier": "",
+      "matched_registry_name": "",
+      "identity_review": {
+        "expires_at": 1798070400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": false,
+        "candidates": [
+          {
+            "id": "33f296f5a815c805fd789845",
+            "name": "CHILDREN'S HOSPITAL MEDICAL CENTER",
+            "identifier": "6611292",
+            "location": "",
+            "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/verification",
+            "evidence_url": "/state-snapshots/388fedf3bdbfe3ff647cdc4c170c74287e4a113b44114e609dbf35adb6540088.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "Entity Status: Exempt",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          }
+        ],
+        "token": "offline-signed-review-next"
+      },
+      "evidence_url": "",
+      "evidence_metrics": {
+        "row_link": false,
+        "archive_ms": 9.23,
+        "capture_ms": 259.72,
+        "missing_stage": "",
+        "capture_errors": [],
+        "archived_assets": 1,
+        "visual_adapters": [
+          {
+            "phase": "capture",
+            "adapter": "CA-exempt-entity-detail",
+            "outcome": "captured",
+            "total_ms": 10465.07,
+            "waiting_for_field": ""
+          }
+        ],
+        "visual_documents": 1,
+        "visual_adapter_ms": 10465.07,
+        "history_archive_ms": 8.49,
+        "documents_collected": 1,
+        "source_call_wall_ms": 1176.37,
+        "lookup_and_visual_ms": 11643.55,
+        "bound_original_assets": 1,
+        "source_pdf_extract_ms": 0.01,
+        "status_lookup_excluding_inline_visual_ms": 1176.37
+      }
+    },
+    "provenance": [
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/006/api-193720-6261.json"
+    ],
+    "first": {
+      "state": "CA",
+      "ein": "31-0833936",
+      "organization_name": "Children's Hospital Medical Center",
+      "status": "Unable to Confirm",
+      "success": false,
+      "reason_code": "PORTAL_ERROR",
+      "confirmation_required": true,
+      "registration_date": "",
+      "renewal_date": "",
+      "matched_registry_identifier": "",
+      "matched_registry_name": "",
+      "identity_review": {
+        "expires_at": 1798070400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": false,
+        "candidates": [
+          {
+            "id": "33f296f5a815c805fd789845",
+            "name": "CHILDREN'S HOSPITAL MEDICAL CENTER",
+            "identifier": "6611292",
+            "location": "",
+            "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/verification",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "Entity Status: Exempt",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          }
+        ],
+        "token": "offline-signed-review-first"
+      },
+      "evidence_url": "",
+      "evidence_metrics": {
+        "row_link": false,
+        "archive_ms": 9.23,
+        "capture_ms": 259.72,
+        "missing_stage": "",
+        "capture_errors": [],
+        "archived_assets": 1,
+        "visual_adapters": [
+          {
+            "phase": "capture",
+            "adapter": "CA-exempt-entity-detail",
+            "outcome": "captured",
+            "total_ms": 10465.07,
+            "waiting_for_field": ""
+          }
+        ],
+        "visual_documents": 1,
+        "visual_adapter_ms": 10465.07,
+        "history_archive_ms": 8.49,
+        "documents_collected": 1,
+        "source_call_wall_ms": 1176.37,
+        "lookup_and_visual_ms": 11643.55,
+        "bound_original_assets": 1,
+        "source_pdf_extract_ms": 0.01,
+        "status_lookup_excluding_inline_visual_ms": 1176.37
+      }
+    }
+  },
+  {
+    "name": "Young Life independently captured exempt candidate",
+    "failure_kind": "supplemental missing-image injection over own captured record",
+    "next": {
+      "state": "CA",
+      "ein": "840385934",
+      "organization_name": "Young Life",
+      "status": "Unable to Confirm",
+      "success": false,
+      "reason_code": "PORTAL_ERROR",
+      "confirmation_required": true,
+      "registration_date": "",
+      "renewal_date": "",
+      "matched_registry_identifier": "",
+      "matched_registry_name": "",
+      "identity_review": {
+        "expires_at": 1798088400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": false,
+        "candidates": [
+          {
+            "id": "83e885d484fe278053d75708",
+            "name": "YOUNG LIFE",
+            "identifier": "5334791",
+            "location": "",
+            "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/verification",
+            "evidence_url": "/state-snapshots/7a5003493822ee81515c34337c1844352976a698646a1844790c41adfd8e849e.pdf",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "Entity Status: Exempt",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          }
+        ],
+        "token": "offline-signed-review-next"
+      },
+      "evidence_url": "",
+      "evidence_metrics": {
+        "lookup_and_visual_ms": 4.98,
+        "capture_ms": 0,
+        "visual_adapter_ms": 0,
+        "status_lookup_excluding_inline_visual_ms": null,
+        "source_call_wall_ms": null,
+        "source_pdf_extract_ms": 0,
+        "archive_ms": 7.36,
+        "documents_collected": 1,
+        "visual_documents": 1,
+        "bound_original_assets": 1,
+        "capture_errors": [],
+        "visual_adapters": [],
+        "missing_stage": "",
+        "archived_assets": 1,
+        "row_link": false,
+        "history_archive_ms": 3.29
+      }
+    },
+    "provenance": [
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/ca-ms-reported-20261223/ca-local/840385934/LOCAL-REPLAY.json",
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/ca-ms-reported-20261223/ca-api/840385934/manifest.json"
+    ],
+    "first": {
+      "state": "CA",
+      "ein": "840385934",
+      "organization_name": "Young Life",
+      "status": "Unable to Confirm",
+      "success": false,
+      "reason_code": "PORTAL_ERROR",
+      "confirmation_required": true,
+      "registration_date": "",
+      "renewal_date": "",
+      "matched_registry_identifier": "",
+      "matched_registry_name": "",
+      "identity_review": {
+        "expires_at": 1798088400,
+        "search_complete": false,
+        "scope": "this_snapshot",
+        "exclusive": false,
+        "candidates": [
+          {
+            "id": "83e885d484fe278053d75708",
+            "name": "YOUNG LIFE",
+            "identifier": "5334791",
+            "location": "",
+            "source_url": "https://ca-rcf.evokeplatform.com/app/publicPortal/verification",
+            "evidence_url": "",
+            "ein": "",
+            "group_identity": null,
+            "raw_status": "Entity Status: Exempt",
+            "expiration": "",
+            "suggested": false,
+            "decision": ""
+          }
+        ],
+        "token": "offline-signed-review-first"
+      },
+      "evidence_url": "",
+      "evidence_metrics": {
+        "lookup_and_visual_ms": 4.98,
+        "capture_ms": 0,
+        "visual_adapter_ms": 0,
+        "status_lookup_excluding_inline_visual_ms": null,
+        "source_call_wall_ms": null,
+        "source_pdf_extract_ms": 0,
+        "archive_ms": 7.36,
+        "documents_collected": 1,
+        "visual_documents": 1,
+        "bound_original_assets": 1,
+        "capture_errors": [],
+        "visual_adapters": [],
+        "missing_stage": "",
+        "archived_assets": 1,
+        "row_link": false,
+        "history_archive_ms": 3.29
+      }
+    }
+  }
+]

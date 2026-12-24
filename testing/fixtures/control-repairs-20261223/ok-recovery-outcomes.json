@@ -1,0 +1,210 @@
+[
+  {
+    "organization": {
+      "number": 8,
+      "case": "hunger",
+      "name": "Children's Hunger Fund",
+      "ein": "954335462"
+    },
+    "provenance": [
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/008/api-193720-6621.json",
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/008/api-193720-6627.json"
+    ],
+    "first": {
+      "state": "OK",
+      "ein": "954335462",
+      "organization_name": "Children's Hunger Fund",
+      "status": "Site Not Reachable",
+      "success": false,
+      "reason_code": "OK_SEARCH_INCOMPLETE",
+      "status_reason": "OK_SEARCH_INCOMPLETE",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "Oklahoma returned results for Children's Hunger Fund / Children s Hunger. Search was attempted for childrens. The registry was still requesting verification. Registration remains unconfirmed.",
+      "source_note": "Oklahoma returned results for Children's Hunger Fund / Children s Hunger. Search was attempted for childrens. The registry was still requesting verification. Registration remains unconfirmed.",
+      "source_availability": {
+        "schema": 1,
+        "kind": "source_error",
+        "signal": "OK_SEARCH_VERIFICATION_PENDING",
+        "terminal": false,
+        "prior_status": "Unable to Confirm"
+      },
+      "search_history_url": "/state-evidence/c1bd0ff3a0994ce14246b3157761e60a65bca2ef8b0222f266e1e11591b8f3be/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot",
+      "app_version": "2026.09.29.2-performance-lab",
+      "execution_version": "2026.09.29.2-performance-lab"
+    },
+    "next": [
+      {
+        "state": "OK",
+        "ein": "954335462",
+        "organization_name": "Children's Hunger Fund",
+        "status": "Not Registered",
+        "success": true,
+        "reason_code": "OK_NO_MATCH_ON_THREE_FIRST_PAGES",
+        "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+        "comments": "No matching Oklahoma filing appeared on the first page of any planned search: Children's Hunger Fund / Children s Hunger / childrens.",
+        "search_history_url": "/state-evidence/62f9744cd8c63465a1853e280fbc6068a8c9eaeb5e08d41ac4cb1cec751b2d80/search-history.pdf",
+        "search_history_capture": "saved_without_state_snapshot",
+        "app_version": "2026.09.29.2-performance-lab",
+        "execution_version": "2026.09.29.2-performance-lab"
+      }
+    ]
+  },
+  {
+    "organization": {
+      "number": 9,
+      "case": "healthcare",
+      "name": "Christian Healthcare Ministries, Inc.",
+      "ein": "341964742"
+    },
+    "provenance": [
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/009/api-193720-6703.json",
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/009/api-193720-6755.json",
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/009/api-193720-6758.json"
+    ],
+    "first": {
+      "state": "OK",
+      "ein": "341964742",
+      "organization_name": "Christian Healthcare Ministries, Inc.",
+      "status": "Site Not Reachable",
+      "success": false,
+      "reason_code": "OK_SEARCH_INCOMPLETE",
+      "status_reason": "OK_SEARCH_INCOMPLETE",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "Search was attempted for Christian Healthcare Ministries, Inc. The registry was still requesting verification. Registration remains unconfirmed.",
+      "source_note": "Search was attempted for Christian Healthcare Ministries, Inc. The registry was still requesting verification. Registration remains unconfirmed.",
+      "source_availability": {
+        "schema": 1,
+        "kind": "source_error",
+        "signal": "OK_SEARCH_VERIFICATION_PENDING",
+        "terminal": false,
+        "prior_status": "Unable to Confirm"
+      },
+      "search_history_url": "/state-evidence/4fda91969721539b62f72cbc142d53f735a18211d78e7db8fcd3972331119d94/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot",
+      "app_version": "2026.09.29.2-performance-lab",
+      "execution_version": "2026.09.29.2-performance-lab"
+    },
+    "next": [
+      {
+        "state": "OK",
+        "ein": "341964742",
+        "organization_name": "Christian Healthcare Ministries, Inc.",
+        "status": "Site Not Reachable",
+        "success": false,
+        "reason_code": "OK_SEARCH_INCOMPLETE",
+        "status_reason": "OK_SEARCH_INCOMPLETE",
+        "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+        "comments": "Search was attempted for Christian Healthcare Ministries, Inc. The registry was still requesting verification. Registration remains unconfirmed.",
+        "source_note": "Search was attempted for Christian Healthcare Ministries, Inc. The registry was still requesting verification. Registration remains unconfirmed.",
+        "source_availability": {
+          "schema": 1,
+          "kind": "source_error",
+          "signal": "OK_SEARCH_VERIFICATION_PENDING",
+          "terminal": false,
+          "prior_status": "Unable to Confirm"
+        },
+        "search_history_url": "/state-evidence/61f46d7ec3b34837b8ccafb387426bb2603999bbb47e0370bb485cdca08d988d/search-history.pdf",
+        "search_history_capture": "saved_without_state_snapshot",
+        "app_version": "2026.09.29.2-performance-lab",
+        "execution_version": "2026.09.29.2-performance-lab"
+      },
+      {
+        "state": "OK",
+        "ein": "341964742",
+        "organization_name": "Christian Healthcare Ministries, Inc.",
+        "status": "Current",
+        "reason_code": "OK_VERIFIED_CERTIFICATE",
+        "success": true,
+        "comments": "Oklahoma filing 4312778313 matched the completed registry search and lists CHRISTIAN HEALTHCARE MINISTRIES, INC. as In Existence. The latest registration certificate, document 78340540002, gives an expiration of 2027-09-04. The evidence link opens the state certificate. The registry detail image timed out.",
+        "source_note": "Oklahoma filing 4312778313 matched the completed registry search and lists CHRISTIAN HEALTHCARE MINISTRIES, INC. as In Existence. The latest registration certificate, document 78340540002, gives an expiration of 2027-09-04. The evidence link opens the state certificate. The registry detail image timed out.",
+        "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312778313",
+        "matched_registry_identifier": "4312778313",
+        "matched_registry_name": "CHRISTIAN HEALTHCARE MINISTRIES, INC.",
+        "computed_due_date": "2027-09-04",
+        "raw_status_text": "In Existence | 78340540002 | Certificate Expiration Date: 2027-09-04",
+        "evidence_url": "/state-snapshots/3b5782eb185b0233042c299b3e32fa34bedab5e08f9f5490cc187079cf3fc0bb.pdf",
+        "evidence_capture": "captured",
+        "app_version": "2026.09.29.2-performance-lab",
+        "execution_version": "2026.09.29.2-performance-lab"
+      }
+    ]
+  },
+  {
+    "organization": {
+      "number": 10,
+      "case": "casey",
+      "name": "Annie E. Casey Foundation",
+      "ein": "521951681"
+    },
+    "provenance": [
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/010/api-193720-6829.json",
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/010/api-193720-6977.json",
+      "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/010/api-193720-6980.json"
+    ],
+    "first": {
+      "state": "OK",
+      "ein": "521951681",
+      "organization_name": "Annie E. Casey Foundation",
+      "status": "Unable to Confirm",
+      "success": false,
+      "reason_code": "OK_SEARCH_INCOMPLETE",
+      "status_reason": "OK_SEARCH_INCOMPLETE",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "Oklahoma returned results for Annie E. Casey Foundation. Search was not submitted for CASEY, ANNIE E. FOUNDATION, INC. The shared search time expired. Registration remains unconfirmed.",
+      "source_note": "Oklahoma returned results for Annie E. Casey Foundation. Search was not submitted for CASEY, ANNIE E. FOUNDATION, INC. The shared search time expired. Registration remains unconfirmed.",
+      "search_history_url": "/state-evidence/d4a49d22be17e37ef39f019d3ad219e64ac2be9ba54692aaa67be88efe309046/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot",
+      "app_version": "2026.09.29.2-performance-lab",
+      "execution_version": "2026.09.29.2-performance-lab"
+    },
+    "next": [
+      {
+        "state": "OK",
+        "ein": "521951681",
+        "organization_name": "Annie E. Casey Foundation",
+        "status": "Site Not Reachable",
+        "success": false,
+        "reason_code": "OK_SEARCH_INCOMPLETE",
+        "status_reason": "OK_SEARCH_INCOMPLETE",
+        "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+        "comments": "Oklahoma returned results for Annie E. Casey Foundation. Search was attempted for CASEY, ANNIE E. FOUNDATION, INC. The registry was still requesting verification. Registration remains unconfirmed.",
+        "source_note": "Oklahoma returned results for Annie E. Casey Foundation. Search was attempted for CASEY, ANNIE E. FOUNDATION, INC. The registry was still requesting verification. Registration remains unconfirmed.",
+        "source_availability": {
+          "schema": 1,
+          "kind": "source_error",
+          "signal": "OK_SEARCH_VERIFICATION_PENDING",
+          "terminal": false,
+          "prior_status": "Unable to Confirm"
+        },
+        "search_history_url": "/state-evidence/22721a47201e14de2d02f0a40f3ae7ff361694e631777272a0503b4b5a447550/search-history.pdf",
+        "search_history_capture": "saved_without_state_snapshot",
+        "app_version": "2026.09.29.2-performance-lab",
+        "execution_version": "2026.09.29.2-performance-lab"
+      },
+      {
+        "state": "OK",
+        "ein": "521951681",
+        "organization_name": "Annie E. Casey Foundation",
+        "status": "Site Not Reachable",
+        "success": false,
+        "reason_code": "OK_SEARCH_INCOMPLETE",
+        "status_reason": "OK_SEARCH_INCOMPLETE",
+        "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+        "comments": "Search was attempted for Annie E. Casey Foundation. The registry was still requesting verification. Registration remains unconfirmed.",
+        "source_note": "Search was attempted for Annie E. Casey Foundation. The registry was still requesting verification. Registration remains unconfirmed.",
+        "source_availability": {
+          "schema": 1,
+          "kind": "source_error",
+          "signal": "OK_SEARCH_VERIFICATION_PENDING",
+          "terminal": false,
+          "prior_status": "Unable to Confirm"
+        },
+        "search_history_url": "/state-evidence/bbbe656441aa78bee8c207941e51859f022d5504a522a38c532164503f5e7a87/search-history.pdf",
+        "search_history_capture": "saved_without_state_snapshot",
+        "app_version": "2026.09.29.2-performance-lab",
+        "execution_version": "2026.09.29.2-performance-lab"
+      }
+    ]
+  }
+]

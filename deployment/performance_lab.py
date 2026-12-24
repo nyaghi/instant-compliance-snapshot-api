@@ -529,7 +529,20 @@ def final_four_asset(name, text):
             replace('...(external.includes("ND")?', '...(external.includes("OK")?{ok_firstpass:true}:{}),...(external.includes("ND")?')
             replace('...(external.includes("OK")?', '...(external.includes("DC")?{dc_boss_firstpass:true}:{}),...(external.includes("OK")?')
             replace('let result=await externalLookup(state,names,signal);', "let result=state==='DC'?await dcBossLookup({apiBase,credentials,name,ein,aliases:names,signal,trace}):state==='OK'?await oklahomaLookup({apiBase,credentials,name,ein,aliases:names,signal,trace,onRecovery:options.onRecovery,postRun:options.postRun,documentRetryId:options.documentRetryId,searchPlan:options.okSearchPlan,finalStatusRetry:options.finalStatusRetry}):await externalLookup(state,names,signal);")
-            code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')+'\n'+(ROOT/'deployment'/'dc-boss-ui.js').read_text(encoding='utf-8')
+            replace("          record(result);", '''          if(state==='OK' && mode==='standard' && options.postRun!==true) {
+            // Preserve the settled first response even if the user stops its retry.
+            record(result);
+            settledExternal.add(state);
+            const originalOklahoma=result;
+            result=await recoverOklahomaInRun({first:result,signal,trace,display:options.onRecovery,
+              statusLabel:row=>window.CCIdentityReview.statusLabel(row),
+              historyOnly:row=>window.CCIdentityReview.usesSearchHistoryOnly(row),
+              lookup:(row,retrySignal,finalStatusRetry)=>oklahomaLookup({apiBase,credentials,name,ein,
+                aliases:row.reviewed_alternate_names || names,signal:retrySignal,trace,postRun:true,
+                documentRetryId:row.ok_document_retry_id,searchPlan:row.ok_search_plan,finalStatusRetry})});
+            if(!signal?.aborted && results.get(state)===originalOklahoma)results.set(state,result);
+          } else record(result);''')
+            code=(ROOT/'deployment'/'ok-first-pass-ui.js').read_text(encoding='utf-8')+'\n'+(ROOT/'deployment'/'dc-boss-ui.js').read_text(encoding='utf-8')+'\n'+(ROOT/'deployment'/'ok-in-run-recovery.js').read_text(encoding='utf-8')
             replace('connector=Promise.all(dispatchOrder.map(async state=>{',
                     'const collectState=async state=>{')
             replace('      })).then(()=>{externalDone=true;});', '''      };
@@ -785,7 +798,9 @@ def final_four_asset(name, text):
                 '    async function generateReport(packageMode = false) {\n' + export_guard)
         replace('      const completedCheckId = crypto.randomUUID();', '      let postRunRows, releaseRecoveryExport;\n      const completedCheckId = crypto.randomUUID();\n      recoveryRunId = completedCheckId;')
         replace('            ? `Stopped after ${completed} of ${total} states.` :',
-                '            ? `Stopped after ${completed} of ${total} states. Automatic retries were not started. Use Retry beside a completed state to retry it.` :')
+                '            ? `Stopped after ${completed} of ${total} states. Automatic retries are stopped. Use Retry beside a completed state to retry it.` :')
+        replace('          onResult:()=>{completed++;', '''          onRecovery:message=>{document.getElementById('progressLabel').textContent=message || 'Checking public registry…';},
+          onResult:()=>{completed++;''')
         replace('        renderResults(results);', '''        renderResults(results);
         if (internalUnlocked && results.length === states.length && new Set(results.map(r => r.state)).size === states.length
             && results.every(r => states.includes(r.state))) {

@@ -11,6 +11,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   function protectedRow(row) {
     return !!(row.identity_review?.candidates?.length || row.identity_review_decision || row.confirmation_required ||
       (row.state === 'OK' && ['OK_FILING_IDENTITY_REVIEW','OK_FILING_PERIOD_REVIEW'].includes(row.reason_code)) ||
+      (row.state === 'OK' && row.ok_automatic_recovery?.schema === 1 && row.ok_automatic_recovery.phase === 'complete') ||
       (row.state === 'MA' && [row.reason_code, row.status_reason].includes('MA_SELECTED_ACCOUNT_MISSING_EIN')) ||
       (row.state === 'MS' && row.reason_code === 'MS_SEARCH_COOLDOWN') ||
       (row.state === 'NY' && row.reason_code === 'NY_SOURCE_UNRESPONSIVE') ||
@@ -34,7 +35,18 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     if (candidate.identifier && candidate.identifier === row.matched_registry_identifier &&
         candidate.name && candidate.name === row.matched_registry_name) return candidate;
   }
+  function californiaCandidateEvidence(row) {
+    const review = row.identity_review;
+    if (row.state !== 'CA' || row.confirmation_required !== true || row.identity_review_decision ||
+        row.identity_review_evidence_final || review?.scope !== 'this_snapshot' || !review.token ||
+        !Array.isArray(review.candidates) || !review.candidates.length || review.candidates.length > 3) return;
+    const candidates = review.candidates;
+    if (candidates.some(c => !c.id || !c.identifier || !c.name || c.decision) ||
+        new Set(candidates.map(c => c.id)).size !== candidates.length) return;
+    return candidates.some(c => !snapshot(c)) ? candidates : undefined;
+  }
   function plan(row) {
+    if (californiaCandidateEvidence(row)) return 'candidate-evidence';
     const candidate = optionalGeorgiaCandidate(row);
     if (candidate && !snapshot(row) && !snapshot(candidate) && !unresolved(row)) return 'evidence';
     if (protectedRow(row)) return '';
@@ -44,6 +56,30 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   }
   function improved(first, next, kind) {
     const ein = digits(first.ein);
+    if (kind === 'candidate-evidence') {
+      const prior = californiaCandidateEvidence(first), review = next?.identity_review;
+      if (!prior || !/^\d{9}$/.test(ein) || next?.state !== 'CA' || digits(next.ein) !== ein ||
+          next.confirmation_required !== true || next.identity_review_decision || next.identity_review_evidence_final ||
+          review?.scope !== 'this_snapshot' || !review.token || !Array.isArray(review.candidates) ||
+          review.candidates.length !== prior.length) return;
+      for (const key of ['status','computed_due_date','registration_date','renewal_date',
+                         'matched_registry_identifier','matched_registry_name']) {
+        if ((first[key] ?? '') !== (next[key] ?? '')) return;
+      }
+      let added = false;
+      for (const candidate of prior) {
+        const fresh = review.candidates.find(c => c.id === candidate.id);
+        if (!fresh || fresh.decision || ['identifier','name','ein','location','raw_status','expiration','source_url']
+            .some(key => (fresh[key] ?? '') !== (candidate[key] ?? ''))) return;
+        if (snapshot(candidate) && !snapshot(fresh)) return;
+        if (!snapshot(candidate) && snapshot(fresh)) added = true;
+      }
+      if (!added) return;
+      // Evidence URLs are covered by the new signed review. Keep that complete
+      // response together; never graft a new URL onto the earlier signed token.
+      return {...next, _request_id:first._request_id,
+        reviewed_alternate_names:first.reviewed_alternate_names ?? next.reviewed_alternate_names};
+    }
     const candidate = optionalGeorgiaCandidate(first);
     if (kind === 'evidence' && candidate) {
       const fresh = next && optionalGeorgiaCandidate(next);
