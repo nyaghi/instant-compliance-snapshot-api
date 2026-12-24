@@ -18585,7 +18585,7 @@ def lab_mi_patient_transport_enabled() -> bool:
             and LAB_LOOKUP_MODE_CONTEXT.get() == "sales")
 
 
-def mi_http_complete_unmatched_grid(source, org, count):
+def mi_http_complete_unmatched_grid(source, org, count, *, returned_rows=None):
     """Reuse exhaustive public rows only when every legal/alias name fails the master matcher."""
     from html.parser import HTMLParser
     if not isinstance(count, int) or not 0 < count <= 100:
@@ -18658,6 +18658,10 @@ def mi_http_complete_unmatched_grid(source, org, count):
                 return False
             if row['files'][0] in seen: return False
             seen.add(row['files'][0])
+        if isinstance(returned_rows, list):
+            returned_rows.extend({'ID':row['files'][0], 'Name':row['names'][0],
+                                  'Other Names':' | '.join(row['names'][1:])} for row in grid.rows)
+        for row in grid.rows:
             # Alias tables can hold the requested former/DBA name even when
             # the displayed legal name differs. Never discard that record.
             if any(mi_name_fallback_candidate_is_safe(name,org.organization_name,org.ein,targets) for name in row['names']):
@@ -18665,6 +18669,18 @@ def mi_http_complete_unmatched_grid(source, org, count):
         return True
     except Exception:
         return False
+
+
+def mi_record_completed_response(response, rows):
+    """Bind only explicitly validated MI rows to the original transport receipt."""
+    from deployment.state_snapshots import CURRENT
+    from deployment.completed_response_history import complete_receipts
+    run = CURRENT.get()
+    if run is None or run.state != 'MI':
+        return
+    saved = getattr(run, 'history_response_objects', {}).get(id(response))
+    if saved and saved[0] is response:
+        complete_receipts(run, saved[1], rows, '')
 
 
 def mi_name_http_empty_queries(session, org, headers, lookup_deadline, *, unmatched_queries=None):
@@ -18680,7 +18696,11 @@ def mi_name_http_empty_queries(session, org, headers, lookup_deadline, *, unmatc
     results_url = "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx"
     deadline = time.monotonic() + min(20.0, max(0.0, lookup_deadline - time.perf_counter()))
     completed = []
+    from deployment.mi_name_evidence import RESPONSES
+    same_check_sources = RESPONSES.get() if trial_identity() else None
+    last_response = None
     def read(method, data=None):
+        nonlocal last_response
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise TimeoutError("Michigan name transport allowance exhausted")
@@ -18702,6 +18722,7 @@ def mi_name_http_empty_queries(session, org, headers, lookup_deadline, *, unmatc
             source=b"".join(chunks).decode("utf-8")
             if not re.search(r"</html>\s*$", source, re.I):
                 raise ValueError("Michigan name response is partial")
+            last_response = response
             return source
         finally:
             response.close()
@@ -18710,23 +18731,31 @@ def mi_name_http_empty_queries(session, org, headers, lookup_deadline, *, unmatc
         # still requires its own complete, echoed zero response; all remaining
         # positive, failed or ambiguous queries stay on the browser path.
         for query in mi_name_fallback_queries(org):
-            if any(mi_completed_query_covers(old, query) for old in completed):
+            # A complete unmatched grid contains every legal and alias name.
+            # Its broader All-words query also excludes narrower versions for
+            # this same identity; it must not spend the budget on them again.
+            if any(mi_completed_query_covers(old, query) for old in [*completed, *(unmatched_queries or [])]):
                 continue
-            form=read("GET")
-            if not all(identifier in form for identifier in
-                ("ctl00_MainContent_txtName", "ctl00_MainContent_txtEIN", "ctl00_MainContent_btnTextSearch")):
-                break
-            fields=sc_extract_hidden_fields(form)
-            if not fields.get("__VIEWSTATE"):
-                break
-            fields.update({"__LASTFOCUS":"", "__EVENTTARGET":"", "__EVENTARGUMENT":"",
-                "ctl00$MainContent$rbSearchType":"0", "ctl00$MainContent$ddlName1":"Includes",
-                "ctl00$MainContent$ddlName2":"All words", "ctl00$MainContent$txtName":query,
-                "ctl00$MainContent$txtPurpose":"", "ctl00$MainContent$ddlPurpose2":"All words",
-                "ctl00$MainContent$txtEIN":"", "ctl00$MainContent$txtCity":"",
-                "ctl00$MainContent$txtCounty":"", "ctl00$MainContent$txtState":"",
-                "ctl00$MainContent$btnTextSearch":"Search", "ctl00$MainContent$txtFileNo":""})
-            source=read("POST", fields)
+            # Cached text still passes every source/echo/grid check below and
+            # the current EIN's matcher. No transport receipt is invented.
+            source = same_check_sources.get(query) if same_check_sources is not None else None
+            reused = source is not None
+            if source is None:
+                form=read("GET")
+                if not all(identifier in form for identifier in
+                    ("ctl00_MainContent_txtName", "ctl00_MainContent_txtEIN", "ctl00_MainContent_btnTextSearch")):
+                    break
+                fields=sc_extract_hidden_fields(form)
+                if not fields.get("__VIEWSTATE"):
+                    break
+                fields.update({"__LASTFOCUS":"", "__EVENTTARGET":"", "__EVENTARGUMENT":"",
+                    "ctl00$MainContent$rbSearchType":"0", "ctl00$MainContent$ddlName1":"Includes",
+                    "ctl00$MainContent$ddlName2":"All words", "ctl00$MainContent$txtName":query,
+                    "ctl00$MainContent$txtPurpose":"", "ctl00$MainContent$ddlPurpose2":"All words",
+                    "ctl00$MainContent$txtEIN":"", "ctl00$MainContent$txtCity":"",
+                    "ctl00$MainContent$txtCounty":"", "ctl00$MainContent$txtState":"",
+                    "ctl00$MainContent$btnTextSearch":"Search", "ctl00$MainContent$txtFileNo":""})
+                source=read("POST", fields)
             body=sc_html_to_text(source)
             compact=re.sub(r"\s+", " ", body).strip()
             echoes=re.findall(r"Name Includes:\s*(.*?)\s*\(All words\);", compact, re.I)
@@ -18739,14 +18768,23 @@ def mi_name_http_empty_queries(session, org, headers, lookup_deadline, *, unmatc
                     or re.search(r"(?:Federal\s+EIN|FEIN|EIN)\s*:|verify you are human|captcha|access denied|maintenance|too many requests",compact,re.I)):
                 break
             if counts!=["0"]:
+                returned_rows = []
                 if (unmatched_queries is not None and trial_identity()
-                        and mi_http_complete_unmatched_grid(source, org, int(counts[0]))):
+                        and mi_http_complete_unmatched_grid(source, org, int(counts[0]), returned_rows=returned_rows)):
                     unmatched_queries.append(query)
+                    if not reused:
+                        mi_record_completed_response(last_response, returned_rows)
+                    if same_check_sources is not None and len(same_check_sources) < 16:
+                        same_check_sources[query] = source
                     continue
                 break
             if "No records found for your search criteria" not in compact:
                 break
             completed.append(query)
+            if not reused:
+                mi_record_completed_response(last_response, [])
+            if same_check_sources is not None and len(same_check_sources) < 16:
+                same_check_sources[query] = source
     except Exception:
         pass  # Uncompleted queries remain on the original browser path.
     return completed
@@ -18775,12 +18813,13 @@ def search_mi_name_fallback(page, org, *, confirm_ein=False):
                 and isinstance(progress, dict)
                 and progress.get("completed_ein_identity") == (org.organization_name, canonical_ein_digits(org.ein))
                 and int((deadline - time.perf_counter()) * 1000) <= 0):
-            result.status = checker.STATUS_NOT_REGISTERED
-            result.success = True
+            result.status = 'Unable to Confirm'
+            result.success = False
             result.error = ""
             result.reason_code = "MI_EIN_EMPTY_LIGHT_NAME_LIMIT"
             result.source_note = ("Michigan's EIN search completed with no matching record. "
-                                  "No verified match was found within the light name fallback's 20-second maximum.")
+                                  "The name fallback did not complete within its20-second allowance. "
+                                  "Registration remains unconfirmed.")
             return result
         result.mi_name_failure_stage = stage
         result.status = "Unable to Verify"
@@ -18812,8 +18851,10 @@ def search_mi_name_fallback(page, org, *, confirm_ein=False):
     opened_session = bool(progress.get("browser_ein_confirmed_empty"))
     confirmed_empty = False
     for variant in variants[:1 if confirm_ein else 4]:
-        if variant in completed_unmatched_queries:
-            result.source_attempts.append(f"Reused complete Michigan name query: {variant}; every legal and alias name was checked with no qualifying candidate")
+        covered_unmatched = next((query for query in completed_unmatched_queries
+                                  if mi_completed_query_covers(query, variant)), None)
+        if covered_unmatched is not None:
+            result.source_attempts.append(f"Reused complete Michigan name query: {covered_unmatched}; every legal and alias name was checked with no qualifying candidate for {variant}")
             continue
         query_tokens = set(variant.casefold().split())
         covered = next((query for query in completed_empty_queries
@@ -19174,6 +19215,7 @@ def search_mi_http_completion_probe(org, lookup_deadline=None, *, retry_empty_ei
             submitted.raise_for_status()
             if trial_identity() and mi_http_completed_ein_empty(submitted, formatted_ein):
                 result._cc_mi_completed_exact_ein_empty = (org.organization_name, ein_digits)
+                mi_record_completed_response(submitted, [])
                 if retry_empty_ein is not None:
                     retry = retry_empty_ein()
                     attempts = [f"Initial Michigan EIN search returned zero records: {formatted_ein}",
@@ -43203,6 +43245,10 @@ def _run_single_state_lookup_reliably_core(organization_name: str, ein: str, sta
 
 
 
+from deployment.mi_name_evidence import same_check as mi_same_check_name_evidence
+
+
+@mi_same_check_name_evidence
 def run_single_state_lookup_reliably(organization_name: str, ein: str, state: str) -> dict:
     # Preserve completed searches and original history within a single state run.
     # MI retries retain first-attempt receipts; all scopes remain name/EIN/state bound.

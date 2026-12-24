@@ -1,0 +1,19 @@
+{
+  "kind": "Unmodified own-query source captures; local replay is not fresh staging validation",
+  "files": {
+    "ok-tulsa-original.json": "fe5809e8e13d9bf30c0e3126c6485673819023c68ccd4731cf1cbb8e12306d39",
+    "MI/CAPTURE.json": "b1999d3960540048a62a5b484fc571286707ec4c996776950267282d5f07f39b",
+    "MI/LOCAL-CANDIDATE.json": "70b90f752abb693622b0ecd4fd73ffbcb4c051b2cbc3e5852065d200afaeba63",
+    "MI/PRIOR-LIVE-FAILURE.json": "fa8890802bdc1e302cf58fea25a781c423badc86989456c1168996c58168a26a",
+    "MI/source-001.html": "849b33e686319c524003895cdb58fea25a1639c3d598254cf6ddfc8e1b2023fa",
+    "MI/source-002.html": "48cbf090bca8efcd3e4ad1b2ceff2dacbf2a9a3ebac5a3e76855b3a978a49ba4",
+    "MI/source-003.html": "03b363d7f95cc3514ffbea2bf64cc1cbb1d09dc5c9f6a682815213164ca4911f",
+    "MI/source-004.html": "02d746b5258458fdda134fe658ffcfd11770052cfe67fce41edb8b388ce44efe",
+    "MI/source-005.html": "59b662bdf836f81a05f2b021c0220dadc4d487dc964d8b9ad5eec8995f607bbe",
+    "MI/source-006.html": "ef2bf101d5bd4f0c2de7ee9911bcd38c220f50af4ebd1068d7ccd0cf07567fdd",
+    "MI/source-007.html": "b5724ff9808590763060fd2598c09b11fd6ac72605483c54853190dcd2507065",
+    "MI/source-008.html": "e030a9f55e3cae12eee5f2a68cd3b67cd6ce1ba754dedce39f9ae61992172b5b",
+    "MI/source-009.html": "c348e5c9de101234578fed42987100924999c2bdcf3b65ee3251a9df965c7470",
+    "MI/source-010.html": "1c54316b02a5b782159a3a46aa27317a9d1d03c2fb748ebcb3d9baf70eb9b032"
+  }
+}

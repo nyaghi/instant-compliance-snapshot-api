@@ -105,6 +105,36 @@ def filing_header_lines(lines):
     return "\n".join(text)
 
 
+def control_sheet_tax_id(lines, registry_name, width, height):
+    """Read the charity header, never a fundraiser's name/EIN in its table.
+
+    The control-sheet template prints its charity identifier at upper right
+    and charity name below the statement heading. Continuation sheets with
+    blank headers cannot supply another identity vote.
+    """
+    words = [(box, str(value).strip()) for box, value, confidence in lines or []
+             if float(confidence) >= .90]
+    key = lambda value: re.sub(r'[^a-z0-9]', '', value.casefold())
+    if not any(key(value) == 'controlsheet' and max(y for _, y in box) < height*.05
+               for box, value in words):
+        return None
+    if not any('urscomplianceservices' in key(value) for _, value in words):
+        return None
+    if not any('professional' in key(value) and 'coventurers' in key(value)
+               and min(y for _, y in box) < height*.07 for box, value in words):
+        return None
+    identifiers = [value.replace('-', '') for box, value in words
+                   if re.fullmatch(r'[0-9]{2}-?[0-9]{7}', value)
+                   and min(x for x, _ in box) > width*.60
+                   and max(y for _, y in box) < height*.05]
+    names = [value for box, value in words
+             if min(x for x, _ in box) < width*.60
+             and min(y for _, y in box) >= height*.08
+             and max(y for _, y in box) <= height*.105
+             and key(value) == key(registry_name)]
+    return identifiers[0] if len(identifiers) == 1 and len(names) == 1 else None
+
+
 def read_line_again(engine, image, box):
     """Read the original line pixels at native size, with room for italic glyphs."""
     xs, ys = zip(*box)
@@ -206,7 +236,11 @@ def verified_original(detail, scope, number):
     return None
 
 
-def filing_tax_id(master, detail, deadline, *, scope=None):
+_CONTROL_SHEET_OCR = None
+
+
+def filing_tax_id(master, detail, deadline, *, scope=None, control_headers=False):
+    global _CONTROL_SHEET_OCR
     visible = str(detail.get("ein") or "").strip()
     if visible:
         if re.fullmatch(r"[0-9]{2}-?[0-9]{7}", visible):
@@ -228,7 +262,7 @@ def filing_tax_id(master, detail, deadline, *, scope=None):
     # Identity statements are often attachments at the end. Require agreement
     # across two independently printed pages before using OCR to rule out a filing.
     votes = []
-    for i in range(len(reader.pages)-1, max(-1,len(reader.pages)-4), -1):
+    for i in range(len(reader.pages)-1, max(-1,len(reader.pages)-(7 if control_headers else 4)), -1):
         if time.monotonic() >= deadline:
             break
         page = reader.pages[i]
@@ -244,13 +278,26 @@ def filing_tax_id(master, detail, deadline, *, scope=None):
                 break
             try:
                 from rapidocr_onnxruntime import RapidOCR
-                if master._OK_CERTIFICATE_OCR_DETAIL is None:
-                    master._OK_CERTIFICATE_OCR_DETAIL = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1, det_limit_side_len=1600)
-                # A named EIN in the form header is sufficient. Limit OCR work on
-                # scanned attachments; an absent header cannot establish identity.
-                header = image.crop((0, 0, image.width, (image.height + 1)//2))
-                lines, _ = master._OK_CERTIFICATE_OCR_DETAIL(header)
-                text = filing_header_lines(lines)
+                if control_headers:
+                    if _CONTROL_SHEET_OCR is None:
+                        # Do not enlarge a short control-sheet header to1600px
+                        # high. The existing general-form reader is separate.
+                        _CONTROL_SHEET_OCR = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1,
+                                                     det_limit_type='max', det_limit_side_len=1600)
+                    header = image.crop((0, 0, image.width, round(image.height*.105)))
+                    lines, _ = _CONTROL_SHEET_OCR(header)
+                    control = control_sheet_tax_id(lines, detail['name'], image.width, image.height)
+                    text = ('Entity Name: ' + detail['name'] + '\nFEIN: ' + control
+                            if control else filing_header_lines(lines))
+                else:
+                    # Preserve the established reader, crop and page bound for
+                    # other source forms; native-size OCR misses small fields.
+                    if master._OK_CERTIFICATE_OCR_DETAIL is None:
+                        master._OK_CERTIFICATE_OCR_DETAIL = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1,
+                                                                    det_limit_side_len=1600)
+                    header = image.crop((0, 0, image.width, (image.height + 1)//2))
+                    lines, _ = master._OK_CERTIFICATE_OCR_DETAIL(header)
+                    text = filing_header_lines(lines)
             finally:
                 master._OK_CERTIFICATE_OCR_LOCK.release()
         number = account(text)
@@ -263,7 +310,7 @@ def filing_tax_id(master, detail, deadline, *, scope=None):
     return None, ""
 
 
-def recover(master, scope, detail, *, fetch=public_document, store=None, deadline=None):
+def recover(master, scope, detail, *, fetch=public_document, store=None, deadline=None, identity_pages=()):
     name = scope["name"]
     visible_ein = str(detail.get("ein") or "").strip()
     if visible_ein and re.sub(r"[^0-9]", "", visible_ein) != re.sub(r"[^0-9]", "", scope["ein"]):
@@ -413,6 +460,13 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
     if not certificate_only:
         writer.add_page(PdfReader(io.BytesIO(state_snapshots.render_pdf(meta,pixels))).pages[0])
     writer.add_page(reader.pages[0])
+    # The caller supplied these page indices only after two matching named-EIN
+    # source reads. Retain those original pages alongside the certificate.
+    if (not isinstance(identity_pages, tuple) or len(identity_pages) > 6
+            or any(type(i) is not int or not 0 < i < len(reader.pages) for i in identity_pages)):
+        raise ValueError('The identity evidence pages do not belong to this filing.')
+    for index in dict.fromkeys(identity_pages):
+        writer.add_page(reader.pages[index])
     if second is not None:
         writer.add_page(second.pages[0])
     first = io.BytesIO()

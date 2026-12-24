@@ -133,6 +133,10 @@ def start_transport(url,body=None,params=None,run=None):
             if isinstance(name,str) and name.strip() and len(name)<=1000:
                 label=(first+'; '+second if first in {'Includes','Starts with'} and second in {'All words','At least one word'} else 'Michigan name field; search method not captured')
                 if not any(kind=='name' and value==name.strip() for kind,value,_ in observed):observed.append(('name',name.strip(),label))
+            ein = fields.get('ctl00$MainContent$txtEIN', '')
+            if (isinstance(ein, str) and re.fullmatch(r'[0-9]{2}-?[0-9]{7}', ein)
+                    and not name and not any(kind=='ein' and value==ein for kind,value,_ in observed)):
+                observed.append(('ein', ein, 'Michigan Federal EIN field'))
         if (run.state=='MN' and u.hostname=='www.ag.state.mn.us'
             and u.path=='/Charity/Search/Results.asp'):
             # The original Minnesota form posts txtOrg and txtEIN. Observe

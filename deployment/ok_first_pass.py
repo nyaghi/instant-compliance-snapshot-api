@@ -556,6 +556,7 @@ def finish(master, scope, outcome, *, store=None):
                     else:
                         remaining.append((identifier, name, detail))
                 review.candidates = validated
+                identity_deadline = time.monotonic() + 22
                 current = [d for _, _, d in remaining if d.get("status") in {"Active", "In Existence"}]
                 if len(current) == 1 and len(remaining) > 1 and not canceled:
                     selected = current[0]
@@ -571,17 +572,34 @@ def finish(master, scope, outcome, *, store=None):
                                           for d in older for row in ok_verified_filing.latest_filings(d["rows"]))
                         except (KeyError, TypeError, ValueError):
                             earlier = False
-                        # Require independent identity on the current account before preferring it.
-                        if earlier and (confirms_competing_name(master, scope, selected, []) or
-                                        corroborated_mailing_address(master, scope, selected)):
+                        # Verify the current account itself before spending the
+                        # same identity allowance on an older expired account.
+                        current_identity = False
+                        identity_pages = ()
+                        tax_source = ''
+                        if earlier:
+                            current_identity = (confirms_competing_name(master, scope, selected, []) or
+                                                corroborated_mailing_address(master, scope, selected))
+                            if not current_identity and selected.get('source_originals'):
+                                try:
+                                    tax_id, tax_source = ok_verified_filing.filing_tax_id(
+                                        master, selected, identity_deadline, scope=scope, control_headers=True)
+                                    current_identity = tax_id == scope['ein']
+                                    proof = re.fullmatch(r'document ([0-9]+) pages ([0-9]+(?:, [0-9]+)*)', tax_source)
+                                    if current_identity and proof and proof[1] == issued['document']:
+                                        identity_pages = tuple(int(p)-1 for p in proof[2].split(', '))
+                                except (ValueError, OSError, TimeoutError):
+                                    pass
+                        if earlier and current_identity:
                             result = ok_verified_filing.recover(master, dict(scope, identifier=selected["identifier"],
-                                verified_record_name=selected["name"]), selected, store=store)
+                                verified_record_name=selected["name"]), selected, store=store, identity_pages=identity_pages)
                             if result.get("reason_code") == "OK_VERIFIED_CERTIFICATE":
                                 note = " The other same-name accounts are expired and their last filings predate this certificate."
+                                if identity_pages:
+                                    note += ' The requested EIN was verified in ' + tax_source + '; those original pages are included.'
                                 result["comments"] += note
                                 result["source_note"] = result["comments"]
                             return result
-                identity_deadline = time.monotonic() + 22
                 office_confirmed = set()
                 unresolved = []
                 for identifier, name, detail in remaining:

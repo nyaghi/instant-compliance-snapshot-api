@@ -1,0 +1,144 @@
+{
+  "status": "Not Registered",
+  "success": true,
+  "reason_code": "GROUP_AND_MEMBER_COMPLETED_NO_MATCH",
+  "group_identity": {
+    "kind": "same_name_irs_group_return",
+    "requested_ein": "951985500",
+    "registry_ein": "237377940",
+    "name": "AARP",
+    "group_exemption_number": "1867",
+    "member_source_url": "https://projects.propublica.org/nonprofits/organizations/951985500",
+    "group_source_url": "https://projects.propublica.org/nonprofits/organizations/237377940",
+    "observed_at": 1798122031
+  },
+  "_worker_search_history": {
+    "state": "MI",
+    "ein": "951985500",
+    "organization_name": "AARP",
+    "purpose": "registration",
+    "issued": 1798122005.9570737,
+    "alternate_names": [
+      "AARP VOTER EDUCATION FUND",
+      "American Association of Retired Persons"
+    ],
+    "source_archive_run_id": "dfeb969d0e1f0b97b9dff6e8a368a34c",
+    "history_order": "issued-sequence-v1",
+    "completed": [
+      {
+        "query": {
+          "state": "MI",
+          "operation": "search",
+          "ein": "95-1985500",
+          "filter_label": "Michigan Federal EIN field",
+          "source_kind": "state_portal",
+          "url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx"
+        },
+        "search_receipt": {
+          "query_id": "713d5f1b5ccf483518819651",
+          "source_order": 1,
+          "issued_at": 1798122005.9570737,
+          "completed_at": 1798122015.8806026,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "798d1d3d716c3ea1c17ffb2626b5ef30a8cbe223cf340dc2b393dff5a35e372b"
+        }
+      },
+      {
+        "query": {
+          "state": "MI",
+          "operation": "search",
+          "name": "AARP",
+          "filter_label": "Includes; All words",
+          "source_kind": "state_portal",
+          "url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx"
+        },
+        "search_receipt": {
+          "query_id": "b2814df152e3c55d99d5e5f8",
+          "source_order": 2,
+          "issued_at": 1798122015.9649172,
+          "completed_at": 1798122023.4529855,
+          "outcome": "Completed source response",
+          "returned_rows": 1,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "returned_records": [
+            {
+              "row_number": 1,
+              "fields": [
+                [
+                  "ID",
+                  "26213"
+                ],
+                [
+                  "Name",
+                  "AARP Foundation"
+                ]
+              ]
+            }
+          ],
+          "returned_records_not_listed": 0,
+          "returned_records_limit": 100,
+          "returned_records_note": "",
+          "operation": "search",
+          "query_sha256": "fc01e9dac9d6800715759f5b3f2f5bfa81df3c09a43de3de2b44f22a8641e69b"
+        }
+      },
+      {
+        "query": {
+          "state": "MI",
+          "operation": "search",
+          "name": "American Association of Retired Person",
+          "filter_label": "Includes; All words",
+          "source_kind": "state_portal",
+          "url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx"
+        },
+        "search_receipt": {
+          "query_id": "bf9527201c96b2d175c2ca00",
+          "source_order": 3,
+          "issued_at": 1798122023.5461287,
+          "completed_at": 1798122031.0153215,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "5df49be03dd9cad817f56ad304ea1cf953647040602314597f9e341b458aafbd"
+        }
+      },
+      {
+        "query": {
+          "state": "MI",
+          "operation": "search",
+          "ein": "23-7377940",
+          "filter_label": "Michigan Federal EIN field",
+          "source_kind": "state_portal",
+          "url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx"
+        },
+        "search_receipt": {
+          "query_id": "c057e4eed03306eedc3d5cab",
+          "source_order": 4,
+          "issued_at": 1798122032.0528014,
+          "completed_at": 1798122041.6539288,
+          "outcome": "Completed source response",
+          "returned_rows": 0,
+          "observation_kind": "validated_source_rows",
+          "http_status": 200,
+          "operation": "search",
+          "query_sha256": "07d2a113e2dd2f73cf13d5ee0208b40dc1571290e6aee6bcdaed7b91a8d2e078"
+        }
+      }
+    ],
+    "search_failed_receipts": []
+  },
+  "comments": "The requested EIN 951985500 and documented group-return EIN 237377940 both completed the state's search without a qualifying registration. The search history retains both identities and the actual queries; no group registration was assumed.",
+  "lookup_seconds": 36.65,
+  "group_lookup_timing": {
+    "requested_seconds": 26.02,
+    "related_seconds": 10.453,
+    "group_total_seconds": 10.625
+  }
+}

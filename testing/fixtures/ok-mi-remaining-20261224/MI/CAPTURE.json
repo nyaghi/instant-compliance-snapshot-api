@@ -1,0 +1,157 @@
+{
+  "organization": {
+    "name": "AARP",
+    "ein": "951985500",
+    "aliases": [
+      "AARP VOTER EDUCATION FUND",
+      "American Association of Retired Persons"
+    ],
+    "selection": "reported failure; member/group and broad-unmatched coverage"
+  },
+  "seconds": 36.64,
+  "source_reads": [
+    {
+      "method": "GET",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmDisclaimer.aspx",
+      "status": 200,
+      "seconds": 0.125,
+      "body": "source-001.html",
+      "criteria": {},
+      "sha256": "849b33e686319c524003895cdb58fea25a1639c3d598254cf6ddfc8e1b2023fa",
+      "body_complete": true
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx",
+      "status": 200,
+      "seconds": 0.125,
+      "body": "source-002.html",
+      "criteria": {},
+      "sha256": "48cbf090bca8efcd3e4ad1b2ceff2dacbf2a9a3ebac5a3e76855b3a978a49ba4",
+      "body_complete": true
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx",
+      "status": 200,
+      "seconds": 9.922,
+      "body": "source-003.html",
+      "criteria": {
+        "ctl00$MainContent$ddlName1": "Includes",
+        "ctl00$MainContent$ddlName2": "All words",
+        "ctl00$MainContent$txtName": "",
+        "ctl00$MainContent$txtEIN": "95-1985500"
+      },
+      "sha256": "03b363d7f95cc3514ffbea2bf64cc1cbb1d09dc5c9f6a682815213164ca4911f",
+      "body_complete": true
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx",
+      "status": 200,
+      "seconds": 0.047,
+      "body": "source-004.html",
+      "criteria": {},
+      "body_complete": true,
+      "sha256": "02d746b5258458fdda134fe658ffcfd11770052cfe67fce41edb8b388ce44efe"
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx",
+      "status": 200,
+      "seconds": 7.469,
+      "body": "source-005.html",
+      "criteria": {
+        "ctl00$MainContent$ddlName1": "Includes",
+        "ctl00$MainContent$ddlName2": "All words",
+        "ctl00$MainContent$txtName": "AARP",
+        "ctl00$MainContent$txtEIN": ""
+      },
+      "body_complete": true,
+      "sha256": "59b662bdf836f81a05f2b021c0220dadc4d487dc964d8b9ad5eec8995f607bbe"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx",
+      "status": 200,
+      "seconds": 0.063,
+      "body": "source-006.html",
+      "criteria": {},
+      "body_complete": true,
+      "sha256": "ef2bf101d5bd4f0c2de7ee9911bcd38c220f50af4ebd1068d7ccd0cf07567fdd"
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx",
+      "status": 200,
+      "seconds": 7.469,
+      "body": "source-007.html",
+      "criteria": {
+        "ctl00$MainContent$ddlName1": "Includes",
+        "ctl00$MainContent$ddlName2": "All words",
+        "ctl00$MainContent$txtName": "American Association of Retired Person",
+        "ctl00$MainContent$txtEIN": ""
+      },
+      "body_complete": true,
+      "sha256": "b5724ff9808590763060fd2598c09b11fd6ac72605483c54853190dcd2507065"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmDisclaimer.aspx",
+      "status": 200,
+      "seconds": 0.109,
+      "body": "source-008.html",
+      "criteria": {},
+      "sha256": "e030a9f55e3cae12eee5f2a68cd3b67cd6ce1ba754dedce39f9ae61992172b5b",
+      "body_complete": true
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx",
+      "status": 200,
+      "seconds": 0.094,
+      "body": "source-009.html",
+      "criteria": {},
+      "sha256": "c348e5c9de101234578fed42987100924999c2bdcf3b65ee3251a9df965c7470",
+      "body_complete": true
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx",
+      "status": 200,
+      "seconds": 9.594,
+      "body": "source-010.html",
+      "criteria": {
+        "ctl00$MainContent$ddlName1": "Includes",
+        "ctl00$MainContent$ddlName2": "All words",
+        "ctl00$MainContent$txtName": "",
+        "ctl00$MainContent$txtEIN": "23-7377940"
+      },
+      "sha256": "1c54316b02a5b782159a3a46aa27317a9d1d03c2fb748ebcb3d9baf70eb9b032",
+      "body_complete": true
+    }
+  ],
+  "auxiliary_reads": [
+    {
+      "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/951985500.json",
+      "body": "identity-001.response",
+      "sha256": "0a4d8d8d6cf7e9f09bdb531999dbb549496d3a77ca1bda7f9f2e4c7f03eeef18"
+    },
+    {
+      "url": "https://projects.propublica.org/nonprofits/api/v2/search.json?q=%22Aarp%22",
+      "body": "identity-002.response",
+      "sha256": "dcede7afc51cc8f1e183171a7b795d0fecd3a9c8d999ee06750344ef207d9a63"
+    },
+    {
+      "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/237377940.json",
+      "body": "identity-003.response",
+      "sha256": "f9395a267bdb69b76f15a6d4bc5c52968c060ab5005dcb97257b563c884daee9"
+    }
+  ],
+  "status": "Not Registered",
+  "reason_code": "GROUP_AND_MEMBER_COMPLETED_NO_MATCH",
+  "error": "",
+  "source_note": "The requested EIN 951985500 and documented group-return EIN 237377940 both completed the state's search without a qualifying registration. The search history retains both identities and the actual queries; no group registration was assumed.",
+  "candidate_hash": "688867d1880a60bff60798fec0d00ad067279ba6d4cb50a5f1ecabf955aef190",
+  "mode": "actual local complete backend and fresh independently captured public sources; not fresh staging validation"
+}

@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from deployment.state_snapshots import CURRENT
 from deployment.history_returned_rows import returned_record_details
 
-STATES={'CT','NJ','PA','VA','ND','OR','SC'}
+STATES={'CT','NJ','PA','VA','ND','OR','SC','MI'}
 
 def remember(response,receipts,run=None):
     try:
