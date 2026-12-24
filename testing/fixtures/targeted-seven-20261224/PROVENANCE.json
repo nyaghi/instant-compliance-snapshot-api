@@ -6,6 +6,10 @@
       "sha256": "75ccb612629528c898ee669cbdecac1134b3a3afd84d96c8eac612c307daecc4"
     },
     {
+      "file": "ok-live-confirmation-responses.json",
+      "sha256": "9da41be969080587217a1e48ee5523c5f220749f21c37178a9c17a8542c25dd9"
+    },
+    {
       "file": "ok-tall-original-cards.json",
       "sha256": "c6534b4aa04c65b07e35f72e5d2396073e6c65560d998641f9c4da48a0fd46b7"
     },

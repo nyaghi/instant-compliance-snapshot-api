@@ -1,4 +1,4 @@
-# Seven targeted results — 29.2ABH
+# Seven targeted results — 29.2ABI
 
 Preserve the completed 30-organization, 38-state cohort. This repair covers
 Tulsa NV/OK, AARP MI, and the Maine credentials for AARP, Children's Hospital
@@ -94,3 +94,17 @@ existing native Chrome Extensions window; loaded version153 was visibly checked.
 
 Recheck Tulsa Oklahoma separately, then resume the four pending organizations.
 Do not replace its original ABG run or restart the completed30 all-state cohort.
+
+The ABH live recheck captured both complete original Tulsa cards and preserved
+the two confirmation choices. Confirmation retained the selected snapshot in
+Comments; undo restored the original choices. Its accepted unknown-status badge
+still used the old generic Review required label. ABI extends the existing
+Maine labels to Oklahoma's same completed identity-decision conditions:
+Identity confirmed; filing status unverified, or Registry check incomplete after
+all rejections of an incomplete search. The source classification, dates and
+signed decision remain unchanged. Actual accepted/undo API responses reproduce
+the prior display failure and pass the corrected helper. Local UI replay covers
+135 original outcomes from102 qualified organizations, with23 separately
+identified decision transcriptions; these are not additional organizations or
+fresh live checks. Shared Maine evidence/decision and automatic-recovery
+controls also pass. Connector153 remains installed; no further reload is needed.

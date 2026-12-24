@@ -1,0 +1,203 @@
+[
+  {
+    "source": "api-235344-154.json",
+    "sha256": "0887e146c231d43f060c17ed5ca714ca65d8c51807d8aa2ca14ca4e08b1e4f31",
+    "packet": {
+      "id": "235344.154",
+      "url": "https://charityclarity-final-four-29-2.onrender.com/api/identity-review",
+      "at": 1155373.978032,
+      "request": {
+        "action": "accept",
+        "state": "OK",
+        "ein": "730579298"
+      },
+      "http": 200,
+      "response": {
+        "comments": "User identity review for this snapshot: accept THE UNIVERSITY OF TULSA (4300600034); reject THE UNIVERSITY OF TULSA (4312962630). Reviewed by smoke@compliance-express.com. The registry reports Expired for THE UNIVERSITY OF TULSA (4300600034). CharityClarity computes Unable to Confirm from that record. Identity was confirmed by the user; the registry status was not overridden.",
+        "ein": "730579298",
+        "organization_name": "THE UNIVERSITY OF TULSA",
+        "reason_code": "USER_IDENTITY_REVIEW",
+        "search_history_capture": "saved_without_state_snapshot",
+        "search_history_url": "/state-evidence/09e438fcc7cf4008d4ce618055a6ef54c1a8e6558d826d6cdadbdbd66dd093e0/search-history.pdf",
+        "source_note": "User identity review for this snapshot: accept THE UNIVERSITY OF TULSA (4300600034); reject THE UNIVERSITY OF TULSA (4312962630). Reviewed by smoke@compliance-express.com. The registry reports Expired for THE UNIVERSITY OF TULSA (4300600034). CharityClarity computes Unable to Confirm from that record. Identity was confirmed by the user; the registry status was not overridden.",
+        "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4300600034",
+        "state": "OK",
+        "status": "Unable to Confirm",
+        "status_reason": "User identity decision; state status rules retained.",
+        "success": false,
+        "matched_registry_name": "THE UNIVERSITY OF TULSA",
+        "matched_registry_identifier": "4300600034",
+        "raw_status_text": "Expired",
+        "computed_due_date": "",
+        "app_version": "2026.09.29.2-performance-lab",
+        "identity_anchor": "user_reviewed",
+        "identity_review_history": [
+          {
+            "candidate_id": "00c96582b9877e0bf88cb794",
+            "identifier": "4300600034",
+            "decision": "accept",
+            "reviewed_by": "smoke@compliance-express.com",
+            "reviewed_at": 1798115188
+          }
+        ],
+        "identity_evidence": {
+          "automated": {},
+          "user_review": [
+            {
+              "candidate_id": "00c96582b9877e0bf88cb794",
+              "identifier": "4300600034",
+              "decision": "accept",
+              "reviewed_by": "smoke@compliance-express.com",
+              "reviewed_at": 1798115188
+            }
+          ]
+        },
+        "evidence_url": "/state-snapshots/1f44f752fc4422c79e199858c1ddd1d713e78650a699363ab55e9c4b1c925893.pdf",
+        "identity_review": {
+          "expires_at": 1798156800,
+          "search_complete": false,
+          "scope": "this_snapshot",
+          "exclusive": true,
+          "candidates": [
+            {
+              "id": "00c96582b9877e0bf88cb794",
+              "name": "THE UNIVERSITY OF TULSA",
+              "identifier": "4300600034",
+              "location": "800 S TUCKER DR, TULSA, OK, 74104, USA",
+              "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4300600034",
+              "evidence_url": "/state-snapshots/1f44f752fc4422c79e199858c1ddd1d713e78650a699363ab55e9c4b1c925893.pdf",
+              "ein": "",
+              "group_identity": null,
+              "raw_status": "Expired",
+              "expiration": "",
+              "suggested": false,
+              "decision": "accept"
+            },
+            {
+              "id": "7a431eaad59b0fb269df775b",
+              "name": "THE UNIVERSITY OF TULSA",
+              "identifier": "4312962630",
+              "location": "3675 CRESTWOOD PARKWAY, SUITE 350 DULUTH, GA, 30096, USA",
+              "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312962630",
+              "evidence_url": "/state-snapshots/6f290516b4413da5d8d75a93b07dc06485f02e59085f58e84c48797511011816.pdf",
+              "ein": "",
+              "group_identity": null,
+              "raw_status": "In Existence",
+              "expiration": "",
+              "suggested": false,
+              "decision": "reject",
+              "implicit_decision": true
+            }
+          ]
+        },
+        "confirmation_required": false
+      },
+      "finished": 1155374.113985
+    }
+  },
+  {
+    "source": "api-235344-156.json",
+    "sha256": "5ce733229ed779223f24d1730da862784ecd703e76bc58b3de1b6a0f5195df82",
+    "packet": {
+      "id": "235344.156",
+      "url": "https://charityclarity-final-four-29-2.onrender.com/api/identity-review",
+      "at": 1155407.661607,
+      "request": {
+        "action": "clear",
+        "state": "OK",
+        "ein": "730579298"
+      },
+      "http": 200,
+      "response": {
+        "comments": "Oklahoma returned filing 4300600034 for THE UNIVERSITY OF TULSA. Its identity is unconfirmed because the state document could not be read: Oklahoma returned HTTP 403 for the linked certificate. Confirming identity does not verify the unavailable certificate or filing deadline. 2 candidate(s) still need an identity decision.",
+        "ein": "730579298",
+        "organization_name": "THE UNIVERSITY OF TULSA",
+        "reason_code": "USER_IDENTITY_REVIEW",
+        "search_history_capture": "saved_without_state_snapshot",
+        "search_history_url": "/state-evidence/09e438fcc7cf4008d4ce618055a6ef54c1a8e6558d826d6cdadbdbd66dd093e0/search-history.pdf",
+        "source_note": "Oklahoma returned filing 4300600034 for THE UNIVERSITY OF TULSA. Its identity is unconfirmed because the state document could not be read: Oklahoma returned HTTP 403 for the linked certificate. Confirming identity does not verify the unavailable certificate or filing deadline. 2 candidate(s) still need an identity decision.",
+        "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+        "state": "OK",
+        "status": "Unable to Confirm",
+        "status_reason": "User identity decision; state status rules retained.",
+        "success": false,
+        "app_version": "2026.09.29.2-performance-lab",
+        "identity_anchor": "",
+        "identity_review_history": [
+          {
+            "candidate_id": "00c96582b9877e0bf88cb794",
+            "decision": "accept",
+            "identifier": "4300600034",
+            "reviewed_at": 1798115188,
+            "reviewed_by": "smoke@compliance-express.com"
+          },
+          {
+            "candidate_id": "00c96582b9877e0bf88cb794",
+            "identifier": "4300600034",
+            "decision": "clear",
+            "reviewed_by": "smoke@compliance-express.com",
+            "reviewed_at": 1798115222
+          }
+        ],
+        "identity_evidence": {
+          "automated": {},
+          "user_review": [
+            {
+              "candidate_id": "00c96582b9877e0bf88cb794",
+              "decision": "accept",
+              "identifier": "4300600034",
+              "reviewed_at": 1798115188,
+              "reviewed_by": "smoke@compliance-express.com"
+            },
+            {
+              "candidate_id": "00c96582b9877e0bf88cb794",
+              "identifier": "4300600034",
+              "decision": "clear",
+              "reviewed_by": "smoke@compliance-express.com",
+              "reviewed_at": 1798115222
+            }
+          ]
+        },
+        "evidence_url": "",
+        "identity_review": {
+          "expires_at": 1798156800,
+          "search_complete": false,
+          "scope": "this_snapshot",
+          "exclusive": true,
+          "candidates": [
+            {
+              "id": "00c96582b9877e0bf88cb794",
+              "name": "THE UNIVERSITY OF TULSA",
+              "identifier": "4300600034",
+              "location": "800 S TUCKER DR, TULSA, OK, 74104, USA",
+              "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4300600034",
+              "evidence_url": "/state-snapshots/1f44f752fc4422c79e199858c1ddd1d713e78650a699363ab55e9c4b1c925893.pdf",
+              "ein": "",
+              "group_identity": null,
+              "raw_status": "Expired",
+              "expiration": "",
+              "suggested": false,
+              "decision": ""
+            },
+            {
+              "id": "7a431eaad59b0fb269df775b",
+              "name": "THE UNIVERSITY OF TULSA",
+              "identifier": "4312962630",
+              "location": "3675 CRESTWOOD PARKWAY, SUITE 350 DULUTH, GA, 30096, USA",
+              "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312962630",
+              "evidence_url": "/state-snapshots/6f290516b4413da5d8d75a93b07dc06485f02e59085f58e84c48797511011816.pdf",
+              "ein": "",
+              "group_identity": null,
+              "raw_status": "In Existence",
+              "expiration": "",
+              "suggested": false,
+              "decision": ""
+            }
+          ]
+        },
+        "confirmation_required": true
+      },
+      "finished": 1155407.817667
+    }
+  }
+]
