@@ -18547,7 +18547,7 @@ def lab_mi_query_dominance_enabled() -> bool:
     return (APP_VERSION.endswith("-performance-lab")
             and performance_origin_enabled()
             and (bool(trial_identity()) or os.environ.get("CE_LAB_MI_QUERY_DOMINANCE") == "1")
-            and LAB_LOOKUP_MODE_CONTEXT.get() == "sales")
+            and LAB_LOOKUP_MODE_CONTEXT.get() in {"sales", "standard"})
 
 
 def mi_http_names_enabled(org) -> bool:
@@ -18574,7 +18574,12 @@ def mi_completed_query_covers(completed, query):
         # Includes / All words with added terminal punctuation cannot broaden
         # a completed zero for the same unpunctuated required words. Do not
         # strip punctuation from the completed query or alter internal marks.
-        covered = original.issubset({word.rstrip(',.;:') for word in query.casefold().split()})
+        targets = {word.rstrip(',.;:') for word in [*query.casefold().split(), *joined]}
+        # The official Includes / All words tips explicitly describe prefix
+        # matching (Animal includes Animals; preserv includes Preservation).
+        # Never shorten the completed query; only prove each of its required
+        # strings is also required by the narrower planned query.
+        covered = all(any(target.startswith(word) for target in targets) for word in original)
     return covered
 
 
@@ -18761,7 +18766,11 @@ def mi_name_http_empty_queries(session, org, headers, lookup_deadline, *, unmatc
             echoes=re.findall(r"Name Includes:\s*(.*?)\s*\(All words\);", compact, re.I)
             normalize=lambda value:re.sub(r"\s+", " ", value).strip().casefold()
             counts=re.findall(r"\b(\d+)\s+record\(s\)\s+found\b",compact,re.I)
-            if (echoes != [query] and [normalize(v) for v in echoes] != [normalize(query)]):
+            # The public portal echoes SQL-escaped apostrophes (O''Brien)
+            # even though its form received O'Brien. Accept only that exact
+            # submitted spelling or its precisely doubled-quote echo.
+            expected_echoes = {normalize(query), normalize(query.replace("'", "''"))}
+            if len(echoes) != 1 or normalize(echoes[0]) not in expected_echoes:
                 break
             if (len(counts)!=1 or "Results for the following input:" not in compact
                     or "Organization Type: Charity or Public Safety Organization" not in compact

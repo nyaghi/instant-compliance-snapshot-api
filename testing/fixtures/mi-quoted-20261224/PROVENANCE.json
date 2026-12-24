@@ -1,0 +1,46 @@
+{
+  "captured_at": "2026-12-24T17:18:32.984Z",
+  "method": "Independent manual UI searches in official Michigan charity portal; actual EIN and name query echoes and zero rows inspected",
+  "organizations": [
+    {
+      "name": "AMERICAN CHILDREN'S CANCER FOUNDATION, INC.",
+      "ein": "272258044",
+      "files": [
+        "cancer-ein.html",
+        "cancer-name.html"
+      ]
+    },
+    {
+      "name": "BELIEVE IN TOMORROW NATIONAL CHILDREN'S FOUNDATION, INC.",
+      "ein": "521332737",
+      "files": [
+        "believe-ein.html",
+        "believe-name.html"
+      ]
+    },
+    {
+      "name": "St. Jude Children's Research Hospital Inc.",
+      "ein": "620646012",
+      "files": [
+        "jude-ein.html",
+        "jude-name.html"
+      ],
+      "role": "Third independent quoted-query format control; outside random100 cohort; no final registration conclusion inferred from these exact queries"
+    }
+  ],
+  "source_url": "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx",
+  "name_echo_observation": "Portal doubles ASCII apostrophes in echoed submitted names",
+  "state_inference": "No final negative inferred solely from exact full-name zero results; fallback query coverage still requires verification",
+  "files": {
+    "believe-ein.html": "3c6a559421dba4dda34d94eaec9c14ff620cf68c1e1d07b33be73bd153117cb7",
+    "believe-name.html": "0b32e5642b964606a223017315a2be7ae49d835683713ee45fb41aea8faf98c6",
+    "cancer-ein.html": "5fca55d0b843bfe2837f0555bf685f426f0f8921f29880e5b6b35fadd18ee629",
+    "cancer-name.html": "fcc5370798218601b128f70509b65af04ee6b47003234e87e324b1c6a18ba497",
+    "jude-ein.html": "7cadd11f44db622693adc32b325e85162b44cd3e66c82829e2739feffef62828",
+    "jude-name.html": "0de1f87b45b02db0e8f7c9141df5ef556c249931265a443d1b1bcd914729f104",
+    "search-tips.html": "15ed1d99228b7e02d73ced4e92b9bbb1c379cecdfdf4bafd52cbbe976bba5804",
+    "actual-name-form.html": "2e6b86697f99c16ae80c91656f21669d611811c930243f22093bdac5c8e79e44"
+  },
+  "independently_evidenced_orgs": 3,
+  "scope": "Three real quoted-name/EIN responses; exact-query zero outcomes do not by themselves complete every alternate-name search."
+}
