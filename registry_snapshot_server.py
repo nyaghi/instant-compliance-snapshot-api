@@ -2284,7 +2284,17 @@ def ar_full_name_typo_reviewable(row,name,ein):
         full=ar_review_legal_words(value)
         if len(full)!=len(target):continue
         different=[(a,b) for a,b in zip(target,full) if a!=b]
-        if len(different)==1 and ar_review_internal_omission(*different[0]):return True
+        if len(different)==1:
+            left,right=different[0]
+            omitted=ar_review_internal_omission(left,right)
+            # A single internal vowel spelling difference in a long word,
+            # with at least three other identical legal words, is plausible
+            # identity evidence only. Keep the signed confirmation boundary.
+            swapped=(str(row.get('type') or '').casefold() in {'charity','charity registration'}
+                     and len(left)==len(right) and len(left)>=6 and left[0]==right[0]
+                     and left[-1]==right[-1] and sum(a!=b for a,b in zip(left,right))==1
+                     and all(a==b or (a in 'aeiou' and b in 'aeiou') for a,b in zip(left,right)))
+            if omitted or swapped:return True
     return False
 
 def ar_review_internal_omission(short,long):

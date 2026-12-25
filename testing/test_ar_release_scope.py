@@ -3,7 +3,7 @@ import ast,subprocess,hashlib,unittest
 from pathlib import Path
 class CurrentARScope(unittest.TestCase):
  def test_only_ar_master_and_history_functions_differ_from_abn(self):
-  allowed={'registry_snapshot_server.py':{'ar_blocked_source_page','ar_result_rows','ar_candidate_identity','ar_complete_literal_result','search_ar_precise'},'deployment/validated_search_history.py':{'ar_rows_start','ar_rows_original_complete','finish_ar'}}
+  allowed={'registry_snapshot_server.py':{'ar_blocked_source_page','ar_result_rows','ar_candidate_identity','ar_complete_literal_result','ar_full_name_typo_reviewable','search_ar_precise'},'deployment/validated_search_history.py':{'ar_rows_start','ar_rows_original_complete','finish_ar'}}
   for path,names in allowed.items():
    with self.subTest(path=path):
     before=ast.parse(subprocess.check_output(['git','show','d3f9cac:'+path],text=True,encoding='utf8'));after=ast.parse(Path(path).read_text(encoding='utf8'))

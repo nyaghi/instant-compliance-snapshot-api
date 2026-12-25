@@ -1,0 +1,23 @@
+{
+  "query": "cancer alliance",
+  "url": "https://sos-corp-search.ark.org/charity/results?name=cancer+alliance",
+  "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\862260246\\resume-02.html",
+  "sha256": "c7614487167c92fd859fc314d5e85b5d2d0f7e14dc081cc3d04d89ed9f6f5c94",
+  "status": 200,
+  "native": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\862260246\\resume-02.png",
+  "http_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\862260246\\resume-02.response",
+  "http_sha256": "f9c4eb776efca8850b4dbaa3b1aa4a4e2d14403e9e11062c37e8f53a97979fb1",
+  "kind": "Unchanged native DOM and original pixels",
+  "receipt": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\862260246\\resume-02.json",
+  "ein": "862260246",
+  "entered_name": "Lobular Breast Cancer Alliance, Inc.",
+  "source_record_name": "Labular Breast Cancer Alliance Inc",
+  "observed_prior_status": "Not Registered",
+  "candidate_expected": "Signed identity confirmation; original source Current is applied only after acceptance",
+  "path_fixture": "lobular.html",
+  "path_sha256": "c7614487167c92fd859fc314d5e85b5d2d0f7e14dc081cc3d04d89ed9f6f5c94",
+  "http_path_fixture": "lobular.response",
+  "http_path_sha256": "f9c4eb776efca8850b4dbaa3b1aa4a4e2d14403e9e11062c37e8f53a97979fb1",
+  "native_fixture": "lobular.png",
+  "native_sha256": "6dc3ab9ad216267a654f85bd75fbe1e61f0a0335a149640de0f774c075125884"
+}
