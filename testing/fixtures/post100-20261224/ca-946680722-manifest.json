@@ -1,0 +1,19 @@
+{
+  "ein": "946680722",
+  "name": "IDA J. BENSON MEMORIAL TRUST",
+  "complete": true,
+  "captures": [
+    {
+      "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2294-6680722%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+      "file": "entities.json",
+      "sha256": "95aa1ca6551db984c46afdcb6e9a50ee19bcd0b50aa17aac5d66548f1657742b",
+      "observed_at": 1798156143.2995327
+    },
+    {
+      "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%225291663%22%7D%2C%22limit%22%3A200%7D",
+      "file": "registrations-0.json",
+      "sha256": "20270f08903859685072577bf76f53bcebcff0092446707e0ccab58af3d14d14",
+      "observed_at": 1798156144.1947205
+    }
+  ]
+}

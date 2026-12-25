@@ -1,6 +1,37 @@
 """Bind Maine's indexed DBA to its own credential and original detail heading."""
 import re
+from html.parser import HTMLParser
 from deployment.state_snapshots import me_detail_name_bound
+
+
+class _LegalHeading(HTMLParser):
+    """Read the source's name element, excluding adjacent license notices."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.names = []
+        self.parts = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.stack.append((tag, attrs))
+        if (tag == 'h2' and 'Name' in attrs.get('class', '').split()
+                and any(a.get('id') == 'detailPage' for _, a in self.stack[:-1])
+                and any('regulatorHeader' in a.get('class', '').split() for _, a in self.stack[:-1])):
+            self.parts = []
+
+    def handle_data(self, data):
+        if self.parts is not None:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'h2' and self.parts is not None:
+            self.names.append(' '.join(''.join(self.parts).split()))
+            self.parts = None
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
 
 
 def bound_legal_name(master, source_html, indexed_name, credential):
@@ -11,6 +42,12 @@ def bound_legal_name(master, source_html, indexed_name, credential):
                           r"(?:License|Pending) Number:\s*(CO\d+)\b", text, re.I | re.S)
     if len(headings) != 1 or headings[0][1].casefold() != str(credential).casefold():
         return ""
+    heading = _LegalHeading()
+    heading.feed(source_html)
+    if len(heading.names) == 1 and heading.names[0]:
+        return heading.names[0]
+    # Ambiguous or unfamiliar markup keeps the original conservative text
+    # path. Returning an empty name would bypass the caller's alias hold.
     return re.sub(r"\s+", " ", headings[0][0]).strip()
 
 

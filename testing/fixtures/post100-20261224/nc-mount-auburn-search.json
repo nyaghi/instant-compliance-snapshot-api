@@ -1,0 +1,29 @@
+{
+  "source_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-49\\EVIDENCE-PRESERVED.json",
+  "source_sha256": "2fd2bcd1b1f29add9d1e4cf6edb2d16b79b44171538e62322bf576b8e6747273",
+  "evidence": {
+    "state": "NC",
+    "query": {
+      "state": "NC",
+      "operation": "search",
+      "name": "mount auburn",
+      "search_mode": "ALL_WORDS"
+    },
+    "complete": true,
+    "verification_pending": false,
+    "search_mode": "ALL_WORDS",
+    "total": 1,
+    "rows": [
+      {
+        "CSL Type": "In-Process",
+        "Status": "Denied",
+        "CSL Legal Name": "Mount Auburn Hospital",
+        "display_name": "Mount Auburn Hospital",
+        "aliases": [],
+        "License": "",
+        "Expiration Date": "",
+        "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/19986054"
+      }
+    ]
+  }
+}

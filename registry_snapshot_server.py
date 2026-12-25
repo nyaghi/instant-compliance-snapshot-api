@@ -7795,7 +7795,7 @@ def nc_charity_record_evidence(fields, *, search_card=False):
 def nc_application_detail_allowed(card):
     """Read the selected numberless profile without reinterpreting its standing."""
     return bool(card.get("unissued_application") is True and (
-        card.get("raw_status") in {"In-Process", "Withdrawn"}
+        card.get("raw_status") in {"In-Process", "Withdrawn", "Denied"}
         or trial_identity() and card.get("raw_status") == "Expired License"
         and card.get("license_category") == "In-Process" and card.get("status") == "Pending"))
 
@@ -10130,7 +10130,7 @@ def final_four_clean_evidence(payload, query):
             final_four_source_date(fields.get("Extension End Date"), "North Carolina extension")
         if (not isinstance(fields, dict) or set(fields) - allowed or fields.get(identity_key) != expected_number
                 or application_detail and (fields.get("profile_url") != query["url"]
-                    or not expired_application and (fields.get("Status") not in {"In-Process", "Withdrawn"}
+                    or not expired_application and (fields.get("Status") not in {"In-Process", "Withdrawn", "Denied"}
                         or fields.get("Expiration Date") or fields.get("Extension End Date")))):
             raise ValueError("Unexpected or mismatched detail identity fields")
         if state == "TN" and "financial_history_absent" in fields:

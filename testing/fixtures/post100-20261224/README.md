@@ -1,0 +1,10 @@
+Original source regressions for the completed random-100 cohort.
+
+* California: three independently captured `Registered Exempt Reporting` registration panels omit expiration. Each text capture is bound to its own saved registration API and entity API, including entity ID, registration number, literal status and initial registration date.
+* Maine: Chicago Community Foundation, Kiva Microfunds and Goodwill Industries have a separate disciplinary-notice paragraph after their legal-name headings. Original HTML and request receipts are retained. The notice and filing evidence remain intact.
+* North Carolina: Mount Auburn Hospital, Anna Jaques Hospital and American College Health Foundation have numberless, denied In-Process records. Original search/profile DOM and native screenshots support the complete signed replay. The Foundation case includes a separate Association at the same address; its record must not determine the Foundation's status. Acceptance confirms identity and preserves the original PDF beneath comments; filing status remains unconfirmed.
+* Nevada: University of the Pacific, Ukraine Partnership Foundation and Water.org supplied usable registry fields but no original pixels during both recorded product attempts. Fresh original browser screenshots and public text are paired with those organizations' own recorded fields. Renderer/loader scheduling and cancellation controls in the JavaScript harness are explicitly modeled; they do not count as additional independently evidenced organizations.
+
+These fixtures are permanent failure controls, not a 100-organization cohort. Separate local gates replay each organization's own previously captured evidence: CA 113, ME 100, NV 102 and NC 103. Fresh critical-format captures supplement those replays. Local replay is not a deployed validation or an independent audit of every registration conclusion. First passes, recovery and source bytes are retained separately under the task QA folder.
+
+Arkansas/Pennsylvania changes are held separately while their source coverage remains incomplete. They are not part of the four-state evidence release.

@@ -1,0 +1,7 @@
+{
+  "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/042103606.json",
+  "response_file": "propublica-response.body",
+  "response_sha256": "4cbb4416fafafa8a8aff698f30bec6649de74ccb78dbacb94e736ad0c3a2c3ff",
+  "observed_at": 1798157332.1677268,
+  "http_status": 200
+}

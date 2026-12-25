@@ -1,0 +1,19 @@
+{
+  "ein": "952102389",
+  "name": "Aerospace Corporation",
+  "complete": true,
+  "captures": [
+    {
+      "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2295-2102389%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+      "file": "entities.json",
+      "sha256": "1eaaaf81d98010ff41a302d5d7e8a2cdbdc4be018e729d17f3ea90d3dc85a416",
+      "observed_at": 1798156115.4740386
+    },
+    {
+      "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%225161696%22%7D%2C%22limit%22%3A200%7D",
+      "file": "registrations-0.json",
+      "sha256": "635595b6f34255ffbaa0fa8aab61ff4477477f32adfc1e5651d5fde45f6ac476",
+      "observed_at": 1798156116.3700783
+    }
+  ]
+}

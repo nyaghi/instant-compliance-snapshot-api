@@ -1,0 +1,20 @@
+[
+  {
+    "name": "KIVA MICROFUNDS",
+    "credential": "CO11317",
+    "file": "me-kiva-detail.html",
+    "url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/ShowDetail.aspx?SearchResultToken=A5417F29EB1131A6BB80C78097D7B39131830B8403797C13C598BC5B36160859",
+    "sha256": "95c7efb98626aebeee08ba6fd9a99562021635923e4b4127ce17d003056a4fce",
+    "http_status": 200,
+    "observed_at": 1798156027.0862663
+  },
+  {
+    "name": "GOODWILL INDUSTRIES INTERNATIONAL INC",
+    "credential": "CO8101",
+    "file": "me-goodwill-detail.html",
+    "url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/ShowDetail.aspx?SearchResultToken=7C9C334209EC9D84E8D272FAF2BEEBAF957AC8CA9F171FC6F234BE78577CBE2E",
+    "sha256": "16a0882430a7645146dd86943cae0aec0920dfba3a737d6196c4c3b91db76011",
+    "http_status": 200,
+    "observed_at": 1798156028.2176745
+  }
+]

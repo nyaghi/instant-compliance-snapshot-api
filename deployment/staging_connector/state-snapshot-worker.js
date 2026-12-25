@@ -305,7 +305,7 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
       if(workerSettledDetail&&meta.source_summary_ready===false)return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:177:64:return",(null));
 
       if(state==='NV'&&query.operation==='search'&&meta.source_search_empty!==true)return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:179:83:return",(null));
-      if(state==='NV'&&query.operation==='detail'&&meta.source_loading_visible!==false)return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:180:87:return",(null));
+      if(state==='NV'&&query.operation==='detail'&&!boundNvDetail&&meta.source_loading_visible!==false)return null;
 
       // Three original source views are three screenshot operations. Give only
 
@@ -362,6 +362,18 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
           await sampled('NV-detail-paint',()=>chrome.debugger.sendCommand({tabId},'Emulation.setFocusEmulationEnabled',{enabled:true}));
           if(cancelled||!alive())return null;
         }
+        const sourceBinding=meta.source_binding,documentId=meta.document_id;
+        while(meta.source_loading_visible!==false&&!cancelled&&alive()
+            &&Date.now()+600<started+captureBudgetMs) {
+          await new Promise(resolve=>setTimeout(resolve,80));
+          const fresh=await sampled('NV-loader-readiness',()=>chrome.tabs.sendMessage(tabId,
+            {action:'registry-snapshot-metadata',query},{frameId:0}));
+          if(!fresh||fresh.url!==tab.url||fresh.document_id!==documentId
+              ||fresh.source_binding!==sourceBinding||fresh.source_detail!==true)return null;
+          meta=fresh;
+        }
+        if(meta.source_loading_visible!==false||cancelled||!alive())return null;
+        observed.loader_clear=true;
       }
 
       // The selected Illinois record is already identity-bound above. Let its
@@ -827,6 +839,11 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
           image=await captureImage(viewportOptions);
           if(!image?.data&&!cancelled&&alive()&&Date.now()+3000<started+captureBudgetMs)
             image=await captureImage(screenshotOptions);
+        } else if(boundNvDetail&&modal) {
+          // Capture the whole original viewport, including its scrollbar
+          // gutter, so a content clip cannot disable fresh-frame acquisition.
+          const {clip,...viewportOptions}=screenshotOptions;
+          image=await captureImage(viewportOptions);
         } else if(ndDetail && meta.source_fields_visible===true) {
           image=await captureImage({format:'jpeg',quality:75,captureBeyondViewport:false,fromSurface:true});
         } else image=await captureImage(screenshotOptions);
@@ -876,14 +893,15 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
           // Recover on the same verified viewport within the existing deadline.
           // The direct screenshot remains available when a new frame is veiled.
           let freshFrame;
+          const {clip:nvClip,...nvViewportOptions}=screenshotOptions;
           try {
-            freshFrame=await sampled('NV-fresh-frame',()=>CCOwnedSourcePixels.capture(tabId,screenshotOptions,{
+            freshFrame=await sampled('NV-fresh-frame',()=>CCOwnedSourcePixels.capture(tabId,nvViewportOptions,{
               deadline:started+captureBudgetMs-500,alive:()=>!cancelled&&alive()
             }));
           } catch { /* The existing direct screenshot remains available. */ }
           if(cancelled||!alive())return null;
           if(freshFrame?.data&&await inspectNvPixels(freshFrame.data,completedViews===0)!==true)image=freshFrame;
-          else image=await sampled('NV-fresh-pixels',()=>chrome.debugger.sendCommand({tabId},'Page.captureScreenshot',screenshotOptions));
+          else image=await sampled('NV-fresh-pixels',()=>chrome.debugger.sendCommand({tabId},'Page.captureScreenshot',nvViewportOptions));
           if(!image?.data||cancelled||!alive()||await inspectNvPixels(image.data,completedViews===0)===true)return null;
           observed.phase=observed.pixel_quality==='deferred-to-master'
             ?'NV-fresh-pixels-master-check-pending':'NV-fresh-pixels-verified';

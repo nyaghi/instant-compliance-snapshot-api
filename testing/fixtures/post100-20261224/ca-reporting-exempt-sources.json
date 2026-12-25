@@ -1,0 +1,47 @@
+[
+  {
+    "ein": "952102389",
+    "name": "THE AEROSPACE CORPORATION",
+    "number": "042933",
+    "identity": [
+      "5161696",
+      "Registered Exempt Reporting",
+      "1990-12-31"
+    ],
+    "file": "ca-952102389-original-panel.txt",
+    "sha256": "4747b202cd2d92bcfd47de71b33a89d6a4450fb254712380f5f2dcf4315d872b",
+    "original_api_manifest": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\CA-fresh\\ca-api\\952102389\\manifest.json",
+    "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\CA-fresh\\ca-local\\952102389\\RESULT.json",
+    "image_sha256": "5d62d023b08b92a45d34bcc1342b76a6904a7ab215edced8b2eafac0c5a779bf"
+  },
+  {
+    "ein": "946671099",
+    "name": "CHARLES HUGHES WAIT TESTAMENTARY TRUST 627-138384",
+    "number": "101474",
+    "identity": [
+      "5291588",
+      "Registered Exempt Reporting",
+      "1990-12-31"
+    ],
+    "file": "ca-946671099-original-panel.txt",
+    "sha256": "314a8528aada4147274eade6d32f911c32134cccb177a75b3fead5ced9006070",
+    "original_api_manifest": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\CA-fresh\\ca-api\\946671099\\manifest.json",
+    "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\CA-fresh\\ca-local\\946671099\\RESULT.json",
+    "image_sha256": "c16da782eac150da3e8e1c927e8ed066e370ebd73a500bd6fc88b3fc8dfbdac9"
+  },
+  {
+    "ein": "946680722",
+    "name": "IDA J. BENSON MEMORIAL TRUST",
+    "number": "103175",
+    "identity": [
+      "5291663",
+      "Registered Exempt Reporting",
+      "1990-12-31"
+    ],
+    "file": "ca-946680722-original-panel.txt",
+    "sha256": "81618e09c2863efd814eb7fc9ecb01cbbc4c0632d746763da9da84cf7b1b4e26",
+    "original_api_manifest": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\CA-fresh\\ca-api\\946680722\\manifest.json",
+    "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\CA-fresh\\ca-local\\946680722\\RESULT.json",
+    "image_sha256": "e993cf2fba52f231e8eea6f1bef779fa99d76631f03f3ec8a35677e0c355ba88"
+  }
+]

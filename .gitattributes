@@ -9,3 +9,5 @@ testing/fixtures/targeted-seven-20261224/** -text
 testing/fixtures/ok-mi-remaining-20261224/** -text
 testing/fixtures/ok-layout-20261224/** -text
 testing/fixtures/mi-quoted-20261224/** -text
+# Preserve the original registry documents, including their whitespace.
+testing/fixtures/post100-20261224/** -text -whitespace

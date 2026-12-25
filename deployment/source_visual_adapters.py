@@ -505,9 +505,9 @@ def ca_registration_without_expiration(text, name, number, *, revoked=False, ide
  # These compact panels also omit expiration for adverse/retired records.
  # The selected API record must corroborate every visible identity field;
  # this only permits original pixels, never derives or changes filing status.
- if not revoked and identity and identity[1] in {'Delinquent','Not Registered','Not Registered Merged Out'}:
+ if not revoked and identity and identity[1] in {'Registered Exempt Reporting','Delinquent','Not Registered','Not Registered Merged Out'}:
   expected_status=identity[1]
- if 'Reporting Status' not in lines or expected_status in {'Delinquent','Not Registered','Not Registered Merged Out'}:
+ if 'Reporting Status' not in lines or expected_status in {'Registered Exempt Reporting','Delinquent','Not Registered','Not Registered Merged Out'}:
   # The compact panel omits both labels. Bind the visible values to the
   # registration already selected in this lookup before capturing its pixels.
   if not identity:return False

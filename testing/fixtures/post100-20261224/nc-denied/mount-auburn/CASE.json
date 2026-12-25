@@ -1,0 +1,21 @@
+{
+  "organization_name": "MOUNT AUBURN HOSPITAL",
+  "ein": "042103606",
+  "source_collection": "New interactive original NC search/profile capture; no reconstructed source pages",
+  "fresh_product_validation": false,
+  "source_expected": {
+    "matching_record": "NCAPP-19986054",
+    "raw_status": "Denied",
+    "interpreted_status": "Unable to Confirm",
+    "latest_renewal": "",
+    "controlling_due": null,
+    "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/19986054"
+  },
+  "source_condition_tags": [
+    "unissued_records",
+    "denied_application",
+    "missing_license_number",
+    "signed_confirmation",
+    "original_profile_evidence"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "ein": "946671099",
+  "name": "CHARLES HUGHES WAIT TESTAMENTARY TRUST 627-138384",
+  "complete": true,
+  "captures": [
+    {
+      "url": "https://ca-rcf.evokeplatform.com/api/data/objects/entity/instances?filter=%7B%22where%22%3A%7B%22and%22%3A%5B%7B%22entityStatus%22%3A%7B%22neq%22%3A%22Not+Listed%22%7D%7D%2C%7B%22fein%22%3A%2294-6671099%22%7D%5D%7D%2C%22limit%22%3A20%7D",
+      "file": "entities.json",
+      "sha256": "50dd0172870faa1430c945bb70ee3211e144133aac6f412eb86c1854ce0aae8b",
+      "observed_at": 1798156129.4701548
+    },
+    {
+      "url": "https://ca-rcf.evokeplatform.com/api/data/objects/registrations/instances?filter=%7B%22where%22%3A%7B%22entityRelated.id%22%3A%225291588%22%7D%2C%22limit%22%3A200%7D",
+      "file": "registrations-0.json",
+      "sha256": "d3dc5ac6b558ecf7b527b6094fd52301acf2b92839a5915a502f42b376dc9e50",
+      "observed_at": 1798156130.096511
+    }
+  ]
+}

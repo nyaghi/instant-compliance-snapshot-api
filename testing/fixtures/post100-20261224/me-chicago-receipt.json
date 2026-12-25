@@ -1,0 +1,8 @@
+{
+  "url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/ShowDetail.aspx?SearchResultToken=E534FB85949896BA37071C740CB359BA987EDCD8360FBD3ED896DB4733077982",
+  "final_url": "https://www.pfr.maine.gov:443/ALMSOnline/ALMSQuery/ShowDetail.aspx?DetailToken=F3826F54C620F052F5AE0528BDC4F34E7068AE5B4752948B3D88F059D111D6BB",
+  "http_status": 200,
+  "sha256": "d644177f54bd47dba6d44517bc36d486a2a15cab153bd412b1306f4e692e1de4",
+  "observed_at": 1798155299.0294147,
+  "bytes": 38420
+}

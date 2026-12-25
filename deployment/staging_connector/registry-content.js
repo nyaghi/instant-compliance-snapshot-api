@@ -1800,7 +1800,7 @@
       query.url===location.origin+'/online_services/search/charities_profile/'+query.identifier.slice(6);
     if(application) {
       const expired=fields.Status==='Expired License'&&/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(fields['Expiration Date']||'');
-      if(fields['Registration #']||(!expired&&(!['In-Process','Withdrawn'].includes(fields.Status)||fields['Expiration Date']||fields['Extension End Date'])))
+      if(fields['Registration #']||(!expired&&(!['In-Process','Withdrawn','Denied'].includes(fields.Status)||fields['Expiration Date']||fields['Extension End Date'])))
         throw new Error('REGISTRY_NC_PROFILE_INCOMPLETE');
       fields['Registration #']='';
     }
@@ -2987,13 +2987,9 @@
   }
   async function snapshotNvAfterVisualReady(query,commandId,sourceDeadline,captureDeadline) {
     const started=Date.now();
-    // Registry identity/status may already be usable behind ORION's loader.
-    // Optional pixels wait for its natural removal, preserving the original
-    // absolute state/source deadlines and six seconds for capture/completion.
-    const end=Math.min(sourceDeadline,Number.isFinite(captureDeadline)?captureDeadline:started)-6000;
-    if(snapshotNvPaintedLoader()&&end>Date.now()) {
-      try {await wfcAwait("content:snapshotNvAfterVisualReady:2267:11",()=>(wait(()=>!snapshotNvPaintedLoader(),Math.max(1,end-Date.now()))));} catch {}
-    }
+    // Hand the bound record to the owned capture worker immediately. It can
+    // enable background rendering before waiting for the original loader;
+    // waiting here leaves that renderer asleep until its source deadline.
     const metadata=snapshotMetadata(query);
     return {command_id:commandId,query:JSON.parse(JSON.stringify(query)),observed_at:Date.now(),document_id:documentId,metadata,
       paint_readiness:{wait_ms:Math.max(0,Date.now()-started),clear:metadata.source_loading_visible===false}};

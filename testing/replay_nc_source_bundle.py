@@ -377,6 +377,11 @@ def run(case_dir, *, worker_revision=None):
               box.appendChild(document.createTextNode(result.comments||''));
               CCIdentityReview.renderEvidence(box,result);}''',result)
             label='View Names Searched (PDF)' if expected.get('negative') else 'View State Snapshot (PDF)'
+            # Identity acceptance can leave a denied application inconclusive.
+            # The UI explicitly labels that original as identity accepted; keep
+            # checking the exact candidate name and the original PDF URL.
+            if review.get('candidates') and result['status'] in {'Unable to Confirm', 'Needs Review'}:
+                label='View State Snapshot (PDF) — '+chosen['name']+' (identity accepted)'
             link=page.locator('#comments').get_by_role('link',name=label,exact=True)
             assert link.count()==1,'Expected evidence link is absent beneath comments'
             expected_ref=result['search_history_url'] if expected.get('negative') else ref
