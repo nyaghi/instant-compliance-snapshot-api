@@ -1,0 +1,25 @@
+{
+  "url": "https://www.charities.pa.gov/api/Charities/Search",
+  "request": {
+    "SearchMode": "CHARITIES_SEARCH_EXTERNAL",
+    "EntityName": "hospital",
+    "EIN": null,
+    "CertificateNumber": null,
+    "IsRegistered": false,
+    "SearchCategory": "Charities_IPP",
+    "SearchCriteria": "Contains",
+    "AddressLine1": null,
+    "AddressLine2": null,
+    "City": null,
+    "CountyId": null,
+    "CountyCode": null,
+    "StateId": null,
+    "StateCode": null,
+    "CountryId": 1756,
+    "CountryCode": "UNITED_STATES",
+    "Zip": null
+  },
+  "http_status": 200,
+  "observed_at": 1798158327.6740088,
+  "sha256": "101b78f189b6476981956dd8d4d6abe99576456e080e6c46522d856a1b646996"
+}

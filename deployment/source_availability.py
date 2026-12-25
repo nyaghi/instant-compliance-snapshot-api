@@ -59,6 +59,18 @@ def classify(data):
     codes = [str(data.get(k) or '') for k in ('status_reason', 'reason_code', 'runner_reason_code')]
     if any(_NOT_SOURCE.search(code) for code in codes):
         return None
+    if (data.get('state') == 'PA' and data.get('status') == 'Site Not Reachable'
+            and data.get('reason_code') == 'PA_INCOMPLETE_SEARCH'
+            and any(isinstance(row, dict) and row.get('complete') is False
+                    and (row.get('failure_kind') == 'transport' or (
+                        row.get('failure_kind') is None and row.get('step') == 'search'
+                        and row.get('http_status') is None and row.get('failure') == 'TimeoutError'
+                        and data.get('source_url') == 'https://www.charities.pa.gov/#/page/searchCharities'
+                        and data.get('error') == 'Pennsylvania public registry returned a network failure'))
+                    and row.get('failure') in {'TimeoutError', 'ConnectionError', 'OSError',
+                                               'ConnectTimeout', 'ReadTimeout', 'ConnectionResetError'}
+                    for row in (data.get('source_attempts') or []))):
+        return {'kind': 'transport_error', 'signal': 'PA_SOURCE_TRANSPORT_FAILED', 'terminal': False}
     if (data.get("state") == "ND" and data.get("reason_code") == "ND_FIRSTSTOP_SEARCH_UNAVAILABLE"
             and data.get("status_reason") == "NY_CONNECTOR_ND_SEARCH_UNAVAILABLE"):
         return {"kind": "source_error", "signal": "ND_FIRSTSTOP_SEARCH_UNAVAILABLE", "terminal": False}

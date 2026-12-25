@@ -980,7 +980,10 @@ class CaptureRun:
                     matched=ma_withheld_bound(self,row,(url,raw,kind,public_text,stamp,source_note))
                 if self.state=='PA' and not negative:
                     from deployment.pa_selected_evidence import image_bound
-                    if image_bound(self,row,url,raw,kind):matched=True
+                    pa_row=row
+                    if data.get('reason_code')=='PA_EXEMPTION_DENIED':
+                        pa_row={**data,**row,'matched_registry_name':name,'matched_registry_identifier':identifier}
+                    if image_bound(self,pa_row,url,raw,kind):matched=True
                 if self.state=='OH' and not negative and oh_selected_grid_bound(self,raw,url,row):matched=True
                 if self.state=='FL' and source_note=='Original verified FDACS response from this lookup, rendered without changing its source HTML.':
                     from deployment.fl_response_evidence import image_bound as fl_response_image_bound

@@ -57,9 +57,10 @@ def selected_row(rows, ein, result):
 
 
 def capture(page, org, result):
+    from .pa_selected_evidence import denied_lookup
     run=CURRENT.get()
     if (not run or run.state!='PA' or page.url!=SEARCH or result.state!='PA'
-        or not result.success or result.status=='Not Registered' or digits(org.ein)!=run.ein):return
+        or not (result.success or denied_lookup(result)) or result.status=='Not Registered' or digits(org.ein)!=run.ein):return
     stop=min(DEADLINE.get()-1,time.monotonic()+8)
     popup=None
     fact={'adapter':'PA-selected-detail','outcome':'pending'}
@@ -152,8 +153,9 @@ def select(run,ordered):
 
 
 def image_bound(run,result,url,raw,kind):
+    from .pa_selected_evidence import denied_original
     return bool(run.state=='PA' and result.get('state')=='PA'
-        and digits(result.get('ein'))==run.ein and result.get('success') is True
+        and digits(result.get('ein'))==run.ein and (result.get('success') is True or denied_original(result))
         and url==DETAIL and kind=='image_pages'
         and getattr(run,'pa_detail_hash',None)==hashlib.sha256(raw).hexdigest()
         and getattr(run,'pa_detail_identity',None)==(run.ein,

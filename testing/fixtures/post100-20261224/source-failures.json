@@ -1,0 +1,215 @@
+[
+  {
+    "state": "AR",
+    "source_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-09\\EVIDENCE-PRESERVED.json",
+    "sha256": "07b8eb941fb53b04dbb9e2c1cbd297fd249ea06e64725015b876c3988c30e8b6",
+    "rows": [
+      {
+        "state": "AR",
+        "organization_name": "HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.",
+        "ein": "87-1077210",
+        "status": "Unable to Verify",
+        "success": false,
+        "reason_code": "PORTAL_ERROR",
+        "status_reason": "AR_REQUIRED_SEARCH_INCOMPLETE",
+        "raw_status_text": "Arkansas public charity search did not complete every required name search",
+        "error": "",
+        "comments": "The registry check did not provide enough information to confirm the organization's registration status, so CharityClarity reports Unable to Verify. Missing information alone does not establish delinquency or non-registration.",
+        "source_note": "Arkansas public charity search was reachable, but a required search did not return a complete result. A result page remained incomplete. CharityClarity did not finalize Not Registered from an incomplete search. CharityClarity retried Arkansas 2 time(s) with a serialized browser session before returning this result.",
+        "source_url": "https://sos-corp-search.ark.org/index.php/charity",
+        "source_attempts": [
+          "Arkansas attempted bounded high-signal name/alias queries: HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC., HALL OF GIANTS, THE ENTREPRENEURS THAT MADE AMERICA INC., Entrepreneur Hall of Giants, HALL OF GIANT THE ENTREPRENEURS THAT MADE AMERICA, hall giants entrepreneurs.",
+          "Arkansas completed name queries: HALL OF GIANTS, THE ENTREPRENEURS THAT MADE AMERICA INC., Entrepreneur Hall of Giants, HALL OF GIANT THE ENTREPRENEURS THAT MADE AMERICA, hall giants entrepreneurs.",
+          "Arkansas same-run query diagnostics: {\"queries_submitted\":6,\"empty_receipts\":5,\"query_timings\":[{\"query\":\"HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.\",\"form_navigation_seconds\":0.28197,\"submit_and_load_seconds\":0.244484,\"network_idle_wait_seconds\":0.946652,\"settle_wait_seconds\":0.609805,\"result_read\":\"unbound\",\"total_seconds\":2.263577},{\"query\":\"HALL OF GIANTS\",\"form_navigation_seconds\":0.194006,\"submit_and_load_seconds\":0.157678,\"network_idle_wait_seconds\":0.714753,\"settle_wait_seconds\":0.03399,\"result_read\":\"empty\",\"total_seconds\":1.318139},{\"query\":\"THE ENTREPRENEURS THAT MADE AMERICA INC.\",\"form_navigation_seconds\":0.11824,\"submit_and_load_seconds\":0.182071,\"network_idle_wait_seconds\":0.60496,\"settle_wait_seconds\":0.018449,\"result_read\":\"empty\",\"total_seconds\":1.147438},{\"query\":\"Entrepreneur Hall of Giants\",\"form_navigation_seconds\":0.085143,\"submit_and_load_seconds\":0.137955,\"network_idle_wait_seconds\":0.65995,\"settle_wait_seconds\":0.017719,\"result_read\":\"empty\",\"total_seconds\":1.014875},{\"query\":\"HALL OF GIANT THE ENTREPRENEURS THAT MADE AMERICA\",\"form_navigation_seconds\":0.090992,\"submit_and_load_seconds\":0.140278,\"network_idle_wait_seconds\":0.732271,\"settle_wait_seconds\":0.026745,\"result_read\":\"empty\",\"total_seconds\":1.144668},{\"query\":\"hall giants entrepreneurs\",\"form_navigation_seconds\":0.105513,\"submit_and_load_seconds\":0.142408,\"network_idle_wait_seconds\":0.687803,\"settle_wait_seconds\":0.022687,\"result_read\":\"empty\",\"total_seconds\":1.111628}],\"query_timings_omitted\":0}"
+        ],
+        "evidence_url": "",
+        "search_history_url": "/state-evidence/0aadc7b59fec4e0820bc5cbe2d11db3be770ff0b87e0e79f67d6d190374c209b/search-history.pdf",
+        "matched_registry_name": "",
+        "matched_registry_identifier": ""
+      },
+      {
+        "state": "AR",
+        "organization_name": "HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.",
+        "ein": "87-1077210",
+        "status": "Site Not Reachable",
+        "success": false,
+        "reason_code": "PORTAL_ERROR",
+        "status_reason": "AR_SOURCE_ACCESS_BLOCKED",
+        "raw_status_text": "Arkansas displayed an access-block page.",
+        "error": "AR registry access blocked",
+        "comments": "The Arkansas registry blocked this lookup before it returned a usable result. No registration status was established. Retry this state later.",
+        "source_note": "The Arkansas registry blocked this lookup before it returned a usable result. CharityClarity retried Arkansas 2 time(s) with a serialized browser session before returning this result.",
+        "source_url": "https://sos-corp-search.ark.org/index.php/charity",
+        "source_attempts": [
+          "Arkansas completed name queries: none.",
+          "Arkansas same-run query diagnostics: {\"queries_submitted\":1,\"empty_receipts\":0,\"query_timings\":[{\"query\":\"HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.\",\"form_navigation_seconds\":0.239635,\"submit_and_load_seconds\":0.075159,\"network_idle_wait_seconds\":0.491713,\"settle_wait_seconds\":0.023157,\"total_seconds\":0.995115}],\"query_timings_omitted\":0}"
+        ],
+        "source_availability": {
+          "kind": "source_error",
+          "schema": 1,
+          "signal": "AR_SOURCE_ACCESS_BLOCKED",
+          "terminal": true,
+          "prior_status": "Site Not Reachable"
+        },
+        "evidence_url": "",
+        "matched_registry_name": "",
+        "matched_registry_identifier": ""
+      }
+    ]
+  },
+  {
+    "state": "PA",
+    "source_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-64\\EVIDENCE-PRESERVED.json",
+    "sha256": "ab11486ed3b6388f71029bb07089628a2923ce878725be0e554d6fe5cd8760b1",
+    "rows": [
+      {
+        "state": "PA",
+        "organization_name": "ST. AMBROSE UNIVERSITY",
+        "ein": "42-0703280",
+        "status": "Site Not Reachable",
+        "success": false,
+        "reason_code": "PA_INCOMPLETE_SEARCH",
+        "raw_status_text": "Pennsylvania search did not complete",
+        "error": "Pennsylvania public registry returned a network failure",
+        "comments": "The state registry did not respond in time, so CharityClarity could not complete the check and reports Site Not Reachable. This does not mean the organization is unregistered or delinquent.",
+        "source_note": "Pennsylvania public registry returned a network failure. Registration status could not be confirmed.",
+        "source_url": "https://www.charities.pa.gov/#/page/searchCharities",
+        "source_attempts": [
+          {
+            "ein": "",
+            "name": "",
+            "step": "page",
+            "failure": null,
+            "seconds": null,
+            "complete": true,
+            "row_count": null,
+            "http_status": 200,
+            "failure_kind": null,
+            "started_seconds": 0.078,
+            "response_seconds": 0.498,
+            "completed_seconds": null
+          },
+          {
+            "ein": "",
+            "name": "",
+            "step": "lookup",
+            "failure": null,
+            "seconds": null,
+            "complete": true,
+            "row_count": null,
+            "http_status": 200,
+            "failure_kind": null,
+            "started_seconds": 3.664,
+            "response_seconds": 3.842,
+            "completed_seconds": null
+          },
+          {
+            "ein": "420703280",
+            "name": "",
+            "step": "search",
+            "failure": null,
+            "seconds": null,
+            "complete": true,
+            "row_count": 0,
+            "http_status": 200,
+            "failure_kind": null,
+            "started_seconds": 5.337,
+            "response_seconds": 16.427,
+            "completed_seconds": 16.432
+          },
+          {
+            "ein": "",
+            "name": "ST. AMBROSE UNIVERSITY",
+            "step": "search",
+            "failure": "TimeoutError",
+            "seconds": 19.636,
+            "complete": false,
+            "row_count": null,
+            "http_status": null,
+            "failure_kind": "transport",
+            "started_seconds": null,
+            "response_seconds": null,
+            "completed_seconds": null
+          }
+        ],
+        "evidence_url": "",
+        "matched_registry_name": "",
+        "matched_registry_identifier": ""
+      },
+      {
+        "state": "PA",
+        "organization_name": "ST. AMBROSE UNIVERSITY",
+        "ein": "42-0703280",
+        "status": "Site Not Reachable",
+        "success": false,
+        "reason_code": "PA_INCOMPLETE_SEARCH",
+        "raw_status_text": "Pennsylvania search did not complete",
+        "error": "Pennsylvania public registry returned a network failure",
+        "comments": "The state registry did not respond in time, so CharityClarity could not complete the check and reports Site Not Reachable. This does not mean the organization is unregistered or delinquent.",
+        "source_note": "Pennsylvania public registry returned a network failure. Registration status could not be confirmed.",
+        "source_url": "https://www.charities.pa.gov/#/page/searchCharities",
+        "source_attempts": [
+          {
+            "ein": "",
+            "name": "",
+            "step": "page",
+            "failure": null,
+            "seconds": null,
+            "complete": true,
+            "row_count": null,
+            "http_status": 200,
+            "failure_kind": null,
+            "started_seconds": 0.082,
+            "response_seconds": 2.063,
+            "completed_seconds": null
+          },
+          {
+            "ein": "",
+            "name": "",
+            "step": "lookup",
+            "failure": null,
+            "seconds": null,
+            "complete": true,
+            "row_count": null,
+            "http_status": 200,
+            "failure_kind": null,
+            "started_seconds": 5.327,
+            "response_seconds": 5.765,
+            "completed_seconds": null
+          },
+          {
+            "ein": "420703280",
+            "name": "",
+            "step": "search",
+            "failure": null,
+            "seconds": null,
+            "complete": true,
+            "row_count": 0,
+            "http_status": 200,
+            "failure_kind": null,
+            "started_seconds": 7.09,
+            "response_seconds": 19.933,
+            "completed_seconds": 19.945
+          },
+          {
+            "ein": "",
+            "name": "ST. AMBROSE UNIVERSITY",
+            "step": "search",
+            "failure": "TimeoutError",
+            "seconds": 19.604,
+            "complete": false,
+            "row_count": null,
+            "http_status": null,
+            "failure_kind": "transport",
+            "started_seconds": null,
+            "response_seconds": null,
+            "completed_seconds": null
+          }
+        ],
+        "evidence_url": "",
+        "matched_registry_name": "",
+        "matched_registry_identifier": ""
+      }
+    ]
+  }
+]

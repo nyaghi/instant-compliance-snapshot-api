@@ -20048,6 +20048,9 @@ def normalize_registry_match_fields(result, org) -> None:
     from deployment.nv_confirmed_evidence import preserves_confirmed_detail
     if preserves_confirmed_detail(result):
         return  # Keep the selected source's full DBA/name for its original image.
+    from deployment.pa_selected_evidence import preserves_denied_identity
+    if preserves_denied_identity(result):
+        return  # PA's exact EIN identifies this denied application, not filing standing.
     if (result.state == "OK" and getattr(result, "reason_code", "") == "OK_SELECTED_CERTIFICATE_UNCONFIRMED"
             and matched_name and re.fullmatch(r"\d+", matched_identifier)
             and result.source_url == OK_DETAIL_URL + matched_identifier):
@@ -29510,6 +29513,8 @@ def response_data_for_lookup(result, body: str, org, organization_name: str, ein
     from deployment.short_alias_identity import apply as guard_short_alias_identity
     guard_short_alias_identity(result, org, body, sys.modules[__name__])
     normalize_registry_match_fields(result, org)
+    if state == 'PA':
+        pa_retain_denied_exemption(result, org)
     if (getattr(result, "state", "") or "").upper() == "NY":
         result = normalize_ny_registry_match_metadata(org, result)
         result = apply_ny_latest_fye_next_cycle_status(org, result, body)
@@ -29552,6 +29557,10 @@ def response_data_for_lookup(result, body: str, org, organization_name: str, ein
     ca_conflict_note = result.source_note if state == "CA" and getattr(result, "status_reason", "") == "CA_OTHER_ENTITY_EIN" else ""
     result.source_note = ca_conflict_note or source_note_for_result(result)
     data = checker.asdict(result)
+    if state == 'PA' and getattr(result, 'reason_code', '') == 'PA_EXEMPTION_DENIED':
+        row = result._cc_pa_denied_exemption
+        data['pa_source_status'] = {'schema': 1, 'code': row['StatusCode'],
+            'label': row['StatusName'], 'source_identifier': str(row['PersonId'])}
     if state == "MI" and trial_identity() and getattr(result, "mi_name_failure_stage", ""):
         result.lab_diagnostic = {"phase": result.mi_name_failure_stage,
                                  "submitted_count": len(result.queries_attempted)}
@@ -31614,6 +31623,12 @@ def search_pa_with_name_fallback(page, org):
             rows = payload.get("Table") if isinstance(payload, dict) else None
             if isinstance(rows, list) and all(isinstance(item, dict) for item in rows):
                 row["complete"] = True
+                row['denied_exemption_rows'] = [item for item in rows if pa_unissued_denied_exemption(item)]
+                counts = payload.get('Table1')
+                if (isinstance(counts, list) and len(counts) == 1 and isinstance(counts[0], dict)
+                        and counts[0].get('RESULTCOUNT') == len(rows)):
+                    row['own_ein_rows'] = [item for item in rows
+                        if canonical_ein_digits(str(item.get('EIN') or '')) == canonical_ein_digits(org.ein)]
                 row["row_eins"] = [canonical_ein_digits(item.get("EIN", "")) for item in rows]
                 row["completed_seconds"] = round(time.monotonic() - started, 3)
                 row["row_count"] = len(rows)
@@ -31655,6 +31670,17 @@ def search_pa_with_name_fallback(page, org):
         guard = lambda result: pa_guard_search_completion(result, org, observations + getattr(result, "_pa_api_attempts", []))
         result = guard(search_pa_with_name_fallback_core(page, org, guard,
                        wait_for_search, lambda: len(observations)))
+        normalize_registry_match_fields(result, org)
+        own = [item for attempt in observations for item in attempt.get('own_ein_rows', [])]
+        denied = [item for attempt in observations for item in attempt.get('denied_exemption_rows', [])
+                  if canonical_ein_digits(str(item.get('EIN') or '')) == canonical_ein_digits(org.ein)
+                  and normalized_match_name(str(item.get('EntityName') or ''))
+                      == normalized_match_name(getattr(result, 'matched_registry_name', ''))]
+        if (len({str(item.get('PersonId')) for item in own}) == 1
+                and len({str(item.get('PersonId')) for item in denied}) == 1
+                and str(result.matched_registry_identifier or '') in {'', str(denied[0]['PersonId'])}):
+            result._cc_pa_denied_exemption = denied[0]
+            pa_retain_denied_exemption(result, org)
         if trial_identity():
             from deployment.pa_detail_evidence import capture as capture_pa_detail
             capture_pa_detail(page, org, result)
@@ -31704,6 +31730,38 @@ def pa_name_search_plan(org):
 
 
 
+def pa_unissued_denied_exemption(row):
+    return (isinstance(row, dict) and row.get('StatusCode') == 'ED'
+            and str(row.get('StatusName') or '').strip() == 'Exemption Denied'
+            and not row.get('CertificateNumber') and not row.get('ExpDate') and row.get('PersonId'))
+
+
+def pa_retain_denied_exemption(result, org):
+    """An explicitly denied exemption without a license cannot prove exemption."""
+    row = getattr(result, '_cc_pa_denied_exemption', None)
+    if (not pa_unissued_denied_exemption(row)
+            or normalized_match_name(str(row.get('EntityName') or ''))
+                != normalized_match_name(getattr(result, 'matched_registry_name', ''))
+            or canonical_ein_digits(str(row.get('EIN') or '')) not in {'', canonical_ein_digits(org.ein)}):
+        return
+    result.status = 'Unable to Confirm'
+    result.success = False
+    result.reason_code = 'PA_EXEMPTION_DENIED'
+    if not result.matched_registry_identifier:
+        result.matched_registry_identifier = str(row['PersonId'])
+    result.raw_status_text = row['StatusName']
+    result.computed_due_date = ''
+    result.source_note = ('Pennsylvania lists this record as Exemption Denied and shows no certificate or expiration date. '
+                          'The denied exemption does not establish a current charitable-registration status. '
+                          'CharityClarity reports Unable to Confirm, not Exempt.')
+    if not canonical_ein_digits(str(row.get('EIN') or '')):
+        result._cc_identity_review = {'records': [{
+            'name': result.matched_registry_name, 'identifier': str(row['PersonId']),
+            'ein': '', 'url': result.source_url, 'raw_status': row['StatusName'],
+            'status': 'Unable to Confirm', 'expiration': None, 'location': '',
+            '_identity_outcome': 'possible'}], 'search_complete': False, 'freshness': ''}
+
+
 def pa_completed_name_rows(org, rows, url):
     """Interpret only a complete public response; blank matched records are delinquent."""
     targets = organization_match_target_variants(org.organization_name, org.ein)
@@ -31720,6 +31778,9 @@ def pa_completed_name_rows(org, rows, url):
         raw = str(row.get("StatusName") or "").strip()
         excluded = raw.casefold() == "excluded" or str(row.get("ExpDate") or "").strip().casefold() == "excluded"
         status = "Exempt" if excluded else licensed_charity_status(raw, expiry)
+        if row.get('StatusCode') == 'ED' and raw == 'Exemption Denied':
+            status = (status_from_calendar_date(expiry) if expiry else
+                      'Delinquent' if row.get('CertificateNumber') else 'Unable to Confirm')
         blank = not excluded and not raw and not expiry and not row.get("CertificateNumber")
         if blank: status = "Delinquent"
         elif status == "Unable to Confirm" and expiry: status = status_from_calendar_date(expiry)
@@ -31744,6 +31805,8 @@ def pa_completed_name_rows(org, rows, url):
     result = checker.StateResult(org.organization_name, org.ein, "PA", status, url)
     result.matched_registry_name = name
     result.matched_registry_identifier = str(row.get("CertificateNumber") or row["PersonId"])
+    if pa_unissued_denied_exemption(row):
+        result._cc_pa_denied_exemption = dict(row)
     result.success = status not in {"Unable to Confirm", "Needs Review"}
     result.raw_status_text = str(row.get("StatusName") or "")
     if expiry != date.min:
@@ -31757,6 +31820,7 @@ def pa_completed_name_rows(org, rows, url):
             "record as Delinquent under the blank-filing-data rule. This is not a missing search response.")
     else:
         result.source_note = "Pennsylvania name fallback returned a matching record after the completed EIN search found no qualifying record."
+    pa_retain_denied_exemption(result, org)
     return result
 
 
@@ -31909,8 +31973,9 @@ def search_pa_with_name_fallback_core(page, org, completion_guard, completion_wa
             entry["seconds"] = round(time.monotonic() - started, 3)
         match = pa_completed_name_rows(org, collected, url)
         if match:
-            if trial_identity() and match.success:
-                from deployment.pa_selected_evidence import capture
+            if trial_identity():
+                from deployment.pa_selected_evidence import capture, denied_lookup
+            if trial_identity() and (match.success or denied_lookup(match)):
                 capture(page, org, match, rows, variant, deadline)
             match.queries_attempted = list(attempted)
             match.source_attempts = [{k:v for k,v in row.items() if k != "row_eins"} for row in attempts]
@@ -34394,6 +34459,10 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
             and re.fullmatch(r"Expiration Date:\s*Excluded", raw.strip(), re.I)):
         return ('Pennsylvania\'s matched EIN row explicitly lists "Excluded" in the expiration field. '
                 'CharityClarity maps that exclusion to Exempt; it is not treated as a missing or overdue expiration date.')
+
+    if (state == "PA" and status == "Unable to Confirm"
+            and getattr(result, 'reason_code', '') == 'PA_EXEMPTION_DENIED'):
+        return note
 
     if (state == "PA" and status == "Unable to Confirm"
             and getattr(result, "reason_code", "") == "PA_NAME_BUDGET_EXHAUSTED"):
@@ -43734,6 +43803,8 @@ def identity_review_wi_status(row):
 
 
 def identity_review_state_status(state, row):
+    if state == 'PA' and row.get('raw_status') == 'Exemption Denied' and not row.get('expiration'):
+        return 'Unable to Confirm'
     if state == 'WA' and row.get('wa_ein_conflict'):
         return row.get('interpreted_status','Unable to Confirm')
     if state == "CA":

@@ -9,6 +9,35 @@ URL = 'https://www.charities.pa.gov/#/page/searchCharities'
 API = 'https://www.charities.pa.gov/api/Charities/Search'
 
 
+def denied_lookup(result):
+    row = getattr(result, '_cc_pa_denied_exemption', None)
+    return (result.state == 'PA' and result.success is False
+            and getattr(result, 'reason_code', '') == 'PA_EXEMPTION_DENIED'
+            and isinstance(row, dict) and row.get('StatusCode') == 'ED'
+            and row.get('StatusName') == 'Exemption Denied'
+            and not row.get('CertificateNumber') and not row.get('ExpDate')
+            and str(row.get('PersonId')) == str(result.matched_registry_identifier)
+            and key(row.get('EntityName')) == key(result.matched_registry_name))
+
+
+def denied_original(result):
+    source = result.get('pa_source_status') or {}
+    return (result.get('state') == 'PA' and result.get('success') is False
+            and result.get('status') == 'Unable to Confirm' and result.get('reason_code') == 'PA_EXEMPTION_DENIED'
+            and result.get('raw_status_text') == 'Exemption Denied' and not result.get('computed_due_date')
+            and source.get('schema') == 1 and source.get('code') == 'ED'
+            and source.get('label') == 'Exemption Denied'
+            and str(source.get('source_identifier') or '').isdigit()
+            and str(source.get('source_identifier')) == str(result.get('matched_registry_identifier')))
+
+
+def preserves_denied_identity(result):
+    """A verified EIN identifies the record even while filing status is unknown."""
+    row = getattr(result, '_cc_pa_denied_exemption', None)
+    return bool(denied_lookup(result) and len(digits(result.ein)) == 9
+                and digits(row.get('EIN')) == digits(result.ein))
+
+
 def selected_row(rows, result):
     ident = str(getattr(result, 'matched_registry_identifier', '') or '')
     name = getattr(result, 'matched_registry_name', '')
@@ -32,7 +61,7 @@ def image_bound(run, result, url, raw, kind):
     if detail_bound(run,result,url,raw,kind):
         return True
     if (run.state != 'PA' or result.get('state') != 'PA' or digits(result.get('ein')) != run.ein
-            or kind != 'image' or url != URL or result.get('success') is not True):
+            or kind != 'image' or url != URL or not (result.get('success') is True or denied_original(result))):
         return False
     proof = getattr(run, 'pa_selected_images', {}).get(hashlib.sha256(raw).hexdigest())
     return bool(proof and proof == (run.ein, result.get('matched_registry_name'),
@@ -42,7 +71,7 @@ def image_bound(run, result, url, raw, kind):
 def capture(page, org, result, rows, query, deadline):
     run = CURRENT.get()
     if (run is None or run.state != 'PA' or digits(org.ein) != run.ein
-            or result.state != 'PA' or not result.success or page.url != URL):
+            or result.state != 'PA' or not (result.success or denied_lookup(result)) or page.url != URL):
         return
     chosen = selected_row(rows, result)
     if not chosen or (digits(chosen.get('EIN') or '') not in {'', run.ein}):

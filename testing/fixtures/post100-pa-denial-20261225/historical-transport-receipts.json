@@ -1,0 +1,26 @@
+[
+  {
+    "ein": "271635830",
+    "name": "Achieving the Dream, Inc.",
+    "file": "historical-transport-271635830.json",
+    "sha256": "8600f0e663b6808628deb8b15c42a21556f3491115a99e53a9757d1f1c383e55",
+    "original_file": "C:\\Users\\nyagh\\OneDrive\\Desktop\\Compliance Express\\Projects\\CharityClarity\\outputs\\final-four-performance-20260929\\29.2BQ-focused-20261003\\single-full38-results.json",
+    "original_file_sha256": "6699040c2e5d72d9605055f9463056fc7f4363f0fb91145227c0aa16e381bace",
+    "recorded_at": 1791056692,
+    "app_version": "2026.09.29.2-performance-lab",
+    "source_url": "https://www.charities.pa.gov/#/page/searchCharities",
+    "mode": "Unmodified source-result object extracted from a preserved independently executed API workflow; serialization only, no added or substituted fields. Historical local replay, not fresh registry verification."
+  },
+  {
+    "ein": "953526934",
+    "name": "RONALD MCDONALD HOUSE CHARITIES OF SOUTHERN ARIZONA, INC.",
+    "file": "historical-transport-953526934.json",
+    "sha256": "398ebd0456f74c2a3d6a67d331c5f96d9bf46606ffe91b19069e78e836e0d7cc",
+    "original_file": "C:\\Users\\nyagh\\OneDrive\\Desktop\\Compliance Express\\Projects\\CharityClarity\\outputs\\evidence-bugfix-20261019\\names-searched-local\\audit38-05-rmhc-jx\\FULL38-SERVER.json",
+    "original_file_sha256": "c35819c13d8db2a4cf57a7f80c40117fdcafb70bbc77b4020f4c9c948c2024ca",
+    "recorded_at": 1792930223,
+    "app_version": "2026.09.29.2-performance-lab",
+    "source_url": "https://www.charities.pa.gov/#/page/searchCharities",
+    "mode": "Unmodified source-result object extracted from a preserved independently executed API workflow; serialization only, no added or substituted fields. Historical local replay, not fresh registry verification."
+  }
+]

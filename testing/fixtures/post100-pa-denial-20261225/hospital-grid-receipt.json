@@ -1,0 +1,34 @@
+{
+  "ein": "540506321",
+  "name": "CHILDREN'S HOSPITAL OF THE KING'S DAUGHTERS, INC.",
+  "source_url": "https://www.charities.pa.gov/#/page/searchCharities",
+  "kind": "image",
+  "sha256": "09831d9f3e4be9d4d15a91f2b3ec6ee8391c007803d23d48bfa0a208f2874b4c",
+  "source_status": {
+    "schema": 1,
+    "code": "ED",
+    "label": "Exemption Denied",
+    "source_identifier": "3599956"
+  },
+  "context": {
+    "records": [
+      {
+        "name": "CHILDREN'S HOSPITAL OF THE KING'S DAUGHTERS, INC.",
+        "identifier": "3599956",
+        "ein": "",
+        "url": "https://www.charities.pa.gov/#/page/searchCharities",
+        "raw_status": "Exemption Denied",
+        "status": "Unable to Confirm",
+        "expiration": null,
+        "location": "",
+        "_identity_outcome": "possible"
+      }
+    ],
+    "search_complete": false,
+    "freshness": ""
+  },
+  "capture_mode": "Fresh normal local master and native original screenshot, not deployed live validation",
+  "captured_at": 1798159455,
+  "source_parent": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\PA\\540506321\\fresh-denial-v3",
+  "original_files_unmodified": true
+}

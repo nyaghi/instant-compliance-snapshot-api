@@ -169,6 +169,20 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
         if (update && !job.signal.aborted && contains(row)) {
           commit(row, update);
           outcome = 'recovered';
+        } else if (kind === 'status' && row.state === 'PA' && next?.state === row.state &&
+                   /^\d{9}$/.test(digits(row.ein)) && digits(next.ein) === digits(row.ein) &&
+                   next.status === 'Site Not Reachable' && next.success === false &&
+                   next.source_availability?.schema === 1 &&
+                   (next.source_availability.kind === 'transport_error' &&
+                    next.source_availability.signal === 'PA_SOURCE_TRANSPORT_FAILED') &&
+                   !protectedRow(next) && !next.matched_registry_identifier && !next.matched_registry_name && !next.evidence_url &&
+                   next.comments && !job.signal.aborted && contains(row)) {
+          // The retry established source failure, not filing status. Retain
+          // any original attempt history when the failed source has no export.
+          commit(row, {...next, _request_id:row._request_id,
+            ...(history(next) ? {} : {search_history_url:row.search_history_url,evidence_bundle_url:row.evidence_bundle_url}),
+            reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
+          outcome = 'source_unavailable';
         } else if (kind === 'status' && row.state === 'OK' && row.reason_code === 'OK_SEARCH_INCOMPLETE' &&
                    ['Unable to Confirm','Review required'].includes(row.status) &&
                    next?.state === 'OK' && next.reason_code === 'OK_SEARCH_INCOMPLETE' &&
