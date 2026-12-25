@@ -38684,10 +38684,12 @@ def ar_maintenance_notice(body: str) -> bool:
 
 
 def ar_blocked_source_page(body):
-    if not re.search(r"403\s+ERROR|request could not be satisfied|access denied|human verification|verify you are human|captcha", body, re.I):
+    visible_block = (r"403\s+ERROR|request could not be satisfied|access denied|human verification|"
+                     r"verify you are human|complete the captcha|let['’]s\s+confirm\s+you\s+are\s+human")
+    if not re.search(visible_block + r"|captcha", body, re.I):
         return False
     visible = re.split(r"<!doctype\s|<html\b", body, maxsplit=1, flags=re.I)[0]
-    return bool(re.search(r"403\s+ERROR|request could not be satisfied|access denied|human verification|verify you are human|complete the captcha", visible, re.I)
+    return bool(re.search(visible_block, visible, re.I)
                 and not re.search(r"Registration\s+Date|No\s+Results\s+Found", visible, re.I))
 
 

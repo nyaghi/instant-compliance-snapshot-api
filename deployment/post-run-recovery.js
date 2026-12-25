@@ -169,12 +169,14 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
         if (update && !job.signal.aborted && contains(row)) {
           commit(row, update);
           outcome = 'recovered';
-        } else if (kind === 'status' && row.state === 'PA' && next?.state === row.state &&
+        } else if (kind === 'status' && ['AR','PA'].includes(row.state) && next?.state === row.state &&
                    /^\d{9}$/.test(digits(row.ein)) && digits(next.ein) === digits(row.ein) &&
                    next.status === 'Site Not Reachable' && next.success === false &&
                    next.source_availability?.schema === 1 &&
-                   (next.source_availability.kind === 'transport_error' &&
-                    next.source_availability.signal === 'PA_SOURCE_TRANSPORT_FAILED') &&
+                   ((row.state === 'AR' && next.source_availability.kind === 'source_error' &&
+                     next.source_availability.signal === 'AR_SOURCE_ACCESS_BLOCKED') ||
+                    (row.state === 'PA' && next.source_availability.kind === 'transport_error' &&
+                     next.source_availability.signal === 'PA_SOURCE_TRANSPORT_FAILED')) &&
                    !protectedRow(next) && !next.matched_registry_identifier && !next.matched_registry_name && !next.evidence_url &&
                    next.comments && !job.signal.aborted && contains(row)) {
           // The retry established source failure, not filing status. Retain

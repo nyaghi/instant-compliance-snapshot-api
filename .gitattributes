@@ -13,3 +13,5 @@ testing/fixtures/mi-quoted-20261224/** -text
 testing/fixtures/post100-20261224/** -text -whitespace
 
 testing/fixtures/post100-pa-denial-20261225/** -text -whitespace
+
+testing/fixtures/post100-ar-verification-20261225/** -text -whitespace
