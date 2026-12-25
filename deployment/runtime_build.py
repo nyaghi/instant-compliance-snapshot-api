@@ -25,6 +25,11 @@ def _code_digest(code):
                     'names': value.co_names, 'variables': value.co_varnames,
                     'free': value.co_freevars, 'cells': value.co_cellvars,
                     'flags': value.co_flags, 'exception_table': value.co_exceptiontable.hex()}
+        if isinstance(value, (tuple, frozenset)):
+            items = [encode(x) for x in value]
+            if isinstance(value, frozenset):
+                items.sort(key=lambda x: json.dumps(x, sort_keys=True))
+            return {'type':type(value).__name__, 'items':items}
         return {'type': type(value).__name__, 'value': repr(value)}
     return hashlib.sha256(json.dumps(encode(code), sort_keys=True).encode()).hexdigest()
 

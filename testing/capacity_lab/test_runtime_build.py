@@ -6,6 +6,9 @@ import tempfile
 import json
 import threading
 import urllib.request
+import subprocess
+import os
+import sys
 from http.server import ThreadingHTTPServer
 import unittest
 from unittest.mock import MagicMock, Mock, patch
@@ -24,7 +27,17 @@ def predecessor():
     return 'MI_EIN_EMPTY_LIGHT_NAME_LIMIT'
 
 
+def set_constants(value):
+    return value in {'alpha','beta','gamma','delta','epsilon','zeta','eta','theta'}
+
+
 class RuntimeBuildTests(unittest.TestCase):
+    def test_loaded_fingerprint_is_stable_across_process_hash_seeds(self):
+        command=[sys.executable,'-c',
+            'from deployment.runtime_build import _code_digest; from testing.capacity_lab.test_runtime_build import set_constants; print(_code_digest(set_constants.__code__))']
+        hashes=[subprocess.check_output(command,env={**os.environ,'PYTHONHASHSEED':str(seed)},text=True).strip() for seed in (1,2,42)]
+        self.assertEqual(len(set(hashes)),1)
+
     def test_loaded_code_distinguishes_predecessor_despite_identical_files(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);(root/'deployment').mkdir()
