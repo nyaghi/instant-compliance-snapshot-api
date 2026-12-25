@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="csrf-token" content="">
+    <title>Arkansas Secretary of State</title>
+    <link rel="shortcut icon" type="image/x-icon"
+        href="https://static.ark.org/www.sos.arkansas.gov/images/favicon.ico" />
+    <link href="https://sos-corp-search.ark.org/css/main.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="https://static.ark.org/cdn/bootstrap/5.2.1/bundle/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://static.ark.org/cdn/printjs/1.0.52/print.css">
+    <link href="https://static.ark.org/cdn/simple-datatables/3.2.2/style.css" rel="stylesheet" type="text/css">
+        
+
+
+</head>
+<style>
+    @media screen {
+        #printSection {
+            display: none;
+        }
+    }
+
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+
+        #printSection,
+        #printSection * {
+            visibility: visible;
+        }
+
+        #printSection {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    }
+
+</style>
+
+<body>
+
+    <div class="container-fluid" style="background-image: linear-gradient(-180deg,#333399 35%,#333399 100%);">
+  <div class="row g-3">
+    <div class="col pt-4 pb-3 text-start">
+        <img src="https://static.ark.org/www.sos.arkansas.gov/images/soslogo2025.png" alt="Arkansas Secretary of State">
+    </div>
+  </div>
+</div>
+    <div class="container-fluid">
+        <div class="row p-2" id="mainContent">            
+                <div class="row pt-4 pb-5">
+    <div class="col">
+        <a href="https://sos-corp-search.ark.org/charity" type="button" class="btn btn-primary text-light">Back to Search Form</a>
+    </div>
+</div>
+
+
+
+<div class="table-responsive">
+<table class="table table-striped">
+  <thead style="background-color: #333399!important">
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Type</th>
+      <th scope="col">Status</th>
+      <th scope="col">Registration Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+            <tr>
+            <td>Abortion Care Network</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2008-08-22</td>
+        </tr>
+            <tr>
+            <td>Academy of Managed Care Pharmacy Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2013-11-14</td>
+        </tr>
+            <tr>
+            <td>Advocare Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2018-07-11</td>
+        </tr>
+            <tr>
+            <td>Africa Rural Family Healthcare - Uganda</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2000-09-18</td>
+        </tr>
+            <tr>
+            <td>African Mission Healthcare Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-06-25</td>
+        </tr>
+            <tr>
+            <td>Africare, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2000-03-07</td>
+        </tr>
+            <tr>
+            <td>Al-Ayn Social Care Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2024-06-25</td>
+        </tr>
+            <tr>
+            <td>Albert Einstein Healthcare Network</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2008-07-29</td>
+        </tr>
+            <tr>
+            <td>Alliance for Charitable Care</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2026-09-03</td>
+        </tr>
+            <tr>
+            <td>Alzheimer&#039;s Caregivers Association</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2022-09-20</td>
+        </tr>
+            <tr>
+            <td>American Veterans Care Association Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-08-22</td>
+        </tr>
+            <tr>
+            <td>Americares Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2017-04-10</td>
+        </tr>
+            <tr>
+            <td>Ansell Healthcare Products, LLC.</td>
+            <td>Commercial Coventurer</td>
+            <td>Open</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>Anthem Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2020-02-04</td>
+        </tr>
+            <tr>
+            <td>Arkansas All Care Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2026-07-23</td>
+        </tr>
+            <tr>
+            <td>Arkansas Employment Career Center</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2018-01-22</td>
+        </tr>
+            <tr>
+            <td>Arkansas Health Care Access Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2009-05-01</td>
+        </tr>
+            <tr>
+            <td>Arkansas State Hospice &amp; Palliative Care Associati</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2001-11-14</td>
+        </tr>
+            <tr>
+            <td>Associa Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2019-12-09</td>
+        </tr>
+            <tr>
+            <td>Atria Cares Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-02-06</td>
+        </tr>
+            <tr>
+            <td>Azz Cares Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2018-10-01</td>
+        </tr>
+            <tr>
+            <td>Baptist Care Facilities for Persons with Mental Di</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2015-01-28</td>
+        </tr>
+            <tr>
+            <td>Baptist Memorial Health Care Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2011-06-21</td>
+        </tr>
+            <tr>
+            <td>BAYADA Home Health Care</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-12-01</td>
+        </tr>
+            <tr>
+            <td>Bayer HealthCare LLC</td>
+            <td>Commercial Coventurer</td>
+            <td>Open</td>
+            <td>2009-05-22</td>
+        </tr>
+            <tr>
+            <td>Baylor Health Care System Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2014-06-24</td>
+        </tr>
+            <tr>
+            <td>Because We Care</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2007-03-28</td>
+        </tr>
+            <tr>
+            <td>Bentonville Child Care and Development Center, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2000-10-03</td>
+        </tr>
+            <tr>
+            <td>Big River Steel Cares Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2021-05-19</td>
+        </tr>
+            <tr>
+            <td>Broadway Cares/Equity Fights AIDS, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2002-05-17</td>
+        </tr>
+            <tr>
+            <td>Bulamu Healthcare International</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2026-04-27</td>
+        </tr>
+            <tr>
+            <td>Butlers Adult Daycare Center</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2008-11-10</td>
+        </tr>
+            <tr>
+            <td>Cancer Care, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2001-02-27</td>
+        </tr>
+            <tr>
+            <td>CARE Action Now, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2016-02-22</td>
+        </tr>
+            <tr>
+            <td>Care and Share, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2004-09-07</td>
+        </tr>
+            <tr>
+            <td>Care Camps Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-04-21</td>
+        </tr>
+            <tr>
+            <td>Care Center at Highlands Crossing Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2016-05-02</td>
+        </tr>
+            <tr>
+            <td>Care Center Mountain Home, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2017-05-03</td>
+        </tr>
+            <tr>
+            <td>Care Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2014-04-28</td>
+        </tr>
+            <tr>
+            <td>Care in Action Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2021-12-03</td>
+        </tr>
+            <tr>
+            <td>Care net</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2004-06-16</td>
+        </tr>
+            <tr>
+            <td>Care Package Inbound  Inc</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2021-01-19</td>
+        </tr>
+            <tr>
+            <td>Care Packs for Cancer Caregivers, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2018-06-28</td>
+        </tr>
+            <tr>
+            <td>Care Without Coverage, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2006-01-12</td>
+        </tr>
+            <tr>
+            <td>Career Education Scholarship Fund</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2008-09-30</td>
+        </tr>
+            <tr>
+            <td>Caregiving, Health and Education for Seniors, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2007-07-17</td>
+        </tr>
+            <tr>
+            <td>CareHair, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2016-10-07</td>
+        </tr>
+            <tr>
+            <td>CareNet Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2010-08-06</td>
+        </tr>
+            <tr>
+            <td>CarePages Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2007-09-25</td>
+        </tr>
+            <tr>
+            <td>CARES Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2007-09-05</td>
+        </tr>
+            <tr>
+            <td>Catholic Healthcare International</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2025-02-13</td>
+        </tr>
+            <tr>
+            <td>Cause Care, LLC</td>
+            <td>Commercial Coventurer</td>
+            <td>Open</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>CDG Care</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2021-05-03</td>
+        </tr>
+            <tr>
+            <td>Centerton Cares Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2022-08-30</td>
+        </tr>
+            <tr>
+            <td>Centerton Cares, Inc</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2022-08-11</td>
+        </tr>
+            <tr>
+            <td>Child Care Action Campaign</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2000-08-03</td>
+        </tr>
+            <tr>
+            <td>Child Care Aware of America</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2007-11-06</td>
+        </tr>
+            <tr>
+            <td>Childcare Worldwide</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2000-10-26</td>
+        </tr>
+            <tr>
+            <td>Children&#039;s Healthcare of Atlanta Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2010-04-05</td>
+        </tr>
+            <tr>
+            <td>Children&#039;s Hospital and Healthcare Service Foundat</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-09-25</td>
+        </tr>
+            <tr>
+            <td>Childrens Care International</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2004-12-06</td>
+        </tr>
+            <tr>
+            <td>Chosen Care Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-12-18</td>
+        </tr>
+            <tr>
+            <td>Christian Care Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-10-27</td>
+        </tr>
+            <tr>
+            <td>Christian Community Care Clinic, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2011-05-02</td>
+        </tr>
+            <tr>
+            <td>Christian Healthcare Ministries, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2019-08-22</td>
+        </tr>
+            <tr>
+            <td>Cintas Cares Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-11-01</td>
+        </tr>
+            <tr>
+            <td>Circle Of Hope Health Care Services Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2022-05-10</td>
+        </tr>
+            <tr>
+            <td>Climb for Comfort and Care</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2012-03-28</td>
+        </tr>
+            <tr>
+            <td>Comerica Cares Fund</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2020-08-04</td>
+        </tr>
+            <tr>
+            <td>Community Care Coalition</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2015-11-23</td>
+        </tr>
+            <tr>
+            <td>Community Cares Program, LLC</td>
+            <td>Paid Solicitor</td>
+            <td>Registration-Expired</td>
+            <td>2007-10-29</td>
+        </tr>
+            <tr>
+            <td>Compass Cares Foundation, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2026-05-26</td>
+        </tr>
+            <tr>
+            <td>Compass to Care, The Mike and Sandy Ernsdorff Canc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2010-07-19</td>
+        </tr>
+            <tr>
+            <td>Conway County Care Center</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2001-05-17</td>
+        </tr>
+            <tr>
+            <td>Conway Cradle Care, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2001-09-04</td>
+        </tr>
+            <tr>
+            <td>Cooks That Care Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2024-07-02</td>
+        </tr>
+            <tr>
+            <td>Coop Careers Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-11-13</td>
+        </tr>
+            <tr>
+            <td>Cracker Barrel Cares, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2016-12-07</td>
+        </tr>
+            <tr>
+            <td>Credit Abuse Resistance Education (CARE)</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2017-12-27</td>
+        </tr>
+            <tr>
+            <td>CrescentCare</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2024-07-22</td>
+        </tr>
+            <tr>
+            <td>Crossroads Career Center</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2003-06-30</td>
+        </tr>
+            <tr>
+            <td>Cultivate Cares Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2022-02-14</td>
+        </tr>
+            <tr>
+            <td>Dave Elswick Arkansans Care Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2010-01-04</td>
+        </tr>
+            <tr>
+            <td>Diversicare Disaster and Relief Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2015-09-24</td>
+        </tr>
+            <tr>
+            <td>Docs 4 Patient Care Foundation, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2016-02-04</td>
+        </tr>
+            <tr>
+            <td>Donor Care Center, Inc.</td>
+            <td>Paid Solicitor</td>
+            <td>Close</td>
+            <td>2008-01-24</td>
+        </tr>
+            <tr>
+            <td>Dr. Hauschke Skin Care, Inc.</td>
+            <td>Commercial Coventurer</td>
+            <td>Open</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>DTCare</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2022-07-12</td>
+        </tr>
+            <tr>
+            <td>EANGUS &quot;We Care for America&quot; Foundation, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2026-10-21</td>
+        </tr>
+            <tr>
+            <td>Emergency Care Research Institute</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2020-12-03</td>
+        </tr>
+            <tr>
+            <td>EverCare Direct, LLC</td>
+            <td>Paid Solicitor</td>
+            <td>Not Current</td>
+            <td>2026-10-23</td>
+        </tr>
+            <tr>
+            <td>Exceptional Care for Children, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2026-04-23</td>
+        </tr>
+            <tr>
+            <td>Exceptional Care for Children, Inc.</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2015-09-03</td>
+        </tr>
+            <tr>
+            <td>Executive Women International Business/Career/Deve</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2010-01-04</td>
+        </tr>
+            <tr>
+            <td>Extendicare Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2000-06-30</td>
+        </tr>
+            <tr>
+            <td>FairwayCares, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2019-01-03</td>
+        </tr>
+            <tr>
+            <td>Foster Care Alumni of America</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2006-10-02</td>
+        </tr>
+            <tr>
+            <td>Foundation for Animal Care and Education</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2016-12-06</td>
+        </tr>
+            <tr>
+            <td>Foundation for Excellence in Mental Health Care, I</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2013-01-23</td>
+        </tr>
+            <tr>
+            <td>Foundation for Exxcellence in Womens Health Care</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2006-07-25</td>
+        </tr>
+            <tr>
+            <td>Foundation of the American College of Healthcare E</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2006-09-19</td>
+        </tr>
+            <tr>
+            <td>Franklin Covey  Care Fund</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2007-03-05</td>
+        </tr>
+            <tr>
+            <td>Fresenius Medical Care Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2018-03-23</td>
+        </tr>
+            <tr>
+            <td>Friendship Community Care, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2005-03-17</td>
+        </tr>
+            <tr>
+            <td>G4S Cares Fund, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2020-12-10</td>
+        </tr>
+            <tr>
+            <td>GC Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2018-11-20</td>
+        </tr>
+            <tr>
+            <td>GIG Cares</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2025-02-13</td>
+        </tr>
+            <tr>
+            <td>Glaxosmithkline Consumer Healthcare, L.P.</td>
+            <td>Commercial Coventurer</td>
+            <td>Open</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>Global Partners in Care, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2005-12-28</td>
+        </tr>
+            <tr>
+            <td>Greater Second Care Center</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2016-10-21</td>
+        </tr>
+            <tr>
+            <td>Group Cares</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2016-01-27</td>
+        </tr>
+            <tr>
+            <td>Haskell Cares</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2026-05-29</td>
+        </tr>
+            <tr>
+            <td>Healthcare Anchor Network</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2024-01-31</td>
+        </tr>
+            <tr>
+            <td>Healthcare Foundation of the Tri-State Delta</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2009-09-01</td>
+        </tr>
+            <tr>
+            <td>Healthcare Information and Management Systems Soci</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2009-10-20</td>
+        </tr>
+            <tr>
+            <td>Healthcare Ready</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2024-12-05</td>
+        </tr>
+            <tr>
+            <td>Heaven Sent Adult Daycare</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2017-12-20</td>
+        </tr>
+            <tr>
+            <td>Hospice Home Care Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2003-01-23</td>
+        </tr>
+            <tr>
+            <td>Humane Farm Animal Care</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2006-08-11</td>
+        </tr>
+            <tr>
+            <td>i-Care Fund America, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2016-12-08</td>
+        </tr>
+            <tr>
+            <td>In Gear Career, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2013-07-02</td>
+        </tr>
+            <tr>
+            <td>Institute For Exceptional Care</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2021-12-07</td>
+        </tr>
+            <tr>
+            <td>Institute for Healthcare Improvement</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2009-04-02</td>
+        </tr>
+            <tr>
+            <td>International Care Ministries</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2021-03-09</td>
+        </tr>
+            <tr>
+            <td>International Child Care (USA), Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2010-10-22</td>
+        </tr>
+            <tr>
+            <td>International Children&#039;s Care, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-04-15</td>
+        </tr>
+            <tr>
+            <td>International Health Care Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>Jacksonville Care Channel for the Needy, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2001-01-12</td>
+        </tr>
+            <tr>
+            <td>Jefferson Comprehensive Care System, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2002-12-18</td>
+        </tr>
+            <tr>
+            <td>JPMA Cares, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-11-01</td>
+        </tr>
+            <tr>
+            <td>Kalispell Regional Healthcare Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-08-07</td>
+        </tr>
+            <tr>
+            <td>KBP Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2018-05-08</td>
+        </tr>
+            <tr>
+            <td>Keller Williams Realty Cares</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2026-12-16</td>
+        </tr>
+            <tr>
+            <td>Kennedy Health Care Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2017-01-25</td>
+        </tr>
+            <tr>
+            <td>Kidcare</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2008-06-28</td>
+        </tr>
+            <tr>
+            <td>Kids for the Future Cares, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2017-01-25</td>
+        </tr>
+            <tr>
+            <td>LCG iCare Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2022-02-14</td>
+        </tr>
+            <tr>
+            <td>Lincoln Childcare Center, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2005-08-15</td>
+        </tr>
+            <tr>
+            <td>Listen Learn Care Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2015-06-29</td>
+        </tr>
+            <tr>
+            <td>Love - Truth - Care, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>1997-12-09</td>
+        </tr>
+            <tr>
+            <td>Loving Care Pet Adoption Service &amp; Shelter</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>1998-03-25</td>
+        </tr>
+            <tr>
+            <td>Maternity Care Coalition, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2021-03-24</td>
+        </tr>
+            <tr>
+            <td>McNeil Consumer Healthcare</td>
+            <td>Commercial Coventurer</td>
+            <td>Open</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>Medicare for All NOW</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2020-01-06</td>
+        </tr>
+            <tr>
+            <td>Methodist Healthcare Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2011-04-28</td>
+        </tr>
+            <tr>
+            <td>Mid Cities Pregnacy Care, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2017-04-10</td>
+        </tr>
+            <tr>
+            <td>MoArk Healthcare, Inc.</td>
+            <td>Charity</td>
+            <td>Pending</td>
+            <td>2011-02-14</td>
+        </tr>
+            <tr>
+            <td>Musicares Foundation, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2003-12-23</td>
+        </tr>
+            <tr>
+            <td>National Caregiving Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2000-10-11</td>
+        </tr>
+            <tr>
+            <td>National Hospice and Palliative Care Organization,</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2004-12-06</td>
+        </tr>
+            <tr>
+            <td>National Institute for Healthcare Research</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2000-07-11</td>
+        </tr>
+            <tr>
+            <td>National Pet Care Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>1994-11-04</td>
+        </tr>
+            <tr>
+            <td>Neighbors Who Care</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>1999-05-03</td>
+        </tr>
+            <tr>
+            <td>Nestle Purina Petcare Company</td>
+            <td>Commercial Coventurer</td>
+            <td>Open</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>Neurocritical Care Foundation, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2022-07-25</td>
+        </tr>
+            <tr>
+            <td>NFL Player Care Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2013-04-05</td>
+        </tr>
+            <tr>
+            <td>Northwest Arkansas Child Care Resource and Referra</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2016-12-02</td>
+        </tr>
+            <tr>
+            <td>Northwest Arkansas Childcare, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2004-03-09</td>
+        </tr>
+            <tr>
+            <td>Operation Care Package, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2011-05-06</td>
+        </tr>
+            <tr>
+            <td>Optometry Cares - The AOA Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2017-04-10</td>
+        </tr>
+            <tr>
+            <td>P.E.A.C.E. - Promoting Ethical Animal Care &amp; Educa</td>
+            <td>Public Protection</td>
+            <td>Not Current</td>
+            <td>2012-03-12</td>
+        </tr>
+            <tr>
+            <td>Panda Cares Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2018-03-19</td>
+        </tr>
+            <tr>
+            <td>Paradise Care, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2002-11-04</td>
+        </tr>
+            <tr>
+            <td>Partners Home Care, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2013-04-12</td>
+        </tr>
+            <tr>
+            <td>Pediatric Cardiac Intensive Care Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2023-01-09</td>
+        </tr>
+            <tr>
+            <td>Personal Care Products Council Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2008-12-17</td>
+        </tr>
+            <tr>
+            <td>Perspective Center for Care, Inc.</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2017-01-26</td>
+        </tr>
+            <tr>
+            <td>Pet Care Trust</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>1994-06-27</td>
+        </tr>
+            <tr>
+            <td>Pet Care Trust</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2018-09-14</td>
+        </tr>
+            <tr>
+            <td>Piedmont Healthcare Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2024-07-25</td>
+        </tr>
+            <tr>
+            <td>Pregnancy Care Center</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2012-08-13</td>
+        </tr>
+            <tr>
+            <td>Presbyterian Healthcare Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-12-30</td>
+        </tr>
+            <tr>
+            <td>Primary Care Development Corporation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2017-12-19</td>
+        </tr>
+            <tr>
+            <td>Promoting Ethical Animal Care &amp; Education (P.E.A.C</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2013-04-09</td>
+        </tr>
+            <tr>
+            <td>Quality Care Institute, Inc</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2015-11-15</td>
+        </tr>
+            <tr>
+            <td>REACH (Raising exposure &amp; awareness to careers in</td>
+            <td>Charity</td>
+            <td>Pending</td>
+            <td>2024-02-13</td>
+        </tr>
+            <tr>
+            <td>Red Lobster Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2015-07-20</td>
+        </tr>
+            <tr>
+            <td>Riverside Community Care, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2019-06-12</td>
+        </tr>
+            <tr>
+            <td>Sandys Day Care, Inc.</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>Sarah&#039;s Precious Daycare, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2003-09-22</td>
+        </tr>
+            <tr>
+            <td>Scott &amp; White Healthcare Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2014-02-20</td>
+        </tr>
+            <tr>
+            <td>Scott Hamilton CARES Foundation Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2017-12-28</td>
+        </tr>
+            <tr>
+            <td>Seattle Cancer Care Alliance House</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2010-06-24</td>
+        </tr>
+            <tr>
+            <td>Senior Care Alliance of the River Valley, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2014-10-29</td>
+        </tr>
+            <tr>
+            <td>SIGN Fracture Care International</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2014-12-31</td>
+        </tr>
+            <tr>
+            <td>Somebody Cares America Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-03-12</td>
+        </tr>
+            <tr>
+            <td>Somerset Health Care Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2018-03-16</td>
+        </tr>
+            <tr>
+            <td>Southern HealthCare of Arkansas dba Dallas County</td>
+            <td>Charity</td>
+            <td>Open</td>
+            <td>2014-08-14</td>
+        </tr>
+            <tr>
+            <td>Spartanburg Regional Healthcare System Foundation</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2026-04-01</td>
+        </tr>
+            <tr>
+            <td>St. Bernards Healthcare, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2001-08-23</td>
+        </tr>
+            <tr>
+            <td>St. Michael Health Care Center</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>1996-08-09</td>
+        </tr>
+            <tr>
+            <td>Steward Health Care Disaster Relief Foundation</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-05-05</td>
+        </tr>
+            <tr>
+            <td>Subway Cares Foundation Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2021-12-08</td>
+        </tr>
+            <tr>
+            <td>TakeCare Relief Fund, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2009-05-18</td>
+        </tr>
+            <tr>
+            <td>TOLM Team Cares, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2024-05-10</td>
+        </tr>
+            <tr>
+            <td>Tourism Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2015-04-14</td>
+        </tr>
+            <tr>
+            <td>TowerCares Foundation, Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2017-10-24</td>
+        </tr>
+            <tr>
+            <td>TriZetto Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2012-07-03</td>
+        </tr>
+            <tr>
+            <td>Tuality Healthcare Foundation Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2021-03-30</td>
+        </tr>
+            <tr>
+            <td>UMass Memorial Health Care Inc</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2021-09-23</td>
+        </tr>
+            <tr>
+            <td>Unique Care Practical Solutions</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2019-04-30</td>
+        </tr>
+            <tr>
+            <td>United Care USA, Inc.</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>1997-06-20</td>
+        </tr>
+            <tr>
+            <td>UnitedHealthcare Childrens Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2005-08-29</td>
+        </tr>
+            <tr>
+            <td>Urology Care Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2006-06-22</td>
+        </tr>
+            <tr>
+            <td>USA Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2006-12-27</td>
+        </tr>
+            <tr>
+            <td>VCC Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2016-05-16</td>
+        </tr>
+            <tr>
+            <td>Watoto Child Care Ministry</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2011-10-31</td>
+        </tr>
+            <tr>
+            <td>We Care Adult Day Care Center</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2000-02-28</td>
+        </tr>
+            <tr>
+            <td>We Care America, Inc.</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2006-07-28</td>
+        </tr>
+            <tr>
+            <td>We Care for Our Students</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2004-09-14</td>
+        </tr>
+            <tr>
+            <td>We Care Foundation, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2001-01-02</td>
+        </tr>
+            <tr>
+            <td>We Care of Pulaski County</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2016-11-29</td>
+        </tr>
+            <tr>
+            <td>We Care Program</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2020-08-21</td>
+        </tr>
+            <tr>
+            <td>Weight of Glory Orphan Care</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2015-04-23</td>
+        </tr>
+            <tr>
+            <td>West Central Arkansas Career Development Center Sy</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2004-01-08</td>
+        </tr>
+            <tr>
+            <td>Wildcare</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2017-04-10</td>
+        </tr>
+            <tr>
+            <td>William Carey University</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2015-03-10</td>
+        </tr>
+            <tr>
+            <td>Window World Cares, Inc.</td>
+            <td>Charity</td>
+            <td>Current</td>
+            <td>2010-08-30</td>
+        </tr>
+            <tr>
+            <td>World Spine Care</td>
+            <td>Charity</td>
+            <td>Close</td>
+            <td>2012-02-21</td>
+        </tr>
+            <tr>
+            <td>YouthCare</td>
+            <td>Charity</td>
+            <td>Not Current</td>
+            <td>2022-07-08</td>
+        </tr>
+     
+  </tbody>
+</table>
+</div>
+
+        </div>
+    </div>
+
+    <div class="container-fluid" style="background-image: linear-gradient(-180deg,#DEDEDE 35%,#DEDEDE 100%);">
+    <div class="row g-3">
+        <div class="col pt-3 pb-4 text-end">
+            <img class="d-block mx-auto mx-md-0" src="https://static.ark.org/www.sos.arkansas.gov/images/big-seal-2025.png"
+                alt="Arkansas Secretary of State">
+        </div>
+        <div class="col-auto col-sm mx-auto pt-4 pb-3">
+            <p class="text-center text-sm-end">
+                Arkansas Secretary of State<br />
+                State Capitol<br />
+                500 Woodlane Street, Suite 256<br />
+                Little Rock, AR 72201<br />
+                501-682-1010 <br/>
+                <a
+                    class=""
+                    href="http://maps.google.com/maps?f=q&amp;source=s_q&amp;hl=en&amp;geocode=&amp;q=State+Capitol,+RM+256+Little+Rock,+AR+72201&amp;sll=34.746438,-92.287943&amp;sspn=0.012536,0.027788&amp;ie=UTF8&amp;hq=State+Capitol,+RM+256&amp;hnear=Little+Rock,+Arkansas+72201&amp;ll=34.746673,-92.287946&amp;spn=0.012095,0.027788&amp;t=h&amp;z=16">Google
+                    Map</a> | <a class="" href="https://www.sos.arkansas.gov/about-the-office/contact-us/"
+                    title="Contact Us">Contact Us</a>
+                <br>
+            </p>
+        </div>
+    </div>
+</div>    <br>
+    <div class="container-fluid">
+    <div id="footerBottomContainer" class="row">
+        <div id="footerBottomLeft" class="col">
+            <a target="_blank" href="http://portal.arkansas.gov/Pages/policy.aspx#accessibility"
+                title="Accessibility">Accessibility</a>&nbsp;|&nbsp;
+            <a target="_blank" href="http://portal.arkansas.gov/Pages/policy.aspx#privacy" title="Privacy">Privacy</a>&nbsp;|&nbsp;
+            <a target="_blank" href="http://portal.arkansas.gov/Pages/policy.aspx#security" title="Security">Security</a>&nbsp;|&nbsp;
+            <a target="_blank" href="http://portal.arkansas.gov/Pages/policy.aspx#acceptable" title="Acceptable Use">Acceptable
+                Use</a>
+        </div>
+
+        <div id="footerBottomRight" class="col text-end">
+            Copyright &copy; 2022&nbsp;&nbsp;State of Arkansas.&nbsp;&nbsp;All Rights Reserved.
+        </div>
+    </div>
+</div>
+    <!-- Corporation Detail Modal -->
+    <div class="modal fade" id="corpModal" tabindex="-1" aria-labelledby="corpModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="corpModalLabel">Corporation Details</h5>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm" onclick="printDetailModal('corpModalBody', 'Corporation Details')">
+                Print Details
+              </button>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+          </div>
+          <div class="modal-body" id="corpModalBody">
+            <!-- Content loaded via fetch -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trademark Detail Modal -->
+    <div class="modal fade" id="trademarkModal" tabindex="-1" aria-labelledby="trademarkModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="trademarkModalLabel">Trademark Details</h5>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm" onclick="printDetailModal('trademarkModalBody', 'Trademark Details')">
+                Print Details
+              </button>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+          </div>
+          <div class="modal-body" id="trademarkModalBody">
+            <!-- Content loaded via fetch -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+        
+     <script 
+        src="https://static.ark.org/cdn/bootstrap/5.2.1/bundle/bootstrap.bundle.min.js" type="text/javascript">
+    </script>
+    <script 
+        src="https://static.ark.org/cdn/simple-datatables/3.2.2/simple-datatables.js" type="text/javascript">
+    </script>
+    <script src="https://static.ark.org/cdn/printjs/1.0.52/print.js" type="text/javascript">
+    </script>
+    <script src="https://ar-maintenance-windows-prod.s3.amazonaws.com/maintenance.js" type="text/javascript"></script>
+    <script
+        src="https://static.ark.org/cdn/purify/2.4.0/purify.min.js" type="text/javascript">
+    </script>
+
+    <script src="https://sos-corp-search.ark.org/js/events.js" type="text/javascript">
+    </script>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('/csrf-token', {
+                credentials: 'same-origin',
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(function (res) { return res.ok ? res.json() : null; })
+                .then(function (data) {
+                    if (!data || !data.token) { return; }
+                    var meta = document.querySelector('meta[name="csrf-token"]');
+                    if (meta) { meta.setAttribute('content', data.token); }
+                    document.querySelectorAll('input[name="_token"]').forEach(function (el) {
+                        el.value = data.token;
+                    });
+                })
+                .catch(function () { /* search forms are GET; no token needed */ });
+        });
+    </script>
+
+    <script>
+dataTable = new simpleDatatables.DataTable("table", {
+            searchable: false,
+            perPage: 50,
+            perPageSelect: false //[5, 10, 15, 20, 25, 50]
+        })
+
+        dataTable.columns().sort(0, 'asc')
+    
+
+    
+</script>
+    <script>
+        function printDetailModal(modalBodyId, title) {
+            const modalBody = document.getElementById(modalBodyId);
+
+            if (!modalBody || modalBody.textContent.trim() === '') {
+                return;
+            }
+
+            const printWindow = window.open('', '_blank');
+
+            if (!printWindow) {
+                return;
+            }
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="utf-8">
+                    <title>${title}</title>
+                    <link href="https://static.ark.org/cdn/bootstrap/5.2.1/bundle/bootstrap.min.css" rel="stylesheet">
+                    <link href="https://sos-corp-search.ark.org/css/main.css" rel="stylesheet" type="text/css">
+                    <style>
+                        body { margin: 24px; }
+                        .modal-body { padding: 0; }
+                        .gov-action-links, button { display: none !important; }
+                    </style>
+                </head>
+                <body>
+                    <h1 class="h3 mb-4">${title}</h1>
+                    ${modalBody.innerHTML}
+                    <script>
+                        window.onload = function () {
+                            window.print();
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        let maintenanceAlertOptions = {
+            services: ["SOS", "SOS-CORP-SEARCH"],
+            apiUrl: "https://ar-maintenance-windows-prod.s3.amazonaws.com/maintenance-windows.json",
+            //These have defaults if not set like below
+            width: "100%",
+            textAlign: "center",
+            padding: "0.2rem",
+            color: "#333",
+            background: "yellow",
+            boxSizing: "border-box",
+            fontSize: "20px"
+
+        };
+
+    </script>
+
+<!-- build: 3259a55 (main) built 2026-12-03T17:31:24Z run#290 -->
+
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+{
+  "ein": "231352688",
+  "name": "VILLANOVA UNIVERSITY IN THE STATE OF PENNSYLVANIA",
+  "reviewed_alternate_names": [
+    "Villanova University"
+  ],
+  "query": "Villanova University",
+  "url": "https://sos-corp-search.ark.org/charity/results?name=Villanova+University",
+  "captured_at": "2026-12-25T12:25:41.681Z",
+  "dom_sha256": "9987353235a58654c10006a7563e856ed9c5184c063447adcc6d8d9db5e0ed9e",
+  "png_sha256": "c6d03381b49208cce44e1632d48dd8cdb83c1b739800ef543c20f913d40f8d4b",
+  "original_source": {
+    "file": "resume-02.response",
+    "http_status": 200,
+    "sha256": "68b6191d7349478b07b54723abbcf5ba7bf3eab09543d78fec9ba246014b46eb",
+    "bytes": 10436
+  }
+}

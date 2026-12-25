@@ -144,7 +144,14 @@ def _ar():
 
 def ar_rows_start():
     query=_ar()
-    if query:query.rows=[];query.rows_valid=True;query.bad_read=False
+    if query:query.rows=[];query.rows_valid=True;query.bad_read=False;query.ar_original_proof=None
+
+def ar_rows_original_complete(url,source_sha256):
+    """Bind the already-read full original response to this private query."""
+    import hashlib,json
+    active=_ar()
+    if active and ar_results_bound(url,active.name) and re.fullmatch(r'[a-f0-9]{64}',source_sha256):
+        active.ar_original_proof=(len(active.rows),hashlib.sha256(json.dumps(active.rows,sort_keys=True).encode()).hexdigest(),source_sha256)
 
 def ar_rows_failed(kind='unreadable'):
     query=_ar()
@@ -166,7 +173,15 @@ def finish_ar(active,body,url,empty):
         elif not active.rows or not active.rows_valid:return
         # The existing collector reads at most 100 rows. Do not call a capped
         # list a complete source count or overlook a visible pagination marker.
-        if len(active.rows)>=100 or re.search(r'\b(?:Next\s+Page|Page\s+\d+\s+of\s+[2-9]\d*)\b',body,re.I):return
+        import hashlib,json
+        proof=getattr(active,'ar_original_proof',None)
+        original=bool(proof and proof[0]==len(active.rows) and proof[1]==hashlib.sha256(json.dumps(active.rows,sort_keys=True).encode()).hexdigest())
+        if len(active.rows)>=100:return
+        if not original:
+            counts=re.findall(r'\bShowing\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)\s+entries\b',body,re.I)
+            if any((not (empty and int(start) in {0,1} and int(end)==0 and not active.rows)) if int(total)==0
+                   else (int(start)!=1 or int(end)!=int(total) or int(total)!=len(active.rows)) for start,end,total in counts):return
+            if re.search(r'\b(?:Next\s+Page|Page\s+\d+\s+of\s+[2-9]\d*)\b',body,re.I):return
         active.complete(active.rows)
     except Exception:pass
 

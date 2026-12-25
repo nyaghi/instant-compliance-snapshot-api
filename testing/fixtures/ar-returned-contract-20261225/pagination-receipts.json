@@ -1,0 +1,41 @@
+[
+  {
+    "ein": "131685039",
+    "name": "COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC.",
+    "query": "CARE",
+    "url": "https://sos-corp-search.ark.org/charity/results?name=CARE",
+    "captured_at": "2026-12-25T04:29:45.732Z",
+    "source_file": "131685039-resume-02.response",
+    "source_sha256": "0674f51307edcc488891a2052634b1c4798c5982cc8ea78d574c4ecf261d9443",
+    "dom_file": "131685039-resume-02.html",
+    "dom_sha256": "5e608c3384732a35d5407dcd9e17c39860b8594dae9e637a42c43852f06e4af5",
+    "png_file": "131685039-resume-02.png",
+    "png_sha256": "5d5a86a151574f97696493fc3dac29d65ec8bb877b99baec516afea7040a8936"
+  },
+  {
+    "ein": "521497470",
+    "name": "Conservation International Foundation",
+    "query": "Conservation",
+    "url": "https://sos-corp-search.ark.org/charity/results?name=Conservation",
+    "captured_at": "2026-12-25T04:31:38.699Z",
+    "source_file": "521497470-resume-01.response",
+    "source_sha256": "68ef3775168f0044d43f294f4775e3938d3d6bd8bc18a558fa07ac9cf0521957",
+    "dom_file": "521497470-resume-01.html",
+    "dom_sha256": "e4042ea169bbdf3e6643af7fec3b2d0437f0a4ca87455e98969858eaa99bcdd5",
+    "png_file": "521497470-resume-01.png",
+    "png_sha256": "fecf78dddee4604e153d7c45593cfddc0d61753f445ee02c843996376d9a2938"
+  },
+  {
+    "ein": "274595107",
+    "name": "UKRAINE PARTNERSHIP FOUNDATION",
+    "query": "Partnership",
+    "url": "https://sos-corp-search.ark.org/charity/results?name=Partnership",
+    "captured_at": "2026-12-25T12:23:31.586Z",
+    "source_file": "274595107-resume-06.response",
+    "source_sha256": "bbd54723fe1d33d7cda26eb0c0e9a7a2d640c06985c9c016568a919e8a9b6eb2",
+    "dom_file": "274595107-resume-06.html",
+    "dom_sha256": "19faffdf9e7b70e367a17a1d62469d6788169e59c7d114d616815dcd39510bae",
+    "png_file": "274595107-resume-06.png",
+    "png_sha256": "d7d822647c1b85e315147722f5b7c8d959498a040f75e73fba9528233ef83199"
+  }
+]

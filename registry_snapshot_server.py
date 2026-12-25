@@ -38489,9 +38489,17 @@ def ar_one_character_limit_query(identity_name: str, planned_name: str) -> str:
     return planned_name
 
 
-def ar_result_rows(page, org=None) -> list[dict]:
+def ar_result_rows(page, org=None, original=None) -> list[dict]:
     from deployment.validated_search_history import ar_rows_start, ar_row, ar_rows_failed
     ar_rows_start()
+    if original is not None and org is not None:
+        full = original.read(org, sys.modules[__name__])
+        if full is not None:
+            from deployment.validated_search_history import ar_rows_original_complete
+            for values in full.raw_rows:
+                ar_row(values)
+            ar_rows_original_complete(full.url, full.source_sha256)
+            return full
     rows = []
     try:
         locator = page.locator("table tbody tr")
@@ -38521,6 +38529,16 @@ def ar_result_rows(page, org=None) -> list[dict]:
                     "status": row_values[2],
                     "registration_date": row_values[3],
                 })
+    except Exception:
+        ar_rows_failed()
+    try:
+        text = page.locator('body').inner_text(timeout=1000)
+        counts = re.findall(r'Showing\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)\s+entries', text, re.I)
+        if any((not (int(start) in {0, 1} and int(end) == 0 and not rows
+                     and re.search(r'No\s+Results\s+Found', text, re.I))) if int(total) == 0
+               else (int(start) != 1 or int(end) != int(total) or int(total) != len(rows))
+               for start, end, total in counts):
+            ar_rows_failed('pagination')
     except Exception:
         ar_rows_failed()
     return rows
@@ -38617,6 +38635,15 @@ def ar_candidate_identity(row: dict, original_name: str, targets: list[str], ein
         return "accept"
     if ar_user_accepted_name_match(name, original_name, ein):
         return "accept_with_ein_caution"
+    # A strong, reviewed full alias may remain plausible when the primary
+    # name's scope prevents automatic acceptance. Never finalize a negative
+    # by discarding that original source row; retain signed identity review.
+    if (not candidate_ein and str(row.get('type') or '').casefold() in {'charity', 'charity registration'}
+            and len(ar_review_legal_words(name)) >= 2 and len(name) >= 12
+            and any(len(word) >= 6 for word in distinctive_match_tokens(name))
+            and any(complete_name_identity_key(name) == complete_name_identity_key(alias)
+                    for alias in known_names_for_ein(ein))):
+        return "unconfirmed_scope"
     # A substantial identical leading name with additional distinctive words can
     # be a separate parent/foundation. The public AR list supplies no EIN/detail.
     left, right = complete_name_identity_key(name), complete_name_identity_key(original_name)
@@ -38885,12 +38912,14 @@ def ar_complete_literal_result(query, body, rows):
     if (not isinstance(query, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9 '-]{2,49}", query)
             or not rows or len(rows) >= 100):
         return False
+    from deployment.ar_returned_rows import complete as original_complete
     counts = re.findall(r"\bShowing\s+1\s+to\s+(\d+)\s+of\s+(\d+)\s+entries\b", body, re.I)
     # registry_page_body combines visible body text with rendered HTML. Its
     # footer therefore appears twice; both representations must agree with
     # every fully read row. Conflicting counts still withhold coverage.
-    if (not counts or any(int(value) != len(rows) for count in counts for value in count)
-            or re.search(r"\b(?:filtered\s+from|Next\s+Page|Page\s+\d+\s+of\s+[2-9]\d*)\b", body, re.I)):
+    if (not original_complete(rows, query=query) and (not counts
+            or any(int(value) != len(rows) for count in counts for value in count)
+            or re.search(r"\b(?:filtered\s+from|Next\s+Page|Page\s+\d+\s+of\s+[2-9]\d*)\b", body, re.I))):
         return False
     return all(isinstance(row.get("name"), str) and query.casefold() in row["name"].casefold()
                and all(isinstance(row.get(key), str) and row[key].strip()
@@ -39049,6 +39078,7 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
         if used_limit_query:
             observed["requested_full_name"] = requested_variant
         observation_started = time.perf_counter()
+        original_response = None
         if _query_observations is not None:
             _query_observations.append(observed)
         try:
@@ -39082,6 +39112,8 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                     record_progress()
             from deployment.validated_search_history import begin_query, finish_ar, ar_results_bound
             _cc_history = begin_query('AR', variant, AR_SEARCH_URL)
+            from deployment.ar_returned_rows import Probe
+            original_response = Probe(page, variant)
             phase_started = time.perf_counter()
             page.get_by_role("button", name=re.compile("search", re.I)).click(timeout=min(5000, nav_timeout_ms))
             page.wait_for_load_state("domcontentloaded", timeout=nav_timeout_ms)
@@ -39103,7 +39135,8 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             result_shell_seen = bound and bool(re.search(r"Back\s+to\s+Search\s+Form|Registration\s+Date|No\s+Results\s+Found", body, re.I))
             if bound:
                 reached = True
-            parsed_rows = ar_result_rows(page, org) if bound else []
+            parsed_rows = (ar_result_rows(page, org, original_response)
+                           if original_response.response is not None else ar_result_rows(page, org)) if bound else []
             observed["result_read"] = ("unbound" if not bound else "contradictory" if explicit_no_results and parsed_rows
                 else "rows" if parsed_rows else "empty" if explicit_no_results else "incomplete")
             if observed["result_read"] in {"unbound", "contradictory"}:
@@ -39208,7 +39241,11 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             if scope_candidates and not best:
                 try:
                     from deployment.source_visual_adapters import capture_ar_review_page
-                    capture_ar_review_page(page,org,list(scope_candidates.values()),parsed_rows)
+                    from deployment.ar_returned_rows import reveal
+                    for candidate in scope_candidates.values():
+                        selected = next((row for row in parsed_rows if row['name'] == candidate['name']), None)
+                        if selected and reveal(page, selected, org, sys.modules[__name__], deadline):
+                            capture_ar_review_page(page,org,[candidate],parsed_rows)
                 except Exception:pass
             if limit_candidate_name and not best:
                 pending = scope_identity_review_result(org, "AR", [scope_candidates[limit_candidate_name]], False, AR_SEARCH_URL)
@@ -39226,11 +39263,17 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                         pending.source_note += f" The candidate's Arkansas registration date is {registered}."
                     return pending
             if best:
+                try:
+                    from deployment.ar_returned_rows import reveal
+                    reveal(page, best, org, sys.modules[__name__], deadline)
+                except Exception:pass
                 break
         except Exception as exc:
             result.error = f"AR error: {exc}"
             continue
         finally:
+            if original_response is not None:
+                original_response.close()
             observed["total_seconds"] = round(time.perf_counter() - observation_started, 6)
 
     if not best:
@@ -39267,7 +39310,7 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             result.rejected_candidates = [unconfirmed_name]
             result.reason_code = "AR_RELATED_ENTITY_EIN_UNAVAILABLE"
             result.success = False
-        elif ((rows_seen or (explicit_no_results_seen and not result_shell_without_rows))
+        elif (not result_shell_without_rows and (rows_seen or explicit_no_results_seen)
               and not missing_retrieval_queries()
               and (not known_names_for_ein(org.ein) or reviewed_identity_queries_completed(
                   completed_variants + ar_completed_empty_identities(empty_variants, empty_prefixes, planned_variants), required_identities))):
