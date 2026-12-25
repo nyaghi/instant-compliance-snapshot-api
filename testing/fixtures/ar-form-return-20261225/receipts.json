@@ -1,0 +1,89 @@
+[
+  {
+    "ein": "871077210",
+    "returned": {
+      "receipt_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\871077210\\canonical-live-01.json",
+      "receipt_sha256": "789c9f901f1e795a3e314c4c255fb2003d8ed361721f3973caac91371f3d98f5",
+      "query": "HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.",
+      "source_url": "https://sos-corp-search.ark.org/index.php/charity",
+      "captured_at": "2026-12-25T14:38:32.535Z",
+      "html": "871077210-returned.html",
+      "html_sha256": "eb83b184309a2f5647e0f351eaa7a1e9bae7f1f46ed149854fef4130e941609d",
+      "png": "871077210-returned.png",
+      "png_sha256": "37b455f087eaee10713a13cb5775387b23cd7babe8c37333d6c79e7a1ded3d1e",
+      "redirect": "871077210-returned-redirect.json",
+      "redirect_sha256": "cd173ef4e60d4f9d4c0d8b8a0f8d9b7be66676cdb8e8cd1d25c0b4cb7128f56a"
+    },
+    "prefix": {
+      "receipt_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\871077210\\canonical-live-02.json",
+      "receipt_sha256": "7496a3521818991c4fa5f50b175501f632169271cf16d999133fdebf09bd23c4",
+      "query": "HALL OF GIANTS",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=HALL+OF+GIANTS",
+      "captured_at": "2026-12-25T14:38:45.448Z",
+      "html": "871077210-prefix.html",
+      "html_sha256": "0bbeaa9def1caac8cbce53db4686e96f6b9178b83a1c97b864b7a2ba6a7bc061",
+      "png": "871077210-prefix.png",
+      "png_sha256": "39a32eda63f00a04555d1726c8fa766f0643b6efe5bdef17ae3ba2739495e946",
+      "response": "871077210-prefix.response",
+      "response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac"
+    }
+  },
+  {
+    "ein": "300580814",
+    "returned": {
+      "receipt_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\300580814\\covered-form-01.json",
+      "receipt_sha256": "c18fdb44b6bd0e9d5ab060a5aa45f2aa4e568c1dc4be608a14e409a84063cd0f",
+      "query": "Consumer Advocates for Smoke-free Alternatives Association \u2014 CASAA",
+      "source_url": "https://sos-corp-search.ark.org/charity",
+      "captured_at": "2026-12-25T14:45:39.413Z",
+      "html": "300580814-returned.html",
+      "html_sha256": "eb83b184309a2f5647e0f351eaa7a1e9bae7f1f46ed149854fef4130e941609d",
+      "png": "300580814-returned.png",
+      "png_sha256": "71886456e5a53fde1886904e9947c919d10f9b02a7574c368f801a4b014124f4",
+      "redirect": "300580814-returned-redirect.json",
+      "redirect_sha256": "919f26b8456c3b9451a853f3b2800e90984d6cbae4365eba1cb6cc5ea8ecb9cd"
+    },
+    "prefix": {
+      "receipt_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\300580814\\covered-form-03.json",
+      "receipt_sha256": "60ecf6f0bd5e64e35f9647c0fc4f97e9066f03cdba3b128023bb182a04e1fd8c",
+      "query": "CONSUMER ADVOCATES FOR",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=CONSUMER+ADVOCATES+FOR",
+      "captured_at": "2026-12-25T14:47:51.809Z",
+      "html": "300580814-prefix.html",
+      "html_sha256": "eff7284ed1500762560bab558f0ff4b38c2be8383f6e5d918134ff4c8ebfbf99",
+      "png": "300580814-prefix.png",
+      "png_sha256": "cfb1f0af3f79522ca30eded9a11e2277a99f5d928911419aa4e2a9ce7fbf05aa",
+      "response": "300580814-prefix.response",
+      "response_sha256": "b6af7200ebc681c4c6f804e5fa88dfe97cdae1091d10a743c2bcf74c1d58a6c9"
+    }
+  },
+  {
+    "ein": "521332737",
+    "returned": {
+      "receipt_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\521332737\\covered-form-01.json",
+      "receipt_sha256": "edfacae9e01bbdcf3e7ba64caa903f50329968f6bb7024d3580a23ea3f05727d",
+      "query": "BELIEVE IN TOMORROW NATIONAL CHILDREN'S FOUNDATION, INC. DBA THE CHILDREN'S HOUSE AT JOHNS HOPKINS",
+      "source_url": "https://sos-corp-search.ark.org/charity",
+      "captured_at": "2026-12-25T14:48:06.117Z",
+      "html": "521332737-returned.html",
+      "html_sha256": "eb83b184309a2f5647e0f351eaa7a1e9bae7f1f46ed149854fef4130e941609d",
+      "png": "521332737-returned.png",
+      "png_sha256": "37b455f087eaee10713a13cb5775387b23cd7babe8c37333d6c79e7a1ded3d1e",
+      "redirect": "521332737-returned-redirect.json",
+      "redirect_sha256": "8880cbdfa92615b6b493a383824486826b7883330458f4ef6795662eeb396370"
+    },
+    "prefix": {
+      "receipt_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\521332737\\covered-form-02.json",
+      "receipt_sha256": "3a03bd213a936c8370a38d2d21b6ef28f4dffb48571439d916d47005364bd700",
+      "query": "BELIEVE IN TOMORROW",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=BELIEVE+IN+TOMORROW",
+      "captured_at": "2026-12-25T14:48:14.111Z",
+      "html": "521332737-prefix.html",
+      "html_sha256": "552e2f0b5d4e4d270d807b7a56df6e3381e754092b1b1badad930e88adc4e7f6",
+      "png": "521332737-prefix.png",
+      "png_sha256": "8e0b335e1c3e332bdeef6217bc2e1bb992499c9c7fe857d41019d70b8cec5a6b",
+      "response": "521332737-prefix.response",
+      "response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac"
+    }
+  }
+]

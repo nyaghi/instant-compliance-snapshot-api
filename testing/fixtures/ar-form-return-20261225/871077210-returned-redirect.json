@@ -1,0 +1,15 @@
+{
+  "ein": "871077210",
+  "query": "HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.",
+  "events": [
+    {
+      "redirect_from": {
+        "url": "https://sos-corp-search.ark.org/charity/results?name=HALL+OF+GIANTS+-+THE+ENTREPRENEURS+THAT+MADE+AMERICA+INC.",
+        "status": 302,
+        "location": "https://sos-corp-search.ark.org/index.php/charity",
+        "raw_location": "https://sos-corp-search.ark.org/index.php/charity"
+      },
+      "to": "https://sos-corp-search.ark.org/index.php/charity"
+    }
+  ]
+}

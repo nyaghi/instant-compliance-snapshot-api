@@ -1,0 +1,15 @@
+{
+  "ein": "521332737",
+  "query": "BELIEVE IN TOMORROW NATIONAL CHILDREN'S FOUNDATION, INC. DBA THE CHILDREN'S HOUSE AT JOHNS HOPKINS",
+  "events": [
+    {
+      "redirect_from": {
+        "url": "https://sos-corp-search.ark.org/charity/results?name=BELIEVE+IN+TOMORROW+NATIONAL+CHILDREN%27S+FOUNDATION%2C+INC.+DBA+THE+CHILDREN%27S+HOUSE+AT+JOHNS+HOPKINS",
+        "status": 302,
+        "raw_location": "https://sos-corp-search.ark.org/charity",
+        "location": "https://sos-corp-search.ark.org/charity"
+      },
+      "to": "https://sos-corp-search.ark.org/charity"
+    }
+  ]
+}

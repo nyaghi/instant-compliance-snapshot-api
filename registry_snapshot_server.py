@@ -38936,6 +38936,37 @@ def ar_complete_literal_result(query, body, rows):
                        for key in ("type", "status", "registration_date")) for row in rows)
 
 
+def ar_returned_search_form(page):
+    """Recognize the actual cleared official form, never a results/error shell."""
+    from urllib.parse import urlsplit
+    try:
+        url = urlsplit(page.url)
+        if (url.scheme != "https" or url.netloc.lower() != "sos-corp-search.ark.org"
+                or url.path.rstrip("/") not in {"/charity", "/index.php/charity"}
+                or url.query or url.fragment):
+            return False
+        field = page.locator('input[name="name"]')
+        return field.count() == 1 and field.input_value() == ""
+    except Exception:
+        return False
+
+
+def ar_empty_query_cover_for_form(query, empty_queries):
+    """Use only an already completed literal empty prefix with strong words.
+
+    These are the same literal prefix receipts used by the existing search
+    plan. A returned form itself never establishes absence or query completion.
+    """
+    if not isinstance(query, str):
+        return ""
+    for empty in sorted({value for value in (empty_queries or ()) if isinstance(value, str)}, key=len, reverse=True):
+        if (isinstance(empty, str) and len(empty) < len(query)
+                and len(distinctive_match_tokens(empty)) >= 2
+                and query.casefold().startswith(empty.casefold())):
+            return empty
+    return ""
+
+
 def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observations=None):
     result = checker.StateResult(org.organization_name, org.ein, "AR", checker.STATUS_UNKNOWN, AR_SEARCH_URL)
     original_name = getattr(org, "organization_name", "") or ""
@@ -38990,6 +39021,7 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
     else:
         components = []
     combined_form_returned = False
+    returned_form_queries = []
     reviewed_names = known_names_for_ein(org.ein)
     slash_names = ar_reviewed_slash_searches(original_name, reviewed_names)
     slash_queries = []
@@ -39158,9 +39190,12 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             observed["result_read"] = ("unbound" if not bound else "contradictory" if explicit_no_results and parsed_rows
                 else "rows" if parsed_rows else "empty" if explicit_no_results else "incomplete")
             if observed["result_read"] in {"unbound", "contradictory"}:
-                if (components and variant == original_name and observed["result_read"] == "unbound"
-                        and page.url == AR_SEARCH_URL):
+                returned_form = observed["result_read"] == "unbound" and ar_returned_search_form(page)
+                if components and variant == original_name and returned_form:
                     combined_form_returned = True
+                elif returned_form:
+                    returned_form_queries.append((variant, observed))
+                    observed["returned_search_form_url"] = page.url
                 else:
                     result_shell_without_rows = True
                 continue
@@ -39311,6 +39346,17 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             observed["total_seconds"] = round(time.perf_counter() - observation_started, 6)
 
     if not best:
+        covered_returns = []
+        for query, observation in returned_form_queries:
+            cover = ar_empty_query_cover_for_form(query, empty_variants)
+            if cover:
+                observation["covered_by_complete_empty_query"] = cover
+                covered_returns.append({"query": query, "completed_empty_query": cover})
+            else:
+                result_shell_without_rows = True
+        if covered_returns:
+            result.source_attempts.append("Arkansas form-return queries covered by completed literal empty searches: "
+                                          + json.dumps(covered_returns, separators=(",", ":")))
         if combined_form_returned:
             empty_queries = {query.casefold() for query in empty_variants}
             result_shell_without_rows |= any(part.casefold() not in empty_queries for part in components)

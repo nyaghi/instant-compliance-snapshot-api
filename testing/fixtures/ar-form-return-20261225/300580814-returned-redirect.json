@@ -1,0 +1,15 @@
+{
+  "ein": "300580814",
+  "query": "Consumer Advocates for Smoke-free Alternatives Association — CASAA",
+  "events": [
+    {
+      "redirect_from": {
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Consumer+Advocates+for+Smoke-free+Alternatives+Association+%E2%80%94+CASAA",
+        "status": 302,
+        "raw_location": "https://sos-corp-search.ark.org/charity",
+        "location": "https://sos-corp-search.ark.org/charity"
+      },
+      "to": "https://sos-corp-search.ark.org/charity"
+    }
+  ]
+}

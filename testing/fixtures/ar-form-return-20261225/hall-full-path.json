@@ -1,0 +1,79 @@
+{
+  "organization": {
+    "ein": "871077210",
+    "name": "HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.",
+    "aliases": [
+      "Entrepreneur Hall of Giants",
+      "Hall of Giants",
+      "HALL OF GIANTS, ENTREPRENEUR HALL OF GIANTS"
+    ],
+    "saved_source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-09\\EVIDENCE-PRESERVED.json"
+  },
+  "source_queries": [
+    {
+      "query": "HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.",
+      "url": "https://sos-corp-search.ark.org/index.php/charity",
+      "redirect": true,
+      "html": "hall-full-canonical-live-01.html",
+      "html_sha256": "eb83b184309a2f5647e0f351eaa7a1e9bae7f1f46ed149854fef4130e941609d",
+      "png": "hall-full-canonical-live-01.png",
+      "png_sha256": "37b455f087eaee10713a13cb5775387b23cd7babe8c37333d6c79e7a1ded3d1e"
+    },
+    {
+      "query": "HALL OF GIANTS",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=HALL+OF+GIANTS",
+      "redirect": false,
+      "html": "hall-full-canonical-live-02.html",
+      "html_sha256": "0bbeaa9def1caac8cbce53db4686e96f6b9178b83a1c97b864b7a2ba6a7bc061",
+      "png": "hall-full-canonical-live-02.png",
+      "png_sha256": "39a32eda63f00a04555d1726c8fa766f0643b6efe5bdef17ae3ba2739495e946",
+      "response": "hall-full-canonical-live-02.response",
+      "response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac"
+    },
+    {
+      "query": "THE ENTREPRENEURS THAT MADE AMERICA INC.",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=THE+ENTREPRENEURS+THAT+MADE+AMERICA+INC.",
+      "redirect": false,
+      "html": "hall-full-canonical-live-03.html",
+      "html_sha256": "552e2f0b5d4e4d270d807b7a56df6e3381e754092b1b1badad930e88adc4e7f6",
+      "png": "hall-full-canonical-live-03.png",
+      "png_sha256": "8e0b335e1c3e332bdeef6217bc2e1bb992499c9c7fe857d41019d70b8cec5a6b",
+      "response": "hall-full-canonical-live-03.response",
+      "response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac"
+    },
+    {
+      "query": "Entrepreneur Hall of Giants",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=Entrepreneur+Hall+of+Giants",
+      "redirect": false,
+      "html": "hall-full-canonical-live-04.html",
+      "html_sha256": "552e2f0b5d4e4d270d807b7a56df6e3381e754092b1b1badad930e88adc4e7f6",
+      "png": "hall-full-canonical-live-04.png",
+      "png_sha256": "8e0b335e1c3e332bdeef6217bc2e1bb992499c9c7fe857d41019d70b8cec5a6b",
+      "response": "hall-full-canonical-live-04.response",
+      "response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac"
+    },
+    {
+      "query": "HALL OF GIANT THE ENTREPRENEURS THAT MADE AMERICA",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=HALL+OF+GIANT+THE+ENTREPRENEURS+THAT+MADE+AMERICA",
+      "redirect": false,
+      "html": "hall-full-canonical-live-05.html",
+      "html_sha256": "552e2f0b5d4e4d270d807b7a56df6e3381e754092b1b1badad930e88adc4e7f6",
+      "png": "hall-full-canonical-live-05.png",
+      "png_sha256": "6af616be3385f6e44d836f4459bac170b3d104819024aaaf4672dc6d60142a68",
+      "response": "hall-full-canonical-live-05.response",
+      "response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac"
+    },
+    {
+      "query": "hall giants entrepreneurs",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=hall+giants+entrepreneurs",
+      "redirect": false,
+      "html": "hall-full-canonical-live-06.html",
+      "html_sha256": "552e2f0b5d4e4d270d807b7a56df6e3381e754092b1b1badad930e88adc4e7f6",
+      "png": "hall-full-canonical-live-06.png",
+      "png_sha256": "c8e840c5fa9906974bb4142ccff4bc97c80e8eb22378a07db074ea2f138c20ef",
+      "response": "hall-full-canonical-live-06.response",
+      "response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac"
+    }
+  ],
+  "mode": "Actual6own-query captures. Form-return request stays failed; completed literal empty queries independently cover identity."
+}

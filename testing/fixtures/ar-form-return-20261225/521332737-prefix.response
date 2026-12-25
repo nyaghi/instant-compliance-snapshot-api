@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="csrf-token" content="">
+    <title>Arkansas Secretary of State</title>
+    <link rel="shortcut icon" type="image/x-icon"
+        href="https://static.ark.org/www.sos.arkansas.gov/images/favicon.ico" />
+    <link href="https://sos-corp-search.ark.org/css/main.css" rel="stylesheet" type="text/css" media="all" />
+    <link href="https://static.ark.org/cdn/bootstrap/5.2.1/bundle/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://static.ark.org/cdn/printjs/1.0.52/print.css">
+    <link href="https://static.ark.org/cdn/simple-datatables/3.2.2/style.css" rel="stylesheet" type="text/css">
+        
+
+
+</head>
+<style>
+    @media screen {
+        #printSection {
+            display: none;
+        }
+    }
+
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+
+        #printSection,
+        #printSection * {
+            visibility: visible;
+        }
+
+        #printSection {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    }
+
+</style>
+
+<body>
+
+    <div class="container-fluid" style="background-image: linear-gradient(-180deg,#333399 35%,#333399 100%);">
+  <div class="row g-3">
+    <div class="col pt-4 pb-3 text-start">
+        <img src="https://static.ark.org/www.sos.arkansas.gov/images/soslogo2025.png" alt="Arkansas Secretary of State">
+    </div>
+  </div>
+</div>
+    <div class="container-fluid">
+        <div class="row p-2" id="mainContent">            
+                <div class="row pt-4 pb-5">
+    <div class="col">
+        <a href="https://sos-corp-search.ark.org/charity" type="button" class="btn btn-primary text-light">Back to Search Form</a>
+    </div>
+</div>
+
+
+
+<div class="table-responsive">
+<table class="table table-striped">
+  <thead style="background-color: #333399!important">
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Type</th>
+      <th scope="col">Status</th>
+      <th scope="col">Registration Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+          <div class="alert alert-danger" role="alert">
+  No Results Found
+</div>     
+  </tbody>
+</table>
+</div>
+
+        </div>
+    </div>
+
+    <div class="container-fluid" style="background-image: linear-gradient(-180deg,#DEDEDE 35%,#DEDEDE 100%);">
+    <div class="row g-3">
+        <div class="col pt-3 pb-4 text-end">
+            <img class="d-block mx-auto mx-md-0" src="https://static.ark.org/www.sos.arkansas.gov/images/big-seal-2025.png"
+                alt="Arkansas Secretary of State">
+        </div>
+        <div class="col-auto col-sm mx-auto pt-4 pb-3">
+            <p class="text-center text-sm-end">
+                Arkansas Secretary of State<br />
+                State Capitol<br />
+                500 Woodlane Street, Suite 256<br />
+                Little Rock, AR 72201<br />
+                501-682-1010 <br/>
+                <a
+                    class=""
+                    href="http://maps.google.com/maps?f=q&amp;source=s_q&amp;hl=en&amp;geocode=&amp;q=State+Capitol,+RM+256+Little+Rock,+AR+72201&amp;sll=34.746438,-92.287943&amp;sspn=0.012536,0.027788&amp;ie=UTF8&amp;hq=State+Capitol,+RM+256&amp;hnear=Little+Rock,+Arkansas+72201&amp;ll=34.746673,-92.287946&amp;spn=0.012095,0.027788&amp;t=h&amp;z=16">Google
+                    Map</a> | <a class="" href="https://www.sos.arkansas.gov/about-the-office/contact-us/"
+                    title="Contact Us">Contact Us</a>
+                <br>
+            </p>
+        </div>
+    </div>
+</div>    <br>
+    <div class="container-fluid">
+    <div id="footerBottomContainer" class="row">
+        <div id="footerBottomLeft" class="col">
+            <a target="_blank" href="http://portal.arkansas.gov/Pages/policy.aspx#accessibility"
+                title="Accessibility">Accessibility</a>&nbsp;|&nbsp;
+            <a target="_blank" href="http://portal.arkansas.gov/Pages/policy.aspx#privacy" title="Privacy">Privacy</a>&nbsp;|&nbsp;
+            <a target="_blank" href="http://portal.arkansas.gov/Pages/policy.aspx#security" title="Security">Security</a>&nbsp;|&nbsp;
+            <a target="_blank" href="http://portal.arkansas.gov/Pages/policy.aspx#acceptable" title="Acceptable Use">Acceptable
+                Use</a>
+        </div>
+
+        <div id="footerBottomRight" class="col text-end">
+            Copyright &copy; 2022&nbsp;&nbsp;State of Arkansas.&nbsp;&nbsp;All Rights Reserved.
+        </div>
+    </div>
+</div>
+    <!-- Corporation Detail Modal -->
+    <div class="modal fade" id="corpModal" tabindex="-1" aria-labelledby="corpModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="corpModalLabel">Corporation Details</h5>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm" onclick="printDetailModal('corpModalBody', 'Corporation Details')">
+                Print Details
+              </button>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+          </div>
+          <div class="modal-body" id="corpModalBody">
+            <!-- Content loaded via fetch -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trademark Detail Modal -->
+    <div class="modal fade" id="trademarkModal" tabindex="-1" aria-labelledby="trademarkModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="trademarkModalLabel">Trademark Details</h5>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm" onclick="printDetailModal('trademarkModalBody', 'Trademark Details')">
+                Print Details
+              </button>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+          </div>
+          <div class="modal-body" id="trademarkModalBody">
+            <!-- Content loaded via fetch -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+        
+     <script 
+        src="https://static.ark.org/cdn/bootstrap/5.2.1/bundle/bootstrap.bundle.min.js" type="text/javascript">
+    </script>
+    <script 
+        src="https://static.ark.org/cdn/simple-datatables/3.2.2/simple-datatables.js" type="text/javascript">
+    </script>
+    <script src="https://static.ark.org/cdn/printjs/1.0.52/print.js" type="text/javascript">
+    </script>
+    <script src="https://ar-maintenance-windows-prod.s3.amazonaws.com/maintenance.js" type="text/javascript"></script>
+    <script
+        src="https://static.ark.org/cdn/purify/2.4.0/purify.min.js" type="text/javascript">
+    </script>
+
+    <script src="https://sos-corp-search.ark.org/js/events.js" type="text/javascript">
+    </script>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('/csrf-token', {
+                credentials: 'same-origin',
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(function (res) { return res.ok ? res.json() : null; })
+                .then(function (data) {
+                    if (!data || !data.token) { return; }
+                    var meta = document.querySelector('meta[name="csrf-token"]');
+                    if (meta) { meta.setAttribute('content', data.token); }
+                    document.querySelectorAll('input[name="_token"]').forEach(function (el) {
+                        el.value = data.token;
+                    });
+                })
+                .catch(function () { /* search forms are GET; no token needed */ });
+        });
+    </script>
+
+    <script>
+dataTable = new simpleDatatables.DataTable("table", {
+            searchable: false,
+            perPage: 50,
+            perPageSelect: false //[5, 10, 15, 20, 25, 50]
+        })
+
+        dataTable.columns().sort(0, 'asc')
+    
+
+    
+</script>
+    <script>
+        function printDetailModal(modalBodyId, title) {
+            const modalBody = document.getElementById(modalBodyId);
+
+            if (!modalBody || modalBody.textContent.trim() === '') {
+                return;
+            }
+
+            const printWindow = window.open('', '_blank');
+
+            if (!printWindow) {
+                return;
+            }
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="utf-8">
+                    <title>${title}</title>
+                    <link href="https://static.ark.org/cdn/bootstrap/5.2.1/bundle/bootstrap.min.css" rel="stylesheet">
+                    <link href="https://sos-corp-search.ark.org/css/main.css" rel="stylesheet" type="text/css">
+                    <style>
+                        body { margin: 24px; }
+                        .modal-body { padding: 0; }
+                        .gov-action-links, button { display: none !important; }
+                    </style>
+                </head>
+                <body>
+                    <h1 class="h3 mb-4">${title}</h1>
+                    ${modalBody.innerHTML}
+                    <script>
+                        window.onload = function () {
+                            window.print();
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        let maintenanceAlertOptions = {
+            services: ["SOS", "SOS-CORP-SEARCH"],
+            apiUrl: "https://ar-maintenance-windows-prod.s3.amazonaws.com/maintenance-windows.json",
+            //These have defaults if not set like below
+            width: "100%",
+            textAlign: "center",
+            padding: "0.2rem",
+            color: "#333",
+            background: "yellow",
+            boxSizing: "border-box",
+            fontSize: "20px"
+
+        };
+
+    </script>
+
+<!-- build: 3259a55 (main) built 2026-12-03T17:31:24Z run#290 -->
+
+</body>
+
+</html>
