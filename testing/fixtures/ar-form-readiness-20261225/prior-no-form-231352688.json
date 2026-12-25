@@ -1,0 +1,35 @@
+{
+  "ein": "23-1352688",
+  "state": "AR",
+  "status": "Site Not Reachable",
+  "success": false,
+  "reason_code": "PORTAL_ERROR",
+  "error": "AR bounded lookup did not expose usable rows",
+  "comments": "The state registry could not be accessed, so CharityClarity could not complete the check and reports Site Not Reachable. This does not mean the organization is unregistered or delinquent.",
+  "source_url": "https://sos-corp-search.ark.org/index.php/charity",
+  "source_note": "Arkansas search stayed inside CharityClarity's per-state time budget and did not expose a usable result table; no no-record determination was made.",
+  "raw_status_text": "Arkansas public charity search did not return usable results within the bounded lookup window",
+  "organization_name": "VILLANOVA UNIVERSITY IN THE STATE OF PENNSYLVANIA",
+  "queries_attempted": [
+    "VILLANOVA UNIVERSITY IN THE STATE OF PENNSYLVANIA",
+    "Villanova University",
+    "VILLANOVA UNIVERSITY IN THE STATE",
+    "villanova state pennsylvania",
+    "VILLANOVA-UNIVERSITY IN THE STATE OF PENNSYLVANIA",
+    "VILLANOVA UNIVERSITY IN THE STATE PENNSYLVANIA",
+    "villanova state",
+    "Villanova",
+    "Pennsylvania",
+    "VILLANOVA UNIVERSITY IN THE"
+  ],
+  "lookup_seconds": 12.95,
+  "confirmation_required": false,
+  "matched_registry_identifier": "",
+  "matched_registry_name": "",
+  "evidence_url": "",
+  "source_attempts": [
+    "Arkansas attempted bounded high-signal name/alias queries: VILLANOVA UNIVERSITY IN THE STATE OF PENNSYLVANIA, Villanova University, VILLANOVA UNIVERSITY IN THE STATE, villanova state pennsylvania, VILLANOVA-UNIVERSITY IN THE STATE OF PENNSYLVANIA, VILLANOVA UNIVERSITY IN THE STATE PENNSYLVANIA, villanova state, Villanova, Pennsylvania, VILLANOVA UNIVERSITY IN THE.",
+    "Arkansas completed name queries: none.",
+    "Arkansas same-run query diagnostics: {\"queries_submitted\":10,\"empty_receipts\":0,\"query_timings\":[{\"query\":\"VILLANOVA UNIVERSITY IN THE STATE OF PENNSYLVANIA\",\"form_navigation_seconds\":0.810578,\"total_seconds\":2.20019},{\"query\":\"Villanova University\",\"form_navigation_seconds\":0.122595,\"total_seconds\":0.210371},{\"query\":\"VILLANOVA UNIVERSITY IN THE STATE\",\"form_navigation_seconds\":0.105529,\"total_seconds\":0.18363},{\"query\":\"villanova state pennsylvania\",\"form_navigation_seconds\":0.103115,\"total_seconds\":0.186341},{\"query\":\"VILLANOVA-UNIVERSITY IN THE STATE OF PENNSYLVANIA\",\"form_navigation_seconds\":0.098092,\"total_seconds\":0.200462},{\"query\":\"VILLANOVA UNIVERSITY IN THE STATE PENNSYLVANIA\",\"form_navigation_seconds\":0.106002,\"total_seconds\":0.208817},{\"query\":\"villanova state\",\"form_navigation_seconds\":0.110089,\"total_seconds\":0.228351},{\"query\":\"Villanova\",\"form_navigation_seconds\":0.10476,\"total_seconds\":0.207663},{\"query\":\"Pennsylvania\",\"form_navigation_seconds\":0.107327,\"total_seconds\":0.217711},{\"query\":\"VILLANOVA UNIVERSITY IN THE\",\"form_navigation_seconds\":0.101383,\"total_seconds\":0.224664}],\"query_timings_omitted\":0}"
+  ]
+}

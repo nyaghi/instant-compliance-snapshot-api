@@ -1,0 +1,27 @@
+[
+  {
+    "ein": "231352688",
+    "file": "prior-no-form-231352688.json",
+    "fixture_sha256": "8cddbdcdc5bc35e0d2c70d4d4c7068fd631d0abeed59a445bf09438b61b812e9",
+    "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\ar-release-abp\\source-contract-diagnosis\\231352688-prior-build.json",
+    "source_sha256": "e9122485c097085677e33d6ced4a27916c3af0d523d18465f9f805aa698b58bb",
+    "source_initial_http202": true,
+    "mode": "Fresh deployed86e5039 worker diagnosis; actual no-usable-form result fields projected unchanged. Native missing DOM not reconstructed. Not a validation pass."
+  },
+  {
+    "ein": "521497470",
+    "file": "prior-no-form-521497470.json",
+    "fixture_sha256": "43dc35c6f8695508eab714bd17b0151351bf619189d459c5ea978a8fafda8670",
+    "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\ar-release-abp\\source-contract-diagnosis\\521497470-prior-build.json",
+    "source_sha256": "87d24864813cd554b8c28d8208f9603b88374a57942af6f0813022de25be9663",
+    "source_initial_http202": true,
+    "mode": "Fresh deployed86e5039 worker diagnosis; actual no-usable-form result fields projected unchanged. Native missing DOM not reconstructed. Not a validation pass."
+  },
+  {
+    "ein": "871077210",
+    "file": "hall-live-first-recovery.json",
+    "row_index": 0,
+    "fixture_sha256": "601f5dc3f74174aea5ae5fa97a5545e5925885df26ee83a11dafe9026db7b8d4",
+    "mode": "Actual failed first and recovery browser run, original receipt in receipts.json."
+  }
+]

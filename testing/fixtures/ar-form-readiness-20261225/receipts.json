@@ -1,0 +1,35 @@
+[
+  {
+    "ein": "030179424",
+    "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\030179424\\fresh-local-v1\\RESULT.json",
+    "source_sha256": "e1759a9a527fcd88aa976f55d2a681073ef69849f16fee7888bdac0ccf480345",
+    "file": "initial202-030179424.json",
+    "fixture_sha256": "e18102fcf65c007b5e419ec6103c99399d4d93ada03daf6df964681d41ea7e91",
+    "mode": "Unchanged public source network-event fields projected from this own-organization fresh local full-master result; not original HTML/pixels, no new organization"
+  },
+  {
+    "ein": "208497991",
+    "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\208497991\\fresh-local-v1\\RESULT.json",
+    "source_sha256": "9d0cea61d7bcf15b514efa5b1ba90943a78e14961b8c48e50d97d884db4fb788",
+    "file": "initial202-208497991.json",
+    "fixture_sha256": "834515cc7e9c9e149ad6f2549e64fb89beaf7be055902026fcdbc81d7642c928",
+    "mode": "Unchanged public source network-event fields projected from this own-organization fresh local full-master result; not original HTML/pixels, no new organization"
+  },
+  {
+    "ein": "871077210",
+    "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\871077210\\fresh-local-v1\\RESULT.json",
+    "source_sha256": "c21e5591902219c6682679b4e02ef25afeee5ca18cb8ce93d32b160f0bbc6249",
+    "file": "initial202-871077210.json",
+    "fixture_sha256": "d21c54dff45c3ed97d4fe0c562fb4a6d1f9d970307ffb9c421a6b6cf6d89e091",
+    "mode": "Unchanged public source network-event fields projected from this own-organization fresh local full-master result; not original HTML/pixels, no new organization"
+  },
+  {
+    "ein": "871077210",
+    "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\ar-release-abo\\browser-rechecks\\live30\\affected-ABO-01\\FINAL-RECHECK.json",
+    "source_sha256": "1c45e3894e7b4bec9f88d637377d7624ffa783f5ee215f5f3339e58ab207fed9",
+    "json_pointer": "/first_and_recovery/*/row",
+    "file": "hall-live-first-recovery.json",
+    "fixture_sha256": "601f5dc3f74174aea5ae5fa97a5545e5925885df26ee83a11dafe9026db7b8d4",
+    "mode": "Original selected public result fields, live first/recovery status preserved as returned; no inferred status/source fields"
+  }
+]

@@ -27,6 +27,21 @@ test('source classification cannot override identity, foreign results or cancell
  }
  const stopped=await run(candidate,{}, {cancel:true});assert.equal(stopped.current,stopped.first);
 });
+
+test('recorded live AR unavailable form keeps its master source classification after recovery',async()=>{
+ const raw=JSON.parse(fs.readFileSync('testing/fixtures/ar-form-readiness-20261225/hall-live-first-recovery.json','utf8'));
+ assert.equal(raw[0].status,'Site Not Reachable');assert.equal(raw[0].source_availability,undefined);
+ const derived=JSON.parse(cp.execFileSync('python',['-c',
+  "import json; from deployment.source_availability import apply; d=json.load(open('testing/fixtures/ar-form-readiness-20261225/hall-live-first-recovery.json')); r=d[-1]; r['status_reason']='AR_INITIAL_SOURCE_UNREACHABLE'; print(json.dumps(apply(r)))"],{encoding:'utf8'}));
+ assert.equal(derived.source_availability.signal,'AR_INITIAL_SOURCE_UNREACHABLE');
+ const before=load(cp.execFileSync('git',['show','86e5039:deployment/post-run-recovery.js'],{encoding:'utf8'}));
+ const old=await run(before,{}, {records:[raw[0],derived]}),fixed=await run(candidate,{}, {records:[raw[0],derived]});
+ assert.equal(old.current,old.first);assert.equal(fixed.current.status,'Site Not Reachable');
+ assert.equal(win.CCIdentityReview.statusLabel(fixed.current),'Site Not Reachable');assert.equal(fixed.calls,1);assert.equal(fixed.audits[0].outcome,'source_unavailable');
+ for(const change of [{ein:'000000000'},{confirmation_required:true},{matched_registry_name:'another entity'},{identity_review:{candidates:[{name:'another entity'}]}}]){
+  const guarded=await run(candidate,change,{records:[raw[0],derived]});assert.equal(guarded.current,guarded.first);
+ }
+});
 test('recorded PA transport failure uses the master classification in automatic recovery',async()=>{
  const recorded=JSON.parse(fs.readFileSync('testing/fixtures/post100-20261224/source-failures.json','utf8')).find(c=>c.state==='PA').rows;
  const derived=JSON.parse(cp.execFileSync('python',['-c',

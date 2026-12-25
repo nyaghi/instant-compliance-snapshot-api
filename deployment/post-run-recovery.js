@@ -174,7 +174,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
                    next.status === 'Site Not Reachable' && next.success === false &&
                    next.source_availability?.schema === 1 &&
                    ((row.state === 'AR' && next.source_availability.kind === 'source_error' &&
-                     next.source_availability.signal === 'AR_SOURCE_ACCESS_BLOCKED') ||
+                     ['AR_SOURCE_ACCESS_BLOCKED','AR_INITIAL_SOURCE_UNREACHABLE','AR_SOURCE_MAINTENANCE'].includes(next.source_availability.signal)) ||
                     (row.state === 'PA' && next.source_availability.kind === 'transport_error' &&
                      next.source_availability.signal === 'PA_SOURCE_TRANSPORT_FAILED')) &&
                    !protectedRow(next) && !next.matched_registry_identifier && !next.matched_registry_name && !next.evidence_url &&

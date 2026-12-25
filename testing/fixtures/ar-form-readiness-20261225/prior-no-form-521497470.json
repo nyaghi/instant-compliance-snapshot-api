@@ -1,0 +1,33 @@
+{
+  "ein": "52-1497470",
+  "state": "AR",
+  "status": "Site Not Reachable",
+  "success": false,
+  "reason_code": "PORTAL_ERROR",
+  "error": "AR bounded lookup did not expose usable rows",
+  "comments": "The state registry could not be accessed, so CharityClarity could not complete the check and reports Site Not Reachable. This does not mean the organization is unregistered or delinquent.",
+  "source_url": "https://sos-corp-search.ark.org/index.php/charity",
+  "source_note": "Arkansas search stayed inside CharityClarity's per-state time budget and did not expose a usable result table; no no-record determination was made.",
+  "raw_status_text": "Arkansas public charity search did not return usable results within the bounded lookup window",
+  "organization_name": "Conservation International Foundation",
+  "queries_attempted": [
+    "Conservation",
+    "Conservation International Foundation",
+    "Conservation International",
+    "Conservation-International Foundation",
+    "Conservation International-Foundation",
+    "The Conservation International Foundation",
+    "Conservation International Foundation Inc",
+    "Conservation International Foundation Inc."
+  ],
+  "lookup_seconds": 11.68,
+  "confirmation_required": false,
+  "matched_registry_identifier": "",
+  "matched_registry_name": "",
+  "evidence_url": "",
+  "source_attempts": [
+    "Arkansas attempted bounded high-signal name/alias queries: Conservation, Conservation International Foundation, Conservation International, Conservation-International Foundation, Conservation International-Foundation, The Conservation International Foundation, Conservation International Foundation Inc, Conservation International Foundation Inc..",
+    "Arkansas completed name queries: none.",
+    "Arkansas same-run query diagnostics: {\"queries_submitted\":8,\"empty_receipts\":0,\"query_timings\":[{\"query\":\"Conservation\",\"form_navigation_seconds\":0.305634,\"total_seconds\":1.624719},{\"query\":\"Conservation International Foundation\",\"form_navigation_seconds\":0.110945,\"total_seconds\":0.189816},{\"query\":\"Conservation International\",\"form_navigation_seconds\":0.087163,\"total_seconds\":0.155888},{\"query\":\"Conservation-International Foundation\",\"form_navigation_seconds\":0.081799,\"total_seconds\":0.148797},{\"query\":\"Conservation International-Foundation\",\"form_navigation_seconds\":0.082969,\"total_seconds\":0.158514},{\"query\":\"The Conservation International Foundation\",\"form_navigation_seconds\":0.088431,\"total_seconds\":0.165465},{\"query\":\"Conservation International Foundation Inc\",\"form_navigation_seconds\":0.084187,\"total_seconds\":0.157137},{\"query\":\"Conservation International Foundation Inc.\",\"form_navigation_seconds\":0.0858,\"total_seconds\":0.177347}],\"query_timings_omitted\":0}"
+  ]
+}

@@ -38757,7 +38757,7 @@ def ar_wait_for_search_form(page, timeout_ms: int) -> bool:
             pass
         try:
             body = registry_page_body(page)
-            if ar_maintenance_notice(body) or re.search(r"403\s+ERROR|request could not be satisfied|cloudfront", body, re.I):
+            if ar_maintenance_notice(body) or ar_blocked_source_page(body):
                 return False
         except Exception:
             pass
@@ -39100,7 +39100,15 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                     return result
                 if ar_blocked_source_page(body):
                     return blocked_result()
-                raise RuntimeError("Arkansas search form did not become visible")
+                result.status = "Site Not Reachable"
+                result.status_reason = "AR_INITIAL_SOURCE_UNREACHABLE"
+                result.raw_status_text = "Arkansas registry search form did not become available"
+                result.source_note = "The Arkansas registry search form did not become available within the existing source wait. No organization search completed and no registration determination was made."
+                result.error = "AR search form unavailable"
+                result.success = False
+                result.queries_attempted = list(attempted_variants)
+                result.queries_completed = []
+                return result
             body = registry_page_body(page)
             if (ar_maintenance_notice(body) and not page.locator('input[name="name"]').count()
                     and ar_record_maintenance(result, body)):
@@ -39308,6 +39316,7 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                 "result table; no no-record determination was made."
             )
             result.error = "AR bounded lookup did not expose usable rows"
+            result.status_reason = "AR_INITIAL_SOURCE_UNREACHABLE"
             result.success = False
         elif unconfirmed_name:
             result.status = "Needs Review"
