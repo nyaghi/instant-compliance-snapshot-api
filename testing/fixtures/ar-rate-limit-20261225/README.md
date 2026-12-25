@@ -1,0 +1,1 @@
+Three independently captured HTTP 429 Arkansas Limit Exceeded responses. Original bodies and receipts are preserved. Tests verify source-unavailable classification, stopping the refused pass and withholding an earlier negative. Mutated text controls are synthetic and do not count toward qualified organization coverage.

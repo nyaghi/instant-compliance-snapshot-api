@@ -1,0 +1,46 @@
+[
+  {
+    "ein": "411802412",
+    "name": "THRIVENT CHARITABLE IMPACT & INVESTING",
+    "aliases": [
+      "Thrivent Charitable",
+      "Thrivent Charitable Impact and Investing",
+      "Infaith Community Foundation"
+    ],
+    "query_url": "https://sos-corp-search.ark.org/charity/results?name=THRIVENT+CHARITABLE+IMPACT+%26+INVESTING",
+    "http_status": 429,
+    "file": "411802412.response",
+    "sha256": "a89f154a1d0250773c699584bb031b057d390da77b4cdba129442b06e344822a",
+    "captured_at": 1798214613.0439413,
+    "source_receipt": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\411802412\\usable-source-20261225-v1\\original-source\\CAPTURE.json",
+    "prior_result": "Current"
+  },
+  {
+    "ein": "540505965",
+    "name": "UNIVERSITY OF RICHMOND",
+    "aliases": [
+      "Spiders"
+    ],
+    "query_url": "https://sos-corp-search.ark.org/charity/results?name=UNIVERSITY+OF+RICHMOND",
+    "http_status": 429,
+    "file": "540505965.response",
+    "sha256": "a89f154a1d0250773c699584bb031b057d390da77b4cdba129442b06e344822a",
+    "captured_at": 1798214616.2990017,
+    "source_receipt": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\540505965\\usable-source-20261225-v1\\original-source\\CAPTURE.json",
+    "prior_result": "Site Not Reachable"
+  },
+  {
+    "ein": "742162248",
+    "name": "Hope Media Group",
+    "aliases": [
+      "KSBJ EDUCATIONAL FOUNDATION, INC."
+    ],
+    "query_url": "https://sos-corp-search.ark.org/charity/results?name=The+Hope+Media+Group",
+    "http_status": 429,
+    "file": "742162248.response",
+    "sha256": "a89f154a1d0250773c699584bb031b057d390da77b4cdba129442b06e344822a",
+    "captured_at": 1798214609.69975,
+    "source_receipt": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\742162248\\usable-source-20261225-v1\\original-source\\CAPTURE.json",
+    "prior_result": "Not Registered"
+  }
+]

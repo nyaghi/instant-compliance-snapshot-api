@@ -38720,7 +38720,18 @@ def ar_maintenance_notice(body: str) -> bool:
                 and re.search(r"Normal\s+operations\s+will\s+resume", body, re.I))
 
 
+def ar_rate_limit_page(body):
+    """Recognize the registry's visible limit notice, never script-only text."""
+    visible = re.split(r"<!doctype\s|<html\b", body, maxsplit=1, flags=re.I)[0]
+    return bool(re.search(r"\bLimit\s+Exceeded\b", visible, re.I)
+                and re.search(r"larger\s+set\s+of\s+corporation\s+data", visible, re.I)
+                and re.search(r"\bBulk\s+Download\b", visible, re.I)
+                and not re.search(r"Registration\s+Date|No\s+Results\s+Found", visible, re.I))
+
+
 def ar_blocked_source_page(body):
+    if ar_rate_limit_page(body):
+        return True
     visible_block = (r"403\s+ERROR|request could not be satisfied|access denied|human verification|"
                      r"verify you are human|complete the captcha|let['’]s\s+confirm\s+you\s+are\s+human")
     if not re.search(visible_block + r"|captcha", body, re.I):
@@ -39079,6 +39090,11 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
         result.source_note = "The Arkansas registry blocked this lookup before it returned a usable result."
         result.error = "AR registry access blocked"
         result.success = False
+        if ar_rate_limit_page(body):
+            result.raw_status_text = "Arkansas displayed its Limit Exceeded page."
+            result.source_note = "The Arkansas registry rate limit was reached. No registration determination was made; retry after the source permits another search."
+            result.error = "AR registry access blocked: source rate limit exceeded"
+            result._cc_ar_rate_limited = True
         return result
 
     if _completed_empty_queries:
@@ -39686,6 +39702,9 @@ def search_ar_name_variants_once(page, org):
         retry_result = search_ar_precise(page, org_with_name(org, retry_name),
             _completed_empty_queries=completed_empty_queries,
             _query_observations=query_observations if APP_VERSION.endswith("-performance-lab") else None)
+        if getattr(retry_result, "_cc_ar_rate_limited", False):
+            retry_result.organization_name = original_name
+            return finish(retry_result)
         retry_status = public_status(retry_result)
         if retry_status in {"Site Not Reachable", "Not Registered", "Unknown"}:
             continue
@@ -39737,6 +39756,9 @@ def search_ar_serialized(page, org):
                     time.sleep(AR_TRANSIENT_RETRY_DELAY_SECONDS)
             result = search_ar_name_variants_once(page, org)
             last_result = result
+            if getattr(result, "_cc_ar_rate_limited", False):
+                AR_LAST_LOOKUP_FINISHED = time.perf_counter()
+                return result
             if getattr(result, "status_reason", "") == "AR_SOURCE_MAINTENANCE":
                 AR_LAST_LOOKUP_FINISHED = time.perf_counter()
                 return result
@@ -44155,6 +44177,15 @@ def resolve_identity_review(payload, email, device):
                         + (f"Its recorded expiration is {chosen['expiration'].isoformat()}. " if chosen["expiration"] else "")
                         + (f"Its next Wisconsin annual renewal is due {due.isoformat()}. " if due and due != chosen["expiration"] else "")
                         + f"CharityClarity computes {chosen['status']} from that record. Identity was confirmed by the user; the registry status was not overridden.")
+            if (base["state"] == "AR" and isinstance(chosen.get("initial"), str)
+                    and re.fullmatch(r"\d{4}-\d{2}-\d{2}", chosen["initial"])
+                    and urlparse(chosen.get("url", "")).scheme == "https"
+                    and urlparse(chosen.get("url", "")).hostname == "sos-corp-search.ark.org"):
+                # The signed selected row supplies this literal state date.
+                # Reuse AR's normal formatter and its Registration Date label.
+                confirmed = SimpleNamespace(**{**data, "raw_status_text":
+                    f"Status: {chosen['raw_status']} | Registration Date: {chosen['initial']}"})
+                data.update(registration_date_metadata(confirmed, chosen["status"]))
             if base["state"] == "NC":
                 extension = parse_due_date(chosen.get("extension_end", ""))
                 original = parse_due_date(chosen.get("base_expiration", ""))

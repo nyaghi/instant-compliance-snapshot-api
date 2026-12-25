@@ -1,0 +1,68 @@
+[
+  {
+    "ein": "231352688",
+    "name": "VILLANOVA UNIVERSITY IN THE STATE OF PENNSYLVANIA",
+    "record": {
+      "name": "Villanova University",
+      "identifier": "",
+      "ein": "",
+      "location": "",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=Villanova",
+      "raw_status": "Current",
+      "expiration": "",
+      "initial": "2010-10-19",
+      "interpreted_status": "Current"
+    },
+    "search_complete": true,
+    "html": "231352688.html",
+    "html_sha256": "9987353235a58654c10006a7563e856ed9c5184c063447adcc6d8d9db5e0ed9e",
+    "png": "231352688.png",
+    "png_sha256": "667388ed8db0308a0d5c827e723ae17472f135ee761ce74daea727902badfc5f",
+    "source_receipt": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\231352688\\usable-gate-ABS-v1\\SOURCE-REPLAY-RECEIPT.json",
+    "prior_displayed_registration_date": ""
+  },
+  {
+    "ein": "363258696",
+    "name": "NATIONAL COUNCIL OF YOUNG MEN'S CHRISTIAN ASSOCIATIONS OF THE USA",
+    "record": {
+      "name": "National Council of Young Men's Christian Associat",
+      "identifier": "",
+      "ein": "",
+      "location": "",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=NATIONAL+COUNCIL+OF+YOUNG",
+      "raw_status": "Current",
+      "expiration": "",
+      "initial": "2005-11-08",
+      "interpreted_status": "Current"
+    },
+    "search_complete": false,
+    "html": "363258696.html",
+    "html_sha256": "5fb8a21ad36caadcc93c44f3b72acc816d751e937e38fdd857f23af47dc251eb",
+    "png": "363258696.png",
+    "png_sha256": "ad491d0945be819a5b964ab92fdec0c9d14026e4af8f7ab28db880e31672a9f5",
+    "source_receipt": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\363258696\\usable-gate-ABS-v1\\SOURCE-REPLAY-RECEIPT.json",
+    "prior_displayed_registration_date": ""
+  },
+  {
+    "ein": "862260246",
+    "name": "Lobular Breast Cancer Alliance, Inc.",
+    "record": {
+      "name": "Labular Breast Cancer Alliance Inc",
+      "identifier": "",
+      "ein": "",
+      "location": "",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=cancer+alliance",
+      "raw_status": "Current",
+      "expiration": "",
+      "initial": "2022-01-24",
+      "interpreted_status": "Current"
+    },
+    "search_complete": true,
+    "html": "862260246.html",
+    "html_sha256": "c7614487167c92fd859fc314d5e85b5d2d0f7e14dc081cc3d04d89ed9f6f5c94",
+    "png": "862260246.png",
+    "png_sha256": "6dc3ab9ad216267a654f85bd75fbe1e61f0a0335a149640de0f774c075125884",
+    "source_receipt": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\862260246\\usable-gate-ABS-v1\\SOURCE-REPLAY-RECEIPT.json",
+    "prior_displayed_registration_date": ""
+  }
+]

@@ -21,3 +21,5 @@ testing/fixtures/ar-returned-contract-20261225/** -text -whitespace
 testing/fixtures/ar-form-readiness-20261225/** -text -whitespace
 
 testing/fixtures/ar-form-return-20261225/** -text -whitespace
+testing/fixtures/ar-rate-limit-20261225/** -text -whitespace
+testing/fixtures/ar-signed-dates-20261225/** -text -whitespace
