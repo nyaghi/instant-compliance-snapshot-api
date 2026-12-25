@@ -1,0 +1,52 @@
+{
+  "kind": "saved YWCA first-pass and automatic-recovery admission failures before registry search",
+  "organization_name": "YWCA USA, Inc.",
+  "ein": "131624103",
+  "connector_version": "0.6.154",
+  "prior_build": "06c6880d1716bbd01e2437640a3c0cd86433dd8a",
+  "registry_source_coverage_count": 0,
+  "failures": [
+    {
+      "state": "GA",
+      "action": "start",
+      "connectorVersion": "0.6.154",
+      "http": 400,
+      "error": "The New York connector version is unsupported. Refresh or update the connector."
+    },
+    {
+      "state": "IL",
+      "action": "start",
+      "connectorVersion": "0.6.154",
+      "http": 400,
+      "error": "The New York connector version is unsupported. Refresh or update the connector."
+    },
+    {
+      "state": "NY",
+      "action": "start",
+      "connectorVersion": "0.6.154",
+      "http": 400,
+      "error": "The New York connector version is unsupported. Refresh or update the connector."
+    },
+    {
+      "state": "GA",
+      "action": "start",
+      "connectorVersion": "0.6.154",
+      "http": 400,
+      "error": "The New York connector version is unsupported. Refresh or update the connector."
+    },
+    {
+      "state": "IL",
+      "action": "start",
+      "connectorVersion": "0.6.154",
+      "http": 400,
+      "error": "The New York connector version is unsupported. Refresh or update the connector."
+    },
+    {
+      "state": "NY",
+      "action": "start",
+      "connectorVersion": "0.6.154",
+      "http": 400,
+      "error": "The New York connector version is unsupported. Refresh or update the connector."
+    }
+  ]
+}

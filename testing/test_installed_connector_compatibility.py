@@ -8,6 +8,16 @@ VERSION=json.loads(Path('deployment/staging_connector/manifest.json').read_text(
 FUTURE='0.6.'+str(int(VERSION.rsplit('.',1)[1])+1)
 
 class InstalledConnector(unittest.TestCase):
+ def test_recorded_ywca_154_rejection_and_automatic_recovery(self):
+  evidence=json.loads((Path(__file__).parent/'fixtures/connector154-admission-20261225.json').read_text(encoding='utf-8'))
+  self.assertEqual(evidence['registry_source_coverage_count'],0)
+  self.assertEqual(len(evidence['failures']),6)
+  self.assertEqual({x['state'] for x in evidence['failures']},{'NY','IL','GA'})
+  for failure in evidence['failures']:
+   self.assertEqual(failure['http'],400)
+   self.assertEqual(failure['connectorVersion'],VERSION)
+   self.admission(failure['state'],evidence['organization_name'],evidence['ein'],VERSION)
+
  def test_recorded_three_state_rejection_for_the_shipped_connector(self):
   evidence=json.loads((Path(__file__).parent/'fixtures/connector145-admission-20261220.json').read_text(encoding='utf-8'))
   self.assertEqual(evidence['prior_http_status'],400)

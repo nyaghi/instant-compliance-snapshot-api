@@ -33009,6 +33009,7 @@ def search_ny_direct(org, browser_page=None, registry_search_provider=None, regi
 
 # Shared explicit trial versions for admission, verified NY detail and IL/AL recovery.
 # Historical exclusions remain unsupported; detail navigation starts at 0.6.28.
+from deployment.connector_release import bundled_trial_connector_versions
 NY_TRIAL_CONNECTOR_VERSIONS = frozenset({
     '0.6.4', '0.6.5', '0.6.6', '0.6.7', '0.6.8', '0.6.9', '0.6.10', '0.6.11',
     '0.6.12', '0.6.13', '0.6.14', '0.6.15', '0.6.16', '0.6.17', '0.6.18', '0.6.19',
@@ -33027,7 +33028,7 @@ NY_TRIAL_CONNECTOR_VERSIONS = frozenset({
     '0.6.128', '0.6.129', '0.6.130', '0.6.131', '0.6.132', '0.6.133', '0.6.134', '0.6.135',
     '0.6.136', '0.6.137', '0.6.138', '0.6.139', '0.6.140', '0.6.141', '0.6.142', '0.6.143',
     '0.6.144', '0.6.145', '0.6.146', '0.6.147', '0.6.148', '0.6.149', '0.6.150', '0.6.151', '0.6.152', '0.6.153',
-})
+}) | bundled_trial_connector_versions()
 NY_TRIAL_BROWSER_DETAIL_VERSIONS = frozenset(
     version for version in NY_TRIAL_CONNECTOR_VERSIONS
     if int(version.rsplit(".", 1)[1]) >= 28)
