@@ -15,7 +15,7 @@ from pathlib import Path
 import sys
 import threading
 import time
-from urllib.parse import parse_qsl, unquote, urlparse, urlunparse
+from urllib.parse import parse_qs, parse_qsl, unquote, urlparse, urlunparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -1151,6 +1151,15 @@ def build_handler(master, key, capacity=None, durable=None, alerts=None):
                         evidence[table]=connection.execute(query).fetchall()
                 data = json.loads(json.dumps(evidence, default=str))
                 return self._send_json(200, {'app_version': master.APP_VERSION, 'evidence': data}, {'Cache-Control':'no-store'})
+            if urlparse(self.path).path == '/api/lab/execution-build-audit' and durable is not None:
+                try:
+                    query = parse_qs(urlparse(self.path).query)
+                    if set(query) != {'state','after','before'} or any(len(v)!=1 for v in query.values()):
+                        raise ValueError('Expected state, after and before')
+                    rows = durable.execution_build_audit(query['state'][0], float(query['after'][0]), float(query['before'][0]))
+                except (ValueError, KeyError):
+                    return self._send_json(400, {'error':'One state and a maximum one-hour interval required'})
+                return self._send_json(200, {'jobs':rows}, {'Cache-Control':'no-store'})
             if self.path == '/api/lab/metrics':
                 with lock: data = dict(telemetry)
                 data['app_version'] = master.APP_VERSION

@@ -155,6 +155,10 @@ class WarmEngineTests(unittest.TestCase):
         from deployment.queue_worker import warm_task_engine
         proof=warm_task_engine(self.version,self.env)
         self.assertTrue(proof['ready'])
+        self.assertTrue(proof['build']['loaded_mi_budget_policy'])
+        self.assertEqual(len(proof['build']['loaded_mi_sha256']),64)
+        from deployment.runtime_build import build_identity
+        self.assertEqual(proof['build']['files'],build_identity()['files'])
         with tempfile.TemporaryDirectory() as folder:
             result=self.result(folder,self.job())
         self.assertEqual(proof['template_pid'],result['lab_task_metrics']['template_pid'])

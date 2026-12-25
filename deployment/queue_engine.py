@@ -648,7 +648,8 @@ def warm_ready_main(job, output, log_path, ready, supervisor_pid, env):
         raise ValueError('Invalid warm readiness request')
     path=Path(output);temp=path.with_suffix('.partial')
     temp.write_text(json.dumps({'version':job['version'],
-        'template_pid':warmed.PRELOAD_PID,'ready':True}),encoding='utf-8')
+        'template_pid':warmed.PRELOAD_PID,'ready':True,
+        'build':warmed.BUILD_IDENTITY}),encoding='utf-8')
     temp.replace(path)
 
 

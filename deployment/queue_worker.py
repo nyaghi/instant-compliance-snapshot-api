@@ -440,7 +440,9 @@ class Supervisor:
             if (settings.get('CE_LAB_WARM_ENGINE')=='1' and sys.platform.startswith('linux')
                     and self.command==[sys.executable,str(ROOT/'deployment/queue_engine.py')]):
                 self.warm_ready=warm_task_engine(version,settings)
-            self.queue.register_worker(self.id, version, slots)
+            from deployment.runtime_build import build_identity
+            self.queue.register_worker(self.id, version, slots, build={
+                'supervisor': build_identity(), 'warm_engine': self.warm_ready})
         except BaseException:
             if self.browser_pool:self.browser_pool.close()
             if self.browser_pool_temp:self.browser_pool_temp.cleanup()

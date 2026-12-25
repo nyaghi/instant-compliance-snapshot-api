@@ -42,6 +42,12 @@ CREATE TABLE IF NOT EXISTS cc_lab_workers (
  id text PRIMARY KEY, source_version text NOT NULL, slots integer NOT NULL,
  heartbeat double precision NOT NULL, retired boolean NOT NULL DEFAULT false
 );
+-- Separate table preserves the five-column registration contract of rolling
+-- predecessor workers. Missing metadata is explicitly unverified, never latest.
+CREATE TABLE IF NOT EXISTS cc_lab_worker_builds (
+ worker_id text PRIMARY KEY REFERENCES cc_lab_workers(id),
+ identity jsonb NOT NULL, observed_at double precision NOT NULL
+);
 CREATE TABLE IF NOT EXISTS cc_lab_jobs (
  id text PRIMARY KEY, workflow_id text NOT NULL REFERENCES cc_lab_workflows(id),
  state text NOT NULL, resources jsonb NOT NULL, weight integer NOT NULL,

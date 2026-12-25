@@ -41,6 +41,8 @@ if os.environ.get('CE_FINAL_FOUR_TRIAL') == '1' or os.environ.get('CE_PERMANENT_
 install_http_egress_guard()
 started, cpu_started = time.monotonic(), time.process_time()
 import registry_snapshot_server as master
+from deployment.runtime_build import build_identity
+BUILD_IDENTITY = build_identity(master)
 # Pure source parsing only: no EIN, organization, live network or match results.
 # Child lookups repeat freshness/asset validation before reusing these tables.
 for source in ("KS", "NH", "OR", "KY"):

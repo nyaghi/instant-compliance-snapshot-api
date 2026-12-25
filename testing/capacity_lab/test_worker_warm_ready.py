@@ -12,12 +12,13 @@ VERSION='fixture-performance-lab'
 class WarmReadiness(unittest.TestCase):
     def test_warm_before_registering_capacity(self):
         events=[];q=Mock()
-        q.register_worker.side_effect=lambda *a:events.append('register')
+        q.register_worker.side_effect=lambda *a,**kw:events.append('register')
         def warm(*a):events.append('warm');return {'ready':True}
         with patch.object(w.sys,'platform','linux'),patch.object(w,'warm_task_engine',side_effect=warm):
             supervisor=w.Supervisor(q,VERSION,env={'CE_LAB_WARM_ENGINE':'1'})
         self.assertEqual(events,['warm','register'])
         self.assertTrue(supervisor.warm_ready['ready'])
+        self.assertEqual(q.register_worker.call_args.kwargs['build']['warm_engine'], {'ready':True})
 
     def test_failed_warm_never_advertises_capacity(self):
         q=Mock()

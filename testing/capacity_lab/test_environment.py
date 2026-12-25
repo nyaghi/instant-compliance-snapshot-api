@@ -239,7 +239,7 @@ class LabTests(unittest.TestCase):
             except urllib.error.HTTPError as e:
                 code,body=e.code,e.read();e.close();return code,body
         try:
-            for path in ['/','/api/lab/metrics','/evidence/CO/test.pdf','/admin/leads.csv']:
+            for path in ['/','/api/lab/metrics','/api/lab/execution-build-audit?state=MI&after=100&before=200','/evidence/CO/test.pdf','/admin/leads.csv']:
                 self.assertEqual(request(path)[0],401)
             self.assertEqual(request('/api/check',{})[0],401)
             self.assertEqual(request('/api/discover-names',{})[0],401)

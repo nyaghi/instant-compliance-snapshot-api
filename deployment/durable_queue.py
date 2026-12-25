@@ -506,13 +506,15 @@ class Queue:
             self._settle(c, now)
             return ident, created
 
-    def register_worker(self, ident, version, slots):
+    def register_worker(self, ident, version, slots, build=None):
         if not 1 <= slots <= 12: raise ValueError('Worker reservations must be 1–12')
         with self.transaction() as (c, now):
             cfg = c.execute('SELECT * FROM cc_lab_settings WHERE id=1').fetchone()
             if version != cfg['source_version']: raise Conflict('Worker release differs from queue')
             # Each supervisor boot has a new UUID. IDs cannot be reused to steal jobs.
             c.execute('INSERT INTO cc_lab_workers VALUES (%s,%s,%s,%s,false)', (ident, version, slots, now))
+            if build is not None:
+                c.execute('INSERT INTO cc_lab_worker_builds VALUES (%s,%s,%s)', (ident, Jsonb(build), now))
 
     def _settle(self, c, now):
         with c.pipeline():
@@ -890,4 +892,21 @@ dead. Persist that evidence reference, fence all tokens, then requeue boundedly.
             return {'scope': 'shared_postgres', 'settings': c.execute('SELECT * FROM cc_lab_settings').fetchone(),
                     'workflows': c.execute('SELECT phase,count(*) AS count FROM cc_lab_workflows GROUP BY phase').fetchall(),
                     'jobs': c.execute('SELECT phase,count(*) AS count FROM cc_lab_jobs GROUP BY phase').fetchall(),
-                    'workers': c.execute('SELECT id,slots,heartbeat,retired FROM cc_lab_workers').fetchall()}
+                    'workers': c.execute('SELECT w.id,w.slots,w.heartbeat,w.retired,b.identity AS build,b.observed_at '
+                                         'FROM cc_lab_workers w LEFT JOIN cc_lab_worker_builds b ON b.worker_id=w.id').fetchall()}
+
+    def execution_build_audit(self, state, submitted_after, submitted_before):
+        """Bounded private historical attribution; no lookup, queue settling or writes."""
+        if (not re.fullmatch('[A-Z]{2}', state) or not math.isfinite(submitted_after)
+                or not math.isfinite(submitted_before)
+                or not 0 < submitted_before-submitted_after <= 3600):
+            raise ValueError('One state and a maximum one-hour interval required')
+        with self.pool.connection() as c, c.transaction():
+            c.execute('SET TRANSACTION READ ONLY')
+            return c.execute(
+                "SELECT j.id,j.workflow_id,j.state,j.owner,j.attempt,j.claimed,j.finished,j.error,"
+                "w.submitted,w.ein,j.result->>'status' AS status,j.result->>'reason_code' AS reason_code,"
+                "b.identity AS build FROM cc_lab_workflows w JOIN cc_lab_jobs j ON j.workflow_id=w.id "
+                "LEFT JOIN cc_lab_worker_builds b ON b.worker_id=j.owner "
+                "WHERE w.submitted>=%s AND w.submitted<%s AND j.state=%s "
+                "ORDER BY w.submitted,j.id LIMIT 100", (submitted_after, submitted_before, state)).fetchall()
