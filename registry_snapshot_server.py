@@ -18832,12 +18832,27 @@ def search_mi_name_fallback(page, org, *, confirm_ein=False):
                 and isinstance(progress, dict)
                 and progress.get("completed_ein_identity") == (org.organization_name, canonical_ein_digits(org.ein))
                 and int((deadline - time.perf_counter()) * 1000) <= 0):
+            if progress.get("completed_exact_ein_empty") is True:
+                # A completed, same-input exact-EIN negative is the primary
+                # result. The optional name allowance must not invalidate it.
+                # Candidate/detail/identity failures never enter this branch.
+                result.status = checker.STATUS_NOT_REGISTERED
+                result.success = True
+                result.error = ""
+                result.raw_status_text = "Completed exact-EIN search returned zero records; optional name allowance expired"
+                result.reason_code = "MI_EIN_EMPTY_NAME_BUDGET_EXHAUSTED"
+                result.source_note = (
+                    "Michigan's exact-EIN search completed with no matching record. "
+                    "The optional name fallback reached its 20-second limit without confirming a qualifying match. "
+                    "CharityClarity reports Not Registered based on the completed EIN search; "
+                    "the remaining name searches were not completed.")
+                return result
             result.status = 'Unable to Confirm'
             result.success = False
             result.error = ""
             result.reason_code = "MI_EIN_EMPTY_LIGHT_NAME_LIMIT"
             result.source_note = ("Michigan's EIN search completed with no matching record. "
-                                  "The name fallback did not complete within its20-second allowance. "
+                                  "The name fallback did not complete within its 20-second allowance. "
                                   "Registration remains unconfirmed.")
             return result
         result.mi_name_failure_stage = stage
@@ -34622,6 +34637,9 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
             evidence = "The registry check did not provide enough information to confirm the organization's registration status"
         return f"{evidence}, so CharityClarity reports {status}. Missing information alone does not establish delinquency or non-registration."
     if status == "Not Registered":
+        if (state == "MI" and getattr(result, "success", False) is True
+                and getattr(result, "reason_code", "") == "MI_EIN_EMPTY_NAME_BUDGET_EXHAUSTED"):
+            return result.source_note
         if getattr(result, "success", True) is False or re.search(r"ambiguous|human verification|captcha|search incomplete", raw, re.I):
             return "CharityClarity returned Not Registered, but the search evidence is incomplete or ambiguous. Non-registration could not be confirmed from this check; the result needs verification."
         from deployment.ca_nonregistration import preserves_selected_record as preserves_ca_nonregistration
@@ -42509,6 +42527,8 @@ Object.defineProperty(navigator, 'languages', {get: () => ['en-US', 'en']});
                     completed_names = getattr(mi_probe_result, "_cc_mi_completed_empty_names", [])
                     progress["identity"] = (org.organization_name, canonical_ein_digits(org.ein))
                     progress["completed_ein_identity"] = progress["identity"]
+                    progress["completed_exact_ein_empty"] = (
+                        getattr(mi_probe_result, "_cc_mi_completed_exact_ein_empty", None) == progress["identity"])
                     transport_stop = getattr(mi_probe_result, '_cc_mi_light_name_deadline', None)
                     if isinstance(transport_stop, (int, float)):
                         progress['light_name_deadline'] = min(progress.get('light_name_deadline', transport_stop), transport_stop)

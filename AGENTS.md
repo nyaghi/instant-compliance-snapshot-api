@@ -50,6 +50,8 @@ When a live validation cohort is requested, the standing target is **30 distinct
 ## Registry interpretation
 
 - Use EIN/FEIN first when supported, then bounded reviewed-name/alias variants. Never accept the first result without identity checks. Exclude unrelated affiliates, conflicting EINs and registered-agent addresses from organization-identity proof.
+- Michigan rule reaffirmed by the user on December 25, 2026: after a completed, provenance-bound exact-EIN search returns zero qualifying records for the same input, the name fallback is optional and capped at 20 seconds. Expiry alone preserves `Not Registered` based on that completed EIN search. Keep failed/unproved EIN searches and unresolved candidate/detail/identity conflicts inconclusive. Comments must disclose the unfinished optional names; never describe them as completed. This specific rule supersedes the general incomplete-search rule below for this proven-primary-negative path only.
+
 - A blocked, timed-out, incomplete, unavailable or ambiguous search is not `Not Registered`. Use the applicable source-unavailable or inconclusive status. A completed search with no qualifying record is required for a definitive negative.
 - Plausible but unconfirmed records use the existing signed `Confirm match` controls. Do not expose legacy customer-facing `Needs Review`. Acceptance confirms identity only; compute status from verified state evidence. Rejection permits a negative only after the relevant search completed without another qualifying record.
 - Do not manufacture filing status from identity confirmation or missing evidence. Keep source status, deadlines, inferred rules and uncertainties explicit.

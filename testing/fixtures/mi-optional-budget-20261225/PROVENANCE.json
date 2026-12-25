@@ -1,0 +1,53 @@
+[
+  {
+    "organization": {
+      "name": "Children's Hospital Medical Center",
+      "ein": "310833936",
+      "selection": "prior actual MI outcome, source coverage reviewed separately"
+    },
+    "source_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random30-all38-20261223-abe\\remaining-ok-mi-20261224\\mi-local-qualified-v1\\010-310833936\\source-003.html",
+    "source_url": "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx",
+    "http": 200,
+    "fixture": "310833936-ein-empty.html",
+    "sha256": "124fa4a06e85f8ced51f2f84b701ea0fbfed38cf02dabfe99ff3a2944d26f973",
+    "prior_status": "Unable to Confirm",
+    "prior_reason": "MI_EIN_EMPTY_LIGHT_NAME_LIMIT",
+    "kind": "Independent complete exact-EIN original plus recorded optional20s fallback limit, not a generated source"
+  },
+  {
+    "organization": {
+      "name": "Annie E. Casey Foundation",
+      "ein": "521951681",
+      "selection": "prior actual MI outcome, source coverage reviewed separately"
+    },
+    "source_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random30-all38-20261223-abe\\remaining-ok-mi-20261224\\mi-local-qualified-v1\\005-521951681\\source-003.html",
+    "source_url": "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx",
+    "http": 200,
+    "fixture": "521951681-ein-empty.html",
+    "sha256": "22da8d2cf140a732490d277ac2e881471045b99bef6886b0676f0e91a626751e",
+    "prior_status": "Unable to Confirm",
+    "prior_reason": "MI_EIN_EMPTY_LIGHT_NAME_LIMIT",
+    "kind": "Independent complete exact-EIN original plus recorded optional20s fallback limit, not a generated source"
+  },
+  {
+    "organization": {
+      "name": "Rector & Visitors Of The University Of Virginia",
+      "ein": "546001796",
+      "selection": "additional independently profiled complete-unmatched coverage control",
+      "identity_profile_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/546001796.json",
+      "identity_profile_sha256": "04b71674a526d3f3cf3a666c579e6433cf3e7cc4a77a57e470a6d92b48006097",
+      "aliases": [
+        "University of Virginia"
+      ],
+      "alias_provenance": "Common institution name retained within the independently verified IRS legal name; source-only coverage control, not another organization"
+    },
+    "source_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random30-all38-20261223-abe\\remaining-ok-mi-20261224\\mi-local-qualified-coverage\\106-546001796\\source-003.html",
+    "source_url": "https://www.ag.state.mi.us/CharitableTrust/frmSearchResults.aspx",
+    "http": 200,
+    "fixture": "546001796-ein-empty.html",
+    "sha256": "7559433f3ae7e90d8017f2b15929444f76d8dded78c20a17d2ba701a43667a0a",
+    "prior_status": "Unable to Confirm",
+    "prior_reason": "MI_EIN_EMPTY_LIGHT_NAME_LIMIT",
+    "kind": "Independent complete exact-EIN original plus recorded optional20s fallback limit, not a generated source"
+  }
+]
