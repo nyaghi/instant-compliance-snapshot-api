@@ -38978,6 +38978,28 @@ def ar_empty_query_cover_for_form(query, empty_queries):
     return ""
 
 
+def ar_empty_stem_for_optional_word(query, empty_queries, identities):
+    """Narrow a generated word probe using an already empty literal stem.
+
+    Only complete same-check empty receipts are supplied by the caller. Every
+    reviewed identity containing this word must contain the same intact stem;
+    no punctuation equivalence, changed spelling or unrelated alias is covered.
+    """
+    if not isinstance(query, str) or not re.fullmatch(r"[A-Za-z]{3,}", query):
+        return ""
+    names = [re.findall(r"[a-z0-9]+", canonical_name_punctuation(name).casefold())
+             for name in identities if isinstance(name, str)]
+    relevant = [words for words in names if query.casefold() in words]
+    for stem in empty_queries:
+        if (isinstance(stem, str) and re.fullmatch(r"[A-Za-z]{5,}", stem)
+                and stem.casefold() != query.casefold()
+                and stem.casefold() not in LOW_SIGNAL_MATCH_TOKENS
+                and relevant and all(stem.casefold() in words for words in relevant)
+                and any(words[0] == stem.casefold() for words in relevant)):
+            return stem
+    return ""
+
+
 def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observations=None):
     result = checker.StateResult(org.organization_name, org.ein, "AR", checker.STATUS_UNKNOWN, AR_SEARCH_URL)
     original_name = getattr(org, "organization_name", "") or ""
@@ -39015,6 +39037,7 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
     empty_variants = list(_completed_empty_queries or ())
     complete_literal_queries = []
     covered_generated_variants = []
+    narrowed_optional_words = []
     required_identities = equivalent_name_queries(original_name, org.ein)
 
     # A display name can combine two independently reviewed names. Only a
@@ -39079,6 +39102,9 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
         if covered_generated_variants:
             result.source_attempts.append("Arkansas generated probes covered by complete literal result grids: "
                 + json.dumps(covered_generated_variants, separators=(",", ":")))
+        if narrowed_optional_words:
+            result.source_attempts.append("Arkansas optional word probes narrowed by completed literal empty stems: "
+                + json.dumps(narrowed_optional_words, separators=(",", ":")))
 
     def blocked_result():
         if scope_candidates:
@@ -39106,6 +39132,18 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
             break
         variant = ar_one_character_limit_query(identity_name, requested_variant)
         used_limit_query = variant != requested_variant
+        # Keep every primary/reviewed literal and every unresolved source step.
+        # Once all approved identities have explicit empty coverage, a second
+        # isolated word must not turn that completed search into a broad scan.
+        if (variant.casefold() not in {name.casefold() for name in [*retrieval_names, *required_retrieval_queries]}
+                and not rows_seen and not scope_candidates and not result_shell_without_rows
+                and not missing_retrieval_queries()
+                and reviewed_identity_queries_completed(ar_completed_empty_identities(
+                    empty_variants, empty_prefixes, planned_variants), required_identities)
+                and (stem := ar_empty_stem_for_optional_word(variant, empty_variants, retrieval_names))):
+            narrowed_optional_words.append({"query": variant, "completed_empty_stem": stem})
+            record_progress()
+            continue
         # A complete substring result already contains every row a narrower
         # generated spelling could return. Preserve every primary/reviewed
         # literal request; credit only a same-invocation, fully counted grid.

@@ -1,0 +1,121 @@
+[
+  {
+    "ein": "391534049",
+    "name": "VIVENT HEALTH, INC",
+    "aliases": [
+      "AIDS RESOURCE CENTER OF WISCONSIN, INC. DBA VIVENT HEALTH",
+      "AIDS RESOURCE CENTER OF WISCONSIN, INC."
+    ],
+    "queries": [
+      {
+        "query": "VIVENT HEALTH, INC",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=VIVENT+HEALTH%2C+INC",
+        "http_status": 200,
+        "sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+        "file": "391534049-01.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\391534049\\usable-source-20261225-v2\\original-source\\0024.response"
+      },
+      {
+        "query": "VIVENT HEALTH",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=VIVENT+HEALTH",
+        "http_status": 200,
+        "sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+        "file": "391534049-02.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\391534049\\usable-source-20261225-v2\\original-source\\0028.response"
+      },
+      {
+        "query": "AIDS RESOURCE CENTER",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=AIDS+RESOURCE+CENTER",
+        "http_status": 200,
+        "sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+        "file": "391534049-03.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\391534049\\usable-source-20261225-v2\\original-source\\0032.response"
+      },
+      {
+        "query": "Vivent",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Vivent",
+        "http_status": 200,
+        "sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+        "file": "391534049-04.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\391534049\\usable-source-20261225-v2\\original-source\\0036.response"
+      },
+      {
+        "query": "Health",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Health",
+        "http_status": 200,
+        "sha256": "36eea2440a8522b621d6761260663f345978291d1fce4aaef32bbe3d2de087be",
+        "file": "391534049-05.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\391534049\\usable-source-20261225-v2\\original-source\\0040.response"
+      }
+    ],
+    "selected_original": {
+      "file": "vivent-completed-empty.png",
+      "url": "https://sos-corp-search.ark.org/charity/results?name=Vivent",
+      "sha256": "115bb376f6a0aeadb37076688bcd3333acde19172261b74ee55856005ee16a2d",
+      "capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\391534049\\vivent-task-candidate-ABT\\ORIGINAL-DOCUMENTS.json",
+      "manually_readable": true
+    }
+  },
+  {
+    "ein": "463169470",
+    "name": "Camelback Ventures, Inc.",
+    "aliases": [],
+    "queries": [
+      {
+        "query": "Camelback Venture",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Camelback+Venture",
+        "http_status": 200,
+        "sha256": "0bbeaa9def1caac8cbce53db4686e96f6b9178b83a1c97b864b7a2ba6a7bc061",
+        "file": "463169470-01.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\463169470\\resume-01.html"
+      },
+      {
+        "query": "Camelback",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Camelback",
+        "http_status": 200,
+        "sha256": "7b216e8356eefbd05218e195e4d49a5d2ab4b47e8007d287e71c5ccaef60471f",
+        "file": "463169470-02.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\463169470\\resume-02.html"
+      },
+      {
+        "query": "Ventures",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Ventures",
+        "http_status": 200,
+        "sha256": "d7cd042f1439390c3e073ab674a01680a55c038154804a6bff10bb1478940e42",
+        "file": "463169470-03.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR-browser-originals\\463169470\\resume-03.html"
+      }
+    ]
+  },
+  {
+    "ein": "471882343",
+    "name": "Resilient Coders, Inc.",
+    "aliases": [],
+    "queries": [
+      {
+        "query": "Resilient Coder",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Resilient+Coder",
+        "http_status": 200,
+        "sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+        "file": "471882343-01.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\471882343\\vivent-task-prior-ABS\\original-source\\0003.response"
+      },
+      {
+        "query": "Resilient",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Resilient",
+        "http_status": 200,
+        "sha256": "8768229c13e680e73c7bd3bc8dbea5b71285ed67fb4f821977f4f8b62fd6c804",
+        "file": "471882343-02.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\471882343\\vivent-task-prior-ABS\\original-source\\0007.response"
+      },
+      {
+        "query": "Coders",
+        "url": "https://sos-corp-search.ark.org/charity/results?name=Coders",
+        "http_status": 200,
+        "sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+        "file": "471882343-03.response",
+        "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\post100-repairs\\AR\\471882343\\vivent-task-prior-ABS\\original-source\\0012.response"
+      }
+    ]
+  }
+]
