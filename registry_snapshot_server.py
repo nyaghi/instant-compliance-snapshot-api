@@ -39287,6 +39287,22 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                 except Exception:pass
                 break
         except Exception as exc:
+            observed["exception_type"] = type(exc).__name__
+            if isinstance(exc, (ImportError, NameError, AttributeError, TypeError, KeyError)):
+                # A missing dependency or adapter failure is not a registry outage.
+                # Stop before another query and retain a typed product diagnostic.
+                missing = getattr(exc, "name", "") if isinstance(exc, ImportError) else ""
+                if missing:
+                    observed["missing_module"] = missing
+                result.status = checker.STATUS_UNKNOWN
+                result.status_reason = "AR_ADAPTER_INITIALIZATION_FAILED"
+                result.raw_status_text = "CharityClarity could not initialize the Arkansas check"
+                result.source_note = "CharityClarity could not complete this Arkansas check because of an internal processing error. No registry availability or registration conclusion was made."
+                result.error = "AR adapter failure: " + type(exc).__name__ + (": " + missing if missing else "")
+                result.success = False
+                result.queries_attempted = list(attempted_variants)
+                result.queries_completed = []
+                return result
             result.error = f"AR error: {exc}"
             continue
         finally:
