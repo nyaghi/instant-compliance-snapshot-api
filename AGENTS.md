@@ -21,6 +21,7 @@ For manual registry verification or spreadsheet work, read `docs/manual-registry
 ## Development rules
 
 - Establish the actual failing registry/product step before changing code. Distinguish source failures, verification blocks, incomplete searches, identity conflicts and product defects. An HTTP 200 or opening home page does not prove a working search.
+- Keep dated, provenance-bound state search/detail pages, response schemas and navigation paths as source baselines. Compare incidents with the last verified format, preserve old and new captures, and retain source-backed change regressions. Follow docs/registry-source-baselines.md; do not claim uncataloged states or automatic monitoring are covered.
 - Make surgical, generalizable fixes. Never hard-code organization names, EINs, registry IDs, expected statuses or per-organization timing exceptions into runtime behavior. Keep such examples in tests and evidence.
 - Keep shared routing, matching, alias handling, status normalization, comments and error handling in the master backend. State-specific code handles access, parsing and documented state rules. Preserve working states and Sales/Standard boundaries.
 - Review the whole diff for collateral changes. Do not silently change expected results, identity safeguards, time budgets, scheduling or supported-state coverage.

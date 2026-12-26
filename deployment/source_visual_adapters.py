@@ -2600,11 +2600,23 @@ def capture_negative_ri_source(master,result,run,deadline):
 
 NJ_VISIBLE_FIELDS = '''()=>{
  const fields={};
+ const modern=document.querySelectorAll('#crsm_name'),legacy=document.querySelectorAll('#name');
+ if(modern.length&&legacy.length)return null;
+ const publicSummary=modern.length===1,aliases={name:'crsm_name',accountnumber:'crsm_registrationnumber'};
  for(const id of ['name','crsm_federalein','accountnumber','crsm_filestanding','crsm_fiscalyearenddate_datepicker_description']) {
-  const elements=document.querySelectorAll('#'+id);
+  const elements=document.querySelectorAll('#'+(publicSummary&&aliases[id]?aliases[id]:id));
+  if(publicSummary&&id==='crsm_fiscalyearenddate_datepicker_description'&&!elements.length){fields[id]='';continue;}
   if(elements.length!==1)return null;
   const el=elements[0];if(!el.getClientRects().length)return null;
   fields[id]=el.tagName==='SELECT'?el.selectedOptions[0]?.text:el.value;
+ }
+ if(publicSummary){
+  if(document.querySelector('#accountnumber'))return null;
+  const entities=[...document.querySelectorAll('input[id$="_EntityName"]')];
+  const ids=[...document.querySelectorAll('input[id$="_EntityID"]')];
+  const id=new URL(location.href).searchParams.get('id');
+  if(!id||!entities.length||!ids.length||entities.some(el=>el.value!=='crsm_charitypublic')||ids.some(el=>el.value!==id))return null;
+  fields._source_schema='crsm_charitypublic';fields._source_record_id=id;
  }
  return fields;
 }'''
@@ -2644,9 +2656,12 @@ def capture_selected_nj_source(master,result,run,deadline):
  if not hint or norm(workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1650:21:get',hint.get,locals(), 'name'))!=norm(result['matched_registry_name']):return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1650:78:return',None)
  try:
   u=urlsplit(hint['url']);params=parse_qsl(u.query,keep_blank_values=True)
+  public_summary=(hint.get('source_schema')=='crsm_charitypublic'
+      and [k for k,v in params] in (['id'],['id','t'])
+      and dict(params).get('id')==hint.get('public_record_id'))
   if (u.scheme!='https' or u.hostname!='charportal.dca.njoag.gov' or u.port not in (None,443)
       or u.username or u.password or u.path!='/CHR-Public-Details-Page/' or u.fragment
-      or [k for k,v in params] not in (['id','rid'],['id','rid','t'])
+      or not (public_summary or [k for k,v in params] in (['id','rid'],['id','rid','t']))
       or any(not re.fullmatch(r'[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}',value) for key,value in params if key in {'id','rid'})
       or any(not re.fullmatch(r'[0-9]{10,16}',value) for key,value in params if key=='t')
       or identifier!=(review_credential or run.ein)):return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1657:30:return',None)
@@ -2683,8 +2698,9 @@ def capture_selected_nj_source(master,result,run,deadline):
     fact['navigation_ms']=round((time.perf_counter()-begin)*1000,2)
     if response is None or response.status!=200 or page.url!=hint['url']:fact['outcome']='navigation_rejected';return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1684:111:return',None)
     fact['phase']='selected_fields_ready';begin=time.perf_counter();workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1685:68:wait_for_function',page.wait_for_function,locals(), '''({ein,name})=>{
-     const n=document.querySelector('#name'),e=document.querySelector('#crsm_federalein'),r=document.querySelector('#accountnumber'),f=document.querySelector('#crsm_fiscalyearenddate_datepicker_description');
+     const n=document.querySelector('#name')||document.querySelector('#crsm_name'),e=document.querySelector('#crsm_federalein'),r=document.querySelector('#accountnumber')||document.querySelector('#crsm_registrationnumber'),f=document.querySelector('#crsm_fiscalyearenddate_datepicker_description');
      const norm=x=>String(x).trim().replace(/^the\\s+/i,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+     if(n?.id==='crsm_name')return n.tagName==='TEXTAREA'&&n.classList.contains('details-charity-name')&&e&&r&&norm(n.value)===norm(name)&&e.value.replace(/\\D/g,'')===ein&&/^CH[0-9]+$/.test(r.value)&&document.querySelector('#crsm_filestanding')?.classList.contains('chr-fs-value');
      return n&&e&&r&&f&&norm(n.value)===norm(name)&&e.value.replace(/\\D/g,'')===ein&&/^CH[0-9]+$/.test(r.value)&&(f.value||document.readyState!=='loading'&&f.hasAttribute('readonly')&&document.querySelector('#crsm_fiscalyearenddate')?.hasAttribute('readonly')&&!document.querySelector('#crsm_fiscalyearenddate')?.value);
     }''',arg={'ein':expected_ein,'name':result['matched_registry_name']},timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     fact['selected_fields_ready_ms']=round((time.perf_counter()-begin)*1000,2)
@@ -2693,7 +2709,10 @@ def capture_selected_nj_source(master,result,run,deadline):
         or re.sub(r'\D','',fields['crsm_federalein'])!=expected_ein
         or (review_credential is not None and fields['accountnumber']!=review_credential)
         or not re.fullmatch(r'CH\d+',fields['accountnumber']) or not fields['crsm_filestanding']
-        or not (re.fullmatch(r'\d{1,2}/\d{1,2}/\d{4}',fields['crsm_fiscalyearenddate_datepicker_description']) or fields['crsm_fiscalyearenddate_datepicker_description']=='' and master.nj_completed_future_detail(page.content(),expected_ein,fields['accountnumber']))):
+        or (public_summary and (fields.get('_source_schema')!='crsm_charitypublic'
+            or fields.get('_source_record_id')!=hint.get('public_record_id')
+            or fields['accountnumber']!=hint.get('registration') or fields['crsm_filestanding']!=hint.get('raw_status')))
+        or not (public_summary or re.fullmatch(r'\d{1,2}/\d{1,2}/\d{4}',fields['crsm_fiscalyearenddate_datepicker_description']) or fields['crsm_fiscalyearenddate_datepicker_description']=='' and master.nj_completed_future_detail(page.content(),expected_ein,fields['accountnumber']))):
      fact['outcome']='record_binding_failed';return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1696:45:return',None)
     if workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1697:7:evaluate',page.evaluate,locals(), NJ_VISIBLE_GEOMETRY) is not True:fact['outcome']='selected_fields_overlap';return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1697:96:return',None)
     text=workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1698:9:inner_text',page.inner_text,locals(), 'body',timeout=max(1,int((stop-time.monotonic()-1)*1000)))

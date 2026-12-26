@@ -24,13 +24,18 @@ VIEW=r"""({expected,query,prepare})=>{
  const rows=[...grids[0].querySelectorAll('[role="row"][data-item-index]')];
  if(rows.length!==1)return null;
  const row=rows[0],norm=x=>String(x??'').replace(/\s+/g,' ').trim(),fields={};
+ const aliases={name:'crsm_name',accountnumber:'crsm_registrationnumber'};
  for(const key of Object.keys(expected)){
-  const cells=row.querySelectorAll('[data-automation-key="'+key+'"]');
+  const legacy=row.querySelectorAll('[data-automation-key="'+key+'"]');
+  const modern=aliases[key]?row.querySelectorAll('[data-automation-key="'+aliases[key]+'"]'):[];
+  if(legacy.length&&modern.length)return null;
+  const cells=legacy.length?legacy:modern;
   if(cells.length!==1)return null;
   fields[key]=norm(cells[0].innerText);
   if(fields[key]!==expected[key])return null;
  }
- const name=row.querySelector('[data-automation-key="name"]'),button=name.querySelector('button');
+ const name=row.querySelector('[data-automation-key="name"]')||row.querySelector('[data-automation-key="crsm_name"]');
+ const button=name?.querySelector('button');
  if(!button)return null;
  if(prepare){
   // Reflow only the existing name; retain all public text, values and columns.
@@ -53,7 +58,8 @@ def capture(master,page,org,data,*,candidate=None):
             or data.get('Success')is False or any(data.get(k)for k in ('Error','error','ErrorMessage','errorMessage'))
             or not isinstance(data.get('Records'),list)or len(data['Records'])!=1 or not isinstance(data['Records'][0],dict)
             or getattr(page,'_cc_nj_query_incomplete',True)is not False or getattr(page,'_cc_nj_completed_data',None)is not data):return
-    attrs=data['Records'][0].get('Attributes',[])
+    from deployment.nj_public_contract import grid_attributes
+    attrs=grid_attributes(data['Records'][0])
     if not isinstance(attrs,list)or any(not isinstance(a,dict)or not isinstance(a.get('Name'),str)for a in attrs):return
     values={a['Name']:a.get('DisplayValue')for a in attrs}
     if len(values)!=len(attrs):return

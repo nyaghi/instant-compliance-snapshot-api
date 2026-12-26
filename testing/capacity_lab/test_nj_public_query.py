@@ -57,7 +57,7 @@ class PublicQuery(unittest.TestCase):
     def setUp(self):
         self.org=m.checker.Organization('Example Relief','123456789');self.calls=[]
         self.responses=[];self.cfg=copy.deepcopy(CFG);self.data=copy.deepcopy(DATA);self.sel=copy.deepcopy(SEL)
-        self.detail=DETAIL;self.source='<html><body>Charity Public Search</body></html>'
+        self.detail=DETAIL;self.source='<html><body><pages-grid list-id="'+VIEW+'"></pages-grid></body></html>'
         self.change={};self.clock=[0.0];self.advance=0
         self.session=MagicMock();self.session.__enter__.return_value=self.session
         self.session.request.side_effect=self.request

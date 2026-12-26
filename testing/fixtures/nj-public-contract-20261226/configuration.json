@@ -1,0 +1,2332 @@
+{
+  "filterenabled": false,
+  "getDataUrl": "/_services/entity-grid-data.json/17c28f49-a0d6-41fa-9885-66e87d9c0e64",
+  "getAiInsightsUrl": "/_services/entity-grid-ai-summary.json/17c28f49-a0d6-41fa-9885-66e87d9c0e64",
+  "layouts": [
+    {
+      "Configuration": {
+        "PartialViewConfig": false,
+        "EntityName": "crsm_charitypublic",
+        "PrimaryKeyName": "crsm_charitypublicid",
+        "ViewName": null,
+        "ViewId": "d487e936-6bdd-f111-84e8-001dd806faf8",
+        "Id": "d487e936-6bdd-f111-84e8-001dd806faf8",
+        "PageSize": 10,
+        "DataPagerEnabled": null,
+        "LayoutXml": null,
+        "FetchXml": null,
+        "ViewDisplayName": "",
+        "CssClass": "",
+        "GridCssClass": "table-striped",
+        "GridColumnWidthStyle": 1,
+        "LoadingMessage": "",
+        "ErrorMessage": "",
+        "AccessDeniedMessage": "",
+        "EmptyListText": null,
+        "ColumnOverrides": [
+          {
+            "AttributeLogicalName": "crsm_filestanding",
+            "DisplayName": "Status",
+            "Width": null
+          },
+          {
+            "AttributeLogicalName": "crsm_registrationnumber",
+            "DisplayName": "NJ Registration #",
+            "Width": null
+          },
+          {
+            "AttributeLogicalName": "crsm_addressline1",
+            "DisplayName": "Address",
+            "Width": null
+          },
+          {
+            "AttributeLogicalName": "crsm_mailingcity",
+            "DisplayName": "City",
+            "Width": null
+          },
+          {
+            "AttributeLogicalName": "crsm_mailingstate",
+            "DisplayName": "State",
+            "Width": null
+          },
+          {
+            "AttributeLogicalName": "crsm_mailingzip",
+            "DisplayName": "Zip",
+            "Width": null
+          },
+          {
+            "AttributeLogicalName": "crsm_federalein",
+            "DisplayName": "Federal EIN",
+            "Width": null
+          }
+        ],
+        "EnableEntityPermissions": true,
+        "Search": {
+          "Enabled": true,
+          "SearchQueryStringParameterName": "query",
+          "PlaceholderText": "Search",
+          "NlplaceholderText": "Search list in your own words",
+          "TooltipText": "To search on partial text, use the asterisk (*) wildcard character. ",
+          "ButtonLabel": "<span class='sr-only'>Search</span><span class='fa fa-search' aria-hidden='true'></span>"
+        },
+        "FilterQueryStringParameterName": "filter",
+        "SortQueryStringParameterName": "sort",
+        "PageQueryStringParameterName": "page",
+        "FilterByUserOptionLabel": "My",
+        "FilterPortalUserAttributeName": null,
+        "FilterAccountAttributeName": null,
+        "FilterWebsiteAttributeName": null,
+        "DetailsActionLink": {
+          "Modal": {
+            "LoadingMessage": "",
+            "Size": 1,
+            "CssClass": "",
+            "Title": "Charity Details",
+            "TitleCssClass": "",
+            "PrimaryButtonText": "",
+            "DismissButtonSrText": "",
+            "CloseButtonText": "",
+            "PrimaryButtonCssClass": "",
+            "CloseButtonCssClass": ""
+          },
+          "EntityForm": {
+            "Id": "f552db0e-45d2-4051-9346-5642bc66e75d",
+            "LogicalName": "adx_entityform",
+            "Name": null,
+            "KeyAttributes": [],
+            "RowVersion": null
+          },
+          "Target": 0,
+          "WebPage": null,
+          "URL": null,
+          "Type": 1,
+          "Label": "<span class='fa fa-info-circle' aria-hidden='true'></span> View details",
+          "Tooltip": "View details",
+          "QueryStringIdParameterName": "id",
+          "Enabled": true,
+          "ButtonCssClass": null,
+          "SuccessMessage": "",
+          "ActionIndex": 0,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": "",
+          "ShowModal": 0,
+          "FilterCriteria": "",
+          "FilterCriteriaId": "6be6de51-110c-435f-b7d7-49f5e9aeb54a",
+          "BusyText": null
+        },
+        "InsertActionLink": {
+          "Modal": {
+            "LoadingMessage": null,
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "EntityForm": null,
+          "Target": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "405d0d65-9ab8-4b93-975c-e7f05be8149c",
+          "BusyText": null
+        },
+        "AssociateActionLink": {
+          "Relationship": null,
+          "ViewConfigurations": null,
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "f3a5e1b0-291d-45be-9fb9-bee1289043d2",
+          "BusyText": null
+        },
+        "EditActionLink": {
+          "Modal": {
+            "LoadingMessage": null,
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "EntityForm": null,
+          "Target": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "ca7b1298-fd81-405b-89b2-596b6338b4ba",
+          "BusyText": null
+        },
+        "DeleteActionLink": {
+          "Modal": {
+            "Body": null,
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "89357f14-654f-4ca8-bb94-57f7ba25b476",
+          "BusyText": null
+        },
+        "CloseIncidentActionLink": {
+          "DefaultResolution": null,
+          "DefaultResolutionDescription": null,
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "96fe9272-c6a3-4c21-9d02-4760410e027c",
+          "BusyText": null
+        },
+        "ResolveCaseActionLink": {
+          "DescriptionLabel": null,
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "SubjectLabel": null,
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "17b0bb3d-84b6-445b-ab78-624acc032757",
+          "BusyText": null
+        },
+        "ReopenCaseActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "6a650145-286f-4c39-b079-213c4d0c6b27",
+          "BusyText": null
+        },
+        "CancelCaseActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "af4cc625-1865-4e8e-84e8-eb44ea3e0ddb",
+          "BusyText": null
+        },
+        "QualifyLeadActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "a5d3c707-1455-4a6a-8afe-252eef03803e",
+          "BusyText": null
+        },
+        "ConvertOrderToInvoiceActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "c64a8441-2dec-4c0f-94b2-40273d2c92c4",
+          "BusyText": null
+        },
+        "ConvertQuoteToOrderActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "8a534a27-7587-492b-9589-fa25bc4d1d20",
+          "BusyText": null
+        },
+        "CalculateOpportunityActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "053275cb-dcda-42aa-858a-f709b9e9c182",
+          "BusyText": null
+        },
+        "DeactivateActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "24a0c68d-1ea9-4ea0-9c27-fbb98e64e5c6",
+          "BusyText": null
+        },
+        "ActivateActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "290abe2f-0e01-4e1f-9029-a7dc6defe7e1",
+          "BusyText": null
+        },
+        "ActivateQuoteActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "f4d1d033-73aa-41f8-a9a8-19b5253ae195",
+          "BusyText": null
+        },
+        "SetOpportunityOnHoldActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "392b7b5a-d568-4671-aadc-24bf71d97d5d",
+          "BusyText": null
+        },
+        "ReopenOpportunityActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "5467490b-e280-4f63-b6c9-b72c3450983e",
+          "BusyText": null
+        },
+        "WinOpportunityActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "e8d4e32f-cc24-43b3-86aa-47934eaa61c8",
+          "BusyText": null
+        },
+        "LoseOpportunityActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "d911814b-8db6-43cd-a18c-bbb37d888ce6",
+          "BusyText": null
+        },
+        "GenerateQuoteFromOpportunityActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "84bb0305-76a8-429a-9065-383273731ad0",
+          "BusyText": null
+        },
+        "UpdatePipelinePhaseActionLink": {
+          "PipelinePhaseLabel": null,
+          "DescriptionLabel": null,
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "6fc8486c-70d0-4e86-b7e2-5535c946998e",
+          "BusyText": null
+        },
+        "DisassociateActionLink": {
+          "Modal": {
+            "Size": null,
+            "CssClass": null,
+            "Title": null,
+            "TitleCssClass": null,
+            "PrimaryButtonText": null,
+            "DismissButtonSrText": null,
+            "CloseButtonText": null,
+            "PrimaryButtonCssClass": null,
+            "CloseButtonCssClass": null
+          },
+          "Relationship": null,
+          "OnComplete": null,
+          "RedirectUrl": null,
+          "WebPage": null,
+          "URL": null,
+          "Type": 0,
+          "Label": null,
+          "Tooltip": null,
+          "QueryStringIdParameterName": null,
+          "Enabled": false,
+          "ButtonCssClass": null,
+          "SuccessMessage": null,
+          "ActionIndex": null,
+          "ActionButtonAlignment": null,
+          "ActionButtonStyle": null,
+          "ActionButtonPlacement": null,
+          "Confirmation": null,
+          "ShowModal": 0,
+          "FilterCriteria": null,
+          "FilterCriteriaId": "0dd1f840-648c-40a9-a2d7-3a992f5ab29d",
+          "BusyText": null
+        },
+        "CreateRelatedRecordActionLinks": [],
+        "ViewActionLinks": [],
+        "ItemActionLinks": [
+          {
+            "Modal": {
+              "LoadingMessage": "",
+              "Size": 1,
+              "CssClass": "",
+              "Title": "Charity Details",
+              "TitleCssClass": "",
+              "PrimaryButtonText": "",
+              "DismissButtonSrText": "",
+              "CloseButtonText": "",
+              "PrimaryButtonCssClass": "",
+              "CloseButtonCssClass": ""
+            },
+            "EntityForm": {
+              "Id": "f552db0e-45d2-4051-9346-5642bc66e75d",
+              "LogicalName": "adx_entityform",
+              "Name": null,
+              "KeyAttributes": [],
+              "RowVersion": null
+            },
+            "Target": 0,
+            "WebPage": null,
+            "URL": null,
+            "Type": 1,
+            "Label": "<span class='fa fa-info-circle' aria-hidden='true'></span> View details",
+            "Tooltip": "View details",
+            "QueryStringIdParameterName": "id",
+            "Enabled": true,
+            "ButtonCssClass": null,
+            "SuccessMessage": "",
+            "ActionIndex": 0,
+            "ActionButtonAlignment": null,
+            "ActionButtonStyle": null,
+            "ActionButtonPlacement": null,
+            "Confirmation": "",
+            "ShowModal": 0,
+            "FilterCriteria": "",
+            "FilterCriteriaId": "6be6de51-110c-435f-b7d7-49f5e9aeb54a",
+            "BusyText": null
+          }
+        ],
+        "ActionColumnHeaderText": null,
+        "ActionLinksColumnWidth": 20,
+        "PortalName": null,
+        "LanguageCode": 1033,
+        "MapSettings": {
+          "Enabled": false,
+          "Credentials": null,
+          "RestUrl": "https://dev.virtualearth.net/REST/v1/Locations",
+          "DefaultCenterLatitude": 0.0,
+          "DefaultCenterLongitude": 0.0,
+          "DefaultZoom": 12,
+          "InfoboxOffsetX": 25,
+          "InfoboxOffsetY": 46,
+          "PinImageHeight": 39,
+          "PinImageWidth": 32,
+          "PinImageUrl": null,
+          "DistanceUnit": 756150001,
+          "DistanceValues": null,
+          "LatitudeFieldName": null,
+          "LongitudeFieldName": null,
+          "InfoboxTitleFieldName": null,
+          "InfoboxDescriptionFieldName": null,
+          "SearchUrl": null
+        },
+        "CalendarSettings": {
+          "Enabled": false,
+          "StartDateFieldName": null,
+          "EndDateFieldName": null,
+          "SummaryFieldName": null,
+          "DescriptionFieldName": null,
+          "OrganizerFieldName": null,
+          "LocationFieldName": null,
+          "IsAllDayFieldName": null,
+          "InitialView": 756150001,
+          "InitialDateString": "now",
+          "Style": 756150000,
+          "TimeZoneDisplay": 756150000,
+          "TimeZoneStandardName": null
+        },
+        "FilterSettings": {
+          "Enabled": false,
+          "FilterQueryStringParameterName": "mf",
+          "TooltipText": "To search on partial text, use the asterisk (*) wildcard character. ",
+          "Orientation": null,
+          "Definition": null,
+          "ApplyButtonLabel": null
+        },
+        "ViewRelationshipName": null,
+        "ViewTargetEntityType": null,
+        "ModalLookupAttributeLogicalName": null,
+        "ModalLookupEntityLogicalName": null,
+        "ModalLookupFormReferenceEntityId": null,
+        "ModalLookupFormReferenceEntityLogicalName": null,
+        "ModalLookupFormReferenceRelationshipName": null,
+        "ModalLookupFormReferenceRelationshipRole": null,
+        "ModalLookupGridPageSize": 0,
+        "SubgridFormEntityId": "00000000-0000-0000-0000-000000000000",
+        "SubgridFormEntityLogicalName": null
+      },
+      "ViewName": "Portal - Charity Public - Public Search Subgrid",
+      "Columns": [
+        {
+          "WidthAsPercent": 12.269372693726938,
+          "Type": 0,
+          "LogicalName": "crsm_name",
+          "Name": "Charity Name",
+          "Metadata": {
+            "Format": 1,
+            "ImeMode": 0,
+            "MaxLength": 200,
+            "YomiOf": null,
+            "AttributeOf": null,
+            "AttributeType": 14,
+            "ColumnNumber": 27,
+            "Description": {
+              "LocalizedLabels": [],
+              "UserLocalizedLabel": null
+            },
+            "DisplayName": {
+              "LocalizedLabels": [
+                {
+                  "Label": "Charity Name",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "b6339759-96fa-4f3d-a717-b416d6a93ff7",
+                  "HasChanged": null
+                }
+              ],
+              "UserLocalizedLabel": {
+                "Label": "Charity Name",
+                "LanguageCode": 1033,
+                "IsManaged": false,
+                "MetadataId": "b6339759-96fa-4f3d-a717-b416d6a93ff7",
+                "HasChanged": null
+              }
+            },
+            "DeprecatedVersion": null,
+            "EntityLogicalName": "crsm_charitypublic",
+            "IsAuditEnabled": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyauditsettings"
+            },
+            "IsCustomAttribute": true,
+            "IsPrimaryId": false,
+            "IsValidODataAttribute": true,
+            "IsPrimaryName": true,
+            "IsValidForCreate": true,
+            "IsValidForRead": true,
+            "IsValidForUpdate": true,
+            "CanBeSecuredForRead": false,
+            "CanBeSecuredForCreate": false,
+            "CanBeSecuredForUpdate": false,
+            "IsSecured": false,
+            "IsRetrievable": true,
+            "IsFilterable": false,
+            "IsSearchable": true,
+            "IsManaged": false,
+            "IsGlobalFilterEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+            },
+            "IsSortableEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+            },
+            "LinkedAttributeId": null,
+            "LogicalName": "crsm_name",
+            "IsCustomizable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "iscustomizable"
+            },
+            "IsRenameable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "isrenameable"
+            },
+            "IsValidForAdvancedFind": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifysearchsettings"
+            },
+            "IsValidForForm": true,
+            "IsRequiredForForm": true,
+            "IsValidForGrid": true,
+            "RequiredLevel": {
+              "Value": 2,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+            },
+            "CanModifyAdditionalSettings": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+            },
+            "SchemaName": "crsm_Name",
+            "ExternalName": null,
+            "IsDataSourceSecret": false,
+            "InheritsFrom": null,
+            "CreatedOn": "2026-12-26T01:32:57.2470016",
+            "ModifiedOn": "2026-12-26T01:32:57.2470016",
+            "Settings": null,
+            "MetadataId": "b554d1d8-2414-4b02-a86d-ba517e9368cb",
+            "FormatName": {
+              "Value": "Text"
+            },
+            "AttributeTypeName": {
+              "Value": "StringType"
+            },
+            "IntroducedVersion": "1.0.0.0",
+            "HasChanged": null,
+            "IsLocalizable": false,
+            "FormulaDefinition": "",
+            "SourceTypeMask": 0,
+            "IsLogical": false,
+            "SourceType": 0,
+            "DatabaseLength": 400,
+            "AutoNumberFormat": ""
+          },
+          "Width": 133,
+          "SortDisabled": false
+        },
+        {
+          "WidthAsPercent": 18.081180811808117,
+          "Type": 0,
+          "LogicalName": "crsm_registrationnumber",
+          "Name": "NJ Registration #",
+          "Metadata": {
+            "Format": 1,
+            "ImeMode": 0,
+            "MaxLength": 10,
+            "YomiOf": null,
+            "AttributeOf": null,
+            "AttributeType": 14,
+            "ColumnNumber": 66,
+            "Description": {
+              "LocalizedLabels": [],
+              "UserLocalizedLabel": null
+            },
+            "DisplayName": {
+              "LocalizedLabels": [
+                {
+                  "Label": "Registration Number",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "c8837e9d-eae4-4d91-ad1b-c434606b58d6",
+                  "HasChanged": null
+                }
+              ],
+              "UserLocalizedLabel": {
+                "Label": "Registration Number",
+                "LanguageCode": 1033,
+                "IsManaged": false,
+                "MetadataId": "c8837e9d-eae4-4d91-ad1b-c434606b58d6",
+                "HasChanged": null
+              }
+            },
+            "DeprecatedVersion": null,
+            "EntityLogicalName": "crsm_charitypublic",
+            "IsAuditEnabled": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyauditsettings"
+            },
+            "IsCustomAttribute": true,
+            "IsPrimaryId": false,
+            "IsValidODataAttribute": true,
+            "IsPrimaryName": false,
+            "IsValidForCreate": true,
+            "IsValidForRead": true,
+            "IsValidForUpdate": true,
+            "CanBeSecuredForRead": true,
+            "CanBeSecuredForCreate": true,
+            "CanBeSecuredForUpdate": true,
+            "IsSecured": false,
+            "IsRetrievable": false,
+            "IsFilterable": false,
+            "IsSearchable": false,
+            "IsManaged": false,
+            "IsGlobalFilterEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+            },
+            "IsSortableEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+            },
+            "LinkedAttributeId": null,
+            "LogicalName": "crsm_registrationnumber",
+            "IsCustomizable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "iscustomizable"
+            },
+            "IsRenameable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "isrenameable"
+            },
+            "IsValidForAdvancedFind": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifysearchsettings"
+            },
+            "IsValidForForm": true,
+            "IsRequiredForForm": false,
+            "IsValidForGrid": true,
+            "RequiredLevel": {
+              "Value": 0,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+            },
+            "CanModifyAdditionalSettings": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+            },
+            "SchemaName": "crsm_RegistrationNumber",
+            "ExternalName": null,
+            "IsDataSourceSecret": false,
+            "InheritsFrom": null,
+            "CreatedOn": "2026-12-26T01:33:05.0300032",
+            "ModifiedOn": "2026-12-26T01:33:05.0300032",
+            "Settings": null,
+            "MetadataId": "95bc8627-e886-46a3-9471-0df88aac230c",
+            "FormatName": {
+              "Value": "Text"
+            },
+            "AttributeTypeName": {
+              "Value": "StringType"
+            },
+            "IntroducedVersion": "1.0.0.0",
+            "HasChanged": null,
+            "IsLocalizable": false,
+            "FormulaDefinition": "",
+            "SourceTypeMask": 0,
+            "IsLogical": false,
+            "SourceType": 0,
+            "DatabaseLength": 20,
+            "AutoNumberFormat": ""
+          },
+          "Width": 196,
+          "SortDisabled": false
+        },
+        {
+          "WidthAsPercent": 12.453874538745389,
+          "Type": 0,
+          "LogicalName": "crsm_filestanding",
+          "Name": "Status",
+          "Metadata": {
+            "DefaultFormValue": -1,
+            "OptionSet": {
+              "Options": [
+                {
+                  "Value": 140000006,
+                  "Label": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "Pending",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "4b827dad-c8e1-4680-8a9a-2c7c8c6b5941",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "Pending",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "4b827dad-c8e1-4680-8a9a-2c7c8c6b5941",
+                      "HasChanged": null
+                    }
+                  },
+                  "Description": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "f5f012c4-cc74-4602-b7ea-91160decf195",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "f5f012c4-cc74-4602-b7ea-91160decf195",
+                      "HasChanged": null
+                    }
+                  },
+                  "Color": null,
+                  "IsManaged": false,
+                  "ExternalValue": null,
+                  "Tag": null,
+                  "MetadataId": null,
+                  "HasChanged": null,
+                  "ParentValues": null
+                },
+                {
+                  "Value": 140000000,
+                  "Label": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "Compliant",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "a9a90425-567a-4058-8960-df486ceab5bd",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "Compliant",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "a9a90425-567a-4058-8960-df486ceab5bd",
+                      "HasChanged": null
+                    }
+                  },
+                  "Description": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "fd324f4e-a34a-4ea7-9e83-e6dc051f7c2c",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "fd324f4e-a34a-4ea7-9e83-e6dc051f7c2c",
+                      "HasChanged": null
+                    }
+                  },
+                  "Color": null,
+                  "IsManaged": false,
+                  "ExternalValue": "",
+                  "Tag": null,
+                  "MetadataId": null,
+                  "HasChanged": null,
+                  "ParentValues": null
+                },
+                {
+                  "Value": 140000001,
+                  "Label": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "Non-Compliant",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "2085cb63-dd9c-485e-a189-3db8bda19d17",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "Non-Compliant",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "2085cb63-dd9c-485e-a189-3db8bda19d17",
+                      "HasChanged": null
+                    }
+                  },
+                  "Description": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "359e92b4-573e-4096-ae78-2b9cd856e479",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "359e92b4-573e-4096-ae78-2b9cd856e479",
+                      "HasChanged": null
+                    }
+                  },
+                  "Color": null,
+                  "IsManaged": false,
+                  "ExternalValue": "",
+                  "Tag": null,
+                  "MetadataId": null,
+                  "HasChanged": null,
+                  "ParentValues": null
+                },
+                {
+                  "Value": 140000002,
+                  "Label": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "Exempt",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "b7a80874-40df-4d13-b041-30d0e0762abc",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "Exempt",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "b7a80874-40df-4d13-b041-30d0e0762abc",
+                      "HasChanged": null
+                    }
+                  },
+                  "Description": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "d1cb7895-65d5-438f-b1d3-051744c9be08",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "d1cb7895-65d5-438f-b1d3-051744c9be08",
+                      "HasChanged": null
+                    }
+                  },
+                  "Color": null,
+                  "IsManaged": false,
+                  "ExternalValue": "",
+                  "Tag": null,
+                  "MetadataId": null,
+                  "HasChanged": null,
+                  "ParentValues": null
+                },
+                {
+                  "Value": 140000003,
+                  "Label": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "Retired",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "0cf72c7f-97f8-442a-baea-8a99ba416e0c",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "Retired",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "0cf72c7f-97f8-442a-baea-8a99ba416e0c",
+                      "HasChanged": null
+                    }
+                  },
+                  "Description": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "f9149cfc-31af-46b9-9618-e7d99174b235",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "f9149cfc-31af-46b9-9618-e7d99174b235",
+                      "HasChanged": null
+                    }
+                  },
+                  "Color": null,
+                  "IsManaged": false,
+                  "ExternalValue": "",
+                  "Tag": null,
+                  "MetadataId": null,
+                  "HasChanged": null,
+                  "ParentValues": null
+                },
+                {
+                  "Value": 140000004,
+                  "Label": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "Revoked",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "306835f9-34b9-4a4d-a4be-760529e1db1c",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "Revoked",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "306835f9-34b9-4a4d-a4be-760529e1db1c",
+                      "HasChanged": null
+                    }
+                  },
+                  "Description": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "12432000-9a8e-4cba-be04-1d6d22f46d44",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "12432000-9a8e-4cba-be04-1d6d22f46d44",
+                      "HasChanged": null
+                    }
+                  },
+                  "Color": null,
+                  "IsManaged": false,
+                  "ExternalValue": "",
+                  "Tag": null,
+                  "MetadataId": null,
+                  "HasChanged": null,
+                  "ParentValues": null
+                },
+                {
+                  "Value": 140000005,
+                  "Label": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "Denied",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "56cd2665-127a-423c-94ff-44dce3032b44",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "Denied",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "56cd2665-127a-423c-94ff-44dce3032b44",
+                      "HasChanged": null
+                    }
+                  },
+                  "Description": {
+                    "LocalizedLabels": [
+                      {
+                        "Label": "",
+                        "LanguageCode": 1033,
+                        "IsManaged": false,
+                        "MetadataId": "74be6d82-fa8c-41a7-95b3-511ba0610243",
+                        "HasChanged": null
+                      }
+                    ],
+                    "UserLocalizedLabel": {
+                      "Label": "",
+                      "LanguageCode": 1033,
+                      "IsManaged": false,
+                      "MetadataId": "74be6d82-fa8c-41a7-95b3-511ba0610243",
+                      "HasChanged": null
+                    }
+                  },
+                  "Color": null,
+                  "IsManaged": false,
+                  "ExternalValue": "",
+                  "Tag": null,
+                  "MetadataId": null,
+                  "HasChanged": null,
+                  "ParentValues": null
+                }
+              ],
+              "Description": {
+                "LocalizedLabels": [
+                  {
+                    "Label": "",
+                    "LanguageCode": 1033,
+                    "IsManaged": false,
+                    "MetadataId": "86911de7-5f2f-f011-8c4c-001dd807129c",
+                    "HasChanged": null
+                  }
+                ],
+                "UserLocalizedLabel": {
+                  "Label": "",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "86911de7-5f2f-f011-8c4c-001dd807129c",
+                  "HasChanged": null
+                }
+              },
+              "DisplayName": {
+                "LocalizedLabels": [
+                  {
+                    "Label": "File Standing",
+                    "LanguageCode": 1033,
+                    "IsManaged": false,
+                    "MetadataId": "85911de7-5f2f-f011-8c4c-001dd807129c",
+                    "HasChanged": null
+                  }
+                ],
+                "UserLocalizedLabel": {
+                  "Label": "File Standing",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "85911de7-5f2f-f011-8c4c-001dd807129c",
+                  "HasChanged": null
+                }
+              },
+              "IsCustomOptionSet": true,
+              "IsGlobal": true,
+              "IsManaged": false,
+              "IsCustomizable": {
+                "Value": true,
+                "CanBeChanged": true,
+                "ManagedPropertyLogicalName": "iscustomizable"
+              },
+              "Name": "crsm_filestanding",
+              "ExternalTypeName": "",
+              "OptionSetType": 0,
+              "MetadataId": "433b9e81-41e0-4586-a37c-952caac6e1ed",
+              "IntroducedVersion": "1.0.0.0",
+              "HasChanged": null,
+              "ParentOptionSetName": null
+            },
+            "AttributeOf": null,
+            "AttributeType": 11,
+            "ColumnNumber": 40,
+            "Description": {
+              "LocalizedLabels": [],
+              "UserLocalizedLabel": null
+            },
+            "DisplayName": {
+              "LocalizedLabels": [
+                {
+                  "Label": "File Standing",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "6b2cc539-ffb4-4402-bd8c-190276bc176f",
+                  "HasChanged": null
+                }
+              ],
+              "UserLocalizedLabel": {
+                "Label": "File Standing",
+                "LanguageCode": 1033,
+                "IsManaged": false,
+                "MetadataId": "6b2cc539-ffb4-4402-bd8c-190276bc176f",
+                "HasChanged": null
+              }
+            },
+            "DeprecatedVersion": null,
+            "EntityLogicalName": "crsm_charitypublic",
+            "IsAuditEnabled": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyauditsettings"
+            },
+            "IsCustomAttribute": true,
+            "IsPrimaryId": false,
+            "IsValidODataAttribute": true,
+            "IsPrimaryName": false,
+            "IsValidForCreate": true,
+            "IsValidForRead": true,
+            "IsValidForUpdate": true,
+            "CanBeSecuredForRead": true,
+            "CanBeSecuredForCreate": true,
+            "CanBeSecuredForUpdate": true,
+            "IsSecured": false,
+            "IsRetrievable": false,
+            "IsFilterable": false,
+            "IsSearchable": false,
+            "IsManaged": false,
+            "IsGlobalFilterEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+            },
+            "IsSortableEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+            },
+            "LinkedAttributeId": null,
+            "LogicalName": "crsm_filestanding",
+            "IsCustomizable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "iscustomizable"
+            },
+            "IsRenameable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "isrenameable"
+            },
+            "IsValidForAdvancedFind": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifysearchsettings"
+            },
+            "IsValidForForm": true,
+            "IsRequiredForForm": false,
+            "IsValidForGrid": true,
+            "RequiredLevel": {
+              "Value": 0,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+            },
+            "CanModifyAdditionalSettings": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+            },
+            "SchemaName": "crsm_FileStanding",
+            "ExternalName": null,
+            "IsDataSourceSecret": false,
+            "InheritsFrom": null,
+            "CreatedOn": "2026-12-26T01:32:59.2329984",
+            "ModifiedOn": "2026-12-26T01:32:59.2329984",
+            "Settings": null,
+            "MetadataId": "b6f3890a-9451-4825-b1af-f9381be6e072",
+            "AttributeTypeName": {
+              "Value": "PicklistType"
+            },
+            "IntroducedVersion": "1.0.0.0",
+            "HasChanged": null,
+            "FormulaDefinition": "",
+            "SourceTypeMask": 0,
+            "IsLogical": false,
+            "SourceType": 0,
+            "AutoNumberFormat": "",
+            "ParentPicklistLogicalName": null,
+            "ChildPicklistLogicalNames": null,
+            "ParentEnumAttributeLogicalName": null
+          },
+          "Width": 135,
+          "SortDisabled": false
+        },
+        {
+          "WidthAsPercent": 13.284132841328415,
+          "Type": 0,
+          "LogicalName": "crsm_federalein",
+          "Name": "Federal EIN",
+          "Metadata": {
+            "Format": 1,
+            "ImeMode": 0,
+            "MaxLength": 12,
+            "YomiOf": null,
+            "AttributeOf": null,
+            "AttributeType": 14,
+            "ColumnNumber": 39,
+            "Description": {
+              "LocalizedLabels": [],
+              "UserLocalizedLabel": null
+            },
+            "DisplayName": {
+              "LocalizedLabels": [
+                {
+                  "Label": "FEIN #",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "ed018032-53fb-41c1-a14c-55dff4b1ee80",
+                  "HasChanged": null
+                }
+              ],
+              "UserLocalizedLabel": {
+                "Label": "FEIN #",
+                "LanguageCode": 1033,
+                "IsManaged": false,
+                "MetadataId": "ed018032-53fb-41c1-a14c-55dff4b1ee80",
+                "HasChanged": null
+              }
+            },
+            "DeprecatedVersion": null,
+            "EntityLogicalName": "crsm_charitypublic",
+            "IsAuditEnabled": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyauditsettings"
+            },
+            "IsCustomAttribute": true,
+            "IsPrimaryId": false,
+            "IsValidODataAttribute": true,
+            "IsPrimaryName": false,
+            "IsValidForCreate": true,
+            "IsValidForRead": true,
+            "IsValidForUpdate": true,
+            "CanBeSecuredForRead": true,
+            "CanBeSecuredForCreate": true,
+            "CanBeSecuredForUpdate": true,
+            "IsSecured": false,
+            "IsRetrievable": false,
+            "IsFilterable": false,
+            "IsSearchable": false,
+            "IsManaged": false,
+            "IsGlobalFilterEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+            },
+            "IsSortableEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+            },
+            "LinkedAttributeId": null,
+            "LogicalName": "crsm_federalein",
+            "IsCustomizable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "iscustomizable"
+            },
+            "IsRenameable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "isrenameable"
+            },
+            "IsValidForAdvancedFind": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifysearchsettings"
+            },
+            "IsValidForForm": true,
+            "IsRequiredForForm": false,
+            "IsValidForGrid": true,
+            "RequiredLevel": {
+              "Value": 0,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+            },
+            "CanModifyAdditionalSettings": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+            },
+            "SchemaName": "crsm_FederalEIN",
+            "ExternalName": null,
+            "IsDataSourceSecret": false,
+            "InheritsFrom": null,
+            "CreatedOn": "2026-12-26T01:32:59.1229952",
+            "ModifiedOn": "2026-12-26T01:32:59.1229952",
+            "Settings": null,
+            "MetadataId": "37a76bd3-0b94-4d9a-8d16-0a398a3a9ff2",
+            "FormatName": {
+              "Value": "Text"
+            },
+            "AttributeTypeName": {
+              "Value": "StringType"
+            },
+            "IntroducedVersion": "1.0.0.0",
+            "HasChanged": null,
+            "IsLocalizable": false,
+            "FormulaDefinition": "",
+            "SourceTypeMask": 0,
+            "IsLogical": false,
+            "SourceType": 0,
+            "DatabaseLength": 24,
+            "AutoNumberFormat": ""
+          },
+          "Width": 144,
+          "SortDisabled": false
+        },
+        {
+          "WidthAsPercent": 12.546125461254611,
+          "Type": 0,
+          "LogicalName": "crsm_addressline1",
+          "Name": "Address",
+          "Metadata": {
+            "Format": 1,
+            "ImeMode": 0,
+            "MaxLength": 60,
+            "YomiOf": null,
+            "AttributeOf": null,
+            "AttributeType": 14,
+            "ColumnNumber": 28,
+            "Description": {
+              "LocalizedLabels": [],
+              "UserLocalizedLabel": null
+            },
+            "DisplayName": {
+              "LocalizedLabels": [
+                {
+                  "Label": "Mailing Address Line 1",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "1ef57ac8-b885-4aa9-9eef-c43b083fc474",
+                  "HasChanged": null
+                }
+              ],
+              "UserLocalizedLabel": {
+                "Label": "Mailing Address Line 1",
+                "LanguageCode": 1033,
+                "IsManaged": false,
+                "MetadataId": "1ef57ac8-b885-4aa9-9eef-c43b083fc474",
+                "HasChanged": null
+              }
+            },
+            "DeprecatedVersion": null,
+            "EntityLogicalName": "crsm_charitypublic",
+            "IsAuditEnabled": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyauditsettings"
+            },
+            "IsCustomAttribute": true,
+            "IsPrimaryId": false,
+            "IsValidODataAttribute": true,
+            "IsPrimaryName": false,
+            "IsValidForCreate": true,
+            "IsValidForRead": true,
+            "IsValidForUpdate": true,
+            "CanBeSecuredForRead": true,
+            "CanBeSecuredForCreate": true,
+            "CanBeSecuredForUpdate": true,
+            "IsSecured": false,
+            "IsRetrievable": false,
+            "IsFilterable": false,
+            "IsSearchable": false,
+            "IsManaged": false,
+            "IsGlobalFilterEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+            },
+            "IsSortableEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+            },
+            "LinkedAttributeId": null,
+            "LogicalName": "crsm_addressline1",
+            "IsCustomizable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "iscustomizable"
+            },
+            "IsRenameable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "isrenameable"
+            },
+            "IsValidForAdvancedFind": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifysearchsettings"
+            },
+            "IsValidForForm": true,
+            "IsRequiredForForm": false,
+            "IsValidForGrid": true,
+            "RequiredLevel": {
+              "Value": 0,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+            },
+            "CanModifyAdditionalSettings": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+            },
+            "SchemaName": "crsm_AddressLine1",
+            "ExternalName": null,
+            "IsDataSourceSecret": false,
+            "InheritsFrom": null,
+            "CreatedOn": "2026-12-26T01:32:57.4200064",
+            "ModifiedOn": "2026-12-26T01:32:57.4200064",
+            "Settings": null,
+            "MetadataId": "42c8d932-9f99-4c21-8032-ff097692a153",
+            "FormatName": {
+              "Value": "Text"
+            },
+            "AttributeTypeName": {
+              "Value": "StringType"
+            },
+            "IntroducedVersion": "1.0.0.0",
+            "HasChanged": null,
+            "IsLocalizable": false,
+            "FormulaDefinition": "",
+            "SourceTypeMask": 0,
+            "IsLogical": false,
+            "SourceType": 0,
+            "DatabaseLength": 120,
+            "AutoNumberFormat": ""
+          },
+          "Width": 136,
+          "SortDisabled": false
+        },
+        {
+          "WidthAsPercent": 9.22509225092251,
+          "Type": 0,
+          "LogicalName": "crsm_mailingcity",
+          "Name": "City",
+          "Metadata": {
+            "Format": 1,
+            "ImeMode": 0,
+            "MaxLength": 100,
+            "YomiOf": null,
+            "AttributeOf": null,
+            "AttributeType": 14,
+            "ColumnNumber": 52,
+            "Description": {
+              "LocalizedLabels": [],
+              "UserLocalizedLabel": null
+            },
+            "DisplayName": {
+              "LocalizedLabels": [
+                {
+                  "Label": "Mailing City",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "eb3abe38-5ebc-4a42-bb13-e630935d0758",
+                  "HasChanged": null
+                }
+              ],
+              "UserLocalizedLabel": {
+                "Label": "Mailing City",
+                "LanguageCode": 1033,
+                "IsManaged": false,
+                "MetadataId": "eb3abe38-5ebc-4a42-bb13-e630935d0758",
+                "HasChanged": null
+              }
+            },
+            "DeprecatedVersion": null,
+            "EntityLogicalName": "crsm_charitypublic",
+            "IsAuditEnabled": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyauditsettings"
+            },
+            "IsCustomAttribute": true,
+            "IsPrimaryId": false,
+            "IsValidODataAttribute": true,
+            "IsPrimaryName": false,
+            "IsValidForCreate": true,
+            "IsValidForRead": true,
+            "IsValidForUpdate": true,
+            "CanBeSecuredForRead": true,
+            "CanBeSecuredForCreate": true,
+            "CanBeSecuredForUpdate": true,
+            "IsSecured": false,
+            "IsRetrievable": false,
+            "IsFilterable": false,
+            "IsSearchable": false,
+            "IsManaged": false,
+            "IsGlobalFilterEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+            },
+            "IsSortableEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+            },
+            "LinkedAttributeId": null,
+            "LogicalName": "crsm_mailingcity",
+            "IsCustomizable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "iscustomizable"
+            },
+            "IsRenameable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "isrenameable"
+            },
+            "IsValidForAdvancedFind": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifysearchsettings"
+            },
+            "IsValidForForm": true,
+            "IsRequiredForForm": false,
+            "IsValidForGrid": true,
+            "RequiredLevel": {
+              "Value": 0,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+            },
+            "CanModifyAdditionalSettings": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+            },
+            "SchemaName": "crsm_MailingCity",
+            "ExternalName": null,
+            "IsDataSourceSecret": false,
+            "InheritsFrom": null,
+            "CreatedOn": "2026-12-26T01:33:00.7800064",
+            "ModifiedOn": "2026-12-26T01:33:00.7800064",
+            "Settings": null,
+            "MetadataId": "90d20950-bd73-4983-869a-9dab688b2c63",
+            "FormatName": {
+              "Value": "Text"
+            },
+            "AttributeTypeName": {
+              "Value": "StringType"
+            },
+            "IntroducedVersion": "1.0.0.0",
+            "HasChanged": null,
+            "IsLocalizable": false,
+            "FormulaDefinition": "",
+            "SourceTypeMask": 0,
+            "IsLogical": false,
+            "SourceType": 0,
+            "DatabaseLength": 200,
+            "AutoNumberFormat": ""
+          },
+          "Width": 100,
+          "SortDisabled": false
+        },
+        {
+          "WidthAsPercent": 10.14760147601476,
+          "Type": 0,
+          "LogicalName": "crsm_mailingstate",
+          "Name": "State",
+          "Metadata": {
+            "Format": 1,
+            "ImeMode": 0,
+            "MaxLength": 100,
+            "YomiOf": null,
+            "AttributeOf": null,
+            "AttributeType": 14,
+            "ColumnNumber": 54,
+            "Description": {
+              "LocalizedLabels": [],
+              "UserLocalizedLabel": null
+            },
+            "DisplayName": {
+              "LocalizedLabels": [
+                {
+                  "Label": "Mailing State",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "0d96096c-db0a-48f5-8c96-7b7da654be04",
+                  "HasChanged": null
+                }
+              ],
+              "UserLocalizedLabel": {
+                "Label": "Mailing State",
+                "LanguageCode": 1033,
+                "IsManaged": false,
+                "MetadataId": "0d96096c-db0a-48f5-8c96-7b7da654be04",
+                "HasChanged": null
+              }
+            },
+            "DeprecatedVersion": null,
+            "EntityLogicalName": "crsm_charitypublic",
+            "IsAuditEnabled": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyauditsettings"
+            },
+            "IsCustomAttribute": true,
+            "IsPrimaryId": false,
+            "IsValidODataAttribute": true,
+            "IsPrimaryName": false,
+            "IsValidForCreate": true,
+            "IsValidForRead": true,
+            "IsValidForUpdate": true,
+            "CanBeSecuredForRead": true,
+            "CanBeSecuredForCreate": true,
+            "CanBeSecuredForUpdate": true,
+            "IsSecured": false,
+            "IsRetrievable": false,
+            "IsFilterable": false,
+            "IsSearchable": false,
+            "IsManaged": false,
+            "IsGlobalFilterEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+            },
+            "IsSortableEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+            },
+            "LinkedAttributeId": null,
+            "LogicalName": "crsm_mailingstate",
+            "IsCustomizable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "iscustomizable"
+            },
+            "IsRenameable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "isrenameable"
+            },
+            "IsValidForAdvancedFind": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifysearchsettings"
+            },
+            "IsValidForForm": true,
+            "IsRequiredForForm": false,
+            "IsValidForGrid": true,
+            "RequiredLevel": {
+              "Value": 0,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+            },
+            "CanModifyAdditionalSettings": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+            },
+            "SchemaName": "crsm_MailingState",
+            "ExternalName": null,
+            "IsDataSourceSecret": false,
+            "InheritsFrom": null,
+            "CreatedOn": "2026-12-26T01:33:01",
+            "ModifiedOn": "2026-12-26T01:33:01",
+            "Settings": null,
+            "MetadataId": "83c69e76-277c-4e34-9875-c46a8a215b9b",
+            "FormatName": {
+              "Value": "Text"
+            },
+            "AttributeTypeName": {
+              "Value": "StringType"
+            },
+            "IntroducedVersion": "1.0.0.0",
+            "HasChanged": null,
+            "IsLocalizable": false,
+            "FormulaDefinition": "",
+            "SourceTypeMask": 0,
+            "IsLogical": false,
+            "SourceType": 0,
+            "DatabaseLength": 200,
+            "AutoNumberFormat": ""
+          },
+          "Width": 110,
+          "SortDisabled": false
+        },
+        {
+          "WidthAsPercent": 10.14760147601476,
+          "Type": 0,
+          "LogicalName": "crsm_mailingzip",
+          "Name": "Zip",
+          "Metadata": {
+            "Format": 1,
+            "ImeMode": 0,
+            "MaxLength": 20,
+            "YomiOf": null,
+            "AttributeOf": null,
+            "AttributeType": 14,
+            "ColumnNumber": 55,
+            "Description": {
+              "LocalizedLabels": [],
+              "UserLocalizedLabel": null
+            },
+            "DisplayName": {
+              "LocalizedLabels": [
+                {
+                  "Label": "Mailing Zip",
+                  "LanguageCode": 1033,
+                  "IsManaged": false,
+                  "MetadataId": "1cf48429-1b37-401d-a587-4efdff02b078",
+                  "HasChanged": null
+                }
+              ],
+              "UserLocalizedLabel": {
+                "Label": "Mailing Zip",
+                "LanguageCode": 1033,
+                "IsManaged": false,
+                "MetadataId": "1cf48429-1b37-401d-a587-4efdff02b078",
+                "HasChanged": null
+              }
+            },
+            "DeprecatedVersion": null,
+            "EntityLogicalName": "crsm_charitypublic",
+            "IsAuditEnabled": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyauditsettings"
+            },
+            "IsCustomAttribute": true,
+            "IsPrimaryId": false,
+            "IsValidODataAttribute": true,
+            "IsPrimaryName": false,
+            "IsValidForCreate": true,
+            "IsValidForRead": true,
+            "IsValidForUpdate": true,
+            "CanBeSecuredForRead": true,
+            "CanBeSecuredForCreate": true,
+            "CanBeSecuredForUpdate": true,
+            "IsSecured": false,
+            "IsRetrievable": false,
+            "IsFilterable": false,
+            "IsSearchable": false,
+            "IsManaged": false,
+            "IsGlobalFilterEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+            },
+            "IsSortableEnabled": {
+              "Value": false,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+            },
+            "LinkedAttributeId": null,
+            "LogicalName": "crsm_mailingzip",
+            "IsCustomizable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "iscustomizable"
+            },
+            "IsRenameable": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "isrenameable"
+            },
+            "IsValidForAdvancedFind": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifysearchsettings"
+            },
+            "IsValidForForm": true,
+            "IsRequiredForForm": false,
+            "IsValidForGrid": true,
+            "RequiredLevel": {
+              "Value": 0,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+            },
+            "CanModifyAdditionalSettings": {
+              "Value": true,
+              "CanBeChanged": true,
+              "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+            },
+            "SchemaName": "crsm_MailingZip",
+            "ExternalName": null,
+            "IsDataSourceSecret": false,
+            "InheritsFrom": null,
+            "CreatedOn": "2026-12-26T01:33:01.4829952",
+            "ModifiedOn": "2026-12-26T01:33:01.4829952",
+            "Settings": null,
+            "MetadataId": "9b96b466-8642-4a0d-a834-2395d30ffd14",
+            "FormatName": {
+              "Value": "Text"
+            },
+            "AttributeTypeName": {
+              "Value": "StringType"
+            },
+            "IntroducedVersion": "1.0.0.0",
+            "HasChanged": null,
+            "IsLocalizable": false,
+            "FormulaDefinition": "",
+            "SourceTypeMask": 0,
+            "IsLogical": false,
+            "SourceType": 0,
+            "DatabaseLength": 40,
+            "AutoNumberFormat": ""
+          },
+          "Width": 110,
+          "SortDisabled": false
+        },
+        {
+          "WidthAsPercent": 1.8450184501845017,
+          "Type": 2,
+          "LogicalName": "col-action",
+          "Name": "<span class='sr-only'>Actions</span>",
+          "Metadata": null,
+          "Width": 20,
+          "SortDisabled": true
+        }
+      ],
+      "ColumnsTotalWidth": 1084,
+      "SortExpression": "",
+      "Id": "d487e936-6bdd-f111-84e8-001dd806faf8"
+    }
+  ],
+  "defaultViewId": "d487e936-6bdd-f111-84e8-001dd806faf8",
+  "modalFormTemplateUrl": "/_portal/modal-form-template-path/17c28f49-a0d6-41fa-9885-66e87d9c0e64"
+}

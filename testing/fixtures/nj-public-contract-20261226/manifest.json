@@ -1,0 +1,56 @@
+{
+  "state": "NJ",
+  "captured_at": "2026-12-26T18:36:55.382517+00:00",
+  "cataloged_at": "2026-12-26T18:45:30.280881+00:00",
+  "prior_build": "60bd8dea4e8e99b7e921cbc85a965ea681740867",
+  "old_view": "Portal - Charity - Public Search Subgrid",
+  "new_view": "Portal - Charity Public - Public Search Subgrid",
+  "old_entity": "account",
+  "new_entity": "crsm_charitypublic",
+  "field_changes": {
+    "name": "crsm_name",
+    "accountnumber": "crsm_registrationnumber"
+  },
+  "detail_change": "Public record id opens the native public summary directly; the retired account/registration selection is not used.",
+  "period_limit": "The new public Financial Statement FYE is not identified as the latest accepted registration period. Preserve it without inferring an overdue obligation.",
+  "independent_orgs_in_this_fixture": 1,
+  "synthetic_controls_counted_as_independent": 0,
+  "files": [
+    {
+      "file": "public-search-fragment.html",
+      "sha256": "fdb685e547c3b64215a42029b135c8b896bcefa0719a77adcff4ba62cf06a314",
+      "kind": "Original pages-grid element extracted from captured HTML; surrounding document is a test wrapper.",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-public-contract\\public-page.html",
+      "original_sha256": "20c8eba009fc4bb0ed600b28d0fd5749d05935e2a2f99595dac3f73b9b2d6605"
+    },
+    {
+      "file": "configuration.json",
+      "sha256": "21d5715e71b593ded0cff8f7fb0e1f0daeeb711389430ffec9b97bcdc8b9aa0e",
+      "kind": "Captured configuration with session-bound opaque configuration omitted.",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-public-contract\\configuration.json",
+      "original_sha256": "21d5715e71b593ded0cff8f7fb0e1f0daeeb711389430ffec9b97bcdc8b9aa0e"
+    },
+    {
+      "file": "easter-seals-grid.json",
+      "sha256": "0d0a809a1299951f525ec24eb67f8049e181ee0739572d3d62995bf117bfd259",
+      "kind": "Original public grid response bytes.",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-public-contract\\easter-seals-grid.json",
+      "original_sha256": "0d0a809a1299951f525ec24eb67f8049e181ee0739572d3d62995bf117bfd259"
+    },
+    {
+      "file": "easter-seals-detail.html",
+      "sha256": "fad90d11e53272d69d7113a882c24a94004573c88f5a91bc3e7644fc3c38e75e",
+      "kind": "Captured source HTML; ASP.NET/request-verification state values redacted. Business and filing fields unchanged.",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-public-contract\\easter-seals-detail.html",
+      "original_sha256": "cb5c271c66325db54f4cde60efe09729af6d6237c45c9779b17f1746fc74797c"
+    },
+    {
+      "file": "old-view-error.json",
+      "sha256": "8b75093ab72b223d955d12c60a97729aa1d0d3cad61c7029e213cb7d1ff80b8e",
+      "kind": "Original error response from retired configuration view.",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-public-response-1.txt",
+      "original_sha256": "8b75093ab72b223d955d12c60a97729aa1d0d3cad61c7029e213cb7d1ff80b8e"
+    }
+  ],
+  "scope": "New Jersey only. Other states have run evidence but their full source contracts are not yet cataloged."
+}

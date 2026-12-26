@@ -29881,6 +29881,9 @@ def enrich_me_result_from_body(result, body: str) -> None:
 def nj_selected_detail_fields(body):
     """Read one original read-only detail, never infer fields from nearby grid text."""
     from html.parser import HTMLParser
+    from deployment.nj_public_contract import detail_aliases
+    aliases=detail_aliases(body)
+    if aliases is None:return None
     keys={'name','accountnumber','crsm_federalein','crsm_filestanding'}
     if not isinstance(body,str) or len(body)>1_000_000:return None
     if not re.search(r'</html>\s*(?:<!--[\s\S]*?-->\s*)*$',body,re.I):return None
@@ -29888,7 +29891,7 @@ def nj_selected_detail_fields(body):
     class Fields(HTMLParser):
         def __init__(self):super().__init__(convert_charrefs=True);self.values={};self.current=None;self.option=False
         def handle_starttag(self,tag,attrs):
-            a=dict(attrs);key=a.get('id')
+            a=dict(attrs);key=aliases.get(a.get('id'),a.get('id'))
             if tag in {'input','textarea','select'} and key in keys:
                 self.values.setdefault(key,[]).append({'attrs':a,'value':a.get('value',''),'selected':0})
                 if tag!='input':self.current=(tag,key)
@@ -29933,7 +29936,7 @@ def nj_conflict_review_allowed(row, name, ein):
         u=urllib.parse.urlsplit(row.get("url",""));pairs=urllib.parse.parse_qsl(u.query,keep_blank_values=True)
         return (u.scheme=="https" and u.hostname=="charportal.dca.njoag.gov" and u.port in (None,443)
             and not u.username and not u.password and not u.fragment and u.path=="/CHR-Public-Details-Page/"
-            and [k for k,v in pairs] in (["id","rid"],["id","rid","t"])
+            and [k for k,v in pairs] in (["id"],["id","t"],["id","rid"],["id","rid","t"])
             and all(re.fullmatch(r"[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}",v) for k,v in pairs if k in {"id","rid"})
             and all(re.fullmatch(r"[0-9]{10,16}",v) for k,v in pairs if k=="t"))
     except (TypeError,ValueError):return False
@@ -29995,12 +29998,18 @@ def nj_loaded_detail_body(page, org, wait_seconds: float = 0.0) -> str:
                 body = frame.content()
                 name = re.sub(r"\W+", "", org.organization_name or "").lower()
                 digits = re.sub(r"\D", "", org.ein or "")
+                fields=nj_selected_detail_fields(body)
                 identity_visible = (
                     (digits and digits in re.sub(r"\D", "", body))
                     or (name and name in re.sub(r"\W+", "", body).lower())
+                    or (fields and name and name==re.sub(r"\W+", "", fields['name']).lower())
                 )
                 if identity_visible:
-                    fields=nj_selected_detail_fields(body)
+                    from deployment.nj_public_contract import detail_aliases, detail_record_id
+                    public_summary=bool(fields and detail_aliases(body))
+                    public_record_ids=urllib.parse.parse_qs(urllib.parse.urlsplit(frame.url).query).get('id',[])
+                    if public_summary and (len(public_record_ids)!=1 or detail_record_id(body)!=public_record_ids[0]):
+                        continue
                     if fields:
                         page._cc_nj_selected_record=(fields,frame.url)
                         try:
@@ -30008,6 +30017,9 @@ def nj_loaded_detail_body(page, org, wait_seconds: float = 0.0) -> str:
                             run=CURRENT.get()
                             if run is not None and run.state=="NJ":
                                 run.remember_detail(fields['accountnumber'],fields['name'],frame.url)
+                                if public_summary:
+                                    run.source_detail_hints[fields['accountnumber']].update(source_schema='crsm_charitypublic',
+                                        public_record_id=public_record_ids[0],registration=fields['accountnumber'],raw_status=fields['crsm_filestanding'])
                         except Exception:pass
                     # Preserve the selected original frame for the existing visual
                     # adapter. This hint never establishes identity or status;
@@ -30017,12 +30029,21 @@ def nj_loaded_detail_body(page, org, wait_seconds: float = 0.0) -> str:
                         visual_run = CURRENT.get()
                         if (len(digits) == 9 and visual_run is not None
                                 and visual_run.state == "NJ" and visual_run.ein == digits):
-                            visual_run.remember_detail(digits, org.organization_name, frame.url)
+                            from deployment.nj_public_contract import detail_aliases
+                            public_summary=bool(fields and detail_aliases(body))
+                            visual_run.remember_detail(digits, fields['name'] if public_summary else org.organization_name, frame.url)
+                            if public_summary and canonical_ein_digits(fields['crsm_federalein'])==digits:
+                                record_ids=urllib.parse.parse_qs(urllib.parse.urlsplit(frame.url).query).get('id',[])
+                                if len(record_ids)==1:
+                                    visual_run.source_detail_hints[digits].update(source_schema='crsm_charitypublic',
+                                        public_record_id=record_ids[0],registration=fields['accountnumber'],raw_status=fields['crsm_filestanding'])
                     except Exception:
                         pass
                     # Evidence availability does not depend on interpreting a
                     # filing deadline. Preserve the existing status-read contract.
-                    if nj_filing_context_from_body(body).get("computed_due_date") or nj_completed_future_detail(body,digits):
+                    from deployment.nj_public_contract import detail_aliases
+                    if ((fields and detail_aliases(body)) or nj_filing_context_from_body(body).get("computed_due_date")
+                            or nj_completed_future_detail(body,digits)):
                         return body
             except Exception:
                 pass
@@ -30089,9 +30110,15 @@ def nj_selected_public_detail(page, target, org) -> str:
             const row = element.closest('[role="row"]');
             if (!row) return null;
             const field = key => row.querySelector('[data-automation-key="' + key + '"]')?.innerText || '';
-            return {name: field('name'), ein: field('crsm_federalein'), credential: field('accountnumber')};
+            return {name: field('name') || field('crsm_name'), ein: field('crsm_federalein'),
+                credential: field('accountnumber') || field('crsm_registrationnumber'),
+                public_summary: !!row.querySelector('[data-automation-key="crsm_name"]')};
         }''')
         if not isinstance(row, dict) or canonical_ein_digits(row.get("ein", "")) != digits:
+            return ""
+        if row.get("public_summary"):
+            # The new public entity opens its native modal directly. It does
+            # not use the legacy account/registration selection endpoint.
             return ""
         name, credential = row.get("name", "").strip(), row.get("credential", "").strip()
         if not name or not re.fullmatch(r"CH\d+", credential):
@@ -30360,6 +30387,11 @@ def nj_fiscal_year_end_dates_from_detail(body: str) -> list[date]:
 
 def nj_filing_context_from_body(body):
     from html.parser import HTMLParser
+    from deployment.nj_public_contract import detail_aliases
+    # The new charitypublic summary labels a Financial Statement FYE, not a
+    # selected/latest accepted registration period. Preserve that original
+    # field in evidence; it cannot establish the next unfiled obligation.
+    if detail_aliases(body):return {}
     class Fields(HTMLParser):
         def __init__(self):
             super().__init__(convert_charrefs=True)
@@ -30401,7 +30433,8 @@ def nj_exact_ein_exempt_row(data, query):
             or not isinstance(data.get("Records"), list) or len(data["Records"]) != 1):
         return None
     record = data["Records"][0]
-    attrs = record.get("Attributes") if isinstance(record, dict) else None
+    from deployment.nj_public_contract import grid_attributes
+    attrs = grid_attributes(record)
     if not isinstance(attrs, list):
         return None
     fields = {}
@@ -30457,7 +30490,8 @@ def nj_completed_query_rows(request, query, page_number=1):
             return [] if count == 0 and data["MoreRecords"] is False else None
         rows = []
         for record in records:
-            attributes = record.get("Attributes") if isinstance(record, dict) else None
+            from deployment.nj_public_contract import grid_attributes
+            attributes = grid_attributes(record)
             if not isinstance(attributes, list):
                 return None
             if any(not isinstance(a, dict) or not isinstance(a.get("Name"), str) for a in attributes):
@@ -30485,7 +30519,8 @@ def nj_name_exemption_result(data, org, deadline):
             or any(data.get(k) for k in ("Error", "error", "ErrorMessage", "errorMessage"))
             or not isinstance(data.get("Records"), list) or len(data["Records"]) != 1):
         return None
-    attrs = data["Records"][0].get("Attributes") if isinstance(data["Records"][0], dict) else None
+    from deployment.nj_public_contract import grid_attributes
+    attrs = grid_attributes(data["Records"][0])
     if not isinstance(attrs, list) or any(not isinstance(a, dict) or not isinstance(a.get("Name"), str) for a in attrs):
         return None
     fields = {a["Name"]: a.get("DisplayValue") for a in attrs}
@@ -30808,7 +30843,8 @@ def nj_complete_other_ein_rows(data, ein, org=None) -> bool:
             or data.get("Success") is False or not re.fullmatch(r"\d{9}", ein or "")):
         return False
     for row in data["Records"]:
-        attrs = row.get("Attributes") if isinstance(row, dict) else None
+        from deployment.nj_public_contract import grid_attributes
+        attrs = grid_attributes(row)
         if not isinstance(attrs, list) or not all(isinstance(a, dict) for a in attrs):
             return False
         fields = {}
@@ -30869,7 +30905,8 @@ def nj_complete_grid_excludes_org(data, org) -> bool:
                 and len(set(record_ids))==data["ItemCount"])
     credentials = {}
     for row in data["Records"]:
-        attrs = row.get("Attributes") if isinstance(row, dict) else None
+        from deployment.nj_public_contract import grid_attributes
+        attrs = grid_attributes(row)
         if not isinstance(attrs, list) or not all(isinstance(a, dict) for a in attrs):
             return False
         fields = {}
@@ -30956,7 +30993,6 @@ def search_nj_public_details(org):
     org._cc_nj_completed_public_queries = progress
     base = "https://charportal.dca.njoag.gov"
     path = "/Charity-Registration/CHR-Public-Search-Page/"
-    view = "Portal - Charity - Public Search Subgrid"
     # Six fresh, identity-checked responses can take just over twelve seconds
     # under load. Finish that existing request sequence instead of discarding
     # its final document and restarting in the browser. The workflow's own
@@ -31011,16 +31047,18 @@ def search_nj_public_details(org):
                 return None
             if re.search(r"verify you are human|human verification|access denied|too many requests", html_to_text(source), re.I):
                 return None
+            from deployment.nj_public_contract import view_from_page, configuration_schema, grid_attributes
+            view = view_from_page(source)
+            if view is None:
+                return None
             cfg = json.loads(fetch("/_services/portal/GetListViewConfiguration/" + quote(view, safe=""), "json"))
             layouts = cfg.get("layouts")
             if cfg.get("filterenabled") is not False or not isinstance(layouts, list) or len(layouts) != 1:
                 return None
             layout = layouts[0]
             config = layout.get("Configuration", {})
-            if (layout.get("ViewName") != view or config.get("ViewId") != cfg.get("defaultViewId")
-                    or config.get("EntityName") != "account" or config.get("Search", {}).get("Enabled") is not True
-                    or not {"name", "accountnumber", "crsm_federalein", "crsm_filestanding"}.issubset(
-                        {c.get("LogicalName") for c in layout.get("Columns", []) if isinstance(c, dict)})):
+            schema = configuration_schema(cfg, view)
+            if schema is None:
                 return None
             query_path = cfg.get("getDataUrl", "")
             secure_config = layout.get("Base64SecureConfiguration")
@@ -31080,7 +31118,7 @@ def search_nj_public_details(org):
                     or data.get("MoreRecords") is not False or data.get("PageNumber") != 1
                     or not isinstance(records, list) or len(records) != 1):
                 return None
-            attrs = records[0].get("Attributes")
+            attrs = grid_attributes(records[0])
             if not isinstance(attrs, list):
                 return None
             fields = {}
@@ -31096,20 +31134,36 @@ def search_nj_public_details(org):
             if (not all(isinstance(v, str) and v.strip() for v in (name, credential, state_status, found_ein))
                     or canonical_ein_digits(found_ein) != ein or not re.fullmatch(r"CH\d+", credential)):
                 return None
-            selection = json.loads(fetch("/retrieveRegistration/?" + urlencode({"name": name, "chNum": credential}), "json"))
-            if (selection.get("charityName", "").strip().casefold() != name.strip().casefold()
-                    or not str(selection.get("numberOfResults", "")).isdigit()
-                    or int(selection["numberOfResults"]) < 1):
+            public_summary = schema["entity"] == "crsm_charitypublic"
+            if public_summary:
+                record_id = records[0].get("Id")
+                if (not isinstance(record_id, str) or not re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", record_id)
+                        or fields.get("crsm_charitypublicid") != record_id):
+                    return None
+                detail_path = "/CHR-Public-Details-Page/?" + urlencode({"id":record_id,"t":int(time.time()*1000)})
+            else:
+                selection = json.loads(fetch("/retrieveRegistration/?" + urlencode({"name": name, "chNum": credential}), "json"))
+                if (selection.get("charityName", "").strip().casefold() != name.strip().casefold()
+                        or not str(selection.get("numberOfResults", "")).isdigit()
+                        or int(selection["numberOfResults"]) < 1):
+                    return None
+                identifiers = [selection.get(k, "") for k in ("accountId", "charityRegistrationId")]
+                if not all(isinstance(v, str) and re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", v)
+                           for v in identifiers):
+                    return None
+                detail_path = "/CHR-Public-Details-Page/?" + urlencode(dict(zip(("id", "rid"), identifiers)))
+            detail = fetch(detail_path, "html")
+            selected_fields = nj_selected_detail_fields(detail)
+            from deployment.nj_public_contract import detail_record_id
+            if public_summary and detail_record_id(detail)!=record_id:
                 return None
-            identifiers = [selection.get(k, "") for k in ("accountId", "charityRegistrationId")]
-            if not all(isinstance(v, str) and re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", v)
-                       for v in identifiers):
+            if public_summary and (not selected_fields or any(selected_fields.get(k) != v for k,v in {
+                    "name":name,"accountnumber":credential,"crsm_federalein":found_ein,"crsm_filestanding":state_status}.items())):
                 return None
-            detail = fetch("/CHR-Public-Details-Page/?" + urlencode(dict(zip(("id", "rid"), identifiers))), "html")
             if (not re.search(r"</html>\s*(?:<!--[\s\S]*?-->\s*)*$", detail, re.I)
                     or input_values(detail, "id", "crsm_federalein") != [ein]
-                    or input_values(detail, "id", "accountnumber") != [credential]
-                    or not (nj_filing_context_from_body(detail).get("computed_due_date") or nj_completed_future_detail(detail,ein,credential))):
+                    or input_values(detail, "id", schema["credential"]) != [credential]
+                    or not (public_summary or nj_filing_context_from_body(detail).get("computed_due_date") or nj_completed_future_detail(detail,ein,credential))):
                 return None
             body = f"Charity Name: {name}\nStatus {state_status} Federal EIN {ein}\nNJ Registration # {credential}\n" + detail
             result = checker.StateResult(org.organization_name, org.ein, "NJ", checker.STATUS_UNKNOWN, base + path)
@@ -31120,7 +31174,10 @@ def search_nj_public_details(org):
                 from deployment.state_snapshots import CURRENT
                 visual_run=CURRENT.get()
                 if visual_run is not None and visual_run.state=='NJ' and visual_run.ein==ein:
-                    visual_run.remember_detail(ein,name,base+'/CHR-Public-Details-Page/?'+urlencode(dict(zip(('id','rid'),identifiers))))
+                    visual_run.remember_detail(ein,name,base+detail_path)
+                    if public_summary:
+                        visual_run.source_detail_hints[ein].update(source_schema='crsm_charitypublic',
+                            public_record_id=record_id,registration=credential,raw_status=state_status)
             except Exception:pass
             return nj_result_from_body(None, org, result, body, ein), body
     except Exception:
@@ -31129,6 +31186,15 @@ def search_nj_public_details(org):
 
 def nj_result_from_body(page, org, result, body, ein_digits):
     selected_fields=nj_selected_detail_fields(body)
+    from deployment.nj_public_contract import detail_aliases
+    aliases=detail_aliases(body)
+    if (aliases is None or aliases) and not selected_fields:
+        result.status="Unable to Confirm"
+        result.success=False
+        result.reason_code="NJ_PUBLIC_SUMMARY_UNCONFIRMED"
+        result.source_note="New Jersey's public detail did not provide complete, supported selected fields. Registration status could not be confirmed."
+        return result
+    public_summary=bool(selected_fields and aliases)
     if selected_fields:
         # Prefix only values parsed from the selected original form. The same
         # status/date interpreter is used for public and browser responses.
@@ -31136,7 +31202,7 @@ def nj_result_from_body(page, org, result, body, ein_digits):
               + body)
         result._cc_nj_selected_fields=selected_fields
         result.verified_registry_ein=canonical_ein_digits(selected_fields['crsm_federalein'])
-    status = ""
+    status = selected_fields["crsm_filestanding"] if selected_fields else ""
     status_patterns = [
         ("Noncompliant", r"\bnon\W*compliant\b"),
         ("Exempt", r"\bexempt\b"),
@@ -31151,7 +31217,7 @@ def nj_result_from_body(page, org, result, body, ein_digits):
         ("Active", r"\bactive\b"),
         ("Current", r"\bcurrent\b"),
     ]
-    if ein_digits and ein_line_has_registry_pattern(body, org.ein, r"\bnon\W*compliant\b"):
+    if not status and ein_digits and ein_line_has_registry_pattern(body, org.ein, r"\bnon\W*compliant\b"):
         status = "Noncompliant"
     if not status and ein_digits and ein_digits in re.sub(r"\D", "", body):
         compact_body = re.sub(r"\s+", " ", body)
@@ -31239,6 +31305,7 @@ def nj_result_from_body(page, org, result, body, ein_digits):
     if (
         not nj_due_date
         and not result._cc_nj_completed_future_detail
+        and not public_summary
         and re.search(r"\b(compliant|current|active)\b", status or "", re.I)
         and (not ein_digits or ein_digits in re.sub(r"\D", "", body or ""))
     ):
@@ -31283,6 +31350,11 @@ def nj_result_from_body(page, org, result, body, ein_digits):
             "last accepted fiscal period or due-date section from the public page. CharityClarity returned Current "
             "based on New Jersey's raw Compliant/Active registry status."
         )
+        if public_summary:
+            displayed_periods=nj_fiscal_year_end_dates_from_detail(body)
+            if displayed_periods:
+                result.source_note += (" The new public summary displays a Financial Statement fiscal year end of "
+                    + format_date(max(displayed_periods)) + "; it does not identify that statement as the latest accepted filing. No deadline was inferred from that summary field.")
         result.source_confidence = "raw_status_without_filing_period_evidence"
         result.status_reason = "NJ_RAW_COMPLIANT_STATUS_NO_FILING_PERIOD_EVIDENCE"
     else:

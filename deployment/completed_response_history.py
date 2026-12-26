@@ -59,7 +59,8 @@ def nj_rows(data):
              'crsm_addressline1':'Address','crsm_mailingcity':'City','crsm_mailingstate':'State','crsm_mailingzip':'ZIP'}
     out=[]
     for row in rows:
-        attrs=row.get('Attributes') if isinstance(row,dict) else None
+        from deployment.nj_public_contract import grid_attributes
+        attrs=grid_attributes(row)
         if not isinstance(attrs,list) or any(not isinstance(a,dict) or not isinstance(a.get('Name'),str) for a in attrs):return
         fields={a['Name']:a.get('DisplayValue') for a in attrs}
         if len(fields)!=len(attrs) or not isinstance(fields.get('name'),str) or not fields['name'].strip():return

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-26T19:36:02.100440+00:00",
+  "scope": "38-state source-baseline inventory; not a live availability check.",
+  "automatic_monitoring": false,
+  "cataloged_states": 1,
+  "not_cataloged_states": 37,
+  "entries": [
+    {
+      "state": "AK",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "AL",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "AR",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "CA",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "CO",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "CT",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "DC",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "FL",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "GA",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "HI",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "IL",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "KS",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "KY",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "LA",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "MA",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "MD",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "ME",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "MI",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "MN",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "MS",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "NC",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "ND",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "NH",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "NJ",
+      "status": "cataloged_source_change",
+      "last_verified_capture_at": "2026-12-26T18:36:55.382517+00:00",
+      "baseline_manifest": "C:\\Users\\nyagh\\.codex\\worktrees\\random100-nj-public-view\\CharityClarity\\testing\\fixtures\\nj-public-contract-20261226\\manifest.json",
+      "original_capture_directory": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-public-contract",
+      "source_search_url": "https://charportal.dca.njoag.gov/Charity-Registration/CHR-Public-Search-Page/",
+      "prior_build": "60bd8dea4e8e99b7e921cbc85a965ea681740867",
+      "change_summary": {
+        "entity": {
+          "before": "account",
+          "after": "crsm_charitypublic"
+        },
+        "fields": {
+          "name": "crsm_name",
+          "accountnumber": "crsm_registrationnumber"
+        },
+        "detail_navigation": "Public record id opens the native public summary directly; the retired account/registration selection is not used."
+      },
+      "limitations": [
+        "Portal migration time unknown.",
+        "Catalog entry is source evidence, not a passed full state validation gate."
+      ]
+    },
+    {
+      "state": "NM",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "NV",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "NY",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "OH",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "OK",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "OR",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "PA",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "RI",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "SC",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "TN",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "VA",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "WA",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "WI",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "WV",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    }
+  ]
+}

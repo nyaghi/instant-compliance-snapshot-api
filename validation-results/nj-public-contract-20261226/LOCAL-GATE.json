@@ -1,0 +1,84 @@
+{
+  "state": "NJ",
+  "candidate_release": "29.2ABW",
+  "reviewed_at": "2026-12-26T20:41:24.070085+00:00",
+  "local_gate_passed": true,
+  "required_qualified_distinct_organizations": 100,
+  "qualified_complete_path_replay_organizations": 106,
+  "original_preserved_cohort": 100,
+  "additional_qualified_source_controls": 6,
+  "backend_sha256": "ed03f29499ee4e3016c1cb5df37b2566a5b4c18cd3ee3c5b1f0e6f11bea6a042",
+  "mode": "Offline replay of independently acquired real source responses and native source images. Not fresh candidate live validation.",
+  "raw_standings": {
+    "Compliant": 65,
+    "Non-Compliant": 9,
+    "Exempt_without_registration_number": 3,
+    "Retired": 3,
+    "completed_no_qualifying_record": 26
+  },
+  "coverage": {
+    "complete_reviewed_name_plans": 26,
+    "real_name_queries_in_original_plans": 224,
+    "competing_or_wrong_entity_original_organizations": [
+      46,
+      50,
+      63,
+      65
+    ],
+    "completed_paginated_source_controls": [
+      104,
+      105,
+      106
+    ],
+    "pagination_page_counts": [
+      5,
+      2,
+      3
+    ],
+    "missing_registration_number_original_organizations": [
+      41,
+      59,
+      89
+    ],
+    "missing_ein_source_conditions": [
+      65,
+      107,
+      109
+    ],
+    "missing_ein_condition_notes": "65: unrelated missing-EIN row excluded by complete identity checks. 107: plausible unnumbered exemption retained for signed review with its original image; acceptance/rejection and PDF linkage tested. 109: missing-EIN retired record kept separate from the exact-EIN exemption. 65 overlaps the original100. 107/109 are additional source-condition controls and are not added to the106 complete positive/negative replay count.",
+    "source_navigation": "New public entity, direct public record ID, encoded form names, authoritative selected standing, visible geometry and original pixels.",
+    "complete_path": "Bound acquisition-response replay, parsing, identity selection/exclusion, raw standing and period uncertainty, original visual capture adapter, worker/supervisor archive, PDF reopen and byte/pixel integrity. Signed acceptance/rejection and source controls tested separately.",
+    "prior_build_failure": "Preserved exact ABV build fails the captured current public transport; candidate succeeds. Original staging Easter Seals failure and independent native success are separately retained.",
+    "unknown_selected_standing": "Denied/unknown selected values and incomplete modern forms remain inconclusive; unselected dropdown options cannot determine status. Supplemental synthetic guard, not real raw-status diversity."
+  },
+  "supplemental_controls_not_counted_as_organizations": [
+    "Injected same-record screenshot timeout/recovery",
+    "Mixed/duplicate/unknown schema and wrong-query rejection",
+    "Synthetic one-digit input conflict on an unchanged real source record",
+    "External address-corroboration unavailability on the real missing-EIN record"
+  ],
+  "focused_test_methods": 30,
+  "focused_test_failures": 0,
+  "legacy_public_query_methods_passed": 15,
+  "legacy_test_limitations": [
+    "One historical AST test did not execute: isolated startup removed Git auth environment values before its git-show call; required older history was also previously unavailable. It is not counted as a pass. Exact-current-base AST scope proof passes in the new suite.",
+    "Two related historical tests already failed on both deployed baseline and candidate: whole-repository historical scope assertion and obsolete unfiltered name-plan expectation. Original logs preserved; expected results unchanged."
+  ],
+  "limitations": [
+    "No fresh candidate live pass yet;30 required after deployment and build verification.",
+    "New public Financial Statement FYE is not proven to be the latest accepted filing; no next deadline inferred.",
+    "Unobserved raw labels such as Pending, Revoked and Denied have no real qualifying examples in this cohort; synthetic/legacy guards are not claimed as real-source diversity. Unknown selected values remain inconclusive.",
+    "Portal-wide retired-view HTTP500 is an acquisition contract failure, not106 separate organization-specific blocked-source passes. No blocked organization was counted among106.",
+    "Original name-search observer interruptions and unwrapped images remain retained; two-row street cells are clipped, so full street data comes from original responses.",
+    "Other state findings remain unresolved; no production promotion is recommended."
+  ],
+  "evidence_directory": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis",
+  "fresh_candidate_live_checks_completed": 0,
+  "evidence_reports": [
+    "nj100-abw-gate/SUMMARY.json",
+    "nj-supplemental-abw-gate/SUMMARY.json",
+    "NJ-PAGINATION-REPLAY.json",
+    "NJ-FOCUSED-RELEASE-TESTS.txt",
+    "NJ-LEGACY-RELEASE-TESTS.txt"
+  ]
+}

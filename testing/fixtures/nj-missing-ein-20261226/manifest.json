@@ -1,0 +1,100 @@
+{
+  "state": "NJ",
+  "scope": "Three independently captured missing-EIN source conditions; case65 overlaps the original100 and is not counted twice.",
+  "source_cases": [
+    {
+      "number": 107,
+      "organization": {
+        "number": 107,
+        "name": "Christian Research Institute Inc.",
+        "ein": "226063412",
+        "provenance": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\FRESH-TEST-SOURCE.json"
+      },
+      "query": "Christian Research Institute",
+      "captured_at": "2026-12-26T20:29:52.232596+00:00",
+      "file": "grid-107.json",
+      "sha256": "05a4f3dda312884d3b69cbc46fae3820ec2b34d32a8571d0e4602eb5f7f7d46d",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-missing-ein-narrow-source\\org-107\\name-fallback-01\\query-01-page-01.json"
+    },
+    {
+      "number": 109,
+      "organization": {
+        "number": 109,
+        "name": "Christian Legal Society",
+        "ein": "366101090",
+        "provenance": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\CLS-IDENTITY-SOURCE.json"
+      },
+      "query": "Christian Legal Society",
+      "captured_at": "2026-12-26T20:29:54.376444+00:00",
+      "file": "grid-109.json",
+      "sha256": "c0a01d84daeaf4884d0dc7ae28f7bfc286d101d98448071ecaeeffd126597810",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-missing-ein-narrow-source\\org-109\\name-fallback-01\\query-00-page-01.json"
+    },
+    {
+      "number": 65,
+      "organization": {
+        "ein": "237413005",
+        "name": "Family Health International",
+        "sourceRow": 429,
+        "states": "all",
+        "number": 65
+      },
+      "query": "family health",
+      "captured_at": "2026-12-26T18:50:44.177202+00:00",
+      "file": "grid-65.json",
+      "sha256": "a0ff4f24c609b8a146aae7ff084ac8e4236233c48f2b65030a9ca50f1b35239b",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj100-source\\org-065\\name-fallback-01\\query-07-page-01.json"
+    }
+  ],
+  "files": [
+    {
+      "file": "exact-ein-107.json",
+      "sha256": "67259ece722e1e1d982ba8be2a56f995eb76c6dd8e8045eec7eb7947c1ea197d"
+    },
+    {
+      "file": "grid-107.json",
+      "sha256": "05a4f3dda312884d3b69cbc46fae3820ec2b34d32a8571d0e4602eb5f7f7d46d"
+    },
+    {
+      "file": "grid-109.json",
+      "sha256": "c0a01d84daeaf4884d0dc7ae28f7bfc286d101d98448071ecaeeffd126597810"
+    },
+    {
+      "file": "grid-65.json",
+      "sha256": "a0ff4f24c609b8a146aae7ff084ac8e4236233c48f2b65030a9ca50f1b35239b"
+    },
+    {
+      "file": "name-with-suffix-107.json",
+      "sha256": "67259ece722e1e1d982ba8be2a56f995eb76c6dd8e8045eec7eb7947c1ea197d"
+    },
+    {
+      "file": "native-107.jpg",
+      "sha256": "e699dac7d9e1596586d7ca81f8e6537e7ba884af949445767b475bb3c3c50519"
+    }
+  ],
+  "visual_quality_review": "Native screenshots for107,109and65 were visually inspected. Existing source names are wrapped, source values unchanged; original unwrapped captures retained in QA. Street cells in the two-row views remain clipped, so full street evidence is the original structured response, not inferred from pixels.",
+  "synthetic_controls_counted_as_independent": 0,
+  "additional_source_files": [
+    {
+      "file": "name-with-suffix-107.json",
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-missing-ein-narrow-source\\org-107\\name-fallback-01\\query-00-page-01.json",
+      "query": "Christian Research Institute Inc.",
+      "sha256": "67259ece722e1e1d982ba8be2a56f995eb76c6dd8e8045eec7eb7947c1ea197d"
+    }
+  ],
+  "independent_identity_source_109": {
+    "name": "Christian Legal Society",
+    "ein": "366101090",
+    "source_url": "https://www.christianlegalsociety.org/wp-content/uploads/2025/12/2024-Form-990-Public-Copy.pdf",
+    "source_year": 2024,
+    "checked_pages": [
+      35,
+      36,
+      37,
+      38
+    ],
+    "sha256": "eb4478233357f4c5a8e27024b9058173df34a8aa8a25ab936b1ef302102aca70",
+    "purpose": "Independent federal identity provenance, not fresh state-status evidence."
+  },
+  "query_url": "https://charportal.dca.njoag.gov/_services/entity-grid-data.json/17c28f49-a0d6-41fa-9885-66e87d9c0e64"
+}
