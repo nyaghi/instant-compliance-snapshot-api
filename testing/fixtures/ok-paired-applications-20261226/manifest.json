@@ -1,0 +1,535 @@
+{
+  "mode": "Unchanged actual source PDFs and native detail images. Two current complete filing pairs; third historical mixed-application pair is a document-format control, not a current paired latest filing.",
+  "cases": [
+    {
+      "number": 44,
+      "ein": "136213516",
+      "name": "American Civil Liberties Union Foundation, Inc.",
+      "detail": {
+        "url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312076366",
+        "identifier": "4312076366",
+        "name": "AMERICAN CIVIL LIBERTIES UNION FOUNDATION, INC.",
+        "status": "In Existence",
+        "rows": [
+          {
+            "document": "3210110002",
+            "type": "Application for Registration",
+            "date": "June 27, 2005",
+            "pages": "58"
+          },
+          {
+            "document": "5651700002",
+            "type": "Renewal Registration",
+            "date": "August 3, 2006",
+            "pages": "62"
+          },
+          {
+            "document": "8186400002",
+            "type": "Amended Registration",
+            "date": "October 15, 2007",
+            "pages": "16"
+          },
+          {
+            "document": "8312910002",
+            "type": "Renewal Registration",
+            "date": "November 5, 2007",
+            "pages": "71"
+          },
+          {
+            "document": "8665630008",
+            "type": "Amended Registration",
+            "date": "January 9, 2008",
+            "pages": "16"
+          },
+          {
+            "document": "10886260002",
+            "type": "Renewal Registration",
+            "date": "November 17, 2008",
+            "pages": "81"
+          },
+          {
+            "document": "11153020004",
+            "type": "Amended Registration",
+            "date": "December 30, 2008",
+            "pages": "17"
+          },
+          {
+            "document": "13442880002",
+            "type": "Renewal Registration",
+            "date": "December 7, 2009",
+            "pages": "120"
+          },
+          {
+            "document": "13789050004",
+            "type": "Amended Registration",
+            "date": "February 1, 2010",
+            "pages": "7"
+          },
+          {
+            "document": "13829320002",
+            "type": "Amended Registration",
+            "date": "February 8, 2010",
+            "pages": "17"
+          },
+          {
+            "document": "15912850002",
+            "type": "Renewal Registration",
+            "date": "December 13, 2010",
+            "pages": "98"
+          },
+          {
+            "document": "16069630006",
+            "type": "Amended Registration",
+            "date": "January 10, 2011",
+            "pages": "18"
+          },
+          {
+            "document": "16447890002",
+            "type": "Amended Registration",
+            "date": "March 14, 2011",
+            "pages": "34"
+          },
+          {
+            "document": "18222740002",
+            "type": "Renewal Registration",
+            "date": "December 16, 2011",
+            "pages": "96"
+          },
+          {
+            "document": "20692760002",
+            "type": "Renewal Registration",
+            "date": "December 10, 2012",
+            "pages": "99"
+          },
+          {
+            "document": "23317360002",
+            "type": "Renewal Registration",
+            "date": "December 12, 2013",
+            "pages": "101"
+          },
+          {
+            "document": "26027220002",
+            "type": "Renewal Registration",
+            "date": "November 21, 2014",
+            "pages": "70"
+          },
+          {
+            "document": "28788050002",
+            "type": "Renewal Registration",
+            "date": "November 2, 2015",
+            "pages": "79"
+          },
+          {
+            "document": "32002780002",
+            "type": "Renewal Registration",
+            "date": "November 21, 2016",
+            "pages": "11"
+          },
+          {
+            "document": "35265860002",
+            "type": "Renewal Registration",
+            "date": "November 13, 2017",
+            "pages": "11"
+          },
+          {
+            "document": "38939180002",
+            "type": "Renewal Registration",
+            "date": "November 15, 2018",
+            "pages": "11"
+          },
+          {
+            "document": "43274010002",
+            "type": "Renewal Registration",
+            "date": "December 30, 2019",
+            "pages": "10"
+          },
+          {
+            "document": "47433840002",
+            "type": "Renewal Registration",
+            "date": "December 21, 2020",
+            "pages": "10"
+          },
+          {
+            "document": "54810440002",
+            "type": "Renewal Registration",
+            "date": "May 31, 2022",
+            "pages": "5"
+          },
+          {
+            "document": "60077710002",
+            "type": "Renewal Registration",
+            "date": "May 24, 2023",
+            "pages": "5"
+          },
+          {
+            "document": "65925180002",
+            "type": "Renewal Registration",
+            "date": "June 10, 2024",
+            "pages": "5"
+          },
+          {
+            "document": "72311560002",
+            "type": "Renewal Registration",
+            "date": "August 14, 2025",
+            "pages": "5"
+          },
+          {
+            "document": "78036050002",
+            "type": "Renewal Registration",
+            "date": "August 18, 2026",
+            "pages": "10"
+          },
+          {
+            "document": "78036070002",
+            "type": "Renewal Registration",
+            "date": "August 18, 2026",
+            "pages": "11"
+          }
+        ]
+      },
+      "image": "44-detail.jpg",
+      "image_sha256": "88dbd560d5b215549ed1b4dde2cda9ccc64879e3174920e7bbfd45086d549fa4",
+      "documents": [
+        {
+          "document": "78036050002",
+          "file": "78036050002.pdf",
+          "sha256": "29435b1ffa3a3d651db8883b72234b7565a7088efff9ce19649d6f8d680a4031",
+          "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ok44-original-certificates\\78036050002.pdf",
+          "url": "https://business.sos.ok.gov/CharityDocs/78036050002.pdf"
+        },
+        {
+          "document": "78036070002",
+          "file": "78036070002.pdf",
+          "sha256": "1872738d76e94a48d7ed2874face6e046fb2074a706cd568ed69910bb7d50353",
+          "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ok44-original-certificates\\78036070002.pdf",
+          "url": "https://business.sos.ok.gov/CharityDocs/78036070002.pdf"
+        }
+      ],
+      "expected_status": "Current",
+      "due": "2027-08-18",
+      "selected_document": "78036050002",
+      "source_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-44\\api-327624-710.json",
+      "source_capture_sha256": "168bb2d45062e50a2298cb3e6257be23b69e69b3f31bfa64e9fc4a4897134cc0",
+      "expected_status_basis": "Printed2027-08-18 expiration is beyond the current six-calendar-month window ending2027-06-26; corrected planning label, no runtime status change."
+    },
+    {
+      "number": 82,
+      "ein": "131624102",
+      "name": "National Audubon Society, Inc.",
+      "detail": {
+        "url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4300598776",
+        "identifier": "4300598776",
+        "name": "NATIONAL AUDUBON SOCIETY, INC.",
+        "status": "In Existence",
+        "rows": [
+          {
+            "document": "1342280",
+            "type": "Renewal Registration",
+            "date": "March 7, 1995",
+            "pages": "0"
+          },
+          {
+            "document": "1342281",
+            "type": "Renewal Registration",
+            "date": "March 7, 1996",
+            "pages": "0"
+          },
+          {
+            "document": "1506074",
+            "type": "Renewal Registration",
+            "date": "March 17, 1997",
+            "pages": "0"
+          },
+          {
+            "document": "565701",
+            "type": "Application for Registration",
+            "date": "March 17, 1997",
+            "pages": "0"
+          },
+          {
+            "document": "1342282",
+            "type": "Renewal Registration",
+            "date": "April 15, 1998",
+            "pages": "68"
+          },
+          {
+            "document": "1342283",
+            "type": "Renewal Registration",
+            "date": "May 3, 1999",
+            "pages": "0"
+          },
+          {
+            "document": "1506075",
+            "type": "Renewal Registration",
+            "date": "May 3, 2000",
+            "pages": "81"
+          },
+          {
+            "document": "1342284",
+            "type": "Renewal Registration",
+            "date": "May 3, 2001",
+            "pages": "0"
+          },
+          {
+            "document": "1342285",
+            "type": "Renewal Registration",
+            "date": "May 13, 2002",
+            "pages": "112"
+          },
+          {
+            "document": "30360002",
+            "type": "Renewal Registration",
+            "date": "May 27, 2003",
+            "pages": "105"
+          },
+          {
+            "document": "1309060002",
+            "type": "Renewal Registration",
+            "date": "May 5, 2004",
+            "pages": "90"
+          },
+          {
+            "document": "1661150002",
+            "type": "Amended Registration",
+            "date": "July 26, 2004",
+            "pages": "40"
+          },
+          {
+            "document": "2431890002",
+            "type": "Amended Registration",
+            "date": "January 18, 2005",
+            "pages": "16"
+          },
+          {
+            "document": "2786740002",
+            "type": "Amended Registration",
+            "date": "April 4, 2005",
+            "pages": "15"
+          },
+          {
+            "document": "3015560002",
+            "type": "Renewal Registration",
+            "date": "May 26, 2005",
+            "pages": "110"
+          },
+          {
+            "document": "3275560002",
+            "type": "Amended Registration",
+            "date": "July 5, 2005",
+            "pages": "19"
+          },
+          {
+            "document": "3778180002",
+            "type": "Amended Registration",
+            "date": "September 28, 2005",
+            "pages": "19"
+          },
+          {
+            "document": "7245520002",
+            "type": "Renewal Registration",
+            "date": "May 24, 2007",
+            "pages": "131"
+          },
+          {
+            "document": "7786030002",
+            "type": "Amended Registration",
+            "date": "August 9, 2007",
+            "pages": "18"
+          },
+          {
+            "document": "9751660002",
+            "type": "Renewal Registration",
+            "date": "June 23, 2008",
+            "pages": "71"
+          },
+          {
+            "document": "12152040002",
+            "type": "Renewal Registration",
+            "date": "May 26, 2009",
+            "pages": "120"
+          },
+          {
+            "document": "12345020004",
+            "type": "Amended Registration",
+            "date": "June 22, 2009",
+            "pages": "20"
+          },
+          {
+            "document": "12447780002",
+            "type": "Amended Registration",
+            "date": "July 7, 2009",
+            "pages": "13"
+          },
+          {
+            "document": "14742690002",
+            "type": "Renewal Registration",
+            "date": "June 23, 2010",
+            "pages": "142"
+          },
+          {
+            "document": "15020890002",
+            "type": "Amended Registration",
+            "date": "July 14, 2010",
+            "pages": "17"
+          },
+          {
+            "document": "15196640002",
+            "type": "Amended Registration",
+            "date": "August 13, 2010",
+            "pages": "20"
+          },
+          {
+            "document": "16996240002",
+            "type": "Renewal Registration",
+            "date": "May 25, 2011",
+            "pages": "154"
+          },
+          {
+            "document": "19435400002",
+            "type": "Renewal Registration",
+            "date": "June 21, 2012",
+            "pages": "79"
+          },
+          {
+            "document": "23086730002",
+            "type": "Renewal Registration",
+            "date": "November 6, 2013",
+            "pages": "103"
+          },
+          {
+            "document": "26453580002",
+            "type": "Renewal Registration",
+            "date": "January 20, 2015",
+            "pages": "120"
+          },
+          {
+            "document": "29789380002",
+            "type": "Renewal Registration",
+            "date": "March 7, 2016",
+            "pages": "124"
+          },
+          {
+            "document": "32737190002",
+            "type": "Renewal Registration",
+            "date": "February 13, 2017",
+            "pages": "49"
+          },
+          {
+            "document": "36243310002",
+            "type": "Renewal Registration",
+            "date": "February 26, 2018",
+            "pages": "129"
+          },
+          {
+            "document": "40547640002",
+            "type": "Renewal Registration",
+            "date": "April 12, 2019",
+            "pages": "132"
+          },
+          {
+            "document": "45643050002",
+            "type": "Renewal Registration",
+            "date": "July 24, 2020",
+            "pages": "137"
+          },
+          {
+            "document": "48837640002",
+            "type": "Renewal Registration",
+            "date": "April 1, 2021",
+            "pages": "10"
+          },
+          {
+            "document": "54323220002",
+            "type": "Renewal Registration",
+            "date": "April 26, 2022",
+            "pages": "10"
+          },
+          {
+            "document": "59791040002",
+            "type": "Renewal Registration",
+            "date": "May 8, 2023",
+            "pages": "10"
+          },
+          {
+            "document": "65527280002",
+            "type": "Renewal Registration",
+            "date": "May 15, 2024",
+            "pages": "10"
+          },
+          {
+            "document": "71028470002",
+            "type": "Renewal Registration",
+            "date": "May 19, 2025",
+            "pages": "12"
+          },
+          {
+            "document": "76539030002",
+            "type": "Renewal Registration",
+            "date": "May 18, 2026",
+            "pages": "8"
+          },
+          {
+            "document": "76539070002",
+            "type": "Renewal Registration",
+            "date": "May 18, 2026",
+            "pages": "11"
+          }
+        ]
+      },
+      "image": "82-detail.jpg",
+      "image_sha256": "0b3e0ce4d2624d64160fa28c489712d84df6ab45dc0b76863caf7b9427ddc18a",
+      "documents": [
+        {
+          "document": "76539030002",
+          "file": "76539030002.pdf",
+          "sha256": "74f3b48b5438dcf3facc605d75511352a66e8b7d20cd77ff5fb7390d66ce2545",
+          "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ok82-original-certificates\\76539030002.pdf",
+          "url": "https://business.sos.ok.gov/CharityDocs/76539030002.pdf"
+        },
+        {
+          "document": "76539070002",
+          "file": "76539070002.pdf",
+          "sha256": "287584b04fa2c8870104248e4bb26f32150abe2e534e17c8855628762b3524b4",
+          "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ok82-original-certificates\\76539070002.pdf",
+          "url": "https://business.sos.ok.gov/CharityDocs/76539070002.pdf"
+        }
+      ],
+      "expected_status": "Current",
+      "due": "2028-05-19",
+      "selected_document": "76539070002",
+      "source_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\other-findings\\live30\\affected-ABX-82\\ORIGINAL-OK-SOURCE-OUTCOME.json",
+      "source_capture_sha256": "742728de5136829cf41bf84f57c7dffa9aa5fb9280f231116078c5ab9b82b5d3"
+    }
+  ],
+  "historical": {
+    "name": "CFA Institute Research Foundation",
+    "ein": "546063408",
+    "identifier": "4300599092",
+    "documents": [
+      {
+        "document": "29165170002",
+        "file": "29165170002.pdf",
+        "sha256": "c795684c32a3547aaf9a59f9e680dbc3e8d51351e0357535e7b9d5705b858397",
+        "source_url": "https://business.sos.ok.gov/CharityDocs/29165170002.pdf",
+        "original_provenance": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ok-paired-source\\29165170002.browser-provenance.json"
+      },
+      {
+        "document": "29165210002",
+        "file": "29165210002.pdf",
+        "sha256": "fd9b9d42790699154a06e473d12d06ca1b13a238bc1991e0ee0ff7b88c070850",
+        "source_url": "https://business.sos.ok.gov/CharityDocs/29165210002.pdf",
+        "original_provenance": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ok-paired-source\\29165210002.browser-provenance.json"
+      }
+    ],
+    "matched_document": "29165170002",
+    "foreign_document": "29165210002",
+    "foreign_name": "The W. Edwards Deming Institute",
+    "current_status_not_inferred_from_historical_pair": true,
+    "original_query_packet": "C:/Users/nyagh/AppData/Local/CharityClarityQA/control-repairs-20261223/ok-source-acquisition/live30/053/api-207188-81.json",
+    "current_detail_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ok-paired-source\\CFA-current-detail.html",
+    "current_detail_sha256": "1767e483354638d7fa7870949e647e2bbef2cc592dca3f6da4e674fb0c070322",
+    "current_detail_collected_at": "2026-12-26T22:45:40.558303+00:00",
+    "current_detail_time_basis": "Local immutable capture file modification time; not the2015 document filing date"
+  },
+  "as_of": "2026-12-26"
+}

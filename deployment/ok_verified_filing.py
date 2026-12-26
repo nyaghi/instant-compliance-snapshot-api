@@ -153,6 +153,97 @@ def read_line_again(engine, image, box):
     return ""
 
 
+_APPLICATION_IDENTITY_OCR = None
+
+
+def registration_application_identity(master, reader, identifier, document, deadline):
+    """Read only the linked packet's labeled first application page.
+
+    Some state packets have a correctly named certificate attached to another
+    charity's application. A certificate name alone cannot resolve those pairs.
+    The older paper form prints its EIN just above/right of question one.
+    Unknown layouts and unreadable fields remain unresolved.
+    """
+    global _APPLICATION_IDENTITY_OCR
+    if len(reader.pages) < 2 or time.monotonic() >= deadline:
+        return None
+    images = list(reader.pages[1].images)
+    if len(images) != 1 or images[0].image.width * images[0].image.height > 12_000_000:
+        return None
+    if not master._OK_CERTIFICATE_OCR_LOCK.acquire(timeout=max(0, deadline-time.monotonic())):
+        return None
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+        if _APPLICATION_IDENTITY_OCR is None:
+            _APPLICATION_IDENTITY_OCR = RapidOCR(
+                intra_op_num_threads=1, inter_op_num_threads=1,
+                det_limit_type='max', det_limit_side_len=1600)
+        engine = _APPLICATION_IDENTITY_OCR
+        image = images[0].image
+        width, height = image.size
+        # Read the filed header, document barcode value, form heading and
+        # question-one fields from this known paper layout. Keep original
+        # coordinates and confidence; no value is supplied for an absent field.
+        lines = []
+        for left, top, right, bottom in [(0, 0, 1, .085), (0, .14, .35, .215),
+                                         (0, .20, 1, .28), (0, .315, 1, .405)]:
+            if time.monotonic() >= deadline:
+                return None
+            x, y = round(width*left), round(height*top)
+            found, _ = engine(image.crop((x, y, round(width*right), round(height*bottom))))
+            lines.extend(([[px+x, py+y] for px, py in box], value, confidence)
+                         for box, value, confidence in found or [])
+        words = [(box, str(value).strip()) for box, value, confidence in lines or []
+                 if float(confidence) >= .90]
+        key = lambda value: re.sub(r'[^a-z0-9]', '', value.casefold())
+        agency = 'oklahomasecretaryofstate'
+        if not any(key(value) == agency for _, value in words):
+            # Older stamped lettering can need a native-size isolated reread.
+            # The second read still requires the normal confidence threshold.
+            headers = [box for box, value, _ in lines if key(str(value)) == agency]
+            if len(headers) == 1:
+                fresh = read_line_again(engine, image, headers[0])
+                if key(fresh) == agency:
+                    words.append((headers[0], fresh))
+        if (not any(key(value) == 'registrationstatementofcharitableorganization' for _, value in words)
+                or not any(key(value) == agency for _, value in words)
+                or not any(re.search(r'FILED.*Secretary\s*of\s*State\s*#\s*'
+                                     + re.escape(identifier) + r'\b', value, re.I)
+                           for _, value in words)
+                or sum(value == document for _, value in words) != 1):
+            return None
+        labels = [box for box, value in words
+                  if key(value) == 'thelegalnameofthecharitableorganization']
+        if len(labels) != 1:
+            return None
+        label = labels[0]
+        top, bottom = min(y for _, y in label), max(y for _, y in label)
+        names = [value for box, value in words
+                 if min(y for _, y in box) > bottom
+                 and max(y for _, y in box) < bottom + height*.04
+                 and min(x for x, _ in box) < width*.5
+                 and not re.fullmatch(r'[0-9]+\.?', value)]
+        ids = [(box, value) for box, value in words
+               if re.fullmatch(r'[0-9]{2}-?[0-9]{7}', value)
+               and min(x for x, _ in box) >= width*.5
+               and min(y for _, y in box) >= top-height*.04
+               and max(y for _, y in box) <= bottom]
+        if len(names) != 1 or len(ids) > 1 or time.monotonic() >= deadline:
+            return None
+        ein = None
+        if ids:
+            box, value = ids[0]
+            reread = read_line_again(engine, image, box)
+            if (not re.fullmatch(r'[0-9]{2}-?[0-9]{7}', reread)
+                    or reread.replace('-', '') != value.replace('-', '')
+                    or time.monotonic() >= deadline):
+                return None
+            ein = value.replace('-', '')
+        return {'name': names[0], 'ein': ein, 'page': 1}
+    finally:
+        master._OK_CERTIFICATE_OCR_LOCK.release()
+
+
 def application_office(master, scope, detail, offices, deadline):
     """Confirm the labeled legal name and office on the linked electronic filing."""
     if not offices or detail.get("ein") or time.monotonic() >= deadline:
@@ -439,6 +530,42 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
         raise ValueError("The document page count differs from the filing history.")
     # This explicit post-run action can afford a cold start of the existing OCR reader.
     deadline = min(deadline, time.monotonic()+20) if deadline is not None else time.monotonic()+20
+    second = None
+    paired_selection = None
+    if len(choices) == 2:
+        other = choices[1]
+        try:
+            other_raw = verified_original(detail, scope, other["document"]) or fetch(other["document"])
+            second = PdfReader(io.BytesIO(other_raw))
+            if second.is_encrypted or str(len(second.pages)) != other.get("pages"):
+                return filing_review("The second document could not be verified against the filing history.")
+        except CertificateUnavailable as error:
+            return incomplete(str(error), other["document"])
+        except (TimeoutError, ConnectionError, http.client.IncompleteRead):
+            return incomplete("The paired certificate download was interrupted.", other["document"])
+        except (ValueError, PdfReadError):
+            return filing_review("The second document could not be verified.")
+        applications = [registration_application_identity(master, pdf, identifier, row['document'], deadline)
+                        for pdf, row in [(reader, latest), (second, other)]]
+        if time.monotonic() >= deadline:
+            return incomplete("Certificate interpretation allowance exhausted while checking the paired applications.")
+        target = re.sub(r'[^0-9]', '', scope['ein'])
+        matches = [i for i, app in enumerate(applications) if app and app['ein'] == target
+                   and master.ok_certificate_name_matches(app['name'], detail['name'])]
+        if len(matches) == 1:
+            selected = matches[0]
+            excluded = applications[1-selected]
+            if excluded and excluded['ein'] and excluded['ein'] != target:
+                if selected:
+                    if identity_pages:
+                        return filing_review("The supplied identity pages belong to the other document; compare the original applications.")
+                    latest, other = other, latest
+                    reader, second = second, reader
+                    raw, other_raw = other_raw, raw
+                paired_selection = {'matched': applications[selected], 'excluded': excluded}
+    # After two explicit application EINs distinguish the entities, only the
+    # matched entity's certificate can control its deadline. Preserve the other
+    # original without spending the interpretation budget reading its date.
     due, reading = master.ok_certificate_expiration(raw, detail["name"], deadline=deadline, first_page_only=True)
     if not due:
         if len(choices) == 2 and reading != "Certificate interpretation allowance exhausted.":
@@ -447,23 +574,10 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
                        "The certificate's identity and stated expiration could not both be confirmed."}:
             return incomplete(reading)
         raise ValueError(f"Oklahoma document {latest['document']}: {reading}")
-    if status == "Expired" and due > date.today():
-        raise ValueError(f"Oklahoma filing {identifier} is Expired but document {latest['document']} "
-                         f"gives an expiration of {due.isoformat()}. Review the conflicting dates.")
-    second = None
-    if len(choices) == 2:
-        other = choices[1]
+    if second is not None and not paired_selection:
         try:
-            other_raw = verified_original(detail, scope, other["document"]) or fetch(other["document"])
-            second = PdfReader(io.BytesIO(other_raw))
-            if second.is_encrypted or str(len(second.pages)) != other.get("pages"):
-                return filing_review("The second document could not be verified against the filing history.")
             other_due, other_reading = master.ok_certificate_expiration(
                 other_raw, detail["name"], deadline=deadline, first_page_only=True)
-        except CertificateUnavailable as error:
-            return incomplete(str(error), other["document"])
-        except (TimeoutError, ConnectionError, http.client.IncompleteRead):
-            return incomplete("The paired certificate download was interrupted.", other["document"])
         except (ValueError, PdfReadError):
             return filing_review("The second document could not be verified.")
         if not other_due:
@@ -471,7 +585,10 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
                 return incomplete(f"Document {other['document']}: {other_reading}")
             return filing_review(f"Document {other['document']} could not confirm the same registration: {other_reading}")
         if other_due != due:
-            return filing_review(f"The certificates give different expirations ({due.isoformat()} and {other_due.isoformat()}).")
+            return filing_review("The certificates give different expirations and the attached applications do not establish one matching EIN/name and a different competing EIN.")
+    if status == "Expired" and due > date.today():
+        raise ValueError(f"Oklahoma filing {identifier} is Expired but document {latest['document']} "
+                         f"gives an expiration of {due.isoformat()}. Review the conflicting dates.")
     writer = PdfWriter()
     if not certificate_only:
         writer.add_page(PdfReader(io.BytesIO(state_snapshots.render_pdf(meta,pixels))).pages[0])
@@ -483,8 +600,12 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
         raise ValueError('The identity evidence pages do not belong to this filing.')
     for index in dict.fromkeys(identity_pages):
         writer.add_page(reader.pages[index])
+    if paired_selection and 1 not in identity_pages:
+        writer.add_page(reader.pages[1])
     if second is not None:
         writer.add_page(second.pages[0])
+        if paired_selection:
+            writer.add_page(second.pages[1])
     first = io.BytesIO()
     writer.write(first)
     selected = "matched the completed registry search" if scope.get("kind") == "ok-first-pass-v1" else "was selected by the user"
@@ -504,8 +625,16 @@ def recover(master, scope, detail, *, fetch=public_document, store=None, deadlin
         capture_note = "Original first page of the Oklahoma registration certificate. " + explanation
         note += " The evidence link opens the state certificate. " + explanation
     if second is not None:
-        note += f" Both {latest['date']} renewals (documents {latest['document']} and {other['document']}) confirm this expiration."
-        capture_note = "Original first pages of both same-date renewal certificates." + ("" if certificate_only else " Includes the matched registry detail.")
+        if paired_selection:
+            note += (f" Its attached application confirms {paired_selection['matched']['name']} and EIN {target}. "
+                     f"The other same-date certificate, document {other['document']}, is attached to an application for "
+                     f"{paired_selection['excluded']['name']}"
+                     + (f" (EIN {paired_selection['excluded']['ein']})" if paired_selection['excluded']['ein'] else "")
+                     + "; that document does not determine this organization's deadline. Both original certificates and application identity pages are retained.")
+            capture_note = "Original certificates and application identity pages for both same-date documents." + ("" if certificate_only else " Includes the matched registry detail.")
+        else:
+            note += f" Both {latest['date']} renewals (documents {latest['document']} and {other['document']}) confirm this expiration."
+            capture_note = "Original first pages of both same-date renewal certificates." + ("" if certificate_only else " Includes the matched registry detail.")
     asset = state_snapshots.asset_for(first.getvalue(), kind="source_pdf", state="OK", ein=scope["ein"],
                                       run_id=scope["id"], source_url=detail["url"], identifier=identifier,
                                       record_name=detail["name"], organization_name=name, public_text=note,

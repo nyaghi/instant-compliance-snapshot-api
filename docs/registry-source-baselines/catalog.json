@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:30:17.665442+00:00",
+  "updated_at": "2026-12-26T23:27:41.611887+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 2,
-  "not_cataloged_states": 36,
+  "cataloged_states": 3,
+  "not_cataloged_states": 35,
   "entries": [
     {
       "state": "AK",
@@ -195,9 +195,10 @@
     },
     {
       "state": "OK",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-26T22:45:40.558303+00:00",
+      "baseline_manifest": "testing/fixtures/ok-paired-applications-20261226/manifest.json",
+      "source_contract": "Public charity name search and ASP.NET charityDetail.aspx?id with Name/Status/Address and complete document/type/date/pages history; CharityDocs native PDF packets. Same-date certificates can name one entity while attached applications name different entities/EINs. Two current pairs plus one historical2015 pair retained. No portal migration demonstrated."
     },
     {
       "state": "OR",
