@@ -1,0 +1,49 @@
+{
+  "source_url": "https://charportal.dca.njoag.gov/CHR-Public-Details-Page/?id=f6a7fafc-9ea8-e411-80d1-005056903f20&t=1798310430487",
+  "at": "2026-12-26T21:01:10.078Z",
+  "observed": {
+    "after": {
+      "box": {
+        "bottom": 324.328125,
+        "height": 23.609375,
+        "left": 250.3125,
+        "right": 321.3125,
+        "top": 300.71875,
+        "width": 71,
+        "x": 250.3125,
+        "y": 300.71875
+      },
+      "clientWidth": 68,
+      "parent": {
+        "bottom": 324.34375,
+        "height": 24,
+        "left": 165,
+        "right": 333.953125,
+        "top": 300.34375,
+        "width": 168.953125,
+        "x": 165,
+        "y": 300.34375
+      },
+      "scrollWidth": 68,
+      "standing": {
+        "bottom": 324.453125,
+        "height": 24.328125,
+        "left": 354.734375,
+        "right": 455.203125,
+        "top": 300.125,
+        "width": 100.46875,
+        "x": 354.734375,
+        "y": 300.125
+      },
+      "value": "362171729"
+    },
+    "before": {
+      "clientWidth": 67,
+      "scrollWidth": 68,
+      "value": "362171729",
+      "width": 70.1875
+    },
+    "fits": true,
+    "nonOverlap": true
+  }
+}

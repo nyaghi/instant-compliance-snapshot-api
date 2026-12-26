@@ -284,7 +284,12 @@ def selected_capture(run, result, native, raw, fields, recover=False):
     page.goto.side_effect = goto
     values = {**fields, 'crsm_fiscalyearenddate_datepicker_description': '',
               '_source_schema': 'crsm_charitypublic', '_source_record_id': run.source_detail_hints[run.ein]['public_record_id']}
-    page.evaluate.side_effect = lambda js: copy.deepcopy(values) if js == visuals.NJ_VISIBLE_FIELDS else native['fields']['geometry']
+    def evaluate(js,*args):
+        if js==visuals.NJ_VISIBLE_FIELDS:return copy.deepcopy(values)
+        if js==visuals.NJ_PREPARE_READABLE_FIELDS:
+            return {key:native['readability'][key] for key in ['einFits','nameFits','credentialFits','valueUnchanged']}
+        return native['fields']['geometry']
+    page.evaluate.side_effect = evaluate
     text = '\n'.join(str(x) for x in values.values())
     page.inner_text.return_value = text
     with Image.open(io.BytesIO(raw)) as im:
@@ -378,7 +383,8 @@ def run(args):
                             record = capture['details'][0]
                             raw_status = record['fields']['crsm_filestanding']
                             row['raw_status'] = raw_status
-                            native_folder = root / args.native_folder / f'org-{number:03}'
+                            is_unnumbered=m.nj_exact_ein_exempt_row(grid,ein) is not None
+                            native_folder = root / ('nj100-standalone' if is_unnumbered else args.native_folder) / f'org-{number:03}'
                             native = load(native_folder / 'capture.json')
                             image = (native_folder / 'native.png').read_bytes()
                             assert digest(image) == native['image_sha256']

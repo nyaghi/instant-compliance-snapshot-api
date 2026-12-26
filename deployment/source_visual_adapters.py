@@ -2629,6 +2629,24 @@ NJ_VISIBLE_GEOMETRY = '''()=>{
    &&(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top);
 }'''
 
+NJ_PREPARE_READABLE_FIELDS = '''arg=>{
+ const ein=document.querySelector('#crsm_federalein'),name=document.querySelector('#crsm_name'),credential=document.querySelector('#crsm_registrationnumber');
+ if(!ein||!name||!credential||!ein.readOnly||!credential.readOnly||!ein.getClientRects().length)return null;
+ const original=ein.value,before={clientWidth:ein.clientWidth,scrollWidth:ein.scrollWidth};
+ let resized=false;
+ // Preserve the native value and control. The portal's narrow input can cut
+ // off the final digit even when the EIN and standing boxes do not overlap.
+ for(let attempt=0;arg?.prepare!==false&&attempt<2&&ein.scrollWidth>ein.clientWidth;attempt++){
+  const width=Math.ceil(parseFloat(getComputedStyle(ein).width)+ein.scrollWidth-ein.clientWidth+4);
+  ein.style.setProperty('width',width+'px','important');
+  ein.style.setProperty('min-width',width+'px','important');
+  ein.style.setProperty('max-width','none','important');resized=true;
+ }
+ const fits=el=>!!el.getClientRects().length&&el.scrollWidth<=el.clientWidth+0.1&&(el.tagName!=='TEXTAREA'||el.scrollHeight<=el.clientHeight+1);
+ return {einFits:fits(ein),nameFits:fits(name),credentialFits:fits(credential),valueUnchanged:ein.value===original,
+  resized,before,after:{clientWidth:ein.clientWidth,scrollWidth:ein.scrollWidth}};
+}'''
+
 def capture_selected_nj_source(master,result,run,deadline):
  """Original selected NJ detail; visible input values bind pixels, not API JSON."""
  expected_ein=run.ein
@@ -2714,6 +2732,11 @@ def capture_selected_nj_source(master,result,run,deadline):
             or fields['accountnumber']!=hint.get('registration') or fields['crsm_filestanding']!=hint.get('raw_status')))
         or not (public_summary or re.fullmatch(r'\d{1,2}/\d{1,2}/\d{4}',fields['crsm_fiscalyearenddate_datepicker_description']) or fields['crsm_fiscalyearenddate_datepicker_description']=='' and master.nj_completed_future_detail(page.content(),expected_ein,fields['accountnumber']))):
      fact['outcome']='record_binding_failed';return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1696:45:return',None)
+    if public_summary:
+     readability=page.evaluate(NJ_PREPARE_READABLE_FIELDS)
+     fact['field_readability']=readability
+     if not isinstance(readability,dict) or not all(readability.get(key) is True for key in ('einFits','nameFits','credentialFits','valueUnchanged')):
+      fact['outcome']='critical_field_text_clipped';return
     if workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1697:7:evaluate',page.evaluate,locals(), NJ_VISIBLE_GEOMETRY) is not True:fact['outcome']='selected_fields_overlap';return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1697:96:return',None)
     text=workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1698:9:inner_text',page.inner_text,locals(), 'body',timeout=max(1,int((stop-time.monotonic()-1)*1000)))
     if re.search('verify you are human|user validation required|access denied|just a moment',text,re.I):fact['outcome']='source_verification_pending';return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1699:150:return',None)
@@ -2730,6 +2753,11 @@ def capture_selected_nj_source(master,result,run,deadline):
      fact['capture_recovery']='same_selected_record_once'
      raw=page.screenshot(type='jpeg',quality=75,full_page=True,timeout=max(1,int(min(4,stop-time.monotonic()-1)*1000)))
     fact['capture_ms']=round((time.perf_counter()-begin)*1000,2);run.capture_ms+=fact['capture_ms']
+    if public_summary:
+     after_readability=page.evaluate(NJ_PREPARE_READABLE_FIELDS,{'prepare':False})
+     fact['field_readability_after']=after_readability
+     if not isinstance(after_readability,dict) or not all(after_readability.get(key) is True for key in ('einFits','nameFits','credentialFits','valueUnchanged')):
+      fact['outcome']='critical_field_text_clipped_after_capture';return
     if page.url!=hint['url'] or workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1705:32:evaluate',page.evaluate,locals(), NJ_VISIBLE_FIELDS)!=fields or workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1705:76:evaluate',page.evaluate,locals(), NJ_VISIBLE_GEOMETRY) is not True or workflow_call('deployment/source_visual_adapters.py:capture_selected_nj_source:1705:126:inner_text',page.inner_text,locals(), 'body',timeout=max(1,int((stop-time.monotonic()-.5)*1000)))!=text:fact['outcome']='source_changed_during_capture';return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1705:256:return',None)
     if time.monotonic()+.5>=stop:fact['outcome']='capture_completed_too_late';return trace_return('deployment/source_visual_adapters.py:capture_selected_nj_source:1706:78:return',None)
     # Metadata describes visible original values; source pixels are never redrawn.

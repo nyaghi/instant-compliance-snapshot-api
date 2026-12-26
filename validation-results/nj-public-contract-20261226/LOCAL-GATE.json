@@ -1,7 +1,7 @@
 {
   "state": "NJ",
-  "candidate_release": "29.2ABW",
-  "reviewed_at": "2026-12-26T20:41:24.070085+00:00",
+  "candidate_release": "29.2ABX",
+  "reviewed_at": "2026-12-26T21:22:52.002743+00:00",
   "local_gate_passed": true,
   "required_qualified_distinct_organizations": 100,
   "qualified_complete_path_replay_organizations": 106,
@@ -57,7 +57,7 @@
     "Synthetic one-digit input conflict on an unchanged real source record",
     "External address-corroboration unavailability on the real missing-EIN record"
   ],
-  "focused_test_methods": 30,
+  "focused_test_methods": 34,
   "focused_test_failures": 0,
   "legacy_public_query_methods_passed": 15,
   "legacy_test_limitations": [
@@ -75,10 +75,20 @@
   "evidence_directory": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis",
   "fresh_candidate_live_checks_completed": 0,
   "evidence_reports": [
-    "nj100-abw-gate/SUMMARY.json",
-    "nj-supplemental-abw-gate/SUMMARY.json",
+    "nj100-abx-gate/SUMMARY.json",
+    "nj-supplemental-abx-gate/SUMMARY.json",
     "NJ-PAGINATION-REPLAY.json",
-    "NJ-FOCUSED-RELEASE-TESTS.txt",
+    "NJ-ABX-FOCUSED-TESTS.txt",
     "NJ-LEGACY-RELEASE-TESTS.txt"
-  ]
+  ],
+  "readability_correction": {
+    "prior_full_quality_claim_withdrawn": true,
+    "prior_release": "29.2ABW",
+    "failed_first_live_case": 100,
+    "original_failure_preserved": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\live30\\affected-ABW-100",
+    "new_numbered_readable_native_captures": 77,
+    "existing_empty_and_unnumbered_source_paths": 29,
+    "no_additional_organization_credit_for_refresh": true,
+    "critical_fields": "Full name, nine-digit EIN, credential and selected source standing; source values unchanged. Before/after value-fit and non-overlap guards; archive retains original pixels."
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "number": 100,
+  "organization": {
+    "ein": "362171729",
+    "name": "Easter Seals Inc.",
+    "sourceRow": 403,
+    "states": "all",
+    "number": 100
+  },
+  "at": "2026-12-26T21:09:59.714Z",
+  "source_url": "https://charportal.dca.njoag.gov/CHR-Public-Details-Page/?id=f6a7fafc-9ea8-e411-80d1-005056903f20&t=1798310430487",
+  "readability": {
+    "after": {
+      "clientWidth": 73,
+      "scrollWidth": 73
+    },
+    "before": {
+      "clientWidth": 67,
+      "scrollWidth": 68
+    },
+    "credentialFits": true,
+    "einFits": true,
+    "nameFits": true,
+    "resized": true,
+    "valueUnchanged": true
+  },
+  "fields": {
+    "credential": "CH0475600",
+    "credentialFits": true,
+    "ein": "362171729",
+    "einClientWidth": 73,
+    "einFits": true,
+    "einReadonly": true,
+    "einScrollWidth": 73,
+    "financialStatementFye": "2011-12-31T05:00:00.0000000",
+    "geometry": true,
+    "name": "EASTER SEALS INC",
+    "nameFits": true,
+    "status": "Compliant",
+    "statusDisabled": true,
+    "statusReadonly": true,
+    "url": "https://charportal.dca.njoag.gov/CHR-Public-Details-Page/?id=f6a7fafc-9ea8-e411-80d1-005056903f20&t=1798310430487"
+  },
+  "html_sha256": "db95a1896717d013a4eae70e39bb476fda0b1c397346adf469b3a8abed901b92",
+  "image_sha256": "55f9c5de535329e0c197aa15cb438da18b034ea964a6d150d000563753231ba6",
+  "image_bytes": 160671,
+  "source_grid_capture": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/nj100-source/org-100/attempt-01/capture.json",
+  "scope": "Fresh native source detail with the existing readonly EIN control sized to fit; values unchanged. Native pixels and browser-exposed DOM retained; original HTTP source separately preserved. Not a deployed candidate live check."
+}

@@ -44,7 +44,7 @@ When a live validation cohort is requested, the standing target is **30 distinct
 - If the first ten live runs reveal recurring or thematic product failures, halt expansion, diagnose and fix the demonstrated issue, validate locally, recheck affected cases separately and resume the preserved cohort. Restart only when the user explicitly requests it. Do not carry unresolved product failures forward as passes.
 - Distinguish offline replay/simulation from fresh live registry checks. Preserve first passes separately from automatic recovery, retries and manual interventions.
 - Verify deployed API, workers, frontend and connector versions when relevant. A local pass is not a deployment or live pass.
-- Inspect original source evidence for identity, status, dates and readability. A link or successful download alone is not evidence-quality or independent-accuracy validation.
+- Inspect original source evidence for identity, status, dates and readability. A link or successful download alone is not evidence-quality or independent-accuracy validation. Verify that complete critical values fit visibly in the saved page; a full DOM value, correct hash or non-overlapping boxes does not prove that every digit is readable.
 - Record discovery and execution times. Compare like-for-like baselines, inspect slow states and disclose unresolved limitations. Do not infer causation or claim speed improvements from unmatched runs.
 - Use one operator during timed browser runs. Do not run builds, tests, deployments, source probes or unrelated work during a timed run. Verify placement when browser coordination or geometry changes.
 

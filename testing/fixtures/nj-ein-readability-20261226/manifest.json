@@ -1,0 +1,22 @@
+{
+  "state": "NJ",
+  "independent_organization": "Easter Seals Inc.",
+  "ein": "362171729",
+  "original_deployed_build": "da64a12f45902f8d6f54710b3848cb45da5ebb25",
+  "source_pdf": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\live30\\affected-ABW-100\\NJ-selected.pdf",
+  "source_pdf_sha256": "d786d9303d381f421d910da851436aba6d386b9619db0bcfa0ed3ccf53996937",
+  "image_sha256": "8d89146f5c4804dea0dc7f59aad3598dde7240a387becfcc35021e781d4f483c",
+  "original_pixels": "Exact decoded DCT stream from the unchanged first live PDF; no image editing.",
+  "observed_failure": "All9EIN digits were present in DOM, but scrollWidth68 exceeded clientWidth67. Non-overlap alone did not prove readability.",
+  "counting": "Same organization as original100case100; no additional organization credit.",
+  "readable_files": [
+    {
+      "file": "readable-capture.json",
+      "sha256": "0a5ef93c034495891d214edc4a7de4ea95615f62a930b9535302a034adb9564d"
+    },
+    {
+      "file": "readable-native.jpg",
+      "sha256": "55f9c5de535329e0c197aa15cb438da18b034ea964a6d150d000563753231ba6"
+    }
+  ]
+}

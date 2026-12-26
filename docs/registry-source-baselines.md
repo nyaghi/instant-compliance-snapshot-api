@@ -44,3 +44,10 @@ file integrity and must not alone establish a source defect.
 A detected structural change needs a short before/after record and a
 source-backed regression. Do not mark a new baseline verified solely because
 the home page loads. There is no scheduled monitor or automatic alert configured.
+
+For capture qualification, check complete visible critical values before and after
+the image: names, full EIN/registration identifiers, selected status and relevant
+dates. Preserve first failed captures. DOM completeness, file integrity and
+non-overlap are separate checks from readable text fit. If a source control clips
+a value, size only that existing control without changing its text, preserve the
+unadjusted source, and validate the resulting native pixels.
