@@ -1,0 +1,77 @@
+"""Three actual oversized-query failures; supplemental planner guards separate."""
+import ast, hashlib, json, re, subprocess, unittest
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+from unittest.mock import patch
+from playwright.sync_api import sync_playwright
+import registry_snapshot_server as m
+from deployment.state_snapshots import CaptureRun
+
+ROOT=Path(__file__).resolve().parents[1]
+FIX=ROOT/'testing/fixtures/ar-broad-generated-20261226'
+
+class BroadGenerated(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pw=sync_playwright().start()
+        chrome=Path('C:/Program Files/Google/Chrome/Application/chrome.exe')
+        cls.browser=cls.pw.chromium.launch(headless=True,executable_path=str(chrome) if chrome.exists() else None,proxy={'server':'http://127.0.0.1:9'})
+        source=subprocess.check_output(['git','show','2d04e87511f646d3e4cbba3276ab77afd647c161:registry_snapshot_server.py'],cwd=ROOT).decode('utf8')
+        node=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef)and n.name=='ar_reviewed_search_plan')
+        env=dict(vars(m));exec(compile(ast.Module(body=[node],type_ignores=[]),'<deployed-ABX-plan>','exec'),env)
+        cls.old=staticmethod(env['ar_reviewed_search_plan'])
+    @classmethod
+    def tearDownClass(cls):cls.browser.close();cls.pw.stop()
+    def lookup(self,case,prior=False):
+        inputs={x['query']:x for x in case['queries']};missing=[];used=[]
+        ctx=self.browser.new_context()
+        def route(r):
+            if r.request.resource_type!='document'or urlsplit(r.request.url).hostname!='sos-corp-search.ark.org':r.abort();return
+            term=parse_qs(urlsplit(r.request.url).query).get('name',[''])[0]
+            if not term:raw=(FIX/'supporting-search-form.html').read_bytes()
+            elif term not in inputs:missing.append(term);r.abort();return
+            else:
+                item=inputs[term];raw=(FIX/item['file']).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),item['sha256']);used.append(term)
+            r.fulfill(status=200,content_type='text/html',headers={'Content-Security-Policy':"script-src 'none';connect-src 'none'"},body=raw)
+        ctx.route('**/*',route);page=ctx.new_page()
+        token=m.REVIEWED_NAME_CONTEXT.set({case['ein']:tuple(case['aliases'])})
+        try:
+            with CaptureRun(case['name'],case['ein'],'AR'),patch.object(m,'CAPTURE_EVIDENCE_SCREENSHOTS',False),patch.object(m,'initial_source_call',side_effect=lambda state,fn,*a,**k:fn(*a,**k)),patch.object(m,'identity_fetch',side_effect=OSError('Auxiliary transport unavailable in offline source replay')):
+                if prior:
+                    with patch.object(m,'ar_reviewed_search_plan',new=self.old):result=m.search_ar_precise(page,m.checker.Organization(case['name'],case['ein']))
+                else:result=m.search_ar_precise(page,m.checker.Organization(case['name'],case['ein']))
+        finally:m.REVIEWED_NAME_CONTEXT.reset(token);ctx.close()
+        self.assertFalse(missing,missing)
+        return result,used
+    def test_three_real_failures_before_and_after(self):
+        cases=json.loads((FIX/'manifest.json').read_text(encoding='utf8'))['cases']
+        self.assertEqual(len({x['ein']for x in cases}),3)
+        for case in cases:
+            with self.subTest(ein=case['ein']):
+                before,old=self.lookup(case,True);after,new=self.lookup(case)
+                self.assertFalse(before.success);self.assertEqual(before.status_reason,'AR_REQUIRED_SEARCH_INCOMPLETE')
+                self.assertTrue(after.success);self.assertEqual(after.status,m.checker.STATUS_NOT_REGISTERED)
+                self.assertTrue(set(old)&{'Public','Research','Family','Health'})
+                self.assertFalse(set(new)&{'Public','Research','Family','Health'})
+                self.assertTrue(new)
+    def test_literal_one_word_identities_remain_required(self):
+        # Supplemental inputs, never organization/source coverage credit.
+        for word in ['Public','Research','Family','Health']:
+            for name in [word,word+' Foundation, Inc.']:
+                with self.subTest(name=name):
+                    org=m.checker.Organization(name,'123456789')
+                    plan,_=m.ar_reviewed_search_plan(org,[word])
+                    self.assertIn(word,plan)
+        org=m.checker.Organization('Resilient Coders, Inc.','123456789')
+        plan,_=m.ar_reviewed_search_plan(org,['Resilient','Coders'])
+        self.assertIn('Resilient',plan);self.assertIn('Coders',plan)
+    def test_runtime_change_is_only_the_ar_retrieval_plan(self):
+        old=ast.parse(subprocess.check_output(['git','show','2d04e87511f646d3e4cbba3276ab77afd647c161:registry_snapshot_server.py'],cwd=ROOT).decode('utf8'))
+        new=ast.parse((ROOT/'registry_snapshot_server.py').read_text(encoding='utf8'))
+        a={n.name:ast.dump(n)for n in old.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
+        b={n.name:ast.dump(n)for n in new.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
+        self.assertEqual(set(a),set(b))
+        self.assertEqual({k for k in a if a[k]!=b[k]},{'ar_reviewed_search_plan'})
+
+if __name__=='__main__':unittest.main()

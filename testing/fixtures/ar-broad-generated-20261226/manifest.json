@@ -1,0 +1,197 @@
+{
+  "scope": "Three distinct real source-backed Arkansas query plans; native DOM replay, not original HTTP response replay. Browser-supplied hidden fields may be redacted.",
+  "cases": [
+    {
+      "number": 50,
+      "name": "American Public Media Group",
+      "ein": "363503764",
+      "aliases": [],
+      "queries": [
+        {
+          "query": "American Public Media",
+          "file": "50-01.html",
+          "sha256": "4deb45ecf29950266b42989e3376efd4b48e3f35a888489e18d8432998fc42aa",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/50-query-03.html",
+          "original_sha256": "77e2e688b2b5a2a4868316a7c6316f17f6db4a8318c374e545d88e53b5411805",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=American+Public+Media",
+          "captured_at": "2026-12-26T22:17:42.384Z",
+          "counts": null,
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "public media group",
+          "file": "50-02.html",
+          "sha256": "a22e63de86fe97d46c67f12b502d0b606e29ebe230e32f463fe02f610d993ed8",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/50-query-04.html",
+          "original_sha256": "c79b0947371addff22cc3121f81a29bc9f354c997345df6ecd3ecc731d1109b4",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=public+media+group",
+          "captured_at": "2026-12-26T22:17:50.542Z",
+          "counts": [
+            "Showing 1 to 1 of 1 entries"
+          ],
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "public media",
+          "file": "50-03.html",
+          "sha256": "ff988a59e6c6721e55b962382553a709be5b892c71054046630f9803106bb7c5",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/50-query-05.html",
+          "original_sha256": "61da72af0c921ca1f929e1e71a43ba1e638117b8b3c86afeb72afcf1c3a4bd80",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=public+media",
+          "captured_at": "2026-12-26T22:17:58.501Z",
+          "counts": [
+            "Showing 1 to 2 of 2 entries"
+          ],
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "Public",
+          "file": "50-04.html",
+          "sha256": "98d934732e7435e452788ed26a9ed011bf70603ae2e20d90739837a504560caf",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/50-query-06.html",
+          "original_sha256": "9840f18a09680ddf2480da67972b882454f153f988b34be731a01d462685740a",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=Public",
+          "captured_at": "2026-12-26T22:18:09.084Z",
+          "counts": [
+            "Showing 1 to 50 of 138 entries"
+          ],
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "American Public-Media Group",
+          "file": "50-05.html",
+          "sha256": "4deb45ecf29950266b42989e3376efd4b48e3f35a888489e18d8432998fc42aa",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/50-query-07.html",
+          "original_sha256": "77e2e688b2b5a2a4868316a7c6316f17f6db4a8318c374e545d88e53b5411805",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=American+Public-Media+Group",
+          "captured_at": "2026-12-26T22:18:18.959Z",
+          "counts": null,
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        }
+      ]
+    },
+    {
+      "number": 54,
+      "name": "Cave Research Foundation, Inc.",
+      "ein": "316052842",
+      "aliases": [],
+      "queries": [
+        {
+          "query": "cave research",
+          "file": "54-01.html",
+          "sha256": "4deb45ecf29950266b42989e3376efd4b48e3f35a888489e18d8432998fc42aa",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/54-query-01.html",
+          "original_sha256": "77e2e688b2b5a2a4868316a7c6316f17f6db4a8318c374e545d88e53b5411805",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=cave+research",
+          "captured_at": "2026-12-26T22:17:20.645Z",
+          "counts": null,
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "Cave-Research Foundation",
+          "file": "54-02.html",
+          "sha256": "4deb45ecf29950266b42989e3376efd4b48e3f35a888489e18d8432998fc42aa",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/54-query-02.html",
+          "original_sha256": "77e2e688b2b5a2a4868316a7c6316f17f6db4a8318c374e545d88e53b5411805",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=Cave-Research+Foundation",
+          "captured_at": "2026-12-26T22:17:31.914Z",
+          "counts": null,
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "Cave Research Foundation",
+          "file": "54-03.html",
+          "sha256": "4deb45ecf29950266b42989e3376efd4b48e3f35a888489e18d8432998fc42aa",
+          "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ar-current-source\\54-full.html",
+          "original_sha256": "77e2e688b2b5a2a4868316a7c6316f17f6db4a8318c374e545d88e53b5411805",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=Cave+Research+Foundation",
+          "captured_at": "2026-12-26T22:15:44.512Z",
+          "counts": null,
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "Research",
+          "file": "54-04.html",
+          "sha256": "0bec2ee78da979fde64112dcfd2d4b5c01b7c76499c788219c569bbb82fb8d45",
+          "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ar-current-source\\54-research.html",
+          "original_sha256": "bf6a3ecd07650943946dfda2272df75f63f2d23d8947255f5b86f254d579be06",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=Research",
+          "captured_at": "2026-12-26T22:16:06.205Z",
+          "counts": [
+            "Showing 1 to 50 of 231 entries"
+          ],
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "name": "Family Health International",
+      "ein": "237413005",
+      "aliases": [],
+      "queries": [
+        {
+          "query": "Family Health International",
+          "file": "65-01.html",
+          "sha256": "4deb45ecf29950266b42989e3376efd4b48e3f35a888489e18d8432998fc42aa",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/65-query-08.html",
+          "original_sha256": "77e2e688b2b5a2a4868316a7c6316f17f6db4a8318c374e545d88e53b5411805",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=Family+Health+International",
+          "captured_at": "2026-12-26T22:18:28.026Z",
+          "counts": null,
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "family health",
+          "file": "65-02.html",
+          "sha256": "9fb7f5394d0f5ae578e4d0825378fd1b6c399e7722df85d4f2debcc871322c88",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/65-query-09.html",
+          "original_sha256": "daec025563c7a0ac1d55014c4e851a10f7ff158376616de233923d91086bc553",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=family+health",
+          "captured_at": "2026-12-26T22:18:37.784Z",
+          "counts": [
+            "Showing 1 to 4 of 4 entries"
+          ],
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "Family-Health International",
+          "file": "65-03.html",
+          "sha256": "4deb45ecf29950266b42989e3376efd4b48e3f35a888489e18d8432998fc42aa",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/65-query-10.html",
+          "original_sha256": "77e2e688b2b5a2a4868316a7c6316f17f6db4a8318c374e545d88e53b5411805",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=Family-Health+International",
+          "captured_at": "2026-12-26T22:18:47.355Z",
+          "counts": null,
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "Family",
+          "file": "65-04.html",
+          "sha256": "4157d90c1043bea4cdcc756053b7451a5ce89af80595cd130318029a2717970f",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/65-query-11.html",
+          "original_sha256": "4d6a9dd6eba3f463428f92a451cd30ea3abc5a3fce31fab3fce0ee398ac8a880",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=Family",
+          "captured_at": "2026-12-26T22:18:57.636Z",
+          "counts": [
+            "Showing 1 to 50 of 152 entries"
+          ],
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        },
+        {
+          "query": "Health",
+          "file": "65-05.html",
+          "sha256": "d2b2cb816c052b66a882feefdb5cf3d9f0d628684cb97c6026969ac1b943b3f2",
+          "original_path": "C:/Users/nyagh/AppData/Local/CharityClarityQA/random100-all38-20261226-abv/diagnosis/ar-current-source/65-query-12.html",
+          "original_sha256": "c1b78aae02f9ec7848c86b9b407d5c57f436a53424f6f4709088b80aa30582a5",
+          "source_url": "https://sos-corp-search.ark.org/charity/results?name=Health",
+          "captured_at": "2026-12-26T22:19:08.582Z",
+          "counts": [
+            "Showing 1 to 50 of 250 entries"
+          ],
+          "sanitization": "Anonymous session CSRF meta token removed; organization fields/rows unchanged."
+        }
+      ]
+    }
+  ]
+}

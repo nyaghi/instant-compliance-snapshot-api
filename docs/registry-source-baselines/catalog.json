@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T19:36:02.100440+00:00",
+  "updated_at": "2026-12-26T22:30:17.665442+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 1,
-  "not_cataloged_states": 37,
+  "cataloged_states": 2,
+  "not_cataloged_states": 36,
   "entries": [
     {
       "state": "AK",
@@ -20,9 +20,10 @@
     },
     {
       "state": "AR",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-26T22:30:17.665442+00:00",
+      "baseline_manifest": "testing/fixtures/ar-broad-generated-20261226/manifest.json",
+      "source_contract": "Anonymous charity name form; bound /charity/results?name=...; Name/Type/Status/Registration Date grid,50visible rows per page,250-record refinement alert. No portal migration demonstrated; current failures concern generated query breadth."
     },
     {
       "state": "CA",

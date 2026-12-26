@@ -27,3 +27,4 @@ testing/fixtures/ar-optional-word-20261225/** -text -whitespace
 testing/fixtures/nj-public-contract-20261226/** -text
 testing/fixtures/nj-missing-ein-20261226/** -text
 testing/fixtures/nj-ein-readability-20261226/** -text
+testing/fixtures/ar-broad-generated-20261226/** -text -whitespace

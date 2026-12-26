@@ -1,0 +1,480 @@
+{
+  "local_gate_passed": true,
+  "release": "29.2ABY",
+  "at": "2026-12-26T22:49:10.769974+00:00",
+  "mode": "Offline full-master replay of independent organization-specific original AR evidence; not fresh deployed checks.",
+  "qualified_complete_path_replay_organizations": 102,
+  "source_field_status_date_and_original_byte_audits": 102,
+  "status_counts": {
+    "Current": 71,
+    "Unable to Confirm": 4,
+    "Delinquent": 7,
+    "Not Registered": 17,
+    "Closed / Withdrawn / Canceled": 3
+  },
+  "source_queries": 245,
+  "native_images": {
+    "total": 85,
+    "prior_exact_hash_OCR_reviews": 81,
+    "current_visual_reviews": 4,
+    "readable": 85
+  },
+  "runtime_modules": {
+    "registry_snapshot_server.py": "033046133dcd252677c8932ce58396a550dff76e613b0e4d6ca6176d0a8ade05",
+    "deployment/ar_returned_rows.py": "cb876695cb8264193ee0a175db7d5e55d2bd55a73e7ba70f63c705748a728cb0",
+    "deployment/validated_search_history.py": "4f846be37d689b4cea234a58657fcab6b9335c489bf7a6067839f3fe57364309",
+    "deployment/post-run-recovery.js": "1db4d288a5d54c290af9e1cf54cf2ae63b9c52ad59055a2170d665a3fca2588b"
+  },
+  "release_environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\nyagh\\AppData\\Local\\Python\\pythoncore-3.12-64\\python.exe",
+    "dependencies": [
+      {
+        "name": "playwright",
+        "expected": "1.51.0",
+        "actual": "1.51.0",
+        "match": true
+      },
+      {
+        "name": "pillow",
+        "expected": "11.1.0",
+        "actual": "11.1.0",
+        "match": true
+      },
+      {
+        "name": "pypdf",
+        "expected": "5.3.1",
+        "actual": "5.3.1",
+        "match": true
+      },
+      {
+        "name": "pdfplumber",
+        "expected": "0.11.9",
+        "actual": "0.11.9",
+        "match": true
+      },
+      {
+        "name": "curl_cffi",
+        "expected": "0.15.0",
+        "actual": "0.15.0",
+        "match": true
+      },
+      {
+        "name": "rapidocr-onnxruntime",
+        "expected": "1.4.4",
+        "actual": "1.4.4",
+        "match": true
+      },
+      {
+        "name": "reportlab",
+        "expected": "4.4.9",
+        "actual": "4.4.9",
+        "match": true
+      },
+      {
+        "name": "tzdata",
+        "expected": "2026.3",
+        "actual": "2026.3",
+        "match": true
+      },
+      {
+        "name": "beautifulsoup4",
+        "expected": "4.15.0",
+        "actual": "4.15.0",
+        "match": true
+      },
+      {
+        "name": "soupsieve",
+        "expected": "4.1.6",
+        "actual": "4.1.6",
+        "match": true
+      },
+      {
+        "name": "typing-extensions",
+        "expected": "4.16.0",
+        "actual": "4.16.0",
+        "match": true
+      }
+    ],
+    "passed": true
+  },
+  "focused_test_methods": 85,
+  "portable_regression_methods": 3,
+  "critical_source_conditions": {
+    "visible_human_verification_heading": {
+      "eins": [
+        "131760110",
+        "593178628",
+        "521902264"
+      ],
+      "proof": "testing/fixtures/post100-ar-verification-20261225/receipts.json; original blocked captures plus recovered source contexts, counted once"
+    },
+    "pagination_contract": {
+      "eins": [
+        "131685039",
+        "274595107",
+        "521497470"
+      ],
+      "proof": "testing/fixtures/ar-returned-contract-20261225/pagination-receipts.json; 220 remains incomplete under unchanged cap;51/53 full native rows; actual widget forward/back offline"
+    },
+    "source_access_failure": {
+      "eins": [
+        "208497991",
+        "952962604",
+        "954300662",
+        "821981944",
+        "271067272",
+        "134141945",
+        "742553144",
+        "460422673",
+        "061504413",
+        "520886495",
+        "742162248",
+        "203395198",
+        "411802412",
+        "540505965",
+        "130552040",
+        "160743140",
+        "060646959",
+        "204773044",
+        "131789318",
+        "450541654",
+        "521089824",
+        "954132414",
+        "611717498",
+        "150532239",
+        "135660870",
+        "471559027",
+        "043400617",
+        "030179424",
+        "522275294",
+        "941156266",
+        "260322088",
+        "391534049",
+        "390806261",
+        "760183954",
+        "530183181",
+        "133408731",
+        "831740146",
+        "540506321",
+        "042103606",
+        "237220654",
+        "521832634",
+        "910236600",
+        "135562976",
+        "320077563",
+        "351044585",
+        "952102389",
+        "912107518",
+        "540901256",
+        "133377893"
+      ],
+      "proof": "49 historical own-source blocks preserved separately;48 now have healthy usable evidence. Vivent remains a separate bounded-pagination adverse control; no blocked input counted in101."
+    },
+    "completed_no_record": {
+      "eins": [
+        "521332737",
+        "871077210",
+        "208497991",
+        "742162248",
+        "204773044",
+        "450541654",
+        "760183954",
+        "042103606",
+        "237220654",
+        "952102389",
+        "540901256",
+        "992255770",
+        "362177139",
+        "463169470",
+        "460689949",
+        "274595107"
+      ],
+      "proof": "Independent own-source field, completed-query, native-byte and full-master replay audit on frozen ABS."
+    },
+    "competing_records": {
+      "eins": [
+        "272258044",
+        "237124261",
+        "862260246",
+        "992255770",
+        "131685039",
+        "362177139",
+        "521497470",
+        "953526934",
+        "463169470",
+        "274595107",
+        "231352688",
+        "410948382"
+      ],
+      "proof": "Original distinct native returned records and full-master selection"
+    },
+    "plausible_or_truncated_identity": {
+      "eins": [
+        "363258696",
+        "351044585",
+        "862260246",
+        "231352688"
+      ],
+      "proof": "Independent own-source field, completed-query, native-byte and full-master replay audit on frozen ABS."
+    },
+    "reviewed_alias_or_changed_legal_name": {
+      "eins": [
+        "131760110",
+        "231352688",
+        "742436920"
+      ],
+      "proof": "Own original returned names vs entered names and reviewed aliases; no generated names"
+    },
+    "current": {
+      "eins": [
+        "042104021",
+        "341747398",
+        "811103989",
+        "942495035",
+        "881295292",
+        "952962604",
+        "954300662",
+        "821981944",
+        "271067272",
+        "134141945",
+        "742553144",
+        "460422673",
+        "061504413",
+        "520886495",
+        "203395198",
+        "411802412",
+        "540505965",
+        "130552040",
+        "060646959",
+        "521089824",
+        "954132414",
+        "611717498",
+        "150532239",
+        "135660870",
+        "471559027",
+        "043400617",
+        "030179424",
+        "522275294",
+        "941156266",
+        "260322088",
+        "390806261",
+        "300580814",
+        "530183181",
+        "133408731",
+        "831740146",
+        "540506321",
+        "521832634",
+        "910236600",
+        "135562976",
+        "320077563",
+        "591361955",
+        "930386858",
+        "464183160",
+        "136162659",
+        "237124261",
+        "420703280",
+        "912107518",
+        "133377893",
+        "593178628",
+        "521902264",
+        "951644037",
+        "815338932",
+        "566049935",
+        "131685039",
+        "480667209",
+        "546054289",
+        "061484961",
+        "521497470",
+        "912003533",
+        "953526934",
+        "470376606",
+        "352528741",
+        "363203648",
+        "050493226",
+        "237147797",
+        "540536100",
+        "742436920",
+        "590936101",
+        "952264067",
+        "410948382",
+        "582060131"
+      ],
+      "proof": "Independent own-source field, completed-query, native-byte and full-master replay audit on frozen ABS."
+    },
+    "not_current": {
+      "eins": [
+        "272258044",
+        "954671812",
+        "160743140",
+        "131789318",
+        "131760110",
+        "363432023",
+        "861206324"
+      ],
+      "proof": "Independent own-source field, completed-query, native-byte and full-master replay audit on frozen ABS."
+    },
+    "initial202_readiness": {
+      "eins": [
+        "030179424",
+        "208497991",
+        "871077210"
+      ],
+      "proof": "Unchanged actual source network metadata, not HTML; UI loading-transition tests supplemental. Existing source wait preserved."
+    },
+    "unavailable_form": {
+      "eins": [
+        "231352688",
+        "521497470",
+        "871077210"
+      ],
+      "proof": "Three independently evidenced prior deployed no-form failures, one browser first/recovery plus two focused API/worker diagnosis calls. Original failures retained; typed unavailable-form and recovery boundary regressions supplement complete100-source replays. Native missing DOM is not reconstructed."
+    },
+    "recorded_form_return": {
+      "eins": [
+        "871077210",
+        "300580814",
+        "521332737"
+      ],
+      "proof": "Three independently captured actual302-to-cleared-form contexts; two separately complete negative prefixes and one positive-row contrast. Failed query remains incomplete. Permanent original-byte prior/candidate regression and adversarial prefix guards."
+    },
+    "closed": {
+      "eins": [
+        "611159549",
+        "203950855",
+        "526468495"
+      ],
+      "proof": "Independent own-source field, completed-query, native-byte and full-master replay audit on frozen ABS."
+    },
+    "rate_limit_refusal": {
+      "eins": [
+        "411802412",
+        "540505965",
+        "742162248"
+      ],
+      "proof": "Three independently captured HTTP429 original notices, permanent prior/candidate regression, source-unavailable classification and no internal fanout. All three later obtained healthy own-source results."
+    },
+    "source_recovery": {
+      "eins": [
+        "208497991",
+        "411802412",
+        "540505965"
+      ],
+      "proof": "Own historical failures plus independently captured healthy results. Automatic scheduler replay recovered all three; no fresh retry effectiveness estimate."
+    },
+    "signed_identity_and_date": {
+      "eins": [
+        "363258696",
+        "231352688",
+        "862260246",
+        "351044585"
+      ],
+      "proof": "Full-master replay, signed accept/reject/undo, actual original PDF retention and frontend evidence placement; literal verified date retained only after acceptance."
+    },
+    "broad_generated_queries": {
+      "eins": [
+        "363503764",
+        "316052842",
+        "237413005"
+      ],
+      "proof": "14 actual current native query pages. Exact ABX prior plan fails all three; candidate completes precise queries. These three source-backed search regressions are separate from 102 full-master replay organizations."
+    }
+  },
+  "source_condition_breadth": {
+    "usable_grid_formats": 1,
+    "grid_columns": [
+      "Name",
+      "Type",
+      "Status",
+      "Registration Date"
+    ],
+    "applicable_returned_statuses": [
+      "Current",
+      "Not Current",
+      "Close"
+    ],
+    "selected_native_date_range": [
+      "2000-03-13",
+      "2025-09-19"
+    ],
+    "nonusable_source_formats_separate": [
+      "human verification/access refusal",
+      "HTTP429 Limit Exceeded",
+      "202 initial response metadata",
+      "302 cleared-search-form return"
+    ],
+    "inapplicable_or_unavailable": [
+      "Public charity grid does not supply EIN, address, license issuance/unissued fields, renewal deadline or filing history. These cannot be invented as AR record conditions.",
+      "Only one actual internal-vowel spelling error observed. It is permanently tested within four independently evidenced plausible/truncated/reviewed-name cases.",
+      "Closed has three independently captured organizations with the actual Close status; no invented closure variants."
+    ]
+  },
+  "signed_decisions": [
+    {
+      "mode": "Local signed decisions on actual candidate100 own-source worker original; no registry requests, no new organizations",
+      "ein": "363258696",
+      "accepted_status": "Current",
+      "rejected_status": "Unable to Confirm",
+      "restored_status": "Unable to Confirm",
+      "accepted_registration_date": "2005-11-08",
+      "actual_original_preserved": true,
+      "original_source_sha256": "ad491d0945be819a5b964ab92fdec0c9d14026e4af8f7ab28db880e31672a9f5",
+      "source_mutations": false
+    },
+    {
+      "mode": "Local signed decisions on actual candidate100 own-source worker original; no registry requests, no new organizations",
+      "ein": "231352688",
+      "accepted_status": "Current",
+      "rejected_status": "Not Registered",
+      "restored_status": "Unable to Confirm",
+      "accepted_registration_date": "2010-10-19",
+      "actual_original_preserved": true,
+      "original_source_sha256": "c6d03381b49208cce44e1632d48dd8cdb83c1b739800ef543c20f913d40f8d4b",
+      "source_mutations": false
+    },
+    {
+      "mode": "Local signed decisions on actual candidate100 own-source worker original; no registry requests, no new organizations",
+      "ein": "862260246",
+      "accepted_status": "Current",
+      "rejected_status": "Not Registered",
+      "restored_status": "Unable to Confirm",
+      "accepted_registration_date": "2022-01-24",
+      "actual_original_preserved": true,
+      "original_source_sha256": "1ef761297a99fb20c0f615b71b3f378bbd4f2430c82d23ceff43ad388bafdaf7",
+      "source_mutations": false
+    },
+    {
+      "mode": "Local signed decisions on actual candidate100 own-source worker original; no registry requests, no new organizations",
+      "ein": "351044585",
+      "accepted_status": "Current",
+      "rejected_status": "Unable to Confirm",
+      "restored_status": "Unable to Confirm",
+      "accepted_registration_date": "2000-10-20",
+      "actual_original_preserved": true,
+      "original_source_sha256": "fe09c8daabfad28ef68e8bde019601e92c34c1acc7832b16d0b916ac0290f3cd",
+      "source_mutations": false
+    }
+  ],
+  "automatic_recovery": "Own-source verification/form-return/rate-limit regressions and unchanged recovery controls included in 85 methods; not live retry-effectiveness statistics.",
+  "synthetic_organizations_counted": 0,
+  "first_pass_failures_preserved": true,
+  "reported_prior_candidate_proof": "testing.test_ar_broad_generated: exact ABX vs candidate plan with actual native HTML and production CaptureRun completed-query history.",
+  "shared_matching_status_dates_budgets_and_other_states_unchanged": true,
+  "audit_files": [
+    "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ar-abY-local\\AR-ORIGINAL-REPLAY-AUDIT.json",
+    "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ar-abY-local\\READABILITY-FINAL.json",
+    "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\ar-abY-local\\ACQUISITION-SUMMARY-RELEASE-ENV.json"
+  ],
+  "limitations": [
+    "Four expected signed identity choices are not automatic conclusive identities.",
+    "Public AR grid exposes name/type/status/registration date, not EIN/address/license issuance/filing history. Unobserved source categories are not fabricated.",
+    "17 definitive negatives have provenance-bound complete original query responses; generated search-history PDFs alone do not prove no records.",
+    "Historical source-blocked controls are separate; no blocked case counted toward 102 usable-source organizations.",
+    "Default-interpreter diagnostic runs are preserved; qualification uses matching release dependencies."
+  ],
+  "pending": [
+    "Exact staging rollout and API/worker/frontend build verification",
+    "30 fresh AR-only live checks; preserve original100"
+  ],
+  "production_authorized": false
+}
