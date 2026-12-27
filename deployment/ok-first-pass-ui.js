@@ -215,14 +215,18 @@ async function oklahomaLookupOnce({apiBase,credentials,name,ein,aliases,signal,t
         const timeout=AbortSignal.timeout(28000);
         const detailSignal=signal?AbortSignal.any([timeout,signal]):timeout;
         for(const filing of result.filings){
-          if(!outcome.receipts.some(r=>r.rows.some(row=>row.id===filing.id && row.name===filing.name)))
+          if(!outcome.receipts.some(r=>r.rows.some(row=>row.id===filing.id && row.name===filing.name)) &&
+              !(outcome.detail?.identifier===filing.id && outcome.detail?.name===filing.name &&
+                outcome.receipts.some(r=>r.rows.some(row=>row.id===filing.id))))
             throw Error('Oklahoma candidate differs from the completed searches.');
           const prior=completed.find(d=>d.identifier===filing.id && d.name===filing.name) ||
             (outcome.detail?.identifier===filing.id && outcome.detail?.name===filing.name ? outcome.detail : null);
           if(prior){details.push(prior);continue;}
           let evidence;
           try{
-            evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id,sourceRun:plan?.id || documentRetryId,ein,sourceKeys:plan?.source_keys || saved?.sourceKeys},detailSignal,trace);
+            evidence=await oklahomaMessage('selected-detail',{id:crypto.randomUUID(),name:filing.name,filing:filing.id,
+              legalNameStatus:filing.legalNameStatus,sourceRun:plan?.id || documentRetryId,ein,
+              sourceKeys:plan?.source_keys || saved?.sourceKeys},detailSignal,trace);
           }catch(error){
             if(signal?.aborted || !timeout.aborted)throw error;
             return remember(filing);

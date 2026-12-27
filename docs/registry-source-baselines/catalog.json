@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T16:31:52.606469+00:00",
+  "updated_at": "2026-12-27T17:32:36.620084+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 3,
@@ -201,9 +201,10 @@
       "source_contract": "Public charity name search and ASP.NET charityDetail.aspx?id with Name/Status/Address and complete document/type/date/pages history; CharityDocs native PDF packets. Same-date certificates can name one entity while attached applications name different entities/EINs. Two current pairs plus one historical2015 pair retained. No portal migration demonstrated.",
       "additional_regressions": [
         "testing/fixtures/ok-certificate-name-field-20261227/manifest.json",
-        "testing/fixtures/ok-former-name-20261227/manifest.json"
+        "testing/fixtures/ok-former-name-20261227/manifest.json",
+        "testing/fixtures/ok-primary-former-name-20261227/manifest.json"
       ],
-      "source_reader_notes": "Original single-line and wrapped certificate names and their printed expirations. Whole-page OCR can drop/misread a legal-name line; bounded anchored native field rereading retains existing confidence and identity requirements. No portal or source format migration demonstrated. Field-completeness audit must require readable latest source dates on returned identity candidates, including competing older/current records. Current/former legal names returned under the same filing number must retain the explicitly labeled current name when planning candidate details; last-row ordering is not identity proof. December27 failure was backend deduplication, not a demonstrated portal change."
+      "source_reader_notes": "Original single-line and wrapped certificate names and their printed expirations. Whole-page OCR can drop/misread a legal-name line; bounded anchored native field rereading retains existing confidence and identity requirements. No portal or source format migration demonstrated. Field-completeness audit must require readable latest source dates on returned identity candidates, including competing older/current records. Current/former legal names returned under the same filing number must retain the explicitly labeled current name when planning candidate details; last-row ordering is not identity proof. December27 failure was backend deduplication, not a demonstrated portal change. Direct former-name selection requires both exact names in the same filing card name history; backend-only candidate replay cannot cover this connector acquisition branch."
     },
     {
       "state": "OR",

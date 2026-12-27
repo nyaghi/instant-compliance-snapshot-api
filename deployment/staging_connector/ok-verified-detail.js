@@ -1,6 +1,25 @@
 // Read the public record the operator opened. Verification screens have no detail card.
 (() => {
   'use strict';
+  function readNameHistory(card) {
+    const containers = card.querySelectorAll('[id$="_grdNameList"]');
+    if (containers.length !== 1) return null;
+    const container = containers[0];
+    if (!container.getClientRects().length || container.querySelector('a[href*="Page$"]')) return null;
+    const tables = container.matches('table') ? [container] : container.querySelectorAll('table');
+    if (tables.length !== 1) return null;
+    const grid = tables[0], expected = ['Name','Name Type','Name Status','Creation Date'];
+    const headers = Array.from(grid.rows[0]?.cells || [], c => c.innerText.trim());
+    if (headers.length !== 4 || headers.some((v,i) => v !== expected[i])) return null;
+    const result = [];
+    for (const row of grid.rows) {
+      if (row.querySelector('th')) continue;
+      const cells = Array.from(row.cells, c => c.innerText.trim());
+      if (cells.length !== 4 || cells.some(v => !v || v.length > 500)) return null;
+      result.push({name:cells[0],type:cells[1],status:cells[2],date:cells[3]});
+    }
+    return result.length && result.length <= 200 ? result : null;
+  }
   function read() {
     const selected = /^https:\/\/business\.sos\.ok\.gov\/corp\/charityDetail\.aspx\?id=(\d+)$/.exec(location.href);
     const card = document.querySelector('#charityDetailCard');
@@ -33,7 +52,9 @@
     const rect = card.getBoundingClientRect();
     const clip = {x:rect.x + scrollX, y:rect.y + scrollY, width:rect.width, height:rect.height, scale:1};
     if (clip.x < 0 || clip.y < 0 || clip.width < 150 || clip.height < 80 || clip.width * clip.height > 7000000) return null;
+    const nameHistory = readNameHistory(card);
     return {url:location.href, identifier:selected[1], name:fields['Entity Name'], status:fields.Status,
+      ...(nameHistory ? {name_history:nameHistory} : {}),
       address:fields['Entity Address'] || '', ein:fields.EIN || fields.FEIN || fields['Federal Tax ID'] || '', rows, clip};
   }
   async function linkedOriginal(message) {
@@ -43,7 +64,8 @@
     const expected = message.expected;
     if (!expected || !before || before.name !== expected.name || before.status !== expected.status ||
         before.ein !== expected.ein || before.address !== expected.address ||
-        JSON.stringify(before.rows) !== JSON.stringify(expected.rows)) return null;
+        JSON.stringify(before.rows) !== JSON.stringify(expected.rows) ||
+        JSON.stringify(before.name_history) !== JSON.stringify(expected.name_history)) return null;
     if (!matches(before) || !/^\d{1,16}$/.test(message.document)) return null;
     const url = new URL('/CharityDocs/' + message.document + '.pdf', location.origin).href;
     const signal = AbortSignal.timeout(4000);
@@ -63,7 +85,8 @@
     const bytes = pieces.join('');
     const after = read();
     if (!bytes.startsWith('%PDF-') || !matches(after) || after.name !== before.name ||
-        after.status !== before.status || after.ein !== before.ein || after.address !== before.address || JSON.stringify(after.rows) !== JSON.stringify(before.rows)) return null;
+        after.status !== before.status || after.ein !== before.ein || after.address !== before.address || JSON.stringify(after.rows) !== JSON.stringify(before.rows) ||
+        JSON.stringify(after.name_history) !== JSON.stringify(before.name_history)) return null;
     return {document:message.document, base64:btoa(bytes)};
   }
   chrome.runtime.onMessage.addListener((message, sender, reply) => {

@@ -14,7 +14,11 @@ def bundled_trial_connector_versions():
         if (manifest.get('manifest_version') == 3 and isinstance(version, str)
                 and re.fullmatch(r'0\.6\.[1-9]\d*', version)
                 and int(version.rsplit('.', 1)[1]) >= 154):
-            return frozenset({version})
+            # 155 changes only Oklahoma source-name binding. Keep the exact
+            # previously validated 154 wire contract admitted during reload,
+            # including NY/IL/GA detail and automatic-recovery capabilities.
+            previous = {"0.6.155": frozenset({"0.6.154"})}.get(version, frozenset())
+            return frozenset({version}) | previous
     except (OSError, ValueError, TypeError, AttributeError):
         pass
     return frozenset()

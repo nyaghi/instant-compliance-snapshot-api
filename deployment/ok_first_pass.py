@@ -158,6 +158,27 @@ def current_filing_rows(rows):
     return selected
 
 
+def verified_former_name(selected, detail):
+    """The selected filing's own source history must bind both exact names."""
+    if (selected.get("legalNameStatus") != "legal former"
+            or not isinstance(detail.get("name"), str)
+            or detail.get("identifier") != selected["id"]
+            or detail.get("url") != ok_verified_filing.DETAIL_URL + selected["id"]):
+        return False
+    history = detail.get("name_history")
+    if not isinstance(history, list) or not 1 <= len(history) <= 200:
+        return False
+    if any(not isinstance(row, dict) or any(not isinstance(row.get(k), str)
+            or not row[k].strip() or len(row[k]) > 500 for k in ("name", "type", "status", "date"))
+           for row in history):
+        return False
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    current = [r for r in history if r["type"].lower() == "legal" and r["status"].lower() == "in use"]
+    return (bool(current) and all(norm(r["name"]) == norm(detail["name"]) for r in current)
+            and any(r["type"].lower() == "legal" and r["status"].lower() == "former"
+                    and norm(r["name"]) == norm(selected["name"]) for r in history))
+
+
 US_STATES = frozenset("""Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming""".split("|"))
 
 
@@ -435,16 +456,25 @@ def finish(master, scope, outcome, *, store=None):
         if len(matched) != 1 or (matched[0][0], matched[0][1]["id"]) != (len(receipts)-1, detail.get("identifier")):
             raise ValueError("The filing is not the unique matching record in the completed Oklahoma search.")
         selected = matched[0][1]
-        if norm(selected["name"]) != norm(detail["name"]):
+        former_name = norm(selected["name"]) != norm(detail["name"])
+        if former_name and not verified_former_name(selected, detail):
             raise ValueError("The filing detail name differs from the selected Oklahoma search row.")
         # Oklahoma's established matching policy inspects page one. A unique full name
         # can identify a candidate there. Nearby identities still require review.
         ctx = master.REVIEWED_NAME_CONTEXT.set({scope["ein"]: tuple(scope["alternate_names"])})
         try:
-            if not norm(scope["name"]) or (not scope.get("registry_name") and not master.registry_name_is_safe_for_org(detail["name"],scope["name"],scope["ein"])):
+            if not norm(scope["name"]):
+                raise ValueError("The Oklahoma name does not establish this filing identity.")
+            if ((former_name or not scope.get("registry_name")) and
+                    not master.registry_name_is_safe_for_org(detail["name"],scope["name"],scope["ein"])):
+                if former_name:
+                    review = FilingIdentityReview("Oklahoma links the former name to this filing, but its current legal name requires identity confirmation.")
+                    review.candidates = [(detail["identifier"], detail["name"], detail)]
+                    raise review
                 raise ValueError("The Oklahoma name does not establish this filing identity.")
             # A signed alias hint is the legal name from the same-EIN profile.
-            # The receipt and selected detail must already agree on that full name.
+            # A former-name link alone never supplies a new reviewed alias.
+            # The current name still passes shared identity checks above.
             # Check any displayed EIN even when no competing filing was returned.
             visible = str(detail.get("ein") or "").strip()
             if visible and (not re.fullmatch(r"[0-9]{2}-?[0-9]{7}", visible)
@@ -488,27 +518,37 @@ def finish(master, scope, outcome, *, store=None):
                     candidate_ids = list(dict.fromkeys(r["id"] for r in [*rivals, selected]))
                     canonical = current_filing_rows(item for receipt in receipts for item in receipt["rows"]
                                                    if item["id"] in candidate_ids)
+                    if former_name:
+                        canonical[selected["id"]] = dict(selected, name=detail["name"], legalNameStatus="legal in use")
                     by_id = {identifier: canonical[identifier] for identifier in candidate_ids}
                     review.candidates = [(i,r["name"],detail if i==selected["id"] else None) for i,r in by_id.items()]
                     if outcome.get("inspect_candidates") is True and len(by_id) <= 3:
                         supplied = outcome.get("candidate_details")
                         if supplied is None:
-                            return {"phase":"inspect-filings", "filings":[{"id":i,"name":r["name"]} for i,r in by_id.items()]}
+                            return {"phase":"inspect-filings", "filings":[{"id":i,"name":r["name"],
+                                **({"legalNameStatus":"legal former"} if r.get("legalNameStatus")=="legal former" else {})}
+                                for i,r in by_id.items()]}
                         if not isinstance(supplied,list) or len(supplied) != len(by_id):
                             raise ValueError("Oklahoma did not return all requested candidate details.")
                         checked = []
                         for identifier, row in by_id.items():
                             matches = [d for d in supplied if isinstance(d,dict) and d.get("identifier") == identifier]
                             if (len(matches) != 1 or matches[0].get("url") != ok_verified_filing.DETAIL_URL + identifier
-                                    or filing_name_key(str(matches[0].get("name", ""))) != filing_name_key(row["name"])):
+                                    or (filing_name_key(str(matches[0].get("name", ""))) != filing_name_key(row["name"])
+                                        and not verified_former_name(row, matches[0]))):
                                 raise ValueError("Oklahoma candidate detail differs from the requested filing.")
-                            checked.append((identifier,row["name"],matches[0]))
+                            checked.append((identifier,matches[0]["name"],matches[0]))
                         review.candidates = checked
                     raise review
         finally:
             master.REVIEWED_NAME_CONTEXT.reset(ctx)
         result = ok_verified_filing.recover(master, dict(scope, identifier=detail["identifier"],
-                                                      verified_record_name=selected["name"]), detail, store=store)
+                                                      verified_record_name=detail["name"]), detail, store=store)
+        if former_name:
+            note = (f" Oklahoma lists {selected['name']} as a former legal name on this same filing; "
+                    f"its legal name in use is {detail['name']}.")
+            for field in ("comments", "source_note"):
+                result[field] = result.get(field, "") + note
         if distinct_names:
             if result.get("reason_code") != "OK_VERIFIED_CERTIFICATE":
                 if result.get("success"):
@@ -563,7 +603,9 @@ def finish(master, scope, outcome, *, store=None):
                 details = outcome.get("candidate_details")
                 if details is None:
                     return {"phase": "inspect-filings",
-                            "filings": [{"id": identifier, "name": name} for identifier, name in candidates]}
+                            "filings": [{"id": identifier, "name": name,
+                                **({"legalNameStatus":"legal former"} if canonical[identifier].get("legalNameStatus")=="legal former" else {})}
+                                for identifier, name in candidates]}
                 if not isinstance(details, list) or len(details) != len(candidates):
                     raise FilingIdentityReview("Oklahoma did not return all requested candidate details.")
                 validated = []
@@ -573,8 +615,10 @@ def finish(master, scope, outcome, *, store=None):
                 for (identifier, name), detail in zip(candidates, details):
                     if (not isinstance(detail, dict) or detail.get("identifier") != identifier or
                             detail.get("url") != ok_verified_filing.DETAIL_URL + identifier or
-                            filing_name_key(str(detail.get("name", ""))) != filing_name_key(name)):
+                            (filing_name_key(str(detail.get("name", ""))) != filing_name_key(name)
+                             and not verified_former_name(canonical[identifier], detail))):
                         raise ValueError("Oklahoma candidate detail differs from the requested filing.")
+                    name = detail["name"]
                     validated.append((identifier, name, detail))
                     try:
                         latest = ok_verified_filing.latest_filings(detail.get("rows"))

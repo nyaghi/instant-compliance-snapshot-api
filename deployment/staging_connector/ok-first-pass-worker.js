@@ -7,6 +7,19 @@
   const busy=new Map();
   const admission=new Map();
   const normalize=s=>s.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  function verifiedFormerName(run, record) {
+    // The former search row must be linked by this selected card's own history.
+    if (run.selectedLegalNameStatus !== 'legal former' ||
+        record.url !== detail + run.selected || !Array.isArray(record.name_history) ||
+        !record.name_history.length || record.name_history.length > 200) return false;
+    const history = record.name_history;
+    if (history.some(r => !r || ['name','type','status','date'].some(k =>
+        typeof r[k] !== 'string' || !r[k].trim() || r[k].length > 500))) return false;
+    const current = history.filter(r => r.type.toLowerCase() === 'legal' && r.status.toLowerCase() === 'in use');
+    return current.length > 0 && current.every(r => normalize(r.name) === normalize(record.name)) &&
+      history.some(r => r.type.toLowerCase() === 'legal' && r.status.toLowerCase() === 'former' &&
+        normalize(r.name) === normalize(run.selectedName));
+  }
   function filingNameKey(name){
     const words=name.toLowerCase().match(/[a-z0-9]+/g)||[];
     if(words.length>=3 && ['inc','incorporated'].includes(words[words.length-1]))words.pop();
@@ -33,7 +46,8 @@
     const results = await Promise.all(rows.map(async row => {
       const original = await chrome.tabs.sendMessage(run.tabId, {action:'ok-read-linked-original',
         filing:record.identifier, document:row.document, expected:{name:record.name, status:record.status,
-        ein:record.ein, address:record.address, rows:record.rows}}, {frameId:0}).catch(() => null);
+        ein:record.ein, address:record.address, rows:record.rows,
+        ...(record.name_history ? {name_history:record.name_history} : {})}}, {frameId:0}).catch(() => null);
       if (original?.document !== row.document || typeof original?.base64 !== 'string') return null;
       const raw = Uint8Array.from(atob(original.base64), c => c.charCodeAt(0));
       const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', raw));
@@ -307,6 +321,7 @@
         if (!selected) return {phase:'competing-filings',receipts:run.receipts};
         run.selected=selected.id;
         run.selectedName=selected.name;
+        run.selectedLegalNameStatus=selected.legalNameStatus;
         // Notify the owner before navigation, which can itself stall.
         chrome.tabs.sendMessage(run.owner,{action:'ok-filing-opened',id:run.id,filing:run.selected,receipts:run.receipts,name:run.selectedName},{frameId:0}).catch(()=>{});
         await chrome.tabs.update(run.tabId,{url:detail+run.selected});
@@ -326,7 +341,8 @@
       const page=await wait(run,['detail'],detailDeadline,false,verificationDeadline);
       if(page.phase==='verification')return unavailable('filing detail');
       if(page.phase==='detail-timeout')return {phase:'connector-deadline',stage:'reading',filing:run.selected};
-      if(!page.record || page.record.identifier!==run.selected || normalize(page.record.name)!==normalize(run.selectedName||run.name))
+      if(!page.record || page.record.identifier!==run.selected ||
+          (normalize(page.record.name)!==normalize(run.selectedName||run.name) && !verifiedFormerName(run,page.record)))
         throw Error('The Oklahoma detail differs from the selected result.');
       if(run.stopped)throw Error('Oklahoma check stopped.');
       reportStage('capture');
@@ -388,6 +404,7 @@
         typeof m.filing==='string' && /^[0-9]{1,20}$/.test(m.filing)){
         const now=Date.now();
         run={id:m.id,owner:sender.tab.id,name:m.name,terms:[m.name],selected:m.filing,selectedName:m.name,
+          selectedLegalNameStatus:m.legalNameStatus==='legal former'?'legal former':undefined,
           index:0,receipts:[],navigationStarted:now,expires:now+600000};
         const tab=await chrome.tabs.create({url:detail+m.filing,windowId:sender.tab.windowId,active:false});
         run.tabId=tab.id;

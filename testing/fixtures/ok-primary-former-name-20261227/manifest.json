@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "captured_at": "2026-12-27T17:32:36.614737+00:00",
+  "source_contract": "Official charity search Legal Former rows and selected same-filing Name Information Legal In use / Former table. Exact filing ID and URL remain required.",
+  "source_change_demonstrated": false,
+  "product_failure": "Direct selected-former row rejected current detail heading before native capture; backend candidate-only correction did not cover acquisition.",
+  "originals": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\cerebral-detail.html",
+      "sha256": "bb97d1635d38225fa556f77aa37f965b2a5810999f382cb9149334ac6d78a863"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\cerebral-search.html",
+      "sha256": "3b31fe2c05d09c3a1d03bab25c0066ae59945caaa84c0ab255a2ea080136a9d3"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\earthjustice-detail.html",
+      "sha256": "49b1cb22407e7d7d9ef8fb3d3cbd1256c8f155b0ec9f5cfbf9726611756cf94d"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\earthjustice-search.html",
+      "sha256": "d0d0d0f7960e44286a458395d3ad89fada43443fff1ee748b60125b52a684ea6"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\mental-detail.html",
+      "sha256": "c7e1ab19f115a5b68c9c879face2f701128f8a8780ee2d5bfb954d7e273c09f2"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\mental-search.html",
+      "sha256": "8e036b80787cfc244b7193dfe537e77938b8bc85a38829e06de820e8f3bbb4b1"
+    }
+  ],
+  "cases": [
+    {
+      "slug": "mental",
+      "term": "Mental Health America Inc",
+      "ein": "131614906",
+      "detail": {
+        "identifier": "4300592570",
+        "url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4300592570",
+        "name": "THE NATIONAL MENTAL HEALTH ASSOCIATION, INC.",
+        "status": "In Existence",
+        "address": "500 MONTGOMERY STREET, SUITE 820 ALEXANDRIA, VA, 22314, USA",
+        "ein": "",
+        "name_history": [
+          {
+            "name": "MENTAL HEALTH AMERICA, INC.",
+            "type": "Legal",
+            "status": "Former",
+            "date": "August 25, 2009"
+          },
+          {
+            "name": "THE NATIONAL MENTAL HEALTH ASSOCIATION, INC.",
+            "type": "Legal",
+            "status": "In use",
+            "date": "September 8, 2006"
+          },
+          {
+            "name": "THE NATIONAL MENTAL HEALTH ASSOCIATION, INC.",
+            "type": "Legal",
+            "status": "Former",
+            "date": "October 23, 1997"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "4300592570",
+          "name": "MENTAL HEALTH AMERICA, INC.",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4300599534",
+          "name": "ORAL HEALTH AMERICA",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300598638",
+          "name": "MENTAL HEALTH ASSOCIATION IN TULSA,INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300598642",
+          "name": "MENTAL HEALTH ASSOCIATION IN STEPHENS COUNTY",
+          "legalNameStatus": "legal inactive"
+        },
+        {
+          "id": "4312264579",
+          "name": "CREOKS MENTAL HEALTH SERVICES, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312230937",
+          "name": "MENTAL HEALTH SERVICES OF SOUTHERN OKLAHOMA",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4312101350",
+          "name": "MENTAL HEALTH ASSOCIATION OF CENTRAL OKLAHOMA, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313819511",
+          "name": "SANCTUARY MENTAL HEALTH MINISTRIES",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300591367",
+          "name": "HEART CENTER OF AMERICA, INC.",
+          "legalNameStatus": "legal inactive"
+        },
+        {
+          "id": "4312155651",
+          "name": "MENTAL HEALTH INITIATIVE FOR AFRICANS IN CRISIS, INCORPORATED",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313966818",
+          "name": "AMERICAN ASSOCIATION FOR CHILD AND ADOLESCENT MENTAL HEALTH",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312371046",
+          "name": "GRAND LAKE MENTAL HEALTH CENTER, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313238842",
+          "name": "AMERICAN HEALTH LAW ASSOCIATION",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300593928",
+          "name": "AMERICAN SEXUAL HEALTH ASSOCIATION",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312795798",
+          "name": "GENERATION MENTAL HEALTH ASSOCIATION",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "paged": true,
+      "provenance": {
+        "detail_sha256": "c7e1ab19f115a5b68c9c879face2f701128f8a8780ee2d5bfb954d7e273c09f2",
+        "search_sha256": "8e036b80787cfc244b7193dfe537e77938b8bc85a38829e06de820e8f3bbb4b1",
+        "detail_source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\mental-detail.html",
+        "search_source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\mental-search.html"
+      }
+    },
+    {
+      "slug": "earthjustice",
+      "term": "EARTHJUSTICE LEGAL DEFENSE FUND",
+      "ein": "941730465",
+      "detail": {
+        "identifier": "4300597775",
+        "url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4300597775",
+        "name": "EARTHJUSTICE",
+        "status": "In Existence",
+        "address": "50 CALIFORNIA ST STE 500,  SAN FRANCISCO, CA, 94111, USA",
+        "ein": "",
+        "name_history": [
+          {
+            "name": "EARTHJUSTICE",
+            "type": "Legal",
+            "status": "In use",
+            "date": "October 7, 2002"
+          },
+          {
+            "name": "EARTHJUSTICE LEGAL DEFENSE FUND",
+            "type": "Legal",
+            "status": "Former",
+            "date": "February 28, 1998"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "4300597775",
+          "name": "EARTHJUSTICE LEGAL DEFENSE FUND",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4300597909",
+          "name": "JIM WATT LEGAL DEFENSE FUND",
+          "legalNameStatus": "legal inactive"
+        },
+        {
+          "id": "4300597989",
+          "name": "LAW ENFORCEMENT LEGAL DEFENSE FUND",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312683312",
+          "name": "NATIONAL STUDENT LEGAL DEFENSE NETWORK",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312015978",
+          "name": "ANIMAL LEGAL DEFENSE FUND, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300599672",
+          "name": "PUERTO RICAN LEGAL DEFENSE AND EDUCATION FUND, INC.",
+          "legalNameStatus": "legal inactive"
+        },
+        {
+          "id": "4312329510",
+          "name": "MEXICAN AMERICAN LEGAL DEFENSE AND EDUCATIONAL FUND",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312595927",
+          "name": "MEXICAN AMERICAN LEGAL DEFENSE AND EDUCATIONAL FUND",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300603048",
+          "name": "SERVICEMEMBERS LEGAL DEFENSE NETWORK, INC.",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4300603401",
+          "name": "CHRISTIAN DEFENSE FUND",
+          "legalNameStatus": "legal inactive"
+        },
+        {
+          "id": "4300653889",
+          "name": "OREGON DEATH WITH DIGNITY LEGAL DEFENSE AND EDUCATION CENTER",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4300595819",
+          "name": "NAACP LEGAL DEFENSE & EDUCATIONAL FUND, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300597775",
+          "name": "EARTHJUSTICE",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312088209",
+          "name": "NATIONAL RIGHT TO WORK LEGAL DEFENSE AND EDUCATION FOUNDATION, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300594828",
+          "name": "LAMBDA LEGAL DEFENSE AND EDUCATION FUND, INC.",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "paged": true,
+      "provenance": {
+        "detail_sha256": "49b1cb22407e7d7d9ef8fb3d3cbd1256c8f155b0ec9f5cfbf9726611756cf94d",
+        "search_sha256": "d0d0d0f7960e44286a458395d3ad89fada43443fff1ee748b60125b52a684ea6",
+        "detail_source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\earthjustice-detail.html",
+        "search_source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\earthjustice-search.html"
+      }
+    },
+    {
+      "slug": "cerebral",
+      "term": "UNITED CEREBRAL PALSY RESEARCH AND EDUCATIONAL FOUNDATION, INC.",
+      "ein": null,
+      "detail": {
+        "identifier": "4312147006",
+        "url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312147006",
+        "name": "CEREBRAL PALSY INTERNATIONAL RESEARCH FOUNDATION, INC.",
+        "status": "Expired",
+        "address": "C/O CHARLES H. NAVE, P.C., 316 MOUNTAIN AVE SW ROANOKE, VA, 24016, USA",
+        "ein": "",
+        "name_history": [
+          {
+            "name": "CEREBRAL PALSY INTERNATIONAL RESEARCH FOUNDATION, INC.",
+            "type": "Legal",
+            "status": "In use",
+            "date": "August 27, 2008"
+          },
+          {
+            "name": "UNITED CEREBRAL PALSY RESEARCH AND EDUCATIONAL FOUNDATION, INC.",
+            "type": "Legal",
+            "status": "Former",
+            "date": "June 13, 2007"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "id": "4312147006",
+          "name": "UNITED CEREBRAL PALSY RESEARCH AND EDUCATIONAL FOUNDATION, INC.",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4314005067",
+          "name": "CEREBRAL PALSY ALLIANCE RESEARCH FOUNDATION, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312147006",
+          "name": "CEREBRAL PALSY INTERNATIONAL RESEARCH FOUNDATION, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313254133",
+          "name": "UNITE AND RENEW EDUCATIONAL FOUNDATION INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312102339",
+          "name": "DELTA RESEARCH AND EDUCATIONAL FOUNDATION",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312596685",
+          "name": "DELTA RESEARCH AND EDUCATIONAL FOUNDATION",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312510475",
+          "name": "NATIONAL GROUND WATER RESEARCH AND EDUCATIONAL FOUNDATION",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312145886",
+          "name": "ALARM INDUSTRY RESEARCH AND EDUCATIONAL FOUNDATION",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300600000",
+          "name": "UNITED CEREBRAL PALSY OF OKLAHOMA, INC.",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4300600000",
+          "name": "UNITED CEREBRAL PALSY OF OKLAHOMA, INC.",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4312754018",
+          "name": "DIABETES ACTION RESEARCH AND EDUCATION FOUNDATION INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312044661",
+          "name": "UNITED STATES CEREBRAL PALSY ATHLETIC ASSOCIATION DBA NATIONAL DISABILITY SPORTS ALLIANCE",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312208321",
+          "name": "UNITED CEREBRAL PALSY, INC.",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313861043",
+          "name": "UNITED CEREBRAL PALSY ASSOCIATIONS OF NEW YORK STATE, INC. D/B/A CONSTRUCTIVE PARTNERSHIPS UNLIMITED",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312985108",
+          "name": "THE CULVER EDUCATIONAL FOUNDATION, INC.",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "paged": true,
+      "provenance": {
+        "detail_sha256": "bb97d1635d38225fa556f77aa37f965b2a5810999f382cb9149334ac6d78a863",
+        "search_sha256": "3b31fe2c05d09c3a1d03bab25c0066ae59945caaa84c0ab255a2ea080136a9d3",
+        "detail_source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\cerebral-detail.html",
+        "search_source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-primary-former-name\\cerebral-search.html"
+      }
+    }
+  ],
+  "organization_credit": "Three source-field conditions supplement the separately qualified102 own-query organizations; no additional credit for related record or synthetic mutations."
+}

@@ -16,7 +16,8 @@ class BundledRelease(unittest.TestCase):
     def test_exact_trusted_build_only(self):
         for version in ('0.6.154', '0.6.155'):
             with self.subTest(version=version), self.manifest(version):
-                self.assertEqual(bundled_trial_connector_versions(), {version})
+                expected = {version} | ({'0.6.154'} if version == '0.6.155' else set())
+                self.assertEqual(bundled_trial_connector_versions(), expected)
 
     def test_bad_manifest_and_new_protocol_do_not_extend_policy(self):
         for version in ('0.6.153', '0.7.1', '0.6.0154', '0.6.154 ', None, 154):

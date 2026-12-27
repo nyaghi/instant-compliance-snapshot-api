@@ -1,0 +1,1124 @@
+{
+  "mode": "Offline actual staged worker replay of each original organization-specific acquisition receipt/detail; no network, original field values unchanged",
+  "distinct_organizations": 102,
+  "captured_workflows": 124,
+  "passed": 124,
+  "results": [
+    {
+      "ein": "860481941",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\001\\api-193720-7010.json",
+      "source_sha256": "427d5c5b4950e61f6e5df0369412f1a58c91dc4e073c42747817dfbcc2b7f742",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "841267604",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\002\\api-193720-7031.json",
+      "source_sha256": "6f92146b11ff7f104e91e7f6c3f3611081fd4c5f78ebbb907f3d736055559c39",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "362934689",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\003\\api-193720-7035.json",
+      "source_sha256": "6b9a360c6a3d0978a7396fc55335a11def6e5c02db98cc081ac9fb22fc78157f",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "362934689",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\003\\api-193720-7037.json",
+      "source_sha256": "6fbe2fbcada9da6a7a485411ac7bcadba4219d9dd9fe4d2b1c4d14a0e8ab6f1c",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "520976257",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\004\\api-193720-7049.json",
+      "source_sha256": "c0231a6bd29127ff2d2e8870cc870b340245ad9d0e47ad0f03aa44172b5628bf",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "237235671",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\005\\api-193720-7058.json",
+      "source_sha256": "aee838aa8766d1ed2cc3d1e12e20968202dd77451729c30de7135ca02ce2dea3",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "237235671",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\005\\api-193720-7059.json",
+      "source_sha256": "25b93ae2becc7fa3bb9a7a345c54e81f186dd6fe2ce6a8d01873e1e16d76917e",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "941730465",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\006\\api-193720-7070.json",
+      "source_sha256": "c4b1a05edbcccfbdcadd104120255ad9aa8c9bccddd4a869d41c279a10505e4f",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "237169265",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\007\\api-193720-7075.json",
+      "source_sha256": "d10633a75a0021163567122aee4a3a5235ed254491035c7d9de3f574a0e6bc78",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "840865803",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\008\\api-193720-7082.json",
+      "source_sha256": "3b5e0f119e0a116c57be1b1f16c9c6af536c07873e294ddde34d1271b78b4e97",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "273990987",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\009\\api-193720-7090.json",
+      "source_sha256": "56c9f088a512ae6c503f08e034cb691fff2b3f8f9ec9f18b4a56114efb895ae0",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "203588745",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\010\\api-193720-7099.json",
+      "source_sha256": "c05c3deb12058698e654e669c28a46b966e0d87364543c91cee73c4033114a7c",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "810421425",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\011\\api-193720-7116.json",
+      "source_sha256": "dad6853209ac5b872c5bd6c373c4aada1949c1d4d3bed1521a2819a40aa6ec1a",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "381612715",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\012\\api-193720-7124.json",
+      "source_sha256": "b2769d88fe64f8565444b91f968190596b65156e4c1179591dd46eff44b842fe",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "541517707",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\013\\api-193720-7132.json",
+      "source_sha256": "4198d05f6c16254f539f0ce31496c2cd3e7a63d881a90996c38ff5321943a8da",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "200058563",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\014\\api-193720-7139.json",
+      "source_sha256": "ab7a43af6db1db4391dff99a1724f6b2c42f8f6f148df38dd9ee4a2303aedc6c",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "200058563",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\014\\api-193720-7144.json",
+      "source_sha256": "7a3d8bbf4acd3f84fdb44135271d26042d409aa0e55c65fd0709163f5a0b4add",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "200058563",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\014\\api-193720-7145.json",
+      "source_sha256": "0ad4e3bad82fbddffc690a75b73eac7ce15dcc99ee7c71c7a4a972cd19e5c7f4",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "043534407",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\015\\api-193720-7150.json",
+      "source_sha256": "e6467e1394388b778abc2fd53ebc2252bc5b4f9a43bc02a5cbd1e4aac9159ee6",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "840385934",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\016\\api-193720-7157.json",
+      "source_sha256": "96a8c321df3a6b112fdde3ae37465c662632dc805bbcc90a17d0c0b82ac4c0f6",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "953188150",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\017\\api-193720-7171.json",
+      "source_sha256": "4506d060660909923089e3597ebd5b353131ea4ff68336222290b9defa4e1552",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "953188150",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\017\\api-193720-7172.json",
+      "source_sha256": "6999cc24fe034871dc033919a2e70ab657890744c71b844ee9a0357d40057c6b",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "132535763",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\019\\api-193720-7187.json",
+      "source_sha256": "cdf3326b7f0b2dd67c9342592f32a413b26e0eb21cae3e5cf425f7459fc8d954",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "953964928",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\020\\api-193720-7200.json",
+      "source_sha256": "9f3c9b242a431faea4fae688648aa362cf6ad5798c3ef210b281963b48832d15",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "581974410",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\021\\api-193720-7205.json",
+      "source_sha256": "662095fd615dc88d26dbf891fde9878ec42c57ef6f2beff9aff3000755ae85b2",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "371665745",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\022\\api-193720-7213.json",
+      "source_sha256": "28978990ad3f2c8108a570da76191eeecc00aea7b0eda78dfe760169457b3e2c",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "371665745",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\022\\api-193720-7214.json",
+      "source_sha256": "a0167b6772aff7821b23830b03fe62bc612b799acfc1f21628a2b6f041426797",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "043243004",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\023\\api-193720-7226.json",
+      "source_sha256": "0dbb0e8d5d5b82f40630f40d83d61e188f0fcec7d51697aed5c23dffd333598c",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "770480427",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\024\\api-193720-7230.json",
+      "source_sha256": "ea4e173bd37f5da2bfce369940d13b170b32b59a6af194bde48c1cbab1bd3d9d",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "271635830",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\025\\api-193720-7244.json",
+      "source_sha256": "49524ca1ccb6e07ad5397bb8f1275350167ca944612658c7bb0178dac4e95835",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "131084135",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\026\\api-193720-7248.json",
+      "source_sha256": "a15129d9674b027a34d29762ccb3945f185b40a67da8b55e272319e23f4a4b93",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "592551416",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\027\\api-193720-7256.json",
+      "source_sha256": "79c8a821d6584e2764f61eabdb419fd30f9b23d0ba87d2f3a7bab123c9e7c8c0",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "010885377",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\028\\api-193720-7264.json",
+      "source_sha256": "6016313305f4e6655b431f7fcdec5569c053993e80acde7ec9b8feaa4524e7ae",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "010885377",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\028\\api-193720-7265.json",
+      "source_sha256": "b1d2dd09ed6a5f906a973193aae77459e98fb227d138d3b4c34a200974f1351e",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "042375956",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\029\\api-193720-7276.json",
+      "source_sha256": "bb476d31cbfcbd85f5c343e1f11f02276cb859f7edc1796eaa26da71f572a38b",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "050536854",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\030\\api-193720-7290.json",
+      "source_sha256": "095152a249849a5221e8464c152e8f800dcd4a6daefac0d44081b59aa131ee02",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "133541913",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\031\\api-193720-7308.json",
+      "source_sha256": "3aae5930bc23824efc823f75a0fc346de1fae9ba9371af2f50347c2ce74e29b2",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "753138664",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\032\\api-193720-7316.json",
+      "source_sha256": "39a2735c55bcdbf1b92d45e3d08997f5ef01c925115260d46a095037dd2f6199",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "770568469",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\033\\api-193720-7324.json",
+      "source_sha256": "cdbfce074fe2918f8e2afea9ccae15ecc94d4fa489e1ccb0dff9bc77ccd1bf3a",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "813214432",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\034\\api-193720-7338.json",
+      "source_sha256": "79096f3d950474a0ef1dbc02cc3a9f20fb59f90c61cb8de63ac98f8f6447ec1d",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "813214432",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\034\\api-193720-7339.json",
+      "source_sha256": "ad8b5942d4c94d7e08530b466606a870602ba4eb37b25aad1ee7bb2e2c5225a1",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "860947831",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\035\\api-193720-7344.json",
+      "source_sha256": "e3c6f3cc2be56771a3aa3c5ef9d6999b72b3653e4578b72114a9df17754121ed",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "471872676",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\036\\api-193720-7352.json",
+      "source_sha256": "b3890b98ba2123df99fb5399eb6999fbc9f4436c8bab8ed53860c57c5ddd2b6d",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "260537053",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\037\\api-193720-7359.json",
+      "source_sha256": "dd324c9902ccaa47025b47fbe5647844d19c38b93c16771dfb2ccbb4619ed1c2",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "830621846",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\038\\api-193720-7367.json",
+      "source_sha256": "fdd0844e0ae2f964388bfecc6ed5c43ef7942a195bb0df456e18a29d7e74579b",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "521955491",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\039\\api-193720-7375.json",
+      "source_sha256": "0f7e2e193bd7d5a3fdd9227f510df34c65cb205de414475c1299cde461b16f20",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "237110058",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\040\\api-193720-7383.json",
+      "source_sha256": "bb2ec5c288486cf3047e021199766b8b947aeb01083082f17726d831931c5479",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "823980782",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\041\\api-193720-7390.json",
+      "source_sha256": "9395dc02c5e76aacae88d90267d369f6bbb9d8524f1787dd344310bdef772261",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "411558711",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\042\\api-193720-7398.json",
+      "source_sha256": "457743abf6fc525c3f8fda11309c0a0ebd553fc0f571f90f368926fae885c416",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "471614315",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\043\\api-193720-7410.json",
+      "source_sha256": "e2d7e3b3e697643f0f04e22c0001706437f4560b96e0ab1181a4622671b4e12d",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "872999231",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\044\\api-193720-7414.json",
+      "source_sha256": "beb56efe874cd5905d6a394fee61a84a36fd43dc9781374428780c5e4dfa4098",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "472307715",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\045\\api-193720-7422.json",
+      "source_sha256": "c0d8893b2ba9a3853f0ea7a1f5d53a233f91d4f384ffded5fd6415d964b70de7",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "237076117",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\046\\api-193720-7433.json",
+      "source_sha256": "cf50526ec3b17276987c2619d3cba51331856b896cc4b0fa1e5bbbd3b4ef6af7",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "814770680",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\047\\api-193720-7438.json",
+      "source_sha256": "f2aabb041b30d2111b2b7e919b259249f5f06f9c5cdba19161d7448bd2934f8a",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "231352012",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\048\\api-193720-7446.json",
+      "source_sha256": "55de2efb354addbb9762a2552c26b66a88e228aa4fa263ecbd0a6d1115a2e89b",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "530204661",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\049\\api-193720-7453.json",
+      "source_sha256": "1450ad2c3a8f680edf631a5e4385f34f93d981f603de4538bf14d816b5a72a06",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "850979995",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\050\\api-193720-7465.json",
+      "source_sha256": "5ee033690dbf62e74b50c9a45370469564d5a349c64d242b2410c25cd10b7c2d",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "530193361",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\051\\api-207188-67.json",
+      "source_sha256": "c06710031441d45c253068b6d45be69f36fc12fb9ada24f0c26f65eb33ab607a",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "530193361",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\051\\api-207188-69.json",
+      "source_sha256": "843243518001daab7ca9a96e46e1c34efcdcbedd892c8850b78ff450166b430f",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "951690977",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\052\\api-207188-77.json",
+      "source_sha256": "da5ff085591f41bafbf164cf98bbd753d263e0622744c32c5decc433eaf9c26a",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "546063408",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\053\\api-207188-81.json",
+      "source_sha256": "6663e06dd5ddc0880e58f7bc048761e393f7ad24439c7af44efed37d28919b47",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "042103604",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\054\\api-207188-89.json",
+      "source_sha256": "b3ffc9009b6f13988da1ae8a44f34e2843cd4bf00223cec29b416aef6ebde99b",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "042103881",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\055\\api-207188-97.json",
+      "source_sha256": "c4e36deffe4c4c5eaa0a1583c50ac7fe40c15727a4ca94541d4475262b36e128",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "510454157",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\056\\api-207188-105.json",
+      "source_sha256": "b94c3a29c4348c032eea5368b343ea1181936d1e8ad278a2759c5b15fbff493c",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "208084828",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\057\\api-207188-113.json",
+      "source_sha256": "b18eb8449293e242249aac7e70107b5c3797d8ebffc076d14787d472a313d60f",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "223053747",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\058\\api-207188-121.json",
+      "source_sha256": "8ff9edaebc501a2657eb6f626e20be1a16b49b49ad23b1eae80d56167706f67e",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "271214049",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\059\\api-207188-128.json",
+      "source_sha256": "564f48749aaa12fd0a9cb84bd6ca56c7dffff889893484accc622834ce25f986",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "271228232",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\060\\api-207188-136.json",
+      "source_sha256": "e9ea497bb709331fdb6e5813cb28d0b3760c42a62e6ad35f373c5e688ed4ee36",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "870694180",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\061\\api-207188-144.json",
+      "source_sha256": "3541e647827319a9fc27705789811cbcd4c0d0885ece2a21c6ba47f921ac7219",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "770459884",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\062\\api-207188-152.json",
+      "source_sha256": "0544c76e9bb5f0b74a0ffa5cd4ae43c868b225641dfbffb17e4ced4269226a63",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "840580665",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\063\\api-207188-160.json",
+      "source_sha256": "bbac34125f83b5a4b7c64b3a9d02b93d669d423312c2c2dcf4e23ada785eef7c",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "952548452",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\064\\api-207188-168.json",
+      "source_sha256": "08d9466d6eee4c059b9cabb3076529a593afb329d82220b37d1ab8c688e2fae9",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "201809567",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\065\\api-207188-175.json",
+      "source_sha256": "21461a48ce20050d9dd786234875ee122e172d1378c94b8155306d75c372d608",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "582366765",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\066\\api-207188-183.json",
+      "source_sha256": "1ab908997c61ba3970dd8969926bbe5fe2012aa6260a884f7743822d03ece54c",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "363003308",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\067\\api-207188-191.json",
+      "source_sha256": "a327554b3a48c7fd86e7fb59e31f14d6baff8b1b51d92e7eb1e026aecd45bd83",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "872605065",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\068\\api-207188-199.json",
+      "source_sha256": "7971e5f32f241617c97cc0ce9d99ad14299997b4e90ea794d8bf62625e51460a",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "832985088",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\069\\api-207188-207.json",
+      "source_sha256": "0c03f2abcd440c06f9fe83fd302998cb4d7a41048efad2b59efc4efccfc59cea",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "832985088",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\069\\api-207188-208.json",
+      "source_sha256": "fdbafb41a957dd4bd52bba3db2b6626c21638441d65e8f86de876d5c89d1bb99",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "411814223",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\070\\api-207188-216.json",
+      "source_sha256": "feb771ac9c7100320460ac2ab915dd27ee109ece75594365bef973506b739b9e",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "226063412",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\071\\api-207188-224.json",
+      "source_sha256": "b29bf3e3dca1a01ed4d0a3706e05909cb29d58bf1ecdb79a3d768021f314a6c7",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "273067797",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\072\\api-207188-238.json",
+      "source_sha256": "4fcc09cb9ba24c603c5e347abba6e524f32902418a86233b199a2fc24eede45b",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "546001718",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\073\\api-207188-243.json",
+      "source_sha256": "a09cd83392f382199c3ea21703b7c3d35f4bff4b8bfa1738d8ae33a157e079b3",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "546001718",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\073\\api-207188-244.json",
+      "source_sha256": "38e89f3801efabeef518ff1afecd2c837a1a7b6b8ac1f2141d5e6aecf166c873",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "811823628",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\074\\api-207188-252.json",
+      "source_sha256": "cbc483b0985c2c1895c05780b55af025dbfa2311cbd63f59f77bb12f2615db4a",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "042103567",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\075\\api-207188-259.json",
+      "source_sha256": "eef4b0b1e1a87e433b3c07e44c4f939a424631a87b4a80b9d540b27a4e5657f4",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "271723872",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\076\\api-207188-267.json",
+      "source_sha256": "ae9f6ae8dabf9c0b943a43ddd59cf67e30e890fe68a856ca64015787216d9c93",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "650403969",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\077\\api-207188-275.json",
+      "source_sha256": "eeca82104709b1412566c5d6ea7b1f205a7d6a4ffc698c36adb32c20259c8ef3",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "520591602",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\078\\api-207188-283.json",
+      "source_sha256": "e6b91994681177819c0340f263a07d26c480a7bae23a332cd7a79c4c8fc09169",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "133970940",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\079\\api-207188-291.json",
+      "source_sha256": "663788e30e4d5808c7195c0df51fc7509d09d664b90282763084e2033180da5b",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "451256761",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\080\\api-207188-298.json",
+      "source_sha256": "9c9bd2dc703d56f5bb93620edc2e0179f4de4c34fc25400656670092714ab61b",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "825406623",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\081\\api-207188-306.json",
+      "source_sha256": "6e0aa7a455088e167f75f2a055414611a8cd409bed80c9a9601ef9889343cd8f",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "825406623",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\081\\api-207188-307.json",
+      "source_sha256": "b3912fa1200f2a2dea3b1d51943aa0dbc0c28143dcff2546ae354581dc3c838f",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "463408177",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\082\\api-207188-316.json",
+      "source_sha256": "4e334511679e20f032b3f5d750f3cfc45733af8af357256e64fbcacbce9ae196",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "934447553",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\083\\api-207188-323.json",
+      "source_sha256": "f5b1c296ee9efdf986bff89c546419a9ee449cfbdba2b4124d959c97bca80076",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "340714652",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\084\\api-207188-338.json",
+      "source_sha256": "96fa711b62af41531ff26917a1d24764ef1a9beba13e77e35f8f68f72cec77b3",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "474444592",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\085\\api-207188-342.json",
+      "source_sha256": "010328fb529682a3d8228ddcdbd146037ce09f7280117a27a1ef944c6757e7f9",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "473722575",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\086\\api-207188-350.json",
+      "source_sha256": "211973c8bc83a9f0d7700225855b7ce15af3cd9c909f8e68d681a9da37af989f",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "452158585",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\087\\api-207188-358.json",
+      "source_sha256": "83ec3b204ec8cfffda5630cb364918a0b4704a68372bd731117e0660b15a5f5f",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "520853312",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\088\\api-207188-366.json",
+      "source_sha256": "51182f554b59686f254bea1a1888ccc394ca89a7b928f1dadf4ae501d6284a6a",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "520853312",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\088\\api-207188-370.json",
+      "source_sha256": "d6f43cd0f5248ff6becfce867c4ccb802a235ce3c2d10f1109b0afb951e4adea",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "520853312",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\088\\api-207188-371.json",
+      "source_sha256": "1c174a58fcc02a6ff40f417c94de40e71e5741851da37961a6e99d63816e1005",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "521704978",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\089\\api-207188-376.json",
+      "source_sha256": "a455cbec7ba4c3e778276e6351839c2f555612fb58d98edc62d7e012b5985301",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "813834388",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\090\\api-207188-384.json",
+      "source_sha256": "d18fbbed2a7ee3e9cda2e965f5e7d1e7bf0c1a417d81ed2307ca646890180b14",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "262851211",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\091\\api-207188-392.json",
+      "source_sha256": "3dcc3eb4d6ef4b1871164defb493873183fb6526f97fea6c3af12e22d1226127",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "310833936",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\092\\api-207188-400.json",
+      "source_sha256": "f70353010abf31e1d95e9016108f68721e913c5998dd6cca8f8b0ca64cc2d909",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "560532129",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\093\\api-207188-407.json",
+      "source_sha256": "961a28f59209912384005213b94d6509fbad5f4b5719789c31f2ecd364f45289",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "560532129",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\093\\api-207188-409.json",
+      "source_sha256": "3f5971745657a3c086a865db54d8aa0b8c8ed52e53255a03ea532c9783f78c4f",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "844814993",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\094\\api-207188-416.json",
+      "source_sha256": "c20245380d2e6ef0008950f235443e4effde85474a5bf45eec0cab3bc213bb89",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "042704686",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\095\\api-207188-424.json",
+      "source_sha256": "c627e60cb37582c2933eafa3bef7ad5cdb23d2f810177549e4867f3d135fe37e",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "042704686",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\095\\api-207188-428.json",
+      "source_sha256": "c46590deb4bd709eeb0bf713addaf8feb7f7af6f69f1a01d055d2916e2e29314",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "042704686",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\095\\api-207188-430.json",
+      "source_sha256": "4eeb6472aaf240b1976238e9f990036c9a0ce273fcbfa5ce95539d51871954c8",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "590879015",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\096\\api-207188-434.json",
+      "source_sha256": "f266609ece1ecb973aef63e748073a4916aaeff8fee724c4316ae0da2bebe458",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    },
+    {
+      "ein": "814543775",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\097\\api-207188-448.json",
+      "source_sha256": "f53f188b8114e4fa366e0ad2dfe268c35bd43ed0813ff257cd390a18a95a1f3d",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "814543775",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\097\\api-207188-450.json",
+      "source_sha256": "cdc918a8a516015483c439fa9197b1de319b2da806212592c44ad78551af4e98",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "136193105",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\098\\api-207188-455.json",
+      "source_sha256": "f97ed48a3ea7d8c394d56c7186b43c700fefb185fafc7ff14c4ab0c71883b692",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "136193105",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\098\\api-207188-456.json",
+      "source_sha256": "25b099f887ca4f7d130fbf9714d0afd07ee9b9b448782445a0d81dd33e2a3e5a",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "132923684",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\099\\api-207188-464.json",
+      "source_sha256": "2c99f0f4fa1fde615577c2aef33da261cfebd9bb8e76068131844debc50399a2",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "132923684",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\099\\api-207188-465.json",
+      "source_sha256": "8f3c346e7b718f7aa93516f71c7111f0c780c74dc28f15ce24435ff204067b06",
+      "phase": "competing-filings",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "860138043",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\100\\api-207188-473.json",
+      "source_sha256": "3411659f86545bb3749ccfe48c296de2162094f026ac1e7cbfc8e957bf1ec275",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "860138043",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\100\\api-207188-474.json",
+      "source_sha256": "c86b374c046c395d0268744a01528b6c1a10800d0c0db53c69529b8d662f650d",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "461723968",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\101\\api-207188-494.json",
+      "source_sha256": "153632d941fa9f39cb1b3b2bfe465aa119491c12a0cc577c6361be72d89575a7",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "461723968",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\101\\api-207188-495.json",
+      "source_sha256": "72dce5f1a1d8296184e533e8c0e1e84807036bb609f336a77a7be0f0b4ddb02c",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "042239742",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\102\\api-207188-504.json",
+      "source_sha256": "2264caeb4da06df85b3b579fe7679e3b2f2b6c1a57b2f75f288bb4f29988c365",
+      "phase": "complete",
+      "passed": true,
+      "closed": 1,
+      "captured": 0
+    },
+    {
+      "ein": "237424444",
+      "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\103\\api-207188-511.json",
+      "source_sha256": "0bb560a81b09742e912765ac41baab090c6db2d5e697015d6c1fb3edb2ccd72b",
+      "phase": "detail",
+      "passed": true,
+      "closed": 1,
+      "captured": 1
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "cbd47d863558d78384a6af59b3ff07452e480af8",
+  "changed_files": [
+    "deployment/connector_release.py",
+    "deployment/lab_identity.py",
+    "deployment/ok-first-pass-ui.js",
+    "deployment/ok_first_pass.py",
+    "deployment/package_validated_staging_connector.py",
+    "deployment/staging_connector/build-evidence.json",
+    "deployment/staging_connector/manifest.json",
+    "deployment/staging_connector/ok-first-pass-worker.js",
+    "deployment/staging_connector/ok-verified-detail.js",
+    "deployment/staging_connector_hashes.json",
+    "docs/registry-source-baselines/catalog.json",
+    "testing/test_bundled_connector_release.py",
+    "testing/test_installed_connector_compatibility.py"
+  ],
+  "changed_ok_functions": [
+    "finish"
+  ],
+  "added_ok_functions": [
+    "verified_former_name"
+  ],
+  "master_backend_unchanged": true,
+  "other_state_collectors_unchanged": true,
+  "permissions_and_origins_unchanged": true,
+  "time_budgets_unchanged": true,
+  "signature_protocol_unchanged": true,
+  "current_name_still_requires_shared_identity": true,
+  "previous154_admission_preserved": true
+}

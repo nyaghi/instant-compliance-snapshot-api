@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: mental: {"error":"The Oklahoma detail differs from the selected result.","firstSearch":{"opened":1798390000000,"clicks":1,"ready":1798390000000,"clicked":1798390000000,"read":1798390000000,"last":1798390000000,"lastPhase":"rows","following":[]}}
++ actual - expected
+
++ undefined
+- 'detail'
+
+    at C:\Users\nyagh\.codex\worktrees\random100-ok-former-name\CharityClarity\testing\test_ok_primary_former_name.cjs:28:34 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 'detail',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

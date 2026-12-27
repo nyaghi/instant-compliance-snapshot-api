@@ -15,7 +15,8 @@ class InstalledConnector(unittest.TestCase):
   self.assertEqual({x['state'] for x in evidence['failures']},{'NY','IL','GA'})
   for failure in evidence['failures']:
    self.assertEqual(failure['http'],400)
-   self.assertEqual(failure['connectorVersion'],VERSION)
+   self.assertEqual(failure['connectorVersion'],'0.6.154')
+   self.admission(failure['state'],evidence['organization_name'],evidence['ein'],'0.6.154')
    self.admission(failure['state'],evidence['organization_name'],evidence['ein'],VERSION)
 
  def test_recorded_three_state_rejection_for_the_shipped_connector(self):
@@ -36,7 +37,7 @@ class InstalledConnector(unittest.TestCase):
    return {'phase':'search',**record['pending']}
   with patch.object(c,'trial_identity',return_value={'origin':origin} if trial else None),patch.object(c,'is_verified_internal_passcode',return_value=authorized),patch.object(c,'NY_CONNECTOR_SIGNING_KEY','local-only-key-'*5),patch.object(c,'ny_connector_advance',side_effect=advance) as called:
    code,result=c.ny_connector_request(payload,origin)
-   if trial and authorized and version in {'0.6.135','0.6.136','0.6.137','0.6.138','0.6.139','0.6.140','0.6.141','0.6.142','0.6.143',VERSION}:
+   if trial and authorized and version in {'0.6.135','0.6.136','0.6.137','0.6.138','0.6.139','0.6.140','0.6.141','0.6.142','0.6.143','0.6.154',VERSION}:
     self.assertEqual(code,200,result);self.assertEqual(result['phase'],'search')
     record=c.ny_connector_unpack(result['check_token'],payload['email'],payload['device_id'])
     self.assertEqual(record['connector_version'],version)
