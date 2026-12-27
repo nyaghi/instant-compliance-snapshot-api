@@ -316,7 +316,8 @@
       return result.status_reason === 'RI_LOOKUP_TIMEOUT' || result.reason_code === 'RUNNER_TIMEOUT'
         ? 'Search timed out' : 'Registry check incomplete';
     }
-    if (inconclusive && result.state === 'NV') return 'Unable to Confirm';
+    if (inconclusive && (result.state === 'NV'
+      || result.state === 'AR' && result.status_reason === 'AR_OPEN_STANDING_UNVERIFIED')) return 'Unable to Confirm';
     return inconclusive ? 'Review required' : result.status || 'Unknown';
   }
   function reviewHandoff(result) {

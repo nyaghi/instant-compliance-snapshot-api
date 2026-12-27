@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T23:03:31.368082+00:00",
+  "updated_at": "2026-12-27T23:49:02.488378+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 3,
@@ -21,9 +21,10 @@
     {
       "state": "AR",
       "status": "cataloged",
-      "last_verified_capture_at": "2026-12-26T22:30:17.665442+00:00",
+      "last_verified_capture_at": "2026-12-27T23:49:02.488378+00:00",
       "baseline_manifest": "testing/fixtures/ar-broad-generated-20261226/manifest.json",
-      "source_contract": "Anonymous charity name form; bound /charity/results?name=...; Name/Type/Status/Registration Date grid,50visible rows per page,250-record refinement alert. No portal migration demonstrated; current failures concern generated query breadth."
+      "source_contract": "Anonymous charity name form; bound /charity/results?name=...; Name/Type/Status/Registration Date grid,50visible rows per page,250-record refinement alert. No portal migration demonstrated; current failures concern generated query breadth. Separately captured Open rows remain unresolved standing; accepted source identity and original record must remain visible. No layout migration established.",
+      "supplemental_manifest": "testing/fixtures/ar-open-evidence-20261227/manifest.json"
     },
     {
       "state": "CA",

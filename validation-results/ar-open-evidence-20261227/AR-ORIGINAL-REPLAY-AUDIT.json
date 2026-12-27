@@ -1,0 +1,3337 @@
+{
+  "mode": "Independent original-source field/date, completed-query and native-byte audit of offline full-master replays; not fresh deployed checks",
+  "distinct_organizations": 105,
+  "passed": 105,
+  "failed": [],
+  "status_counts": {
+    "Current": 71,
+    "Unable to Confirm": 7,
+    "Delinquent": 7,
+    "Not Registered": 17,
+    "Closed / Withdrawn / Canceled": 3
+  },
+  "originals": 88,
+  "gate_passed": false,
+  "pending": "100 required plus source-condition breadth, native image readability, signed decisions and automatic recovery adjudication",
+  "organizations": [
+    {
+      "ein": "042104021",
+      "name": "BOSTON FOUNDATION, INC.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "BOSTON FOUNDATION, INC.",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "363258696",
+      "name": "NATIONAL COUNCIL OF YOUNG MEN'S CHRISTIAN ASSOCIATIONS OF THE USA",
+      "status": "Unable to Confirm",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 1,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "NATIONAL COUNCIL OF YOUNG",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "272258044",
+      "name": "AMERICAN CHILDREN'S CANCER FOUNDATION, INC.",
+      "status": "Delinquent",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 4,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "AMERICAN CHILDREN",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "ein": "341747398",
+      "name": "AMERICAN ENDOWMENT FOUNDATION",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "AMERICAN ENDOWMENT FOUNDATION",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "521332737",
+      "name": "Believe in Tomorrow National Children\u2019s Foundation",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 8,
+      "source_rows": 0,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 8,
+      "query_facts": [
+        {
+          "query": "Believe in Tomorrow National Childrens Foundation",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Believe in Tomorrow National Children's Foundation",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "BELIEVE IN TOMORROW NATL CHILDRENS FOUNDATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "BELIEVE IN TOMORROW",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "GRANT-A-WISH FOUNDATION, INC.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "GRANT-A-WISH FOUNDATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "believe tomorrow s",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "believe tomorrow",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "811103989",
+      "name": "KidsGardening.org, Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "kidsgardening org",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "KidsGardening.org",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "942495035",
+      "name": "Glaucoma Research Foundation",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Glaucoma Research Foundation",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "881295292",
+      "name": "GLOBAL HUMANITARIAN MISSION INC",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "GLOBAL HUMANITARIAN MISSION",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "871077210",
+      "name": "HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 6,
+      "source_rows": 0,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 5,
+      "query_facts": [
+        {
+          "query": "HALL OF GIANTS - THE ENTREPRENEURS THAT MADE AMERICA INC.",
+          "complete": false,
+          "explicit_empty": false,
+          "returned_form": true,
+          "rows": 0,
+          "covered_by_separate_complete_empty_search": "HALL OF GIANTS"
+        },
+        {
+          "query": "HALL OF GIANTS",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "THE ENTREPRENEURS THAT MADE AMERICA INC.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Entrepreneur Hall of Giants",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "HALL OF GIANT THE ENTREPRENEURS THAT MADE AMERICA",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "hall giants entrepreneurs",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "208497991",
+      "name": "Grameen America Inc.",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "Grameen",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        },
+        {
+          "query": "Grameen America Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Grameen America",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "954671812",
+      "name": "My Stuff Bags Foundation",
+      "status": "Delinquent",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "My Stuff Bags Foundation",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "952962604",
+      "name": "CALIFORNIA LUTHERAN UNIVERSITY",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "CALIFORNIA LUTHERAN UNIVERSITY",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "954300662",
+      "name": "Relief International Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 124,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "Relief",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 121
+        },
+        {
+          "query": "Relief International Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Relief International",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "ein": "821981944",
+      "name": "Earthjustice Action",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 2,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Earthjustice",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "ein": "271067272",
+      "name": "Code for America Labs",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Code for America Labs",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "134141945",
+      "name": "Michael J. Fox Foundation for Parkinson's Research",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Michael J. Fox Foundation for Parkinsons Research",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "742553144",
+      "name": "Bat Conservation International, Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Bat Conservation International",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "460422673",
+      "name": "AVERA HEALTH",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "avera health",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "061504413",
+      "name": "The Multiple Myeloma Research Foundation Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "The Multiple Myeloma Research Foundation Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "The Multiple Myeloma Research Foundation",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "MULTIPLE MYELOMA RESEARCH FOUNDATION",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "520886495",
+      "name": "Council for Exceptional Children",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Council for Exceptional Children",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "742162248",
+      "name": "Hope Media Group",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 6,
+      "source_rows": 0,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 6,
+      "query_facts": [
+        {
+          "query": "Hope Media Group",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "KSBJ EDUCATIONAL FOUNDATION, INC.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "KSBJ EDUCATIONAL FOUNDATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Hope-Media Group",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "hope media",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "The Hope Media Group",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "203395198",
+      "name": "Tides Network",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Tide Network",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "tides network",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "411802412",
+      "name": "THRIVENT CHARITABLE IMPACT & INVESTING",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "THRIVENT CHARITABLE IMPACT & INVESTING",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "540505965",
+      "name": "UNIVERSITY OF RICHMOND",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "UNIVERSITY OF RICHMOND",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "130552040",
+      "name": "Carnegie Endowment for International Peace",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Carnegie Endowment for International Peace",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "160743140",
+      "name": "ROCHESTER INSTITUTE OF TECHNOLOGY",
+      "status": "Delinquent",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "ROCHESTER INSTITUTE OF",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "060646959",
+      "name": "WESLEYAN UNIVERSITY",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 6,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Wesleyan",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 6
+        }
+      ]
+    },
+    {
+      "ein": "204773044",
+      "name": "Athletes for Hope",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 4,
+      "source_rows": 7,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 4,
+      "query_facts": [
+        {
+          "query": "Athlete for Hope",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Athletes for Hope",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "athletes hope",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Athletes",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 7
+        }
+      ]
+    },
+    {
+      "ein": "131789318",
+      "name": "Whitney Museum of American Art",
+      "status": "Delinquent",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Whitney Museum of",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "450541654",
+      "name": "American Indian/Alaska Native Tourism Association",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 8,
+      "source_rows": 0,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 8,
+      "query_facts": [
+        {
+          "query": "American Indian/Alaska Native Tourism Association",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Alaska Native Tourism Association",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "AMERICAN INDIAN ALASKA NATIVE TOURISM",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "AMERICAN INDIAN/ALASKA NATIVE",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "AMERICAN INDIAN ALASKA",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "American Indigenous Tourism",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "indian alaska native",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "American-Indian/Alaska Native Tourism Association",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "521089824",
+      "name": "National Low Income Housing Coalition",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "National Low Income Housing Coalition",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "954132414",
+      "name": "CureSearch for Children's Cancer",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "CureSearch for Childrens Cancer",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "CureSearch for Children's Cancer",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "611717498",
+      "name": "Trail Life USA, Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Trail Life USA, Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Trail Life USA",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "150532239",
+      "name": "ST. LAWRENCE UNIVERSITY",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "ST LAWRENCE UNIVERSITY",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "st lawrence",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "ST. LAWRENCE UNIVERSITY",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "135660870",
+      "name": "International Rescue Committee Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "International Rescue Committee",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "471559027",
+      "name": "Foundation for Food & Agriculture Research",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Foundation for Food & Agriculture Research",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "FOUNDATION FOR FOOD AND AGRICULTURE RESEARCH",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "043400617",
+      "name": "TUFTS MEDICAL CENTER, INC.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "TUFT MEDICAL CENTER",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "TUFTS MEDICAL CENTER",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "030179424",
+      "name": "NORWICH UNIVERSITY",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "NORWICH UNIVERSITY",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "522275294",
+      "name": "Sarcoma Foundation of America Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Sarcoma Foundation of America Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Sarcoma Foundation of America",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "941156266",
+      "name": "UNIVERSITY OF THE PACIFIC",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "UNIVERSITY OF THE PACIFIC",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "260322088",
+      "name": "The Independence Fund",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "The Independence Fund",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "INDEPENDENCE FUND, INC.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "INDEPENDENCE FUND",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "391534049",
+      "name": "VIVENT HEALTH, INC",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 4,
+      "source_rows": 0,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 4,
+      "query_facts": [
+        {
+          "query": "VIVENT HEALTH, INC",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "VIVENT HEALTH",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "AIDS RESOURCE CENTER",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Vivent",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "390806261",
+      "name": "THE MEDICAL COLLEGE OF WISCONSIN INC.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 2,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "THE MEDICAL COLLEGE OF WISCONSIN INC.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "THE MEDICAL COLLEGE OF WISCONSIN",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "MEDICAL COLLEGE OF",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "ein": "760183954",
+      "name": "Buffalo Bayou Partnership, Inc.",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 5,
+      "source_rows": 62,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 5,
+      "query_facts": [
+        {
+          "query": "Buffalo Bayou Partnership",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Buffalo-Bayou Partnership",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "buffalo bayou",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Buffalo",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 9
+        },
+        {
+          "query": "Partnership",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 53
+        }
+      ]
+    },
+    {
+      "ein": "300580814",
+      "name": "Consumer Advocates for Smoke-free Alternatives Association \u2014 CASAA",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 4,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Consumer Advocates for Smoke-free Alternatives Association \u2014 CASAA",
+          "complete": false,
+          "explicit_empty": false,
+          "returned_form": true,
+          "rows": 0
+        },
+        {
+          "query": "Consumer Advocates for Smoke-free Alternatives Association",
+          "complete": false,
+          "explicit_empty": false,
+          "returned_form": true,
+          "rows": 0
+        },
+        {
+          "query": "CASAA",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "CONSUMER ADVOCATES FOR",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "530183181",
+      "name": "Defenders of Wildlife",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 2,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Defender of Wildlife",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Defenders of Wildlife",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "ein": "133408731",
+      "name": "Network for Teaching Entrepreneurship",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Network for Teaching Entrepreneurship",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "831740146",
+      "name": "UNITED STATES ENERGY FOUNDATION",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 30,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "UNITED STATE ENERGY FOUNDATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Energy",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 30
+        }
+      ]
+    },
+    {
+      "ein": "540506321",
+      "name": "CHILDREN'S HOSPITAL OF THE KING'S DAUGHTERS",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "CHILDRENS HOSPITAL OF THE KINGS DAUGHTERS",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "CHILDREN'S HOSPITAL OF THE KING'S DAUGHTERS",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "042103606",
+      "name": "MOUNT AUBURN HOSPITAL",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 5,
+      "source_rows": 100,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 5,
+      "query_facts": [
+        {
+          "query": "MOUNT AUBURN HOSPITAL",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "MOUNT-AUBURN HOSPITAL",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "mount auburn",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Auburn",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 2
+        },
+        {
+          "query": "Hospital",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 98
+        }
+      ]
+    },
+    {
+      "ein": "237220654",
+      "name": "Trumpeter Swan Society",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 10,
+      "source_rows": 0,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 10,
+      "query_facts": [
+        {
+          "query": "Trumpeter Swan Society",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "THE TRUMPETER SWAN SOCIETY",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "ADOPT A SWAN",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "ADOPT-A-SWAN",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "GET THE LEAD OUT",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "SAVE OUR SWANS",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "WASHINGTON SWAN STEWARDS",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "trumpeter swan",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Trumpeter-Swan Society",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Trumpeter",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "521832634",
+      "name": "National Fallen Firefighters Foundation",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "National Fallen Firefighters Foundation",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "910236600",
+      "name": "THE CORPORATION OF GONZAGA UNIVERSITY",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "THE CORPORATION OF GONZAGA UNIVERSITY",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Corporation of Gonzaga University",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "135562976",
+      "name": "Boys & Girls Clubs of America",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 32,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "Boys & Girls Clubs of America",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "BOYS CLUBS OF",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Boys and Girls",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 32
+        }
+      ]
+    },
+    {
+      "ein": "320077563",
+      "name": "Innocence Project Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 4,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Innocence Project Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Innocence Project",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "ein": "351044585",
+      "name": "AMERICAN LEBANESE SYRIAN ASSOCIATED CHARITIES, INC. DBA ST JUDE CHILDREN'S RESEARCH HOSPITAL",
+      "status": "Unable to Confirm",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 1,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "AMERICAN LEBANESE SYRIAN ASSOCIATED",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "952102389",
+      "name": "Aerospace Corporation",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 4,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 4,
+      "query_facts": [
+        {
+          "query": "Aerospace Corporation",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Aerospace",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        },
+        {
+          "query": "THE AEROSPACE CORPORATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "THE AEROSPACE",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "591361955",
+      "name": "Diabetes Research Institute Foundation Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Diabetes Research Institute Foundation Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Diabetes Research Institute Foundation",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "930386858",
+      "name": "LEWIS & CLARK COLLEGE",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "LEWIS & CLARK COLLEGE",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "LEWIS AND CLARK COLLEGE",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "611159549",
+      "name": "National Center for Families Learning Inc.",
+      "status": "Closed / Withdrawn / Canceled",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "National Center for Family Learning",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "National Center for Families",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "464183160",
+      "name": "No Means No Worldwide",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "No Mean No Worldwide",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "No Means No",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "136162659",
+      "name": "American Museum of Natural History",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "American Museum of Natural History",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "237124261",
+      "name": "American Kidney Fund Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 2,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "American Kidney Fund Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "American Kidney Fund",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 2
+        }
+      ]
+    },
+    {
+      "ein": "862260246",
+      "name": "Lobular Breast Cancer Alliance, Inc.",
+      "status": "Unable to Confirm",
+      "passed": true,
+      "errors": [],
+      "source_queries": 9,
+      "source_rows": 7,
+      "source_blocks": 0,
+      "identity_candidates": 1,
+      "originals": 1,
+      "complete_searches": 9,
+      "query_facts": [
+        {
+          "query": "Lobular Breast Cancer Alliance, Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Lobular Breast Cancer Alliance",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "LBCA",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Lobular Breast Cancer",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Lobular-Breast Cancer Alliance",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "lobular breast",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "breast cancer alliance",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 2
+        },
+        {
+          "query": "cancer alliance",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 5
+        },
+        {
+          "query": "Lobular",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "420703280",
+      "name": "ST. AMBROSE UNIVERSITY",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "ST. AMBROSE UNIVERSITY",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "912107518",
+      "name": "The Institute for Functional Medicine",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "The Institute for Functional Medicine",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Institute for Functional",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "540901256",
+      "name": "SERVICESOURCE, INC.",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 0,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "Servicesource",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "The SERVICESOURCE, INC.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "The SERVICESOURCE",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "133377893",
+      "name": "Rainforest Alliance Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "rainforest alliance",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "992255770",
+      "name": "Open Philanthropy Advisors",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 8,
+      "source_rows": 28,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 8,
+      "query_facts": [
+        {
+          "query": "Open Philanthropy Advisors",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Coefficient Giving Advisors Inc",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Coefficient Giving Advisors",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Open Philanthropy Advisor",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Open-Philanthropy Advisors",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "open philanthropy",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Philanthropy",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 23
+        },
+        {
+          "query": "Advisors",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "ein": "131760110",
+      "name": "UNITED STATES FUND FOR UNICEF DBA UNICEF USA",
+      "status": "Delinquent",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "UNITED STATES FUND FOR UNICEF DBA UNICEF USA",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "US FUND FOR UNICEF",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "UNITED STATES FUND FOR UNICEF",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "593178628",
+      "name": "Man in the Mirror, Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Man in the Mirror",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "521902264",
+      "name": "EMPLOYMENT POLICIES INSTITUTE FOUNDATION",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "EMPLOYMENT POLICIES INSTITUTE FOUNDATION",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "951644037",
+      "name": "PEPPERDINE UNIVERSITY",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Pepperdine",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "815338932",
+      "name": "CodePath.org",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "CodePath.org",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "566049935",
+      "name": "WINGATE UNIVERSITY",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Wingate",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "131685039",
+      "name": "COOPERATIVE FOR ASSISTANCE AND RELIEF EVERYWHERE, INC.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 221,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "COOPERATIVE FOR ASSISTANCE AND RELIEF",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "CARE",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 220
+        },
+        {
+          "query": "COOPERATIVE FOR ASSISTANCE & RELIEF",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "480667209",
+      "name": "THE KANSAS STATE UNIVERSITY FOUNDATION",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "THE KANSAS STATE UNIVERSITY FOUNDATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "KANSAS STATE UNIVERSITY FOUNDATION",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "546054289",
+      "name": "THE WILLIAM & MARY ALUMNI ASSOCIATION",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "THE WILLIAM & MARY ALUMNI ASSOCIATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "WILLIAM & MARY ALUMNI ASSOCIATION",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "362177139",
+      "name": "THE UNIVERSITY OF CHICAGO",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 3,
+      "source_rows": 14,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "THE UNIVERSITY OF CHICAGO",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "UNIVERSITY OF CHICAGO",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        },
+        {
+          "query": "Chicago",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 13
+        }
+      ]
+    },
+    {
+      "ein": "061484961",
+      "name": "Return to Freedom",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Return to Freedom",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "521497470",
+      "name": "Conservation International Foundation",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 51,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Conservation",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 51
+        }
+      ]
+    },
+    {
+      "ein": "912003533",
+      "name": "Room to Read",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Room to Read",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "953526934",
+      "name": "RONALD MCDONALD HOUSE CHARITIES OF SOUTHERN ARIZONA, INC.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 42,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "RONALD MCDONALD HOUSE",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 42
+        }
+      ]
+    },
+    {
+      "ein": "470376606",
+      "name": "FATHER FLANAGAN'S BOYS' HOME",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "FATHER FLANAGANS BOYS HOME",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "352528741",
+      "name": "VANDERBILT UNIVERSITY MEDICAL CENTER",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "VANDERBILT UNIVERSITY MEDICAL CENTER",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "363203648",
+      "name": "NORTHERN ILLINOIS FOOD BANK",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "NORTHERN ILLINOI FOOD BANK",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "NORTHERN ILLINOIS FOOD",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "463169470",
+      "name": "Camelback Ventures, Inc.",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 0,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Camelback Venture",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Camelback",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "050493226",
+      "name": "Campus Compact",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "campus compact",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "460689949",
+      "name": "The Hidden Genius Project",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 8,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 8,
+      "query_facts": [
+        {
+          "query": "The Hidden Genius Project",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "HIDDEN GENIUS PROJECT, INC.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "HIDDEN GENIUS PROJECT",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "hidden genius",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "The-Hidden Genius Project",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "The Hidden Genius",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Hidden",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        },
+        {
+          "query": "Genius",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "ein": "237147797",
+      "name": "Best Friends Animal Society",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Best Friends Animal Society",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "540536100",
+      "name": "ChildFund International USA",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 4,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 4,
+      "query_facts": [
+        {
+          "query": "ChildFund International USA",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "CHRISTIAN CHILDREN'S FUND, INC.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "CHRISTIAN CHILDREN'S FUND",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Childfund",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "363432023",
+      "name": "THE CHICAGO COMMUNITY FOUNDATION",
+      "status": "Delinquent",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "THE CHICAGO COMMUNITY FOUNDATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "CHICAGO COMMUNITY FOUNDATION",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "861206324",
+      "name": "Iron Light Labs",
+      "status": "Delinquent",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Iron Light Labs",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "274595107",
+      "name": "UKRAINE PARTNERSHIP FOUNDATION",
+      "status": "Not Registered",
+      "passed": true,
+      "errors": [],
+      "source_queries": 6,
+      "source_rows": 57,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 0,
+      "complete_searches": 6,
+      "query_facts": [
+        {
+          "query": "UKRAINE PARTNERSHIP FOUNDATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "UPF",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "ukraine partnership",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "UKRAINE-PARTNERSHIP FOUNDATION",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Ukraine",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 4
+        },
+        {
+          "query": "Partnership",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 53
+        }
+      ]
+    },
+    {
+      "ein": "742436920",
+      "name": "Refugee & Immigrant Center for Education & Legal Services \u2014 RAICES",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 5,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "Refugee & Immigrant Center for Education & Legal Services \u2014 RAICES",
+          "complete": false,
+          "explicit_empty": false,
+          "returned_form": true,
+          "rows": 0
+        },
+        {
+          "query": "Refugee & Immigrant Center for Education & Legal Services",
+          "complete": false,
+          "explicit_empty": false,
+          "returned_form": true,
+          "rows": 0
+        },
+        {
+          "query": "RAICES",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Refugee & Immigrant Center for Education &",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "REFUGEE AND IMMIGRANT",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "231352688",
+      "name": "VILLANOVA UNIVERSITY IN THE STATE OF PENNSYLVANIA",
+      "status": "Unable to Confirm",
+      "passed": true,
+      "errors": [],
+      "source_queries": 7,
+      "source_rows": 13,
+      "source_blocks": 0,
+      "identity_candidates": 1,
+      "originals": 1,
+      "complete_searches": 7,
+      "query_facts": [
+        {
+          "query": "VILLANOVA UNIVERSITY IN THE STATE OF PENNSYLVANIA",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Villanova University",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        },
+        {
+          "query": "villanova state pennsylvania",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "VILLANOVA-UNIVERSITY IN THE STATE OF PENNSYLVANIA",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "villanova state",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Villanova",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        },
+        {
+          "query": "Pennsylvania",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 11
+        }
+      ]
+    },
+    {
+      "ein": "590936101",
+      "name": "EMBRY-RIDDLE AERONAUTICAL UNIVERSITY, INC.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "EMBRY-RIDDLE AERONAUTICAL UNIVERSITY, INC.",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "952264067",
+      "name": "MUSEUM ASSOCIATES",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "MUSEUM ASSOCIATES",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "410948382",
+      "name": "Planned Parenthood Minnesota, North Dakota, South Dakota",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 4,
+      "source_rows": 2,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 3,
+      "query_facts": [
+        {
+          "query": "Planned Parenthood Minnesota, North Dakota,",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "PLANNED PARENTHOOD OF",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        },
+        {
+          "query": "PLANNED PARENTHOOD OF MINNESOTA, NORTH DAKOTA, SOUTH DAKOTA",
+          "complete": false,
+          "explicit_empty": false,
+          "returned_form": true,
+          "rows": 0
+        },
+        {
+          "query": "Planned Parenthood Minnesota",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "582060131",
+      "name": "Water.org Inc.",
+      "status": "Current",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Water.org Inc.",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Water.org",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "203950855",
+      "name": "Appraisal Institute Relief Foundation",
+      "status": "Closed / Withdrawn / Canceled",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Appraisal Institute Relief Foundation",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "526468495",
+      "name": "Armed Forces Relief Trust",
+      "status": "Closed / Withdrawn / Canceled",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Armed Force Relief Trust",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Armed Forces Relief",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "042104229",
+      "name": "STONEHILL COLLEGE, INC.",
+      "status": "Unable to Confirm",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Stonehill",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "ein": "430655867",
+      "name": "Columbia College",
+      "status": "Unable to Confirm",
+      "passed": true,
+      "errors": [],
+      "source_queries": 1,
+      "source_rows": 9,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 1,
+      "query_facts": [
+        {
+          "query": "Columbia",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 9
+        }
+      ]
+    },
+    {
+      "ein": "550357021",
+      "name": "Davis & Elkins College",
+      "status": "Unable to Confirm",
+      "passed": true,
+      "errors": [],
+      "source_queries": 2,
+      "source_rows": 1,
+      "source_blocks": 0,
+      "identity_candidates": 0,
+      "originals": 1,
+      "complete_searches": 2,
+      "query_facts": [
+        {
+          "query": "Davis and Elkins College",
+          "complete": true,
+          "explicit_empty": true,
+          "returned_form": false,
+          "rows": 0
+        },
+        {
+          "query": "Davis & Elkins College",
+          "complete": true,
+          "explicit_empty": false,
+          "returned_form": false,
+          "rows": 1
+        }
+      ]
+    }
+  ]
+}

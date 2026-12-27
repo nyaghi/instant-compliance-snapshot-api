@@ -20101,6 +20101,9 @@ def normalize_registry_match_fields(result, org) -> None:
     from deployment.pa_selected_evidence import preserves_denied_identity
     if preserves_denied_identity(result):
         return  # PA's exact EIN identifies this denied application, not filing standing.
+    from deployment.ar_open_evidence import preserves_identity as preserves_ar_open_identity
+    if preserves_ar_open_identity(result):
+        return  # An accepted source row remains evidence without asserting its standing.
     if (result.state == "OK" and getattr(result, "reason_code", "") == "OK_SELECTED_CERTIFICATE_UNCONFIRMED"
             and matched_name and re.fullmatch(r"\d+", matched_identifier)
             and result.source_url == OK_DETAIL_URL + matched_identifier):
@@ -39618,6 +39621,16 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
         result.status_reason = "AR_OPEN_STANDING_UNVERIFIED"
         result.source_note = 'Arkansas lists the matched charity as “Open.” Its registration standing could not be verified from that label.'
         result.success = False
+        from urllib.parse import parse_qs, urlsplit
+        from deployment.validated_search_history import ar_results_bound
+        query = parse_qs(urlsplit(page.url).query).get("name", [""])[0]
+        if ar_results_bound(page.url, query):
+            result.source_url = page.url
+            result._cc_ar_open_row = dict(best)
+            result._cc_ar_open_query = query
+            result._cc_ar_open_binding = (
+                canonical_ein_digits(org.ein), result.matched_registry_name,
+                result.raw_status_text, result.source_url)
         return result
     result.source_note = "Arkansas public charity search matched a safe registry name; CharityClarity maps Not Current to Delinquent."
     if best.get("_cc_identity") == "accept_with_ein_caution":

@@ -1,0 +1,12 @@
+{
+  "unchanged_deployed_acd_also_fails_historical_scope_assertions": true,
+  "checks": [
+    "testing.test_ar_release_scope.CurrentARScope.test_only_ar_master_and_history_functions_differ_from_abn",
+    "testing.test_ar_complete_literal_coverage.CompleteLiteralCoverage.test_only_approved_ar_functions_changed_since_yk",
+    "testing.test_ar_optional_word.AROptionalWord.test_master_diff_from_abs_is_only_optional_ar_retrieval"
+  ],
+  "failures": 3,
+  "errors": 0,
+  "tests_modified": false,
+  "reason": "These compare the entire master against older YK/ABN/ABS repair-only baselines. Current ACD-based AST scope guard confirms only normalize_registry_match_fields and search_ar_precise changed."
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "ein": "042104229",
+    "name": "STONEHILL COLLEGE, INC.",
+    "query": "Stonehill",
+    "source_url": "https://sos-corp-search.ark.org/charity/results?name=Stonehill&type=Charity+Registration",
+    "captured_at": "2026-12-27T23:36:21.595Z",
+    "http_status": 200,
+    "html_sha256": "2a445c920cde3b83f55a4e38878abf11e755ecccdff87708a621c3375c861e52",
+    "source_rows": "Name\tType\tStatus\tRegistration Date\nStonehill College, Inc\tCharity\tOpen\t2017-12-07",
+    "fresh_independent_source_check": true,
+    "html": "042104229.html",
+    "image": "042104229.png",
+    "image_sha256": "3633c2c72b8e57f30c3830478d19051b6b4e74e96a4c2a2233f0c5ee5ebfab9f",
+    "profile": "042104229-profile.json",
+    "source_file_origin": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ar-open-88-diagnosis\\source-stonehill"
+  },
+  {
+    "ein": "430655867",
+    "name": "Columbia College",
+    "query": "Columbia",
+    "source_url": "https://sos-corp-search.ark.org/charity/results?name=Columbia&type=Charity+Registration",
+    "captured_at": "2026-12-27T23:40:12.640Z",
+    "html_sha256": "0ed81866f2cf899ccc3b96bf9d579fe9551c7edae8c9941a3d05529a00e6d309",
+    "source_rows": "Name\tType\tStatus\tRegistration Date\nChimes District of Columbia, Inc\tCharity\tClose\t2020-12-10\nColumbia Barnard Hillel, Inc\tCharity\tClose\t2017-12-15\nColumbia College\tCharity\tOpen\t2017-01-04\nColumbia County Independent Living, Inc.\tCharity\tCurrent\t2000-10-24\nColumbia County Nutrition & Aging Program, Inc.\tCharity\tClose\t2000-06-06\nColumbia Lighthouse for the Blind\tCharity\tCurrent\t2001-02-26\nTeachers College, Columbia University\tCharity\tCurrent\t2012-05-31\nTrustees of Columbia University in the City of New\tCharity\tCurrent\t2019-12-02\nUnited Way of Columbia County, Inc.\tCharity\tCurrent\t2000-05-17",
+    "fresh_independent_source_check": true,
+    "ein_not_shown_by_state": true,
+    "source_kind": "Original live DOM and PNG, not raw HTTP",
+    "html": "430655867.html",
+    "image": "430655867.png",
+    "image_sha256": "fa87cd47c1cdd7319389292c48ee6e7d3629dcb26c22e75476ca49b21e850ed6",
+    "profile": "430655867-profile.json",
+    "source_file_origin": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ar-open-88-diagnosis\\source-columbia-first"
+  },
+  {
+    "ein": "550357021",
+    "name": "Davis & Elkins College",
+    "query": "Davis & Elkins College",
+    "source_url": "https://sos-corp-search.ark.org/charity/results?name=Davis+%26+Elkins+College&type=Charity+Registration",
+    "captured_at": "2026-12-27T23:40:38.768Z",
+    "html_sha256": "069af38799854abb88b3b27602b14920283fb8db61ff007512e4f62bbd4b833a",
+    "source_rows": "Name\tType\tStatus\tRegistration Date\nDavis & Elkins College\tCharity\tOpen\t2020-08-19",
+    "fresh_independent_source_check": true,
+    "ein_not_shown_by_state": true,
+    "source_kind": "Original live DOM and PNG, not raw HTTP",
+    "html": "550357021.html",
+    "image": "550357021.png",
+    "image_sha256": "f1b4a48f624ee598a23e0c030324486b3ca2f3666756679b02750520696bb44c",
+    "profile": "550357021-profile.json",
+    "source_file_origin": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ar-open-88-diagnosis\\source-davis-literal"
+  }
+]
