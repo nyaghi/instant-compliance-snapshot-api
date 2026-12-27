@@ -1,0 +1,11 @@
+{
+  "supersedes": "Independent field-completeness and LOCAL-GATE passed claims for ABZ; original files retained",
+  "local_gate_passed": false,
+  "functional_replay_organizations": 102,
+  "returned_date_comparisons_preserved": 73,
+  "finding": "Audit skipped absent dates in signed identity candidates. Live GiGi exposed a readable date omitted after name OCR failed. Visual-fact count also included excluded bad-input018.",
+  "affected_source_cases": [14, 28, 81, 100],
+  "live_cohort_completed": 7,
+  "live_expansion": "paused for repair; preserve first passes and completed cohort",
+  "next_gate": "Exact candidate102 complete source-backed replays plus independent applicable-date completeness audit before resuming live expansion"
+}

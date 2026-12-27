@@ -156,6 +156,50 @@ def read_line_again(engine, image, box):
 _APPLICATION_IDENTITY_OCR = None
 
 
+def bounded_native_reader():
+    """Called under the existing Oklahoma OCR lock; keep small crops native."""
+    global _APPLICATION_IDENTITY_OCR
+    if _APPLICATION_IDENTITY_OCR is None:
+        from rapidocr_onnxruntime import RapidOCR
+        _APPLICATION_IDENTITY_OCR = RapidOCR(
+            intra_op_num_threads=1, inter_op_num_threads=1,
+            det_limit_type='max', det_limit_side_len=1600)
+    return _APPLICATION_IDENTITY_OCR
+
+
+def certificate_identity_reread(image, lines, deadline):
+    """Re-read original name lines between the certificate's printed anchors.
+
+    No expected organization spelling is supplied to this reader. Low-confidence
+    whole-page glyphs must be confirmed by a separate native-pixel field read.
+    """
+    before = [(i, box) for i, (box, value, confidence) in enumerate(lines or [])
+              if float(confidence) >= .90 and re.search(r'Registration\s*of\s*$', str(value), re.I)]
+    after = [(i, box) for i, (box, value, confidence) in enumerate(lines or [])
+             if float(confidence) >= .90 and re.match(r'\s*has\s*been\s*filed\b', str(value), re.I)]
+    if len(before) != 1 or len(after) != 1 or time.monotonic() >= deadline:
+        return {}
+    low = max(y for _, y in before[0][1])
+    high = min(y for _, y in after[0][1])
+    fields = [(i, box) for i, (box, _, _) in enumerate(lines or [])
+              if min(y for _, y in box) > low and max(y for _, y in box) < high]
+    if not 1 <= len(fields) <= 3:
+        return {}
+    # Read the complete bounded name field together, including wrapped names.
+    # A tight single-line crop can omit adjacent glyph context in this template.
+    xs = [x for _, box in fields for x, _ in box]
+    ys = [y for _, box in fields for _, y in box]
+    crop = image.crop((max(0, int(min(xs))-10), max(0, int(min(ys))-10),
+                       min(image.width, int(max(xs))+10), min(image.height, int(max(ys))+10)))
+    fresh, _ = bounded_native_reader()(crop)
+    if (time.monotonic() >= deadline or not fresh or len(fresh) != len(fields)
+            or any(float(row[2]) < .90 for row in fresh)):
+        return {}
+    ordered = sorted(fields, key=lambda item: min(y for _, y in item[1]))
+    readings = sorted(fresh, key=lambda row: min(y for _, y in row[0]))
+    return {i: str(row[1]).strip() for (i, _), row in zip(ordered, readings)}
+
+
 def registration_application_identity(master, reader, identifier, document, deadline):
     """Read only the linked packet's labeled first application page.
 
@@ -164,7 +208,6 @@ def registration_application_identity(master, reader, identifier, document, dead
     The older paper form prints its EIN just above/right of question one.
     Unknown layouts and unreadable fields remain unresolved.
     """
-    global _APPLICATION_IDENTITY_OCR
     if len(reader.pages) < 2 or time.monotonic() >= deadline:
         return None
     images = list(reader.pages[1].images)
@@ -173,12 +216,7 @@ def registration_application_identity(master, reader, identifier, document, dead
     if not master._OK_CERTIFICATE_OCR_LOCK.acquire(timeout=max(0, deadline-time.monotonic())):
         return None
     try:
-        from rapidocr_onnxruntime import RapidOCR
-        if _APPLICATION_IDENTITY_OCR is None:
-            _APPLICATION_IDENTITY_OCR = RapidOCR(
-                intra_op_num_threads=1, inter_op_num_threads=1,
-                det_limit_type='max', det_limit_side_len=1600)
-        engine = _APPLICATION_IDENTITY_OCR
+        engine = bounded_native_reader()
         image = images[0].image
         width, height = image.size
         # Read the filed header, document barcode value, form heading and

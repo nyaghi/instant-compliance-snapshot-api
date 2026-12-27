@@ -23,7 +23,10 @@ def review_choices(master, scope, outcome, review, *, store=None):
                comments=str(review), source_note=str(review))
     row = attach_receipts(scope, outcome["receipts"], row, store=store)
     records = []
-    deadline = time.monotonic() + 8
+    # A choice can contain up to three original certificates. Preserve the
+    # existing 20-second document ceiling for the whole candidate set rather
+    # than exhausting an eight-second shared allowance after its first record.
+    deadline = time.monotonic() + 20
     for identifier, name, detail in candidates:
         url = ok_verified_filing.DETAIL_URL + identifier
         record = dict(name=name, identifier=identifier, url=url, _identity_outcome="possible",

@@ -1,0 +1,77 @@
+{
+  "mode": "Unmodified independently captured original PDFs, independent visual source dates; not generated fixtures",
+  "cases": [
+    {
+      "number": 14,
+      "name": "GIGI'S PLAYHOUSE, INC.",
+      "ein": "200058563",
+      "identifier": "4312829536",
+      "document": "66948950002",
+      "due": "2025-08-15",
+      "sha256": "5bd47a612c194de5d9ad0822b8cb7df776a99ed1f05c822e2c028de3e12c3aae",
+      "prior_reads_date": false,
+      "original_packet": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\014\\api-193720-7139.json",
+      "original_packet_sha256": "ab7a43af6db1db4391dff99a1724f6b2c42f8f6f148df38dd9ee4a2303aedc6c"
+    },
+    {
+      "number": 100,
+      "name": "ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC",
+      "ein": "860138043",
+      "identifier": "4313936174",
+      "document": "75831710002",
+      "due": "2027-04-02",
+      "sha256": "b1f4bb12e970ab11f13572cd8d51da407bfc57f207366a24c4470a1229157bab",
+      "prior_reads_date": false,
+      "original_packet": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\100\\api-207188-474.json",
+      "original_packet_sha256": "c86b374c046c395d0268744a01528b6c1a10800d0c0db53c69529b8d662f650d"
+    },
+    {
+      "number": 28,
+      "name": "COMIC RELIEF INC.",
+      "ein": "010885377",
+      "identifier": "4312483052",
+      "document": "80064900002",
+      "due": "2027-12-21",
+      "sha256": "1fe4aaefebb3099f6d5fb94c8d193dea3b1556de259e7d858584cd4ea476175d",
+      "prior_reads_date": true,
+      "original_packet": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\028\\api-193720-7265.json",
+      "original_packet_sha256": "b1d2dd09ed6a5f906a973193aae77459e98fb227d138d3b4c34a200974f1351e"
+    },
+    {
+      "number": 81,
+      "name": "FIVE BELOW FOUNDATION",
+      "ein": "825406623",
+      "identifier": "4313342778",
+      "document": "76291100002",
+      "due": "2027-04-30",
+      "sha256": "a170ff72a086aa9d94822fc497e8db85b93948d21333fd8f687e096543fbb63d",
+      "prior_reads_date": true,
+      "original_packet": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\081\\api-207188-307.json",
+      "original_packet_sha256": "b3912fa1200f2a2dea3b1d51943aa0dbc0c28143dcff2546ae354581dc3c838f"
+    },
+    {
+      "number": 48,
+      "name": "AMERICAN INSTITUTE FOR CHARTERED PROPERTY CASUALTY UNDERWRITERS",
+      "ein": "231352012",
+      "identifier": "4312893895",
+      "document": "79433160002",
+      "due": "2027-11-12",
+      "sha256": "789d34653a63bc8f311194fdcaa3fe530066b875f3ec7750a2376237dc7411af",
+      "prior_reads_date": true,
+      "original_packet": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\048\\api-193720-7446.json",
+      "original_packet_sha256": "55de2efb354addbb9762a2552c26b66a88e228aa4fa263ecbd0a6d1115a2e89b"
+    },
+    {
+      "number": 69,
+      "name": "CHEMICAL COATERS ASSOCIATION INTERNATIONAL FINISHING EDUCATION FOUNDATION, INC.",
+      "ein": "832985088",
+      "identifier": "4312842209",
+      "document": "79201860002",
+      "due": "2027-10-27",
+      "sha256": "7f20664f1d00c2781cf73073e349a834892c5633b0f0a30a91fb2f558f1691da",
+      "prior_reads_date": true,
+      "original_packet": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\069\\api-207188-208.json",
+      "original_packet_sha256": "fdbafb41a957dd4bd52bba3db2b6626c21638441d65e8f86de876d5c89d1bb99"
+    }
+  ]
+}

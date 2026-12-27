@@ -1,0 +1,32 @@
+{
+  "590879015": {
+    "status": "Upcoming Filing",
+    "reason_code": "OK_VERIFIED_CERTIFICATE",
+    "identifier": "4312471105",
+    "due": "2027-05-15",
+    "original_document": "76502860002",
+    "original_sha256": "b2fd38445b70d7420c61cc91c1552579b41ca3346084dcadbb641c10f68f1430",
+    "identity_source_url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=100&%24where=fein%3D%2759-0879015%27&%24order=registrationapproveddate+DESC",
+    "identity_source_sha256": "57b5b5b65faf1902de55257644e4484f0de0a387e39004b25f455bbd84c1e2bf",
+    "independently_read_ok_filing": {
+      "legal_name": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+      "organization_street": "4202 EAST FOWLER AVENUE, ALC 100",
+      "city": "TAMPA",
+      "state": "FL",
+      "zip": "33620"
+    },
+    "proof": "Visually read the original OK certificate expiration and page2 labeled legal-name/organization-address fields. Both match the official CO same-EIN PRINCIPAL address. The Lancaster mailing address is not used. Prior cold replay conservatively needs identity confirmation; a completed verification can publish the source-backed deadline without user identity acceptance.",
+    "not_a_runtime_exception": true,
+    "as_of": "2026-12-23"
+  },
+  "200058563": {
+    "status": "Delinquent",
+    "reason_code": "OK_VERIFIED_CERTIFICATE",
+    "identifier": "4312829536",
+    "due": "2025-08-15",
+    "original_document": "66948950002",
+    "original_sha256": "5bd47a612c194de5d9ad0822b8cb7df776a99ed1f05c822e2c028de3e12c3aae",
+    "proof": "Independent visual reading of original certificate name and printed expiration; original returned no date after name OCR dropped/misread glyph. Runtime re-reads original anchored name pixels, no expected spelling substitution.",
+    "not_a_runtime_exception": true
+  }
+}

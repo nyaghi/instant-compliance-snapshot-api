@@ -1,0 +1,21 @@
+........................error: missing config value GIT_CONFIG_VALUE_0
+fatal: unable to parse command-line config
+E
+======================================================================
+ERROR: setUpClass (testing.test_ar_broad_generated.BroadGenerated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\random100-ok-app-identity\CharityClarity\testing\test_ar_broad_generated.py", line 19, in setUpClass
+    source=subprocess.check_output(['git','show','2d04e87511f646d3e4cbba3276ab77afd647c161:registry_snapshot_server.py'],cwd=ROOT).decode('utf8')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\Python\pythoncore-3.12-64\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\Python\pythoncore-3.12-64\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2d04e87511f646d3e4cbba3276ab77afd647c161:registry_snapshot_server.py']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 24 tests in 144.611s
+
+FAILED (errors=1)

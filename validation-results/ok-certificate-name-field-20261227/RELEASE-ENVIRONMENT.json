@@ -1,0 +1,103 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "C:\\Users\\nyagh\\AppData\\Local\\Python\\pythoncore-3.12-64\\python.exe",
+  "dependencies": [
+    {
+      "name": "playwright",
+      "expected": "1.51.0",
+      "actual": "1.51.0",
+      "match": true
+    },
+    {
+      "name": "pillow",
+      "expected": "11.1.0",
+      "actual": "11.1.0",
+      "match": true
+    },
+    {
+      "name": "pypdf",
+      "expected": "5.3.1",
+      "actual": "5.3.1",
+      "match": true
+    },
+    {
+      "name": "pdfplumber",
+      "expected": "0.11.9",
+      "actual": "0.11.9",
+      "match": true
+    },
+    {
+      "name": "curl_cffi",
+      "expected": "0.15.0",
+      "actual": "0.15.0",
+      "match": true
+    },
+    {
+      "name": "rapidocr-onnxruntime",
+      "expected": "1.4.4",
+      "actual": "1.4.4",
+      "match": true
+    },
+    {
+      "name": "reportlab",
+      "expected": "4.4.9",
+      "actual": "4.4.9",
+      "match": true
+    },
+    {
+      "name": "tzdata",
+      "expected": "2026.3",
+      "actual": "2026.3",
+      "match": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "expected": "4.15.0",
+      "actual": "4.15.0",
+      "match": true
+    },
+    {
+      "name": "soupsieve",
+      "expected": "4.1.6",
+      "actual": "4.1.6",
+      "match": true
+    },
+    {
+      "name": "typing-extensions",
+      "expected": "4.16.0",
+      "actual": "4.16.0",
+      "match": true
+    },
+    {
+      "name": "psycopg[binary]",
+      "expected": "3.3.3",
+      "actual": "3.3.3",
+      "match": true
+    },
+    {
+      "name": "psycopg-binary",
+      "expected": "3.3.3",
+      "actual": "3.3.3",
+      "match": true
+    },
+    {
+      "name": "psycopg-pool",
+      "expected": "3.3.3",
+      "actual": "3.3.3",
+      "match": true
+    },
+    {
+      "name": "pywin32",
+      "expected": "311",
+      "actual": "311",
+      "match": true
+    },
+    {
+      "name": "cryptography",
+      "expected": "51.0.1",
+      "actual": "51.0.1",
+      "match": true
+    }
+  ],
+  "passed": true
+}

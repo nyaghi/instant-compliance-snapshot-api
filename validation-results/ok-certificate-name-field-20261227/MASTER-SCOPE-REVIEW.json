@@ -1,0 +1,9 @@
+{
+  "changed_functions": [
+    "ok_certificate_expiration"
+  ],
+  "all_other_master_functions_identical": true,
+  "master_module_constants_and_imports_identical": true,
+  "ar_behavior_unchanged": true,
+  "michigan_behavior_unchanged": true
+}

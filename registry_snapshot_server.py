@@ -37740,6 +37740,18 @@ def ok_certificate_expiration(pdf_bytes: bytes, registry_name: str, *, allow_ocr
                 if due:
                     return due, text
                 if first_page_only and time.monotonic() < deadline:
+                    from deployment.ok_verified_filing import certificate_identity_reread
+                    names = certificate_identity_reread(image, lines, deadline)
+                    if names:
+                        corrected = "\n".join(names.get(i, str(row[1])) for i, row in enumerate(lines or [])
+                                              if i in names or float(row[2]) >= .90 or
+                                              (identity_key and re.sub(r"[^a-z0-9]", "", normalized_match_name(str(row[1]))) == identity_key))
+                        if re.search(r"\b(?:rejected|denied|suspended|revoked|void|unapproved)\b", corrected, re.I):
+                            return None, "Certificate contains adverse registration evidence."
+                        text = corrected
+                        due = ok_certificate_date_from_text(text, registry_name)
+                        if due and time.monotonic() < deadline:
+                            return due, text
                     # Re-read an ambiguous printed expiry line from its original pixels.
                     # Never substitute a guessed digit into the date.
                     expiry = [line for line in lines or [] if float(line[2]) >= .90
