@@ -138,6 +138,26 @@ def filing_identity_key(name):
     return "".join(words)
 
 
+def current_filing_rows(rows):
+    """Bind duplicate source names to their filing's explicit legal name in use."""
+    grouped = {}
+    for row in rows:
+        grouped.setdefault(row["id"], []).append(row)
+    selected = {}
+    for identifier, variants in grouped.items():
+        current = {filing_identity_key(row["name"]): row for row in variants
+                   if row.get("legalNameStatus") == "legal in use"}
+        if len(current) > 1:
+            raise ValueError("Oklahoma returned conflicting legal names in use for one filing.")
+        # Older captures may omit the name-status column. Preserve their strict
+        # detail-name check; a former name alone does not supply a current name.
+        selected[identifier] = variants[-1]
+        if current and all(row.get("legalNameStatus") in {"legal in use", "legal former"}
+                           for row in variants):
+            selected[identifier] = next(iter(current.values()))
+    return selected
+
+
 US_STATES = frozenset("""Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming""".split("|"))
 
 
@@ -465,7 +485,10 @@ def finish(master, scope, outcome, *, store=None):
                     options = list(dict.fromkeys(f"{item['name']} ({item['id']})" for item in [selected, *rivals]))
                     review = FilingIdentityReview("Oklahoma returned multiple plausible filings. Compare the EIN and organization address for "
                                  + "; ".join(options[:5]) + (f" and {len(options)-5} more" if len(options)>5 else "") + ".")
-                    by_id = {r["id"]:r for r in [*rivals, selected]}
+                    candidate_ids = list(dict.fromkeys(r["id"] for r in [*rivals, selected]))
+                    canonical = current_filing_rows(item for receipt in receipts for item in receipt["rows"]
+                                                   if item["id"] in candidate_ids)
+                    by_id = {identifier: canonical[identifier] for identifier in candidate_ids}
                     review.candidates = [(i,r["name"],detail if i==selected["id"] else None) for i,r in by_id.items()]
                     if outcome.get("inspect_candidates") is True and len(by_id) <= 3:
                         supplied = outcome.get("candidate_details")
@@ -527,6 +550,10 @@ def finish(master, scope, outcome, *, store=None):
                 candidates = [(i,n) for i,n in candidates if filing_identity_key(n) in exact
                               or not regional_university_variant(n, exact)]
             if candidates:
+                candidate_ids = {identifier for identifier, _ in candidates}
+                canonical = current_filing_rows(item for receipt in receipts for item in receipt["rows"]
+                                                if item["id"] in candidate_ids)
+                candidates = sorted((identifier, row["name"]) for identifier, row in canonical.items())
                 review = FilingIdentityReview("Oklahoma returned plausible filings: " +
                     "; ".join(f"{name} ({identifier})" for identifier, name in candidates[:5]) +
                     ". Compare the filing EIN with the requested organization.")

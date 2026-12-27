@@ -1,0 +1,183 @@
+{
+  "provenance": {
+    "kind": "Extracted public source fields from actual unchanged-ACA failing request; image/document bytes retained in original QA packet, not copied here",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-cerebral-diagnosis\\live-current-aca\\live30\\affected-ACA-35\\api-202348-101.json",
+    "sha256": "236a476f624f75055790ef778ce5e2fec6ca819c0a83a61b53ef0f52f6fdeff1",
+    "official_detail_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-cerebral-diagnosis\\OFFICIAL-4312147006-DOM.txt"
+  },
+  "scope": {
+    "kind": "ok-first-pass-v1",
+    "id": "6c7ed122-ec69-4385-a4c2-b7ae82d516cb",
+    "ein": "136093337",
+    "name": "Cerebral Palsy Foundation Inc.",
+    "terms": [
+      "Cerebral Palsy Foundation Inc",
+      "CEREBRAL PALSY INTERNATIONAL RESEARCH FOUNDATION, INC",
+      "UNITED CEREBRAL PALSY RESEARCH & EDUCATION FOUNDATION, INC"
+    ],
+    "alternate_names": [
+      "CEREBRAL PALSY FOUNDATION, INC.",
+      "CEREBRAL PALSY INTERNATIONAL RESEARCH FOUNDATION, INC.",
+      "UNITED CEREBRAL PALSY RESEARCH & EDUCATION FOUNDATION, INC."
+    ],
+    "issued": 1798388075.1001594,
+    "expires": 1798388675.1001594,
+    "version": "2026.09.29.2-performance-lab",
+    "first_page_limit": 3,
+    "office": {
+      "address": "3 COLUMBUS CIRCLE 15TH FLOOR",
+      "city": "New York",
+      "ein": "136093337",
+      "name": "Cerebral Palsy Foundation Inc",
+      "state": "NY",
+      "zipcode": "10019-8720"
+    }
+  },
+  "outcome": {
+    "phase": "detail",
+    "detail": {
+      "url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312730331",
+      "identifier": "4312730331",
+      "name": "CEREBRAL PALSY FOUNDATION, INC.",
+      "status": "In Existence",
+      "address": "C/O CHARLES H NAVE, PC, 316 MOUNTAIN AVENUE ROANOKE, VA, 24016, USA",
+      "ein": "",
+      "rows": [
+        {
+          "document": "39701560002",
+          "type": "Application for Registration",
+          "date": "January 29, 2019",
+          "pages": "47"
+        },
+        {
+          "document": "43753410002",
+          "type": "Renewal Registration",
+          "date": "February 12, 2020",
+          "pages": "44"
+        },
+        {
+          "document": "48654560002",
+          "type": "Renewal Registration",
+          "date": "March 22, 2021",
+          "pages": "4"
+        },
+        {
+          "document": "54689890002",
+          "type": "Renewal Registration",
+          "date": "May 23, 2022",
+          "pages": "4"
+        },
+        {
+          "document": "61187420002",
+          "type": "Renewal Registration",
+          "date": "August 7, 2023",
+          "pages": "4"
+        },
+        {
+          "document": "66763060002",
+          "type": "Renewal Registration",
+          "date": "August 2, 2024",
+          "pages": "4"
+        },
+        {
+          "document": "72338460002",
+          "type": "Renewal Registration",
+          "date": "August 15, 2025",
+          "pages": "4"
+        },
+        {
+          "document": "78339580002",
+          "type": "Renewal Registration",
+          "date": "September 4, 2026",
+          "pages": "4"
+        }
+      ]
+    },
+    "receipts": [
+      {
+        "term": "Cerebral Palsy Foundation Inc",
+        "phase": "rows",
+        "paged": true,
+        "rows": [
+          {
+            "id": "4312730331",
+            "name": "CEREBRAL PALSY FOUNDATION, INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4314005067",
+            "name": "CEREBRAL PALSY ALLIANCE RESEARCH FOUNDATION, INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4312147006",
+            "name": "CEREBRAL PALSY INTERNATIONAL RESEARCH FOUNDATION, INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4300600000",
+            "name": "CEREBRAL PALSY OF OKLAHOMA INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4312877638",
+            "name": "CALEB'S CAUSE FOUNDATION, INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4300594539",
+            "name": "KELLY B. TODD CEREBRAL PALSY & NEURO-MUSCULAR FOUNDATION, INC.",
+            "legalNameStatus": "legal former"
+          },
+          {
+            "id": "4300594539",
+            "name": "KELLY B. TODD CEREBRAL PALSY & NEURO-MUSCULAR FOUNDATION, INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4312732701",
+            "name": "KELLY B. TODD CEREBRAL PALSY & NEURO-MUSCULAR FOUNDATION, INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4312494118",
+            "name": "KELLY B. TODD CEREBRAL PALSY & NEURO-MUSCULAR FOUNDATION, INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4312147006",
+            "name": "UNITED CEREBRAL PALSY RESEARCH AND EDUCATIONAL FOUNDATION, INC.",
+            "legalNameStatus": "legal former"
+          },
+          {
+            "id": "4313875991",
+            "name": "REAL CLEAR FOUNDATION",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4313309372",
+            "name": "CLEAN CAUSE FOUNDATION",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4300616743",
+            "name": "THE DRUG POLICY FOUNDATION, INC.",
+            "legalNameStatus": "legal former"
+          },
+          {
+            "id": "4313036914",
+            "name": "CHAPEL & YORK FOUNDATION, INC.",
+            "legalNameStatus": "legal in use"
+          },
+          {
+            "id": "4312081316",
+            "name": "CELEBRITY GARDENS FOUNDATION",
+            "legalNameStatus": "legal in use"
+          }
+        ],
+        "assisted": false
+      }
+    ],
+    "inspect_candidates": true
+  }
+}

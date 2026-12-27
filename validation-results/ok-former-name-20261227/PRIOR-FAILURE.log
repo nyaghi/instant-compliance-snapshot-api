@@ -1,0 +1,17 @@
+test_reported_original_search_keeps_current_name_for_same_filing (testing.test_ok_former_name_rows.ReportedCandidateName.test_reported_original_search_keeps_current_name_for_same_filing) ... FAIL
+
+======================================================================
+FAIL: test_reported_original_search_keeps_current_name_for_same_filing (testing.test_ok_former_name_rows.ReportedCandidateName.test_reported_original_search_keeps_current_name_for_same_filing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\random100-ok-former-name\CharityClarity\testing\test_ok_former_name_rows.py", line 27, in test_reported_original_search_keeps_current_name_for_same_filing
+    self.assertEqual(filing["name"], expected[filing["id"]])
+AssertionError: 'UNITED CEREBRAL PALSY RESEARCH AND EDUCATIONAL FOUNDATION, INC.' != 'CEREBRAL PALSY INTERNATIONAL RESEARCH FOUNDATION, INC.'
+- UNITED CEREBRAL PALSY RESEARCH AND EDUCATIONAL FOUNDATION, INC.
++ CEREBRAL PALSY INTERNATIONAL RESEARCH FOUNDATION, INC.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+FAILED (failures=1)

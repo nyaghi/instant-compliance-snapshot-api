@@ -1,0 +1,308 @@
+[
+  {
+    "organization": {
+      "sourceRow": 3,
+      "name": "Junior Achievement USA",
+      "ein": "841267604",
+      "number": 2
+    },
+    "identifier": "4312576035",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\002\\api-193720-7031.json",
+    "source_sha256": "6f92146b11ff7f104e91e7f6c3f3611081fd4c5f78ebbb907f3d736055559c39",
+    "rows": [
+      {
+        "id": "4312576035",
+        "name": "AMERICANS FOR BEN-GURION UNIVERSITY, INC.",
+        "legalNameStatus": "legal in use"
+      },
+      {
+        "id": "4312576035",
+        "name": "AMERICAN ASSOCIATES BEN-GURION UNIVERSITY OF THE NEGEV, INC",
+        "legalNameStatus": "legal former"
+      }
+    ],
+    "expected_current_name": "AMERICANS FOR BEN-GURION UNIVERSITY, INC.",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "sourceRow": 7,
+      "name": "Earthjustice",
+      "ein": "941730465",
+      "number": 6
+    },
+    "identifier": "4300597775",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\006\\api-193720-7070.json",
+    "source_sha256": "c4b1a05edbcccfbdcadd104120255ad9aa8c9bccddd4a869d41c279a10505e4f",
+    "rows": [
+      {
+        "id": "4300597775",
+        "name": "EARTHJUSTICE",
+        "legalNameStatus": "legal in use"
+      },
+      {
+        "id": "4300597775",
+        "name": "EARTHJUSTICE LEGAL DEFENSE FUND",
+        "legalNameStatus": "legal former"
+      }
+    ],
+    "expected_current_name": "EARTHJUSTICE",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "sourceRow": 26,
+      "name": "Achieving the Dream, Inc.",
+      "ein": "271635830",
+      "number": 25
+    },
+    "identifier": "4312758831",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\025\\api-193720-7244.json",
+    "source_sha256": "49524ca1ccb6e07ad5397bb8f1275350167ca944612658c7bb0178dac4e95835",
+    "rows": [
+      {
+        "id": "4312758831",
+        "name": "FOSTERING SWEET DREAMS INC",
+        "legalNameStatus": "legal in use"
+      },
+      {
+        "id": "4312758831",
+        "name": "FOSTERING SWEET DREAMS FOUN",
+        "legalNameStatus": "legal former"
+      }
+    ],
+    "expected_current_name": "FOSTERING SWEET DREAMS INC",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "sourceRow": 50,
+      "name": "American Statistical Association",
+      "ein": "530204661",
+      "number": 49
+    },
+    "identifier": "4300593928",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\049\\api-193720-7453.json",
+    "source_sha256": "1450ad2c3a8f680edf631a5e4385f34f93d981f603de4538bf14d816b5a72a06",
+    "rows": [
+      {
+        "id": "4300593928",
+        "name": "AMERICAN SOCIAL HEALTH ASSOCIATION",
+        "legalNameStatus": "legal former"
+      },
+      {
+        "id": "4300593928",
+        "name": "AMERICAN SEXUAL HEALTH ASSOCIATION",
+        "legalNameStatus": "legal in use"
+      }
+    ],
+    "expected_current_name": "AMERICAN SEXUAL HEALTH ASSOCIATION",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "sourceRow": 53,
+      "name": "Children\u2019s Hospital Los Angeles",
+      "ein": "951690977",
+      "number": 52
+    },
+    "identifier": "4300594962",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\052\\api-207188-77.json",
+    "source_sha256": "da5ff085591f41bafbf164cf98bbd753d263e0622744c32c5decc433eaf9c26a",
+    "rows": [
+      {
+        "id": "4300594962",
+        "name": "CHILDREN'S HOSPITAL & RESEARCH CENTER FOUNDATION",
+        "legalNameStatus": "legal in use"
+      },
+      {
+        "id": "4300594962",
+        "name": "CHILDREN'S HOSPITAL MEDICAL CENTER FOUNDATION, INC.",
+        "legalNameStatus": "legal former"
+      }
+    ],
+    "expected_current_name": "CHILDREN'S HOSPITAL & RESEARCH CENTER FOUNDATION",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "sourceRow": 62,
+      "name": "Anne Carlsen Center",
+      "ein": "870694180",
+      "number": 61
+    },
+    "identifier": "4312590128",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\061\\api-207188-144.json",
+    "source_sha256": "3541e647827319a9fc27705789811cbcd4c0d0885ece2a21c6ba47f921ac7219",
+    "rows": [
+      {
+        "id": "4312590128",
+        "name": "ANNE CARLSEN CENTER",
+        "legalNameStatus": "legal in use"
+      },
+      {
+        "id": "4312590128",
+        "name": "ANNE CARISEN CENTER",
+        "legalNameStatus": "legal former"
+      }
+    ],
+    "expected_current_name": "ANNE CARLSEN CENTER",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "sourceRow": 80,
+      "name": "Federation of Jewish Communities of the CIS, Inc.",
+      "ein": "133970940",
+      "number": 79
+    },
+    "identifier": "4300693256",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\079\\api-207188-291.json",
+    "source_sha256": "663788e30e4d5808c7195c0df51fc7509d09d664b90282763084e2033180da5b",
+    "rows": [
+      {
+        "id": "4300693256",
+        "name": "UNITED JEWISH COMMUNITIES, INC.",
+        "legalNameStatus": "legal former"
+      },
+      {
+        "id": "4300693256",
+        "name": "THE JEWISH FEDERATIONS OF NORTH AMERICA, INC.",
+        "legalNameStatus": "legal in use"
+      }
+    ],
+    "expected_current_name": "THE JEWISH FEDERATIONS OF NORTH AMERICA, INC.",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "sourceRow": 85,
+      "name": "Cleveland Society for the Blind",
+      "ein": "340714652",
+      "number": 84
+    },
+    "identifier": "4300595144",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\084\\api-207188-338.json",
+    "source_sha256": "96fa711b62af41531ff26917a1d24764ef1a9beba13e77e35f8f68f72cec77b3",
+    "rows": [
+      {
+        "id": "4300595144",
+        "name": "CLEVELAND COUNTY FAMILY \"Y\", INC.",
+        "legalNameStatus": "legal former"
+      },
+      {
+        "id": "4300595144",
+        "name": "CLEVELAND COUNTY FAMILY \"Y\", INC.",
+        "legalNameStatus": "legal former"
+      },
+      {
+        "id": "4300595144",
+        "name": "CLEVELAND COUNTY FAMILY YOUNG MEN'S CHRISTIAN ASSOCIATION, INC.",
+        "legalNameStatus": "legal in use"
+      }
+    ],
+    "expected_current_name": "CLEVELAND COUNTY FAMILY YOUNG MEN'S CHRISTIAN ASSOCIATION, INC.",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "sourceRow": 89,
+      "name": "Conservation Nation",
+      "ein": "520853312",
+      "number": 88
+    },
+    "identifier": "4300599250",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\088\\api-207188-366.json",
+    "source_sha256": "51182f554b59686f254bea1a1888ccc394ca89a7b928f1dadf4ae501d6284a6a",
+    "rows": [
+      {
+        "id": "4300599250",
+        "name": "NATIONAL PARKS CONSERVATION ASSOCIATION",
+        "legalNameStatus": "legal in use"
+      },
+      {
+        "id": "4300599250",
+        "name": "NATIONAL PARKS AND CONSERVATION ASSOCIATION",
+        "legalNameStatus": "legal former"
+      }
+    ],
+    "expected_current_name": "NATIONAL PARKS CONSERVATION ASSOCIATION",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "name": "Children's Hospital Medical Center",
+      "ein": "310833936",
+      "selectionReason": "Expired certificate; existing control",
+      "source": "C:/Users/nyagh/AppData/Local/CharityClarityQA/control10-all38-20261223-abd/live30/006/DOM-ROWS.json",
+      "number": 92,
+      "prior_status_is_reference_only": true
+    },
+    "identifier": "4300594962",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\092\\api-207188-400.json",
+    "source_sha256": "f70353010abf31e1d95e9016108f68721e913c5998dd6cca8f8b0ca64cc2d909",
+    "rows": [
+      {
+        "id": "4300594962",
+        "name": "CHILDREN'S HOSPITAL MEDICAL CENTER FOUNDATION, INC.",
+        "legalNameStatus": "legal former"
+      },
+      {
+        "id": "4300594962",
+        "name": "CHILDREN'S HOSPITAL & RESEARCH CENTER FOUNDATION",
+        "legalNameStatus": "legal in use"
+      }
+    ],
+    "expected_current_name": "CHILDREN'S HOSPITAL & RESEARCH CENTER FOUNDATION",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  },
+  {
+    "organization": {
+      "name": "ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC",
+      "ein": "860138043",
+      "prior_status": "Confirm match",
+      "comment": "Oklahoma returned plausible filings: ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC (4313936174). Compare the filing EIN with the requested organization. Filing 4313936174 supplied no verifiable EIN or corroborated legal name and full office address.\nView Search Attempts (PDF)\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nThe registry returned a possible organization record. Confirm whether it belongs to your organization. No status is applied until you confirm its identity.\n\nASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC\n\n4313936174 \u00b7 1331 PENNSYLVANIA AVE NW 1475, WASHINGTON, DC",
+      "source": "C:/Users/nyagh/AppData/Local/CharityClarityQA/all38-random30-20261219-aah/attempt-01/27/FINAL-UI.json",
+      "selectionReason": "Original source-backed Confirm match case; adverse/competing/renamed/missing-certificate coverage",
+      "number": 100,
+      "prior_status_is_reference_only": true
+    },
+    "identifier": "4300599079",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\100\\api-207188-473.json",
+    "source_sha256": "3411659f86545bb3749ccfe48c296de2162094f026ac1e7cbfc8e957bf1ec275",
+    "rows": [
+      {
+        "id": "4300599079",
+        "name": "AMERICAN ASSOCIATION OF UNIVERSITY WOMEN EDUCATIONAL FOUNDATION, INC.",
+        "legalNameStatus": "legal former"
+      },
+      {
+        "id": "4300599079",
+        "name": "AMERICAN ASSOCIATION OF UNIVERSITY WOMEN, INC.",
+        "legalNameStatus": "legal in use"
+      },
+      {
+        "id": "4300599079",
+        "name": "AMERICAN ASSOCIATION OF UNIVERSITY WOMEN, INC.",
+        "legalNameStatus": "legal in use"
+      },
+      {
+        "id": "4300599079",
+        "name": "AMERICAN ASSOCIATION OF UNIVERSITY WOMEN EDUCATIONAL FOUNDATION, INC.",
+        "legalNameStatus": "legal former"
+      },
+      {
+        "id": "4300599079",
+        "name": "AMERICAN ASSOCIATION OF UNIVERSITY WOMEN EDUCATIONAL FOUNDATION, INC.",
+        "legalNameStatus": "legal former"
+      },
+      {
+        "id": "4300599079",
+        "name": "AMERICAN ASSOCIATION OF UNIVERSITY WOMEN, INC.",
+        "legalNameStatus": "legal in use"
+      }
+    ],
+    "expected_current_name": "AMERICAN ASSOCIATION OF UNIVERSITY WOMEN, INC.",
+    "note": "Returned source rows in this organizations own completed query; may be adverse or unrelated records, not automatically identity matches."
+  }
+]

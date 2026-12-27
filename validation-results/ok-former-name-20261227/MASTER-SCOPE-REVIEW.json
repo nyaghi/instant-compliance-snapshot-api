@@ -1,0 +1,17 @@
+{
+  "changed_functions": [
+    "finish"
+  ],
+  "added_functions": [
+    "current_filing_rows"
+  ],
+  "runtime_modules_changed": [
+    "lab_identity.py",
+    "ok_first_pass.py"
+  ],
+  "master_backend_unchanged": true,
+  "connector_unchanged": true,
+  "time_budgets_unchanged": true,
+  "source_signature_checks_unchanged": true,
+  "candidate_order_preserved": true
+}

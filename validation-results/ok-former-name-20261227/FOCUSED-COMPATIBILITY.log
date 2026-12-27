@@ -1,0 +1,55 @@
+test_name_value_must_be_adjacent_confident_and_unambiguous (testing.test_ok_first_pass_route.FilingHeaderBinding.test_name_value_must_be_adjacent_confident_and_unambiguous) ... ok
+test_competing_name_requires_independent_identity (testing.test_ok_first_pass_route.FirstPassRoute.test_competing_name_requires_independent_identity) ... ok
+test_complete_empty_and_incomplete_searches (testing.test_ok_first_pass_route.FirstPassRoute.test_complete_empty_and_incomplete_searches) ... ok
+test_completed_results_compare_every_plausible_filing_ein (testing.test_ok_first_pass_route.FirstPassRoute.test_completed_results_compare_every_plausible_filing_ein) ... ok
+test_duplicate_mailing_address_requires_exact_ein_name_box_city_state_zip (testing.test_ok_first_pass_route.FirstPassRoute.test_duplicate_mailing_address_requires_exact_ein_name_box_city_state_zip) ... ok
+test_exact_name_with_distinct_rivals_and_unchanged_date_guards (testing.test_ok_first_pass_route.FirstPassRoute.test_exact_name_with_distinct_rivals_and_unchanged_date_guards) ... ok
+test_exact_paged_match_still_requires_verified_certificate (testing.test_ok_first_pass_route.FirstPassRoute.test_exact_paged_match_still_requires_verified_certificate) ... ok
+test_future_zero_page_trade_index_never_overrides_registration_action (testing.test_ok_first_pass_route.FirstPassRoute.test_future_zero_page_trade_index_never_overrides_registration_action) ... ok
+test_later_same_name_after_cancellation_and_competing_offices (testing.test_ok_first_pass_route.FirstPassRoute.test_later_same_name_after_cancellation_and_competing_offices) ... ok
+test_national_filing_with_distinct_chapter_can_use_its_own_document (testing.test_ok_first_pass_route.FirstPassRoute.test_national_filing_with_distinct_chapter_can_use_its_own_document) ... ok
+test_standard_staging_uses_installed_connector_on_ordinary_url (testing.test_ok_first_pass_route.FirstPassRoute.test_standard_staging_uses_installed_connector_on_ordinary_url) ... ok
+test_suffix_candidate_reuses_identity_guards (testing.test_ok_first_pass_route.FirstPassRoute.test_suffix_candidate_reuses_identity_guards) ... ok
+test_three_first_pages_with_candidates (testing.test_ok_first_pass_route.FirstPassRoute.test_three_first_pages_with_candidates) ... ok
+test_prefer_specific_existing_fallback_without_adding_searches (testing.test_ok_first_pass_route.SearchTermOrder.test_prefer_specific_existing_fallback_without_adding_searches) ... ok
+test_actual_source_candidates_use_shared_match_score_before_the_existing_three_card_limit (testing.test_ok_review_ordering.OklahomaReviewOrdering.test_actual_source_candidates_use_shared_match_score_before_the_existing_three_card_limit) ... ok
+test_other_ein_cannot_supply_registry_name (testing.test_ok_reviewed_registry_name.OklahomaReviewedRegistryName.test_other_ein_cannot_supply_registry_name) ... ok
+test_signed_plan_and_duplicate_first_page (testing.test_ok_reviewed_registry_name.OklahomaReviewedRegistryName.test_signed_plan_and_duplicate_first_page) ... ok
+test_visible_record_and_issued_pdf_agree (testing.test_ok_first_pass_workflow.LocalWorkflow.test_visible_record_and_issued_pdf_agree) ... ERROR
+
+======================================================================
+ERROR: test_visible_record_and_issued_pdf_agree (testing.test_ok_first_pass_workflow.LocalWorkflow.test_visible_record_and_issued_pdf_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\random100-ok-former-name\CharityClarity\testing\test_ok_first_pass_workflow.py", line 23, in test_visible_record_and_issued_pdf_agree
+    t.setUp()
+  File "C:\Users\nyagh\.codex\worktrees\random100-ok-former-name\CharityClarity\testing\test_ok_first_pass.py", line 48, in setUp
+    self.ctx = pw.chromium.launch_persistent_context(str(Path(tmp.name)/"profile"), channel="chromium",headless=True,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\Python\pythoncore-3.12-64\Lib\site-packages\playwright\sync_api\_generated.py", line 14777, in launch_persistent_context
+    self._sync(
+  File "C:\Users\nyagh\AppData\Local\Python\pythoncore-3.12-64\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\Python\pythoncore-3.12-64\Lib\site-packages\playwright\_impl\_browser_type.py", line 161, in launch_persistent_context
+    from_channel(await self._channel.send("launchPersistentContext", params)),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\Python\pythoncore-3.12-64\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\Python\pythoncore-3.12-64\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserType.launch_persistent_context: Executable doesn't exist at C:\Users\nyagh\AppData\Local\Python\pythoncore-3.12-64\Lib\site-packages\playwright\driver\package\.local-browsers\chromium-1161\chrome-win\chrome.exe
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.708s
+
+FAILED (errors=1)

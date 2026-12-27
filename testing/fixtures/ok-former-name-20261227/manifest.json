@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-27T16:31:52.603511+00:00",
+  "source_contract": "Completed Oklahoma charity-search rows include Filing Number, Legal Name, and explicit Legal In use / Legal Former labels. Different legal names can share one filing number; detail heading uses the current name.",
+  "source_change_demonstrated": false,
+  "product_failure": "Dictionary deduplication retained the last former-name row, then asked a strictly bound connector to open that name.",
+  "scope": "Candidate planning for completed first-page search receipts; existing search terms, budgets, detail-ID/name/URL guards, signature verification, EIN conflicts, status calculation and native evidence capture retained.",
+  "reported_source": {
+    "kind": "Extracted public source fields from actual unchanged-ACA failing request; image/document bytes retained in original QA packet, not copied here",
+    "source": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-cerebral-diagnosis\\live-current-aca\\live30\\affected-ACA-35\\api-202348-101.json",
+    "sha256": "236a476f624f75055790ef778ce5e2fec6ca819c0a83a61b53ef0f52f6fdeff1",
+    "official_detail_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-cerebral-diagnosis\\OFFICIAL-4312147006-DOM.txt"
+  },
+  "official_detail_originals": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-cerebral-diagnosis\\OFFICIAL-4312147006-DOM.txt",
+      "sha256": "7ee3cd18e153cfd309fa571e32c239fd9dde405515874da3784e0c4a7cb47fcf"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\ok-cerebral-diagnosis\\OFFICIAL-4312147006.png",
+      "sha256": "22ce6754b637d007e117dba7e6c8e3c25ff1417aab8990746d6e39aa18141bae"
+    }
+  ],
+  "extracted_fixtures": [
+    {
+      "path": "testing/fixtures/ok-former-name-20261227/cerebral-palsy.json",
+      "sha256": "06864dbf9aed1abccd9a9127d63f3f3bfe57f740fcbec351cd1980d6ecc71aa2",
+      "kind": "Public-field source extract; not original bytes"
+    },
+    {
+      "path": "testing/fixtures/ok-former-name-20261227/source-row-variants.json",
+      "sha256": "81174ce9f2a2f2ff549495b60104eafdec0d7901f0961780cd21c8977bb3e243",
+      "kind": "Public-field source extract; not original bytes"
+    }
+  ],
+  "distinct_source_query_inputs": 12,
+  "qualification_note": "These source-field regressions supplement the separate complete-path102-organization offline cohort. Related returned records are adverse controls, not accepted identities; no synthetic inputs receive organization credit."
+}

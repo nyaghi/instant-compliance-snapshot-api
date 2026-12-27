@@ -1,0 +1,12 @@
+test_reported_original_search_keeps_current_name_for_same_filing (testing.test_ok_former_name_rows.ReportedCandidateName.test_reported_original_search_keeps_current_name_for_same_filing) ... ok
+test_candidate_details_still_require_exact_identifier_url_and_name (testing.test_ok_former_name_rows.SourceNameRows.test_candidate_details_still_require_exact_identifier_url_and_name) ... ok
+test_conflicting_current_names_cannot_select_a_detail (testing.test_ok_former_name_rows.SourceNameRows.test_conflicting_current_names_cannot_select_a_detail) ... ok
+test_different_filing_numbers_remain_separate_choices (testing.test_ok_former_name_rows.SourceNameRows.test_different_filing_numbers_remain_separate_choices) ... ok
+test_former_name_without_source_current_name_is_not_rewritten (testing.test_ok_former_name_rows.SourceNameRows.test_former_name_without_source_current_name_is_not_rewritten) ... ok
+test_independent_real_source_variants_are_order_independent (testing.test_ok_former_name_rows.SourceNameRows.test_independent_real_source_variants_are_order_independent) ... ok
+test_missing_name_status_retains_existing_strict_binding (testing.test_ok_former_name_rows.SourceNameRows.test_missing_name_status_retains_existing_strict_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.052s
+
+OK
