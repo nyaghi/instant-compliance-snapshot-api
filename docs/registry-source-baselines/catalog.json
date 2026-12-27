@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T17:32:36.620084+00:00",
+  "updated_at": "2026-12-27T23:03:31.368082+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 3,
@@ -177,9 +177,10 @@
     },
     {
       "state": "NV",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-27T21:26:50.015Z",
+      "baseline_manifest": "testing/fixtures/nv-competing-scope-20261227/manifest.json",
+      "source_contract": "Original query-bound ORION search rows and complete entity details/filing history. Known NT7 business records must enter master identity comparison before vetoing a separate confirmed nonprofit record. No portal migration or source-schema change established."
     },
     {
       "state": "NY",

@@ -1,0 +1,81 @@
+{
+  "kind": "Offline actual signed-route source replay; one independently captured organization",
+  "passed": true,
+  "organization": {
+    "ein": "866050388",
+    "name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+    "sourceRow": 982,
+    "states": "all",
+    "number": 83
+  },
+  "queries": [
+    {
+      "state": "NV",
+      "operation": "search",
+      "name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+      "exact_above": 20
+    },
+    {
+      "state": "NV",
+      "operation": "detail",
+      "identifier": "NV20191502534"
+    },
+    {
+      "state": "NV",
+      "operation": "search",
+      "name": "UNIVERSITY OF ARIZONA",
+      "exact_above": 20
+    },
+    {
+      "state": "NV",
+      "operation": "detail",
+      "identifier": "NV20260021342"
+    },
+    {
+      "state": "NV",
+      "operation": "detail",
+      "identifier": "NV20212271907"
+    }
+  ],
+  "status": "Closed / Withdrawn / Canceled",
+  "identifier": "NV20191502534",
+  "raw_status": "Withdrawn",
+  "due": "2025-07-31",
+  "native_source_meta": {
+    "organization_name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+    "identifier": "NV20191502534",
+    "record_name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+    "public_text": "PROD\nLogin\nshopping_cart\n0\nhelp_outline\n\ud83c\udfdb\ufe0f THE UNIVERSITY OF ARIZONA FOUNDATION Business\nDownload All Entity Information\nReturn To Results\nBack\nReturn To Search\nEntity Number: E0313642019-9\nNV Business ID: NV20191502534\nEntity Type: Foreign Entities Not Required to Register In Nevada\nStatus: Withdrawn\nEntity Information\nManage This Business\nPurchase Documents\nEntity Information\n\nEntity Name\n\nTHE UNIVERSITY OF ARIZONA FOUNDATION\n\nTransacting Business Name\n\n-\n\nEntity Status\n\nWithdrawn\n\nEntity Number\n\nE0313642019-9\n\nNV Business ID\n\nNV20191502534\n\nEntity Type\n\nForeign Entities Not Required to Register In Nevada\n\nFormation Date in Nevada\n\n07/05/2019\n\nOriginal Formation Date\n\n-\n\nAnnual Renewal Due Date/Expiration Date\n\n07/31/2025\n\nOriginal Jurisdiction\n\n-\n\nJurisdiction\n\nArizona, USA\n\nDomicile Name\n\n-\n\nAccounting Hold\n\nNo\n\nAdministrative Hold\n\nNo\n\nCompliance Hold\n\nNo\n\nPerpetual\n\n-\n\nTermination Date\n\n-\n\nBenefit Corporation\n\nNo\n\nSeries LLC\n\nNo\n\nRestricted LLC\n\nNo\n\nManagement Structure\n\n-\n\nExempt\n\n-\n\nExemption Type\n\n-\n\nSolicits Charitable Contribution?\n\nYes\n\nIRS Registered Name\n\nTHE UNIVERSITY OF ARIZONA FOUNDATION\n\nCampaign Name\n\n-\n\nFEIN\n\n-\n\nAgent Information\n\nCRAID\n\n-\n\nAgent Name\n\n.NOT REQUIRED\n\nStatus\n\nActive\n\nAgent Type\n\nNon-Commercial Registered Agent\n\nCRA Agent Entity Type\n\n-\n\nNV Business ID\n\n-\n\nOffice or Position\n\nOrganization\n\nStreet Address\n\nXXX., , XXX, NV, XXXXX, USA\n\nMailing Address\n\n-\n\nJurisdiction\n\nNevada, USA\n\nStock/Shares\n\nStock Type :\n\n\t\nStock Category\nnorth\n\t\nNumber of Shares\nnorth\n\t\nPar Value\nnorth\n\t\nCategory Stock Value\nnorth\nNo Records Available\nTotal Share Value:\nActive Management\nTitle..\nnorth\n\t\nName\nnorth\n\t\nOfficer Type\nnorth\n\t\nAddress\nnorth\n\t\nLast Updated\nnorth\n\t\nStatus\nnorth\nNo Records Available\nHistorical Management\nFiling History Details\nFiled Date\nnorth\n\t\nEffective Date\nnorth\n\t\nFiling Number\nnorth\n\t\nFiling Type\nnorth\n\t\nNo. of Pages\nnorth\n12/09/2025\n\t\n12/09/2025\n\t\n20255373290\n\t\nCharitable Solicitation Registration Statement\n\t\n1\n\n\n01/02/2024\n\t\n01/02/2024\n\t\n20243885291\n\t\nCharitable Solicitation Registration Statement\n\t\n4\n\n\n01/10/2023\n\t\n01/10/2023\n\t\n20232929324\n\t\nCharitable Solicitation Registration Statement\n\t\n3\n\n\n09/20/2021\n\t\n09/20/2021\n\t\n20211807774\n\t\nCharitable Solicitation Registration Statement\n\t\n4\n\n\n07/07/2020\n\t\n07/07/2020\n\t\n20200824690\n\t\nCharitable Solicitation Registration Statement\n\t\n4\n\n\n07/05/2019\n\t\n07/05/2019\n\t\n20190289929-31\n\t\nCharitable Solicitation Registration Statement\n\t\n1\n10\nitems per page\n1 - 6 of 6 items\nName History\nPrior Name\nnorth\n\t\nNew Name\nnorth\n\t\nFiled Date\nnorth\n\t\nFiling Number\nnorth\n\t\nFiling Type\nnorth\nNo Records Available\nMerger, Conversions or Exchange\nEntity Name\nnorth\n\t\nEntity Number\nnorth\n\t\nEntity Status\nnorth\n\t\nFiling Type\nnorth\n\t\nFiling Number\nnorth\n\t\nFiled Date\nnorth\n\t\nEffective Date\nnorth\nNo Records Available\n\n\u00a9 2026 All Rights Reserved.\n\nPowered By",
+    "capture_note": "",
+    "query_id": "Px0_pgNjINKPofTpQjjNoEs8",
+    "state": "NV",
+    "ein": "866050388",
+    "run_id": "72a251c9f340b43afbcbfb9440a9da1a",
+    "kind": "image",
+    "source_url": "https://orion.nv.gov/portal/public/#/public/nvsos/en/CaseXscreen?screen=Manage-Business&id=3ddd5a83-c994-42e8-a64c-7899b95c53ce",
+    "captured_at": 1798412489.9586532,
+    "source_sha256": "753fc75b2ad024a603cefc0c9f017f73aa5524a5d334456610c624c2b5974880"
+  },
+  "native_pdf_sha256": "14b3dcbb075c88e4fc860c7b0ddff776ec07b3dfb651afe619a28ba686cc6c0a",
+  "capture_audit": {
+    "details": [
+      {
+        "disposition": "retained",
+        "identifier": "NV20191502534",
+        "query_id": "Px0_pgNjINKPofTpQjjNoEs8"
+      },
+      {
+        "disposition": "retained",
+        "identifier": "NV20260021342",
+        "query_id": "9SMh0ZfGcPtmIOIaPuByU2Hb"
+      },
+      {
+        "query_id": "Qd4rWCTnyfroWrqe9AuV7FlP",
+        "identifier": "NV20212271907",
+        "disposition": "retained"
+      }
+    ],
+    "attached_identifier": "NV20191502534"
+  },
+  "synthetic_organizations": 0
+}

@@ -1,0 +1,97 @@
+{
+  "executable": "C:\\Users\\nyagh\\AppData\\Local\\Python\\pythoncore-3.12-64\\python.exe",
+  "python": "3.12.10",
+  "checks": [
+    {
+      "package": "playwright",
+      "expected": "==1.51.0",
+      "actual": "1.51.0",
+      "passed": true
+    },
+    {
+      "package": "pillow",
+      "expected": "==11.1.0",
+      "actual": "11.1.0",
+      "passed": true
+    },
+    {
+      "package": "pypdf",
+      "expected": "==5.3.1",
+      "actual": "5.3.1",
+      "passed": true
+    },
+    {
+      "package": "pdfplumber",
+      "expected": "==0.11.9",
+      "actual": "0.11.9",
+      "passed": true
+    },
+    {
+      "package": "curl_cffi",
+      "expected": "==0.15.0",
+      "actual": "0.15.0",
+      "passed": true
+    },
+    {
+      "package": "rapidocr-onnxruntime",
+      "expected": "==1.4.4",
+      "actual": "1.4.4",
+      "passed": true
+    },
+    {
+      "package": "reportlab",
+      "expected": "==4.4.9",
+      "actual": "4.4.9",
+      "passed": true
+    },
+    {
+      "package": "tzdata",
+      "expected": "==2026.3",
+      "actual": "2026.3",
+      "passed": true
+    },
+    {
+      "package": "beautifulsoup4",
+      "expected": "==4.15.0",
+      "actual": "4.15.0",
+      "passed": true
+    },
+    {
+      "package": "soupsieve",
+      "expected": "==4.1.6",
+      "actual": "4.1.6",
+      "passed": true
+    },
+    {
+      "package": "typing-extensions",
+      "expected": "==4.16.0",
+      "actual": "4.16.0",
+      "passed": true
+    },
+    {
+      "package": "psycopg",
+      "expected": "==3.3.3",
+      "actual": "3.3.3",
+      "passed": true
+    },
+    {
+      "package": "psycopg-pool",
+      "expected": "==3.3.3",
+      "actual": "3.3.3",
+      "passed": true
+    },
+    {
+      "package": "pywin32",
+      "expected": "==311",
+      "actual": "311",
+      "passed": true
+    },
+    {
+      "package": "cryptography",
+      "expected": "==51.0.1",
+      "actual": "51.0.1",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

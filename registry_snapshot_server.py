@@ -9211,6 +9211,11 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
                     if bound_scope_detail:
                         facts = {key: scope_detail["fields"].get(key) for key in (
                             "Entity Status", "Annual Renewal Due Date/Expiration Date", "Solicits Charitable Contribution?")}
+                        # The master must evaluate this record's identity before
+                        # it can veto a separate, confirmed nonprofit record.
+                        # Retaining identity fields does not classify this type.
+                        nv_scope_records[row["identifier"]] = nv_scope_identity_record(
+                            row, scope_detail, scope_query, org.ein)
                     scope_reviews.append({"name": row["name"], "identifier": row["identifier"],
                                           "category": row["entity_type"], "bound_detail": bound_scope_detail, "_license_facts": facts,
                                           "missing_business_id": bool(row.get("business_identifier_missing"))})
@@ -10342,6 +10347,26 @@ def nv_official_detail_url(value):
             and set(params) == {"screen", "id"} and params.get("screen") == ["Manage-Business"]
             and len(params.get("id", [])) == 1
             and re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", params["id"][0]) is not None)
+
+
+def nv_scope_identity_record(row, detail, query, ein):
+    """Bind unsupported business fields for master identity comparison only.
+
+    The existing scope hold remains unless the ordinary selection rule can
+    discard a partial-name competitor beside a confirmed nonprofit record.
+    This does not infer a charitable status or relax alias/EIN safeguards.
+    """
+    if not nv_bound_scope_detail(row, detail, query, ein):
+        raise ValueError("Nevada scope identity is not bound to the observed detail")
+    fields = detail["fields"]
+    aliases = [fields[key].strip() for key in ("IRS Registered Name", "Campaign Name")
+               if isinstance(fields.get(key), str) and fields[key].strip() not in {"", "-", "—"}]
+    tax_id = str(fields.get("FEIN") or "").strip()
+    return dict(name=fields["Entity Name"], identifier=row["identifier"],
+                entity_type=fields["Entity Type"], aliases=list(dict.fromkeys(aliases)),
+                ein="" if tax_id in {"", "-", "—"} else canonical_ein_digits(tax_id),
+                raw_status=fields.get("Entity Status", ""), status="Unable to Confirm",
+                location="", street="", url=detail["source_url"])
 
 
 def nv_completed_candidates_for_review(record):

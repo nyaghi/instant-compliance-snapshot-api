@@ -1,0 +1,116 @@
+[
+  {
+    "organization": {
+      "number": 1,
+      "name": "National College Advising Corps, Inc.",
+      "ein": "461192687",
+      "states": [
+        "Nevada"
+      ]
+    },
+    "passed": true,
+    "source_queries": [
+      {
+        "state": "NV",
+        "operation": "search",
+        "name": "National College Advising Corps, Inc.",
+        "exact_above": 20
+      },
+      {
+        "state": "NV",
+        "operation": "detail",
+        "identifier": "NV20222655231"
+      },
+      {
+        "state": "NV",
+        "operation": "detail",
+        "identifier": "NV20201746564"
+      },
+      {
+        "state": "NV",
+        "operation": "search",
+        "name": "College Advising Corps",
+        "exact_above": 20
+      }
+    ],
+    "identity_controls": [],
+    "recovery_originals": 0,
+    "latest_capture_failure_preserved": false,
+    "profile_adapter": "Captured discover-names IRS address and source name, schema-only adaptation",
+    "qualified_organization_count": 1
+  },
+  {
+    "organization": {
+      "number": 2,
+      "name": "Saks Fifth Avenue Foundation",
+      "ein": "631207483",
+      "states": [
+        "Nevada"
+      ]
+    },
+    "passed": true,
+    "source_queries": [
+      {
+        "state": "NV",
+        "operation": "search",
+        "name": "Saks Fifth Avenue Foundation",
+        "exact_above": 20
+      },
+      {
+        "state": "NV",
+        "operation": "detail",
+        "identifier": "NV20212270715"
+      },
+      {
+        "state": "NV",
+        "operation": "search",
+        "name": "HBC FOUNDATION",
+        "exact_above": 20
+      },
+      {
+        "state": "NV",
+        "operation": "detail",
+        "identifier": "NV20191611622"
+      },
+      {
+        "state": "NV",
+        "operation": "search",
+        "name": "Saks Incorporated Foundation",
+        "exact_above": 20
+      },
+      {
+        "state": "NV",
+        "operation": "search",
+        "name": "saks fifth",
+        "exact_above": 20
+      },
+      {
+        "state": "NV",
+        "operation": "search",
+        "name": "Saks-Fifth Avenue Foundation",
+        "exact_above": 20
+      },
+      {
+        "identifier": "NV20191611622",
+        "operation": "detail",
+        "state": "NV"
+      }
+    ],
+    "identity_controls": [
+      {
+        "action": "accept",
+        "identifier": "NV20191611622",
+        "status": "Delinquent"
+      },
+      {
+        "action": "reject",
+        "status": "Delinquent",
+        "identifier": "NV20212270715"
+      }
+    ],
+    "recovery_originals": 1,
+    "latest_capture_failure_preserved": true,
+    "profile_adapter": "Captured discover-names IRS address and source name, schema-only adaptation",
+    "qualified_organization_count": 1
+  }
+]

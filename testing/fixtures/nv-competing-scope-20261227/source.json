@@ -1,0 +1,157 @@
+{
+  "organization": {
+    "ein": "866050388",
+    "name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+    "sourceRow": 982,
+    "states": "all",
+    "number": 83
+  },
+  "reviewed_alternate_names": [
+    "THE UNIVERSITY OF ARIZONA FOUNDATION",
+    "UNIVERSITY OF ARIZONA FOUNDATION",
+    "University of Arizona Foundation, The"
+  ],
+  "packets": [
+    {
+      "query": {
+        "state": "NV",
+        "operation": "search",
+        "name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+        "exact_above": 20
+      },
+      "state": "NV",
+      "complete": true,
+      "verification_pending": false,
+      "total": 1,
+      "rows": [
+        {
+          "name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+          "identifier": "NV20191502534",
+          "entity_type": "Foreign Entities Not Required to Register In Nevada",
+          "raw_status": "Withdrawn"
+        }
+      ],
+      "search_mode": "STARTS_WITH",
+      "broad_total": null
+    },
+    {
+      "query": {
+        "state": "NV",
+        "operation": "detail",
+        "identifier": "NV20191502534"
+      },
+      "complete": true,
+      "source_url": "https://orion.nv.gov/portal/public/#/public/nvsos/en/CaseXscreen?screen=Manage-Business&id=3ddd5a83-c994-42e8-a64c-7899b95c53ce",
+      "fields": {
+        "Entity Name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+        "Entity Status": "Withdrawn",
+        "NV Business ID": "NV20191502534",
+        "Entity Type": "Foreign Entities Not Required to Register In Nevada",
+        "Formation Date in Nevada": "07/05/2019",
+        "Annual Renewal Due Date/Expiration Date": "07/31/2025",
+        "Solicits Charitable Contribution?": "Yes",
+        "IRS Registered Name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+        "Campaign Name": "-",
+        "FEIN": "-"
+      }
+    },
+    {
+      "query": {
+        "state": "NV",
+        "operation": "search",
+        "name": "UNIVERSITY OF ARIZONA",
+        "exact_above": 20
+      },
+      "state": "NV",
+      "complete": true,
+      "verification_pending": false,
+      "total": 3,
+      "rows": [
+        {
+          "name": "The University of Arizona",
+          "identifier": "NV20260021342",
+          "entity_type": "NT7 Business License Other",
+          "raw_status": "Active"
+        },
+        {
+          "name": "THE UNIVERSITY OF ARIZONA FOUNDATION",
+          "identifier": "NV20191502534",
+          "entity_type": "Foreign Entities Not Required to Register In Nevada",
+          "raw_status": "Withdrawn"
+        },
+        {
+          "name": "The University of Arizona Global Campus",
+          "identifier": "NV20212271907",
+          "entity_type": "Foreign Non-Profit Corporation (80)",
+          "raw_status": "Withdrawn"
+        }
+      ],
+      "search_mode": "STARTS_WITH",
+      "broad_total": null
+    },
+    {
+      "query": {
+        "state": "NV",
+        "operation": "detail",
+        "identifier": "NV20260021342"
+      },
+      "complete": true,
+      "source_url": "https://orion.nv.gov/portal/public/#/public/nvsos/en/CaseXscreen?screen=Manage-Business&id=2226910f-9a5a-48f8-bbf7-b52700ff21b9",
+      "fields": {
+        "Entity Name": "The University of Arizona",
+        "Entity Status": "Active",
+        "NV Business ID": "NV20260021342",
+        "Entity Type": "NT7 Business License Other",
+        "Formation Date in Nevada": "12/17/2026",
+        "Annual Renewal Due Date/Expiration Date": "12/31/2027",
+        "Solicits Charitable Contribution?": "No",
+        "IRS Registered Name": "-",
+        "Campaign Name": "-",
+        "FEIN": "-"
+      },
+      "filings": {
+        "identifier": "NV20260021342",
+        "name": "The University of Arizona",
+        "complete": true,
+        "total": 1,
+        "headers": [
+          "Filed Date",
+          "Effective Date",
+          "Filing Number",
+          "Filing Type",
+          "No. of Pages"
+        ],
+        "rows": [
+          [
+            "12/17/2026",
+            "12/17/2026",
+            "F202612212645",
+            "Application of Exemption (NT7)",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "query": {
+        "state": "NV",
+        "operation": "detail",
+        "identifier": "NV20212271907"
+      },
+      "complete": true,
+      "source_url": "https://orion.nv.gov/portal/public/#/public/nvsos/en/CaseXscreen?screen=Manage-Business&id=1c33ac16-3a57-481c-aab9-ea9a9ae89bc5",
+      "fields": {
+        "Entity Name": "The University of Arizona Global Campus",
+        "Entity Status": "Withdrawn",
+        "NV Business ID": "NV20212271907",
+        "Entity Type": "Foreign Non-Profit Corporation (80)",
+        "Formation Date in Nevada": "11/04/2021",
+        "Annual Renewal Due Date/Expiration Date": "11/30/2024",
+        "Solicits Charitable Contribution?": "No",
+        "IRS Registered Name": "-",
+        "Campaign Name": "-",
+        "FEIN": "-"
+      }
+    }
+  ]
+}

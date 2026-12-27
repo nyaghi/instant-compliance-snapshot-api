@@ -1,0 +1,12 @@
+{
+  "captured_at": "2026-12-27T21:26:50.015Z",
+  "release": "29.2ACC",
+  "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nv-scope-83-diagnosis\\ORIGINAL-SOURCE-PACKETS.json",
+  "sha256": "3a1b1a200a0438e12ea3c6e48775aa99a1397309e2621ea90c7686756f4fb7dd",
+  "fixture": "Extracted public query/detail fields; original native images remain in the immutable local capture.",
+  "organizations": 1,
+  "independent_source_queries": 2,
+  "independent_detail_records": 3,
+  "source_contract_changed": false,
+  "finding": "An unrelated unsupported NT7 detail bypasses master identity selection and suppresses a confirmed nonprofit record."
+}

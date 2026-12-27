@@ -1,0 +1,741 @@
+{
+  "kind": "Actual candidate labels for105 own-source offline API results, not fresh live",
+  "rows": [
+    {
+      "file": "ARIZONA-API-RESULT.json",
+      "ein": "86-6050388",
+      "status": "Closed / Withdrawn / Canceled",
+      "label": "Closed / Withdrawn / Canceled / Inactive",
+      "candidates": 0
+    },
+    {
+      "file": "EXTRA-1-RESULT.json",
+      "ein": "46-1192687",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "EXTRA-2-RESULT.json",
+      "ein": "63-1207483",
+      "status": "Unable to Confirm",
+      "label": "Confirm match",
+      "candidates": 1
+    },
+    {
+      "file": "NV-LAST-RESULT-020784790.json",
+      "ein": "02-0784790",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-042103629.json",
+      "ein": "04-2103629",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-042121317.json",
+      "ein": "04-2121317",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-042375956.json",
+      "ein": "04-2375956",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-042482188.json",
+      "ein": "04-2482188",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-042679824.json",
+      "ein": "04-2679824",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-042704686.json",
+      "ein": "04-2704686",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-042769210.json",
+      "ein": "04-2769210",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-043243004.json",
+      "ein": "04-3243004",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-060726487.json",
+      "ein": "06-0726487",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-061008595.json",
+      "ein": "06-1008595",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-061484961.json",
+      "ein": "06-1484961",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-131610451.json",
+      "ein": "13-1610451",
+      "status": "Unable to Confirm",
+      "label": "Confirm match",
+      "candidates": 1
+    },
+    {
+      "file": "NV-LAST-RESULT-131624103.json",
+      "ein": "13-1624103",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-131673104.json",
+      "ein": "13-1673104",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-131930701.json",
+      "ein": "13-1930701",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-131998814.json",
+      "ein": "13-1998814",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-132535763.json",
+      "ein": "13-2535763",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-132574963.json",
+      "ein": "13-2574963",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-132923684.json",
+      "ein": "13-2923684",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-133480246.json",
+      "ein": "13-3480246",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-133498589.json",
+      "ein": "13-3498589",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-133727250.json",
+      "ein": "13-3727250",
+      "status": "Revoked",
+      "label": "Revoked",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-135562308.json",
+      "ein": "13-5562308",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-135564937.json",
+      "ein": "13-5564937",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-136193105.json",
+      "ein": "13-6193105",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-201075143.json",
+      "ein": "20-1075143",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-208084828.json",
+      "ein": "20-8084828",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-231365971.json",
+      "ein": "23-1365971",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-237036780.json",
+      "ein": "23-7036780",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-237110058.json",
+      "ein": "23-7110058",
+      "status": "Closed / Withdrawn / Canceled",
+      "label": "Closed / Withdrawn / Canceled / Inactive",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-237124261.json",
+      "ein": "23-7124261",
+      "status": "Closed / Withdrawn / Canceled",
+      "label": "Closed / Withdrawn / Canceled / Inactive",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-237147797.json",
+      "ein": "23-7147797",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-237245152.json",
+      "ein": "23-7245152",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-237825575.json",
+      "ein": "23-7825575",
+      "status": "Closed / Withdrawn / Canceled",
+      "label": "Closed / Withdrawn / Canceled / Inactive",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-262122566.json",
+      "ein": "26-2122566",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-262851211.json",
+      "ein": "26-2851211",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-264275773.json",
+      "ein": "26-4275773",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-271214049.json",
+      "ein": "27-1214049",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-271712188.json",
+      "ein": "27-1712188",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-271821066.json",
+      "ein": "27-1821066",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-301145076.json",
+      "ein": "30-1145076",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-310833936.json",
+      "ein": "31-0833936",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-311440073.json",
+      "ein": "31-1440073",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-330373000.json",
+      "ein": "33-0373000",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-341322781.json",
+      "ein": "34-1322781",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-341406307.json",
+      "ein": "34-1406307",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-341964742.json",
+      "ein": "34-1964742",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-362166962.json",
+      "ein": "36-2166962",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-362883000.json",
+      "ein": "36-2883000",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-362934689.json",
+      "ein": "36-2934689",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-363320440.json",
+      "ein": "36-3320440",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-363670953.json",
+      "ein": "36-3670953",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-371019805.json",
+      "ein": "37-1019805",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-371665745.json",
+      "ein": "37-1665745",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-381359264.json",
+      "ein": "38-1359264",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-411429149.json",
+      "ein": "41-1429149",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-430652649.json",
+      "ein": "43-0652649",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-450228055.json",
+      "ein": "45-0228055",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-451256761.json",
+      "ein": "45-1256761",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-452317929.json",
+      "ein": "45-2317929",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-452898645.json",
+      "ein": "45-2898645",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-463198412.json",
+      "ein": "46-3198412",
+      "status": "Site Not Reachable",
+      "label": "Site Not Reachable",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-470376583.json",
+      "ein": "47-0376583",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-471265705.json",
+      "ein": "47-1265705",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-472747112.json",
+      "ein": "47-2747112",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-474444592.json",
+      "ein": "47-4444592",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-480667209.json",
+      "ein": "48-0667209",
+      "status": "Unable to Confirm",
+      "label": "Confirm match",
+      "candidates": 1
+    },
+    {
+      "file": "NV-LAST-RESULT-521125072.json",
+      "ein": "52-1125072",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-521951681.json",
+      "ein": "52-1951681",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-527082731.json",
+      "ein": "52-7082731",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-530196544.json",
+      "ein": "53-0196544",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-530210807.json",
+      "ein": "53-0210807",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-530226780.json",
+      "ein": "53-0226780",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-540734117.json",
+      "ein": "54-0734117",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-540946734.json",
+      "ein": "54-0946734",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-560532129.json",
+      "ein": "56-0532129",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-582134253.json",
+      "ein": "58-2134253",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-590879015.json",
+      "ein": "59-0879015",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-593085528.json",
+      "ein": "59-3085528",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-611462062.json",
+      "ein": "61-1462062",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-630598743.json",
+      "ein": "63-0598743",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-650585415.json",
+      "ein": "65-0585415",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-742602504.json",
+      "ein": "74-2602504",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-751216660.json",
+      "ein": "75-1216660",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-770568469.json",
+      "ein": "77-0568469",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-810539964.json",
+      "ein": "81-0539964",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-812593815.json",
+      "ein": "81-2593815",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-814543775.json",
+      "ein": "81-4543775",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-821078462.json",
+      "ein": "82-1078462",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-821517696.json",
+      "ein": "82-1517696",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-833051191.json",
+      "ein": "83-3051191",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-840385934.json",
+      "ein": "84-0385934",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-841303335.json",
+      "ein": "84-1303335",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-841558631.json",
+      "ein": "84-1558631",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-844814993.json",
+      "ein": "84-4814993",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-860138043.json",
+      "ein": "86-0138043",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-876000528.json",
+      "ein": "87-6000528",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-910565006.json",
+      "ein": "91-0565006",
+      "status": "Delinquent",
+      "label": "Delinquent",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-911935159.json",
+      "ein": "91-1935159",
+      "status": "Upcoming Filing",
+      "label": "Upcoming Filing",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-954310830.json",
+      "ein": "95-4310830",
+      "status": "Current",
+      "label": "Current",
+      "candidates": 0
+    },
+    {
+      "file": "NV-LAST-RESULT-954335462.json",
+      "ein": "95-4335462",
+      "status": "Not Registered",
+      "label": "Not Registered",
+      "candidates": 0
+    }
+  ],
+  "passed": true
+}
