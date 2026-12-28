@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T14:17:34.802714+00:00",
+  "updated_at": "2026-12-28T16:54:12.704855+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 5,
-  "not_cataloged_states": 33,
+  "cataloged_states": 6,
+  "not_cataloged_states": 32,
   "entries": [
     {
       "state": "AK",
@@ -14,9 +14,12 @@
     },
     {
       "state": "AL",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-28T16:14:49.237000+00:00",
+      "baseline_manifest": "testing/fixtures/al-spelling-review-20261228/PROVENANCE.json",
+      "supplemental_manifest": "testing/fixtures/al-spelling-review-20261228/ADDITIONAL-PROVENANCE.json",
+      "source_contract": "Public AGO Business Lookup, organization-name search and verification code; complete Name, License/Registration#, Status, Registration Type, Issued Date, Expiration Date, Address, City, State, Zip, Print grid. Completed count and verification_pending=false retained. Native original selected rows and wrapping preserved. Six real one-character full-name variants use the same source schema. No portal migration demonstrated; false negatives arose in master identity filtering, not source access or field parsing.",
+      "verification_time_note": "Exact original source capture epoch from preserved main28 API snapshot metadata; this catalog is not a fresh source request."
     },
     {
       "state": "AR",

@@ -7106,7 +7106,7 @@ def ga_distinctive_covering_prefix(name):
     return prefix if len(prefix) >= 12 and len(prefix) < len(name) else ""
 
 
-def single_token_typo_review_candidate(expected_name, registry_name):
+def single_token_typo_review_candidate(expected_name, registry_name, *, minimum_word_length=6):
     """Retain a close full-name spelling variant for review, never auto-match it.
 
     Two distinctive words must match exactly, and the complete ordered name
@@ -7123,7 +7123,7 @@ def single_token_typo_review_candidate(expected_name, registry_name):
     if len(differences) != 1:
         return False
     left, right = differences[0]
-    if min(len(left), len(right)) < 6 or abs(len(left) - len(right)) > 1:
+    if min(len(left), len(right)) < minimum_word_length or abs(len(left) - len(right)) > 1:
         return False
     if len(left) == len(right):
         return sum(a != b for a, b in zip(left, right)) == 1
@@ -8575,6 +8575,14 @@ def final_four_search_candidate_scores(name, ein, state, row):
     if state == "NV" and trial_identity():
         names += [part for value in list(names) for part in nv_reviewed_compound_names(value, name, ein)]
     candidates = [score_candidate(name, ein, {"name": n, "ein": row.get("ein", "")}) for n in names if n]
+    if (state == "AL" and trial_identity() and not row.get("ein") and candidates
+            and all(c["decision"] == "rejected" for c in candidates)
+            and any(single_token_typo_review_candidate(target, observed, minimum_word_length=5)
+                    for target in [name, *known_names_for_ein(ein)] for observed in names)):
+        # Retain the complete ordered spelling variant for a signed decision.
+        # It is not an accepted name or an automatically verified identity.
+        row["_al_typo_review"] = True
+        candidates.append({"score": 55, "decision": "possible", "reason": "MATCH_SINGLE_TOKEN_TYPO_REVIEW"})
     if (state == "NC" and not row.get("ein") and candidates
             and all(c["decision"] == "rejected" for c in candidates)
             and any(embedded_acronym_review_candidate(target, observed)
@@ -8620,7 +8628,7 @@ def weak_candidate_in_different_region(org, row, candidates, expected_region):
     region = str(row.get("region", "")).upper()
     return (re.fullmatch(r"[A-Z]{2}", expected_region or "") is not None
             and re.fullmatch(r"[A-Z]{2}", region) is not None and region != expected_region
-            and not row.get("ein") and not row.get("_al_multiple_addresses") and bool(candidates)
+            and not row.get("ein") and not row.get("_al_multiple_addresses") and not row.get("_al_typo_review") and bool(candidates)
             and all(score["decision"] != "accepted" for score in candidates)
             and all(normalized_match_name(name) != normalized_match_name(target)
                     for name in [row["name"], *row.get("aliases", [])]
@@ -12562,6 +12570,13 @@ def licensed_charity_identity(org, row, state, deadline):
             and foundation_suffix_review_candidate(org.organization_name,row["name"])):
         row["match"]={"decision":"possible","score":55,"reason":"REVIEW_FOUNDATION_SUFFIX"}
         row["address_evidence"]={"decision":"unavailable","basis":"The registry adds Foundation to the complete entered name; confirm or reject this identity."}
+        return "possible"
+    if (state == "AL" and trial_identity() and decision["decision"] == "rejected" and not row.get("ein")
+            and any(single_token_typo_review_candidate(target, observed, minimum_word_length=5)
+                    for target in [org.organization_name, *known_names_for_ein(org.ein)] for observed in names)):
+        row["match"] = {"decision": "possible", "score": 55, "reason": "MATCH_SINGLE_TOKEN_TYPO_REVIEW"}
+        row["address_evidence"] = {"decision": "unavailable", "basis":
+            "The complete Alabama name differs from an EIN-linked reviewed name by one character in one word. The public record has no EIN. Confirm or reject its identity."}
         return "possible"
     if (state == "NC" and decision["decision"] == "rejected" and not row.get("ein")
             and any(embedded_acronym_review_candidate(target, observed)

@@ -1,0 +1,113 @@
+{
+  "kind": "Derived exact public completed source responses from preserved main28 original API packets; not generated rows.",
+  "captured_case": "affected-ACI-28",
+  "source_date": "2026-12-28",
+  "original_backend": "29.2ACI",
+  "original_commit": "1ec4351efb0d0b416b43f65be901fe6b69cf1e7c",
+  "original_packets": [
+    {
+      "file": "api-378068-346.json",
+      "sha256": "d2d5a77518540c8d2f1408120b99e9eb07c332c4f34bf6d9946a32219352a8fe"
+    },
+    {
+      "file": "api-378068-348.json",
+      "sha256": "74269f37167557569385f5492e5f8c79fd9da7e99f0e5fc71aa4d6bc8d161bb6"
+    },
+    {
+      "file": "api-378068-350.json",
+      "sha256": "2102c63723284c1c36a1e9ce6ebd2e3da9bcb262c8c15445e2e234183dd9eeb1"
+    },
+    {
+      "file": "api-378068-353.json",
+      "sha256": "4d0cdbfc6c33c0bac160cb80caa79d4b1029cb5d104d6b27df28b5271fa7e7c0"
+    },
+    {
+      "file": "api-378068-354.json",
+      "sha256": "4e805f4975a136b554d123d101f37c1b4e482d34b0865139ecc683cae9d36294"
+    },
+    {
+      "file": "api-378068-356.json",
+      "sha256": "0ecbea569016869c48df741805bc30274dd9035c673c6ea6a5e8402c186c74eb"
+    },
+    {
+      "file": "api-378068-358.json",
+      "sha256": "111e1011ac62ae1e10413ea691e712571707e3f258dfb64fcdac06e9e5c32091"
+    },
+    {
+      "file": "api-378068-360.json",
+      "sha256": "65ef0e9af617c33544273f3a830e49dd6f00f8714990a34fedf87578d765306a"
+    },
+    {
+      "file": "api-378068-362.json",
+      "sha256": "8108d4229b7b826d25f7ce805b7c3780d2a088cff0f8bfe4ca7e02e5041df674"
+    },
+    {
+      "file": "api-378068-364.json",
+      "sha256": "7f3023b41d940f122d126263d67f1b4886f8306aa23eb00a4fe014ef8c9498df"
+    },
+    {
+      "file": "api-378068-365.json",
+      "sha256": "3809418d9447dc609f5ff866d518f582a951d36ca5f6a132bcd846a9f56d8060"
+    },
+    {
+      "file": "api-378068-367.json",
+      "sha256": "e6c9624dd75b1b982e89d3e562f59a0b87f15ff34d6fdffb50942747191a9aa3"
+    },
+    {
+      "file": "api-378068-371.json",
+      "sha256": "87660e23b1228193a02068f907a4d2c3e27c794e2a746599f79ac05be58561bb"
+    },
+    {
+      "file": "api-378068-375.json",
+      "sha256": "8a330e0af6beaf7737654f668a6d543f0e90fb69f39d41cebd1bd014637864dd"
+    },
+    {
+      "file": "api-378068-377.json",
+      "sha256": "90320cda7c814cd5728a757a4f12a00cbfa7a8591718786e2ce53b4b1ba02c61"
+    },
+    {
+      "file": "api-378068-378.json",
+      "sha256": "66b546b545c296a0b6c62d5b11bb2fbbd05e234a925adced9b8c42d1233763fc"
+    },
+    {
+      "file": "api-378068-380.json",
+      "sha256": "6cea8e8f860bb47b19c58f7c35ec08d08626f83e4c6f98be077a25edae0f42a0"
+    },
+    {
+      "file": "api-378068-381.json",
+      "sha256": "c603e513cc57a6613f87753e570a97f0681773768f82ea5425a414ef42985872"
+    },
+    {
+      "file": "api-378068-383.json",
+      "sha256": "d3d80f29dba5ef71244c4cc75967171f3a45a751dedb02a1c21eab7a70532d8d"
+    },
+    {
+      "file": "api-378068-387.json",
+      "sha256": "ffe9424df95fec908a87fbe6d244f94d54535da68497515b7455240fd976c0ce"
+    },
+    {
+      "file": "api-378068-389.json",
+      "sha256": "eead688c051a1fcd71adb6a225b0096f85dd7015fc19e1aa0aba10445c8f3a2d"
+    },
+    {
+      "file": "api-378068-391.json",
+      "sha256": "b6e8a71a34069d4e80e4225619ae339e2fe7307723c1c2d8aa19e64ac0bf8e70"
+    },
+    {
+      "file": "api-378068-392.json",
+      "sha256": "b38f9f82724827b74e3c20cfb18bb53494189ec8312efba2aa083d951e1dd3b0"
+    },
+    {
+      "file": "api-378068-395.json",
+      "sha256": "e12090c0b8261e71356e31c61fcae1e20d7a5730e17b8502dbf4877a48f3b882"
+    },
+    {
+      "file": "api-378068-397.json",
+      "sha256": "98a926a45518d09707adfe6519b7e6307121e63fa9227dd964b6aac4f591d402"
+    }
+  ],
+  "native_pdf_sha256": "893825532de6a5bb7d4fb5c9ad85b2b2aa2e9c391ce1271c8bc8d143f8b142c7",
+  "fixture_sha256": "76a7902709cad9d5c52d9dacc3508aeab555093a9eb165a7f67867edbd033b36",
+  "organizations_counted": 1,
+  "expected_safety": "Plausible spelling variant requires signed identity confirmation; no automatic acceptance or conclusive negative."
+}

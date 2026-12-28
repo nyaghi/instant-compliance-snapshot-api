@@ -1,0 +1,1387 @@
+{
+  "organization": {
+    "number": 28,
+    "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL, INC.",
+    "ein": "131659627",
+    "source_row": 799,
+    "states": "all"
+  },
+  "aliases": [
+    "JEWISH NATIONAL FUND (KEREN KAYEMETH LEISRAEL), INC.",
+    "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL) INC.",
+    "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL, IN",
+    "Jewish National Fund (Keren Kavemeth Le Israel), Inc.",
+    "Jewish National Fund (Keren Kayemeth Leisrail), Inc.",
+    "Jewish National Fund"
+  ],
+  "evidence": [
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL, INC."
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LEISRAEL), INC."
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL) INC."
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL, IN"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Jewish National Fund (Keren Kavemeth Le Israel), Inc."
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Jewish National Fund (Keren Kayemeth Leisrail), Inc."
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Jewish National Fund"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [
+        [
+          "Jewish National Fund (Karen Kayemeth Leisrael), Inc.",
+          "AL99-213",
+          "Active",
+          "Charitable Organization",
+          "07/08/1999",
+          "12/29/2027",
+          "42 East 69th Street",
+          "New York",
+          "NY",
+          "10021-5093",
+          ""
+        ]
+      ],
+      "total": 1
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND KEREN"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND KEREN KAYEMETH"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "jewish keren kayemeth"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND KEREN KAYEMETH LEISRAEL INC"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "KEREN KAYEMETH LEISRAEL"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Jewish"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [
+        [
+          "A Jewish Voice for Peace, Inc.",
+          "AL05-328",
+          "Active",
+          "Charitable Organization",
+          "09/20/2005",
+          "09/29/2027",
+          "2120 University Avenue",
+          "Berkeley",
+          "CA",
+          "94704",
+          ""
+        ],
+        [
+          "American Jewish Committee",
+          "AL03-276",
+          "Expired",
+          "Charitable Organization",
+          "07/10/2003",
+          "09/27/2026",
+          "165 E 56th St",
+          "New York",
+          "NY",
+          "10022",
+          ""
+        ],
+        [
+          "American Jewish Committee",
+          "AL03-276",
+          "Expired",
+          "Charitable Organization",
+          "07/10/2003",
+          "09/27/2026",
+          "165 EAST 56TH STREET",
+          "New York",
+          "NY",
+          "10022-2709",
+          ""
+        ],
+        [
+          "The American Jewish Joint Distribution Committee, Inc.",
+          "AL11-410",
+          "Active",
+          "Charitable Organization",
+          "07/18/2011",
+          "03/31/2027",
+          "220 East 42nd Street",
+          "New York",
+          "NY",
+          "10017",
+          ""
+        ],
+        [
+          "American Jewish World Service, Inc.",
+          "AL16-551",
+          "Active",
+          "Charitable Organization",
+          "05/03/2001",
+          "01/26/2027",
+          "45 W. 36th St., 11th Floor",
+          "New York",
+          "NY",
+          "10018",
+          ""
+        ],
+        [
+          "Bend the Arc Jewish Action",
+          "AL15-343",
+          "Active",
+          "Charitable Organization",
+          "04/24/2015",
+          "09/29/2027",
+          "266 W 37th St, Suite 803",
+          "New York",
+          "NY",
+          "10018",
+          ""
+        ],
+        [
+          "Bend the Arc: A Jewish Partnership for Justice",
+          "AL03-200",
+          "Active",
+          "Charitable Organization",
+          "03/19/2003",
+          "09/29/2027",
+          "266 W 37th St, Suite 803",
+          "New York",
+          "NY",
+          "10018",
+          ""
+        ],
+        [
+          "Foundation for Barnes-Jewish Hospital",
+          "AL15-186",
+          "Active",
+          "Charitable Organization",
+          "12/15/2014",
+          "03/31/2027",
+          "1001 Highlands Plaza Dr. West, Ste. 140",
+          "St Louis",
+          "MO",
+          "63110",
+          ""
+        ],
+        [
+          "Jewish Agency for Israel-North American Council",
+          "AL06-160",
+          "Active",
+          "Charitable Organization",
+          "01/31/2006",
+          "03/31/2027",
+          "633 Third Avenue,",
+          "New York",
+          "NY",
+          "10017",
+          ""
+        ],
+        [
+          "Jewish Community Centers Association of North America",
+          "AL12-488",
+          "Active",
+          "Charitable Organization",
+          "06/18/2012",
+          "03/31/2027",
+          "520 Eighth Avenue, 4th Floor",
+          "New York",
+          "NY",
+          "10018",
+          ""
+        ],
+        [
+          "The Jewish Federations of North America, Inc.",
+          "AL02-284",
+          "Active",
+          "Charitable Organization",
+          "07/17/2002",
+          "03/28/2027",
+          "25 Broadway, Suite 1700",
+          "New York",
+          "NY",
+          "10004",
+          ""
+        ],
+        [
+          "The Jewish Foundation for the Righteous, Inc.",
+          "AL98-140",
+          "Active",
+          "Charitable Organization",
+          "11/06/2000",
+          "03/31/2027",
+          "80 Main Street, Suite 380",
+          "West Orange",
+          "NJ",
+          "07052",
+          ""
+        ],
+        [
+          "The Jewish Guild for the Blind",
+          "AL02-183",
+          "Withdrawn",
+          "Charitable Organization",
+          "02/02/2002",
+          "",
+          "15 West 65th Street",
+          "New York",
+          "NY",
+          "10023",
+          ""
+        ],
+        [
+          "Jewish Institute for National Security of America",
+          "AL12-290",
+          "Active",
+          "Charitable Organization",
+          "01/17/2012",
+          "03/31/2027",
+          "1101 14th St NW",
+          "Washington",
+          "DC",
+          "20005",
+          ""
+        ],
+        [
+          "Jewish National Fund (Karen Kayemeth Leisrael), Inc.",
+          "AL99-213",
+          "Active",
+          "Charitable Organization",
+          "07/08/1999",
+          "12/29/2027",
+          "42 East 69th Street",
+          "New York",
+          "NY",
+          "10021-5093",
+          ""
+        ],
+        [
+          "Jewish Women International",
+          "AL00-304",
+          "Expired",
+          "Charitable Organization",
+          "09/18/2000",
+          "09/29/2026",
+          "1701 Rhode Island Ave NW",
+          "Washington",
+          "DC",
+          "20036",
+          ""
+        ],
+        [
+          "The Jewish Women's Archive Inc.",
+          "AL08-141",
+          "Active",
+          "Charitable Organization",
+          "10/31/2007",
+          "03/28/2027",
+          "1860 WASHINGTON STREET, SUITE 204",
+          "Auburndale",
+          "MA",
+          "02466-",
+          ""
+        ],
+        [
+          "Levite Jewish Community Center",
+          "AL16-327",
+          "Active",
+          "Charitable Organization",
+          "12/07/2015",
+          "03/31/2027",
+          "3960 Montclair Road",
+          "Birmingham",
+          "AL",
+          "35213",
+          ""
+        ],
+        [
+          "Metropolitan New York Coordinating Council on Jewish Poverty",
+          "AL16-217",
+          "Active",
+          "Charitable Organization",
+          "12/31/2015",
+          "09/29/2027",
+          "1 State Street Plaza, Floor 24",
+          "New York",
+          "NY",
+          "10004",
+          ""
+        ],
+        [
+          "National Council of Jewish Women, Inc",
+          "AL10-249",
+          "Active",
+          "Charitable Organization",
+          "04/01/2010",
+          "03/28/2027",
+          "800 8th Street, NW",
+          "Washington",
+          "DC",
+          "20001",
+          ""
+        ],
+        [
+          "National Jewish Health",
+          "AL01-190",
+          "Active",
+          "Charitable Organization",
+          "04/27/2001",
+          "09/29/2027",
+          "1400 Jackson Street",
+          "Denver",
+          "CO",
+          "80206",
+          ""
+        ],
+        [
+          "Weitzman National Museum of American Jewish History",
+          "AL11-116",
+          "Active",
+          "Charitable Organization",
+          "10/26/2010",
+          "09/29/2027",
+          "101 South Independence Mall East",
+          "Philadelphia",
+          "PA",
+          "19106",
+          ""
+        ],
+        [
+          "World Jewish Congress (American Section), Inc.",
+          "AL04-250",
+          "Active",
+          "Charitable Organization",
+          "06/29/2004",
+          "03/31/2027",
+          "501 Madison Avenue, 9th Floor",
+          "New York",
+          "NY",
+          "10022",
+          ""
+        ],
+        [
+          "Collat Jewish Family Services",
+          "EC-0139",
+          "Active",
+          "Exempted Charity",
+          "",
+          "",
+          "3940 Montzlair Road, Ste. 205",
+          "Birmingham",
+          "AL",
+          "35243",
+          ""
+        ],
+        [
+          "Jewish Platform Inc.",
+          "EC-0305",
+          "Active",
+          "Exempted Charity",
+          "",
+          "",
+          "635 W. 42nd Street 22 - A",
+          "New York",
+          "NY",
+          "10036",
+          ""
+        ],
+        [
+          "Neshama: Association of Jewish Chaplains, Inc.",
+          "EC-0397",
+          "Active",
+          "Exempted Charity",
+          "",
+          "",
+          "901 Rte. 10 E",
+          "Whippany",
+          "NJ",
+          "07981",
+          ""
+        ],
+        [
+          "Hillel: The Foundation for Jewish Campus Life",
+          "EC-0709",
+          "Active",
+          "Exempted Charity",
+          "06/12/2017",
+          "",
+          "1640 Rhode Island Ave. NW",
+          "Washington",
+          "DC",
+          "20036-3278",
+          ""
+        ],
+        [
+          "Institute of Southern Jewish Life",
+          "AL17-427",
+          "Expired",
+          "Charitable Organization",
+          "06/16/2017",
+          "03/28/2025",
+          "5315 Old Canton Rd",
+          "Jackson",
+          "MS",
+          "39211",
+          ""
+        ],
+        [
+          "The Associated: Jewish Community Federation of Baltimore, Inc.",
+          "AL17-482",
+          "Active",
+          "Charitable Organization",
+          "07/18/2017",
+          "09/29/2027",
+          "5700 Park Heights Avenue",
+          "Baltimore",
+          "MD",
+          "21215",
+          ""
+        ],
+        [
+          "Jewish Voice Ministries International",
+          "EC-1848",
+          "Active",
+          "Exempted Charity",
+          "07/20/2017",
+          "",
+          "10850 N. 24th Ave.",
+          "Phoenix",
+          "AZ",
+          "85029",
+          ""
+        ],
+        [
+          "MAZON: A Jewish Response to Hunger",
+          "AL17-712",
+          "Active",
+          "Charitable Organization",
+          "11/28/2017",
+          "03/28/2027",
+          "15303 Ventura Blvd",
+          "Sherman Oaks",
+          "CA",
+          "91403-",
+          ""
+        ],
+        [
+          "The Birmingham Jewish Federation",
+          "AL17-732",
+          "Active",
+          "Charitable Organization",
+          "11/30/2017",
+          "03/31/2027",
+          "3966 Montclair Road",
+          "Birmingham",
+          "AL",
+          "35213",
+          ""
+        ],
+        [
+          "Jewish Education in Media, Inc.",
+          "AL18-089",
+          "Active",
+          "Charitable Organization",
+          "03/09/2018",
+          "10/30/2027",
+          "165 West 46th Street, Suite 402",
+          "New York",
+          "NY",
+          "10036",
+          ""
+        ],
+        [
+          "NECHAMA - Jewish Response to Disaster",
+          "AL19-201",
+          "Active",
+          "Charitable Organization",
+          "04/23/2019",
+          "03/31/2027",
+          "P.O. Box 17249",
+          "Saint Paul",
+          "MN",
+          "55117",
+          ""
+        ],
+        [
+          "Jewish Board of Family & Children's Services, Inc.",
+          "AL19-402",
+          "Active",
+          "Charitable Organization",
+          "08/12/2019",
+          "03/28/2027",
+          "463 7th Ave",
+          "New York",
+          "NY",
+          "10018",
+          ""
+        ],
+        [
+          "Jewish Agency for Israel",
+          "AL20-252",
+          "Expired",
+          "Charitable Organization",
+          "05/19/2020",
+          "09/27/2022",
+          "633 Third Avenue, 21st Floor",
+          "New York",
+          "NY",
+          "10017",
+          ""
+        ],
+        [
+          "American Association of Jewish Lawyers and Jurists",
+          "AL20-433",
+          "Active",
+          "Charitable Organization",
+          "09/02/2020",
+          "03/31/2027",
+          "800 Eighth St NW",
+          "Washington",
+          "DC",
+          "20001",
+          ""
+        ],
+        [
+          "N.E. Miles Jewish Day School",
+          "EC-1582",
+          "Active",
+          "Exempted Charity",
+          "11/30/2020",
+          "",
+          "4000 Montclair Road",
+          "Birmingham",
+          "AL",
+          "35213-",
+          ""
+        ],
+        [
+          "Joseph Slifka Center for Jewish Life at Yale, Inc.",
+          "EC-1648",
+          "Active",
+          "Exempted Charity",
+          "03/15/2021",
+          "",
+          "80 Wall Street",
+          "New Haven",
+          "CT",
+          "06511-",
+          ""
+        ],
+        [
+          "Jewish Voice for Peace Action Incorporated",
+          "AL21-463",
+          "Active",
+          "Charitable Organization",
+          "08/12/2021",
+          "09/29/2027",
+          "2120 University Avenue",
+          "Berkeley",
+          "CA",
+          "94704",
+          ""
+        ],
+        [
+          "Jewish Records Indexing-Poland, Inc.",
+          "AL21-639",
+          "Active",
+          "Charitable Organization",
+          "11/01/2021",
+          "03/31/2027",
+          "143 Westwood Circle",
+          "Roslyn Heights",
+          "NY",
+          "11577-",
+          ""
+        ],
+        [
+          "The Jewish Federation of Greater Washington, Inc.",
+          "EC-1831",
+          "Active",
+          "Exempted Charity",
+          "11/15/2021",
+          "",
+          "6101 Executive Blvd.",
+          "North Bethesda",
+          "MD",
+          "20852-",
+          ""
+        ],
+        [
+          "The Aleph Institute, Inc.",
+          "AL22-095",
+          "Active",
+          "Charitable Organization",
+          "02/22/2022",
+          "11/29/2027",
+          "9540 Collins Avenue",
+          "Surfside",
+          "FL",
+          "33154",
+          ""
+        ],
+        [
+          "Foundation to Combat Anti-Semitism, Inc.",
+          "AL23-173",
+          "Active",
+          "Charitable Organization",
+          "03/09/2023",
+          "03/31/2027",
+          "One Patriot Place",
+          "Foxborough",
+          "MA",
+          "02035",
+          ""
+        ],
+        [
+          "Adamah, Inc.",
+          "AL23-498",
+          "Active",
+          "Charitable Organization",
+          "08/11/2023",
+          "09/29/2027",
+          "5425 Mount Gilead Rd",
+          "Reisterstown",
+          "MD",
+          "21136",
+          ""
+        ],
+        [
+          "Modern Day Missions",
+          "EC-2238",
+          "Active",
+          "Exempted Charity",
+          "08/31/2023",
+          "",
+          "4303 Rose Garrison Lane",
+          "Arlington",
+          "TX",
+          "76005",
+          ""
+        ],
+        [
+          "Federation of Jewish Communities of the CIS, Inc.",
+          "AL23-553",
+          "Active",
+          "Charitable Organization",
+          "09/11/2023",
+          "10/30/2027",
+          "445 Park Avenue",
+          "New York",
+          "NY",
+          "10022",
+          ""
+        ],
+        [
+          "Incubator for Emerging Jewish Initiatives",
+          "AL23-639",
+          "Active",
+          "Charitable Organization",
+          "10/19/2023",
+          "03/31/2027",
+          "8401 Connecticut Ave Ste 1260",
+          "Chevy Chase",
+          "MD",
+          "20815",
+          ""
+        ],
+        [
+          "Jewish Democratic Council of America",
+          "AL24-125",
+          "Active",
+          "Charitable Organization",
+          "02/28/2024",
+          "03/31/2027",
+          "1701 Rhode Island Ave NW",
+          "Washington",
+          "DC",
+          "20036",
+          ""
+        ],
+        [
+          "Avodah: The Jewish Service Corps, Inc.",
+          "AL24-498",
+          "Active",
+          "Charitable Organization",
+          "09/20/2024",
+          "05/28/2027",
+          "195 Montague St Fl 14",
+          "Brooklyn",
+          "NY",
+          "11201",
+          ""
+        ],
+        [
+          "Jewish Fertility Foundation, Inc.",
+          "AL24-528",
+          "Active",
+          "Charitable Organization",
+          "10/10/2024",
+          "03/31/2027",
+          "2897 N Druid Hills Rd NE PMB 146",
+          "Atlanta",
+          "GA",
+          "30329",
+          ""
+        ],
+        [
+          "Combined Jewish Philanthropies of Greater Boston, Inc.",
+          "AL25-561",
+          "Active",
+          "Charitable Organization",
+          "11/07/2025",
+          "03/27/2028",
+          "Kraft Family Building",
+          "Boston",
+          "MA",
+          "02110-",
+          ""
+        ],
+        [
+          "The North 34th Street Foundation For Jewish Campus Life",
+          "AL26-138",
+          "Active",
+          "Charitable Organization",
+          "02/13/2026",
+          "09/29/2027",
+          "118 North 34th Street",
+          "Philadelphia",
+          "PA",
+          "19104",
+          ""
+        ],
+        [
+          "Lillian and Albert Small Capital Jewish Museum, Inc.",
+          "AL26-297",
+          "Active",
+          "Charitable Organization",
+          "04/10/2026",
+          "03/31/2027",
+          "575 3rd St NW",
+          "Washington",
+          "DC",
+          "20001",
+          ""
+        ],
+        [
+          "Greater Phoenix Center for Jewish Philanthropy",
+          "AL26-541",
+          "Active",
+          "Charitable Organization",
+          "07/31/2026",
+          "03/31/2027",
+          "12701 N Scottsdale Rd Ste 201",
+          "Scottsdale",
+          "AZ",
+          "85254",
+          ""
+        ],
+        [
+          "The Opportunity Fund for Jewish Education Inc.",
+          "AL26-853",
+          "Active",
+          "Charitable Organization",
+          "12/16/2026",
+          "03/31/2027",
+          "c/o Jewish Federations of North America 1275 Pennsylvania Ave. NW, 9th Floor",
+          "Washington",
+          "DC",
+          "20004",
+          ""
+        ]
+      ],
+      "total": 56
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND KEREN KAYEMETH LE ISRAEL INC"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "KEREN KAYEMETH LE ISRAEL"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL)"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "jewish keren kayemeth le"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "jewish keren kayemeth le israel"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "JEWISH NATIONAL FUND KEREN KAYEMETH LE ISRAEL IN"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Jewish National Fund Keren Kavemeth Le Israel Inc"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Keren Kavemeth Le Israel"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Jewish National Fund (Keren Kavemeth Le Israel)"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Jewish National Fund Keren Kayemeth Leisrail Inc"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Keren Kayemeth Leisrail"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    },
+    {
+      "state": "AL",
+      "query": {
+        "state": "AL",
+        "operation": "search",
+        "name": "Jewish National Fund (Keren Kayemeth Leisrail)"
+      },
+      "complete": true,
+      "verification_pending": false,
+      "headers": [
+        "Name",
+        "License/Registration#",
+        "Status",
+        "Registration Type",
+        "Issued Date",
+        "Expiration Date",
+        "Address",
+        "City",
+        "State",
+        "Zip",
+        "Print"
+      ],
+      "rows": [],
+      "total": 0
+    }
+  ]
+}

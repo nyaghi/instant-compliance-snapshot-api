@@ -1,0 +1,794 @@
+{
+  "mode": "Six distinct original source captures; offline replay, not fresh verification. No returned rows or requested identities changed.",
+  "fixture_sha256": "8324b5a989bde0a5e8534295cf0b449ea3ea8930bd5cdcce64d6190ee1469e81",
+  "cases": [
+    {
+      "ein": "300580814",
+      "source_packets": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-44\\api-159380-5966.json",
+          "sha256": "b9394bd5962d9d5eb2c447ab8a84a5ff4787de2a1fa922590315f2b68255ecf1",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Consumer Advocates for Smoke-free Alternatives Association \u2014 CASAA"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-44\\api-159380-5968.json",
+          "sha256": "07d2a7853bd8cfbdbe84dadd7940cdcb377a7bb467d26ba3dfc6df2afac57d07",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "CONSUMER ADVOCATES FOR SMOKE-FREE ALTERNATIVES ASSOCIATION (\"CASAA\")"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-44\\api-159380-5970.json",
+          "sha256": "4e9b6b250ca9cdc96ba687ba536024abe5f8ed2796aea8ae07362cb0039dee8a",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "CONSUMER ADVOCATES FOR SMOKE FREE ALTERNATIVES ASSOCIATION"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-44\\api-159380-5972.json",
+          "sha256": "c7256fa8a1e1254e58e4a0057166638462f0b15d5f87922d25d1d710033cad99",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "CONSUMER AVOCATES FOR SMOKE FREE ALTERNATIVES ASSOCIATION INC"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-44\\api-159380-5974.json",
+          "sha256": "3ab8e8d484b6dfc63c62cfd280c1f6d8e9edab487343ff7fe68f42175b28c83a",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "CONSUMER ADVOCATES FOR SMOKE FREE ALTERNATIVES ASSN"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-44\\api-159380-5976.json",
+          "sha256": "1b5e17ae6cb7c27849e47c92248a10e65f17c7d002eb3925b02b1dc0d662d11b",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "CASAA"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-44\\api-159380-5977.json",
+          "sha256": "0d9de30afa4db9a25f852c180da128de1784d0a741064c19c953e6e6aa79a7e4",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Consumer Advocates for Smoke-free Alternatives Association"
+          },
+          "total": 0,
+          "rows": 0
+        }
+      ],
+      "native_original_pdfs": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-44\\AL-selected.pdf",
+          "sha256": "dd619f02031cd6574b07d266dea2f042eb38e9f8c9c0788e0f580b86f444d65c",
+          "native_streams": [
+            "75b5f19ecc61c7486dfb8e65bd9f0bac5585a11c3902bceb06cec7f4607a7a39"
+          ]
+        }
+      ]
+    },
+    {
+      "ein": "133408731",
+      "source_packets": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6386.json",
+          "sha256": "4d8be0eea358db9cc2792e5a6983fa398a987ecee0ab600fc3e9834d1448d4be",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Network for Teaching Entrepreneurship"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6388.json",
+          "sha256": "5be46e82291db106fd1c72f5f1a6d14c8acb8d9c5f8342cdcb6e2b76214e1794",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "NATIONAL FOUNDATION FOR TEACHING ENTREPRENEURSHIP TO DISADVANTAGED AND HANDICAPPED YOUTH, INC."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6389.json",
+          "sha256": "220402259d435bffda2ad244e494b029f06acf7a6e7915b543b69958ea7f9b12",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "NATIONAL FDN. FOR TEACHING ENTREPRENEURSHIP TO DISADVANTAGED AND HANDICAPPED YOUTH, INC."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6391.json",
+          "sha256": "fe4d245887b8832b5abff5fe448835961a045aed100f7b00e2b40dfff0b346f1",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Network for Teaching"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6393.json",
+          "sha256": "7a32c0194107f6abdc75747b7e313453a783ae181236fa3444979004174dfc44",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "network teaching entrepreneurship"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6394.json",
+          "sha256": "8a4366f229160fe42f393a9a451d704e88a6d44c5657a6e515551f4250705240",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "network teaching"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6396.json",
+          "sha256": "2b7cdd2cbd7148f475c236846945d32c060297f5386e4da52296cdb045da54e6",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "NATIONAL FOUNDATION FOR TEACHING ENTREPRENEURSHIP TO DISADVANTAGED AND HANDICAPPED YOUTH"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6397.json",
+          "sha256": "b4db986dd2eef8b90d28a0f83db2a1345361c95d61e438e868cce4adb8dc92bd",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "NATIONAL FOUNDATION FOR TEACHING ENTREPRENEURSHIP TO DISADVANTAGED & HANDICAPPED YOUTH"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6399.json",
+          "sha256": "67cc74d17131f58b993ee426d48d608bc126a12e32f93f4a9cca4832d95e7ef6",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "NATIONAL FDN. FOR TEACHING ENTREPRENEURSHIP TO DISADVANTAGED AND HANDICAPPED YOUTH"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6400.json",
+          "sha256": "33a081e55e0bdbfa7a9ccbeaf3844548fed383f964bddca03734110bfb0d041f",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "NATIONAL FDN. FOR TEACHING ENTREPRENEURSHIP TO DISADVANTAGED & HANDICAPPED YOUTH"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\api-159380-6401.json",
+          "sha256": "434c5cd80a0b94d3eeec5242bd1a110f28f60e297998052b8d38e8b45a31cd9e",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "NATIONAL FDN FOR TEACHING"
+          },
+          "total": 0,
+          "rows": 0
+        }
+      ],
+      "native_original_pdfs": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-46\\AL-selected.pdf",
+          "sha256": "4a5accc5078467f9f8da6e81e184e83561206d21743fbd15170bdd9db165403a",
+          "native_streams": [
+            "0ed6d0eb91ad797ea2a4f12a65fa4dbed80d9c24ee85852703f509f7a0854c1c"
+          ]
+        }
+      ]
+    },
+    {
+      "ein": "540506321",
+      "source_packets": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-48\\api-159380-6668.json",
+          "sha256": "6b77ae43faba6d24339e2ed7aa2436891252c2f7c761e3406933e34a49d053fe",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "CHILDREN'S HOSPITAL OF THE KING'S DAUGHTERS"
+          },
+          "total": 1,
+          "rows": 1
+        }
+      ],
+      "native_original_pdfs": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-48\\AL-selected.pdf",
+          "sha256": "2d199b1b831df7da793d4a79c861ebadfcc3fad60d450c1670e130a1aaf8f4a2",
+          "native_streams": [
+            "2ff1651e629998ddd47a9abab53d05bb2fab3c89da9719268d60cfa743813c1b"
+          ]
+        }
+      ]
+    },
+    {
+      "ein": "223087809",
+      "source_packets": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1705.json",
+          "sha256": "6cc982f8a1ecd7eed5e9e4a51b6d4b3ed3bcae76218d2ef31a4ba8bd49f040c6",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "International Research and Exchanges Board Inc."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1706.json",
+          "sha256": "89f28cb546b86439b828aaef868fb2b78d5abded71fc3c7396fc435497d1c3c6",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "INTERNATIONAL RESEARCH & EXCHANGES BOARD"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1708.json",
+          "sha256": "90c67f9c988aa0c6dc116af01b67fcab0607a45549f5250247d265315c1acff9",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "IREX"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1709.json",
+          "sha256": "8a747b605de205c39c9a6b5d10c47ccfd6643f5fb81f33a2a80afc010871ee15",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "International Research and Exchange Board Inc."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1711.json",
+          "sha256": "260b07287d842528f0b3f43611e19a03c7a0d81f94dfe8898559ab63ff97693a",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "International Research and Exchanges Board"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1713.json",
+          "sha256": "d2a28313d99122bd6b7e4bd795cdd1862f6a6f4dbc50b8deaa162c74402b7426",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "International Research and Exchange Board"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1714.json",
+          "sha256": "ab36fe23213616590936d65e6eca8fa909e2c66ec80e875fc5b3557f1ebbbd2f",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "International Research and Exchanges"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1716.json",
+          "sha256": "87183e35d391cdd2f11a628f9ae112ba714583aafc7816c25d584c5e50c2dcc4",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "INTERNATIONAL RESEARCH EXCHANGE BOARD"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1718.json",
+          "sha256": "856ea43de287d07ca105b16fed379e85b342d6efffde96d42e809158dae191c5",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "INTERNATIONAL RESEARCH EXCHANGES"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1719.json",
+          "sha256": "94cd0d478d879555c072a4d964848b3cc9175e4262c6b56b0575e04ef3ccb4ff",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "INTERNATIONAL RESEARCH EXCHANGES BOARD"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1721.json",
+          "sha256": "b2987de51a76b3c53086607c6ec0b1a425b70813d24e7175dda3f5a939ad29eb",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "International Research & Exchange Board"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1724.json",
+          "sha256": "4f2e29cf8f376403a91e0937064cb179d54bce85ee5fd15f7f75d99f51269c85",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "International Research and Exchange"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\api-308016-1727.json",
+          "sha256": "9764a119ad3c0e0aaca2b50a1ef9d197fd3648a036ebe7011d9fa38922a93800",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "research exchange board"
+          },
+          "total": 0,
+          "rows": 0
+        }
+      ],
+      "native_original_pdfs": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-31\\AL-candidate-1.pdf",
+          "sha256": "107f517cc82aa42db449a669898c23282eede6e6085ffbd73226819b006be23b",
+          "native_streams": [
+            "5b24aeab2743ec4d0721aec729c249260c87bb396d17399e00bd5f5cb1dd2192"
+          ]
+        }
+      ]
+    },
+    {
+      "ein": "340714775",
+      "source_packets": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-04\\api-377892-302.json",
+          "sha256": "8e4fbf6845b6287afeb5e17e647044e7e3355ffcdda4e0e7835d6b97d315d72e",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "UNIVERSITY HOSPITALS HEALTH SYSTEM, INC."
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-04\\api-377892-304.json",
+          "sha256": "8233b05a479c5b69cfaeca3f4dcb028d9c23dcad066c26e8d386e216dec45788",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "University Hospitals Health Systems, Inc."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-04\\api-377892-305.json",
+          "sha256": "c10079726f3ab45aca3cf21121b7db46d4a1a2f73e70bc85ebf1ef288bdb1e71",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "UH Lake Health"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-04\\api-377892-307.json",
+          "sha256": "ac79c0fefff939046fae7b61739a01698de9a8543cd1ea2719bd573a4719a47c",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "UH Ahuja Medical Center"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-04\\api-377892-309.json",
+          "sha256": "9499a17756d0770c4aece80caf18b8b688f8ba566760450ed88b9a638531163e",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "UH Cleveland Medical Center"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-04\\api-377892-311.json",
+          "sha256": "c957c6f47d020c5afbe50d2969e650e9e567cb2651a6d94274eaf692d232fc0b",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "UH Conneaut Medical Center"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-04\\api-377892-312.json",
+          "sha256": "4e38e8b0759bdf935730ed79cf3f7e08a1ba1e3f4f3fcd39e176df8150d492a6",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "UH Elyria Medical Center"
+          },
+          "total": 1,
+          "rows": 1
+        }
+      ],
+      "native_original_pdfs": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-04\\AL-selected.pdf",
+          "sha256": "a372427fd1cac342f3015c9421d16563f5e82bc65fe518d398f44775979cfbf5",
+          "native_streams": [
+            "34cc8aca2ef1944e05ea553404e35a911d1553c7a54cbc62e04371d8ecdfab58"
+          ]
+        }
+      ]
+    },
+    {
+      "ein": "131659627",
+      "source_packets": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-346.json",
+          "sha256": "d2d5a77518540c8d2f1408120b99e9eb07c332c4f34bf6d9946a32219352a8fe",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL, INC."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-348.json",
+          "sha256": "74269f37167557569385f5492e5f8c79fd9da7e99f0e5fc71aa4d6bc8d161bb6",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LEISRAEL), INC."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-350.json",
+          "sha256": "2102c63723284c1c36a1e9ce6ebd2e3da9bcb262c8c15445e2e234183dd9eeb1",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL) INC."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-353.json",
+          "sha256": "4d0cdbfc6c33c0bac160cb80caa79d4b1029cb5d104d6b27df28b5271fa7e7c0",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL, IN"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-354.json",
+          "sha256": "4e805f4975a136b554d123d101f37c1b4e482d34b0865139ecc683cae9d36294",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Jewish National Fund (Keren Kavemeth Le Israel), Inc."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-356.json",
+          "sha256": "0ecbea569016869c48df741805bc30274dd9035c673c6ea6a5e8402c186c74eb",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Jewish National Fund (Keren Kayemeth Leisrail), Inc."
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-358.json",
+          "sha256": "111e1011ac62ae1e10413ea691e712571707e3f258dfb64fcdac06e9e5c32091",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Jewish National Fund"
+          },
+          "total": 1,
+          "rows": 1
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-360.json",
+          "sha256": "65ef0e9af617c33544273f3a830e49dd6f00f8714990a34fedf87578d765306a",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND KEREN"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-362.json",
+          "sha256": "8108d4229b7b826d25f7ce805b7c3780d2a088cff0f8bfe4ca7e02e5041df674",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND KEREN KAYEMETH"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-364.json",
+          "sha256": "7f3023b41d940f122d126263d67f1b4886f8306aa23eb00a4fe014ef8c9498df",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "jewish keren kayemeth"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-365.json",
+          "sha256": "3809418d9447dc609f5ff866d518f582a951d36ca5f6a132bcd846a9f56d8060",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND KEREN KAYEMETH LEISRAEL INC"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-367.json",
+          "sha256": "e6c9624dd75b1b982e89d3e562f59a0b87f15ff34d6fdffb50942747191a9aa3",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "KEREN KAYEMETH LEISRAEL"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-371.json",
+          "sha256": "87660e23b1228193a02068f907a4d2c3e27c794e2a746599f79ac05be58561bb",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Jewish"
+          },
+          "total": 56,
+          "rows": 56
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-375.json",
+          "sha256": "8a330e0af6beaf7737654f668a6d543f0e90fb69f39d41cebd1bd014637864dd",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND KEREN KAYEMETH LE ISRAEL INC"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-377.json",
+          "sha256": "90320cda7c814cd5728a757a4f12a00cbfa7a8591718786e2ce53b4b1ba02c61",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "KEREN KAYEMETH LE ISRAEL"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-378.json",
+          "sha256": "66b546b545c296a0b6c62d5b11bb2fbbd05e234a925adced9b8c42d1233763fc",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND (KEREN KAYEMETH LE ISRAEL)"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-380.json",
+          "sha256": "6cea8e8f860bb47b19c58f7c35ec08d08626f83e4c6f98be077a25edae0f42a0",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "jewish keren kayemeth le"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-381.json",
+          "sha256": "c603e513cc57a6613f87753e570a97f0681773768f82ea5425a414ef42985872",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "jewish keren kayemeth le israel"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-383.json",
+          "sha256": "d3d80f29dba5ef71244c4cc75967171f3a45a751dedb02a1c21eab7a70532d8d",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "JEWISH NATIONAL FUND KEREN KAYEMETH LE ISRAEL IN"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-387.json",
+          "sha256": "ffe9424df95fec908a87fbe6d244f94d54535da68497515b7455240fd976c0ce",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Jewish National Fund Keren Kavemeth Le Israel Inc"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-389.json",
+          "sha256": "eead688c051a1fcd71adb6a225b0096f85dd7015fc19e1aa0aba10445c8f3a2d",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Keren Kavemeth Le Israel"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-391.json",
+          "sha256": "b6e8a71a34069d4e80e4225619ae339e2fe7307723c1c2d8aa19e64ac0bf8e70",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Jewish National Fund (Keren Kavemeth Le Israel)"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-392.json",
+          "sha256": "b38f9f82724827b74e3c20cfb18bb53494189ec8312efba2aa083d951e1dd3b0",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Jewish National Fund Keren Kayemeth Leisrail Inc"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-395.json",
+          "sha256": "e12090c0b8261e71356e31c61fcae1e20d7a5730e17b8502dbf4877a48f3b882",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Keren Kayemeth Leisrail"
+          },
+          "total": 0,
+          "rows": 0
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\api-378068-397.json",
+          "sha256": "98a926a45518d09707adfe6519b7e6307121e63fa9227dd964b6aac4f591d402",
+          "query": {
+            "state": "AL",
+            "operation": "search",
+            "name": "Jewish National Fund (Keren Kayemeth Leisrail)"
+          },
+          "total": 0,
+          "rows": 0
+        }
+      ],
+      "native_original_pdfs": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-28\\AL-selected.pdf",
+          "sha256": "893825532de6a5bb7d4fb5c9ad85b2b2aa2e9c391ce1271c8bc8d143f8b142c7",
+          "native_streams": [
+            "29df3698ffc5109b76d91017431ad403b309cd6e12e6a998d878caa1065565b5"
+          ]
+        }
+      ]
+    }
+  ]
+}
