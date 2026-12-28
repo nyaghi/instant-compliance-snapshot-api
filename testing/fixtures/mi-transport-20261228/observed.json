@@ -1,0 +1,177 @@
+{
+  "organization": {
+    "number": 41,
+    "name": "Children and Nature Network",
+    "ein": "141959018",
+    "source_row": 1161,
+    "states": "all"
+  },
+  "source_sha256": "6559a0cf6c8425fe1faf2d69d69d50d7d498c551f75e3db89d9beebc21cad4e8",
+  "source_kind": "Preserved fresh staging ACL primary and automatic recovery; each two failed EIN sessions. One organization only, not usable completed-source qualification.",
+  "rows": [
+    {
+      "ein": "14-1959018",
+      "error": "",
+      "state": "MI",
+      "status": "Unable to Verify",
+      "success": false,
+      "comments": "Michigan's EIN search timed out after bounded recovery attempts. CharityClarity reports Unable to Verify because no completed search response was received. This does not establish non-registration or delinquency.",
+      "source_url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx",
+      "app_version": "2026.09.29.2-performance-lab",
+      "reason_code": "MI_EIN_TRANSPORT_TIMEOUT",
+      "source_note": "Michigan's EIN search timed out after bounded recovery attempts. CharityClarity reports Unable to Verify because no completed search response was received. This does not establish non-registration or delinquency.",
+      "evidence_url": "",
+      "renewal_date": "",
+      "lookup_seconds": 55.09,
+      "identity_anchor": "",
+      "raw_status_text": "Michigan EIN search submission did not complete.",
+      "source_attempts": [
+        "Michigan EIN attempt 1: Failed to perform, curl: (28) Operation timed out after 35002 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+        "Michigan EIN attempt 2: Failed to perform, curl: (28) Operation timed out after 17515 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      ],
+      "checked_at_epoch": 1798499137,
+      "evidence_capture": "unavailable",
+      "evidence_metrics": {
+        "archive_ms": 0,
+        "capture_ms": 0.07,
+        "missing_stage": "capture",
+        "capture_errors": [
+          "source_page_capture_unavailable"
+        ],
+        "visual_adapters": [],
+        "visual_documents": 0,
+        "visual_adapter_ms": 0,
+        "history_archive_ms": 0,
+        "documents_collected": 0,
+        "source_call_wall_ms": 55095.28,
+        "lookup_and_visual_ms": 55097.28,
+        "bound_original_assets": 0,
+        "source_pdf_extract_ms": 0.01,
+        "status_lookup_excluding_inline_visual_ms": 55095.21
+      },
+      "organization_name": "Children and Nature Network",
+      "registration_date": "",
+      "renewal_date_note": "",
+      "renewal_date_type": "",
+      "semantic_attempts": 1,
+      "mi_attempt_history": [
+        {
+          "error": "",
+          "status": "Unable to Verify",
+          "reason_code": "MI_EIN_TRANSPORT_TIMEOUT",
+          "source_note": "Michigan's EIN search timed out after bounded recovery attempts. CharityClarity reports Unable to Verify because no completed search response was received. This does not establish non-registration or delinquency.",
+          "lookup_seconds": 55.09,
+          "source_attempts": [
+            "Michigan EIN attempt 1: Failed to perform, curl: (28) Operation timed out after 35002 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+            "Michigan EIN attempt 2: Failed to perform, curl: (28) Operation timed out after 17515 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+          ],
+          "queries_attempted": null,
+          "semantic_attempts": 1
+        }
+      ],
+      "runner_reason_code": "RUNNER_OK",
+      "evidence_capture_ms": 0.07,
+      "renewal_filing_note": "",
+      "renewal_filing_type": "",
+      "renewal_filing_label": "",
+      "renewal_filing_value": "",
+      "confirmation_required": false,
+      "matched_registry_name": "",
+      "registration_date_note": "",
+      "registration_date_type": "",
+      "renewal_date_source_url": "",
+      "reviewed_alternate_names": [
+        "CHILDREN & NATURE NETWORK",
+        "CNATURENET"
+      ],
+      "renewal_date_source_label": "",
+      "renewal_filing_source_url": "",
+      "matched_registry_identifier": "",
+      "registration_date_source_url": "",
+      "registration_date_source_label": "",
+      "execution_version": "2026.09.29.2-performance-lab"
+    },
+    {
+      "ein": "14-1959018",
+      "error": "",
+      "state": "MI",
+      "status": "Unable to Verify",
+      "success": false,
+      "comments": "Michigan's EIN search timed out after bounded recovery attempts. CharityClarity reports Unable to Verify because no completed search response was received. This does not establish non-registration or delinquency.",
+      "source_url": "https://www.ag.state.mi.us/CharitableTrust/frmDefault.aspx",
+      "app_version": "2026.09.29.2-performance-lab",
+      "reason_code": "MI_EIN_TRANSPORT_TIMEOUT",
+      "source_note": "Michigan's EIN search timed out after bounded recovery attempts. CharityClarity reports Unable to Verify because no completed search response was received. This does not establish non-registration or delinquency.",
+      "evidence_url": "",
+      "renewal_date": "",
+      "lookup_seconds": 55.08,
+      "identity_anchor": "",
+      "raw_status_text": "Michigan EIN search submission did not complete.",
+      "source_attempts": [
+        "Michigan EIN attempt 1: Failed to perform, curl: (28) Operation timed out after 35001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+        "Michigan EIN attempt 2: Failed to perform, curl: (28) Operation timed out after 17751 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+      ],
+      "checked_at_epoch": 1798499224,
+      "evidence_capture": "unavailable",
+      "evidence_metrics": {
+        "archive_ms": 0,
+        "capture_ms": 0.09,
+        "missing_stage": "capture",
+        "capture_errors": [
+          "source_page_capture_unavailable"
+        ],
+        "visual_adapters": [],
+        "visual_documents": 0,
+        "visual_adapter_ms": 0,
+        "history_archive_ms": 0,
+        "documents_collected": 0,
+        "source_call_wall_ms": 55086.7,
+        "lookup_and_visual_ms": 55088.65,
+        "bound_original_assets": 0,
+        "source_pdf_extract_ms": 0.01,
+        "status_lookup_excluding_inline_visual_ms": 55086.61
+      },
+      "organization_name": "Children and Nature Network",
+      "registration_date": "",
+      "renewal_date_note": "",
+      "renewal_date_type": "",
+      "semantic_attempts": 1,
+      "mi_attempt_history": [
+        {
+          "error": "",
+          "status": "Unable to Verify",
+          "reason_code": "MI_EIN_TRANSPORT_TIMEOUT",
+          "source_note": "Michigan's EIN search timed out after bounded recovery attempts. CharityClarity reports Unable to Verify because no completed search response was received. This does not establish non-registration or delinquency.",
+          "lookup_seconds": 55.08,
+          "source_attempts": [
+            "Michigan EIN attempt 1: Failed to perform, curl: (28) Operation timed out after 35001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+            "Michigan EIN attempt 2: Failed to perform, curl: (28) Operation timed out after 17751 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+          ],
+          "queries_attempted": null,
+          "semantic_attempts": 1
+        }
+      ],
+      "runner_reason_code": "RUNNER_OK",
+      "evidence_capture_ms": 0.09,
+      "renewal_filing_note": "",
+      "renewal_filing_type": "",
+      "renewal_filing_label": "",
+      "renewal_filing_value": "",
+      "confirmation_required": false,
+      "matched_registry_name": "",
+      "registration_date_note": "",
+      "registration_date_type": "",
+      "renewal_date_source_url": "",
+      "reviewed_alternate_names": [
+        "CHILDREN & NATURE NETWORK",
+        "CNATURENET"
+      ],
+      "renewal_date_source_label": "",
+      "renewal_filing_source_url": "",
+      "matched_registry_identifier": "",
+      "registration_date_source_url": "",
+      "registration_date_source_label": "",
+      "execution_version": "2026.09.29.2-performance-lab"
+    }
+  ]
+}

@@ -86,6 +86,9 @@ def classify(data):
             and data.get("status_reason") == "NY_CONNECTOR_MS_SEARCH_DENIED"):
         return {"kind": "source_error", "signal": "MS_SEARCH_ACCESS_DENIED", "terminal": False}
     for code in codes:
+        if (data.get('state') == 'MI' and code == 'MI_EIN_TRANSPORT_TIMEOUT'
+                and not data.get('matched_registry_name') and not data.get('matched_registry_identifier')):
+            return {'kind': 'transport_error', 'signal': code, 'terminal': False}
         if data.get('state') == 'MI' and re.fullmatch(r'MI_SOURCE_HTTP_(?:403|404|408|429|5\d\d)', code):
             return {'kind': 'rate_limited' if code.endswith('_429') else 'source_error',
                     'signal': code, 'terminal': False}
