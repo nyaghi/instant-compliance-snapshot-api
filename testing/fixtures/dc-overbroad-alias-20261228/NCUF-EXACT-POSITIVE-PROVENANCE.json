@@ -1,0 +1,22 @@
+{
+  "name": "NATIONAL CREDIT UNION FOUNDATION, INC.",
+  "ein": "391383650",
+  "term": "NATIONAL CREDIT UNION FOUNDATION Inc.",
+  "comparison": "Exact Match",
+  "label": "NCUF-EXACT-POSITIVE",
+  "url": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "request": {
+    "searchType": "BusinessName",
+    "searchValue": "NATIONAL CREDIT UNION FOUNDATION Inc.",
+    "matchType": "Exact"
+  },
+  "submitted_at": 1798464978.297178,
+  "completed_at": 1798464979.796,
+  "http_status": 200,
+  "bytes": 1625,
+  "sha256": "e202adb707f51d17cecd2d837df6b5453078c48b48acc1f314811467aad2b511",
+  "licensing_count": 1,
+  "business_count": 1,
+  "all_licensing_rows_fit_one_page": true,
+  "mode": "Original public response and source UI; counts over25 not claimed fully enumerated"
+}

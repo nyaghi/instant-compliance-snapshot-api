@@ -1,0 +1,22 @@
+{
+  "name": "SYRACUSE UNIVERSITY",
+  "ein": "150532081",
+  "term": "SU",
+  "comparison": "Contains",
+  "label": "SU-CONTAINS",
+  "url": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "request": {
+    "searchType": "BusinessName",
+    "searchValue": "SU",
+    "matchType": "Contains"
+  },
+  "submitted_at": 1798465191.294176,
+  "completed_at": 1798465201.437,
+  "http_status": 200,
+  "bytes": 24716452,
+  "sha256": "8256968f9f24dbb28c33ce62c94d9a0b16c03a0f645f84c35c2e1ff7737313e8",
+  "licensing_count": 6573,
+  "business_count": 29728,
+  "all_licensing_rows_fit_one_page": false,
+  "mode": "Original public response and source UI; counts over25 not claimed fully enumerated"
+}

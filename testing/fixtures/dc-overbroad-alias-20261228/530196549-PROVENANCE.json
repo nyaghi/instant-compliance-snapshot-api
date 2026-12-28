@@ -1,0 +1,22 @@
+{
+  "name": "THE AMERICAN UNIVERSITY",
+  "ein": "530196549",
+  "captures": [
+    {
+      "provider": "CO",
+      "url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=100&%24where=fein%3D%2753-0196549%27&%24order=registrationapproveddate+DESC",
+      "at_epoch": 1798466721.4236033,
+      "bytes": 18451,
+      "sha256": "a19d0be7cad3b4d8d57f72c47271d89de9c36b6d661e8014c1df65d67a719043",
+      "file": "530196549-CO-original.json"
+    },
+    {
+      "provider": "IRS",
+      "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/530196549.json",
+      "at_epoch": 1798466721.7175403,
+      "bytes": 25215,
+      "sha256": "4214e804bbf16dc0f40478a11e7ee8aa8e9a97df51c53ef8303517689742e701",
+      "file": "530196549-IRS-original.json"
+    }
+  ]
+}

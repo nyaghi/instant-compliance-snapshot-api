@@ -1,0 +1,8 @@
+{
+  "query": "400220000306",
+  "searchType": "LicenseNumber",
+  "comparison": "Exact Match",
+  "submitted_at": "2026-12-28T13:59:02.557Z",
+  "captured_at": "2026-12-28T13:59:10.871Z",
+  "sha256": "c3ac941409ba8f33c3b01d19fdefe034f809aee41826eff882f82cbfd8a9c033"
+}

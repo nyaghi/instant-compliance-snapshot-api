@@ -17,6 +17,8 @@ def bundled_trial_connector_versions():
             # 155 changes only Oklahoma source-name binding. Keep the exact
             # previously validated 154 wire contract admitted during reload,
             # including NY/IL/GA detail and automatic-recovery capabilities.
+            # 156 requires the DC short-alias narrowing reader; earlier readers
+            # cannot claim that capability during fresh validation.
             previous = {"0.6.155": frozenset({"0.6.154"})}.get(version, frozenset())
             return frozenset({version}) | previous
     except (OSError, ValueError, TypeError, AttributeError):

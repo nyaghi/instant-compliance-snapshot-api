@@ -1,0 +1,22 @@
+{
+  "name": "TRUSTEES OF BOSTON UNIVERSITY",
+  "ein": "042103547",
+  "term": "BOSTON UNIVERSITY",
+  "comparison": "Contains",
+  "label": "BU-REVIEWED-NAME",
+  "url": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "request": {
+    "searchType": "BusinessName",
+    "searchValue": "BOSTON UNIVERSITY",
+    "matchType": "Contains"
+  },
+  "submitted_at": 1798464876.101218,
+  "completed_at": 1798464879.479,
+  "http_status": 200,
+  "bytes": 1377,
+  "sha256": "bf7a8b30adbd6df38be5cf6eb525c06e9804f4a72944f4fb8c8389c55ebfd311",
+  "licensing_count": 0,
+  "business_count": 2,
+  "all_licensing_rows_fit_one_page": true,
+  "mode": "Original public response and source UI; counts over25 not claimed fully enumerated"
+}

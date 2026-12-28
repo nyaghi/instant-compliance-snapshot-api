@@ -1,0 +1,136 @@
+{
+  "mode": "Independent original source captures; test transport clocks and Chrome protocol models are controlled offline replays, not fresh live timing",
+  "cases": [
+    {
+      "alias": "AU",
+      "organization": "THE AMERICAN UNIVERSITY",
+      "ein": "530196549",
+      "terms": [
+        "AMERICAN UNIVERSITY",
+        "WAMU",
+        "AU"
+      ],
+      "searches": [
+        {
+          "term": "AMERICAN UNIVERSITY",
+          "receipt": true,
+          "file": "AU-PRIMARY.json.gz",
+          "sha256": "36c6cb2e280cfecf6043ffbf52292a8ff1583024ff25b4ca397022cb7baa7824",
+          "source_capture": "AU-PRIMARY-original-receipt.json"
+        },
+        {
+          "term": "WAMU",
+          "receipt": true,
+          "file": "AU-WAMU.json.gz",
+          "sha256": "0b82d8e6c7d193002f0bafc3585145fc139904f873af4c094e43d37ba1baa56a",
+          "source_capture": "AU-WAMU-original-receipt.json"
+        },
+        {
+          "term": "AU",
+          "file": "AU-CONTAINS.json.gz",
+          "sha256": "23212a10d3e2583429d0af5d6983cd98e534bafe8bd99665d3f2c09b32f14c8c",
+          "source_capture": "AU-CONTAINS-original.json"
+        }
+      ],
+      "exact": {
+        "file": "AU-EXACT.json.gz",
+        "sha256": "99e3b63528fa68d487d831dd92b8027c0ea672d26e5859790ca4ad235e98a18a",
+        "source_capture": "AU-EXACT-original.json"
+      },
+      "details": [
+        {
+          "identifier": "400216000485",
+          "text": "AU-DETAIL-400216000485.txt",
+          "image": "AU-DETAIL-400216000485.png"
+        },
+        {
+          "identifier": "400224000595",
+          "text": "AU-DETAIL-400224000595.txt",
+          "image": "AU-DETAIL-400224000595.png"
+        },
+        {
+          "identifier": "400220000306",
+          "text": "AU-DETAIL-400220000306.txt",
+          "image": "AU-DETAIL-400220000306.png"
+        },
+        {
+          "identifier": "400122000080",
+          "text": "AU-DETAIL-400122000080.txt",
+          "image": "AU-DETAIL-400122000080.png"
+        }
+      ]
+    },
+    {
+      "alias": "BU",
+      "organization": "TRUSTEES OF BOSTON UNIVERSITY",
+      "ein": "042103547",
+      "terms": [
+        "BOSTON UNIVERSITY",
+        "TRUSTEES OF BOSTON",
+        "BU",
+        "trustees boston"
+      ],
+      "searches": [
+        {
+          "term": "BOSTON UNIVERSITY",
+          "file": "BU-REVIEWED-NAME.json.gz",
+          "sha256": "bf7a8b30adbd6df38be5cf6eb525c06e9804f4a72944f4fb8c8389c55ebfd311",
+          "source_capture": "BU-REVIEWED-NAME-original.json"
+        },
+        {
+          "term": "TRUSTEES OF BOSTON",
+          "file": "BU-PLAN-TRUSTEES-OF-BOSTON.json.gz",
+          "sha256": "739f9480c10eeb6d008a74caf0b1fc740a55878ed031d459390d570a95ed6a80",
+          "source_capture": "BU-PLAN-TRUSTEES-OF-BOSTON-original.json"
+        },
+        {
+          "term": "BU",
+          "file": "BU-CONTAINS.json.gz",
+          "sha256": "d3239d5c39df5b81b909ad0272a21eaed90592224c258d7f8e0e102b682b0b2d",
+          "source_capture": "BU-CONTAINS-original.json"
+        },
+        {
+          "term": "trustees boston",
+          "file": "BU-PLAN-trustees-boston.json.gz",
+          "sha256": "3c66911de2298018ab7d43453d53e740d1a63844338f479d6abeb7a027211310",
+          "source_capture": "BU-PLAN-trustees-boston-original.json"
+        }
+      ],
+      "exact": {
+        "file": "BU-EXACT.json.gz",
+        "sha256": "3c66911de2298018ab7d43453d53e740d1a63844338f479d6abeb7a027211310",
+        "source_capture": "BU-EXACT-original.json"
+      },
+      "details": []
+    },
+    {
+      "alias": "SU",
+      "organization": "SYRACUSE UNIVERSITY",
+      "ein": "150532081",
+      "terms": [
+        "SYRACUSE UNIVERSITY",
+        "SU"
+      ],
+      "searches": [
+        {
+          "term": "SYRACUSE UNIVERSITY",
+          "file": "SU-PRIMARY.json.gz",
+          "sha256": "8e7118fcdec97bfcf0a6aa6b178f74be71a21d229b3c5e668802c178feed781c",
+          "source_capture": "SU-PRIMARY-original.json"
+        },
+        {
+          "term": "SU",
+          "file": "SU-CONTAINS.json.gz",
+          "sha256": "8256968f9f24dbb28c33ce62c94d9a0b16c03a0f645f84c35c2e1ff7737313e8",
+          "source_capture": "SU-CONTAINS-original.json"
+        }
+      ],
+      "exact": {
+        "file": "SU-EXACT.json.gz",
+        "sha256": "f74d1b7b523b41846177933ed5415d892e56feb2257e9dec937179bf490a40e8",
+        "source_capture": "SU-EXACT-original.json"
+      },
+      "details": []
+    }
+  ]
+}

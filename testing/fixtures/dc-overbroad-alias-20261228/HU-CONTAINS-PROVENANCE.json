@@ -1,0 +1,22 @@
+{
+  "name": "THE HOWARD UNIVERSITY",
+  "ein": "530204707",
+  "term": "HU",
+  "comparison": "Contains",
+  "label": "HU-CONTAINS",
+  "url": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "request": {
+    "searchType": "BusinessName",
+    "searchValue": "HU",
+    "matchType": "Contains"
+  },
+  "submitted_at": 1798464614.537317,
+  "completed_at": 1798464619.603,
+  "http_status": 200,
+  "bytes": 8208489,
+  "sha256": "1b24dc750e58e93ca07111c4dca18910705e62a184665d0d08205be848acac04",
+  "licensing_count": 3344,
+  "business_count": 8754,
+  "all_licensing_rows_fit_one_page": false,
+  "mode": "Original public response and source UI; counts over25 not claimed fully enumerated"
+}

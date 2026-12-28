@@ -222,6 +222,34 @@ def checked_cache_recovery(receipt):
     return proof
 
 
+def checked_alias_narrowing(scope, term, receipt):
+    """An unenumerated broad alias is never a completed negative search."""
+    proof = receipt.get('narrowing')
+    if proof is None:
+        if receipt.get('comparison') != 'Contains':
+            raise ValueError('DC query comparison changed')
+        return None
+    if (not re.fullmatch(r'[A-Za-z]{2,3}', term)
+            or not any(len(re.findall(r'[A-Za-z]{4,}', name)) >= 2 for name in scope['terms'])
+            or receipt.get('comparison') != 'Exact Match'
+            or receipt.get('cache_recovery') is not None
+            or not isinstance(proof, dict)
+            or set(proof) != {'kind', 'comparison', 'http_status', 'counts', 'submitted_at', 'completed_at'}
+            or proof['kind'] != 'overbroad-short-alias-exact-v1'
+            or proof['comparison'] != 'Contains' or proof['http_status'] != 200):
+        raise ValueError('DC short-name narrowing is not bound to its source')
+    counts = proof['counts']
+    if (not isinstance(counts, dict) or set(counts) != {'Business Results', 'Licensing Results'}
+            or any(type(value) is not int or not 0 <= value <= 1_000_000 for value in counts.values())
+            or counts['Licensing Results'] <= MAX_SEARCH_ROWS
+            or any(type(proof[key]) not in (int, float) or not math.isfinite(proof[key])
+                   for key in ('submitted_at', 'completed_at'))
+            or not scope['issued'] - CLOCK_SKEW_SECONDS <= proof['submitted_at']
+                <= proof['completed_at'] <= receipt['submitted_at']):
+        raise ValueError('DC short-name narrowing is not bound to its source')
+    return proof
+
+
 def searches(scope, outcome, *, master=None):
     checked_scope(scope)
     expected = request(scope, 'discover', terms=scope['terms'])
@@ -233,7 +261,7 @@ def searches(scope, outcome, *, master=None):
     for term, receipt in zip(scope['terms'], outcome['receipts']):
         if (not isinstance(receipt, dict) or receipt.get('term') != term
                 or receipt.get('url') not in {SEARCH, PUBLIC_SEARCH}
-                or receipt.get('comparison') != 'Contains' or receipt.get('search_type') != 'Business Name'
+                or receipt.get('search_type') != 'Business Name'
                 or receipt.get('complete') is not True or receipt.get('http_status') != 200
                 or type(receipt.get('count')) is not int or not 0 <= receipt['count'] <= MAX_SEARCH_ROWS
                 or not isinstance(receipt.get('rows'), list) or len(receipt['rows']) != receipt['count']
@@ -241,6 +269,7 @@ def searches(scope, outcome, *, master=None):
                 or type(receipt.get('completed_at')) not in (int, float)
                 or not scope['issued']-CLOCK_SKEW_SECONDS <= receipt['submitted_at'] <= receipt['completed_at'] <= min(time.time()+CLOCK_SKEW_SECONDS, scope['source_expires'])):
             raise ValueError('DC result count or query binding changed')
+        narrowing = checked_alias_narrowing(scope, term, receipt)
         seen, rows = set(), []
         for raw in receipt['rows']:
             row = search_row(raw)
@@ -252,7 +281,8 @@ def searches(scope, outcome, *, master=None):
                              licenseCategory=row['licenseActivity'], expiration=row['licenseEndDate'] or ''))
         recovery = checked_cache_recovery(receipt)
         receipts.append(dict(term=term, rows=rows, submitted_at=receipt['submitted_at'],
-                             completed_at=receipt['completed_at'], **({'cache_recovery': recovery} if recovery else {})))
+                             completed_at=receipt['completed_at'], **({'cache_recovery': recovery} if recovery else {}),
+                             **({'comparison': 'Exact Match', 'narrowing': narrowing} if narrowing else {})))
     targets = [row for row in union.values() if row['charity']]
     if master is not None:
         context = master.REVIEWED_NAME_CONTEXT.set({scope['ein']: tuple(scope['alternate_names'])})
@@ -392,9 +422,14 @@ def attach_receipts(scope, result, *, store=None, refs=()):
         ein=scope['ein'], issued=scope['issued'], alternate_names=scope['alternate_names'],
         source_archive_run_id=scope['id'], completed=[], source_snapshots=list(refs))
     for i, receipt in enumerate(retained_receipts(scope)):
+        comparison = receipt.get('comparison', 'Contains')
+        filter_label = f'Business Name; {comparison}; Licensing Results'
+        if receipt.get('narrowing'):
+            count = receipt['narrowing']['counts']['Licensing Results']
+            filter_label += f'; the earlier Contains result had {count} rows and was not fully inspected'
         pending = dict(query_id=str(i+1), history_issued_at=receipt['submitted_at'],
             query=dict(state='DC',operation='search',name=receipt['term'],url=SEARCH,
-                       filter_label='Business Name; Contains; Licensing Results',source_kind='state_portal'))
+                       filter_label=filter_label,source_kind='state_portal'))
         record['completed'].append({**pending, **search_history.complete_receipt(record,pending,
             {'rows':receipt['rows']},receipt['completed_at'])})
     return search_history.attach(record,result,store=store)
@@ -425,8 +460,12 @@ def interpret(master, scope, details, *, store=None, include_records=False):
         deadline=time.monotonic()+max(0,min(10,scope['expires']-time.time()))
         if len(master.distinctive_match_tokens(scope['name']))<2:
             master.dc_screen_generic_candidates(org,records,deadline)
-        result=master.licensed_charity_result(org,'DC',records,deadline,SEARCH,
-            freshness='Source: the current BOSS licensing search, inspected in the browser during this run; corporate entity standing is separate.')
+        freshness='Source: the current BOSS licensing search, inspected in the browser during this run; corporate entity standing is separate.'
+        receipts = retained_receipts(scope)
+        scope_note = master.dc_boss_narrowed_search_note(receipts) if any(r.get('narrowing') for r in receipts) else ''
+        if scope_note:
+            freshness += ' ' + scope_note
+        result=master.licensed_charity_result(org,'DC',records,deadline,SEARCH,freshness=freshness)
         data=master.response_data_for_lookup(result,'',org,scope['name'],scope['ein'],'DC',
             time.perf_counter()-max(0,time.time()-scope['issued']))
     finally:

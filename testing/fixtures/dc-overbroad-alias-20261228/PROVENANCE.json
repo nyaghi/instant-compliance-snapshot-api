@@ -1,0 +1,87 @@
+{
+  "mode": "Unmodified original public state responses, losslessly gzip-compressed. Ordinary source UI queries; not generated organizations.",
+  "source": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "files": [
+    {
+      "file": "AU-CONTAINS.json.gz",
+      "original_sha256": "23212a10d3e2583429d0af5d6983cd98e534bafe8bd99665d3f2c09b32f14c8c",
+      "compressed_sha256": "5d5b2fe321b38259f4b604d80288f2e6d2ab5e8dbbcaa942e1c153db716230a8",
+      "original_bytes": 16263261,
+      "licensing_count": 9265,
+      "business_count": 14284,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\AU-CONTAINS-original.json"
+    },
+    {
+      "file": "AU-EXACT.json.gz",
+      "original_sha256": "99e3b63528fa68d487d831dd92b8027c0ea672d26e5859790ca4ad235e98a18a",
+      "compressed_sha256": "dbaa532936aaeb2222db6219e093f1022d3faa57889153467263cc850f0dd55e",
+      "original_bytes": 781,
+      "licensing_count": 0,
+      "business_count": 1,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\AU-EXACT-original.json"
+    },
+    {
+      "file": "BU-CONTAINS.json.gz",
+      "original_sha256": "d3239d5c39df5b81b909ad0272a21eaed90592224c258d7f8e0e102b682b0b2d",
+      "compressed_sha256": "3383addf71559984f4b98f683024aa663ea5036fc57e2687c95684f4cb0c175a",
+      "original_bytes": 14057363,
+      "licensing_count": 5409,
+      "business_count": 15302,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\BU-CONTAINS-original.json"
+    },
+    {
+      "file": "BU-EXACT.json.gz",
+      "original_sha256": "3c66911de2298018ab7d43453d53e740d1a63844338f479d6abeb7a027211310",
+      "compressed_sha256": "e3d761b8ee9808c57d800e6e061391edceea7edb5043ab053b28c43c442c002a",
+      "original_bytes": 97,
+      "licensing_count": 0,
+      "business_count": 0,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\BU-EXACT-original.json"
+    },
+    {
+      "file": "SU-CONTAINS.json.gz",
+      "original_sha256": "8256968f9f24dbb28c33ce62c94d9a0b16c03a0f645f84c35c2e1ff7737313e8",
+      "compressed_sha256": "581ba863201483c88a2d511efeecfe34546fed5b9360ead86d0dd47c5ab20e3e",
+      "original_bytes": 24716452,
+      "licensing_count": 6573,
+      "business_count": 29728,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\SU-CONTAINS-original.json"
+    },
+    {
+      "file": "SU-EXACT.json.gz",
+      "original_sha256": "f74d1b7b523b41846177933ed5415d892e56feb2257e9dec937179bf490a40e8",
+      "compressed_sha256": "0584066249cf5d1695c16e4635382c8644e286d7a11072243aee082777b9245e",
+      "original_bytes": 655,
+      "licensing_count": 0,
+      "business_count": 1,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\SU-EXACT-original.json"
+    },
+    {
+      "file": "STETSON-EXACT-POSITIVE.json.gz",
+      "original_sha256": "c4eb9b7259cb80c4f57c7bb434be90c5c738dee4ae7dc142b7ded226b5ba6b96",
+      "compressed_sha256": "7cfa69a0019ded3890ac41a3de6b611bbae42ecc21bc422a8246ad30381c8cce",
+      "original_bytes": 1605,
+      "licensing_count": 1,
+      "business_count": 1,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\STETSON-EXACT-POSITIVE-original.json"
+    },
+    {
+      "file": "NCUF-EXACT-POSITIVE.json.gz",
+      "original_sha256": "e202adb707f51d17cecd2d837df6b5453078c48b48acc1f314811467aad2b511",
+      "compressed_sha256": "4b34965e10e2e5bf638e8c1f8be4ea9251d496728634f2786c40a5db64f86a88",
+      "original_bytes": 1625,
+      "licensing_count": 1,
+      "business_count": 1,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\NCUF-EXACT-POSITIVE-original.json"
+    },
+    {
+      "file": "TENNESSEE-EXACT-POSITIVE.json.gz",
+      "original_sha256": "40e60a328ee7ba18adbca7faa7fdc48a5709129724c8531cb98147f80c428578",
+      "compressed_sha256": "dc2489196e771a6baaecee9ebdaf8b042832c47e3d970e00c5959dbe6f45685c",
+      "original_bytes": 902,
+      "licensing_count": 1,
+      "business_count": 0,
+      "original_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\TENNESSEE-EXACT-POSITIVE-original.json"
+    }
+  ]
+}

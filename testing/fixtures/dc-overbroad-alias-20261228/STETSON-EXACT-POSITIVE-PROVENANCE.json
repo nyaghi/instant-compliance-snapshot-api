@@ -1,0 +1,22 @@
+{
+  "name": "STETSON UNIVERSITY, INC.",
+  "ein": "590624416",
+  "term": "Stetson University, Inc.",
+  "comparison": "Exact Match",
+  "label": "STETSON-EXACT-POSITIVE",
+  "url": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "request": {
+    "searchType": "BusinessName",
+    "searchValue": "Stetson University, Inc.",
+    "matchType": "Exact"
+  },
+  "submitted_at": 1798464968.244873,
+  "completed_at": 1798464969.446,
+  "http_status": 200,
+  "bytes": 1605,
+  "sha256": "c4eb9b7259cb80c4f57c7bb434be90c5c738dee4ae7dc142b7ded226b5ba6b96",
+  "licensing_count": 1,
+  "business_count": 1,
+  "all_licensing_rows_fit_one_page": true,
+  "mode": "Original public response and source UI; counts over25 not claimed fully enumerated"
+}

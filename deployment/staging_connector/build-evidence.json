@@ -1,5 +1,5 @@
 {
-  "build": "ok-source-former-name-history-20261227",
-  "version": "0.6.155",
-  "scope": "Preserve permissions, source plans, EIN checks, original pixels, signatures, source/capture deadlines and owned-tab cleanup. Bind a selected former legal name to the same filing's explicit current legal name using its complete visible Name Information table; retain the full history through original capture and rechecks."
+  "build": "dc-overbroad-short-alias-20261228",
+  "version": "0.6.156",
+  "scope": "One native Exact Match fallback for a two- or three-letter DC alias whose validated Contains response and visible count exceed 5000 licensing rows, with complete full-name searches retained. Preserve all permissions, identities, status rules, deadlines, original pixels and source-tab cleanup."
 }

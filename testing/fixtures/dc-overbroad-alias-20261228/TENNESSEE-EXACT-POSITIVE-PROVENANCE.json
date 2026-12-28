@@ -1,0 +1,22 @@
+{
+  "name": "THE UNIVERSITY OF TENNESSEE FOUNDATION, INC.",
+  "ein": "621844686",
+  "term": "THE UNIVERSITY OF TENNESSEE FOUNDATION, INC.",
+  "comparison": "Exact Match",
+  "label": "TENNESSEE-EXACT-POSITIVE",
+  "url": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "request": {
+    "searchType": "BusinessName",
+    "searchValue": "THE UNIVERSITY OF TENNESSEE FOUNDATION, INC.",
+    "matchType": "Exact"
+  },
+  "submitted_at": 1798464988.812275,
+  "completed_at": 1798464990.029,
+  "http_status": 200,
+  "bytes": 902,
+  "sha256": "40e60a328ee7ba18adbca7faa7fdc48a5709129724c8531cb98147f80c428578",
+  "licensing_count": 1,
+  "business_count": 0,
+  "all_licensing_rows_fit_one_page": true,
+  "mode": "Original public response and source UI; counts over25 not claimed fully enumerated"
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T12:25:13.563846+00:00",
+  "updated_at": "2026-12-28T14:17:34.802714+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 5,
@@ -47,9 +47,11 @@
     {
       "state": "DC",
       "status": "cataloged",
-      "last_verified_capture_at": "2026-12-28T05:25:43.597000+00:00",
+      "last_verified_capture_at": "2026-12-28T14:17:34.802696+00:00",
       "baseline_manifest": "testing/fixtures/dc-city-line-stetson-20261228/manifest.json",
-      "source_contract": "BOSS Business Name / Contains / Licensing Results with complete returned counts and individually inspected charity licenses. Preserve all source address components and native pixels. A source city can occupy the second street line while the city field contains a county label. No portal-layout migration was demonstrated."
+      "source_contract": "BOSS Business Name / Contains / Licensing Results with complete returned counts and individually inspected charity licenses. Preserve all source address components and native pixels. A source city can occupy the second street line while the city field contains a county label. No portal-layout migration was demonstrated.",
+      "supplemental_manifest": "testing/fixtures/dc-overbroad-alias-20261228/CASES.json",
+      "additional_contract": "Three independently observed two/three-letter Contains queries return more than 5000 licensing rows. Native Exact Match results and complete full-name searches retained separately. Existing search/detail schema and native form controls unchanged; no portal migration or actual onset date established."
     },
     {
       "state": "FL",

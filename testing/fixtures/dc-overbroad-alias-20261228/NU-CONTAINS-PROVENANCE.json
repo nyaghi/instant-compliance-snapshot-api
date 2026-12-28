@@ -1,0 +1,22 @@
+{
+  "name": "NATIONAL UNIVERSITY",
+  "ein": "237172306",
+  "term": "NU",
+  "comparison": "Contains",
+  "label": "NU-CONTAINS",
+  "url": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "request": {
+    "searchType": "BusinessName",
+    "searchValue": "NU",
+    "matchType": "Contains"
+  },
+  "submitted_at": 1798464672.977794,
+  "completed_at": 1798464678.575,
+  "http_status": 200,
+  "bytes": 6919272,
+  "sha256": "022d235b6ffb6be45225e911b3884634ce727081b0b687210084629f61299145",
+  "licensing_count": 1956,
+  "business_count": 8283,
+  "all_licensing_rows_fit_one_page": false,
+  "mode": "Original public response and source UI; counts over25 not claimed fully enumerated"
+}

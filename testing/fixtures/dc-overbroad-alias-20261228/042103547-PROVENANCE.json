@@ -1,0 +1,26 @@
+{
+  "name": "TRUSTEES OF BOSTON UNIVERSITY",
+  "ein": "042103547",
+  "alias": "BU",
+  "official_alias_reference": "https://www.bu.edu/cfo/files/2023/12/Boston-University-FY23-Investor-Presentation.pdf",
+  "captures": [
+    {
+      "provider": "CO",
+      "url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=100&%24where=fein%3D%2704-2103547%27&%24order=registrationapproveddate+DESC",
+      "at_epoch": 1798464546.2046545,
+      "bytes": 46200,
+      "sha256": "ba8f377fdc4dc9cb9dea042f089462de6b3b44cdb009350f1e0de0aaaaf3765a",
+      "source_count": 18,
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\identity\\042103547-CO-original.json"
+    },
+    {
+      "provider": "IRS",
+      "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/042103547.json",
+      "at_epoch": 1798464546.4690788,
+      "bytes": 20508,
+      "sha256": "1a32fb5db529ded5019df0f609fe256000dab2683c4e12968d27da1fbf4e3361",
+      "source_count": 1,
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\identity\\042103547-IRS-original.json"
+    }
+  ]
+}

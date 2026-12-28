@@ -1,0 +1,24 @@
+{
+  "name": "SYRACUSE UNIVERSITY",
+  "ein": "150532081",
+  "alias": "SU",
+  "alias_reference": "https://projectadvance.syracuse.edu/students/suid/",
+  "captures": [
+    {
+      "provider": "CO",
+      "url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=100&%24where=fein%3D%2715-0532081%27&%24order=registrationapproveddate+DESC",
+      "at_epoch": 1798465177.4798598,
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\identity\\150532081-CO-original.json"
+    },
+    {
+      "provider": "IRS",
+      "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/150532081.json",
+      "at_epoch": 1798465177.7619574,
+      "bytes": 23456,
+      "sha256": "66e605677951e7a4982f45895240396bbc223e5ee9739d9bcb15b8e94caa5f68",
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\au-broad-response\\identity\\150532081-IRS-original.json"
+    }
+  ]
+}

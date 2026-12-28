@@ -1,0 +1,15 @@
+{
+  "organization": "THE AMERICAN UNIVERSITY",
+  "ein": "530196549",
+  "url": "https://corponlineapi.dlcp.dc.gov/api/combinationsearch/get-business-license-details",
+  "request": {
+    "searchType": "BusinessName",
+    "searchValue": "AU",
+    "matchType": "Contains"
+  },
+  "captured_at": "2026-12-28T13:24:54.600Z",
+  "bytes": 16263261,
+  "business_records": 14284,
+  "licensing_records": 9265,
+  "source_mode": "Ordinary source form submission; response and visible counts inspected; diagnostic, not completed enumeration of all result pages"
+}

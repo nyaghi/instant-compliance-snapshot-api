@@ -1,0 +1,9 @@
+{
+  "query": "400216000485",
+  "searchType": "LicenseNumber",
+  "comparison": "Exact Match",
+  "submitted_at": "2026-12-28T13:57:20.206Z",
+  "captured_at": "2026-12-28T13:57:42.350Z",
+  "sha256": "cd34b5321a82dd024c1dbe3b09b40d0b3f93e92cf5136073fa53d5f4c9452657",
+  "source_url": "https://boss.dc.gov/business/business-license-search"
+}

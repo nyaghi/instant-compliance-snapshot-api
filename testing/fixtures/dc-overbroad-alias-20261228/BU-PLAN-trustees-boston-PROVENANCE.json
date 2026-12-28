@@ -1,0 +1,9 @@
+{
+  "query": "trustees boston",
+  "searchType": "BusinessName",
+  "comparison": "Contains",
+  "submitted_at": "2026-12-28T14:01:08.442Z",
+  "captured_at": "2026-12-28T14:01:16.541Z",
+  "http_status": 200,
+  "sha256": "3c66911de2298018ab7d43453d53e740d1a63844338f479d6abeb7a027211310"
+}

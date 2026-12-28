@@ -1,0 +1,9 @@
+{
+  "query": "TRUSTEES OF BOSTON",
+  "searchType": "BusinessName",
+  "comparison": "Contains",
+  "submitted_at": "2026-12-28T14:00:45.681Z",
+  "captured_at": "2026-12-28T14:00:53.869Z",
+  "http_status": 200,
+  "sha256": "739f9480c10eeb6d008a74caf0b1fc740a55878ed031d459390d570a95ed6a80"
+}

@@ -11824,6 +11824,20 @@ def dc_boss_contains_plan(terms, *, reviewed_names=()):
                      for term in planned}
 
 
+def dc_boss_narrowed_search_note(receipts):
+    """Describe a source query change without implying broad pages were read."""
+    notes = []
+    for receipt in receipts:
+        proof = receipt.get('narrowing')
+        if proof:
+            notes.append(f"{receipt['term']} ({proof['counts']['Licensing Results']:,} licensing rows)")
+    if not notes:
+        return ''
+    return ('The broad short-name searches ' + ', '.join(notes)
+            + ' were narrowed using the registry\'s Exact Match option. Those broad result pages were not fully inspected. '
+              'Full reviewed organization-name searches remained in the search plan.')
+
+
 def dc_boss_inspection_candidates(org, rows):
     """Keep uncertain identities; exclude proven unrelated institution scopes.
 

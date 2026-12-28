@@ -14,7 +14,7 @@ class BundledRelease(unittest.TestCase):
             'manifest_version': schema, 'version': version}))
 
     def test_exact_trusted_build_only(self):
-        for version in ('0.6.154', '0.6.155'):
+        for version in ('0.6.154', '0.6.155', '0.6.156'):
             with self.subTest(version=version), self.manifest(version):
                 expected = {version} | ({'0.6.154'} if version == '0.6.155' else set())
                 self.assertEqual(bundled_trial_connector_versions(), expected)
