@@ -37,7 +37,7 @@
     const rows = eligible.filter((_, i) => dated[i] === latest);
     const renewal = row => ['Renewal Registration', 'Renewal Registration - EZ'].includes(row.type);
     if (rows.length === 1) {
-      if (!renewal(rows[0]) && rows[0].type !== 'Application for Registration') return [];
+      if (!renewal(rows[0]) && !['Application for Registration', 'Application for Registration - EZ'].includes(rows[0].type)) return [];
     } else if (rows.length !== 2 || !rows.every(renewal) || rows[0].document === rows[1].document) return [];
     const key = await okSourceEnrollmentKey();
     if (!run.sourceKeys.includes(key)) return [];

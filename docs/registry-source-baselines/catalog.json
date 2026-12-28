@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:54:12.704855+00:00",
+  "updated_at": "2026-12-28T18:11:34.449683+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 6,
@@ -213,20 +213,21 @@
     {
       "state": "OK",
       "status": "cataloged",
-      "last_verified_capture_at": "2026-12-26T22:45:40.558303+00:00",
+      "last_verified_capture_at": "2026-12-28T17:57:32.502000+00:00",
       "baseline_manifest": "testing/fixtures/ok-paired-applications-20261226/manifest.json",
       "source_contract": "Public charity name search and ASP.NET charityDetail.aspx?id with Name/Status/Address and complete document/type/date/pages history; CharityDocs native PDF packets. Same-date certificates can name one entity while attached applications name different entities/EINs. Two current pairs plus one historical2015 pair retained. No portal migration demonstrated.",
       "additional_regressions": [
         "testing/fixtures/ok-certificate-name-field-20261227/manifest.json",
         "testing/fixtures/ok-former-name-20261227/manifest.json",
         "testing/fixtures/ok-primary-former-name-20261227/manifest.json",
-        "testing/fixtures/ok-pagination-20261227/manifest.json"
+        "testing/fixtures/ok-pagination-20261227/manifest.json",
+        "testing/fixtures/ok-issued-ez-20261228/PROVENANCE.json"
       ],
       "source_reader_notes": "Original single-line and wrapped certificate names and their printed expirations. Whole-page OCR can drop/misread a legal-name line; bounded anchored native field rereading retains existing confidence and identity requirements. No portal or source format migration demonstrated. Field-completeness audit must require readable latest source dates on returned identity candidates, including competing older/current records. Current/former legal names returned under the same filing number must retain the explicitly labeled current name when planning candidate details; last-row ordering is not identity proof. December27 failure was backend deduplication, not a demonstrated portal change. Direct former-name selection requires both exact names in the same filing card name history; backend-only candidate replay cannot cover this connector acquisition branch.",
       "latest_product_contract_review": {
-        "at": "2026-12-28T04:13:36.035706+00:00",
+        "at": "2026-12-28T18:11:34.449683+00:00",
         "portal_migration_demonstrated": false,
-        "repair": "Uninspected result pagination remains inconclusive; completed search history and existing positive verification preserved."
+        "repair": "Unique latest Application for Registration - EZ goes through existing issued-certificate, identity, original-evidence and expiration checks. Original italic-year field rereading uses the bounded native OCR reader; no guessed dates or allowance changes."
       }
     },
     {

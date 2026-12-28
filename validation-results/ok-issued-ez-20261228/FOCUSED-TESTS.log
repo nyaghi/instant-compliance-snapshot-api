@@ -1,0 +1,66 @@
+test_ez_is_only_eligible_for_inspection_never_proof_of_issuance (testing.test_ok_issued_ez.IssuedEZ.test_ez_is_only_eligible_for_inspection_never_proof_of_issuance) ... ok
+test_real_issued_packets_follow_the_normal_finish_and_archive_path (testing.test_ok_issued_ez.IssuedEZ.test_real_issued_packets_follow_the_normal_finish_and_archive_path) ... ok
+test_browser_original_requires_independent_source_bytes_and_current_row (testing.test_ok_verified_filing.VerifiedFiling.test_browser_original_requires_independent_source_bytes_and_current_row) ... ok
+test_conflicts_never_start_document_retrieval (testing.test_ok_verified_filing.VerifiedFiling.test_conflicts_never_start_document_retrieval) ... ok
+test_first_pass_capture_timeout_requires_an_original_matching_certificate (testing.test_ok_verified_filing.VerifiedFiling.test_first_pass_capture_timeout_requires_an_original_matching_certificate) ... ok
+test_in_existence_with_a_historical_ez_renewal_uses_newest_certificate (testing.test_ok_verified_filing.VerifiedFiling.test_in_existence_with_a_historical_ez_renewal_uses_newest_certificate) ... ok
+test_issued_certificate_reaches_exportable_result (testing.test_ok_verified_filing.VerifiedFiling.test_issued_certificate_reaches_exportable_result) ... ok
+test_joined_ocr_names_keep_identity_and_expiration_guards (testing.test_ok_verified_filing.VerifiedFiling.test_joined_ocr_names_keep_identity_and_expiration_guards) ... ok
+test_moving_image_and_superseded_event_use_the_newest_verified_certificate (testing.test_ok_verified_filing.VerifiedFiling.test_moving_image_and_superseded_event_use_the_newest_verified_certificate) ... ok
+test_nonrenewal_status_preserves_the_selected_record (testing.test_ok_verified_filing.VerifiedFiling.test_nonrenewal_status_preserves_the_selected_record) ... ok
+test_paired_renewal_certificates_across_roster (testing.test_ok_verified_filing.VerifiedFiling.test_paired_renewal_certificates_across_roster) ... ok
+test_recovery_is_bound_to_the_failed_check_and_its_owner (testing.test_ok_verified_filing.VerifiedFiling.test_recovery_is_bound_to_the_failed_check_and_its_owner) ... ok
+test_secondary_evidence_rejects_invalid_or_ambiguous_sources (testing.test_ok_verified_filing.VerifiedFiling.test_secondary_evidence_rejects_invalid_or_ambiguous_sources) ... ok
+test_unavailable_document_retains_selected_filing_for_document_only_recovery (testing.test_ok_verified_filing.VerifiedFiling.test_unavailable_document_retains_selected_filing_for_document_only_recovery) ... ok
+test_wrong_certificate_name_or_page_count_never_archived (testing.test_ok_verified_filing.VerifiedFiling.test_wrong_certificate_name_or_page_count_never_archived) ... ok
+error: missing config value GIT_CONFIG_VALUE_0
+fatal: unable to parse command-line config
+setUpClass (testing.test_ok_paired_applications.PairedApplications) ... ERROR
+error: missing config value GIT_CONFIG_VALUE_0
+fatal: unable to parse command-line config
+setUpClass (testing.test_ok_certificate_name_field.CertificateNameField) ... ERROR
+test_signed_decision_is_limited_to_identity_after_incomplete_certificate (testing.test_ok_certificate_handoff.CertificateHandoff.test_signed_decision_is_limited_to_identity_after_incomplete_certificate) ... ok
+test_complete_candidate_path_requests_former_then_keeps_current_identity_unconfirmed (testing.test_ok_source_name_history.SourceLegalHistory.test_complete_candidate_path_requests_former_then_keeps_current_identity_unconfirmed) ... ok
+test_reported_primary_path_keeps_current_name_for_certificate_and_discloses_former (testing.test_ok_source_name_history.SourceLegalHistory.test_reported_primary_path_keeps_current_name_for_certificate_and_discloses_former) ... ok
+test_three_independent_original_name_histories_and_rejections (testing.test_ok_source_name_history.SourceLegalHistory.test_three_independent_original_name_histories_and_rejections) ... ok
+test_legal_name_and_complete_office_bound_to_entered_ein (testing.test_ok_filing_office_and_expiry.OklahomaOffice.test_legal_name_and_complete_office_bound_to_entered_ein) ... ok
+test_active_and_in_existence_on_expiration_day_remain_upcoming (testing.test_ok_expiration_day.ExpirationDay.test_active_and_in_existence_on_expiration_day_remain_upcoming) ... ok
+test_expired_past_date_stays_delinquent (testing.test_ok_expiration_day.ExpirationDay.test_expired_past_date_stays_delinquent) ... ok
+test_expired_with_a_future_certificate_still_requires_review (testing.test_ok_expiration_day.ExpirationDay.test_expired_with_a_future_certificate_still_requires_review) ... ok
+test_explicit_expired_on_expiration_day_is_delinquent_with_original_evidence (testing.test_ok_expiration_day.ExpirationDay.test_explicit_expired_on_expiration_day_is_delinquent_with_original_evidence) ... ok
+test_future_current_and_upcoming_boundaries_are_unchanged (testing.test_ok_expiration_day.ExpirationDay.test_future_current_and_upcoming_boundaries_are_unchanged) ... ok
+test_reported_certificate_original_pixels_confirm_the_boundary (testing.test_ok_expiration_day.ExpirationDay.test_reported_certificate_original_pixels_confirm_the_boundary) ... ok
+test_wrong_certificate_identity_is_rejected_on_expiration_day (testing.test_ok_expiration_day.ExpirationDay.test_wrong_certificate_identity_is_rejected_on_expiration_day) ... ok
+
+======================================================================
+ERROR: setUpClass (testing.test_ok_paired_applications.PairedApplications)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_ok_paired_applications.py", line 35, in setUpClass
+    source = subprocess.check_output(['git', 'show',
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\CharityClarityQA\sample100-fresh-20261227-acf-ex500\dc-stetson-address-20261228\python-runtime\cpython-3.12.14-windows-x86_64-none\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\CharityClarityQA\sample100-fresh-20261227-acf-ex500\dc-stetson-address-20261228\python-runtime\cpython-3.12.14-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '4f6637550971aed9a16f2fbcf7053dee2e9d4da7:deployment/ok_verified_filing.py']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: setUpClass (testing.test_ok_certificate_name_field.CertificateNameField)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_ok_certificate_name_field.py", line 19, in setUpClass
+    source=subprocess.check_output(['git','show','f893984f5d109cab54c760af1b5d77f10e7b1d09:registry_snapshot_server.py'],cwd=ROOT).decode('utf8')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\CharityClarityQA\sample100-fresh-20261227-acf-ex500\dc-stetson-address-20261228\python-runtime\cpython-3.12.14-windows-x86_64-none\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nyagh\AppData\Local\CharityClarityQA\sample100-fresh-20261227-acf-ex500\dc-stetson-address-20261228\python-runtime\cpython-3.12.14-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'f893984f5d109cab54c760af1b5d77f10e7b1d09:registry_snapshot_server.py']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 27 tests in 36.220s
+
+FAILED (errors=2)

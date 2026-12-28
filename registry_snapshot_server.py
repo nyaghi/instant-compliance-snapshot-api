@@ -37857,8 +37857,8 @@ def ok_certificate_expiration(pdf_bytes: bytes, registry_name: str, *, allow_ocr
                     expiry = [line for line in lines or [] if float(line[2]) >= .90
                               and re.search(r"\bwill\s+expire\s+on\b", str(line[1]), re.I)]
                     if len(expiry) == 1 and str(expiry[0][1]) in text:
-                        from deployment.ok_verified_filing import read_line_again
-                        fresh = read_line_again(engine, image, expiry[0][0])
+                        from deployment.ok_verified_filing import bounded_native_reader, read_line_again
+                        fresh = read_line_again(bounded_native_reader(), image, expiry[0][0])
                         if fresh and re.search(r"\bwill\s+expire\s+on\b", fresh, re.I):
                             corrected = text.replace(str(expiry[0][1]), fresh, 1)
                             due = ok_certificate_date_from_text(corrected, registry_name)

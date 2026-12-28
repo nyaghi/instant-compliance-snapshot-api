@@ -1,0 +1,72 @@
+[
+  {
+    "key": "legends",
+    "ein": "882035479",
+    "identifier": "4313552441",
+    "name": "LEGENDS ARE BORN EVERYDAY FOUNDATION",
+    "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4313552441",
+    "document": "63449380002",
+    "row": {
+      "document": "63449380002",
+      "type": "Application for Registration - EZ",
+      "date": "January 4, 2024",
+      "pages": "4"
+    },
+    "original_sha256": "7e0c47c21ad1448e95eccf28f8a916e78635f3337f91c1a1b9abc1665b5ad6f1",
+    "original": "63449380002.pdf",
+    "detail_image": "63449380002.png",
+    "due": "2025-01-04",
+    "baseline": {
+      "rejected": true,
+      "error": "The newest filing is an EZ application and needs comparison with the full record."
+    },
+    "source_mode": "Independently captured native public detail and linked original PDF; offline replay. Expected expiration visually read from issued original first page."
+  },
+  {
+    "key": "return-to-freedom",
+    "ein": "061484961",
+    "identifier": "4312530655",
+    "name": "RETURN TO FREEDOM, INC.",
+    "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312530655",
+    "document": "28940420002",
+    "row": {
+      "document": "28940420002",
+      "type": "Application for Registration - EZ",
+      "date": "November 24, 2015",
+      "pages": "42"
+    },
+    "original_sha256": "74ac641cc3e9416cf2a84c08199e64513b5ca45efd64eca0a1bc508c52d68e30",
+    "original": "28940420002.pdf",
+    "detail_image": "28940420002.png",
+    "due": "2016-11-24",
+    "baseline": {
+      "rejected": true,
+      "error": "The newest filing is an EZ application and needs comparison with the full record."
+    },
+    "ein_provenance": "Original cohort FINAL-RECHECK.json, random100-ABL-79; not inferred from filing name",
+    "source_mode": "Independently captured native public detail and linked original PDF; offline replay. Expected expiration visually read from issued original first page."
+  },
+  {
+    "key": "tennis-foundation",
+    "ein": "132923684",
+    "identifier": "4312507477",
+    "name": "UNITED STATES PROFESSIONAL TENNIS ASSOCIATION FOUNDATION, INC.",
+    "source_url": "https://business.sos.ok.gov/corp/charityDetail.aspx?id=4312507477",
+    "document": "27612240002",
+    "row": {
+      "document": "27612240002",
+      "type": "Application for Registration - EZ",
+      "date": "June 8, 2015",
+      "pages": "11"
+    },
+    "original_sha256": "84a66688873ac0df037e6a0f95e3dc87141de417ed2b121f24cf3d387c60a3ef",
+    "original": "27612240002.pdf",
+    "detail_image": "27612240002.png",
+    "due": "2016-06-08",
+    "baseline": {
+      "rejected": true,
+      "error": "The newest filing is an EZ application and needs comparison with the full record."
+    },
+    "source_mode": "Independently captured native public detail and linked original PDF; offline replay. Expected expiration visually read from issued original first page."
+  }
+]

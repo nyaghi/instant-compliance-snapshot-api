@@ -1,0 +1,55 @@
+{
+  "state": "OK",
+  "captured_at": "2026-12-28T17:57:32.502000+00:00",
+  "source_change_demonstrated": false,
+  "product_failure": "Backend rejected a unique latest EZ application before inspecting its issued certificate; connector also excluded that document type from the existing source-original reader. Older italic expiration lines were misread by the whole-page engine; the existing native field reader reads original year digits without substitution.",
+  "source_formats": [
+    "Native public HTML search grid",
+    "Native public HTML entity/history card",
+    "Original state PDF certificate packets; historical and current printed layouts"
+  ],
+  "source_format_count_note": "Three acquisition/container types, not three portal schemas or a claim that every PDF layout is covered.",
+  "source_case_file": "CASES.json",
+  "source_case_sha256": "c17550c7dbe3a60acf07d94fb08131ccf7aabfa10212493f910fd79145dd76f5",
+  "native_original_bytes_preserved": true,
+  "baseline": {
+    "commit": "5549ad0d1eed27ae79650eae71eec5f25e38abd3",
+    "source_sha256": "7d5306fee6d94d4cf80310369da4e37baadb4560ff491b40a323060558cd4a49",
+    "results": [
+      {
+        "organization": "LEGENDS ARE BORN EVERYDAY FOUNDATION",
+        "document": "63449380002",
+        "error": "The newest filing is an EZ application and needs comparison with the full record.",
+        "failed_before_original_inspection": true
+      },
+      {
+        "organization": "RETURN TO FREEDOM, INC.",
+        "document": "28940420002",
+        "error": "The newest filing is an EZ application and needs comparison with the full record.",
+        "failed_before_original_inspection": true
+      },
+      {
+        "organization": "UNITED STATES PROFESSIONAL TENNIS ASSOCIATION FOUNDATION, INC.",
+        "document": "27612240002",
+        "error": "The newest filing is an EZ application and needs comparison with the full record.",
+        "failed_before_original_inspection": true
+      }
+    ]
+  },
+  "fresh_capture_evidence": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-ez-application-20261228",
+  "supplemental_history": {
+    "filing": "4312990958",
+    "historical_ez": "50441290002",
+    "newer_controlling_renewal": "77575900002",
+    "full_history_retained": true
+  },
+  "known_large_packet_limit": {
+    "filing": "4312784624",
+    "document": "42197250002",
+    "pages": 71,
+    "bytes": 3516239,
+    "original_sha256": "7c7df7248d8c32fa63c0b4644edb80c2f6bbf96d7f5daf4d3d16dd501a6430d9",
+    "note": "Independently acquired through normal public browser link. Above existing3MB connector-original allowance; no increase/bypass. Unavailable transport or missing proof remains inconclusive."
+  },
+  "local_gate_report": "validation-results/ok-issued-ez-20261228/LOCAL-GATE.json"
+}

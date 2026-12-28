@@ -1,0 +1,10 @@
+test_ambiguous_identities_and_deadline_never_choose_a_date (testing.test_ok_paired_applications.PairedApplications.test_ambiguous_identities_and_deadline_never_choose_a_date) ... ok
+test_third_real_historical_application_format_not_current_status (testing.test_ok_paired_applications.PairedApplications.test_third_real_historical_application_format_not_current_status) ... ok
+test_two_current_real_failures_prior_and_candidate_original_pages (testing.test_ok_paired_applications.PairedApplications.test_two_current_real_failures_prior_and_candidate_original_pages) ... ok
+test_real_single_and_wrapped_name_failures_and_working_dates (testing.test_ok_certificate_name_field.CertificateNameField.test_real_single_and_wrapped_name_failures_and_working_dates) ... ok
+test_wrong_identity_and_expired_allowance_remain_unconfirmed (testing.test_ok_certificate_name_field.CertificateNameField.test_wrong_identity_and_expired_allowance_remain_unconfirmed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 145.474s
+
+OK

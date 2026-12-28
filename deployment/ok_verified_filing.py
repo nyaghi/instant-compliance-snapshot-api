@@ -54,8 +54,6 @@ def certificate_document(rows):
         raise ValueError(f'Oklahoma lists {newest["type"]} dated {newest["date"]} '
                          f'(document {newest["document"]}) as the latest filing. '
                          'Review this document before relying on an earlier certificate.')
-    if choices[0]["type"] == "Application for Registration - EZ":
-        raise ValueError("The newest filing is an EZ application and needs comparison with the full record.")
     return choices[0]
 
 

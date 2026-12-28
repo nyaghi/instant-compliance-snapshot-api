@@ -1,0 +1,24 @@
+{
+  "commit": "5549ad0d1eed27ae79650eae71eec5f25e38abd3",
+  "source_sha256": "7d5306fee6d94d4cf80310369da4e37baadb4560ff491b40a323060558cd4a49",
+  "results": [
+    {
+      "organization": "LEGENDS ARE BORN EVERYDAY FOUNDATION",
+      "document": "63449380002",
+      "error": "The newest filing is an EZ application and needs comparison with the full record.",
+      "failed_before_original_inspection": true
+    },
+    {
+      "organization": "RETURN TO FREEDOM, INC.",
+      "document": "28940420002",
+      "error": "The newest filing is an EZ application and needs comparison with the full record.",
+      "failed_before_original_inspection": true
+    },
+    {
+      "organization": "UNITED STATES PROFESSIONAL TENNIS ASSOCIATION FOUNDATION, INC.",
+      "document": "27612240002",
+      "error": "The newest filing is an EZ application and needs comparison with the full record.",
+      "failed_before_original_inspection": true
+    }
+  ]
+}
