@@ -1,0 +1,2383 @@
+{
+  "mode": "Independent source PDF hash/readability provenance and printed expiration/calendar audit of offline complete affected-path replays; not fresh live accuracy.",
+  "as_of": "2026-12-27",
+  "distinct_organizations": 102,
+  "passed": 102,
+  "failed": [],
+  "status_counts": {
+    "Current": 31,
+    "Confirm match": 16,
+    "Delinquent": 11,
+    "Review required": 21,
+    "Upcoming Filing": 21,
+    "Closed / Withdrawn / Canceled / Inactive": 2
+  },
+  "source_visual_facts": 78,
+  "source_visual_distinct_organizations": 76,
+  "required_source_date_checks": [
+    {
+      "ein": "362934689",
+      "identifier": "4300661192",
+      "expected": "2027-01-28",
+      "returned": "2027-01-28",
+      "source_documents": [
+        "74761200002"
+      ]
+    },
+    {
+      "ein": "237235671",
+      "identifier": "4300695332",
+      "expected": "2026-12-05",
+      "returned": "2026-12-05",
+      "source_documents": [
+        "73975200002"
+      ]
+    },
+    {
+      "ein": "237169265",
+      "identifier": "4300594525",
+      "expected": "2027-09-08",
+      "returned": "2027-09-08",
+      "source_documents": [
+        "78370670002"
+      ]
+    },
+    {
+      "ein": "273990987",
+      "identifier": "4312349860",
+      "expected": "2027-10-02",
+      "returned": "2027-10-02",
+      "source_documents": [
+        "78813910002"
+      ]
+    },
+    {
+      "ein": "810421425",
+      "identifier": "4300602260",
+      "expected": "2026-12-23",
+      "returned": "2026-12-23",
+      "source_documents": [
+        "74229300002"
+      ]
+    },
+    {
+      "ein": "541517707",
+      "identifier": "4300594084",
+      "expected": "2027-11-02",
+      "returned": "2027-11-02",
+      "source_documents": [
+        "79287560002"
+      ]
+    },
+    {
+      "ein": "043534407",
+      "identifier": "4312516589",
+      "expected": "2027-07-10",
+      "returned": "2027-07-10",
+      "source_documents": [
+        "77438060002"
+      ]
+    },
+    {
+      "ein": "953964928",
+      "identifier": "4300596921",
+      "expected": "2027-09-21",
+      "returned": "2027-09-21",
+      "source_documents": [
+        "78583970002"
+      ]
+    },
+    {
+      "ein": "371665745",
+      "identifier": "4312861215",
+      "expected": "2027-03-09",
+      "returned": "2027-03-09",
+      "source_documents": [
+        "75421370002"
+      ]
+    },
+    {
+      "ein": "770480427",
+      "identifier": "4313298721",
+      "expected": "2027-02-23",
+      "returned": "2027-02-23",
+      "source_documents": [
+        "75157360002"
+      ]
+    },
+    {
+      "ein": "131084135",
+      "identifier": "4300598757",
+      "expected": "2027-08-27",
+      "returned": "2027-08-27",
+      "source_documents": [
+        "78220000002"
+      ]
+    },
+    {
+      "ein": "010885377",
+      "identifier": "4312124353",
+      "expected": "2020-01-17",
+      "returned": "2020-01-17",
+      "source_documents": [
+        "39541760002"
+      ]
+    },
+    {
+      "ein": "010885377",
+      "identifier": "4312483052",
+      "expected": "2027-12-21",
+      "returned": "2027-12-21",
+      "source_documents": [
+        "80064900002"
+      ]
+    },
+    {
+      "ein": "753138664",
+      "identifier": "4312559722",
+      "expected": "2027-08-18",
+      "returned": "2027-08-18",
+      "source_documents": [
+        "78044530002"
+      ]
+    },
+    {
+      "ein": "813214432",
+      "identifier": "4313779516",
+      "expected": "2027-11-11",
+      "returned": "2027-11-11",
+      "source_documents": [
+        "79419080002"
+      ]
+    },
+    {
+      "ein": "830621846",
+      "identifier": "4312932848",
+      "expected": "2027-03-10",
+      "returned": "2027-03-10",
+      "source_documents": [
+        "75432840002"
+      ]
+    },
+    {
+      "ein": "237110058",
+      "identifier": "4313661126",
+      "expected": "2027-05-26",
+      "returned": "2027-05-26",
+      "source_documents": [
+        "76665650002"
+      ]
+    },
+    {
+      "ein": "411558711",
+      "identifier": "4312988768",
+      "expected": "2024-10-24",
+      "returned": "2024-10-24",
+      "source_documents": [
+        "62387820002"
+      ]
+    },
+    {
+      "ein": "237076117",
+      "identifier": "4313279306",
+      "expected": "2027-02-11",
+      "returned": "2027-02-11",
+      "source_documents": [
+        "74984710002"
+      ]
+    },
+    {
+      "ein": "231352012",
+      "identifier": "4312893895",
+      "expected": "2027-11-12",
+      "returned": "2027-11-12",
+      "source_documents": [
+        "79433160002"
+      ]
+    },
+    {
+      "ein": "850979995",
+      "identifier": "4313171079",
+      "expected": "2027-12-08",
+      "returned": "2027-12-08",
+      "source_documents": [
+        "79820040002"
+      ]
+    },
+    {
+      "ein": "951690977",
+      "identifier": "4312458818",
+      "expected": "2027-12-15",
+      "returned": "2027-12-15",
+      "source_documents": [
+        "79950170002"
+      ]
+    },
+    {
+      "ein": "042103604",
+      "identifier": "4313038018",
+      "expected": "2027-07-21",
+      "returned": "2027-07-21",
+      "source_documents": [
+        "77607380002"
+      ]
+    },
+    {
+      "ein": "510454157",
+      "identifier": "4312379785",
+      "expected": "2027-04-27",
+      "returned": "2027-04-27",
+      "source_documents": [
+        "76208560002"
+      ]
+    },
+    {
+      "ein": "223053747",
+      "identifier": "4312294085",
+      "expected": "2027-09-02",
+      "returned": "2027-09-02",
+      "source_documents": [
+        "78317580002"
+      ]
+    },
+    {
+      "ein": "271228232",
+      "identifier": "4312542529",
+      "expected": "2027-03-05",
+      "returned": "2027-03-05",
+      "source_documents": [
+        "75361110002"
+      ]
+    },
+    {
+      "ein": "582366765",
+      "identifier": "4300629944",
+      "expected": "2027-02-12",
+      "returned": "2027-02-12",
+      "source_documents": [
+        "74998500002"
+      ]
+    },
+    {
+      "ein": "872605065",
+      "identifier": "4313205684",
+      "expected": "2027-05-11",
+      "returned": "2027-05-11",
+      "source_documents": [
+        "76435490002"
+      ]
+    },
+    {
+      "ein": "271723872",
+      "identifier": "4313899058",
+      "expected": "2026-12-09",
+      "returned": "2026-12-09",
+      "source_documents": [
+        "74021560002"
+      ]
+    },
+    {
+      "ein": "451256761",
+      "identifier": "4312590669",
+      "expected": "2026-06-18",
+      "returned": "2026-06-18",
+      "source_documents": [
+        "71485250002"
+      ]
+    },
+    {
+      "ein": "473722575",
+      "identifier": "4313093808",
+      "expected": "2027-03-31",
+      "returned": "2027-03-31",
+      "source_documents": [
+        "75786120002"
+      ]
+    },
+    {
+      "ein": "520853312",
+      "identifier": "4312591966",
+      "expected": "2027-06-10",
+      "returned": "2027-06-10",
+      "source_documents": [
+        "76933130002"
+      ]
+    },
+    {
+      "ein": "813834388",
+      "identifier": "4312894325",
+      "expected": "2027-11-03",
+      "returned": "2027-11-03",
+      "source_documents": [
+        "79304740002"
+      ]
+    },
+    {
+      "ein": "310833936",
+      "identifier": "4312735026",
+      "expected": "2026-03-19",
+      "returned": "2026-03-19",
+      "source_documents": [
+        "70118330002"
+      ]
+    },
+    {
+      "ein": "844814993",
+      "identifier": "4313162742",
+      "expected": "2023-07-26",
+      "returned": "2023-07-26",
+      "source_documents": [
+        "55611010002"
+      ]
+    },
+    {
+      "ein": "590879015",
+      "identifier": "4312471105",
+      "expected": "2027-05-15",
+      "returned": "2027-05-15",
+      "source_documents": [
+        "76502860002"
+      ]
+    },
+    {
+      "ein": "136193105",
+      "identifier": "4300595853",
+      "expected": "2027-02-18",
+      "returned": "2027-02-18",
+      "source_documents": [
+        "75083590002"
+      ]
+    },
+    {
+      "ein": "860138043",
+      "identifier": "4313936174",
+      "expected": "2027-04-02",
+      "returned": "2027-04-02",
+      "source_documents": [
+        "75831710002"
+      ]
+    },
+    {
+      "ein": "520976257",
+      "identifier": "4300671832",
+      "expected": "2027-03-12",
+      "returned": "2027-03-12",
+      "source_documents": [
+        "75467470002"
+      ]
+    },
+    {
+      "ein": "941730465",
+      "identifier": "4300597775",
+      "expected": "2027-01-15",
+      "returned": "2027-01-15",
+      "source_documents": [
+        "74562120002"
+      ]
+    },
+    {
+      "ein": "840865803",
+      "identifier": "4300598822",
+      "expected": "2027-10-27",
+      "returned": "2027-10-27",
+      "source_documents": [
+        "79196720002"
+      ]
+    },
+    {
+      "ein": "203588745",
+      "identifier": "4312255026",
+      "expected": "2027-08-28",
+      "returned": "2027-08-28",
+      "source_documents": [
+        "78239700002"
+      ]
+    },
+    {
+      "ein": "381612715",
+      "identifier": "4300599929",
+      "expected": "2027-05-05",
+      "returned": "2027-05-05",
+      "source_documents": [
+        "76349150002"
+      ]
+    },
+    {
+      "ein": "200058563",
+      "identifier": "4312829536",
+      "expected": "2025-08-15",
+      "returned": "2025-08-15",
+      "source_documents": [
+        "66948950002"
+      ]
+    },
+    {
+      "ein": "200058563",
+      "identifier": "4312829536",
+      "expected": "2025-08-15",
+      "returned": "2025-08-15",
+      "source_documents": [
+        "66948950002"
+      ]
+    },
+    {
+      "ein": "200058563",
+      "identifier": "4312829536",
+      "expected": "2025-08-15",
+      "returned": "2025-08-15",
+      "source_documents": [
+        "66948950002"
+      ]
+    },
+    {
+      "ein": "132535763",
+      "identifier": "4300590947",
+      "expected": "2027-11-24",
+      "returned": "2027-11-24",
+      "source_documents": [
+        "79629330002"
+      ]
+    },
+    {
+      "ein": "581974410",
+      "identifier": "4312087396",
+      "expected": "2027-06-16",
+      "returned": "2027-06-16",
+      "source_documents": [
+        "77012990002"
+      ]
+    },
+    {
+      "ein": "043243004",
+      "identifier": "4312805761",
+      "expected": "2027-03-10",
+      "returned": "2027-03-10",
+      "source_documents": [
+        "75441230002"
+      ]
+    },
+    {
+      "ein": "592551416",
+      "identifier": "4312883387",
+      "expected": "2027-10-22",
+      "returned": "2027-10-22",
+      "source_documents": [
+        "79129290002"
+      ]
+    },
+    {
+      "ein": "042375956",
+      "identifier": "4312177551",
+      "expected": "2027-12-11",
+      "returned": "2027-12-11",
+      "source_documents": [
+        "79879910002"
+      ]
+    },
+    {
+      "ein": "133541913",
+      "identifier": "4300647541",
+      "expected": "2027-09-30",
+      "returned": "2027-09-30",
+      "source_documents": [
+        "78776980002"
+      ]
+    },
+    {
+      "ein": "770568469",
+      "identifier": "4312408907",
+      "expected": "2027-01-16",
+      "returned": "2027-01-16",
+      "source_documents": [
+        "74569620002"
+      ]
+    },
+    {
+      "ein": "860947831",
+      "identifier": "4312310961",
+      "expected": "2027-06-30",
+      "returned": "2027-06-30",
+      "source_documents": [
+        "77278350002"
+      ]
+    },
+    {
+      "ein": "260537053",
+      "identifier": "4313831357",
+      "expected": "2026-04-18",
+      "returned": "2026-04-18",
+      "source_documents": [
+        "70575640002"
+      ]
+    },
+    {
+      "ein": "521955491",
+      "identifier": "4313876488",
+      "expected": "2026-09-18",
+      "returned": "2026-09-18",
+      "source_documents": [
+        "72824940002"
+      ]
+    },
+    {
+      "ein": "823980782",
+      "identifier": "4312739659",
+      "expected": "2027-08-21",
+      "returned": "2027-08-21",
+      "source_documents": [
+        "78112100002"
+      ]
+    },
+    {
+      "ein": "471614315",
+      "identifier": "4312784905",
+      "expected": "2027-09-28",
+      "returned": "2027-09-28",
+      "source_documents": [
+        "78727870002"
+      ]
+    },
+    {
+      "ein": "814770680",
+      "identifier": "4313812608",
+      "expected": "2027-11-24",
+      "returned": "2027-11-24",
+      "source_documents": [
+        "79619560002"
+      ]
+    },
+    {
+      "ein": "530204661",
+      "identifier": "4313904017",
+      "expected": "2027-12-23",
+      "returned": "2027-12-23",
+      "source_documents": [
+        "80114720002"
+      ]
+    },
+    {
+      "ein": "530193361",
+      "identifier": "4312622544",
+      "expected": "2027-09-04",
+      "returned": "2027-09-04",
+      "source_documents": [
+        "78348860002"
+      ]
+    },
+    {
+      "ein": "546063408",
+      "identifier": "4300599092",
+      "expected": "2027-05-26",
+      "returned": "2027-05-26",
+      "source_documents": [
+        "76663410002"
+      ]
+    },
+    {
+      "ein": "042103881",
+      "identifier": "4312161908",
+      "expected": "2027-07-21",
+      "returned": "2027-07-21",
+      "source_documents": [
+        "77607180002"
+      ]
+    },
+    {
+      "ein": "870694180",
+      "identifier": "4312590128",
+      "expected": "2026-12-29",
+      "returned": "2026-12-29",
+      "source_documents": [
+        "74288060002"
+      ]
+    },
+    {
+      "ein": "363003308",
+      "identifier": "4312511968",
+      "expected": "2027-11-25",
+      "returned": "2027-11-25",
+      "source_documents": [
+        "79650950002"
+      ]
+    },
+    {
+      "ein": "832985088",
+      "identifier": "4312842209",
+      "expected": "2027-10-27",
+      "returned": "2027-10-27",
+      "source_documents": [
+        "79201860002"
+      ]
+    },
+    {
+      "ein": "546001718",
+      "identifier": "4312986065",
+      "expected": "2022-07-13",
+      "returned": "2022-07-13",
+      "source_documents": [
+        "50234420002"
+      ]
+    },
+    {
+      "ein": "650403969",
+      "identifier": "4313369894",
+      "expected": "2027-06-08",
+      "returned": "2027-06-08",
+      "source_documents": [
+        "76886000002"
+      ]
+    },
+    {
+      "ein": "133970940",
+      "identifier": "4313458561",
+      "expected": "2027-09-23",
+      "returned": "2027-09-23",
+      "source_documents": [
+        "78625330002"
+      ]
+    },
+    {
+      "ein": "825406623",
+      "identifier": "4313103490",
+      "expected": "2023-04-21",
+      "returned": "2023-04-21",
+      "source_documents": [
+        "54221600002"
+      ]
+    },
+    {
+      "ein": "825406623",
+      "identifier": "4313342778",
+      "expected": "2027-04-30",
+      "returned": "2027-04-30",
+      "source_documents": [
+        "76291100002"
+      ]
+    },
+    {
+      "ein": "934447553",
+      "identifier": "4313835435",
+      "expected": "2027-04-30",
+      "returned": "2027-04-30",
+      "source_documents": [
+        "76280230002"
+      ]
+    },
+    {
+      "ein": "452158585",
+      "identifier": "4312519189",
+      "expected": "2027-09-23",
+      "returned": "2027-09-23",
+      "source_documents": [
+        "78642250002"
+      ]
+    },
+    {
+      "ein": "521704978",
+      "identifier": "4300673930",
+      "expected": "2027-10-21",
+      "returned": "2027-10-21",
+      "source_documents": [
+        "79116380002"
+      ]
+    },
+    {
+      "ein": "262851211",
+      "identifier": "4312425547",
+      "expected": "2026-12-22",
+      "returned": "2026-12-22",
+      "source_documents": [
+        "74201320002"
+      ]
+    },
+    {
+      "ein": "814543775",
+      "identifier": "4312829516",
+      "expected": "2027-03-26",
+      "returned": "2027-03-26",
+      "source_documents": [
+        "75709380002"
+      ]
+    },
+    {
+      "ein": "461723968",
+      "identifier": "4312530951",
+      "expected": "2023-02-03",
+      "returned": "2023-02-03",
+      "source_documents": [
+        "52884100002"
+      ]
+    },
+    {
+      "ein": "237424444",
+      "identifier": "4312413977",
+      "expected": "2027-05-14",
+      "returned": "2027-05-14",
+      "source_documents": [
+        "76499620002"
+      ]
+    }
+  ],
+  "source_date_conflicts": [],
+  "date_audits": [
+    {
+      "ein": "860481941",
+      "identifier": "4300590569",
+      "due": "2027-10-16",
+      "status": "Current",
+      "source_document": "79040860002",
+      "source_sha256": "0be4ecc199a51d5342cc97f8c540db22e33007f80f4c8f6df11ef888e01512cc"
+    },
+    {
+      "ein": "362934689",
+      "identifier": "4300661192",
+      "due": "2027-01-28",
+      "status": "Upcoming Filing",
+      "source_document": "74761200002",
+      "source_sha256": "748b6f0a8fd71eb506ab5a9189764d818b08bd714f9da8f7f0f5394747d24037"
+    },
+    {
+      "ein": "237235671",
+      "identifier": "4300695332",
+      "due": "2026-12-05",
+      "status": "Delinquent",
+      "source_document": "73975200002",
+      "source_sha256": "a89a499fba5e5cdb6d9e65ef5eafedad4ed0a774a8ea8e76b96569be2dfb37c6"
+    },
+    {
+      "ein": "237169265",
+      "identifier": "4300594525",
+      "due": "2027-09-08",
+      "status": "Current",
+      "source_document": "78370670002",
+      "source_sha256": "2fd51bf940090afb9f60df161864fd2fc10f5f2bf594c86ad10d1a3d850ceb3a"
+    },
+    {
+      "ein": "273990987",
+      "identifier": "4312349860",
+      "due": "2027-10-02",
+      "status": "Current",
+      "source_document": "78813910002",
+      "source_sha256": "fbdadc0df9a71ba42144395dad73b852371e81ab61fee5ecee45ce4eefe38287"
+    },
+    {
+      "ein": "810421425",
+      "identifier": "4300602260",
+      "due": "2026-12-23",
+      "status": "Delinquent",
+      "source_document": "74229300002",
+      "source_sha256": "63915fb55eff4660b5cee6e9512d9e57cbd1eb09952d689ec6f0b4b1f60b0ac1"
+    },
+    {
+      "ein": "541517707",
+      "identifier": "4300594084",
+      "due": "2027-11-02",
+      "status": "Current",
+      "source_document": "79287560002",
+      "source_sha256": "3dbc00756f62fa5b1e1ff16fdfda76adf6e14385bde249ba266d67a8dc7341c1"
+    },
+    {
+      "ein": "043534407",
+      "identifier": "4312516589",
+      "due": "2027-07-10",
+      "status": "Current",
+      "source_document": "77438060002",
+      "source_sha256": "8033edc2a498ade87cf2b87a33cdb36285d8bf007504423d75224b5d2cdd83ac"
+    },
+    {
+      "ein": "953964928",
+      "identifier": "4300596921",
+      "due": "2027-09-21",
+      "status": "Current",
+      "source_document": "78583970002",
+      "source_sha256": "bbb16a7292eb55d35a363b533ba250cbfafe49048e28a70eb01d455bf6a037fa"
+    },
+    {
+      "ein": "371665745",
+      "identifier": "4312861215",
+      "due": "2027-03-09",
+      "status": "Upcoming Filing",
+      "source_document": "75421370002",
+      "source_sha256": "6cbf9d9156c3b8643f175d6a5578df068aee57fc8f69c4bd0fe8575ae8de17fb"
+    },
+    {
+      "ein": "770480427",
+      "identifier": "4313298721",
+      "due": "2027-02-23",
+      "status": "Upcoming Filing",
+      "source_document": "75157360002",
+      "source_sha256": "d50ca7f51b9ddc67ca1cf35b21b665cd6fa7dd3465adeb6d912a72f3c459c983"
+    },
+    {
+      "ein": "131084135",
+      "identifier": "4300598757",
+      "due": "2027-08-27",
+      "status": "Current",
+      "source_document": "78220000002",
+      "source_sha256": "cc36ae70d4418db8f05f59560716ea639e2921d5bfd180f20730ac86bfe8a660"
+    },
+    {
+      "ein": "010885377",
+      "identifier": "4312124353",
+      "due": "2020-01-17",
+      "status": "Delinquent",
+      "source_document": "39541760002",
+      "source_sha256": "114e24e22bf4324c429bea35e9a28427e17c4a24f7b40554ee73853a66fe0713"
+    },
+    {
+      "ein": "010885377",
+      "identifier": "4312483052",
+      "due": "2027-12-21",
+      "status": "Current",
+      "source_document": "80064900002",
+      "source_sha256": "1fe4aaefebb3099f6d5fb94c8d193dea3b1556de259e7d858584cd4ea476175d"
+    },
+    {
+      "ein": "753138664",
+      "identifier": "4312559722",
+      "due": "2027-08-18",
+      "status": "Current",
+      "source_document": "78044530002",
+      "source_sha256": "bb99bf78247c7a67769ab86cb649a6128727ebff9e418446117eb221e08bdcfe"
+    },
+    {
+      "ein": "813214432",
+      "identifier": "4313779516",
+      "due": "2027-11-11",
+      "status": "Current",
+      "source_document": "79419080002",
+      "source_sha256": "003905494461051fb15e5b08a16cabadbe1fbbedfd803361e31171d99e40b6bb"
+    },
+    {
+      "ein": "830621846",
+      "identifier": "4312932848",
+      "due": "2027-03-10",
+      "status": "Upcoming Filing",
+      "source_document": "75432840002",
+      "source_sha256": "b363774aa6e845f0c30844ff1c5ed6c579a2629586b1dd2fc48684951cad3ab5"
+    },
+    {
+      "ein": "237110058",
+      "identifier": "4313661126",
+      "due": "2027-05-26",
+      "status": "Upcoming Filing",
+      "source_document": "76665650002",
+      "source_sha256": "5ef450c95f8ba214aa5cb2f278327e130042b3f4a6bd46cdbb522fe9ec7c23ff"
+    },
+    {
+      "ein": "411558711",
+      "identifier": "4312988768",
+      "due": "2024-10-24",
+      "status": "Delinquent",
+      "source_document": "62387820002",
+      "source_sha256": "6a5fbfc78ad25900aace6f7ab1d508d14542796f5cd799099913454f82b47643"
+    },
+    {
+      "ein": "237076117",
+      "identifier": "4313279306",
+      "due": "2027-02-11",
+      "status": "Upcoming Filing",
+      "source_document": "74984710002",
+      "source_sha256": "f5e8e196b1b733c5e41bcf76dcbc3e8746d919a17737d9f591d98597980d3e1d"
+    },
+    {
+      "ein": "231352012",
+      "identifier": "4312893895",
+      "due": "2027-11-12",
+      "status": "Current",
+      "source_document": "79433160002",
+      "source_sha256": "789d34653a63bc8f311194fdcaa3fe530066b875f3ec7750a2376237dc7411af"
+    },
+    {
+      "ein": "850979995",
+      "identifier": "4313171079",
+      "due": "2027-12-08",
+      "status": "Current",
+      "source_document": "79820040002",
+      "source_sha256": "9672dc46f8252dc5f7109e32654c0870b43d7abe39bdc135c9847585f8158f9b"
+    },
+    {
+      "ein": "951690977",
+      "identifier": "4312458818",
+      "due": "2027-12-15",
+      "status": "Current",
+      "source_document": "79950170002",
+      "source_sha256": "3c95ce702f938090068e153cfa78f51925909124161536fec5260b7d8a14bcce"
+    },
+    {
+      "ein": "042103604",
+      "identifier": "4313038018",
+      "due": "2027-07-21",
+      "status": "Current",
+      "source_document": "77607380002",
+      "source_sha256": "74c244aec8a3813156468ed7d3e4f06f839beccca949dd6cfbcb4be9c4cf0fb5"
+    },
+    {
+      "ein": "510454157",
+      "identifier": "4312379785",
+      "due": "2027-04-27",
+      "status": "Upcoming Filing",
+      "source_document": "76208560002",
+      "source_sha256": "07a2b0c58dd9eee2cac29fa2d940a04fa9b32e6e494fdfa5793db850753957ba"
+    },
+    {
+      "ein": "223053747",
+      "identifier": "4312294085",
+      "due": "2027-09-02",
+      "status": "Current",
+      "source_document": "78317580002",
+      "source_sha256": "2e3b1bdb9864d728454217c4337bc321f23f5c503c8772a8aa7c6ff0339ebce3"
+    },
+    {
+      "ein": "271228232",
+      "identifier": "4312542529",
+      "due": "2027-03-05",
+      "status": "Upcoming Filing",
+      "source_document": "75361110002",
+      "source_sha256": "1056733c8d906216dffc4839a6a4ae7697ffc3c561af2a55542fd59fa0ccb1b6"
+    },
+    {
+      "ein": "582366765",
+      "identifier": "4300629944",
+      "due": "2027-02-12",
+      "status": "Upcoming Filing",
+      "source_document": "74998500002",
+      "source_sha256": "7e4858286aef5af880a89f650520d69cf1ce2ca8aa77d1489ae0442f44aea48a"
+    },
+    {
+      "ein": "872605065",
+      "identifier": "4313205684",
+      "due": "2027-05-11",
+      "status": "Upcoming Filing",
+      "source_document": "76435490002",
+      "source_sha256": "bd2249ba8743a4b85afdafeb21a265072e05f9aef828b28128a63df150153cd8"
+    },
+    {
+      "ein": "271723872",
+      "identifier": "4313899058",
+      "due": "2026-12-09",
+      "status": "Delinquent",
+      "source_document": "74021560002",
+      "source_sha256": "2bb4cf2c953f5a07b94b3e1be067619203c597ec2c5732cf9f26f53ba3adc28d"
+    },
+    {
+      "ein": "451256761",
+      "identifier": "4312590669",
+      "due": "2026-06-18",
+      "status": "Delinquent",
+      "source_document": "71485250002",
+      "source_sha256": "93a8aa02c718e35572768962e5b5820d163db8dcc3a76d4245fb9bb5d966ae5a"
+    },
+    {
+      "ein": "473722575",
+      "identifier": "4313093808",
+      "due": "2027-03-31",
+      "status": "Upcoming Filing",
+      "source_document": "75786120002",
+      "source_sha256": "eaa15917b1d246ddb7a8866ba26e83afb92d8cc3f9ca22415da6b00f67379e25"
+    },
+    {
+      "ein": "520853312",
+      "identifier": "4312591966",
+      "due": "2027-06-10",
+      "status": "Upcoming Filing",
+      "source_document": "76933130002",
+      "source_sha256": "bc43109fc11490e69c0939edd88cdc450ba28980830ffac9757225743c45fad0"
+    },
+    {
+      "ein": "813834388",
+      "identifier": "4312894325",
+      "due": "2027-11-03",
+      "status": "Current",
+      "source_document": "79304740002",
+      "source_sha256": "26782ac7e426e49d313edc9f8606092cf5a6575fc3aaec337ce4ba318f5a8621"
+    },
+    {
+      "ein": "310833936",
+      "identifier": "4312735026",
+      "due": "2026-03-19",
+      "status": "Delinquent",
+      "source_document": "70118330002",
+      "source_sha256": "e445bda862a0a336ffe41c126320c36b667701e5347c4f9f719b97d36bfc26f0"
+    },
+    {
+      "ein": "844814993",
+      "identifier": "4313162742",
+      "due": "2023-07-26",
+      "status": "Delinquent",
+      "source_document": "55611010002",
+      "source_sha256": "b2dd217e4e4bdf63aea23ac2a199313dab0cba243e490eebbbbc00c9ce2c2a70"
+    },
+    {
+      "ein": "590879015",
+      "identifier": "4312471105",
+      "due": "2027-05-15",
+      "status": "Upcoming Filing",
+      "source_document": "76502860002",
+      "source_sha256": "b2fd38445b70d7420c61cc91c1552579b41ca3346084dcadbb641c10f68f1430"
+    },
+    {
+      "ein": "136193105",
+      "identifier": "4300595853",
+      "due": "2027-02-18",
+      "status": "Upcoming Filing",
+      "source_document": "75083590002",
+      "source_sha256": "3c491a1d39733118d8ab1c99dc20fa3f94e9003ffef95e2c830cd972fe42bf62"
+    },
+    {
+      "ein": "860138043",
+      "identifier": "4313936174",
+      "due": "2027-04-02",
+      "status": "Upcoming Filing",
+      "source_document": "75831710002",
+      "source_sha256": "b1f4bb12e970ab11f13572cd8d51da407bfc57f207366a24c4470a1229157bab"
+    },
+    {
+      "ein": "520976257",
+      "identifier": "4300671832",
+      "due": "2027-03-12",
+      "status": "Upcoming Filing",
+      "source_document": "75467470002",
+      "source_sha256": "79f97e2adbffb393c5875e7600f901a385c7aa641dc857c451e2d893553b853e"
+    },
+    {
+      "ein": "941730465",
+      "identifier": "4300597775",
+      "due": "2027-01-15",
+      "status": "Upcoming Filing",
+      "source_document": "74562120002",
+      "source_sha256": "c83e67563daa08404a93b57f972577211839d029bd9a938a197cf5f0f50225d0"
+    },
+    {
+      "ein": "840865803",
+      "identifier": "4300598822",
+      "due": "2027-10-27",
+      "status": "Current",
+      "source_document": "79196720002",
+      "source_sha256": "8e5c52b6092442dda3b49c07420f250d9134e79c744c04145204d16a04bed652"
+    },
+    {
+      "ein": "203588745",
+      "identifier": "4312255026",
+      "due": "2027-08-28",
+      "status": "Current",
+      "source_document": "78239700002",
+      "source_sha256": "1361ac536a3f9e79ce9697367dad2c9af70b4404f6efa90b14158b02d641250e"
+    },
+    {
+      "ein": "381612715",
+      "identifier": "4300599929",
+      "due": "2027-05-05",
+      "status": "Upcoming Filing",
+      "source_document": "76349150002",
+      "source_sha256": "63a701e9a0a871b0ceb5ef95b89ed0bffd55aa190baa6acd4afd1c3c32d1ba86"
+    },
+    {
+      "ein": "200058563",
+      "identifier": "4312829536",
+      "due": "2025-08-15",
+      "status": "Delinquent",
+      "source_document": "66948950002",
+      "source_sha256": "5bd47a612c194de5d9ad0822b8cb7df776a99ed1f05c822e2c028de3e12c3aae"
+    },
+    {
+      "ein": "200058563",
+      "identifier": "4312829536",
+      "due": "2025-08-15",
+      "status": "Delinquent",
+      "source_document": "66948950002",
+      "source_sha256": "5bd47a612c194de5d9ad0822b8cb7df776a99ed1f05c822e2c028de3e12c3aae"
+    },
+    {
+      "ein": "200058563",
+      "identifier": "4312829536",
+      "due": "2025-08-15",
+      "status": "Delinquent",
+      "source_document": "66948950002",
+      "source_sha256": "5bd47a612c194de5d9ad0822b8cb7df776a99ed1f05c822e2c028de3e12c3aae"
+    },
+    {
+      "ein": "132535763",
+      "identifier": "4300590947",
+      "due": "2027-11-24",
+      "status": "Current",
+      "source_document": "79629330002",
+      "source_sha256": "5e0d93fa8e3eb154660c5fe44de37cdc362e153bfea1842d5f480d76c751a0cb"
+    },
+    {
+      "ein": "581974410",
+      "identifier": "4312087396",
+      "due": "2027-06-16",
+      "status": "Upcoming Filing",
+      "source_document": "77012990002",
+      "source_sha256": "11f500f2ea24d1ce619491cd4864282091aa09abcf01c3537c463f2bd7865275"
+    },
+    {
+      "ein": "043243004",
+      "identifier": "4312805761",
+      "due": "2027-03-10",
+      "status": "Upcoming Filing",
+      "source_document": "75441230002",
+      "source_sha256": "8c7c2c7790c8aaf35d4df00cadb9ddcf4a0519307b8a8e2caa25e27ea1350a8d"
+    },
+    {
+      "ein": "592551416",
+      "identifier": "4312883387",
+      "due": "2027-10-22",
+      "status": "Current",
+      "source_document": "79129290002",
+      "source_sha256": "c05c794fc54896033761e5bf998e4f4b1c4b26be42c52c2078ab8188aa665e66"
+    },
+    {
+      "ein": "042375956",
+      "identifier": "4312177551",
+      "due": "2027-12-11",
+      "status": "Current",
+      "source_document": "79879910002",
+      "source_sha256": "61d66e5eaf5c06a91115bedd39f638c6c28f19b8f8dec44efa107895ad10054e"
+    },
+    {
+      "ein": "133541913",
+      "identifier": "4300647541",
+      "due": "2027-09-30",
+      "status": "Current",
+      "source_document": "78776980002",
+      "source_sha256": "d32c7d659b81a53eacaa83400952dd233d1fe020794bdade2d50ac8214eafd90"
+    },
+    {
+      "ein": "770568469",
+      "identifier": "4312408907",
+      "due": "2027-01-16",
+      "status": "Upcoming Filing",
+      "source_document": "74569620002",
+      "source_sha256": "b4cdbc462d39e79045560813d3156a7def183e674b066b5eb5c0ee8267ad8e7b"
+    },
+    {
+      "ein": "860947831",
+      "identifier": "4312310961",
+      "due": "2027-06-30",
+      "status": "Current",
+      "source_document": "77278350002",
+      "source_sha256": "9fccf18bee6d7131e3f609c98657c22fa09312ca3dc9ae6bc6a1997c5822c26d"
+    },
+    {
+      "ein": "260537053",
+      "identifier": "4313831357",
+      "due": "2026-04-18",
+      "status": "Delinquent",
+      "source_document": "70575640002",
+      "source_sha256": "79ec1c473cda0ef89b8b16e2b90c7a2eae41523b21fdef158a57d117a8b82c61"
+    },
+    {
+      "ein": "521955491",
+      "identifier": "4313876488",
+      "due": "2026-09-18",
+      "status": "Delinquent",
+      "source_document": "72824940002",
+      "source_sha256": "8c43b43cdb81fb729b83c68f130e136d5c5e8ceea50a425d926abc5c86adbfa4"
+    },
+    {
+      "ein": "823980782",
+      "identifier": "4312739659",
+      "due": "2027-08-21",
+      "status": "Current",
+      "source_document": "78112100002",
+      "source_sha256": "f79a404f36c4026110de9157468dae273a47803be0e0fbc8a06af7f2bc3d0cea"
+    },
+    {
+      "ein": "471614315",
+      "identifier": "4312784905",
+      "due": "2027-09-28",
+      "status": "Current",
+      "source_document": "78727870002",
+      "source_sha256": "c4ec33a320f09c405c300c3c7410a5cab8aa963734d86f154034c255c8f16907"
+    },
+    {
+      "ein": "814770680",
+      "identifier": "4313812608",
+      "due": "2027-11-24",
+      "status": "Current",
+      "source_document": "79619560002",
+      "source_sha256": "cc22b6d6ce5ecd233d4d2365288a4e76e5085057d1bfe8f1d9c922083cd64e4d"
+    },
+    {
+      "ein": "530204661",
+      "identifier": "4313904017",
+      "due": "2027-12-23",
+      "status": "Current",
+      "source_document": "80114720002",
+      "source_sha256": "5d364634b30e85a2682c487a0b0c60e284b7928409078b4fa1f9b3c0ceaefbdf"
+    },
+    {
+      "ein": "530193361",
+      "identifier": "4312622544",
+      "due": "2027-09-04",
+      "status": "Current",
+      "source_document": "78348860002",
+      "source_sha256": "70f3023c20965a6d33ca68189027c9d1e7ee8ac2f44e70174a71828ee5558802"
+    },
+    {
+      "ein": "546063408",
+      "identifier": "4300599092",
+      "due": "2027-05-26",
+      "status": "Upcoming Filing",
+      "source_document": "76663410002",
+      "source_sha256": "955e42a306d05613b32998f5e8ca19d008113a3a59341ba013d46aa6e989c801"
+    },
+    {
+      "ein": "042103881",
+      "identifier": "4312161908",
+      "due": "2027-07-21",
+      "status": "Current",
+      "source_document": "77607180002",
+      "source_sha256": "fc5c96b8fcac2cbbf6a273c67b4e070cf45751f9518899641f067363f60f556a"
+    },
+    {
+      "ein": "870694180",
+      "identifier": "4312590128",
+      "due": "2026-12-29",
+      "status": "Upcoming Filing",
+      "source_document": "74288060002",
+      "source_sha256": "952ad2c0fd9bec8a359b2cf33cfb62a0dff98a12ad83922e4b13d015154bbbfa"
+    },
+    {
+      "ein": "363003308",
+      "identifier": "4312511968",
+      "due": "2027-11-25",
+      "status": "Current",
+      "source_document": "79650950002",
+      "source_sha256": "5d85a7a713dd27ca854ef3f4ed0d001580574019d991f2e5e6004b88202528aa"
+    },
+    {
+      "ein": "832985088",
+      "identifier": "4312842209",
+      "due": "2027-10-27",
+      "status": "Current",
+      "source_document": "79201860002",
+      "source_sha256": "7f20664f1d00c2781cf73073e349a834892c5633b0f0a30a91fb2f558f1691da"
+    },
+    {
+      "ein": "546001718",
+      "identifier": "4312986065",
+      "due": "2022-07-13",
+      "status": "Delinquent",
+      "source_document": "50234420002",
+      "source_sha256": "2db3cdcbefe8decd5184b1b8ddc7dd45aff9a09c566f6abff37c911375f8c6aa"
+    },
+    {
+      "ein": "650403969",
+      "identifier": "4313369894",
+      "due": "2027-06-08",
+      "status": "Upcoming Filing",
+      "source_document": "76886000002",
+      "source_sha256": "d664af49e77015c380edcdf7cffb0977496c028025013a3a14e2917e5eb65709"
+    },
+    {
+      "ein": "133970940",
+      "identifier": "4313458561",
+      "due": "2027-09-23",
+      "status": "Current",
+      "source_document": "78625330002",
+      "source_sha256": "30a2ce4dbd5e9812c78c72db4baf985737b72d75bb68aec6fed99daf1e24f7a5"
+    },
+    {
+      "ein": "825406623",
+      "identifier": "4313103490",
+      "due": "2023-04-21",
+      "status": "Delinquent",
+      "source_document": "54221600002",
+      "source_sha256": "c16c94afd2bbcd5194c97bb8f0667657a3b71c1e9d94dce25eafa852889f545b"
+    },
+    {
+      "ein": "825406623",
+      "identifier": "4313342778",
+      "due": "2027-04-30",
+      "status": "Upcoming Filing",
+      "source_document": "76291100002",
+      "source_sha256": "a170ff72a086aa9d94822fc497e8db85b93948d21333fd8f687e096543fbb63d"
+    },
+    {
+      "ein": "934447553",
+      "identifier": "4313835435",
+      "due": "2027-04-30",
+      "status": "Upcoming Filing",
+      "source_document": "76280230002",
+      "source_sha256": "7c494b1c785a91f29f4694a876b9f842334e70cd03c2bde1ed24a2d9c9d469d7"
+    },
+    {
+      "ein": "452158585",
+      "identifier": "4312519189",
+      "due": "2027-09-23",
+      "status": "Current",
+      "source_document": "78642250002",
+      "source_sha256": "334c963d800b1c1da778362016dc110e8a019aed0f9623b1e8e720487db5607a"
+    },
+    {
+      "ein": "521704978",
+      "identifier": "4300673930",
+      "due": "2027-10-21",
+      "status": "Current",
+      "source_document": "79116380002",
+      "source_sha256": "eb3a9b370c2f5d16075432172540dc44fb90990f3aa92d213929b36048a3fb5d"
+    },
+    {
+      "ein": "262851211",
+      "identifier": "4312425547",
+      "due": "2026-12-22",
+      "status": "Delinquent",
+      "source_document": "74201320002",
+      "source_sha256": "a100df580304553b35e7dfefe67d7c7d7b87b894ea3acc1163a9dba31792ecbf"
+    },
+    {
+      "ein": "814543775",
+      "identifier": "4312829516",
+      "due": "2027-03-26",
+      "status": "Upcoming Filing",
+      "source_document": "75709380002",
+      "source_sha256": "5f266bef5ebf2ca2af4599eb531f3954af4b233faed86f423faedd9ca9fe1caa"
+    },
+    {
+      "ein": "461723968",
+      "identifier": "4312530951",
+      "due": "2023-02-03",
+      "status": "Delinquent",
+      "source_document": "52884100002",
+      "source_sha256": "10d8d9c50979325be67bd61d0c0887f3619486e37630abfd1c6e61f6894b64df"
+    },
+    {
+      "ein": "237424444",
+      "identifier": "4312413977",
+      "due": "2027-05-14",
+      "status": "Upcoming Filing",
+      "source_document": "76499620002",
+      "source_sha256": "c8694cbdf9a25b7af0405be5e2cab4bc224706fc2015d9dbd5aeb946a7673513"
+    }
+  ],
+  "organizations": [
+    {
+      "ein": "860481941",
+      "name": "Make-A-Wish Foundation of America",
+      "number": 1,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "362934689",
+      "name": "Ronald McDonald House Global / RMHC",
+      "number": 3,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 1
+    },
+    {
+      "ein": "237235671",
+      "name": "Prevent Child Abuse America",
+      "number": 5,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 2
+    },
+    {
+      "ein": "237169265",
+      "name": "National Arbor Day Foundation",
+      "number": 7,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "273990987",
+      "name": "FoodCorps, Inc.",
+      "number": 9,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "810421425",
+      "name": "Rocky Mountain Elk Foundation, Inc.",
+      "number": 11,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "541517707",
+      "name": "America's Charities",
+      "number": 13,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "043534407",
+      "name": "Year Up, Inc.",
+      "number": 15,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "953188150",
+      "name": "Focus on the Family",
+      "number": 17,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 3,
+      "originals": 0
+    },
+    {
+      "ein": "953964928",
+      "name": "Simon Wiesenthal Center, Inc.",
+      "number": 20,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 2,
+      "originals": 1
+    },
+    {
+      "ein": "371665745",
+      "name": "Zearn",
+      "number": 22,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 1
+    },
+    {
+      "ein": "770480427",
+      "name": "Anita Borg Institute for Women and Technology",
+      "number": 24,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "131084135",
+      "name": "NAACP Empowerment Programs, Inc.",
+      "number": 26,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "010885377",
+      "name": "Comic Relief, Inc.",
+      "number": 28,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 2
+    },
+    {
+      "ein": "050536854",
+      "name": "First Responders Children\u2019s Foundation",
+      "number": 30,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 2,
+      "originals": 0
+    },
+    {
+      "ein": "753138664",
+      "name": "Good Sports, Inc.",
+      "number": 32,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "813214432",
+      "name": "Opportunity@Work, Inc.",
+      "number": 34,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 3,
+      "originals": 1
+    },
+    {
+      "ein": "471872676",
+      "name": "Adaptive Training Foundation",
+      "number": 36,
+      "passed": true,
+      "errors": [],
+      "final_label": "Closed / Withdrawn / Canceled / Inactive",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "830621846",
+      "name": "Albert Einstein College of Medicine",
+      "number": 38,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "237110058",
+      "name": "American Public Gardens Association",
+      "number": 40,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "411558711",
+      "name": "Aeon",
+      "number": 42,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "872999231",
+      "name": "American Farrier\u2019s Association Foundation Inc.",
+      "number": 44,
+      "passed": true,
+      "errors": [],
+      "final_label": "Closed / Withdrawn / Canceled / Inactive",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "237076117",
+      "name": "American Friends of Sheba Medical Center, Inc.",
+      "number": 46,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "231352012",
+      "name": "American Institute for Chartered Property Casualty Underwriters",
+      "number": 48,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "850979995",
+      "name": "American Veterans Care Association Inc.",
+      "number": 50,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "951690977",
+      "name": "Children\u2019s Hospital Los Angeles",
+      "number": 52,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "042103604",
+      "name": "Beth Israel Deaconess Hospital \u2013 Milton, Inc.",
+      "number": 54,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "510454157",
+      "name": "Camp Kesem National",
+      "number": 56,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "223053747",
+      "name": "Ceres, Inc.",
+      "number": 58,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "271228232",
+      "name": "Angels Among Us Pet Rescue, Inc.",
+      "number": 60,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "770459884",
+      "name": "Asha for Education",
+      "number": 62,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "952548452",
+      "name": "Autism Research Institute",
+      "number": 64,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "582366765",
+      "name": "Better World Fund, Inc.",
+      "number": 66,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "872605065",
+      "name": "Canary Impact Lab, Inc.",
+      "number": 68,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "411814223",
+      "name": "Children\u2019s Health Care Foundation",
+      "number": 70,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "273067797",
+      "name": "Classical 98.1",
+      "number": 72,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 2,
+      "originals": 0
+    },
+    {
+      "ein": "811823628",
+      "name": "Education Forward DC",
+      "number": 74,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "271723872",
+      "name": "Every Kid Sports",
+      "number": 76,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "520591602",
+      "name": "Friends School of Baltimore, Inc.",
+      "number": 78,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "451256761",
+      "name": "Classroom Champions, Inc.",
+      "number": 80,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "463408177",
+      "name": "Christian Ministry Alliance",
+      "number": 82,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "340714652",
+      "name": "Cleveland Society for the Blind",
+      "number": 84,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 2,
+      "originals": 0
+    },
+    {
+      "ein": "473722575",
+      "name": "CO2 Coalition",
+      "number": 86,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "520853312",
+      "name": "Conservation Nation",
+      "number": 88,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 3,
+      "originals": 1
+    },
+    {
+      "ein": "813834388",
+      "name": "PushBlack",
+      "number": 90,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "310833936",
+      "name": "Children's Hospital Medical Center",
+      "number": 92,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "844814993",
+      "name": "50BY40 INC",
+      "number": 94,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "590879015",
+      "name": "UNIVERSITY OF SOUTH FLORIDA FOUNDATION, INC.",
+      "number": 96,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "136193105",
+      "name": "Crohn's & Colitis Foundation Inc.",
+      "number": 98,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 1
+    },
+    {
+      "ein": "860138043",
+      "name": "ASSOCIATION OF UNIVERSITIES FOR RESEARCH IN ASTRONOMY, INC",
+      "number": 100,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 1
+    },
+    {
+      "ein": "042239742",
+      "name": "The MITRE Corporation",
+      "number": 102,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "841267604",
+      "name": "Junior Achievement USA",
+      "number": 2,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 3,
+      "originals": 0
+    },
+    {
+      "ein": "520976257",
+      "name": "Reading Is Fundamental, Inc.",
+      "number": 4,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "941730465",
+      "name": "Earthjustice",
+      "number": 6,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "840865803",
+      "name": "National Marrow Donor Program",
+      "number": 8,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "203588745",
+      "name": "Firehouse Subs Public Safety Foundation, Inc.",
+      "number": 10,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "381612715",
+      "name": "Trout Unlimited, Inc.",
+      "number": 12,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "200058563",
+      "name": "GiGi's Playhouse, Inc.",
+      "number": 14,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 3,
+      "originals": 3
+    },
+    {
+      "ein": "840385934",
+      "name": "Young Life",
+      "number": 16,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "132535763",
+      "name": "Accion International",
+      "number": 19,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "581974410",
+      "name": "Canine Assistants, Inc.",
+      "number": 21,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "043243004",
+      "name": "Proteus Fund, Inc.",
+      "number": 23,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "271635830",
+      "name": "Achieving the Dream, Inc.",
+      "number": 25,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 2,
+      "originals": 0
+    },
+    {
+      "ein": "592551416",
+      "name": "Eckerd Youth Alternatives, Inc. / Eckerd Connects",
+      "number": 27,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "042375956",
+      "name": "Outward Bound, Inc.",
+      "number": 29,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "133541913",
+      "name": "Teach For America, Inc.",
+      "number": 31,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "770568469",
+      "name": "Reading Partners",
+      "number": 33,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "860947831",
+      "name": "Colorectal Cancer Alliance, Inc.",
+      "number": 35,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "260537053",
+      "name": "Air Force Academy Foundation",
+      "number": 37,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "521955491",
+      "name": "America SCORES",
+      "number": 39,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "823980782",
+      "name": "ACOEL Foundation",
+      "number": 41,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "471614315",
+      "name": "Al-Ayn Social Care Foundation",
+      "number": 43,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "472307715",
+      "name": "American Foregut Society",
+      "number": 45,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "814770680",
+      "name": "American Independent Media",
+      "number": 47,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "530204661",
+      "name": "American Statistical Association",
+      "number": 49,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "530193361",
+      "name": "Association of the United States Army",
+      "number": 51,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 3,
+      "originals": 1
+    },
+    {
+      "ein": "546063408",
+      "name": "CFA Institute Research Foundation",
+      "number": 53,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "042103881",
+      "name": "Beth Israel Deaconess Medical Center, Inc.",
+      "number": 55,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "208084828",
+      "name": "Center for a New American Security, Inc.",
+      "number": 57,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "271214049",
+      "name": "Amirah, Inc.",
+      "number": 59,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "870694180",
+      "name": "Anne Carlsen Center",
+      "number": 61,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "840580665",
+      "name": "Association of Graduates of the United States Air Force Academy",
+      "number": 63,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "201809567",
+      "name": "Beacon Center of Tennessee",
+      "number": 65,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "363003308",
+      "name": "Call to Action",
+      "number": 67,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "832985088",
+      "name": "Chemical Coaters Association International Finishing Education Foundation, Inc.",
+      "number": 69,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 1
+    },
+    {
+      "ein": "226063412",
+      "name": "Christian Research Institute Inc.",
+      "number": 71,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "546001718",
+      "name": "College of William & Mary",
+      "number": 73,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 2
+    },
+    {
+      "ein": "042103567",
+      "name": "Endicott College",
+      "number": 75,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "650403969",
+      "name": "Florida Gulf Coast University Foundation, Inc.",
+      "number": 77,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "133970940",
+      "name": "Federation of Jewish Communities of the CIS, Inc.",
+      "number": 79,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "825406623",
+      "name": "Five Below Foundation",
+      "number": 81,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 2
+    },
+    {
+      "ein": "934447553",
+      "name": "Citizen Journalism Foundation",
+      "number": 83,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "474444592",
+      "name": "CMI Employee Appreciation Fund",
+      "number": 85,
+      "passed": true,
+      "errors": [],
+      "final_label": "Review required",
+      "attempts": 1,
+      "originals": 0
+    },
+    {
+      "ein": "452158585",
+      "name": "RezilientKidz",
+      "number": 87,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "521704978",
+      "name": "CurePSP, Inc.",
+      "number": 89,
+      "passed": true,
+      "errors": [],
+      "final_label": "Current",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "262851211",
+      "name": "Partnership for Civil Justice Fund",
+      "number": 91,
+      "passed": true,
+      "errors": [],
+      "final_label": "Delinquent",
+      "attempts": 1,
+      "originals": 1
+    },
+    {
+      "ein": "560532129",
+      "name": "DUKE UNIVERSITY",
+      "number": 93,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 2
+    },
+    {
+      "ein": "042704686",
+      "name": "LAHEY CLINIC HOSPITAL, INC.",
+      "number": 95,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 3,
+      "originals": 3
+    },
+    {
+      "ein": "814543775",
+      "name": "Lawyers for Good Government",
+      "number": 97,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 3,
+      "originals": 1
+    },
+    {
+      "ein": "132923684",
+      "name": "UNITED STATES PROFESSIONAL TENNIS ASSOCIATION FOUNDATION, INC.",
+      "number": 99,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 2
+    },
+    {
+      "ein": "461723968",
+      "name": "AFSNC INC.",
+      "number": 101,
+      "passed": true,
+      "errors": [],
+      "final_label": "Confirm match",
+      "attempts": 2,
+      "originals": 1
+    },
+    {
+      "ein": "237424444",
+      "name": "JHPIEGO CORPORATION",
+      "number": 103,
+      "passed": true,
+      "errors": [],
+      "final_label": "Upcoming Filing",
+      "attempts": 1,
+      "originals": 1
+    }
+  ],
+  "local_gate_passed": false,
+  "limitations": [
+    "Signed identity choices test conservative behavior; their identity has not been independently accepted for the user.",
+    "Uninspected paginated searches now remain inconclusive; they do not count as completed negatives."
+  ]
+}

@@ -34498,7 +34498,7 @@ def comment_registry_status(raw: str, status: str) -> str:
         "Revoked": r"revoked",
         "Pending": r"renewal in progress|registration pending|in process|in review|pending",
         "Failed to Renew": r"failed to renew",
-        "Closed / Withdrawn / Canceled": r"inactive\s*-\s*involuntary|withdrawn/terminated by licensee|voluntarily deactivated|voluntar(?:y|ily)\s+surrender(?:ed)?|closed/withdrawn|withdrawn|cancell?ed|terminated|inactive|\bclosed?\b",
+        "Closed / Withdrawn / Canceled": r"inactive\s*-\s*involuntary|withdrawn/terminated by licensee|voluntarily deactivated|voluntar(?:y|ily)\s+surrender(?:ed)?|closed/withdrawn|withdrawn|cancell?ed|terminated|\bretired\b|inactive|\bclosed?\b",
         "Delinquent": r"not current|non[- ]?compliant|expired/lapsed|delinquent|expired|lapsed|overdue",
         "Current": r"in compliance\s*:\s*yes|current|good standing|compliant|\bactive\b|\bregistered\b|in existence",
         "Exempt": r"exempt charity|exempt|not required to register",

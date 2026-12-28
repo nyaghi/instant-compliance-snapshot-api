@@ -1,0 +1,53 @@
+test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) ... 
+  test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) (ein='930386858') ... FAIL
+  test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) (ein='611159549') ... FAIL
+  test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) (ein='390857537') ... FAIL
+  test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) (ein='131879954') ... FAIL
+test_word_boundary_does_not_treat_other_text_as_a_retired_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_word_boundary_does_not_treat_other_text_as_a_retired_standing) ... FAIL
+
+======================================================================
+FAIL: test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) (ein='930386858')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_nj_retired_comment.py", line 21, in test_four_independent_retired_records_quote_the_observed_standing
+    self.assertIn('"Retired"', comment)
+AssertionError: '"Retired"' not found in 'CharityClarity returned Closed / Withdrawn / Canceled, but the available record does not include the specific state status supporting that classification. Confirmation with the state is needed.'
+
+======================================================================
+FAIL: test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) (ein='611159549')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_nj_retired_comment.py", line 21, in test_four_independent_retired_records_quote_the_observed_standing
+    self.assertIn('"Retired"', comment)
+AssertionError: '"Retired"' not found in 'CharityClarity returned Closed / Withdrawn / Canceled, but the available record does not include the specific state status supporting that classification. Confirmation with the state is needed.'
+
+======================================================================
+FAIL: test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) (ein='390857537')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_nj_retired_comment.py", line 21, in test_four_independent_retired_records_quote_the_observed_standing
+    self.assertIn('"Retired"', comment)
+AssertionError: '"Retired"' not found in 'CharityClarity returned Closed / Withdrawn / Canceled, but the available record does not include the specific state status supporting that classification. Confirmation with the state is needed.'
+
+======================================================================
+FAIL: test_four_independent_retired_records_quote_the_observed_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_four_independent_retired_records_quote_the_observed_standing) (ein='131879954')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_nj_retired_comment.py", line 21, in test_four_independent_retired_records_quote_the_observed_standing
+    self.assertIn('"Retired"', comment)
+AssertionError: '"Retired"' not found in 'CharityClarity returned Closed / Withdrawn / Canceled, but the available record does not include the specific state status supporting that classification. Confirmation with the state is needed.'
+
+======================================================================
+FAIL: test_word_boundary_does_not_treat_other_text_as_a_retired_standing (testing.test_nj_retired_comment.RetiredSourceComment.test_word_boundary_does_not_treat_other_text_as_a_retired_standing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_nj_retired_comment.py", line 26, in test_word_boundary_does_not_treat_other_text_as_a_retired_standing
+    self.assertEqual(master.comment_registry_status('Retired', 'Closed / Withdrawn / Canceled'), 'Retired')
+AssertionError: '' != 'Retired'
++ Retired
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=5)

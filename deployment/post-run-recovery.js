@@ -200,6 +200,18 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           commit(row, {...next, _request_id:row._request_id,
             reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
           outcome = 'source_unavailable';
+        } else if (kind === 'status' && row.state === 'OK' && next?.state === 'OK' &&
+                   next.reason_code === 'OK_SEARCH_RESULTS_INCOMPLETE' &&
+                   next.status === 'Unable to Confirm' && next.success === false &&
+                   /^\d{9}$/.test(digits(row.ein)) && digits(row.ein) === digits(next.ein) &&
+                   !protectedRow(next) && !next.matched_registry_identifier && !next.matched_registry_name &&
+                   !next.evidence_url && next.comments && history(next) &&
+                   !job.signal.aborted && contains(row)) {
+          // The fresh source was reachable but its pagination is unfinished.
+          // Preserve that distinction and its history without claiming a negative.
+          commit(row, {...next, _request_id:row._request_id,
+            reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
+          outcome = 'search_incomplete';
         } else if (kind === 'status' && (row.state === 'NV' ||
                    (row.state === 'DC' && next?.dc_discovery_source === 'dc-boss-discovery-v1' &&
                     next.organization_name === row.organization_name) ||

@@ -1,0 +1,11 @@
+{
+  "state": "OK",
+  "observed_at": "2026-12-28T04:13:36.035706+00:00",
+  "source_change_demonstrated": false,
+  "product_failure": "A bounded first-page search was treated as a complete negative; recovery could retain stale source-unavailability.",
+  "source_case_organizations": 4,
+  "source_cases_file": "source-cases.json",
+  "source_cases_sha256": "5ba67bf0f63434915801aea13446c1f9bbd56182c09b52106f36714bb9f49888",
+  "native_originals_retained_in_qa": true,
+  "local_gate_report": "validation-results/ok-pagination-nj-comment-20261227/LOCAL-GATE.json"
+}

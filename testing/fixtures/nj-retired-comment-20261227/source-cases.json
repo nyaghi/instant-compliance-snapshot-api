@@ -1,0 +1,97 @@
+[
+  {
+    "organization": {
+      "number": 101,
+      "name": "LEWIS & CLARK COLLEGE",
+      "ein": "930386858",
+      "purpose": "Supplemental real source-condition coverage; not new validation cohort"
+    },
+    "source_url": "https://charportal.dca.njoag.gov/CHR-Public-Details-Page/?id=064c995b-a1a8-e411-80cf-00505690688c&t=1798315718908",
+    "fields": {
+      "crsm_mailingzip": "97219",
+      "crsm_mailingstate": "OR",
+      "crsm_mailingcity": "Portland",
+      "crsm_charitypublicid": "064c995b-a1a8-e411-80cf-00505690688c",
+      "crsm_federalein": "930386858",
+      "statuscode": "Active",
+      "crsm_name": "LEWIS & CLARK COLLEGE",
+      "crsm_filestanding": "Retired",
+      "crsm_addressline1": "0615 S Palatine Hill Road",
+      "crsm_registrationnumber": "CH3506100",
+      "statecode": "Active"
+    },
+    "provenance": {
+      "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-supplemental-source\\org-101\\attempt-01\\detail-0.html",
+      "sha256": "c7c069d889994d554571801bec74ca3e623e8e80c2810ef85fe3ffd9ff9e58b8"
+    }
+  },
+  {
+    "organization": {
+      "number": 102,
+      "name": "National Center for Families Learning Inc.",
+      "ein": "611159549",
+      "purpose": "Supplemental real source-condition coverage; not new validation cohort"
+    },
+    "source_url": "https://charportal.dca.njoag.gov/CHR-Public-Details-Page/?id=28d47ba9-2fa1-eb11-80ce-005056ba4d6f&t=1798315718633",
+    "fields": {
+      "crsm_mailingzip": "40202",
+      "crsm_mailingstate": "GA",
+      "crsm_mailingcity": "DULUTH",
+      "crsm_charitypublicid": "28d47ba9-2fa1-eb11-80ce-005056ba4d6f",
+      "crsm_federalein": "611159549",
+      "statuscode": "Active",
+      "crsm_name": "NATIONAL CENTER FOR FAMILIES LEARNING INC",
+      "crsm_filestanding": "Retired",
+      "crsm_addressline1": "3675 CRESTWOOD PKWY.",
+      "crsm_registrationnumber": "CH4388900",
+      "statecode": "Active"
+    },
+    "provenance": {
+      "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-supplemental-source\\org-102\\attempt-01\\detail-0.html",
+      "sha256": "39e527eeee8fc01ea024ef08efac7de8ca3ff23b1bde353e682c2b4b5231cd87"
+    }
+  },
+  {
+    "organization": {
+      "number": 103,
+      "name": "ST CATHERINE RESIDENCE INC",
+      "ein": "390857537",
+      "purpose": "Supplemental real source-condition coverage; not new validation cohort"
+    },
+    "source_url": "https://charportal.dca.njoag.gov/CHR-Public-Details-Page/?id=06b12a8b-3410-e811-80c5-005056ba24cd&t=1798315720193",
+    "fields": {
+      "crsm_mailingzip": "60603",
+      "crsm_mailingstate": "GA",
+      "crsm_mailingcity": "DULUTH",
+      "crsm_charitypublicid": "06b12a8b-3410-e811-80c5-005056ba24cd",
+      "crsm_federalein": "390857537",
+      "statuscode": "Active",
+      "crsm_name": "ST CATHERINE RESIDENCE INC",
+      "crsm_filestanding": "Retired",
+      "crsm_addressline1": "3675 CRESTWOOD PARKWAY",
+      "crsm_registrationnumber": "CH4055500",
+      "statecode": "Active"
+    },
+    "provenance": {
+      "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\diagnosis\\nj-supplemental-source\\org-103\\attempt-01\\detail-0.html",
+      "sha256": "223f54e675352915680bfedd1f890ba1acf993fe010fd9008321e150e48e5850"
+    }
+  },
+  {
+    "organization": {
+      "name": "Andrew W. Mellon Foundation",
+      "ein": "131879954"
+    },
+    "source_url": "https://charportal.dca.njoag.gov/Charity-Registration/CHR-Public-Search-Page/",
+    "fields": {
+      "name": "ANDREW W MELLON FOUNDATION",
+      "crsm_filestanding": "Retired",
+      "crsm_federalein": "13-1879954"
+    },
+    "provenance": {
+      "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACF-03\\NJ-selected.pdf",
+      "sha256": "9fd5a77f33223fb858f170e38d7bf0814a570844a3ed6d3bfbd69430f5c5b7ef"
+    },
+    "prior_comment": "CharityClarity returned Closed / Withdrawn / Canceled, but the available record does not include the specific state status supporting that classification. Confirmation with the state is needed. Registry match: ANDREW W MELLON FOUNDATION (ID: 131879954)."
+  }
+]

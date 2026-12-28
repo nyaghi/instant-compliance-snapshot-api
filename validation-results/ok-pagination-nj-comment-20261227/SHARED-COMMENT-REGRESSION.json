@@ -1,0 +1,1257 @@
+{
+  "passed": true,
+  "mode": "Offline comment-only differential replay of available preserved source-result fields; no new organization credit and not a fresh state validation",
+  "coverage": {
+    "original10": {
+      "distinct_organizations": 10,
+      "actual_state_results": 380
+    },
+    "prior100": {
+      "distinct_organizations": 100,
+      "actual_state_results": 3793
+    }
+  },
+  "changed": [
+    {
+      "group": "prior100",
+      "ein": "010537084",
+      "state": "NJ",
+      "before": "CharityClarity returned Closed / Withdrawn / Canceled, but the available record does not include the specific state status supporting that classification. Confirmation with the state is needed. Registry match: MAINE HUTS & TRAILS (ID: 010537084).",
+      "after": "The state registry lists the organization as \"Retired\". The registration is no longer active, so CharityClarity classifies the status as Closed / Withdrawn / Canceled. Registry match: MAINE HUTS & TRAILS (ID: 010537084)."
+    },
+    {
+      "group": "prior100",
+      "ein": "860227210",
+      "state": "NJ",
+      "before": "CharityClarity returned Closed / Withdrawn / Canceled, but the available record does not include the specific state status supporting that classification. Confirmation with the state is needed. Registry match: CHICANOS POR LA CAUSA INC (ID: 860227210).",
+      "after": "The state registry lists the organization as \"Retired\". The registration is no longer active, so CharityClarity classifies the status as Closed / Withdrawn / Canceled. Registry match: CHICANOS POR LA CAUSA INC (ID: 860227210)."
+    }
+  ],
+  "source_coverage": [
+    {
+      "group": "original10",
+      "ein": "131624103",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\YWCA-affected-recheck\\live30\\affected-ABU-01\\FINAL-RECHECK.json",
+          "sha256": "b58982fd0eb7e69fc23b115e35c7041037332dd1f12226eee92f8f625cf88269"
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABT-01\\FINAL-RECHECK.json",
+          "sha256": "5ce9c9609488345f08f1c0d4eea8108b735240894f312a76ad969a034e6b7fa2"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "262851211",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-02\\FINAL-RECHECK.json",
+          "sha256": "61eb43e6ecef326709fcc1eda1342e0f36b15f011e4a0f6e59369e7880f30d45"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "042121317",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-03\\FINAL-RECHECK.json",
+          "sha256": "a584e9eeeb362521f28cf521c44c0d98a7e7a876ec8800c473a18df42d8682f4"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "362166962",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-04\\FINAL-RECHECK.json",
+          "sha256": "14370c80c704d3dbf46b0922c10f8e0e8122c495507df49d1174eca2b353c5f9"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "131610451",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-05\\FINAL-RECHECK.json",
+          "sha256": "e153f056410fd763f7c2588a5eb9d1c7b2f80b67b0d323d2b9147397213bf5c6"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "310833936",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\MI-policy-20261225\\after-worker-cutover\\live30\\affected-ABV-06\\FINAL-RECHECK.json",
+          "sha256": "52a4699573fc8a9aeca3c9c4ac84c001e4a5dc46defea97d22adb01343832def"
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-06\\FINAL-RECHECK.json",
+          "sha256": "158acb250eeecc6057d325a14efd294ac6453cbe137c94f4d0e7ab0f714369f0"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "611462062",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-07\\FINAL-RECHECK.json",
+          "sha256": "19f289514e459f41357cc77b52f1c8306667601ec25cfa243eae08fb2d6b9da9"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "954335462",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-08\\FINAL-RECHECK.json",
+          "sha256": "f451f85b981b654b81a791dfae8f10094e5a0f25ba7d44babc81c68187d82120"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "341964742",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-09\\FINAL-RECHECK.json",
+          "sha256": "930fb70568fe2751d8de38f8303590f8fc4355e685268189c1e87476e322b9eb"
+        }
+      ]
+    },
+    {
+      "group": "original10",
+      "ein": "521951681",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control10-all38-20261225-abt\\live30\\affected-ABU-10\\FINAL-RECHECK.json",
+          "sha256": "494b77119329b615a533decad6cdd91b6965f47995a171fbd4e303ec55928a0c"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131655255",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-01\\FINAL-RECHECK.json",
+          "sha256": "e3fcf9e5c1bed8aaef162c1fd04eeded67cfd2a568fa09abaaae15c323355784"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "530204616",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-02\\FINAL-RECHECK.json",
+          "sha256": "928c853541c3e9a8f76160a6a9c7744c7b8718c6c33ca48ca6837458acfc5ab7"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "752062015",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-03\\FINAL-RECHECK.json",
+          "sha256": "324eb2aaacb357508fdcefce0bd300d544c49c57f42b22c386d047b126f0e48e"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "042103594",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-04\\FINAL-RECHECK.json",
+          "sha256": "3097b5e9013787f40ddd6de9d0944a52247a4017ced782711628cf518cfdd7a9"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "112013303",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-05\\FINAL-RECHECK.json",
+          "sha256": "48650550a88b8e4091c9cd62684b57613a6746c736efe67b803a2b384022faf5"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "510198509",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-06\\FINAL-RECHECK.json",
+          "sha256": "18b5299497388f96e8658430bd6b5934dba235118a42c043f6a79ae033633822"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "411429149",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-07\\FINAL-RECHECK.json",
+          "sha256": "e6b8ec79d5c37af513803cef8993b559ed4e6dfe1369af96982acf2927aec944"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "760514428",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-08\\FINAL-RECHECK.json",
+          "sha256": "5cf71c6ae22711f7a804f2befc8f53071351b01194ca4fc56e4c51b584109c28"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131659629",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-09\\FINAL-RECHECK.json",
+          "sha256": "eff626499d576d737755a4f14f990c1c246afbd213d316b9ae81a090b55c40c3"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "521375827",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-10\\FINAL-RECHECK.json",
+          "sha256": "cde22dae169cd8596387bc051554238993c27b56b2b72cf10292fd0807295cf5"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "221912812",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-11\\FINAL-RECHECK.json",
+          "sha256": "d6a5cc189745589324e7e36cc5f7e5d32a348db6f059b6a001d5ba3843d74fb3"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "520895843",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-12\\FINAL-RECHECK.json",
+          "sha256": "923d31b406ec15376e865c2147fd0107d0b527bfc4f843f35458e5f9632ae741"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131427105",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-13\\FINAL-RECHECK.json",
+          "sha256": "0870b9dff51878c86d2dddbc11d2f3fbb39740dc43529a731df55dfb6bf2d0c7"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "870485763",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-14\\FINAL-RECHECK.json",
+          "sha256": "14b91a58e8e9b61526432f55e433dc46dcfca8d1316bab980dba16762959b25a"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "133669731",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-15\\FINAL-RECHECK.json",
+          "sha256": "bdd05e340c82f99589c5b6d471ee3da2f2a65669c12606f070e044ecb488d24f"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "010537084",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-16\\FINAL-RECHECK.json",
+          "sha256": "6234378963ecb28bb38036388a53e55c1e8060c524e44e19268747576702e8d1"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "731554474",
+      "states": 33,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-17\\FINAL-RECHECK.json",
+          "sha256": "968296758a4fea0ad2f2807e115544547c27bb4a1d4fc4d71f9e63d406aed457"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "061008595",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-18\\FINAL-RECHECK.json",
+          "sha256": "be5a5270309ed043fa64cba9f728469600b77b2f61098bf1fcd114fcbe9eb0f4"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "853874604",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-19\\FINAL-RECHECK.json",
+          "sha256": "68f7937322d89ad0a26e4396c75a63bac98faa3b8779b567c04b83a6dae15be6"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "520907625",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-20\\FINAL-RECHECK.json",
+          "sha256": "550ebaa154661c6ffda402800cf45639f828045fca9562c0c8c6b6ddba8423c3"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "231352630",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-21\\FINAL-RECHECK.json",
+          "sha256": "c2a3eaa718b45dd79a8e144574b7a1d5dc95e31b6a49b58c753654214a2d0ad4"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "363256096",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-22\\FINAL-RECHECK.json",
+          "sha256": "17050f0f2577407ebd32ee47654befa63972e996b6840f276f4f1a6b444322bc"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "540721690",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-23\\FINAL-RECHECK.json",
+          "sha256": "2084d02a458099c5036a549f5f815b7f1eecdc0433020b2102e5b5300f2dea66"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131776434",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-24\\FINAL-RECHECK.json",
+          "sha256": "d0f2d9f758aaf480bd8dd2d7ee9d9fb8ceadaa6bb46b5824c14acc3b635acae2"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "821078462",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-25\\FINAL-RECHECK.json",
+          "sha256": "12b765a4e65db8eb7ea81c8059c4c687b4a7e4a458610eca24df2ed91eb9e4ee"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "362883000",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-26\\FINAL-RECHECK.json",
+          "sha256": "b517d9a9b5da9e9f397f23229621fb4518841d0401811eb18bd5e185737705d4"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "262048480",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-27\\FINAL-RECHECK.json",
+          "sha256": "7e798510e74ea8699f7f35503889f7314713271409d1ccdeb440980f28e61754"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "450931286",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-28\\FINAL-RECHECK.json",
+          "sha256": "105cfd9f0f7450218e5406eb4f187b1acd6bd7f67e729d0c00dba8cc6cedb157"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131644147",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-29\\FINAL-RECHECK.json",
+          "sha256": "572ec81e05477d83473c6ac1ff7fdac4929db2a3c6faf64664530878408d822e"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "223305007",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-30\\FINAL-RECHECK.json",
+          "sha256": "fdc0246ff1368c77b9687de61184a243d5a1f2c7d3d573d973f773b4338cd383"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "431109247",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-31\\FINAL-RECHECK.json",
+          "sha256": "9914eb41cae3d7fcb245c6919c34b31ea8239b75d37f5c3a3fc2ec7ad81b9fbc"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "810739440",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-32\\FINAL-RECHECK.json",
+          "sha256": "4a94d06a2680f96d1231826590926fd0e6a4fbf14d57fd16d494f6c4e9657b62"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "883440686",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-33\\FINAL-RECHECK.json",
+          "sha256": "e303c44e21dd03bc0044f91db084eda9329c5c174ac2e6872612d65290e7c050"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "591083502",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-34\\FINAL-RECHECK.json",
+          "sha256": "a2e817a17da65464b867ed372aba003d719e0be7a19635a16aace69e6c9b2dc2"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "136093337",
+      "states": 37,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACA-35\\FINAL-RECHECK.json",
+          "sha256": "e0582d707fb30364e8aab2c3e287ac26a472308df43eca5f6f95030417b38e59"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "954240775",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACB-36\\FINAL-RECHECK.json",
+          "sha256": "9823f6eb3d6e5ca95c0c00d0d194e7d7e6b91adf4b991a95f6905b5a8a99b912"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "370681530",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACB-37\\FINAL-RECHECK.json",
+          "sha256": "2ab334314a58a196bd5a2e98e7af423edf558519377e247a058674ad8b2be929"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "720408946",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACB-38\\FINAL-RECHECK.json",
+          "sha256": "40e18287d043ae55d2b386e2073cb9127a0ac154383435fd9e7f370cec4c34c1"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "112734849",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACB-39\\FINAL-RECHECK.json",
+          "sha256": "da1f0dac91612e21758d1d9e52833dde93bc7572ff0e71c3b74acf99cb567b0c"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "410832903",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACB-40\\FINAL-RECHECK.json",
+          "sha256": "29309fb54a2af9f8e1aa09cfb6c5dbc755aa171ee092f1306cca8e59462064dd"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131614906",
+      "states": 37,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACB-41\\FINAL-RECHECK.json",
+          "sha256": "9add0c1814ac740624a5c09e3a4bf3fa4cccacdae469f4a60b7efd06f5da0e84"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "860227210",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-42\\FINAL-RECHECK.json",
+          "sha256": "f01c3f09e3eab473030fbe969849082b8890008aaa668d23c0deb506462e6a3e"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "232655669",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-43\\FINAL-RECHECK.json",
+          "sha256": "da99c532af6fb15d576e9b90a4fb81d66df51d0bc736b72d374ca9cf4c6448e8"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "521020149",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-44\\FINAL-RECHECK.json",
+          "sha256": "b44cb54364f387de8dc176b79945de81fac5860d69151db9a252fc988780cb71"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "521338892",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-45\\FINAL-RECHECK.json",
+          "sha256": "dc89c467e2d6a2c59cf79cde1d072fb5a064e747ab53f922a48cb0481d22284d"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "582277856",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-46\\FINAL-RECHECK.json",
+          "sha256": "efcc8a622f11982c5879b88960ed2c16256fd67d173b6479615262b9e6a664d8"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "593400922",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-47\\FINAL-RECHECK.json",
+          "sha256": "17af76f98bb3aa94fc9b2ae686ea57162d3dd3dd27e8ee7e52e172ff64a90a2a"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "481108359",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-48\\FINAL-RECHECK.json",
+          "sha256": "f98778f930d777a5a01c10199c7dee02dde2709e6fc03796c770718958dd539a"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "951648219",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-49\\FINAL-RECHECK.json",
+          "sha256": "0e7ca061ae53a161bf9166c5822e020b54ea084cd5b6de718ca5d307a572a421"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "473044430",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-50\\FINAL-RECHECK.json",
+          "sha256": "de0f715d8a76365844c1e81f740210aeb19517573cb59fe90bf6eb9f5c00ff6c"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "133327220",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-51\\FINAL-RECHECK.json",
+          "sha256": "66d4e78df44f1c20c7eca522b3a249153e23ce01f119843e2fd373ac11913a78"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "202370934",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-52\\FINAL-RECHECK.json",
+          "sha256": "f97cb487fc57b0fe07a1051d489842e1a473e47fbf7992209a0d78e4bdb84e65"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "631207483",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-53\\FINAL-RECHECK.json",
+          "sha256": "975c3cee0d1b2777c6cfc3060bb18e68d228c074a71d4491dd3a20895b5f9301"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "824547364",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-54\\FINAL-RECHECK.json",
+          "sha256": "e8d38b41449fb335b6b3b426883081364f6ed1a454af00f1520f76b9e0d22498"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "431131436",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-55\\FINAL-RECHECK.json",
+          "sha256": "d0f9b88b8fedb09452c3736335d1d7b53454d56ce306e0fe6b590236a25608d5"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "446005794",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-56\\FINAL-RECHECK.json",
+          "sha256": "5444b7718043c4912dea218ef587cdf2837d8191e09cc43cfb2d9b252262ad00"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131837442",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-57\\FINAL-RECHECK.json",
+          "sha256": "63de19c4b612c2cdda496876adc33d5920d6669be2cfb3cfe2f58eb748ff17f1"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "132899381",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-58\\FINAL-RECHECK.json",
+          "sha256": "0810af2fc39cdadc45429d17629f95593a381c86ff7d7f3a52f469c4ed898e7d"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "522250648",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-59\\FINAL-RECHECK.json",
+          "sha256": "7f9b8fee637c16d5585df648bd47818908c999ce31715927ecdd9e9ba44b267d"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "630598743",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-60\\FINAL-RECHECK.json",
+          "sha256": "7f314d270292eb725897748ef637fe87e890b77f6325517e5b85637e48372c09"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "132655731",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-61\\FINAL-RECHECK.json",
+          "sha256": "725920ea80cdf156ec0edca4697872a289b21062aca1a5ab960d9b5161b301d8"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "951643992",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-62\\FINAL-RECHECK.json",
+          "sha256": "63159cd5b68209470c90ae0dd3b15c9f2aaf4c833f5a226e55ccacc4d19f78ed"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "521942990",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-63\\FINAL-RECHECK.json",
+          "sha256": "c2694edb5784298cd0b3974270e4f6b878b6f9355f452bd855fcdac182889a49"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "620475697",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-64\\FINAL-RECHECK.json",
+          "sha256": "cfb26b82fb91ae3a87342e4e4b78dc7ce60631df7c2148e8bb661e8aabcf255d"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "411968798",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-65\\FINAL-RECHECK.json",
+          "sha256": "ac65c5a143d664661a5a5c96608c7a0c5ddb3d06a80447d3a5661a2180688024"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "510401308",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-66\\FINAL-RECHECK.json",
+          "sha256": "3030224d36e756dd025a16d23647ec27dac88c3de7e65c56a7f0a68d17feb254"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "943153687",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-67\\FINAL-RECHECK.json",
+          "sha256": "e97b92978d0780286c1dbcdba4cafd095bf81b97ff0737f23220392afb4e8112"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "760324875",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-68\\FINAL-RECHECK.json",
+          "sha256": "fd03e67f7a109da79f00dd254c3c6a62ba8736894ecf39797a03dfd028e25e92"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "680412350",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-69\\FINAL-RECHECK.json",
+          "sha256": "03ff00406f236e1f4a27af6ee4380e51f67178620fe17cde2f304a9aba77259f"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "610444640",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-70\\FINAL-RECHECK.json",
+          "sha256": "b71eadc43df32f49ad56d439ede5abdf8c2ae33fbe6c2774ece2847fbd371824"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "237036780",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-71\\FINAL-RECHECK.json",
+          "sha256": "8d75be4dfc19fe531920cc01afe5ba4bcbae6c2c95fc626fe764af8f374dc17c"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131659345",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-72\\FINAL-RECHECK.json",
+          "sha256": "91da84ec1e543c6965409a1e063660c0308c34acd335840829be50fe2e20266d"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "840619411",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-73\\FINAL-RECHECK.json",
+          "sha256": "0ecd5bdf9711a0ec3245f7acf7656f56cb965ed8007d5283b6e23f8b59db851a"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "841970428",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-74\\FINAL-RECHECK.json",
+          "sha256": "224c46584bccabc7d190e55675518bd89d11367b1285722d53d05e64f9fefad2"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "951890710",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-75\\FINAL-RECHECK.json",
+          "sha256": "f388a39db4285b2f8db477a2a2a0f4d592cd1f946e690d8d1da88863e396a4bd"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "042263040",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-76\\FINAL-RECHECK.json",
+          "sha256": "c7c39f6ae13f749b76fe65aaf601e8d0c9156012a791093c1511fd04a53366c1"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "530210807",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-77\\FINAL-RECHECK.json",
+          "sha256": "5ffdd092d713686648d48d165a5cafe8cd48dcac56269d52473e5f5706eaccf8"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "208474909",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-78\\FINAL-RECHECK.json",
+          "sha256": "2860dcf9d18574e68e5c6523db01b70778a5c1fbb3b7d795998036d867a91c14"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "131878704",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-79\\FINAL-RECHECK.json",
+          "sha256": "9661c6b7a843aa6a2b2f6f8640d159609dd717fd32fb6588e98c6c91f3a937fb"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "270270731",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-80\\FINAL-RECHECK.json",
+          "sha256": "d9a2569ead224323a8784483ef99edaf25fb46b0ba321b09a1298d5153ad821e"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "580566256",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-81\\FINAL-RECHECK.json",
+          "sha256": "1a657ad6b622af2e5eca994811973c8f4b462c98c982fde9a3fe01612ea8dc20"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "237135845",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-82\\FINAL-RECHECK.json",
+          "sha256": "022f41dc8e5998f00f9a99adb8cf09d553256638fc7e3a7308a4a9438a125180"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "866050388",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACC-83\\FINAL-RECHECK.json",
+          "sha256": "fc991e7a0fe0f36a20063752768531eba8724d8781903a1ff930e55218b28cbb"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "431152398",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACD-84\\FINAL-RECHECK.json",
+          "sha256": "9fe056a9b0f395aab376e082dd4bb382a158e94f8809fe0d2b934b3b50a95681"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "202877016",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACD-85\\FINAL-RECHECK.json",
+          "sha256": "fb8d2db2ceaa46244748989b99996444a690b2674eacc4384117ba9bb867239b"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "452894444",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACD-86\\FINAL-RECHECK.json",
+          "sha256": "41afbb66a7bbd8168760f4406cd6f4548675e57d355025537844c3088d61faa0"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "030466352",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACD-87\\FINAL-RECHECK.json",
+          "sha256": "ad24a05c61c9294f71cbad9c9343e46c405d5d4889eacefd5376da07052ec3a5"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "042104229",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACD-88\\FINAL-RECHECK.json",
+          "sha256": "1f14a1f88b200830423b6186ad26c622bb4a67e491837673e632c89f00e17073"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "581437002",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-89\\FINAL-RECHECK.json",
+          "sha256": "e22982f5375ed49a10b564b52526b76bda91eb92935ea654c53040121a2161f9"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "522055016",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-90\\FINAL-RECHECK.json",
+          "sha256": "1d4889ebe030b399fbedb1c1f839696d0f2fa05d07e69de461e877a63a84a59d"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "542062167",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-91\\FINAL-RECHECK.json",
+          "sha256": "958d808ff5046754dbd82217ba1485215650baf410245f39eb8aa4e1838b2b8a"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "750964565",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-92\\FINAL-RECHECK.json",
+          "sha256": "7131b9ae1522e1da52ac100786992f4955009b0abf3102ba1f007b37fd5b3688"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "135563422",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-93\\FINAL-RECHECK.json",
+          "sha256": "e3a66c7e2256e3b253ed96734b62648bbdec81377642d8db3abed6f92d29392e"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "592174510",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-94\\FINAL-RECHECK.json",
+          "sha256": "a85a097655a5d195e25e471b5058080dcd39de03dcde27c1952292a2aa6c3784"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "542115054",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-95\\FINAL-RECHECK.json",
+          "sha256": "6e7a1f0ed3461da845872dff2bfec802f35c724a816e8557f1c4ded4faf9d2f1"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "240795495",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-96\\FINAL-RECHECK.json",
+          "sha256": "a3930c70b36907fac20e490f4c5ae2ecbfd48186dd03141dcb606510a9d19160"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "261501109",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-97\\FINAL-RECHECK.json",
+          "sha256": "64306bd0b096bdca616b53b3b4340c4d73086301db567bd6abe3a1c2272067cf"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "830306202",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-98\\FINAL-RECHECK.json",
+          "sha256": "98beb12d24cbe0d832c0c2aa35a5c0bc1780e6bf9e11231f233160de083dda3d"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "815469765",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-99\\FINAL-RECHECK.json",
+          "sha256": "faeb62bbbf7d9a8a62b5101c497a04d141e0e65b8f511ca416f92d1c015723bc"
+        }
+      ]
+    },
+    {
+      "group": "prior100",
+      "ein": "581289174",
+      "states": 38,
+      "sources": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\live30\\affected-ACE-100\\FINAL-RECHECK.json",
+          "sha256": "e4ab371b3619695a6ab681b2812cb891860d2b299e2e61d5e3037179fba6ff90"
+        }
+      ]
+    }
+  ],
+  "master_changed_functions": [
+    "comment_registry_status"
+  ],
+  "result_fields_unchanged": true,
+  "limitations": [
+    "Only actual retained source-result fields are compared. Missing raw API rows are not reconstructed from final labels or counted as source-backed comparisons."
+  ]
+}

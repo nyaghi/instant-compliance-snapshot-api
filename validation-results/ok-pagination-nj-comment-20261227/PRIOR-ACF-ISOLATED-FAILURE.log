@@ -1,0 +1,55 @@
+test_completed_empty_search_still_supports_a_negative (testing.test_ok_pagination_completeness.PaginationCompleteness.test_completed_empty_search_still_supports_a_negative) ... ok
+test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) ... 
+  test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) (ein='841267604') ... FAIL
+  test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) (ein='840385934') ... FAIL
+  test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) (ein='271635830') ... FAIL
+  test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) (ein='131879954') ... FAIL
+
+======================================================================
+FAIL: test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) (ein='841267604')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_ok_pagination_completeness.py", line 24, in test_original_paginated_searches_remain_inconclusive_with_history
+    self.assertEqual(result['status'], 'Unable to Confirm')
+AssertionError: 'Not Registered' != 'Unable to Confirm'
+- Not Registered
++ Unable to Confirm
+
+
+======================================================================
+FAIL: test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) (ein='840385934')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_ok_pagination_completeness.py", line 24, in test_original_paginated_searches_remain_inconclusive_with_history
+    self.assertEqual(result['status'], 'Unable to Confirm')
+AssertionError: 'Not Registered' != 'Unable to Confirm'
+- Not Registered
++ Unable to Confirm
+
+
+======================================================================
+FAIL: test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) (ein='271635830')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_ok_pagination_completeness.py", line 24, in test_original_paginated_searches_remain_inconclusive_with_history
+    self.assertEqual(result['status'], 'Unable to Confirm')
+AssertionError: 'Not Registered' != 'Unable to Confirm'
+- Not Registered
++ Unable to Confirm
+
+
+======================================================================
+FAIL: test_original_paginated_searches_remain_inconclusive_with_history (testing.test_ok_pagination_completeness.PaginationCompleteness.test_original_paginated_searches_remain_inconclusive_with_history) (ein='131879954')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_ok_pagination_completeness.py", line 24, in test_original_paginated_searches_remain_inconclusive_with_history
+    self.assertEqual(result['status'], 'Unable to Confirm')
+AssertionError: 'Not Registered' != 'Unable to Confirm'
+- Not Registered
++ Unable to Confirm
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.063s
+
+FAILED (failures=4)

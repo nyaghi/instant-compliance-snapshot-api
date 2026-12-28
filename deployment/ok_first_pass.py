@@ -759,6 +759,19 @@ def finish(master, scope, outcome, *, store=None):
     if competing and len(receipts) < len(scope["terms"]):
         raise FilingIdentityReview("The competing Oklahoma filings did not establish the requested identity. "
                                   "The remaining planned searches were not completed.")
+    if any(receipt["paged"] for receipt in receipts):
+        # A matching, independently verified filing can establish a positive
+        # above. Unrelated first-page rows cannot establish a complete negative
+        # while the registry still offers uninspected result pages.
+        note = ("Oklahoma returned additional result pages that were not checked. "
+                "No matching filing was verified in the pages read; registration remains unconfirmed. "
+                "Searches: " + " / ".join(scope["terms"]) + ".")
+        if rejected:
+            note += " The following filings showed a different EIN: " + "; ".join(rejected) + "."
+        return attach_receipts(scope, receipts, dict(state="OK", ein=scope["ein"],
+            organization_name=scope["name"], status="Unable to Confirm", success=False,
+            reason_code="OK_SEARCH_RESULTS_INCOMPLETE", status_reason="OK_SEARCH_RESULTS_INCOMPLETE",
+            source_url=SEARCH_URL, comments=note, source_note=note), store=store)
     result=dict(state="OK", ein=scope["ein"], organization_name=scope["name"], status="Not Registered",
                 success=True, reason_code="OK_COMPLETED_EMPTY_SEARCHES", source_url=SEARCH_URL,
                 comments="Oklahoma returned no records for each completed search. The search history lists the terms used.")
@@ -777,5 +790,8 @@ def attach_receipts(scope, receipts, result, *, store=None):
                 alternate_names=scope["alternate_names"],source_archive_run_id=scope["id"].replace("-",""),completed=[])
     for i, receipt in enumerate(receipts):
         pending=dict(query_id=str(i+1),query=dict(state="OK",operation="search",name=receipt["term"]))
-        record["completed"].append({**pending,**search_history.complete_receipt(record,pending,{"rows":receipt["rows"]},now)})
+        completed = {**pending,**search_history.complete_receipt(record,pending,{"rows":receipt["rows"]},now)}
+        if receipt["paged"]:
+            completed["search_receipt"]["outcome"] = "First page read; additional result pages not checked"
+        record["completed"].append(completed)
     return search_history.attach(record,result,store=store,now=now)

@@ -138,7 +138,7 @@ TN_INCOMPLETE_NOTES = {
 
 def incomplete_search_attempts(result):
     reasons = {'AR': {'AR_REQUIRED_SEARCH_INCOMPLETE'}, 'DC': {'DC_BOSS_SEARCH_INCOMPLETE'}, 'NC': {'NY_CONNECTOR_NC_RATE_LIMITED'},
-               'TN': TN_INCOMPLETE_NOTES, 'OK': {'OK_SEARCH_INCOMPLETE', 'OK_FILING_IDENTITY_REVIEW'}}
+               'TN': TN_INCOMPLETE_NOTES, 'OK': {'OK_SEARCH_INCOMPLETE', 'OK_SEARCH_RESULTS_INCOMPLETE', 'OK_FILING_IDENTITY_REVIEW'}}
     fact = result.get('source_availability')
     ok_verification = (result.get('state') == 'OK' and result.get('status') == 'Site Not Reachable'
                        and result.get('status_reason') == 'OK_SEARCH_INCOMPLETE'

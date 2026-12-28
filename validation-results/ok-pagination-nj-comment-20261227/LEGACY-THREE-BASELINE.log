@@ -1,0 +1,34 @@
+test_no_query_retry_identity_certificate_or_collector_change (testing.test_ok_partial_verification_label.VerificationLabel.test_no_query_retry_identity_certificate_or_collector_change) ... FAIL
+test_no_non_nj_backend_function_changed_from_exact_prior_build (testing.test_nj_public_contract.PublicContract.test_no_non_nj_backend_function_changed_from_exact_prior_build) ... FAIL
+test_certificate_and_calculation_are_distinguished (testing.run_comment_rationale_guardrails.CommentTests.test_certificate_and_calculation_are_distinguished) ... FAIL
+Confirmed all three historical assertions also fail on unchanged ACF HEAD3d2e0f6. No expected result or runtime file changed by this baseline check.
+
+======================================================================
+FAIL: test_no_query_retry_identity_certificate_or_collector_change (testing.test_ok_partial_verification_label.VerificationLabel.test_no_query_retry_identity_certificate_or_collector_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_ok_partial_verification_label.py", line 67, in test_no_query_retry_identity_certificate_or_collector_change
+    self.assertEqual(ast.dump(old),ast.dump(new))
+AssertionError: 'Modu[3155 chars]alue=8))), For(target=Tuple(elts=[Name(id=\'id[155461 chars]=[])' != 'Modu[3155 chars]alue=20))), For(target=Tuple(elts=[Name(id=\'i[186200 chars]=[])'
+
+======================================================================
+FAIL: test_no_non_nj_backend_function_changed_from_exact_prior_build (testing.test_nj_public_contract.PublicContract.test_no_non_nj_backend_function_changed_from_exact_prior_build)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\test_nj_public_contract.py", line 183, in test_no_non_nj_backend_function_changed_from_exact_prior_build
+    self.assertEqual(set(a),set(b))
+AssertionError: Items in the second set but not the first:
+'nv_scope_identity_record'
+
+======================================================================
+FAIL: test_certificate_and_calculation_are_distinguished (testing.run_comment_rationale_guardrails.CommentTests.test_certificate_and_calculation_are_distinguished)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\nyagh\.codex\worktrees\nv-scope-review\CharityClarity\testing\run_comment_rationale_guardrails.py", line 133, in test_certificate_and_calculation_are_distinguished
+    self.assertIn("not certificate-confirmed", calc)
+AssertionError: 'not certificate-confirmed' not found in 'Calculated registration expiration: 6/15/2027 (certificate expiration not confirmed). The date is one year after the completed renewal filed on 6/15/2026. This date is more than six months away, so CharityClarity classifies the status as Current. This calculation concerns registration expiration; a separate Form 990-based filing deadline was not determined.'
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.791s
+
+FAILED (failures=3)

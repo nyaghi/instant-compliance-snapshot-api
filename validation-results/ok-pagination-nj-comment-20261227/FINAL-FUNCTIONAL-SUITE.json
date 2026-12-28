@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "tests_run": 84,
+  "passed_methods": 83,
+  "skipped": [
+    {
+      "test": "testing.test_ok_partial_verification_label.VerificationLabel.test_500_distinct_organizations_partial_coverage_and_complete_controls",
+      "reason": "Recorded roster required"
+    }
+  ],
+  "known_legacy_assertions_recorded_separately": [
+    "testing.run_comment_rationale_guardrails.CommentTests.test_certificate_and_calculation_are_distinguished",
+    "testing.test_nj_public_contract.PublicContract.test_no_non_nj_backend_function_changed_from_exact_prior_build",
+    "testing.test_ok_partial_verification_label.VerificationLabel.test_no_query_retry_identity_certificate_or_collector_change"
+  ],
+  "failures": [],
+  "errors": []
+}

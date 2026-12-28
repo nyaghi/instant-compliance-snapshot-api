@@ -1,0 +1,11 @@
+{
+  "state": "NJ",
+  "observed_at": "2026-12-28T04:13:36.035706+00:00",
+  "source_change_demonstrated": false,
+  "product_failure": "The master comment recognizer omitted the observed Retired standing while status normalization accepted it.",
+  "source_case_organizations": 4,
+  "source_cases_file": "source-cases.json",
+  "source_cases_sha256": "9d693e88547314d12e489ecc0f022d5fac0a3e140641f6a440c0880a215b368f",
+  "native_originals_retained_in_qa": true,
+  "local_gate_report": "validation-results/ok-pagination-nj-comment-20261227/LOCAL-GATE.json"
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:30:30.893099+00:00",
+  "updated_at": "2026-12-28T04:13:36.035706+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 5,
@@ -169,7 +169,15 @@
       "limitations": [
         "Portal migration time unknown.",
         "Catalog entry is source evidence, not a passed full state validation gate."
-      ]
+      ],
+      "additional_regressions": [
+        "testing/fixtures/nj-retired-comment-20261227/manifest.json"
+      ],
+      "latest_product_contract_review": {
+        "at": "2026-12-28T04:13:36.035706+00:00",
+        "portal_migration_demonstrated": false,
+        "repair": "Observed Retired standing retained in customer comments; selected source status and evidence unchanged."
+      }
     },
     {
       "state": "NM",
@@ -205,9 +213,15 @@
       "additional_regressions": [
         "testing/fixtures/ok-certificate-name-field-20261227/manifest.json",
         "testing/fixtures/ok-former-name-20261227/manifest.json",
-        "testing/fixtures/ok-primary-former-name-20261227/manifest.json"
+        "testing/fixtures/ok-primary-former-name-20261227/manifest.json",
+        "testing/fixtures/ok-pagination-20261227/manifest.json"
       ],
-      "source_reader_notes": "Original single-line and wrapped certificate names and their printed expirations. Whole-page OCR can drop/misread a legal-name line; bounded anchored native field rereading retains existing confidence and identity requirements. No portal or source format migration demonstrated. Field-completeness audit must require readable latest source dates on returned identity candidates, including competing older/current records. Current/former legal names returned under the same filing number must retain the explicitly labeled current name when planning candidate details; last-row ordering is not identity proof. December27 failure was backend deduplication, not a demonstrated portal change. Direct former-name selection requires both exact names in the same filing card name history; backend-only candidate replay cannot cover this connector acquisition branch."
+      "source_reader_notes": "Original single-line and wrapped certificate names and their printed expirations. Whole-page OCR can drop/misread a legal-name line; bounded anchored native field rereading retains existing confidence and identity requirements. No portal or source format migration demonstrated. Field-completeness audit must require readable latest source dates on returned identity candidates, including competing older/current records. Current/former legal names returned under the same filing number must retain the explicitly labeled current name when planning candidate details; last-row ordering is not identity proof. December27 failure was backend deduplication, not a demonstrated portal change. Direct former-name selection requires both exact names in the same filing card name history; backend-only candidate replay cannot cover this connector acquisition branch.",
+      "latest_product_contract_review": {
+        "at": "2026-12-28T04:13:36.035706+00:00",
+        "portal_migration_demonstrated": false,
+        "repair": "Uninspected result pagination remains inconclusive; completed search history and existing positive verification preserved."
+      }
     },
     {
       "state": "OR",

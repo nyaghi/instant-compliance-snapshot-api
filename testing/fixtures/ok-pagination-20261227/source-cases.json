@@ -1,0 +1,1037 @@
+[
+  {
+    "organization": {
+      "sourceRow": 3,
+      "name": "Junior Achievement USA",
+      "ein": "841267604",
+      "number": 2
+    },
+    "scope": {
+      "kind": "ok-first-pass-v1",
+      "id": "69223300-0e7b-434c-b72d-306e07e8656f",
+      "ein": "841267604",
+      "name": "Junior Achievement USA",
+      "terms": [
+        "Junior Achievement USA",
+        "junior achievement",
+        "achievement"
+      ],
+      "alternate_names": [
+        "Junior Achievement Usa"
+      ],
+      "issued": 1798058215.193175,
+      "expires": 1798058815.193175,
+      "version": "2026.09.29.2-performance-lab",
+      "first_page_limit": 3,
+      "office": {
+        "address": "12320 ORACLE BLVD STE 310",
+        "city": "Colorado Spgs",
+        "ein": "841267604",
+        "name": "Junior Achievement Usa",
+        "state": "CO",
+        "zipcode": "80921-2699"
+      }
+    },
+    "outcome": {
+      "phase": "complete",
+      "receipts": [
+        {
+          "term": "Junior Achievement USA",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4312273478",
+              "name": "JUNIOR ACHIEVEMENT OF OKLAHOMA, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312182049",
+              "name": "JUNIOR ACHIEVEMENT OF EASTERN OKLAHOMA, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300597674",
+              "name": "JUNIOR POLICE ACADEMY"
+            },
+            {
+              "id": "4312829537",
+              "name": "SUNRISE USA INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312742310",
+              "name": "JUNIOR LEAGUE OF NORMAN",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312576035",
+              "name": "AMERICANS FOR BEN-GURION UNIVERSITY, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312591972",
+              "name": "JUNIOR LEAGUE OF TULSA, INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312372424",
+              "name": "ADARA DEVELOPMENT (USA)",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300594214",
+              "name": "JUNIOR CHAMBER FAMILY AIDS NETWORK",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312878961",
+              "name": "AMERICAN JOURNALISM PROJECT, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512602427",
+              "name": "TRINITY AMAR REEVES JR"
+            },
+            {
+              "id": "4312024857",
+              "name": "JUNIOR LEAGUE OF NORMAN, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312158103",
+              "name": "FUNDACION TELETON USA",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312576035",
+              "name": "AMERICAN ASSOCIATES BEN-GURION UNIVERSITY OF THE NEGEV, INC",
+              "legalNameStatus": "legal former"
+            },
+            {
+              "id": "4313940930",
+              "name": "MIRACLE CONNECT USA",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "junior achievement",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4312273478",
+              "name": "JUNIOR ACHIEVEMENT OF OKLAHOMA, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312182049",
+              "name": "JUNIOR ACHIEVEMENT OF EASTERN OKLAHOMA, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300597674",
+              "name": "JUNIOR POLICE ACADEMY"
+            },
+            {
+              "id": "4312742310",
+              "name": "JUNIOR LEAGUE OF NORMAN",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300594214",
+              "name": "JUNIOR CHAMBER FAMILY AIDS NETWORK",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312024857",
+              "name": "JUNIOR LEAGUE OF NORMAN, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312591972",
+              "name": "JUNIOR LEAGUE OF TULSA, INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512458398",
+              "name": "JANIS AVERIL"
+            },
+            {
+              "id": "4512873318",
+              "name": "JULIAN PEREZ"
+            },
+            {
+              "id": "4512417602",
+              "name": "JULIAN E. DEAN"
+            },
+            {
+              "id": "4313837587",
+              "name": "JUNISHA UGANDA",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300694314",
+              "name": "JUNIOR LEAGUE OF OKLAHOMA CITY, OKLAHOMA, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512391786",
+              "name": "JULIAN BRYANT"
+            },
+            {
+              "id": "4512439211",
+              "name": "JOANIE MARIE WARREN"
+            },
+            {
+              "id": "4513290556",
+              "name": "JENIE MARIE CALHOUN"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "achievement",
+          "phase": "rows",
+          "paged": false,
+          "rows": [
+            {
+              "id": "4312506771",
+              "name": "THE ACHIEVEMENT NETWORK, LTD.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312273478",
+              "name": "JUNIOR ACHIEVEMENT OF OKLAHOMA, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312182049",
+              "name": "JUNIOR ACHIEVEMENT OF EASTERN OKLAHOMA, INC.",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        }
+      ],
+      "inspect_candidates": true
+    },
+    "prior_status": "Not Registered",
+    "provenance": {
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\002\\api-193720-7031.json",
+      "sha256": "6f92146b11ff7f104e91e7f6c3f3611081fd4c5f78ebbb907f3d736055559c39"
+    }
+  },
+  {
+    "organization": {
+      "sourceRow": 17,
+      "name": "Young Life",
+      "ein": "840385934",
+      "number": 16
+    },
+    "scope": {
+      "kind": "ok-first-pass-v1",
+      "id": "1588a967-32e8-4a2d-902b-f8c2d709c1d6",
+      "ein": "840385934",
+      "name": "Young Life",
+      "terms": [
+        "Young Life",
+        "YOUNG LIFE GREATER OLYMPIA",
+        "GREATER OLYMPIA YOUNG LIFE"
+      ],
+      "alternate_names": [
+        "YOUNG LIFE",
+        "YOUNG LIFE GREATER OLYMPIA",
+        "GREATER OLYMPIA YOUNG LIFE",
+        "WITH YOUNG LIFE",
+        "NE SEATTLE YL",
+        "NE SEATTLE YOUNG LIFE",
+        "NESYL"
+      ],
+      "issued": 1798059927.850192,
+      "expires": 1798060527.850192,
+      "version": "2026.09.29.2-performance-lab",
+      "first_page_limit": 3,
+      "office": {
+        "address": "420 N CASCADE AVE",
+        "city": "Colorado Spgs",
+        "ein": "840385934",
+        "name": "Young Life",
+        "state": "CO",
+        "zipcode": "80903-3325"
+      }
+    },
+    "outcome": {
+      "phase": "complete",
+      "receipts": [
+        {
+          "term": "Young Life",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4313776656",
+              "name": "YOUNG VOICES",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312822776",
+              "name": "YOUNG WEEDIEZ",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312807009",
+              "name": "YOUNG INVINCIBLES",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313901155",
+              "name": "LIFE-GIVING WOUNDS CORPORATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313482205",
+              "name": "YOUNG PEOPLE IN RECOVERY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313241087",
+              "name": "COURAGE FOR LIFE",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312462158",
+              "name": "YOUNG JUDAEA GLOBAL, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313422891",
+              "name": "YOUNG AMERICA'S FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312728771",
+              "name": "YOUNG AMERICANS FOR LIBERTY, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312752472",
+              "name": "YOUNG PROFESSIONALS OF LAWTON",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512394121",
+              "name": "BRYANT LILES"
+            },
+            {
+              "id": "4313714342",
+              "name": "MAPLE LIFE",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312230012",
+              "name": "YOUNG SURVIVAL COALITION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313463303",
+              "name": "YOUNG SCHOLARS OF BARTLESVILLE, INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312632828",
+              "name": "YOUNG MARINES NATIONAL FOUNDATION",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "YOUNG LIFE GREATER OLYMPIA",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4313001400",
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF GREATER CHARLOTTE",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312084000",
+              "name": "YOUNG MEN'S CHRISTIAN ASSOCIATION OF GREATER TULSA",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312752472",
+              "name": "YOUNG PROFESSIONALS OF LAWTON",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313463303",
+              "name": "YOUNG SCHOLARS OF BARTLESVILLE, INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312600814",
+              "name": "YOUNG AMERICANS FOR LIBERTY FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312948997",
+              "name": "YOUNG MARINES OF THE MARINE CORPS LEAGUE",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312632828",
+              "name": "YOUNG MARINES NATIONAL FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312822776",
+              "name": "YOUNG WEEDIEZ",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312728771",
+              "name": "YOUNG AMERICANS FOR LIBERTY, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300600153",
+              "name": "THE YOUNG MEN'S CHRISTIAN ASSOCIATION OF GREATER OKLAHOMA CITY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313482205",
+              "name": "YOUNG PEOPLE IN RECOVERY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312646799",
+              "name": "GREEN LEAF AUXILIARY ASSOCIATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312462158",
+              "name": "YOUNG JUDAEA GLOBAL, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4314008544",
+              "name": "NINTH LIFE THEATRE COMPANY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312230012",
+              "name": "YOUNG SURVIVAL COALITION, INC.",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "GREATER OLYMPIA YOUNG LIFE",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4312585254",
+              "name": "GREATER FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312509250",
+              "name": "GREATER FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312646799",
+              "name": "GREEN LEAF AUXILIARY ASSOCIATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512268583",
+              "name": "STEVE CRAIG YOUNG"
+            },
+            {
+              "id": "4312087756",
+              "name": "GREATER HOUSTON COMMUNITY FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312595615",
+              "name": "GREATEST AMONG US",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312375853",
+              "name": "GREATER HORIZONS",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312764792",
+              "name": "GREATER CLEVELAND FOOD BANK, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313601640",
+              "name": "GREAT GIVEAWAY FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313852125",
+              "name": "GREAT PLAINS RODEO",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312553922",
+              "name": "GREATER GOOD CHARITIES",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312850925",
+              "name": "GREEN ONYX FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313813062",
+              "name": "GREATER YELLOWSTONE COALITION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312554274",
+              "name": "GREATER CHICAGO FOOD DEPOSITORY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313722318",
+              "name": "GREAT MINDS IN STEM",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        }
+      ],
+      "inspect_candidates": true
+    },
+    "prior_status": "Not Registered",
+    "provenance": {
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\016\\api-193720-7157.json",
+      "sha256": "96a8c321df3a6b112fdde3ae37465c662632dc805bbcc90a17d0c0b82ac4c0f6"
+    }
+  },
+  {
+    "organization": {
+      "sourceRow": 26,
+      "name": "Achieving the Dream, Inc.",
+      "ein": "271635830",
+      "number": 25
+    },
+    "scope": {
+      "kind": "ok-first-pass-v1",
+      "id": "fcfb67c0-74d3-4aab-9e92-16a8bf03325d",
+      "ein": "271635830",
+      "name": "Achieving the Dream, Inc.",
+      "terms": [
+        "Achieving the Dream, Inc",
+        "achieving",
+        "dream"
+      ],
+      "alternate_names": [
+        "Achieving The Dream Inc"
+      ],
+      "issued": 1798060578.3141112,
+      "expires": 1798061178.3141112,
+      "version": "2026.09.29.2-performance-lab",
+      "first_page_limit": 3,
+      "office": {
+        "address": "8484 GEORGIA AVE STE 500",
+        "city": "Silver Spring",
+        "ein": "271635830",
+        "name": "Achieving The Dream Inc",
+        "state": "MD",
+        "zipcode": "20910-5606"
+      }
+    },
+    "outcome": {
+      "phase": "complete",
+      "receipts": [
+        {
+          "term": "Achieving the Dream, Inc",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4312372412",
+              "name": "ACTIVE HEROES INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312758831",
+              "name": "FOSTERING SWEET DREAMS INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312869541",
+              "name": "A HOPE TO DREAM, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312787201",
+              "name": "ACEING AUTISM, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312758831",
+              "name": "FOSTERING SWEET DREAMS FOUN",
+              "legalNameStatus": "legal former"
+            },
+            {
+              "id": "4313837734",
+              "name": "ACTIVE MINDS",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300657422",
+              "name": "THE READING ROOM, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4412612975",
+              "name": "ACTIVE NETWORK, LLC"
+            },
+            {
+              "id": "4312685517",
+              "name": "UNITED WE DREAM ACTION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4314015045",
+              "name": "CHASING M'S FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312664943",
+              "name": "READING RIGHTING ARITHMETIC INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313094652",
+              "name": "URBAN MINISTRIES OF DURHAM, INC,",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4513101578",
+              "name": "JACQUELINE DURAN"
+            },
+            {
+              "id": "4312469112",
+              "name": "WOMEN ACHIEVING THEIR VISION THROUGH EXCELLENCE, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313079644",
+              "name": "WE ACHIEVE EDUCATION FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "achieving",
+          "phase": "rows",
+          "paged": false,
+          "rows": [
+            {
+              "id": "4313837734",
+              "name": "ACTIVE MINDS",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312372412",
+              "name": "ACTIVE HEROES INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312787201",
+              "name": "ACEING AUTISM, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4412612975",
+              "name": "ACTIVE NETWORK, LLC"
+            },
+            {
+              "id": "4412345379",
+              "name": "THE ACTIVE NETWORK, INC."
+            },
+            {
+              "id": "4313079644",
+              "name": "WE ACHIEVE EDUCATION FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312945593",
+              "name": "LIFE CHANGES",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512029677",
+              "name": "MICHAEL RAY CHAVIS"
+            },
+            {
+              "id": "4312469112",
+              "name": "WOMEN ACHIEVING THEIR VISION THROUGH EXCELLENCE, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312562539",
+              "name": "CHASING MIRACLES ANIMAL RESCUE, INC.",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "dream",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4312554786",
+              "name": "DREAM.ORG",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312554786",
+              "name": "DREAM CORPS",
+              "legalNameStatus": "legal former"
+            },
+            {
+              "id": "4312902502",
+              "name": "DREAM TEAM UNITED",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4412345303",
+              "name": "DREAM GIVEAWAY, INC."
+            },
+            {
+              "id": "4312660306",
+              "name": "DREAM ACTION OKLAHOMA",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512982807",
+              "name": "DURENDA ETTEL"
+            },
+            {
+              "id": "4313644324",
+              "name": "DREAM MAKERS PROJECT INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300711901",
+              "name": "US DREAM ACADEMY",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312325372",
+              "name": "DREAMER CONCEPTS FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312660306",
+              "name": "DREAM ACTION OKLAHOMA (DBA DAOK)",
+              "legalNameStatus": "legal former"
+            },
+            {
+              "id": "4512873290",
+              "name": "DARLEEN GARCIA"
+            },
+            {
+              "id": "4312627105",
+              "name": "DARDEN DIMES, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313504247",
+              "name": "JERUSALEM DREAM CENTER",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512631955",
+              "name": "DARIEN M. HILDRETH"
+            },
+            {
+              "id": "4313826447",
+              "name": "DELIVER THE AMERICAN DREAM",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        }
+      ],
+      "inspect_candidates": true
+    },
+    "prior_status": "Not Registered",
+    "provenance": {
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\control-repairs-20261223\\ok-source-acquisition\\live30\\025\\api-193720-7244.json",
+      "sha256": "49524ca1ccb6e07ad5397bb8f1275350167ca944612658c7bb0178dac4e95835"
+    }
+  },
+  {
+    "organization": {
+      "name": "Andrew W. Mellon Foundation",
+      "ein": "131879954"
+    },
+    "scope": {
+      "kind": "ok-first-pass-v1",
+      "id": "c26128fb-f689-49b1-826e-005cae3ef620",
+      "name": "Andrew W. Mellon Foundation",
+      "ein": "131879954",
+      "terms": [
+        "Andrew W. Mellon Foundation",
+        "andrew",
+        "mellon"
+      ],
+      "alternate_names": [],
+      "first_page_limit": 3
+    },
+    "outcome": {
+      "phase": "complete",
+      "receipts": [
+        {
+          "term": "Andrew W. Mellon Foundation",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4313886212",
+              "name": "ANDREW JACKSON FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4314003906",
+              "name": "ANDREW M. MCDOUGALL BRAIN METASTASIS FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312302381",
+              "name": "THE ANDREW GOMEZ DREAM FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312794497",
+              "name": "TRAVIS MILLS FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312080506",
+              "name": "ETHAN A. MILLS FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312547284",
+              "name": "SEAN MICHAEL ANDERSON FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313899032",
+              "name": "THE ANTERO FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312646999",
+              "name": "THE MOLINA FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312941518",
+              "name": "THE ANDREW GOODMAN FOUNDATION INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312326891",
+              "name": "NANCY W. AND ROGER A. MUELLER FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312597850",
+              "name": "MARINES' MEMORIAL FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312367273",
+              "name": "INTERNATIONAL MYELOMA FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312455745",
+              "name": "THE ANDREW MCDONOUGH B+ FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312505959",
+              "name": "THE ANDREW MCDONOUGH B+ FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313174941",
+              "name": "MELANIN ART FOUNDATION",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "andrew",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4512524451",
+              "name": "ANDREW KLAN"
+            },
+            {
+              "id": "4512274599",
+              "name": "ANDREW CARDY"
+            },
+            {
+              "id": "4512881197",
+              "name": "ANDREW BAUML"
+            },
+            {
+              "id": "4512543547",
+              "name": "ANDREW GIBBS"
+            },
+            {
+              "id": "4512431558",
+              "name": "ANDREW M FOY"
+            },
+            {
+              "id": "4512326808",
+              "name": "ANDREW SCHIFF"
+            },
+            {
+              "id": "4512426322",
+              "name": "ANDREW SCHIFF"
+            },
+            {
+              "id": "4512439377",
+              "name": "ANDREW RAMSAY"
+            },
+            {
+              "id": "4512734995",
+              "name": "ANDREW WILSON"
+            },
+            {
+              "id": "4512503386",
+              "name": "ANDREWS ANTON"
+            },
+            {
+              "id": "4512541488",
+              "name": "ANDREW PRINCE"
+            },
+            {
+              "id": "4512600089",
+              "name": "ANDREW WALLAG"
+            },
+            {
+              "id": "4512496523",
+              "name": "ANDREW JOYNER"
+            },
+            {
+              "id": "4512352655",
+              "name": "ANDREW FRIESEN"
+            },
+            {
+              "id": "4512337468",
+              "name": "ANDREW SACKETT"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "mellon",
+          "phase": "rows",
+          "paged": true,
+          "rows": [
+            {
+              "id": "4512454535",
+              "name": "MELLONIE CUMMINGS"
+            },
+            {
+              "id": "4512403881",
+              "name": "MELLONIE CUMMINGS"
+            },
+            {
+              "id": "4512467302",
+              "name": "MELANI KOPP"
+            },
+            {
+              "id": "4512286791",
+              "name": "MELANI KOPP"
+            },
+            {
+              "id": "4512280184",
+              "name": "MELANI KOPP"
+            },
+            {
+              "id": "4512352517",
+              "name": "MELINDA MOLINA"
+            },
+            {
+              "id": "4512402632",
+              "name": "MELLYSA ROSE STIEL"
+            },
+            {
+              "id": "4512268560",
+              "name": "MOLLY HOGAN"
+            },
+            {
+              "id": "4312688588",
+              "name": "MILLIONS FOR MILLIONS",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512403879",
+              "name": "MICHAEL MORENO"
+            },
+            {
+              "id": "4313577023",
+              "name": "MELYS MEADOW",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512918408",
+              "name": "ADELA MOLINA"
+            },
+            {
+              "id": "4313174941",
+              "name": "MELANIN ART FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512205768",
+              "name": "JAMES MILLEN"
+            },
+            {
+              "id": "4512364843",
+              "name": "JAMES MILLEN"
+            }
+          ],
+          "assisted": false
+        }
+      ],
+      "inspect_candidates": true
+    },
+    "prior_status": "Not Registered",
+    "provenance": {
+      "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACF-03\\api-378852-568.json",
+      "sha256": "895d2ea36c1b2a316156e3b1d86dfe322f305a7272ca2306df2bd98422349be4"
+    }
+  }
+]

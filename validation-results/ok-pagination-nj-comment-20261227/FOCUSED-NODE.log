@@ -1,0 +1,30 @@
+1 distinct organizations, fifteen timing conditions each
+✔ Oklahoma waits on the same page for delayed results and detail, then closes any unresolved check (39.5853ms)
+✔ read a first result that becomes visible in the last polling interval (1.8296ms)
+✔ export only bounded first-search timing, independently of filing decisions (4.7066ms)
+✔ act once on verified first-click rejection, keep waiting on an accepted form (2.5771ms)
+✔ refresh an initial gateway failure only once within the original deadline (2.8495ms)
+✔ announce the matched filing before waiting for detail navigation (2.1178ms)
+✔ an Oklahoma deadline keeps the last filing stage and a user stop stays a cancellation (8.2187ms)
+✔ a filing-name suffix difference still binds the detail to the actual returned name (2.7492ms)
+✔ already-loaded connectors finish from the same search, or release it without a verification prompt (5.1458ms)
+✔ only the first selected-filing signal for this call can extend its watchdog (2.3401ms)
+✔ classify only Oklahoma search deadlines as unavailable at the connector boundary (7.1653ms)
+✔ a later interrupted term retains prior page counts in the result without finalizing a negative (1.0201ms)
+✔ two completed pages allow only the submitted third query a bounded response window (12.7543ms)
+✔ existing recovery starts while other states are unfinished: Children's Hunger Fund (6.0111ms)
+✔ existing recovery starts while other states are unfinished: Christian Healthcare Ministries, Inc. (1.174ms)
+✔ existing recovery starts while other states are unfinished: Annie E. Casey Foundation (1.282ms)
+✔ identity decisions, successful results and other states do not start early recovery (2.003ms)
+✔ stopping the main run aborts the same active retry and cannot publish late data (2.1151ms)
+✔ retain newly reached incomplete search rather than a stale source outage (11.0916ms)
+✔ fresh incomplete receipt cannot cross identity, evidence, result or cancellation boundaries (14.0917ms)
+✔ retain completed Oklahoma pages and distinguish declined, unsent and unavailable searches (8.8587ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.5432

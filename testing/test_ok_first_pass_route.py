@@ -257,14 +257,16 @@ class FirstPassRoute(unittest.TestCase):
                     rows = [dict(empty(t),phase="rows",paged=True,rows=[dict(name="Zzqv Unrelated Glassworks Ltd",id="7311")]) for t in terms]
                     packet = dict(phase="complete",receipts=rows)
                     result = ok_first_pass.finish(master,scope,packet,store=store)
-                    self.assertEqual(result["status"],"Not Registered")
+                    self.assertEqual(result["status"],"Unable to Confirm")
+                    self.assertFalse(result["success"])
+                    self.assertEqual(result["reason_code"], "OK_SEARCH_RESULTS_INCOMPLETE")
                     doc = search_history.loaded(result["search_history_url"].split("/")[2],store)[1]
                     self.assertEqual([r["returned_rows"] for r in doc["queries"]],[1,1,1])
                     for size in (1, 2):
                         shorter = dict(scope, terms=terms[:size])
                         completed = dict(packet, receipts=rows[:size])
                         result = ok_first_pass.finish(master, shorter, completed, store=store)
-                        self.assertEqual(result["reason_code"], "OK_NO_MATCH_ON_PLANNED_FIRST_PAGES")
+                        self.assertEqual(result["reason_code"], "OK_SEARCH_RESULTS_INCOMPLETE")
                         doc = search_history.loaded(result["search_history_url"].split("/")[2], store)[1]
                         self.assertEqual(len(doc["queries"]), size)
                         plausible = dict(rows[0], rows=[dict(id="1234", name=name)])

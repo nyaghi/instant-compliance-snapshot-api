@@ -1,0 +1,411 @@
+[
+  {
+    "organization": {
+      "name": "Lightcone Infrastructure Inc.",
+      "ein": "920861538",
+      "identity_source": "https://www.lightconeinfrastructure.com/"
+    },
+    "scope": {
+      "alternate_names": [],
+      "ein": "920861538",
+      "expires": 1798430394.682187,
+      "first_page_limit": 3,
+      "id": "82e5416f-b8be-485c-8ac8-f9070bb6a100",
+      "issued": 1798429794.682187,
+      "kind": "ok-first-pass-v1",
+      "name": "Lightcone Infrastructure Inc.",
+      "terms": [
+        "lightcone infrastructure",
+        "Lightcone Infrastructure Inc",
+        "infrastructure"
+      ],
+      "version": "2026.09.29.1-staging"
+    },
+    "outcome": {
+      "phase": "complete",
+      "receipts": [
+        {
+          "term": "lightcone infrastructure",
+          "phase": "rows",
+          "paged": false,
+          "rows": [
+            {
+              "id": "4312077939",
+              "name": "THE LEGION OF CHRIST INCORPORATED",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312334247",
+              "name": "LEXINGTON CEMETERY ASSOCIATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313713163",
+              "name": "LEXINGTON FUND",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313887989",
+              "name": "AMERICAN LEGION RIDERS POST 63",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312478845",
+              "name": "AMERICAN LEGION CHARITIES, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313655119",
+              "name": "AMERICAN LEGION MOORE POST 184 FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312587262",
+              "name": "THE AMERICAN LEGION DEPARTMENT OF FLORIDA",
+              "legalNameStatus": "legal in use"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "Lightcone Infrastructure Inc",
+          "phase": "rows",
+          "paged": false,
+          "rows": [
+            {
+              "id": "4312334247",
+              "name": "LEXINGTON CEMETERY ASSOCIATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312478845",
+              "name": "AMERICAN LEGION CHARITIES, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312284075",
+              "name": "AMERICAN LEGION AUXILIARY FOUNDATION, INC.",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312077939",
+              "name": "THE LEGION OF CHRIST INCORPORATED",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4300593293",
+              "name": "THE AMERICAN LEGION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313713163",
+              "name": "LEXINGTON FUND",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312587692",
+              "name": "AMERICAN LEGION DEPARTMENT OF OKLAHOMA, INC",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4312587262",
+              "name": "THE AMERICAN LEGION DEPARTMENT OF FLORIDA",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313655119",
+              "name": "AMERICAN LEGION MOORE POST 184 FOUNDATION",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4313887989",
+              "name": "AMERICAN LEGION RIDERS POST 63",
+              "legalNameStatus": "legal in use"
+            },
+            {
+              "id": "4512734927",
+              "name": "CARMEN RUTH LEIGHTON"
+            },
+            {
+              "id": "4512922436",
+              "name": "CARMEN RUTH LEIGHTON"
+            },
+            {
+              "id": "4300590971",
+              "name": "ADA AREA LIGHTING PROJECT, INC."
+            },
+            {
+              "id": "4512818665",
+              "name": "CARMEN RUTH LEIGHTEN"
+            }
+          ],
+          "assisted": false
+        },
+        {
+          "term": "infrastructure",
+          "phase": "empty",
+          "paged": false,
+          "rows": [],
+          "assisted": false
+        }
+      ]
+    },
+    "provenance": [
+      {
+        "term": "lightcone infrastructure",
+        "query_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\01-QUERY.json",
+        "query_sha256": "ccdec6c94f690ec4bdd26360ebb2fc2eb7ed9956b67911c80fc7bd73d0381bd8",
+        "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\01-RESULT.html",
+        "original_sha256": "527fb39ae73bd95e2b0333fa55e0f5af5392bd36d67dcdbb18604623c2cbb1a8",
+        "original_png": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\01-RESULT.png",
+        "png_sha256": "ebd6b59d65268ae94e73acc11ceaf8b35c57b20943cfc36cc74472e5c5fa57a6",
+        "captured_at": "2026-12-28T03:43:02.086Z",
+        "sanitized_visible_fixture": "lightcone-01.html",
+        "sanitized_sha256": "4a684f578fd011980f3df8662b6e9e6de1e0b40575de63b95364d004993c6987",
+        "rows": 7
+      },
+      {
+        "term": "Lightcone Infrastructure Inc",
+        "query_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\02-QUERY.json",
+        "query_sha256": "7f211ca12639b577a4129af321d418d6ddef5115115527324d379391dbe092e0",
+        "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\02-RESULT.html",
+        "original_sha256": "0d836a26309ad3e1921d5c9eb6d1245a702412607224cae2793315267929fce1",
+        "original_png": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\02-RESULT.png",
+        "png_sha256": "c45f49ec9efa2a2177e38da86ddb01ae3fc23a96ad4b6f6d50f50aa47aed1651",
+        "captured_at": "2026-12-28T03:43:26.911Z",
+        "sanitized_visible_fixture": "lightcone-02.html",
+        "sanitized_sha256": "dd2bde11bed1a3fcdab72abe323df0541ceb3eb2472cd1a1851dd3476987f4aa",
+        "rows": 14
+      },
+      {
+        "term": "infrastructure",
+        "query_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\03-QUERY.json",
+        "query_sha256": "51724c1d0e6715805da5c42b8d1956c45ac9abf61bd274aa2dba8fcfd20b4582",
+        "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\03-RESULT.html",
+        "original_sha256": "8c13be1ed958074f7cd74fa4746b2db4827be2b2ebebb6ab9e6a9a6f7515d338",
+        "original_png": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\lightcone\\03-RESULT.png",
+        "png_sha256": "5c1042bd06b415f86b30d7b745266dee2ef9a524cc1c5d5febf517bd79d3fa43",
+        "captured_at": "2026-12-28T03:44:01.496Z",
+        "sanitized_visible_fixture": "lightcone-03.html",
+        "sanitized_sha256": "d01ab43fc3538da8c01b0060ac45356299dc979cf581306aa715b0a6f3fcf6ab",
+        "rows": 0
+      }
+    ],
+    "expected_status": "Not Registered",
+    "backend_result": {
+      "state": "OK",
+      "ein": "920861538",
+      "organization_name": "Lightcone Infrastructure Inc.",
+      "status": "Not Registered",
+      "success": true,
+      "reason_code": "OK_NO_MATCH_ON_THREE_FIRST_PAGES",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "No matching Oklahoma filing appeared on the first page of any planned search: lightcone infrastructure / Lightcone Infrastructure Inc / infrastructure.",
+      "search_history_url": "/state-evidence/67a2c5af4dc3861daf6fad4adbf9affcb71a328a050da139f53c1d88d4c4382b/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot"
+    },
+    "assembled_client_replay": {
+      "passed": true,
+      "sourceRows": 1,
+      "lookupCalls": 1,
+      "firstPublishedStatus": "Not Registered",
+      "finalStatus": "Not Registered",
+      "finalLabel": "Not Registered",
+      "inRunRecovery": false,
+      "firstOutcomePreserved": true,
+      "duplicatePostRunPrevented": false
+    },
+    "network_blocked": true,
+    "passed": true
+  },
+  {
+    "organization": {
+      "name": "NumFOCUS, Inc.",
+      "ein": "454547709",
+      "identity_source": "https://numfocus.org/wp-content/uploads/2023/11/numfocus_990_taxform_2022.pdf"
+    },
+    "scope": {
+      "alternate_names": [],
+      "ein": "454547709",
+      "expires": 1798430394.682187,
+      "first_page_limit": 3,
+      "id": "6649f8f7-0e7f-4037-85c6-9c28ef5fe3fb",
+      "issued": 1798429794.682187,
+      "kind": "ok-first-pass-v1",
+      "name": "NumFOCUS, Inc.",
+      "terms": [
+        "Numfocus",
+        "NumFOCUS, Inc"
+      ],
+      "version": "2026.09.29.1-staging"
+    },
+    "outcome": {
+      "phase": "complete",
+      "receipts": [
+        {
+          "term": "Numfocus",
+          "phase": "empty",
+          "paged": false,
+          "rows": [],
+          "assisted": false
+        },
+        {
+          "term": "NumFOCUS, Inc",
+          "phase": "empty",
+          "paged": false,
+          "rows": [],
+          "assisted": false
+        }
+      ]
+    },
+    "provenance": [
+      {
+        "term": "Numfocus",
+        "query_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\numfocus\\01-QUERY.json",
+        "query_sha256": "1a6801557e4e8f602fd9215ff633317684ea84bf7942dae2cc048b08e2e35208",
+        "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\numfocus\\01-RESULT.html",
+        "original_sha256": "d152e4db559638b08f11a44a7441869cc8fc9d50da8342289e4797e264285a62",
+        "original_png": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\numfocus\\01-RESULT.png",
+        "png_sha256": "bdfd9e7011e06ea2d8449810eb8f83deb53a5f57c9de6d638d54d0b526033866",
+        "captured_at": "2026-12-28T03:46:05.621Z",
+        "sanitized_visible_fixture": "numfocus-01.html",
+        "sanitized_sha256": "dbba3079cd8331da3502ac858d899fd72f1ada638b1fb6f25295c41e79db4220",
+        "rows": 0
+      },
+      {
+        "term": "NumFOCUS, Inc",
+        "query_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\numfocus\\02-QUERY.json",
+        "query_sha256": "9a4d25744f015a6382d0092e284cc0d05f3232bb3ccf89e8de01926b7435d434",
+        "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\numfocus\\02-RESULT.html",
+        "original_sha256": "a4c44107e708a1f8ef2a9c9b17cfed4eb858fa17614e043f5a7a9ac3f10bb4ac",
+        "original_png": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\numfocus\\02-RESULT.png",
+        "png_sha256": "bdfd9e7011e06ea2d8449810eb8f83deb53a5f57c9de6d638d54d0b526033866",
+        "captured_at": "2026-12-28T03:46:31.008Z",
+        "sanitized_visible_fixture": "numfocus-02.html",
+        "sanitized_sha256": "dbba3079cd8331da3502ac858d899fd72f1ada638b1fb6f25295c41e79db4220",
+        "rows": 0
+      }
+    ],
+    "expected_status": "Not Registered",
+    "backend_result": {
+      "state": "OK",
+      "ein": "454547709",
+      "organization_name": "NumFOCUS, Inc.",
+      "status": "Not Registered",
+      "success": true,
+      "reason_code": "OK_COMPLETED_EMPTY_SEARCHES",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "Oklahoma returned no records for each completed search. The search history lists the terms used.",
+      "search_history_url": "/state-evidence/add81a4e7e6bf89603e7127c4e23b36154217485b14e7b714bb13a2d6fecae30/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot"
+    },
+    "assembled_client_replay": {
+      "passed": true,
+      "sourceRows": 1,
+      "lookupCalls": 1,
+      "firstPublishedStatus": "Not Registered",
+      "finalStatus": "Not Registered",
+      "finalLabel": "Not Registered",
+      "inRunRecovery": false,
+      "firstOutcomePreserved": true,
+      "duplicatePostRunPrevented": false
+    },
+    "network_blocked": true,
+    "passed": true
+  },
+  {
+    "organization": {
+      "name": "TalkingPoints",
+      "ein": "474616102",
+      "identity_source": "User-provided December23 organization results table"
+    },
+    "scope": {
+      "alternate_names": [],
+      "ein": "474616102",
+      "expires": 1798430394.682187,
+      "first_page_limit": 3,
+      "id": "6c5fb169-27d2-4a88-b4b0-89391d193129",
+      "issued": 1798429794.682187,
+      "kind": "ok-first-pass-v1",
+      "name": "TalkingPoints",
+      "terms": [
+        "TalkingPoints",
+        "TalkingPoints Inc"
+      ],
+      "version": "2026.09.29.1-staging"
+    },
+    "outcome": {
+      "phase": "complete",
+      "receipts": [
+        {
+          "term": "TalkingPoints",
+          "phase": "empty",
+          "paged": false,
+          "rows": [],
+          "assisted": false
+        },
+        {
+          "term": "TalkingPoints Inc",
+          "phase": "empty",
+          "paged": false,
+          "rows": [],
+          "assisted": false
+        }
+      ]
+    },
+    "provenance": [
+      {
+        "term": "TalkingPoints",
+        "query_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\talkingpoints\\01-QUERY.json",
+        "query_sha256": "ba25d31cfbcb0383b139f66b5e001e7d8675fe512156b51e4a7b6a17c9f38ed6",
+        "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\talkingpoints\\01-RESULT.html",
+        "original_sha256": "ce94860b661dbd8fe3dd316ba97859c7788f5217926d0d1833ba5109c13384dd",
+        "original_png": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\talkingpoints\\01-RESULT.png",
+        "png_sha256": "40a5767802c7a4fc8cb18e66ecd2911ad581cb8fce0847c03ff6dc4e26766952",
+        "captured_at": "2026-12-28T03:50:06.862Z",
+        "sanitized_visible_fixture": "talkingpoints-01.html",
+        "sanitized_sha256": "dbba3079cd8331da3502ac858d899fd72f1ada638b1fb6f25295c41e79db4220",
+        "rows": 0
+      },
+      {
+        "term": "TalkingPoints Inc",
+        "query_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\talkingpoints\\02-QUERY.json",
+        "query_sha256": "5dce321cba4ba767b70541696d04098bbe1907847405d6c442fcfd9f3853dc2f",
+        "original_file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\talkingpoints\\02-RESULT.html",
+        "original_sha256": "3ee5e41a4c43f9661d635708ac862b509c01d18b818ad4b3438a6f111ee41529",
+        "original_png": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\ok-pagination-diagnosis\\negative-sources\\talkingpoints\\02-RESULT.png",
+        "png_sha256": "bdfd9e7011e06ea2d8449810eb8f83deb53a5f57c9de6d638d54d0b526033866",
+        "captured_at": "2026-12-28T03:50:26.074Z",
+        "sanitized_visible_fixture": "talkingpoints-02.html",
+        "sanitized_sha256": "dbba3079cd8331da3502ac858d899fd72f1ada638b1fb6f25295c41e79db4220",
+        "rows": 0
+      }
+    ],
+    "expected_status": "Not Registered",
+    "backend_result": {
+      "state": "OK",
+      "ein": "474616102",
+      "organization_name": "TalkingPoints",
+      "status": "Not Registered",
+      "success": true,
+      "reason_code": "OK_COMPLETED_EMPTY_SEARCHES",
+      "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "comments": "Oklahoma returned no records for each completed search. The search history lists the terms used.",
+      "search_history_url": "/state-evidence/3b0ae32a035e44be0929cfe5605f156d23a080b0cde5af8ba416ab0084eeb1dd/search-history.pdf",
+      "search_history_capture": "saved_without_state_snapshot"
+    },
+    "assembled_client_replay": {
+      "passed": true,
+      "sourceRows": 1,
+      "lookupCalls": 1,
+      "firstPublishedStatus": "Not Registered",
+      "finalStatus": "Not Registered",
+      "finalLabel": "Not Registered",
+      "inRunRecovery": false,
+      "firstOutcomePreserved": true,
+      "duplicatePostRunPrevented": false
+    },
+    "network_blocked": true,
+    "passed": true
+  }
+]
