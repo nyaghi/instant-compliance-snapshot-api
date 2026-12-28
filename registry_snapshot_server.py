@@ -10814,6 +10814,8 @@ def nc_specific_name_recovery(record, payload, now):
         return False
     record["nc_specific_name_recovery"] = {"attempt": 1,
         "failed_query": dict(query), "reason": reason}
+    from deployment.nc_history_rebind import mark_fresh_session
+    mark_fresh_session(record)
     if expected_license:
         record["nc_specific_name_recovery"]["expected_license"] = expected_license
     return True
@@ -10923,12 +10925,18 @@ def tn_defer_unanswered_detail(record, payload, now):
 
 def final_four_connector_advance(record):
     """Replay only this organization's signed, query-bound source evidence."""
+    from deployment.nc_history_rebind import SessionBindingError
     remaining = record["expires"] - time.time()
     if remaining <= 0:
         return {"phase": "complete", "result": final_four_connector_failure(record, "NY_CONNECTOR_TIMEOUT")}
     def evidence(query):
         for item in record["completed"]:
             if item["query"] == query: return item["evidence"]
+        if record['state'] == 'NC':
+            from deployment.nc_history_rebind import search_before_history
+            rebind = search_before_history(sys.modules[__name__], record, query)
+            if rebind is not None:
+                raise NYConnectorQueryNeeded(rebind)
         raise NYConnectorQueryNeeded(query)
     evidence.name_budget_exhausted = lambda query: (record.get("ein_light_name_limit") is True
         and not any(item["query"] == query for item in record["completed"]))
@@ -10968,7 +10976,7 @@ def final_four_connector_advance(record):
         if followup_ms is not None:
             response["nv_followup_ms"] = followup_ms
         return response
-    except (ValueError, TimeoutError) as exc:
+    except (ValueError, TimeoutError, SessionBindingError) as exc:
         if (record.get("state") == "TN" and record.get("tn_deferred_detail")
                 and str(exc) in {"Tennessee recovery row changed","Tennessee deferred detail was not confirmed"}):
             return {"phase": "complete", "result": final_four_connector_failure(record,"NY_CONNECTOR_REGISTRY_TN_DETAIL_RESPONSE_PENDING")}
@@ -11319,6 +11327,8 @@ def final_four_connector_request(payload, origin):
                     and record["expires"] - now > (15 if record.get("mode") == "sales"
                                                   and reason == "NY_CONNECTOR_NC_SEARCH_NOT_STARTED" else 60)):
                 record["nc_search_recovery"] = {"attempt": 1, "reason": reason}
+                from deployment.nc_history_rebind import mark_fresh_session
+                mark_fresh_session(record)
                 pending["query_id"] = secrets.token_urlsafe(18)
                 pending["history_issued_at"] = time.time()
                 return 200, {"phase": "search", **pending,

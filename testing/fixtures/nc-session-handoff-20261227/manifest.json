@@ -1,0 +1,35 @@
+{
+  "state": "NC",
+  "observed_at": "2026-12-28T01:30:30.893099+00:00",
+  "original_evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis",
+  "prior_build": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+  "loaded_connector": "0.6.155",
+  "fixture_boundary": "Derived, sanitized public source callbacks plus unchanged original profile screenshots. Original packet files remain local with individual hashes in each fixture. No opaque tokens, cookies or credentials copied.",
+  "source_contract": "Completed query-bound ALL_WORDS/STARTS_WITH/EXACT_MATCH charity grids; profile URLs belong to search rows; issued SL/EX and unissued applications; optional document filing history. Guarded detail URL registration belongs to the current owned connector job.",
+  "comparison_with_december20": "Search/card/profile fields and navigation remain compatible with the 103 original-source bundles. No portal migration demonstrated. The CRS defect is master/worker session ownership after automatic recovery.",
+  "independent_source_problem": {
+    "identifier": "EX000186",
+    "url": "https://www.sosnc.gov/online_services/search/charities_profile/5683016",
+    "observed": "Official source displays Warning / Something went wrong; usable SL003439 profile is separate.",
+    "original_capture": "independent-source/CIS-EX000186-warning.json",
+    "sha256": "4805d384936e6d0ac1ac6babaca54109bdf078fa9a70310a57a326a6abd55b3f"
+  },
+  "files": [
+    {
+      "file": "catholic-relief-EX000097.png",
+      "sha256": "b36c62a4e9dd08ac988fc75f1fefc72eca27c8c4e016a1248e31182100543e8c"
+    },
+    {
+      "file": "catholic-relief.json",
+      "sha256": "dafcf6fb3e90636340935e41130d8301effa06186c69e9e1b4d2485185d2810b"
+    },
+    {
+      "file": "communities-in-schools-SL003439.png",
+      "sha256": "047b4a4ee6e2adad3d364fd7683a4e2819a4af5fa6139cd52fd90fb4bf3a3c90"
+    },
+    {
+      "file": "communities-in-schools.json",
+      "sha256": "48c37555a795d19843163cbdbe8d33600545a7e5979b3e1a98d0366345081949"
+    }
+  ]
+}

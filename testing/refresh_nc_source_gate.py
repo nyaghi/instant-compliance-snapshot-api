@@ -13,6 +13,7 @@ from testing.validation_evidence_gate import evaluate
 
 RUNTIME=['registry_snapshot_server.py','deployment/staging_connector/registry-content.js',
          'web-staging/identity-review.js','deployment/nc_selected_history.py',
+         'deployment/nc_history_rebind.py','deployment/nc_rate_limit_recovery.py',
          'deployment/staging_connector/registry-worker.js','deployment/staging_connector/protocol.js']
 CONDITIONS=['positive_matches','completed_negatives','issued_records','unissued_records',
             'known_statuses_and_record_types','aliases_and_legal_name_changes','different_locations',

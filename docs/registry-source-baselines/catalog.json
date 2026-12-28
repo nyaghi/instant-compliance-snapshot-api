@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T23:49:02.488378+00:00",
+  "updated_at": "2026-12-28T01:30:30.893099+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 3,
-  "not_cataloged_states": 35,
+  "cataloged_states": 5,
+  "not_cataloged_states": 33,
   "entries": [
     {
       "state": "AK",
@@ -130,9 +130,10 @@
     },
     {
       "state": "NC",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-28T01:30:30.893099+00:00",
+      "baseline_manifest": "testing/fixtures/nc-session-handoff-20261227/manifest.json",
+      "source_contract": "Completed query-bound ALL_WORDS/STARTS_WITH/EXACT_MATCH charity grids; profile URLs belong to search rows; issued SL/EX and unissued applications; optional document filing history. Guarded detail URL registration belongs to the current owned connector job. No portal migration demonstrated; master session handoff defect and separately verified EX000186 source warning."
     },
     {
       "state": "ND",

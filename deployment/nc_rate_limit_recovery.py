@@ -25,6 +25,8 @@ def authorize(master, record, payload, now):
         return None
     record['nc_search_recovery'] = {'attempt': 1, 'reason': REASON}
     record['nc_rate_limit_recovery'] = {'attempt': 1, 'pause_ms': PAUSE_MS}
+    from deployment.nc_history_rebind import mark_fresh_session
+    mark_fresh_session(record)
     pending['query_id'] = secrets.token_urlsafe(18)
     pending['history_issued_at'] = now
     remaining = max(0, int((record['expires'] - now) * 1000))

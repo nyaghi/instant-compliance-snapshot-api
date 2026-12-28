@@ -1,0 +1,561 @@
+{
+  "boundary": "Extracted actual staging source callbacks; original packets and native pixels retained privately. No source fields substituted. Offline navigation/ownership are modeled. Not additional qualified organizations.",
+  "observed_on": "2026-12-27",
+  "prior_runtime": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+  "connector": "0.6.155",
+  "steps": [
+    {
+      "source_packet": "api-375388-1949.json",
+      "original_sha256": "2fca0f9239a988532446a15c51d82dd67b9e79ebc3958034f11afc40c22038bc",
+      "request": {
+        "action": "start",
+        "state": "NC",
+        "organization_name": "Communities in Schools Inc.",
+        "ein": "581289174",
+        "alternate_names": [
+          "COMMUNITIES IN SCHOOLS INC.",
+          "CITIES IN SCHOOLS, INC.",
+          "Communities In Schools, Inc. (National Office)"
+        ],
+        "mode": "standard"
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "search",
+        "name": "Communities Schools",
+        "search_mode": "ALL_WORDS"
+      }
+    },
+    {
+      "source_packet": "api-375388-1950.json",
+      "original_sha256": "ba9532f6cb6bacdbb2345ddefe737bc06f4ce3e1dd8bfee6b495782e84fecb31",
+      "request": {
+        "action": "advance",
+        "evidence": {
+          "state": "NC",
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "Communities Schools",
+            "search_mode": "ALL_WORDS"
+          },
+          "complete": true,
+          "verification_pending": false,
+          "search_mode": "ALL_WORDS",
+          "total": 40,
+          "rows": [
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL000346",
+              "CSL Legal Name": "Alliance for Children and Youth Communities in Schools of Gaston County, Inc.",
+              "display_name": "Alliance for Children and Youth Communities in Schools of Gaston County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5700206"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active – Filing Extension Granted",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "5/15/2027",
+              "License": "SL003336",
+              "CSL Legal Name": "Children First/Communities in Schools of Buncombe County",
+              "display_name": "Children First/Communities in Schools of Buncombe County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7704366"
+            },
+            {
+              "CSL Type": "In-Process",
+              "Status": "In-Process",
+              "CSL Legal Name": "Communities in Schools, Inc.",
+              "display_name": "Communities in Schools, Inc.",
+              "aliases": [],
+              "License": "",
+              "Expiration Date": "",
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/12091656"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active – Filing Extension Granted",
+              "Expiration Date": "2/15/2027",
+              "Extension End Date": "8/15/2027",
+              "License": "SL003439",
+              "CSL Legal Name": "Communities in Schools",
+              "display_name": "Communities in Schools",
+              "aliases": [
+                "Communities in Schools Rocky Mount Region"
+              ],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7769997"
+            },
+            {
+              "CSL Type": "CSL Exempt Organization",
+              "Status": "CSL Exempt",
+              "License": "EX000186",
+              "CSL Legal Name": "Communities in Schools, Inc.",
+              "display_name": "Communities in Schools, Inc.",
+              "aliases": [],
+              "Expiration Date": "",
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5683016"
+            },
+            {
+              "CSL Type": "CSL Exempt Organization",
+              "Status": "CSL Exempt",
+              "License": "EX001127",
+              "CSL Legal Name": "CIS Academy",
+              "display_name": "Communities in Schools Academy",
+              "aliases": [
+                "CIS Academy"
+              ],
+              "Expiration Date": "",
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7983475"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL006301",
+              "CSL Legal Name": "Communities in Schools of Brunswick County, Inc.",
+              "display_name": "Communities in Schools of Brunswick County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5683021"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2016",
+              "Extension End Date": "1/15/2017",
+              "License": "SL005172",
+              "CSL Legal Name": "Communities in Schools of Cabarrus County, Inc.",
+              "display_name": "Communities in Schools of Cabarrus County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5682922"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL002140",
+              "CSL Legal Name": "Communities in Schools of Caldwell County",
+              "display_name": "Communities in Schools of Caldwell County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5699954"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2027",
+              "License": "SL004633",
+              "CSL Legal Name": "Communities in Schools of Cape Fear, Inc.",
+              "display_name": "Communities in Schools of Cape Fear, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8230036"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2012",
+              "Extension End Date": "1/15/2013",
+              "License": "SL005943",
+              "CSL Legal Name": "Communities in Schools of Carteret County",
+              "display_name": "Communities in Schools of Carteret County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/9454154"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL005272",
+              "CSL Legal Name": "Communities In Schools of Charlotte-Mecklenburg, Inc.",
+              "display_name": "Communities In Schools of Charlotte-Mecklenburg, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/6198989"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active – Filing Extension Granted",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "5/15/2027",
+              "License": "SL001099",
+              "CSL Legal Name": "Communities In Schools of Chatham County",
+              "display_name": "Communities In Schools of Chatham County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5700600"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL005800",
+              "CSL Legal Name": "Communities in Schools of Cleveland County, Inc.",
+              "display_name": "Communities in Schools of Cleveland County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5683017"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2020",
+              "Extension End Date": "1/15/2021",
+              "License": "SL006365",
+              "CSL Legal Name": "Communities In Schools of Cumberland County",
+              "display_name": "Communities In Schools of Cumberland County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/9646447"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired Inactive",
+              "Expiration Date": "11/15/2023",
+              "Extension End Date": "1/15/2024",
+              "License": "SL002192",
+              "CSL Legal Name": "Communities In Schools of Durham, Inc.",
+              "display_name": "Communities In Schools of Durham, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5700690"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2013",
+              "Extension End Date": "1/15/2014",
+              "License": "SL005152",
+              "CSL Legal Name": "Communities in Schools of Forsyth County",
+              "display_name": "Communities in Schools of Forsyth County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8992028"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL005850",
+              "CSL Legal Name": "Communities in Schools of Greater Greensboro, Inc.",
+              "display_name": "Communities in Schools of Greater Greensboro, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5683022"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2014",
+              "Extension End Date": "1/15/2015",
+              "License": "SL006894",
+              "CSL Legal Name": "Communities in Schools of the Great Smoky Mountains",
+              "display_name": "Communities in Schools of the Great Smoky Mountains",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/9817542"
+            },
+            {
+              "CSL Type": "CSL Exempt Organization",
+              "Status": "Expired Exempt",
+              "Expiration Date": "11/15/2014",
+              "Extension End Date": "1/15/2015",
+              "License": "EX004158",
+              "CSL Legal Name": "Communities in Schools of Hertford County",
+              "display_name": "Communities in Schools of Hertford County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/10260787"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL000625",
+              "CSL Legal Name": "Communities in Schools of High Point, Inc.",
+              "display_name": "Communities in Schools of High Point, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5700180"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2016",
+              "Extension End Date": "1/15/2017",
+              "License": "SL003708",
+              "CSL Legal Name": "Communities in Schools of Lee County",
+              "display_name": "Communities in Schools of Lee County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7925446"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL004233",
+              "CSL Legal Name": "Communities in Schools of Lexington/Davidson County, Inc.",
+              "display_name": "Communities in Schools of Lexington/Davidson County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8171333"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Withdrawn",
+              "Expiration Date": "11/15/2025",
+              "Extension End Date": "5/15/2026",
+              "License": "SL015008",
+              "CSL Legal Name": "Communities in Schools of Lincoln County, Inc.",
+              "display_name": "Communities in Schools of Lincoln County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8155625"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2021",
+              "Extension End Date": "1/15/2022",
+              "License": "SL006252",
+              "CSL Legal Name": "Empowering Madison Youth to Succeed",
+              "display_name": "Empowering Madison Youth to Succeed",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8148926"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL007850",
+              "CSL Legal Name": "Communities in Schools of Montgomery County",
+              "display_name": "Communities in Schools of Montgomery County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/10120656"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2027",
+              "License": "SL006137",
+              "CSL Legal Name": "Communities in Schools of North Carolina, Inc.",
+              "display_name": "Communities in Schools of North Carolina, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8932533"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2016",
+              "Extension End Date": "1/15/2017",
+              "License": "SL005988",
+              "CSL Legal Name": "Communities in Schools of Orange County, Inc.",
+              "display_name": "Communities in Schools of Orange County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8153806"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2027",
+              "Extension End Date": "1/15/2028",
+              "License": "SL006046",
+              "CSL Legal Name": "Communities in Schools of Randolph County",
+              "display_name": "Communities in Schools of Randolph County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7826912"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2015",
+              "Extension End Date": "1/15/2016",
+              "License": "SL008442",
+              "CSL Legal Name": "Communities in Schools of Richmond County North Carolina",
+              "display_name": "Communities in Schools of Richmond County North Carolina",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/10392061"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2010",
+              "Extension End Date": "1/15/2011",
+              "License": "SL005853",
+              "CSL Legal Name": "Communities in Schools of Rockingham County",
+              "display_name": "Communities in Schools of Rockingham County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/9429361"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Cancelled",
+              "Expiration Date": "11/15/2017",
+              "Extension End Date": "1/15/2018",
+              "License": "SL005109",
+              "CSL Legal Name": "Communities in Schools Rocky Mount Region",
+              "display_name": "Communities in Schools Rocky Mount Region",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5683020"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL006335",
+              "CSL Legal Name": "Communities in Schools of Rowan County",
+              "display_name": "Communities in Schools of Rowan County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5683019"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2013",
+              "Extension End Date": "1/15/2014",
+              "License": "SL006018",
+              "CSL Legal Name": "Communities In Schools of Rutherford County, Inc.",
+              "display_name": "Communities In Schools of Rutherford County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8162009"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2027",
+              "Extension End Date": "1/15/2028",
+              "License": "SL006049",
+              "CSL Legal Name": "Communities in Schools of Thomasville, Inc.",
+              "display_name": "Communities in Schools of Thomasville, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8166795"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Cancelled",
+              "Expiration Date": "11/15/2011",
+              "Extension End Date": "1/15/2012",
+              "License": "SL004791",
+              "CSL Legal Name": "Communities in Schools of Transylvania County, Inc.",
+              "display_name": "Communities in Schools of Transylvania County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/8742399"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2026",
+              "Extension End Date": "1/15/2027",
+              "License": "SL005791",
+              "CSL Legal Name": "Communities in Schools of Wake County, Inc.",
+              "display_name": "Communities in Schools of Wake County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5683023"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Dissolution",
+              "Expiration Date": "5/15/2020",
+              "Extension End Date": "7/15/2020",
+              "License": "SL005834",
+              "CSL Legal Name": "Communities in Schools of Wilkes County, Inc.",
+              "display_name": "Communities in Schools of Wilkes County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5683024"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "11/15/2016",
+              "Extension End Date": "1/15/2017",
+              "License": "SL009302",
+              "CSL Legal Name": "Communities in Schools of Wilson County",
+              "display_name": "Communities in Schools of Wilson County",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/10756173"
+            },
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Current Active",
+              "Expiration Date": "11/15/2027",
+              "License": "SL004983",
+              "CSL Legal Name": "Communities Supporting Schools of Wayne County, Inc.",
+              "display_name": "Communities Supporting Schools of Wayne County, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7052988"
+            }
+          ]
+        }
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "detail",
+        "identifier": "SL003439",
+        "url": "https://www.sosnc.gov/online_services/search/charities_profile/7769997",
+        "history": "profile"
+      }
+    },
+    {
+      "source_packet": "api-375388-1951.json",
+      "original_sha256": "9f25c33e608c4691e1699eda94eaea7a645932c3b3e30b0108857e45d1607166",
+      "request": {
+        "action": "advance",
+        "evidence": {
+          "query": {
+            "state": "NC",
+            "operation": "detail",
+            "identifier": "SL003439",
+            "url": "https://www.sosnc.gov/online_services/search/charities_profile/7769997",
+            "history": "profile"
+          },
+          "complete": true,
+          "fields": {
+            "Name": "Communities in Schools",
+            "Status": "Current Active – Filing Extension Granted",
+            "Registration #": "SL003439",
+            "CSL Exemption Type": "Not CSL Exempt",
+            "Expiration Date": "2/15/2027",
+            "Last Application Date": "10/18/2026",
+            "Extension End Date": "8/15/2027",
+            "Street": "2345 Crystal Dr Ste 700",
+            "City": "Arlington",
+            "State": "VA",
+            "Zip": "22202",
+            "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7769997"
+          }
+        }
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "detail",
+        "identifier": "EX000186",
+        "url": "https://www.sosnc.gov/online_services/search/charities_profile/5683016",
+        "history": "profile"
+      }
+    },
+    {
+      "source_packet": "api-375388-1952.json",
+      "original_sha256": "ed1006c0425a6a49d7b89af70828b8c79dd23cc6f49e19804fcac559e7c11755",
+      "request": {
+        "action": "fail",
+        "reason": "NY_CONNECTOR_REGISTRY_NC_PROFILE_SOURCE_ERROR"
+      },
+      "next_query": null
+    }
+  ],
+  "snapshots": [
+    {
+      "query": {
+        "state": "NC",
+        "operation": "detail",
+        "identifier": "SL003439",
+        "url": "https://www.sosnc.gov/online_services/search/charities_profile/7769997",
+        "history": "profile"
+      },
+      "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/7769997",
+      "public_text": "skip to main content\n\nOfficial website of the State of North Carolina\n\nHere's how you know\nSecretary of State\nElaine F. Marshall\nDivisions\nPrograms\nAgency Information\nOnline Services\nForms\nSite Map\nSupport\nHelp\nAbout\nAlerts\nContact\nFees\nFAQs\nNews\nSearch\nSign In\nHome  Charities  Search  Charitable Organization\nCharitable Organization\nName:  Communities in Schools\nAddress\n2345 Crystal Dr Ste 700\nArlington, VA  22202\nPhone:  (703) 519-8999\nFax:  None\nContact:  AK Sharma\nContact Title:  Chief Operating Officer/Acting CFO\nStatus:  Current Active – Filing Extension Granted\nRegistration #: SL003439\n501c Type:  501(c)(3) Charitable Organization\nCSL Exemption Type:  Not CSL Exempt\nExpiration Date:  2/15/2027\nLast Application Date:  10/18/2026\nExtension End Date:  8/15/2027\nDocument Filings\nContract Information\nCampaign Solicitation\nCampaign Final Reports\nUpload An extension Request\nFile A Renewal Online\nReturn to top\nOther Agencies\nNC Gov\nState Board of Elections\nNorth Carolina Birth Certificate Information\nNorth Carolina State Bar\nNorth Carolina Department of Commerce\nNorth Carolina Department of Revenue\nAll North Carolina Government Organizations\nLinks of Interest\nNational Association of Secretaries of State\nIntellectual Property\nNASAA - North American Securities Administrators Association\nNorth Carolina Consular Corps\nSecretary of State Disclaimer & Privacy\n\nHours of Operation Monday - Friday 8:00 am - 5:00 pm\n\nNorth Carolina Secretary of State's Office\n\nContact Us\n\n919-814-5400\nSupport\nDivision Directory",
+      "captured_at": 1798420466.193,
+      "capture_ms": 224,
+      "image_file": "communities-in-schools-SL003439.png",
+      "image_sha256": "047b4a4ee6e2adad3d364fd7683a4e2819a4af5fa6139cd52fd90fb4bf3a3c90"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "boundary": "Extracted actual staging source callbacks; original packets and native pixels retained privately. No source fields substituted. Offline navigation/ownership are modeled. Not additional qualified organizations.",
+  "observed_on": "2026-12-27",
+  "prior_runtime": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+  "connector": "0.6.155",
+  "steps": [
+    {
+      "source_packet": "api-375388-1933.json",
+      "original_sha256": "a7b7dc507fb283b77086bc069c9199a93e33aa2b2c0b128e1fbefc50a56ed075",
+      "request": {
+        "action": "start",
+        "state": "NC",
+        "organization_name": "CATHOLIC RELIEF SERVICES-UNITED STATES CONFERENCE OF CATHOLIC BISHOPS",
+        "ein": "135563422",
+        "alternate_names": [
+          "CATHOLIC RELIEF SERVICES-UNITED STATES CONFERENCE OF CATHOLIC BISHOPS",
+          "CATHOLIC RELIEF SERVICES - UNITED STATES CONFERENCE OF CATHOLIC BISHOPS",
+          "CATHOLIC RELIEF SERVICES - UNITED STATES CONFERENCE CATHOLIC BISHOPS",
+          "CATHOLIC RELIEF SERVICES - USCCB",
+          "Catholic Relief Services",
+          "CATHOLIC RELIEF SERVICES- U.S. CATHOLIC CONFERENCE",
+          "CRS"
+        ],
+        "mode": "standard"
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "search",
+        "name": "CATHOLIC RELIEF",
+        "search_mode": "ALL_WORDS"
+      }
+    },
+    {
+      "source_packet": "api-375388-1935.json",
+      "original_sha256": "0440706c2c2323039cb8f1c042846e1ac1dafe1e053cc7972626daf3a01c346d",
+      "request": {
+        "action": "advance",
+        "evidence": {
+          "state": "NC",
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "CATHOLIC RELIEF",
+            "search_mode": "ALL_WORDS"
+          },
+          "complete": true,
+          "verification_pending": false,
+          "search_mode": "ALL_WORDS",
+          "total": 1,
+          "rows": [
+            {
+              "CSL Type": "CSL Exempt Organization",
+              "Status": "CSL Exempt",
+              "License": "EX000097",
+              "CSL Legal Name": "Catholic Relief Services - US Conference of Catholic Bishops",
+              "display_name": "Catholic Relief Services - US Conference of Catholic Bishops",
+              "aliases": [],
+              "Expiration Date": "",
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529"
+            }
+          ]
+        }
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "detail",
+        "identifier": "EX000097",
+        "url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529",
+        "history": "profile"
+      }
+    },
+    {
+      "source_packet": "api-375388-1936.json",
+      "original_sha256": "7d04c0d425ed4f29b3d7604287cde35163224daa1c8d9a93e81324970b092ab7",
+      "request": {
+        "action": "advance",
+        "evidence": {
+          "query": {
+            "state": "NC",
+            "operation": "detail",
+            "identifier": "EX000097",
+            "url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529",
+            "history": "profile"
+          },
+          "complete": true,
+          "fields": {
+            "Name": "Catholic Relief Services - US Conference of Catholic Bishops",
+            "Status": "CSL Exempt",
+            "Registration #": "EX000097",
+            "CSL Exemption Type": "131F-3(1) Religious Institution",
+            "Last Application Date": "3/25/2003",
+            "Expiration Date": "",
+            "Street": "209 W Fayette St",
+            "City": "Baltimore",
+            "State": "MD",
+            "Zip": "21201-3403",
+            "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529"
+          }
+        }
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "search",
+        "name": "STATES CONFERENCE",
+        "search_mode": "ALL_WORDS"
+      }
+    },
+    {
+      "source_packet": "api-375388-1937.json",
+      "original_sha256": "b9d74ce59fd3c8fd3289d355985f591ca3a6d74bb47d14f4218b282d7b4b7611",
+      "request": {
+        "action": "advance",
+        "evidence": {
+          "state": "NC",
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "STATES CONFERENCE",
+            "search_mode": "ALL_WORDS"
+          },
+          "complete": true,
+          "verification_pending": false,
+          "search_mode": "ALL_WORDS",
+          "total": 1,
+          "rows": [
+            {
+              "CSL Type": "Charitable Organization",
+              "Status": "Expired License",
+              "Expiration Date": "5/15/2014",
+              "Extension End Date": "7/15/2014",
+              "License": "SL000550",
+              "CSL Legal Name": "Southern Conference, Veterans of Foreign Wars of the United States, Inc.",
+              "display_name": "Southern Conference, Veterans of Foreign Wars of the United States, Inc.",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/5698947"
+            }
+          ]
+        }
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "search",
+        "name": "USCCB"
+      }
+    },
+    {
+      "source_packet": "api-375388-1938.json",
+      "original_sha256": "ea4ca0195e82fd1db04668983c86ca2078fc3fdcbcaef818c3e9d78063973402",
+      "request": {
+        "action": "advance",
+        "evidence": {
+          "state": "NC",
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "USCCB"
+          },
+          "complete": true,
+          "verification_pending": false,
+          "search_mode": "STARTS_WITH",
+          "total": 0,
+          "rows": []
+        }
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "search",
+        "name": "CRS"
+      }
+    },
+    {
+      "source_packet": "api-375388-1939.json",
+      "original_sha256": "6522fecd6e1f676f5408c70e5e24bf3a1b3d35a3206454de3aef4be83e91e081",
+      "request": {
+        "action": "fail",
+        "reason": "NY_CONNECTOR_NC_RATE_LIMITED"
+      },
+      "next_query": {
+        "name": "CRS",
+        "operation": "search",
+        "state": "NC"
+      }
+    },
+    {
+      "source_packet": "api-375388-1940.json",
+      "original_sha256": "c3ce96e2fbd25023fb528e067b64748b53dd3c638a60209db59dc6ba8a3fce8d",
+      "request": {
+        "action": "advance",
+        "evidence": {
+          "state": "NC",
+          "query": {
+            "name": "CRS",
+            "operation": "search",
+            "state": "NC"
+          },
+          "complete": true,
+          "verification_pending": false,
+          "search_mode": "STARTS_WITH",
+          "total": 1,
+          "rows": [
+            {
+              "CSL Type": "CSL Exempt Organization",
+              "Status": "Expired Exempt",
+              "Expiration Date": "11/15/2019",
+              "Extension End Date": "1/15/2020",
+              "License": "EX007817",
+              "CSL Legal Name": "CRS Learning Center",
+              "display_name": "CRS Learning Center",
+              "aliases": [],
+              "profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/15346655"
+            }
+          ]
+        }
+      },
+      "next_query": {
+        "state": "NC",
+        "operation": "detail",
+        "identifier": "EX000097",
+        "url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529",
+        "history": "selected"
+      }
+    },
+    {
+      "source_packet": "api-375388-1941.json",
+      "original_sha256": "acd9ab208ea102be9805fb1e21aba5d54d1363a5bfb0a21af58f1f7fd632545a",
+      "request": {
+        "action": "fail",
+        "reason": "NY_CONNECTOR_INVALID_SEQUENCE"
+      },
+      "next_query": null
+    }
+  ],
+  "snapshots": [
+    {
+      "query": {
+        "state": "NC",
+        "operation": "detail",
+        "identifier": "EX000097",
+        "url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529",
+        "history": "profile"
+      },
+      "source_url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529",
+      "public_text": "skip to main content\n\nOfficial website of the State of North Carolina\n\nHere's how you know\nSecretary of State\nElaine F. Marshall\nDivisions\nPrograms\nAgency Information\nOnline Services\nForms\nSite Map\nSupport\nHelp\nAbout\nAlerts\nContact\nFees\nFAQs\nNews\nSearch\nSign In\nHome  Charities  Search  CSL Exempt Organization\nCSL Exempt Organization\nName:  Catholic Relief Services - US Conference of Catholic Bishops\nAddress\n209 W Fayette St\nBaltimore, MD  21201-3403\nPhone:  (800) 736-3467\nFax:  None\nStatus:  CSL Exempt\nRegistration #: EX000097\n501c Type:  501(c)(3) Charitable Organization\nCSL Exemption Type:  131F-3(1) Religious Institution\nLast Application Date:  3/25/2003\nDocument Filings\nContract Information\nCampaign Solicitation\nCampaign Final Reports\nUpload An extension Request\nFile an Exemption Renewal Online\nFile an Exemption Renewal Online\nReturn to top\nOther Agencies\nNC Gov\nState Board of Elections\nNorth Carolina Birth Certificate Information\nNorth Carolina State Bar\nNorth Carolina Department of Commerce\nNorth Carolina Department of Revenue\nAll North Carolina Government Organizations\nLinks of Interest\nNational Association of Secretaries of State\nIntellectual Property\nNASAA - North American Securities Administrators Association\nNorth Carolina Consular Corps\nSecretary of State Disclaimer & Privacy\n\nHours of Operation Monday - Friday 8:00 am - 5:00 pm\n\nNorth Carolina Secretary of State's Office\n\nContact Us\n\n919-814-5400\nSupport\nDivision Directory",
+      "captured_at": 1798420367.456,
+      "capture_ms": 201,
+      "image_file": "catholic-relief-EX000097.png",
+      "image_sha256": "b36c62a4e9dd08ac988fc75f1fefc72eca27c8c4e016a1248e31182100543e8c"
+    }
+  ]
+}

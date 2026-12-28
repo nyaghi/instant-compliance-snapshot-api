@@ -1,0 +1,2421 @@
+{
+  "release": "29.2ACF",
+  "observed_at": "2026-12-28T01:33:14.480049+00:00",
+  "local_gate_passed": true,
+  "qualified_organizations": 103,
+  "distinct_eins": 103,
+  "test_mode": "Offline replay of independently captured original NC source DOM, native pixels and identity receipts; not fresh live verification.",
+  "synthetic_inputs_counted": 0,
+  "required_source_conditions": [
+    "positive_matches",
+    "completed_negatives",
+    "issued_records",
+    "unissued_records",
+    "known_statuses_and_record_types",
+    "aliases_and_legal_name_changes",
+    "different_locations",
+    "filing_histories",
+    "conflicting_identities",
+    "competing_records",
+    "missing_fields",
+    "pagination",
+    "source_blocks",
+    "automatic_recovery",
+    "signed_confirmation",
+    "educational_exemption",
+    "incomplete_search"
+  ],
+  "condition_counts": {
+    "issued_records": 89,
+    "filing_histories": 92,
+    "unissued_records": 9,
+    "known_statuses_and_record_types": 91,
+    "competing_records": 19,
+    "positive_matches": 87,
+    "signed_confirmation": 8,
+    "abbreviated_names": 1,
+    "different_locations": 92,
+    "incomplete_search": 5,
+    "missing_fields": 18,
+    "source_blocks": 8,
+    "completed_negatives": 10,
+    "application_date_differs_from_renewal": 1,
+    "pagination": 3,
+    "aliases_and_legal_name_changes": 3,
+    "educational_exemption": 3,
+    "automatic_recovery": 3,
+    "conflicting_identities": 3
+  },
+  "missing_conditions": [],
+  "condition_shortfalls": {},
+  "candidate_runtime_sha256": {
+    "registry_snapshot_server.py": "b6caa329598005871aaa3f97c3b994489d2d724e22569d0d466790f38cbccd07",
+    "deployment/staging_connector/registry-content.js": "c56f90d618655a58119baae6c823d634f25b8ca50aeded4a7544e4a908211a7a",
+    "web-staging/identity-review.js": "3be78a980f8469430e2fee12bc99aa945738157c9ad84029a035308694c97fb4",
+    "deployment/nc_selected_history.py": "3ecc8eb3aa9f9c04089adc25486ca333ced5a60a6933ce058f0ea6ef86c15d6e",
+    "deployment/nc_history_rebind.py": "d4c096893a8f1b9cfbd2494cffc69a93b8459aa234016ae298628a454a0b05c8",
+    "deployment/nc_rate_limit_recovery.py": "6c372547051e4d46d4e8c46affb30dc5b90d39f51068dca95a6f13b4f30f28bf",
+    "deployment/staging_connector/registry-worker.js": "8554aa5303c859d47368d26eaffdfc8369bb5c504cc0f5a6437d58896256f8e2",
+    "deployment/staging_connector/protocol.js": "bd34af9cc2c610249854062813b5d097072307f3ca624ab725182014046df2e2"
+  },
+  "deployed_runtime_files": {
+    "registry_snapshot_server.py": "a1c4131bfb44f59bf1f317e9fce1a62726596723b3327b9b6b83af5496f8a239",
+    "deployment/al_final_empty.py": "74180c6a9bfc5fa177abcb9fa9d0cb930cc571448842ac91455a490e649e8a8d",
+    "deployment/alerts.py": "c0fe5c662ad5b99fd2e6259de91bdf862097ebfee770aebf5e66b4549783a6c3",
+    "deployment/alerts_browser.py": "abf5d5da59f0d7629754e8f4aa4e458dd3c591907250b89cb7db77801913afa7",
+    "deployment/alerts_matches.py": "03174cdde849c52ce19bf18c2d303d1d29e4ff0c0ec145398db211928341feee",
+    "deployment/alias_ownership.py": "52779ac37711a2e42c56749a68b0c1afcd865c14c87c43ee9545275d2c20fdae",
+    "deployment/ar_open_evidence.py": "b353f38ee0c4a74405235ff65ef568a6690076e63676983510e6c74b21b3fd1b",
+    "deployment/ar_returned_rows.py": "5b37e242a16eb1bbe0900330d8914cb0e26c38b446eb9291f98e9b669dc0b08d",
+    "deployment/browser_pool.py": "f04f17df56b0dcd361b3c49a711ea5f077a669f7995231d70c7c109188f89ecc",
+    "deployment/ca_accepted_renewal.py": "12e7d4e726737349177e6530010ac5b2c306f205b05811a757b1f17d7ec42a12",
+    "deployment/ca_documented_identity.py": "827fcd2b0402404f711586faf049cd377269ae881fc7dd9dea5d11fd6bbec7a4",
+    "deployment/ca_nonregistration.py": "ed626e763597936f8313c9e78d1f771921ffdb225037624fdbcc2129d556f161",
+    "deployment/ca_record_identity.py": "a78dcab1de4afd15328ad449d37d5c0daed3f27f0fa3da95aa3eba9dadfa60fa",
+    "deployment/ca_registration_extract.py": "5f71a282576b66a61428a9ba411fed6470642f410f23dea060109864bb8c1994",
+    "deployment/ca_review_evidence.py": "22cd7a16e45da4f2477bf8158d53f7920bdb99faf1d6ffdbf9c6595b21a8b254",
+    "deployment/capacity_trial.py": "6f5eecc6ac54e65d51bd9db0e80111b3511b1996e3cb91aac55a8487f6168134",
+    "deployment/casey_state_repairs.py": "f5a0e0b21b2bb85f290646ef0de4d80af78555330c27021e538910509fee034f",
+    "deployment/checks_completed.py": "94bb11c5036dddb2bdb606c39b925725acd616119e1b0dc7af3cc1112699d9a8",
+    "deployment/co_budget.py": "fb5bb88704ac805bac767fa9cdcb934cf66e9022f8dcf48f422936383b1ddefe",
+    "deployment/co_dataset_evidence.py": "51e3ca9d7725a2dd1658edddaab653108356ec838dec743b238a5994c9f5206f",
+    "deployment/completed_response_history.py": "bdd7b5fc3e68b9f47e310949b7403e7cda760d94a511cc8c7cbf6c16ee44cef2",
+    "deployment/compliance_package.py": "c656eeed72e9eb5ab0d50c132dc95fc996a69b844c9058d325c859e5511e4770",
+    "deployment/connector_release.py": "533ee01c4b183ec836c14a16f617b8665be9e5f3961b455431cd98e86ae5a8bf",
+    "deployment/corroborated_identity.py": "66ad1a914d3bfb1b12a584384d7816cd775f80e14ef9fece6b83c598a3ea38c6",
+    "deployment/ct_budget.py": "f2ff5f3aaa2293bbb524b544906330ad695cac24ae99823bab79babaf1a9dc61",
+    "deployment/dataset_row_history.py": "80cc6e5235be607138cb6161b27c83e0062ea8c1067829f7e1d8517a5229b24a",
+    "deployment/dc_boss_discovery.py": "0e2b86dbb9f80bf0fb1f90f7f041cb8d9c3494139f4f792d16cb400b348e5841",
+    "deployment/dc_boss_evidence.py": "ae710456145534a4a6adf9b93e629ca7808d1077e2f1b8cd1b9c209c9bce9eb9",
+    "deployment/dc_candidate_feature.py": "89fd4de5ce942fa88d9b504d3a278c8be6ea142dfb8b9d57dc3d0f49089e0516",
+    "deployment/dc_corporate_continuity.py": "cff7017febf72c398be309cef5432ac9300044b21e229555c690ec4744c2bb35",
+    "deployment/dc_linked_identity.py": "3156e5c8859cf9bf369fc515e2b0a7eb7ca1079aa4533c6cc973b6dbd2a17e28",
+    "deployment/dc_native_capture.py": "8a30f657778bcfc4c11cf03996354afe7ccea2c3beb6fc9391f2a16d1fb695d8",
+    "deployment/dc_native_evidence.py": "40810b3c698008ab903f696143bc50e47e1ec9e25b7c86bd5750367445a13545",
+    "deployment/dc_period_reconciliation.py": "dfa353ba4fcc2cfaf2246f78fd9732c4d7853dc24df0d7ab9276f75ee2a7747d",
+    "deployment/dc_review_evidence.py": "447bbc6401610277421c51cfaafb25f80e2c7ae17f08c3a6aa08d3ecfef8b06e",
+    "deployment/dc_transport_diagnostics.py": "f51049b26da08d395b1eaafd32f9db15db7cd5e5b5bd53b8bb0a5d0310706512",
+    "deployment/desktop_source_evidence.py": "69915425b7e1ac6c9d9d3ff00e2a940b4d81c6ee442ed0776c2d3cb84cc2c4cd",
+    "deployment/downloadable_evidence_integrity.py": "a41b4b710dbc68fb9c58fefd6269003bbda02bab0404a5ba7128b5aea7901629",
+    "deployment/durable_queue.py": "07433dff3ce1a978f67d2c860177b291f9e9aaa31c3b3f0c59d3f1f13f02cfab",
+    "deployment/engine_preload.py": "263ee26cb14d90f38948c56760adfd468f2c99790db1197469012e45ed0b2973",
+    "deployment/fl_access_diagnostics.py": "b3282f52f16a876ca11f8db186b0024fea8a57ed392c400fe329a11069ab54ac",
+    "deployment/fl_initial_recovery.py": "f58be50aa014d4f948db18bb329b227ea5cab6b6517685fff9c908debb2029ed",
+    "deployment/fl_license_proof.py": "0f96b7ef988479dcd8e65815338239eda6e0e25f2847a4a1383da37bc5190749",
+    "deployment/fl_registry_migration.py": "2fcc23e7ced70c4154407d08e56f57989ae66e309b4c539e7423b40975141409",
+    "deployment/fl_response_evidence.py": "dd3e17a3305104ec568a17777059abb91012a5790b9eaedee16b70963e1487bd",
+    "deployment/gate28_repairs.py": "a2ce282eecc60dab8357aabde10daa74556fd2972703d2fc2bccb74cae51074f",
+    "deployment/gate41_repairs.py": "3c17671741de1bb6080acd55de4b8e74b645bb6a0e2061dbf7d0988c39ba88b7",
+    "deployment/gate52_repairs.py": "ad2d4a0a68eb45be455cc8b0744586dd0bc0bd0dce2e8e43659fcb93408fa33c",
+    "deployment/gate55_repairs.py": "0ecf0d4503dfa80c67107f9fcd6e605beb997c9abdefbba1fdc8e797d705c427",
+    "deployment/gates2930_repairs.py": "847f9bb2473540c24a2658d8f7c53a36342ef415ce091c3d7e81e1a6a51d1e4f",
+    "deployment/gates3133_repairs.py": "29100f152b33b6b96215a9f8c08fda7e93ab8e23b1001f66b8f9504b720845f1",
+    "deployment/gates4243_repairs.py": "70f6051ba31931fa10adcd58caee7d8368dd046c2ef9cde1035d377e5066930a",
+    "deployment/group_identity_review.py": "ad4c72e22afa1e745cebfdaf7660e5d4361f6648c4d8b8797aaf5aeb4451a10b",
+    "deployment/history_returned_rows.py": "e68ffb6dba500ef65092deedec4c51785623b0fc421946323e67ae94beeea5da",
+    "deployment/identity_evidence.py": "2f56df2cc8e4909e310cd549c3bd6cbb843e18cccebb7a2d6a77cb102cf1b21f",
+    "deployment/initial_source_access.py": "3c2ec84f62cf06f53709422e49f64fad0808770d22f632eef444e66c06aca748",
+    "deployment/kansas_row_evidence.py": "f86d04f3f9b6c472c885eaa11b6e312ec7f5c4581b3a88c4bec1eb2ba7c54547",
+    "deployment/ky_scanned_calendar.py": "c3c485f41e3a638361ceb9c406f0c9ba301e0c3c2518275c35cdf1b11c0189d8",
+    "deployment/la_original_row.py": "d153d167da639e49445c8d3eb03fff05d4581ce4d7676793adbeca537d51b9a9",
+    "deployment/lab_capacity.py": "5f1b8803a58cd9c0459976c23929ab28091a7e8850ffce6c2d7a1de845af9a8d",
+    "deployment/lab_identity.py": "64899e324f135e1580ffe597b7f113ab9ca789032822d716470013cf260a4ae2",
+    "deployment/ma_exemption_filing.py": "40641b01b928c1ebe2bf3f0895cdc8700a559c7ad81976b2f47d4a3e31ed0f7e",
+    "deployment/ma_status_extract.py": "2bd71f9be80573de7228aaebfe42a929e52765498fb0020d054af9e7fba185ef",
+    "deployment/ma_view_more_evidence.py": "2bdf81839423809391f8922b32cc40aabcc7a5336f87bc0d1d46df1aa0964c16",
+    "deployment/ma_withheld_evidence.py": "998e8411114f3a43deb283f6a1439de4a41646702a0334ff9957294cae17aecc",
+    "deployment/md_listing_evidence.py": "75a9a46425cd466e109c57e5814ab54653d001ef7fc6fc13f75587a67699b91f",
+    "deployment/me_alias_review.py": "b1b70ead3b1626e1f9dcf25de8a6e8814e83f87743aab61f60c09905a90b4ad8",
+    "deployment/mi_alias_identity.py": "82c2d7be9b595fe7e0b4d44694096cefd82579f2677ba83f53f20dde4b8cd02f",
+    "deployment/mi_name_evidence.py": "1a365bd39734d0b40ae054ba4718371275f99c79dd0adb33607a5089def85d29",
+    "deployment/mn_empty_response.py": "3bbc3f9da362406c363532cdd1900584f39df9054b0260aca670b5ee104fc236",
+    "deployment/mn_exact_detail.py": "9586b460b8ca2500f97ed0eb124c8a112ad2c2c499b90a5b9d212525ca06994f",
+    "deployment/nc_confirmed_evidence.py": "bb48616a003d02d436fc2abb89c869ed886ba95a4ec35d2c0eb4dbf6a48bf6ce",
+    "deployment/nc_history_rebind.py": "d4c096893a8f1b9cfbd2494cffc69a93b8459aa234016ae298628a454a0b05c8",
+    "deployment/nc_incomplete_review.py": "2e3ab1ed64325a1ac8e96ff4e8dad7356d121ac1d896cb848217e91bafba403f",
+    "deployment/nc_partial_originals.py": "173d3b6c426464fc41939c8143e40067fca1cda1c00e72fb589b6041925291fa",
+    "deployment/nc_pending_precedence.py": "745ba7e60576c97cd08716399a05ac3b0415174205217e3007f580b847d7b903",
+    "deployment/nc_rate_limit_recovery.py": "2a02077b0cb47e687ab21711d77f991e981a271db2b273569e82758bb7fb0bd4",
+    "deployment/nc_selected_history.py": "8de67ff1b7562bcffbccae6fe8af0e26dedfbe589d31787ca90b13456251f018",
+    "deployment/nd_browser.py": "7900e551cea1c98b5a22a247f888894e8fca86d89fa206e477e4bf86f5c52365",
+    "deployment/nd_candidate_evidence.py": "8b6aad5c3330eab8a90b6dbe0d3cd03f885efd1e28dfb635e532d22d2f7cbe62",
+    "deployment/nd_consensus_evidence.py": "46615a4829e7e337595f4018559078dc6ccde814dc8581c79dfa56f1b678e45f",
+    "deployment/nd_search_progress.py": "23af4d9d790c92bc4f5b6e523cbf66adeca1f09f244d2bb3376df90b0f8d68cb",
+    "deployment/nj_public_contract.py": "92388cc28e019de355f7b93cd98e1cfda95b0d4e3c8b2606e33627082d0b26bb",
+    "deployment/nj_unnumbered_review.py": "bdb0943b851a95689e2d4f5201bc3c77cd7503a14591c2561594436e4cfe2395",
+    "deployment/nm_registration_document.py": "f065d23b80a364fc339ae95ac17989b9ab91133cd0370547a032df685f28eca8",
+    "deployment/nv_confirmed_evidence.py": "878761e021e6e82555149bdaf6e9d321a41f4c157c1fe05c813bb0f1a2629c34",
+    "deployment/nv_snapshot_quality.py": "cd3311daeacf696d4f249b7e18aed02ea1cde12ec5c4c80166bc178a2a27764b",
+    "deployment/ny_confirmed_evidence.py": "349cc35482423a2f079a5c35a00497620c446e7907b325db51f95ccd585d530b",
+    "deployment/oh_detail_evidence.py": "c6dd4c66fdfacc7655eae79ba7e928a5616bdff905d527c659127f069f5d132a",
+    "deployment/ok_certificate_evidence.py": "068e48d97a3a1d7a75683a52ac8eb21849e4bdfc87f5b10c786e39cbff0386dd",
+    "deployment/ok_first_pass.py": "de2d05bc53d8fca5f0f972a9fe04f48ef1a026bf6e9b802d68cfe2b51cd2b6fd",
+    "deployment/ok_source.py": "5577e91cc701afa4e714ece340441558043b9c1a432858041c41aba89572d668",
+    "deployment/ok_verified_filing.py": "7d5306fee6d94d4cf80310369da4e37baadb4560ff491b40a323060558cd4a49",
+    "deployment/or_export_evidence.py": "54b82e1ed25351d44b237c9a2181c0118135a31187feae98c942d1a7fc820e53",
+    "deployment/or_reachability.py": "cb11dcf86cb9ffc8adb6688c5e2306fb05eb30b679cddcef694158ade1d0ebe0",
+    "deployment/original_table_excerpt.py": "bae629e72aec8396e4f710f4986afd6cb21b82b5558c15cb08004000f37ea7d3",
+    "deployment/pa_detail_evidence.py": "363e230227abab316ecf04059a7069dbe287e4cb09d04544ff5d0481ced141a6",
+    "deployment/pa_selected_evidence.py": "ccb7308089a9b73bc38b8a2f22d81d49dd0d1ddceee82f3735fb4ebc2f8ff702",
+    "deployment/package_final_four_connector.py": "bbede2b2400609dc90cecb75929ee665138148a7f8102c4b162cd1047a1ad98a",
+    "deployment/package_validated_staging_connector.py": "53152ca2f3e39cafb7e69471a1d3db4b9a3958969568a0b478384d35b1d4bf50",
+    "deployment/pdf_page_index.py": "27bcfaa6b4fcb942893efb7a9dd17de6c5c8ebe2e403d7eb6fcfe23f49d0bb23",
+    "deployment/performance_lab.py": "a4aa21566b0b1d2c715b07a490f56f7fac770813773d66fffb85d3fa20613769",
+    "deployment/prepare_web_release.py": "1fdc3922277ab6d77049858d2da17bdef9f42e987b989acfd475259d80ea2944",
+    "deployment/queue_engine.py": "494a28a07763562c250c78dc58fb9bced85d9ae50ac7b3304d7f712ba22962f8",
+    "deployment/queue_worker.py": "85ae288f5fa7e590acee8a7dfae0029d2a02022feff84569132bc2e9ea8bd443",
+    "deployment/registry_validation_reason.py": "418c8d64ad3218b384e6ac392b6f95724d9ee2bda0097282a1c10aaf240bd046",
+    "deployment/runtime_build.py": "43a8818da39312fa0714cb3740e540199bd3bf59ff4466ac3cfbdcaf3b4cdbcd",
+    "deployment/sc_form990_header.py": "64acda26cbb71a020d704761c9df4d9ab9322bf128c84b31120ce05949651a69",
+    "deployment/sc_review_evidence.py": "796e195b018be8fb68f5ddd086d3102dc47c95c05ed2575edb12898c0c0d1667",
+    "deployment/search_history.py": "7148589e2a3889ba5e58e59be61513549e5719d763ab445e8f002765ed1156d6",
+    "deployment/search_observation.py": "2552991d005dfbbfd58e1b95add1450b1be07f922ce0de43430311d968bcc9b5",
+    "deployment/short_alias_identity.py": "359650fe4db2bdba28a33a4d833980f23d343c0d141028ffdf85818e65394bdc",
+    "deployment/source_availability.py": "05cc307cd7bf58201a62c0ffa14c9a6e3aab61ee1df990116655089c5fe42ae6",
+    "deployment/source_visual_adapters.py": "aa3d72913f745725ac201b6ded6c225201ad4b145fe13b09b7dbce667c4bc74f",
+    "deployment/staging_browser_sign_in.py": "b21471b92a73366bdb19432dba74f3fb29fa84424ef47cc73c63713c1dc874e6",
+    "deployment/staging_workflows.py": "c680c98cc8749823bdc8c8c633c16b8a82269f84ecf3a81c232cf34876669541",
+    "deployment/state_snapshots.py": "63ced709474472c17640f64a7dd1444a6b5aa09dd70d99da55c3210d5386628b",
+    "deployment/storage_retention.py": "b1c31af96109c7442c059e265824a771583b188f95ce03851a9b19ad5dc6badb",
+    "deployment/tn_extension_access.py": "4423d7ddf404394478c31628ebec79244b9c1fcfa64b2652576c6bbf44565fee",
+    "deployment/tn_extension_documents.py": "3e43a18d49d90df9142804ae29012819e9a211f691d3a0d111eb4a0b329dca91",
+    "deployment/tn_extension_refresh.py": "09bba6c7c93690ec82b0a142f3ce1ff1cc828547afec174090fc9161041e5f28",
+    "deployment/tn_extensions_demo.py": "0226f090a4cd05a07eae57466eeeffa329d91e6a343dc4991d2f7f12e46f5ba6",
+    "deployment/validated_search_history.py": "cfa42b99f2073bdbf710f3ef6318010245260696cc6cfcbc1d1f4e7661e9a645",
+    "deployment/wa_conflict_review.py": "abb1301b25e45538f8374dda019c5115d1718b5bf301f517dc15c1c9b150094c",
+    "deployment/wi_query_history.py": "400a36ad1aae1d6c0248de9e569d807b53f733b63f7066cea7eb724d8bd16157",
+    "deployment/wi_review_evidence.py": "6b2e952b9c5515dbfbf16fda1fc9ca9255d172460450d665b74b8313c08b50d1",
+    "deployment/workflow_observation.py": "f669ec5e210b4519c6ed00a0a5459b5297360714585ae93d1dfffdff57cb240e",
+    "deployment/wv_legal_identity.py": "312be032e5d2b189d0edb09141617e46176d6c32ac7288659f7f059121d0faa8",
+    "deployment/queue_schema.sql": "592210a10979076b37472608bd5b8f1c383173b27af06ffbfe8d7e5ac0462c5c"
+  },
+  "qualification_manifest_sha256": "00c4bcfbcb8e7b9cd09eeea0a6ce4f55ebf14b01f2881b62d7c9bad65fa6c54f",
+  "qualified_cases": [
+    {
+      "ein": "043243004",
+      "name": "Proteus Fund, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T11:59:05.890Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\001-proteus\\fresh\\search-exact-legal.json",
+        "sha256": "a062c78cc351cf10545f982c12b84e94fa7c2d162e15b75ce0d5b74c69e4e966",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\001-proteus\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "a328800b817fc27b5e124492423afe2c3466254a06008c0e0ced29f398109b43"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "unissued_records",
+        "competing_records",
+        "known_statuses_and_record_types",
+        "filing_histories"
+      ]
+    },
+    {
+      "ein": "363320440",
+      "name": "Families of Spinal Muscular Atrophy",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:12:34.366Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\002-cure-sma\\fresh\\search-requested-01.json",
+        "sha256": "076df21731f912fc925ce281fd694486e4174c8870f8169d8be7d55d72e02cca",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\002-cure-sma\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "62cca7e418c480c1e8de149aeeb3cdff5943f84ab7b48966c9fc7f3be7ecbd23"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "unissued_records",
+        "competing_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "signed_confirmation",
+        "different_locations",
+        "abbreviated_names"
+      ]
+    },
+    {
+      "ein": "930773613",
+      "name": "International Horn Society",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:35:58.990Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\003-international-horn-society\\fresh\\search-third-expanded.json",
+        "sha256": "2fbf0bceab0d4b33ec346e033cf67653cb3910412b33710d3e5b354c0e23fe57",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\003-international-horn-society\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "1cf81964af1fc598e3d090d6865655fa0dba7587dafc7c8f15175af1177bc0b7"
+      },
+      "conditions": [
+        "unissued_records",
+        "competing_records",
+        "missing_fields",
+        "source_blocks",
+        "signed_confirmation",
+        "filing_histories",
+        "different_locations",
+        "incomplete_search"
+      ]
+    },
+    {
+      "ein": "561230070",
+      "name": "American Viola Society, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:42:06.213Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\004-american-viola-society\\fresh\\search-entered.json",
+        "sha256": "c48f37700994adba846c847143bdf1d434d41b777fd35c54960e91611f8863aa",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\004-american-viola-society\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "806f68056e59eed4af6f1ff5df8ba610098e5e20e17a788946027a9c2ed962ee"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "860481941",
+      "name": "Make-A-Wish Foundation of America",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:45:19.634Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\005-make-a-wish\\fresh\\search-all-words.json",
+        "sha256": "e96863d79ba6d4536947eb92e3821b9bd561e669f134b3fdbf55592fce3fcfbb",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\005-make-a-wish\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "fc84b21b3621b799405db727dbb3c1c1b7f0c974e66033d7a72fd5387cd4bd9b"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "841267604",
+      "name": "Junior Achievement USA",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:53:00.630Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\006-junior-achievement\\fresh\\search-all-words.json",
+        "sha256": "7e32cd4939a3c59965c8d0f4ade5736fc825ccc752d417ee0d337f14fecd8180",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\006-junior-achievement\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "ca4a347523e7bbd70d3905656444582ac18802c6648704b114dc7d336329928d"
+      },
+      "conditions": [
+        "completed_negatives",
+        "competing_records"
+      ]
+    },
+    {
+      "ein": "520976257",
+      "name": "Reading Is Fundamental, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:53:09.114Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\007-reading-is-fundamental\\fresh\\search-all-words.json",
+        "sha256": "3b0bf49ab052a867b40da34c0d4acc2009b8318418b211811fc1534c076c3a97",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\007-reading-is-fundamental\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "e3d37c82ebd4978b60c326987e3dd6e7981c2ba956958504f85eb51d987824de"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "filing_histories",
+        "different_locations",
+        "application_date_differs_from_renewal"
+      ]
+    },
+    {
+      "ein": "237235671",
+      "name": "Prevent Child Abuse America",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:55:02.688Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\008-prevent-child-abuse-america\\fresh\\search-all-words.json",
+        "sha256": "2b87ce4c7ecf95cc6f4ff9818bc5fe9ac1cecf0f26f5cd2c4056d3b01dafc9cc",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\008-prevent-child-abuse-america\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "8099be93e85cc8b502a8f6af1155e8d73f5f328c6500fac1f8de6343d2109ca5"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "941730465",
+      "name": "Earthjustice",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:55:28.096Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\009-earthjustice\\fresh\\search-legal.json",
+        "sha256": "d6296edd471f176de7b0d7d57d6ceaa40426b401822707f9da057871739e6a3f",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\009-earthjustice\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "0075d8753f5ff0ed204f7cbd8273f391b5d70306979c05c29268802389124027"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "237169265",
+      "name": "National Arbor Day Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:55:58.325Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\010-arbor-day\\fresh\\search-all-words.json",
+        "sha256": "46995465e868949043331305a0833011823dfd700714a56874b6b4d0b214b264",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\010-arbor-day\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "e2ab845320039096b26b62def487126b48e1e35dd9319b438aadf254d4415b84"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "840865803",
+      "name": "National Marrow Donor Program",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:56:30.945Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\011-national-marrow-donor\\fresh\\search-all-words.json",
+        "sha256": "dbf962b080503af6f20500d82beaeaf18b2a4e6a8f4cf5e8220f54e028a2da8f",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\011-national-marrow-donor\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "2843c763c21870e04739d4b6fd41d562a78e22d0ae1ad2de247501372c7ec48a"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "273990987",
+      "name": "FoodCorps, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T13:04:50.603Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\012-foodcorps\\fresh\\search-legal-recheck-2026-12-20T13-04-50-603Z.json",
+        "sha256": "6fe284dfb79e69a58632fe1a51c62286655129e143fa9c3049215a3ddc670605",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\012-foodcorps\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "ae27688f50907bb746143dfa32e4adbfb64c11cf5d0a6e89e9409fb05953b6b9"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "203588745",
+      "name": "Firehouse Subs Public Safety Foundation, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T12:59:28.715Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\013-firehouse-subs\\fresh\\search-primary.json",
+        "sha256": "4a2c4c5287d1cfcb0256f1ed559ee0a79a0bb80ee37ac49e7ed1413f96f1f1e7",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\013-firehouse-subs\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "95b61fe99353fb064a04d4518763ee802978c106755973d6470bd0baf1c972f8"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "810421425",
+      "name": "Rocky Mountain Elk Foundation, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T13:00:04.896Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\014-rocky-mountain-elk\\fresh\\search-all-words.json",
+        "sha256": "ca010d7e4d9b4cfcb5f2a92904731ef9b33a4a8b409feeee3278a4963f8382f8",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\014-rocky-mountain-elk\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "c519f536b3c4805183e062ec94fd2c9c9ac17791e5e12b836e6324b83d14b818"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "381612715",
+      "name": "Trout Unlimited, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T13:00:23.296Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\015-trout-unlimited\\fresh\\search-all-words.json",
+        "sha256": "2e5646cee1f0639450187eb7efd66495b13d46ae5f8978bd99284d4a9c86e6dd",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\015-trout-unlimited\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "ab263a6e6cc40cf4d3b4947b660d5a9cdaa20c8ec69aa385e9ddc7e21012964a"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "362934689",
+      "name": "Ronald McDonald House Global / RMHC",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T13:06:44.703Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\016-ronald-mcdonald-global\\fresh\\search-2026-12-20T13-06-44-703Z.json",
+        "sha256": "a2b00ff562e8a95ae0b91ec0e4c5adf43b9cb3ee5291e5313c1ce633a4b0a0ca",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\016-ronald-mcdonald-global\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "0ac7e2e46a0d7536fdfb538883e6f1af131aaedbb95286aeab72d13ff85d2ac3"
+      },
+      "conditions": [
+        "issued_records",
+        "known_statuses_and_record_types",
+        "competing_records",
+        "pagination",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "541517707",
+      "name": "America's Charities",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T13:13:01.207Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\017-americas-charities\\fresh\\search-2026-12-20T13-13-01-207Z.json",
+        "sha256": "14ab0762790412221d2d4b4e880cf4c256de07c134f857ddc8123ff096b73198",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\017-americas-charities\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "1ccef1c1a04e11d6168b32597dc2647f564c8d2b9a2834f376c755b1ed2fd5f2"
+      },
+      "conditions": [
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "200058563",
+      "name": "GiGi's Playhouse, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T13:13:19.677Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\018-gigis-playhouse\\fresh\\search-2026-12-20T13-13-19-677Z.json",
+        "sha256": "fa75bcb83cc0ff098f3a529cfeb9c357d1efa7bc45267956e51f69cbe8227d08",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\018-gigis-playhouse\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "aa24a941e5303bfcf04fc7623b733c56eadeb323ab7c628dc5bf671a2da86739"
+      },
+      "conditions": [
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "043534407",
+      "name": "Year Up, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T13:14:21.063Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\019-year-up\\fresh\\search-after-unsubmitted-form-2026-12-20T13-14-21-063Z.json",
+        "sha256": "d3b2f9cfe079d884874f542e710c27b52337ca38a7fddac5deb9675ded5b1d0e",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\019-year-up\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "34d90fcc3c2b338cb24c514c6904556f6f89612fb2b27b52a52f7a26b2a96d42"
+      },
+      "conditions": [
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "840385934",
+      "name": "Young Life",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T13:15:26.578Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\020-young-life\\fresh\\search-2026-12-20T13-15-26-578Z.json",
+        "sha256": "c9751edfc113060f4dab0595c782a9cfaac19d46c80c49dace5e3996c625583c",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\020-young-life\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "e3ef5d44b9d98087adcbca7e5ad773aac343674baabae5d04d3adac13f2ba1a3"
+      },
+      "conditions": [
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "953188150",
+      "name": "Focus on the Family",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:24:32.410Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\021-focus-on-the-family\\fresh\\search-2026-12-20T14-24-32-410Z.json",
+        "sha256": "6472da4694b08e7e6c571b414f6534d6513ed66e9d237970507b5626fb584226",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\021-focus-on-the-family\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "f0b2600ca6dc1313b38d940d9172c7e788b55a7ff51cce2f698b8f2fe0584fb5"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "missing_fields"
+      ]
+    },
+    {
+      "ein": "520901863",
+      "name": "Environmental Law Institute Inc",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:29:13.798Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\022-environmental-law-institute\\fresh\\search-2026-12-20T14-29-13-798Z.json",
+        "sha256": "63b4cfefbffb54356306082b68069df0bfb68187ecfdfc7db3f5d597b14bdef0",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\022-environmental-law-institute\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "f0f28421f9406145e1f54037a39be6b57d8fbce7ae18da4ef321da92e115f0e1"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "132535763",
+      "name": "Accion International",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:25:26.496Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\023-accion-international\\fresh\\search-2026-12-20T14-25-26-496Z.json",
+        "sha256": "4fd57721777177318285bd4874ada77143fae4a811682656dd6828b0544d0809",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\023-accion-international\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "db0cf6b75420bbfe76d4f265c0aa03b6b4869d321def93ef432a66f861bae0e7"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "953964928",
+      "name": "Simon Wiesenthal Center, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:26:08.508Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\024-simon-wiesenthal-center-inc\\fresh\\search-2026-12-20T14-26-08-508Z.json",
+        "sha256": "357c4354309ee450eec8801a951ccd471a2379da8acea744982f43d3e1296388",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\024-simon-wiesenthal-center-inc\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "db3a7fab7610bab42060741ffde9c1635fb8282b6f9d43ac822098bb7f125c33"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "581974410",
+      "name": "Canine Assistants, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:26:43.683Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\025-canine-assistants-inc\\fresh\\search-2026-12-20T14-26-43-683Z.json",
+        "sha256": "23a5162393da473621d051c0e408dc0824e92ef7fb21f2bbddcf786448f6ce5c",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\025-canine-assistants-inc\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "d010992e5c31317ea006569d450c69e00ba8d05da304f3c963fa8a2e56d0ad7d"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "371665745",
+      "name": "Zearn",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:28:55.089Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\026-zearn\\fresh\\search-2026-12-20T14-28-55-089Z.json",
+        "sha256": "41480edd76630a2636ef4692486df7d4cbd6d1ad42a67cca2f02b4f69484a7d8",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\026-zearn\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "1b80bb8875d5cebe1797ba1cb452ead07477079178af232c2dc293fac0261092"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "770480427",
+      "name": "Anita Borg Institute for Women and Technology",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:29:27.997Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\028-anita-borg-institute-for-women-and-technology\\fresh\\search-2026-12-20T14-29-27-997Z.json",
+        "sha256": "27a929c0ab301df74e44230d5a1e9a23b6c3b95e698fa344b37c36102669fcd4",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\028-anita-borg-institute-for-women-and-technology\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "d79887f74e23c051785ba733e175a7b824157a5c869608a36ed903e1116c8666"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "271635830",
+      "name": "Achieving the Dream, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:31:11.358Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\029-achieving-the-dream\\fresh\\search-2026-12-20T14-31-11-358Z.json",
+        "sha256": "ec47a24725f7e2ecf838c7d32b9d742f0649a1bd7ae5d4b36dccc9f43170707d",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\029-achieving-the-dream\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "a56eca9223a6cb9a38e83d2d9fe651c75c8ae6c34e70ff774b48f15990a2570d"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "131084135",
+      "name": "NAACP Empowerment Programs, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:31:39.975Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\030-naacp-empowerment\\fresh\\search-2026-12-20T14-31-39-975Z.json",
+        "sha256": "84dd9c0d7a753d3f9ea620d0ee0daaefe9c0a819f4fdfe03956f7c49b202e6d6",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\030-naacp-empowerment\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "2c750ca2a1bc468e40403c715896d965eb9ee846b87a63e0d5aad54e10425dfa"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "592551416",
+      "name": "Eckerd Youth Alternatives, Inc. / Eckerd Connects",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:33:07.744Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\031-eckerd\\fresh\\search-2026-12-20T14-33-07-744Z.json",
+        "sha256": "f712e16f34e103152f381a08f0475f45ebd75c1cbf1e73e2bb0afbe27579e952",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\031-eckerd\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "30da6736a4909cc5159b66b6f6710279e01016c9b1426647732caf1fd32ac152"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "aliases_and_legal_name_changes"
+      ]
+    },
+    {
+      "ein": "010885377",
+      "name": "Comic Relief, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:33:24.159Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\032-comic-relief\\fresh\\search-2026-12-20T14-33-24-159Z.json",
+        "sha256": "16c27432df701ca98db86ccf28bd5ed15825311330b089d0e7d7af6a01506492",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\032-comic-relief\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "0d885a0cf169fc95167addc43e8c0af8d65ef391d6e5118720d6e65755fba1b0"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "competing_records"
+      ]
+    },
+    {
+      "ein": "042375956",
+      "name": "Outward Bound, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:35:02.542Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\033-outward-bound\\fresh\\search-2026-12-20T14-35-02-542Z.json",
+        "sha256": "17041bf34f929548db5e276a4a2c78d1db8dc13ec81a0521a022a43572be5f18",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\033-outward-bound\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "04aa14b4d198f8cf9daf6551371478f10787334b25988b4e23fac13f19096b69"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "competing_records"
+      ]
+    },
+    {
+      "ein": "050536854",
+      "name": "First Responders Children's Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:40:03.797Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\034-first-responders-childrens-foundation\\fresh\\search-2026-12-20T14-40-03-797Z.json",
+        "sha256": "5035c40108b4f4bb242087ead06e4c4ef17b354ab60431d81d842e5e795fbac3",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\034-first-responders-childrens-foundation\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "470a2efc5253056e453a6e52199277837425e4196f3cabbd34ffadd8d33ac7eb"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "aliases_and_legal_name_changes",
+        "filing_histories",
+        "different_locations",
+        "competing_records"
+      ]
+    },
+    {
+      "ein": "133541913",
+      "name": "Teach For America, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:36:44.996Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\035-teach-for-america\\fresh\\search-2026-12-20T14-36-44-996Z.json",
+        "sha256": "b3755e61ff46ede32f0ce1a4aabeaf5253d6ede79b2039debb0283820cdaf588",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\035-teach-for-america\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "664095b131a450af0207fa995ea3f81141a82f03889b37ed2eba469bf9460050"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "753138664",
+      "name": "Good Sports, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:37:15.592Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\036-good-sports\\fresh\\search-2026-12-20T14-37-15-592Z.json",
+        "sha256": "3e06324b2b8f63692695ab9545a855a24505d0503afd3a6ba74f482010ba4a2b",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\036-good-sports\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "e6251584d2723bab4430e8a41cad622362de3634b70e90179765292e770544a2"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "770568469",
+      "name": "Reading Partners",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:37:50.598Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\037-reading-partners\\fresh\\search-2026-12-20T14-37-50-598Z.json",
+        "sha256": "add9510502c3cc6a0c13ff2d7ac727eba31b8e7393189875f8c82ecc190b1f3e",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\037-reading-partners\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "5ff9ae1ddc9a5909e1dd68d4922b47cb5967440df4623c2a4610ad21948aa44d"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "813214432",
+      "name": "Opportunity@Work, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:38:09.008Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\038-opportunity-at-work\\fresh\\search-2026-12-20T14-38-09-008Z.json",
+        "sha256": "c8605f97ee3950cd973ee920b5300f786c8ab1a5eb526f5359ba974f6a414fe4",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\038-opportunity-at-work\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "b223f0946fdef88cf9a79a361b0cb26d4ebde4779397d5e7dd44b261119a08a9"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "860947831",
+      "name": "Colorectal Cancer Alliance, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:53:40.181Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\039-colorectal-cancer-alliance\\fresh\\search-2026-12-20T14-53-40-181Z.json",
+        "sha256": "44a2adcf5e10d53f0e03c4da12edeae940354c399591439d5fb2d320a84686b1",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\039-colorectal-cancer-alliance\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "7b2ec04b22bc3cb5b6a38da32066a5e7e3b755f6de199816419a7ce8c37f1764"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "471872676",
+      "name": "Adaptive Training Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:54:22.954Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\040-adaptive-training-foundation\\fresh\\search-2026-12-20T14-54-22-954Z.json",
+        "sha256": "bad91e504e68dec14ce6a74d235ce4ea00e925342ed3f55646ffb27090d1aee5",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\040-adaptive-training-foundation\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "2e45ec315ea821b2c2a081b7027bb778fa5cf86c007b2255345e5a6cd0c461a4"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "260537053",
+      "name": "Air Force Academy Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:30:15.797Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\041-air-force-academy-foundation\\fresh\\search-2026-12-20T15-30-15-797Z.json",
+        "sha256": "49fa56b0f32573695fceb04ef2ac02e155f6d8a3f6b9efae81a2cce59b23c37a",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\041-air-force-academy-foundation\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "181604a7352e2b489f8439549c765aae7d71fd795da034b36269c078db602a88"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "830621846",
+      "name": "Albert Einstein College of Medicine",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:55:33.281Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\042-albert-einstein-college\\fresh\\search-2026-12-20T14-55-33-281Z.json",
+        "sha256": "9ce801ecec84de5107df1307a54ab6b308b06938d24930017684c86e6252df9e",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\042-albert-einstein-college\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "bec303b0c60cd0321d14a951d660065a1473f2ccf5b0a2ffe266c6e6e5408d93"
+      },
+      "conditions": [
+        "different_locations",
+        "educational_exemption",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "521955491",
+      "name": "America SCORES",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:56:02.390Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\043-america-scores\\fresh\\security-observation-2026-12-20T14-56-02-390Z.json",
+        "sha256": "746e52a7a6fc517f14cf8a7a5470529a64bbeb8fdd797e1dd4e230ba7807a570",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\043-america-scores\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "f5f00ff149ff398e1f3ccc6d976966754d089b3e1f297a628aa59a446553a61e"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "237110058",
+      "name": "American Public Gardens Association",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:56:35.822Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\044-american-public-gardens-association\\fresh\\search-2026-12-20T14-56-35-822Z.json",
+        "sha256": "e08babdacbaa872638716508d7e5c054be1b82df06f5dd619bddaff96c03107e",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\044-american-public-gardens-association\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "54c046e8bbca9dfd72f6a360eeb27dd0d7c7e365e5a07d6a6d6baf72f982e4c2"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "823980782",
+      "name": "ACOEL Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T14:58:05.295Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\045-acoel-foundation\\fresh\\search-recheck-2026-12-20T14-58-05-295Z.json",
+        "sha256": "7d2c8b163756c7a8b377ca52fa005883670cbec755c3c0113b52f1ac3c56a048",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\045-acoel-foundation\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "f0c325f87e0478ff9d1414db22b0bdd791cd079e90112521642c09c2c220ff77"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "unissued_records",
+        "competing_records",
+        "source_blocks",
+        "signed_confirmation",
+        "incomplete_search"
+      ]
+    },
+    {
+      "ein": "411558711",
+      "name": "Aeon",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:30:29.192Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\046-aeon\\fresh\\search-2026-12-20T15-30-29-192Z.json",
+        "sha256": "71b67fb8bdc3156962f83902fafaf076c3b472ee694f6aec776452bc5806dbf3",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\046-aeon\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "8dd682e4f5b3d3ef7558d19a1cb39b7eca37f3ecbfcf4ac60fc282393e0bd7c5"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "471614315",
+      "name": "Al-Ayn Social Care Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:31:26.562Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\047-al-ayn-social-care\\fresh\\search-2026-12-20T15-31-26-562Z.json",
+        "sha256": "1885198fec8084950aca6e31646ad530751cc6358d57f853603f8857047493b5",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\047-al-ayn-social-care\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "5874d9260a1662bf145d3c818e4ccc5ea61bc345e8c850413fa5e7b201c80522"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "872999231",
+      "name": "American Farrier\u2019s Association Foundation Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:34:17.707Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\048-american-farriers-association\\fresh\\search-2026-12-20T15-34-17-707Z.json",
+        "sha256": "b660d046c04be0fb6322c8c859122931928bdde18483549863a9d2aa9bc9bccc",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\048-american-farriers-association\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "cd5a294c070b9272dcb70a11dd20216cd3694295125d1759792af6fc3c6e506a"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "472307715",
+      "name": "American Foregut Society",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:34:14.196Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\049-american-foregut-society\\fresh\\search-2026-12-20T15-34-14-196Z.json",
+        "sha256": "eb989f9dcb26ce99ec65677058747df4a13a145a96e67089bae119076be7ecb8",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\049-american-foregut-society\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "2f2554f36a206aff48f67eadf6247679ac2a8e08f972d7d7be5e1c19a781c78a"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "237076117",
+      "name": "American Friends of Sheba Medical Center, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:35:15.537Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\050-american-friends-sheba\\fresh\\search-after-verification-2026-12-20T15-35-15-537Z.json",
+        "sha256": "5fd765bfada4885ead0b9b9f18ba035e5ad41144a9efdc4dc1d4aceac047716b",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\050-american-friends-sheba\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "01a8448645fc535b4a7d4d69bb9e2908bdf26f1ddb67ac4bab09afbb84372d24"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "competing_records"
+      ]
+    },
+    {
+      "ein": "814770680",
+      "name": "American Independent Media",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:36:10.447Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\051-american-independent-media\\fresh\\search-2026-12-20T15-36-10-447Z.json",
+        "sha256": "eaa4eb79b2fcfa448b286438440036b04e066227f6bfc372203cd1787bf83b09",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\051-american-independent-media\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "bad64fbd38abdc1a9884b49558f3acc9555616bb34ae90fce5b5b0dce8b8c27a"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "missing_fields"
+      ]
+    },
+    {
+      "ein": "231352012",
+      "name": "American Institute for Chartered Property Casualty Underwriters",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:36:24.639Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\052-american-institute-underwriters\\fresh\\search-2026-12-20T15-36-24-639Z.json",
+        "sha256": "7a1e29ca15f1a512f0ea762f871d0ee2e0109dae5bcea4103e41a2d5d6a79edf",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\052-american-institute-underwriters\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "d14be90fcc80d22b32c7c9e104a38c8b0eba52e3b2929e2399766e73b6c01644"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "530204661",
+      "name": "American Statistical Association",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:39:15.370Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\053-american-statistical-association\\fresh\\search-2026-12-20T15-39-15-370Z.json",
+        "sha256": "69aae254d6751f258e9da3225a0bcbc2e2bd8b726258b2cb7afe0bf07becb8a1",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\053-american-statistical-association\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "518954922431be890481637e8f419d2f57016d42cf0408c427d352922050e691"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "850979995",
+      "name": "American Veterans Care Association Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:40:28.548Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\054-american-veterans-care\\fresh\\search-2026-12-20T15-40-28-548Z.json",
+        "sha256": "02fe3ec00da2cff8963f6eb44a7d5585bbf9abfd2063f819b7bb2054b9a5676c",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\054-american-veterans-care\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "9f8f933eff3b5f03367f2b97f8327e7b3f84dee00a174781e84af61495c657a8"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "530193361",
+      "name": "Association of the United States Army",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:40:50.174Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\055-association-united-states-army\\fresh\\search-2026-12-20T15-40-50-174Z.json",
+        "sha256": "642fc0eb8234a0c7889cc0519da9b41875fccd5b33d1808ad54127cfff76e3da",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\055-association-united-states-army\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "3fab6b3e24032b4a614323fac7e7764a056e88b1301b73061e40763dbfdf0bed"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "951690977",
+      "name": "Children\u2019s Hospital Los Angeles",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:41:15.453Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\056-childrens-hospital-los-angeles\\fresh\\search-after-readiness-2026-12-20T15-41-15-453Z.json",
+        "sha256": "270cd3ba4196efe23487c8e566eb1fffb9b5b2d94b98f74a0db11bdffe5617ff",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\056-childrens-hospital-los-angeles\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "27163c7b8d1ccfffb51d7383aa2f24caded7813fa91ffc0772262b63298e0dd3"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "source_blocks",
+        "automatic_recovery"
+      ]
+    },
+    {
+      "ein": "546063408",
+      "name": "CFA Institute Research Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:41:58.355Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\057-cfa-institute-research\\fresh\\search-2026-12-20T15-41-58-355Z.json",
+        "sha256": "35d186f3f830fae9a9337f7640cd681395bcc7348bc52380bf4b6d82a99dcd7d",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\057-cfa-institute-research\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "ad2cc5699ed656b2ac008182e7410c052b761ca5cc3ae3d5b73a658dc21d0907"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "competing_records"
+      ]
+    },
+    {
+      "ein": "042103604",
+      "name": "Beth Israel Deaconess Hospital \u2013 Milton, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:42:24.882Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\058-beth-israel-milton\\fresh\\search-2026-12-20T15-42-24-882Z.json",
+        "sha256": "d6d14eefcd93eba13d0096deba6949f41c2515616e70b9179d6a51ed88f3e60a",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\058-beth-israel-milton\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "be65981fca7e58caed9b519f4ed51f797aeea31788bbd7e114f698abee30f8ea"
+      },
+      "conditions": [
+        "competing_records",
+        "conflicting_identities",
+        "different_locations",
+        "filing_histories",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches",
+        "signed_confirmation",
+        "source_blocks",
+        "unissued_records",
+        "incomplete_search"
+      ]
+    },
+    {
+      "ein": "042103881",
+      "name": "Beth Israel Deaconess Medical Center, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:47:34.202Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\059-beth-israel-medical-center\\fresh\\search-2026-12-20T15-47-34-202Z.json",
+        "sha256": "8228eb09568fc0cab8498d9663c43ae22b6bcbdc1e95bef6ad48eeef40ff7649",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\059-beth-israel-medical-center\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "a7848c1b0fc496afd5533e3c68a55560a4dcca8ff104e8a83378e8b2d2088194"
+      },
+      "conditions": [
+        "competing_records",
+        "conflicting_identities",
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "510454157",
+      "name": "Camp Kesem National",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:48:22.776Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\060-camp-kesem\\fresh\\search-after-readiness-2026-12-20T15-48-22-776Z.json",
+        "sha256": "86905fc57baacc4a4707b48ab1e05d86fc67fab3438a5fe25f15ca2a57b1d04f",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\060-camp-kesem\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "81491852a3d12e59e714a0300bf3bb7d6d8b0281f7e8e05ab2bdae0531473bfd"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "source_blocks",
+        "automatic_recovery"
+      ]
+    },
+    {
+      "ein": "208084828",
+      "name": "Center for a New American Security, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:48:38.459Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\061-new-american-security\\fresh\\search-2026-12-20T15-48-38-459Z.json",
+        "sha256": "97a858f753e485726fa13fde62bc5d970e27d52e19d4cd4d06e75f02b5294782",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\061-new-american-security\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "a0141ebb8a03ece10c517afb33114dcc27536bf9569f4d5c24152997095772d0"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "223053747",
+      "name": "Ceres, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:48:51.991Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\062-ceres\\fresh\\search-2026-12-20T15-48-51-991Z.json",
+        "sha256": "b1d57e24821e6cd87fb460fda57d73e60bdbdbb952e4d6965284d66457642df7",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\062-ceres\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "bb80607192e89df3bec8de365905fefb60e3f87d88b26dab84b01e01ae165e2f"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations",
+        "competing_records",
+        "unissued_records",
+        "source_blocks",
+        "signed_confirmation",
+        "incomplete_search"
+      ]
+    },
+    {
+      "ein": "271214049",
+      "name": "Amirah, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:49:44.131Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\063-amirah\\fresh\\search-2026-12-20T15-49-44-131Z.json",
+        "sha256": "da803450ae7fc0e038e89d61fd4434469c962f777c720abd1cd508617fec8da1",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\063-amirah\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "bdba1103e936407345a4968517337afa12f5cf95f2b436c970e82ce439a2770e"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "271228232",
+      "name": "Angels Among Us Pet Rescue, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:49:52.505Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\064-angels-among-us\\fresh\\search-2026-12-20T15-49-52-505Z.json",
+        "sha256": "b0a208998930d574f7bc424dc956fcd3d5aca101bed149896c64fe9462d57dde",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\064-angels-among-us\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "fc85720c607cb17f24f9c1bf943130e04cddb7655bfcc34787b40049ea0b672a"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "870694180",
+      "name": "Anne Carlsen Center",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:50:25.175Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\065-anne-carlsen\\fresh\\search-2026-12-20T15-50-25-175Z.json",
+        "sha256": "3d5c92a95af1c215307aec313e10161b15519d33118e65ba76d30e8aeb36a195",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\065-anne-carlsen\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "38b5ca7f44f5a554fe6ac599bf0575c64a1fcfa5647218aa55d41af9301111d3"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "770459884",
+      "name": "Asha for Education",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:51:47.305Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\066-asha-education\\fresh\\search-2026-12-20T15-51-47-305Z.json",
+        "sha256": "ba8bc920ea1e3cfeef664262cba5782c9d08b67be55fbc661889df41ec553030",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\066-asha-education\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "e9ecdc7aa2fdbba108dd90e7768e37c47e650cb71e2577ac81a9c1b0134ea5b3"
+      },
+      "conditions": [
+        "positive_matches",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "filing_histories",
+        "different_locations"
+      ]
+    },
+    {
+      "ein": "840580665",
+      "name": "Association of Graduates of the United States Air Force Academy",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:54:49.998Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\067-air-force-graduates\\fresh\\search-2026-12-20T15-54-49-998Z.json",
+        "sha256": "9c3820ab4fcb8bdc768f315b250a9176476f58b238f99bd86988ac926a57c8e9",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\067-air-force-graduates\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "4cc2b725460c7a2a227520f39758d36ea9a05799e8d5ed61eb4b03cfb8bc6ac7"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "952548452",
+      "name": "Autism Research Institute",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:25:57.296Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\068-autism-research\\fresh\\search-2026-12-20T16-25-57-296Z.json",
+        "sha256": "31b0ce68a59f76b564e8160b538138c7f696b720e0bcd352529d7aec41505021",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\068-autism-research\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "7587a98bca7b0bf851740b508deca25b9ca7c1d1363650b692d3c5266a4ed3d6"
+      },
+      "conditions": [
+        "competing_records",
+        "conflicting_identities",
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "582366765",
+      "name": "Better World Fund, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:21:08.421Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\070-better-world-fund\\fresh\\search-2026-12-20T16-21-08-421Z.json",
+        "sha256": "006ffa3bbf5de4ea72ecdd9246f8770931332c04ee42a3cc5c29b650e023d79c",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\070-better-world-fund\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "83d294f433d5cf150ebe548b04d573159468aab1de0bcf49fa740bf33798ca51"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "363003308",
+      "name": "Call to Action",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:21:29.955Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\071-call-to-action\\fresh\\search-before-profile-2026-12-20T16-21-29-955Z.json",
+        "sha256": "77724601d839c6a91c6aacb7c17e74a008c8eeeb2db4c7ac087e0433bf04abcb",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\071-call-to-action\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "939d6c4afbd116de54d9b4902d8337aa853ac0113e2de7ba4d69821721540658"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "872605065",
+      "name": "Canary Impact Lab, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:57:22.260Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\072-canary-impact\\fresh\\search-2026-12-20T15-57-22-260Z.json",
+        "sha256": "6cf193a3e8a29457b694c720b0b3d7d8516823420c3c261c3ad951adad91516a",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\072-canary-impact\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "46e2c6293062626d5631bd9202344e4a9e650738f9e1f12d0864c0550dd9318e"
+      },
+      "conditions": [
+        "competing_records",
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "832985088",
+      "name": "Chemical Coaters Association International Finishing Education Foundation, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:58:05.211Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\073-chemical-coaters\\fresh\\search-2026-12-20T15-58-05-211Z.json",
+        "sha256": "ab22b9c09a60df013522465927f758ff7ea6671c546ff4bbd8e2ddfa393d184a",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\073-chemical-coaters\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "5550b4482262a6f9d0a20bcae43e5dedaee0c8d933aa93ba06a6e462c47b177f"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "411814223",
+      "name": "Children\u2019s Health Care Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:58:39.606Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\074-childrens-health-care\\fresh\\search-2026-12-20T15-58-39-606Z.json",
+        "sha256": "4a3a82f10629167b8c631b227f46d69d9a4680a34fbc2f4dc79ba84f2a6bebf9",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\074-childrens-health-care\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "3eaad2aa8ea1b0531d1d753f27d415faabaad074b43cd7a497376775a6731fda"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "226063412",
+      "name": "Christian Research Institute Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:59:01.275Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\075-christian-research\\fresh\\search-after-readiness-2026-12-20T15-59-01-275Z.json",
+        "sha256": "a713b76f3f01722d2cc632bf94285da2e1409233d97324a2cab681ff7a4127f3",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\075-christian-research\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "36012710d090e81644a7d8a956d2554c8b34df5eb4f3485b9e520ea682253834"
+      },
+      "conditions": [
+        "competing_records",
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "pagination",
+        "positive_matches",
+        "source_blocks",
+        "automatic_recovery"
+      ]
+    },
+    {
+      "ein": "273067797",
+      "name": "Classical 98.1",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T15:59:35.273Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\076-classical-981\\fresh\\search-2026-12-20T15-59-35-273Z.json",
+        "sha256": "6a9e5bc99df4c549ded43ad0b96a031ced51f101f27ff8ca7ed923311a8ace27",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\076-classical-981\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "c38eba8bd4761c1c4694b76f5f1e6ddec2e40b4a9d2b64137602ed8232da94d7"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "811823628",
+      "name": "Education Forward DC",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:00:32.865Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\078-education-forward\\fresh\\search-2026-12-20T16-00-32-865Z.json",
+        "sha256": "b0717f6337e0dd04c10bed255a3795af7df23fc7341982524b058416fa414283",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\078-education-forward\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "ebfd59922edb1048b81744d13ecd3f5db1328541becd87b33f6461393b825fcb"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "042103567",
+      "name": "Endicott College",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:00:50.104Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\079-endicott-college\\fresh\\search-2026-12-20T16-00-50-104Z.json",
+        "sha256": "ee12019708a03d51e80b45c679a5e12f8cdb6324976c6940c4eeab9afc48abd8",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\079-endicott-college\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "91c83a72c2ecd23db11b8124625a12b5f1b3a0089413e4b509417142f266e292"
+      },
+      "conditions": [
+        "different_locations",
+        "educational_exemption",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "271723872",
+      "name": "Every Kid Sports",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:01:39.159Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\080-every-kid-sports\\fresh\\search-completed-2026-12-20T16-01-39-159Z.json",
+        "sha256": "85fa4bde76c5f07d13e64e68b5a7fe0bed97eb06336da226b0cda68e8d820bbb",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\080-every-kid-sports\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "2ff3db711c5364d473bf72c9281aa016a62c3dd1a60d9a413b2927c1fc7ba601"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "650403969",
+      "name": "Florida Gulf Coast University Foundation, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:01:41.596Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\081-florida-gulf-coast\\fresh\\search-2026-12-20T16-01-41-596Z.json",
+        "sha256": "6ea3c5c0d165d829729beabcedb285447fa6e8d18ce81088f4105a0ec27f37b6",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\081-florida-gulf-coast\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "523ef08e60ccdd08b4b2c597b33e396247723ce24e0770a9c4234b4fcc4ca176"
+      },
+      "conditions": [
+        "competing_records",
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches",
+        "signed_confirmation",
+        "source_blocks",
+        "unissued_records",
+        "incomplete_search"
+      ]
+    },
+    {
+      "ein": "520591602",
+      "name": "Friends School of Baltimore, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:21:52.973Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\082-friends-school-baltimore\\fresh\\search-after-delay-2026-12-20T16-21-52-973Z.json",
+        "sha256": "83ab3127710e2411c5c1dabe95b9b6a85294901d90c2c79ba588d4f42f7d97f1",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\082-friends-school-baltimore\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "951931a5e06c49ce872b31a770ae20b545bf18fdaad657b118195d5330485f12"
+      },
+      "conditions": [
+        "different_locations",
+        "educational_exemption",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "133970940",
+      "name": "Federation of Jewish Communities of the CIS, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:02:26.113Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\083-jewish-communities-cis\\fresh\\search-2026-12-20T16-02-26-113Z.json",
+        "sha256": "605488233dab41ca5f2c71886c9f3b78f72d16f5cd17a750f561f107966109c0",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\083-jewish-communities-cis\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "77914c3cb62ad87468aed05edd1d9f5850090ccd2bbf71da406c036800963ff6"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "451256761",
+      "name": "Classroom Champions, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:02:49.354Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\084-classroom-champions\\fresh\\search-2026-12-20T16-02-49-354Z.json",
+        "sha256": "d579f9c169dbc4713acca18926cb84e9f89d8a3691b4930f517db50e9b471fd5",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\084-classroom-champions\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "2d892ac82dfa8b1f9df6f6b76ccfefd90c1bd622026bb42c593027755413b15f"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "825406623",
+      "name": "Five Below Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:03:13.652Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\085-five-below\\fresh\\search-2026-12-20T16-03-13-652Z.json",
+        "sha256": "d64ab09b025e0260734b628f371d0fb0784aeaff2fccfc7ca93517bfa9309aeb",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\085-five-below\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "f48663954959abbddeea307171ffd5421376cf5a6179dfe74bb3d32f53f14fc2"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "463408177",
+      "name": "Christian Ministry Alliance",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:03:36.392Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\086-christian-ministry-alliance\\fresh\\search-2026-12-20T16-03-36-392Z.json",
+        "sha256": "8cba81b82be09ddde1c9ac1ac65f82c758f3b327a609169260c2d72d1b062f39",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\086-christian-ministry-alliance\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "48f943d9ffe641ad2cb1b8874b9e883a9ffa9721efa8d2ac2c5a735a370ece6e"
+      },
+      "conditions": [
+        "competing_records",
+        "different_locations",
+        "filing_histories",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches",
+        "signed_confirmation",
+        "unissued_records"
+      ]
+    },
+    {
+      "ein": "934447553",
+      "name": "Citizen Journalism Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:04:19.789Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\087-citizen-journalism\\fresh\\search-before-profile-2026-12-20T16-04-19-789Z.json",
+        "sha256": "81ee2e6980c5ea5a6a5b7cec484bf604fb567ea5516ddae94c7837c5b43c5ce7",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\087-citizen-journalism\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "64109d9301df55b0643af5bcbceeac626bcaa4e28359dad06ef02ced049ac380"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches",
+        "signed_confirmation",
+        "unissued_records"
+      ]
+    },
+    {
+      "ein": "340714652",
+      "name": "Cleveland Society for the Blind",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:04:46.340Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\088-cleveland-blind\\fresh\\search-before-profile-2026-12-20T16-04-46-340Z.json",
+        "sha256": "b9fab56d34ae9c6196706920fcc641b12fe41c105fdd962a5a5dccb5c7b9a374",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\088-cleveland-blind\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "c1796f58b4b7c4f2cf3bf7527cd3d435f2aff4a98c04596bfe8dd2f91a9b1531"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "474444592",
+      "name": "CMI Employee Appreciation Fund",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:05:20.513Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\089-cmi-employee-fund\\fresh\\search-before-profile-2026-12-20T16-05-20-513Z.json",
+        "sha256": "46972aee0d1b5764d66c74e18755fe80a06d8cf4c8ece121e6d1f3b75e09edf7",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\089-cmi-employee-fund\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "37349d8ad6760aacd03aafde3b9d8a1325c5a9bb08f57fba304ed5e8e58efe73"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "473722575",
+      "name": "CO2 Coalition",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:05:34.353Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\090-co2-coalition\\fresh\\search-2026-12-20T16-05-34-353Z.json",
+        "sha256": "b9ad541fedb7152455b0a8cd38fd4650fa680e02b03c3a0e598c9f5b1011b4df",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\090-co2-coalition\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "2dcafe6d521b7e1fa4d59a39b4c01b4a2a685034b51c69a29b86bda09767d855"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "341322781",
+      "name": "Community Foundation of Lorain County",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:06:08.247Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\091-lorain-community-foundation\\fresh\\search-before-profile-2026-12-20T16-06-08-247Z.json",
+        "sha256": "db5e0b66d24aceed394c5d9fdf0fb463e3569565938a81026dc3030e1343a1fd",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\091-lorain-community-foundation\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "d2882884b5038fb8f79058b84215278839955432dd1db9501c14fe3711146941"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "520853312",
+      "name": "Conservation Nation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:06:23.963Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\092-conservation-nation\\fresh\\search-2026-12-20T16-06-23-963Z.json",
+        "sha256": "0037fe25c52a6e3e7c382069f26a59a94031c29ac3a2fd3387183c4dc43ce17f",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\092-conservation-nation\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "e7adf785f1f987a7d1cdd774e46edaa135e9a2406ff33c76071f045a3c65d9be"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "261154515",
+      "name": "Conservation Volunteers International Program, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:06:49.903Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\093-conservation-volunteers\\fresh\\search-2026-12-20T16-06-49-903Z.json",
+        "sha256": "cd44b268f94fecfbf5f2fced513faf52e55a2e66117bed6f789b721c0e1e29e5",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\093-conservation-volunteers\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "dd9b9a49ad44972a456c317d03a0f71a783004a40032eea807d6ba206737e982"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "541637257",
+      "name": "Coptic Orphans Support Association",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:07:23.908Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\094-coptic-orphans\\fresh\\search-before-profile-2026-12-20T16-07-23-908Z.json",
+        "sha256": "5097f4222f46001c66cba5bc398dcfdd2cb7caba7fefb46d242b507299c0188d",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\094-coptic-orphans\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "2c76abb2d961b0684fed7e1195371c3b8cc3befe123d623b18dd2caa75fca00c"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "832787844",
+      "name": "Critical Role Foundation",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:07:40.494Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\095-critical-role\\fresh\\search-2026-12-20T16-07-40-494Z.json",
+        "sha256": "615d20ff66e491c8cb04af58ae394bf35ca7f21cacdda70d3c9c8c347a334134",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\095-critical-role\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "619b50df1afcb7d0dfb9a555cddd7e91b8a3e717873757d345209a5c306fdcfd"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "582134253",
+      "name": "Elam Ministries, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:08:12.956Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\096-elam-ministries\\fresh\\search-before-profile-2026-12-20T16-08-12-956Z.json",
+        "sha256": "fc8f5bf18edfd73e89ff39538bf6399f271b9eb338d0df39986f42cbcd5ebaf7",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\096-elam-ministries\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "5efb207df366868f9227c5e3f9e007117ab165825836b1dc02d27246d8c76ed5"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "753095110",
+      "name": "End Violence Against Women International",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:22:47.199Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\097-end-violence-women\\fresh\\search-before-profile-2026-12-20T16-22-47-199Z.json",
+        "sha256": "b901baf1ae049ec6d0e3d022530af3259d4a887789f4b2561cc6b221d0deb736",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\097-end-violence-women\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "47be2501d7b4ad0cb50b5a83b5f3446f07f7b9c4e4d1f6a4e2ed429c925e6450"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "473272024",
+      "name": "Every Woman Treaty Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:23:11.799Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\098-every-woman-treaty\\fresh\\search-before-profile-2026-12-20T16-23-11-799Z.json",
+        "sha256": "15361dcc6346114836f21441286714a9d23d01b6b35861b54453784ead0922ac",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\098-every-woman-treaty\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "e28ec1d215ad4310df65daf4caad861b09b50a1fe1d0fdf7b0b6006555a2fb95"
+      },
+      "conditions": [
+        "completed_negatives"
+      ]
+    },
+    {
+      "ein": "900874591",
+      "name": "Evidence Action, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:23:21.081Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\099-evidence-action\\fresh\\search-before-profile-2026-12-20T16-23-21-081Z.json",
+        "sha256": "d11e594a7707fff5f97537e88ae7229282130b0491ec14f3e58ccb6ff45f6e1a",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\099-evidence-action\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "417771c482875437a5513a65243d718dd38e9ce45ea9ec7774c67f4895e04eb1"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "222560940",
+      "name": "First Choice Women\u2019s Resource Centers, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:23:45.654Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\100-first-choice-women\\fresh\\search-before-profile-2026-12-20T16-23-45-654Z.json",
+        "sha256": "41c8f7f0984d99d08376dd6cec3ad9c366784b8f61aaf81fa5834b8f8838f19f",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\100-first-choice-women\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "da1658b847ea4a6f11b95138a715ec869803176ea46470327273ff09af27b62c"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "263160079",
+      "name": "Foundation for Angelman Syndrome Therapeutics",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:24:01.259Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\101-angelman-therapeutics\\fresh\\search-before-profile-2026-12-20T16-24-01-259Z.json",
+        "sha256": "972a5f3953aecd953426092073e8b98e4ece893a1a0af8f55fd7b000c8e1ae36",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\101-angelman-therapeutics\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "76a13de13ec16c5261119b288524238e3537dc8f73bc82e28c3b33770e8f1e7b"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "521257712",
+      "name": "Friends of the National Arboretum",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:24:10.547Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\102-friends-national-arboretum\\fresh\\search-before-profile-2026-12-20T16-24-10-547Z.json",
+        "sha256": "6d69959f4c7367e6d65cb8f1dacae63779c60073daab692ebda69f775e3a7fbe",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\102-friends-national-arboretum\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "4abe5ad77f0b68eecc32b60bf4879215091fb367654186210d87f18d5e83e233"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "454724565",
+      "name": "Gatestone Institute",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:24:41.008Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\103-gatestone-institute\\fresh\\search-before-profile-2026-12-20T16-24-41-008Z.json",
+        "sha256": "0aba53ae80d575bd78436e0a08b7484da54278ada4ade3845e43a15730cd0cda",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\103-gatestone-institute\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "08ff58c6b414868012d053e47051c38bf1d59787a5c40d7f7fdb5b4cec128d5a"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "953797687",
+      "name": "Gemological Institute of America, Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:24:55.030Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\104-gemological-institute\\fresh\\search-before-profile-2026-12-20T16-24-55-030Z.json",
+        "sha256": "fb0d8cd3a40139f45afc0cbbfbd27888cef4776bb62e287743fcff993094eee5",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\104-gemological-institute\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "4530de4ffcec6681382a25032ebb787e2848cd7e09a9b3831d378b84b27c0cc2"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "131624103",
+      "name": "YWCA USA, Inc",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:25:42.470Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\105-ywca-usa\\fresh\\search-before-profile-2026-12-20T16-25-42-470Z.json",
+        "sha256": "be0a6edadc53091c6d2c9ee51a2a6c6eafdcdfc23973ad8fdedab4520de17495",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\105-ywca-usa\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "3e4dc3667b31a5b0d35b82ab5e662c146aa8bf2be4431d311f2ec0c9dce04f68"
+      },
+      "conditions": [
+        "aliases_and_legal_name_changes",
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "missing_fields",
+        "positive_matches"
+      ]
+    },
+    {
+      "ein": "131837442",
+      "name": "Cancer Research Institute Inc.",
+      "source": {
+        "kind": "original_capture",
+        "input_mutations": [],
+        "url": "https://www.sosnc.gov/online_services/search/Charities_Results",
+        "observed_at": "2026-12-20T16:34:35.064Z",
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\116-cancer-research-institute\\fresh\\search-2026-12-20T16-34-35-064Z.json",
+        "sha256": "ebd24f424a187a1993b1cfd336d8ce73383e548051f7108810d35f6eee8ff10e",
+        "receipt_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\local103\\116-cancer-research-institute\\CAPTURE-RECEIPT.json",
+        "receipt_sha256": "935401aba79908f5c29372d07c969f4926861cf49af32e2570276c4ab1247b68"
+      },
+      "conditions": [
+        "different_locations",
+        "filing_histories",
+        "issued_records",
+        "known_statuses_and_record_types",
+        "pagination",
+        "positive_matches"
+      ]
+    }
+  ],
+  "focused_regressions": {
+    "passed": 30,
+    "log_sha256": "3c362ad2b5040eab728b817bcfa20669ee1f666ac2fc407c38a7a07dc90881e9"
+  },
+  "supplemental_session_models": [
+    {
+      "case": "001-proteus",
+      "sha256": "0384538b53bf6373d2df99140ec9e7e74f3e29d86120122e84f4ad415bb0d48c"
+    },
+    {
+      "case": "002-cure-sma",
+      "sha256": "2c439a866805d3f2bff5296109406172f9c658ba73ff25a89d7d0bc471037ed9"
+    },
+    {
+      "case": "012-foodcorps",
+      "sha256": "6b6e1bcacdf8d6ba5f8bc9b8fef409713efb4b857aec924ed6093969117fca93"
+    },
+    {
+      "case": "016-ronald-mcdonald-global",
+      "sha256": "e6f4ed25b55f7e0ab09873ad06eb7856a87a5f5e846d6daeddb44812d3572d59"
+    }
+  ],
+  "additional_qualified_organizations_from_models": 0,
+  "broad_regressions": {
+    "baseline_tests": 195,
+    "candidate_tests": 198,
+    "identical_existing_failures": 23,
+    "identical_existing_errors": 7,
+    "new_failures": 0,
+    "all_tests_passed": false
+  },
+  "identity_accuracy_limit": "NC source does not display input EIN. Source status/identity choices are checked against originals; local user-decision exercises do not establish independently verified EIN ownership or fresh live accuracy.",
+  "live_validation_complete": false
+}

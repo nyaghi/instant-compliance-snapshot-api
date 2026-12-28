@@ -30,7 +30,7 @@ from playwright.sync_api import sync_playwright
 def stamp(value):return datetime.fromisoformat(value.replace('Z','+00:00')).timestamp()
 
 
-def run(case_dir, *, worker_revision=None):
+def run(case_dir, *, worker_revision=None, model_fresh_session=False):
     case_dir=Path(case_dir).resolve()
     case=json.loads((case_dir/'CASE.json').read_text(encoding='utf-8'))
     alternate_names=case.get('reviewed_alternate_names',[])
@@ -97,6 +97,7 @@ def run(case_dir, *, worker_revision=None):
     report['candidate_runtime_sha256']={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
         for name in ['registry_snapshot_server.py','deployment/staging_connector/registry-content.js',
                      'web-staging/identity-review.js','deployment/nc_selected_history.py',
+                     'deployment/nc_history_rebind.py','deployment/nc_rate_limit_recovery.py',
                      'deployment/staging_connector/registry-worker.js','deployment/staging_connector/protocol.js']}
     report['replay_contract_version']=4
     receipt=case_dir/'LOCAL-REPLAY.json'
@@ -203,11 +204,23 @@ def run(case_dir, *, worker_revision=None):
             'nc_partial_originals_protocol':'nc-partial-originals-v1','recovery_protocol':'nc-fresh-search-v1'})
         report['source_failures']=[]
         worker_job=None
+        modeled_recovery=False
         report['worker_replay']={'boundary':'Original source responses and pixels; navigation/form submission/Chrome ownership are local doubles.',
                                 'revision':worker_revision or 'candidate','steps':[]}
         for _ in range(30):
             if response.get('phase')!='search':break
             q=response['query'];queries.append(dict(q))
+            if (model_fresh_session and not modeled_recovery and q['operation']=='search'
+                    and worker_job and worker_job.get('ncProfileEvidence')):
+                # Supplemental fault injection into an otherwise unchanged real
+                # source bundle. This is not an observed 429 or a live retry.
+                code,response=request({'action':'fail','query_id':response['query_id'],
+                    'check_token':response['check_token'],'reason':'NY_CONNECTOR_NC_RATE_LIMITED'})
+                assert code==200 and response['recovery']['action']=='fresh_browser'
+                report['supplemental_transport_fault_model']={'reason':'NY_CONNECTOR_NC_RATE_LIMITED',
+                    'observed_source_failure':False,'additional_qualified_organizations':0}
+                worker_job=None;modeled_recovery=True
+                continue
             operation=q['operation'];snapshot=None;history_result=None
             if operation=='search':
                 item=exact_search(q)
