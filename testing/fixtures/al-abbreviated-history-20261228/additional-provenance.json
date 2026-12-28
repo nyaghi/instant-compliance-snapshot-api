@@ -1,0 +1,38 @@
+{
+  "captured_at": "2026-12-28T21:27:06.325Z",
+  "original_dom_sha256": "6d1b2a9c51e3ba8432759f5a0e57f692266cb54007ce67c503b096b56e91739d",
+  "original_native_sha256": "31d0c83fda868bea716970a23c115f62eb0affd6ec831080ccd86eaeefe65f95",
+  "cases": [
+    {
+      "ein": "953660821",
+      "name": "Artists in Christian Testimony International",
+      "source_name": "Artists in Christian Testimony Intl, Inc.",
+      "identifier": "EC-1689",
+      "source_status": "Active",
+      "source_expiration": "",
+      "official_identity_source": "https://www.actinternational.org/",
+      "official_source_sha256": "bf323d2b57c91cdbebb242d441fb004d155de94624f21bcff791dcadf9b016d9",
+      "ein_profile_sha256": "b1cfe682c24e71ce498145d64f53791c526959225634da9f8b7648ea749b0dad",
+      "profile_legal_name": "Artists In Christian Testimony",
+      "expected": "Exempt",
+      "expected_automatic_identity": "possible",
+      "coverage_role": "Additional real abbreviated-display and exact-legal-abbreviation preservation controls; not new full-name acquisition workflows"
+    },
+    {
+      "ein": "262966063",
+      "name": "Artists for Community Transformation Intl, Inc",
+      "source_name": "Artists for Community Transformation Intl",
+      "identifier": "AL22-533",
+      "source_status": "Expired",
+      "source_expiration": "2024-03-31",
+      "official_identity_source": "https://www.artistsforcommunity.org/",
+      "official_source_sha256": "050f952a667568dd933c43662b3c669a6adc1ecb355ed29bd5e202802d4e4892",
+      "ein_profile_sha256": "58311ebfe5901188fa685922ad067cb790c76540455a9974ca021b543f0d28a1",
+      "profile_legal_name": "Artists For Community Transformation Intl Inc",
+      "expected": "Delinquent",
+      "expected_automatic_identity": "accepted",
+      "coverage_role": "Additional real abbreviated-display and exact-legal-abbreviation preservation controls; not new full-name acquisition workflows"
+    }
+  ],
+  "mode": "Two distinct independently identified original registry records from one complete public broad query; supplemental real-source controls, not separately submitted full-name organization workflows. No source row or name was altered."
+}

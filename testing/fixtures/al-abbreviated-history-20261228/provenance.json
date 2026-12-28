@@ -1,0 +1,20 @@
+{
+  "organization": {
+    "number": 34,
+    "name": "National September 11 Memorial and Museum",
+    "ein": "611745872",
+    "source_row": 229,
+    "states": "all"
+  },
+  "reviewed_names": [
+    "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER",
+    "9/11 Memorial",
+    "9/11 Memorial & Museum",
+    "SEPTEMBER 11TH MEMORIAL & MUSEUM",
+    "National September 11 Memorial & Museum at the WTC"
+  ],
+  "source_packet_sha256": "ca4950684c336c0248c4c437af7a0ba5ad0ecb67c3804e63274af26231f2c3bb",
+  "native_sha256": "22ba164d2db0cc767f32c628386ea3ea5a007f162927b446f1463f8df62037ad",
+  "fixture_mode": "Unchanged public source records extracted from original collector request; unchanged native original image. Transient transport and authentication omitted.",
+  "source_profile_ein": "611745872"
+}

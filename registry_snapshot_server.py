@@ -7154,6 +7154,42 @@ def embedded_acronym_review_candidate(expected_name, registry_name):
     return False
 
 
+def abbreviated_ordered_name_review_candidate(expected_name, registry_name):
+    """An intact ordered name with bounded word abbreviations is reviewable only."""
+    expected = complete_name_identity_key(expected_name).split()
+    observed = complete_name_identity_key(registry_name).split()
+    capitals = {word.casefold() for word in re.findall(r"\b[A-Z]{2,6}\b", registry_name)}
+    if not expected or not observed or max(len(expected), len(observed)) > 30:
+        return False
+
+    def walk(index, offset, changes, literal):
+        if index == len(observed):
+            return (offset == len(expected) and 1 <= changes <= 3 and len(literal) >= 4
+                    and len(distinctive_match_tokens(" ".join(literal))) >= 2)
+        if offset >= len(expected) or changes > 3:
+            return False
+        word, full = observed[index], expected[offset]
+        if word == full and walk(index + 1, offset + 1, changes, [*literal, word]):
+            return True
+        if word.isalpha() and full.isalpha() and len(full) >= len(word) + 2:
+            remaining = iter(full)
+            contraction = (len(word) >= 3 and word[0] == full[0] and word[-1] == full[-1]
+                           and all(any(char == value for value in remaining) for char in word))
+            prefix = len(word) >= 4 and full.startswith(word)
+            if (contraction or prefix) and walk(index + 1, offset + 1, changes + 1, literal):
+                return True
+        if word in capitals:
+            for count in range(2, 7):
+                expansion = expected[offset:offset + count]
+                if (len(expansion) == count and all(value.isalpha() for value in expansion)
+                        and "".join(value[0] for value in expansion) == word
+                        and walk(index + 1, offset + count, changes + 1, literal)):
+                    return True
+        return False
+
+    return walk(0, 0, 0, [])
+
+
 def ga_separate_foundation_history(org, required, selected, historical_names):
     """An expired unnumbered foundation must not veto its separate numbered charity."""
     name = selected.get("name", "")
@@ -8577,6 +8613,12 @@ def final_four_search_candidate_scores(name, ein, state, row):
     candidates = [score_candidate(name, ein, {"name": n, "ein": row.get("ein", "")}) for n in names if n]
     if (state == "AL" and trial_identity() and not row.get("ein") and candidates
             and all(c["decision"] == "rejected" for c in candidates)
+            and any(abbreviated_ordered_name_review_candidate(target, observed)
+                    for target in [name, *known_names_for_ein(ein)] for observed in names)):
+        row["_al_abbreviated_review"] = True
+        candidates.append({"score": 55, "decision": "possible", "reason": "AL_REGISTRY_ABBREVIATION_REVIEW"})
+    if (state == "AL" and trial_identity() and not row.get("ein") and candidates
+            and all(c["decision"] == "rejected" for c in candidates)
             and any(single_token_typo_review_candidate(target, observed, minimum_word_length=5)
                     for target in [name, *known_names_for_ein(ein)] for observed in names)):
         # Retain the complete ordered spelling variant for a signed decision.
@@ -8946,6 +8988,10 @@ def final_four_browser_lookup(org, state, evidence, deadline=None, *, nc_specifi
             # newer record under any reviewed alias, before ending the search.
             ranked_records = al_prioritize_plausible_office(org, records) if state == "AL" and trial_identity() else records
             selected, review = select_licensed_charity(org, ranked_records, state, deadline)
+            if state == "AL" and review and al_newer_abbreviated_registration(ranked_records):
+                # Required reviewed names have completed. Generated probes do
+                # not establish this already observed record's identity.
+                break
             if selected and not review and ((state == "TN" and selected["status"] in {
                     "Current", "Upcoming Filing", "Exempt", "Delinquent", "Suspended",
                     "Revoked", "Failed to Renew", "Closed / Withdrawn / Canceled",
@@ -12578,6 +12624,13 @@ def licensed_charity_identity(org, row, state, deadline):
         row["address_evidence"] = {"decision": "unavailable", "basis":
             "The complete Alabama name differs from an EIN-linked reviewed name by one character in one word. The public record has no EIN. Confirm or reject its identity."}
         return "possible"
+    if (state == "AL" and trial_identity() and decision["decision"] == "rejected" and not row.get("ein")
+            and any(abbreviated_ordered_name_review_candidate(target, observed)
+                    for target in [org.organization_name, *known_names_for_ein(org.ein)] for observed in names)):
+        row["match"] = {"decision": "possible", "score": 55, "reason": "AL_REGISTRY_ABBREVIATION_REVIEW"}
+        row["address_evidence"] = {"decision": "unavailable", "basis":
+            "The ordered Alabama name contains abbreviated words and the public record has no EIN. Confirm or reject this identity."}
+        return "possible"
     if (state == "NC" and decision["decision"] == "rejected" and not row.get("ein")
             and any(embedded_acronym_review_candidate(target, observed)
                     for target in [org.organization_name, *known_names_for_ein(org.ein)] for observed in names)):
@@ -12811,6 +12864,17 @@ def al_prioritize_plausible_office(org, rows, deadline=None):
     return rows
 
 
+def al_newer_abbreviated_registration(rows):
+    accepted = [r for r in rows if r.get("_identity_outcome") == "accepted"]
+    possible = [r for r in rows if r.get("_identity_outcome") == "possible"]
+    return bool(accepted and all(r["status"] == "Closed / Withdrawn / Canceled" for r in accepted)
+        and any(r.get("match", {}).get("reason") == "AL_REGISTRY_ABBREVIATION_REVIEW"
+                and r["status"] in {"Current", "Upcoming Filing", "Exempt", "Pending"}
+                and r.get("source_issued")
+                and all(old.get("source_issued") and r["source_issued"] > old["source_issued"] for old in accepted)
+                for r in possible))
+
+
 def select_licensed_charity(org, rows, state, deadline):
     """Evaluate the full candidate set, then prefer a live record of the same entity.
 
@@ -12874,6 +12938,9 @@ def select_licensed_charity(org, rows, state, deadline):
             return None, ("DC returned a newer open license with the same full name, but its organization "
                           "location could not be reconciled with the EIN-linked record. Confirm the license "
                           "identity before using its status; the older closed license does not resolve it.")
+    if state == "AL" and al_newer_abbreviated_registration(rows):
+        return None, ("Alabama returned a newer open registration under an abbreviated name. Confirm its "
+                      "identity before applying a status; the older withdrawn record does not resolve it.")
     from deployment.gates2930_repairs import tn_primary_over_alias
     if (state == 'TN' and len(accepted) == 1 and possible and not conflicts
             and normalized_match_name(accepted[0]['name']) == normalized_match_name(org.organization_name)
@@ -38827,6 +38894,39 @@ def ar_truncated_legal_name(row_name: str, full_name: str) -> bool:
     return len(distinctive_match_tokens(prefix)) >= 2 and len(legal) > len(prefix) and legal.startswith(prefix)
 
 
+def ar_selected_truncated_candidates(org, rows, selected, source, *, source_complete=True):
+    """A selected clipped name still needs identity review, including old registrations."""
+    names = [org.organization_name, *known_names_for_ein(org.ein)]
+    full_keys = {complete_name_identity_key(name) for name in names}
+
+    def clipped(row):
+        name = str(row.get("name") or "")
+        return (not (row.get("ein") or row.get("fein"))
+                and str(row.get("type") or "").casefold() in {"charity", "charity registration"}
+                and complete_name_identity_key(name) not in full_keys
+                and any(ar_truncated_legal_name(name, full) for full in names))
+
+    if not clipped(selected):
+        return []
+    groups = {}
+    for row in rows:
+        if clipped(row):
+            groups.setdefault(row["name"], []).append(row)
+    candidates = []
+    for name, history in groups.items():
+        newest = max(history, key=lambda row: ar_registration_date_ordinal(row.get("registration_date", "")))
+        ordinal = ar_registration_date_ordinal(newest.get("registration_date", ""))
+        controlling = [row for row in history if ar_registration_date_ordinal(row.get("registration_date", "")) == ordinal]
+        unresolved = (len({str(row.get("status") or "").casefold() for row in controlling}) > 1
+                      or any(not ar_registration_date_ordinal(row.get("registration_date", "")) for row in history)
+                      and len({str(row.get("status") or "").casefold() for row in history}) > 1)
+        candidates.append(dict(name=name, identifier="", ein="", location="", url=source,
+            raw_status=newest.get("status", ""),
+            status="Unable to Confirm" if unresolved or not source_complete else ar_status_from_text(newest.get("status", "")),
+            initial=newest.get("registration_date", ""), expiration=None, _identity_outcome="possible"))
+    return candidates
+
+
 def ar_candidate_identity(row: dict, original_name: str, targets: list[str], ein: str) -> str:
     """Use same-record EIN evidence when supplied; never borrow an EIN by name."""
     candidate_ein = re.sub(r"\D", "", str(row.get("ein") or row.get("fein") or ""))
@@ -39579,6 +39679,22 @@ def search_ar_precise(page, org, *, _completed_empty_queries=None, _query_observ
                         pending.source_note += f" The candidate's Arkansas registration date is {registered}."
                     return pending
             if best:
+                clipped_candidates = ar_selected_truncated_candidates(
+                    org, parsed_rows, best, str(page.url), source_complete=not unusable_read)
+                if clipped_candidates:
+                    # Capture the unchanged complete list before reveal narrows it;
+                    # older same-name registrations remain visible in the original.
+                    from deployment.source_visual_adapters import capture_ar_review_page
+                    capture_ar_review_page(page, org, clipped_candidates, parsed_rows)
+                    pending = scope_identity_review_result(org, "AR", clipped_candidates, False, AR_SEARCH_URL)
+                    pending.status_reason = "AR_NAME_LENGTH_IDENTITY_REVIEW"
+                    pending.source_note = (
+                        "Arkansas displays a shortened charity name without an EIN. Confirm the original "
+                        "state record before applying its status. Where the same displayed name has dated "
+                        "registrations, the newest registration is used; conflicting, undated or incomplete standing "
+                        "remains unverified. Rejecting a candidate does not establish non-registration."
+                    )
+                    return pending
                 try:
                     from deployment.ar_returned_rows import reveal
                     reveal(page, best, org, sys.modules[__name__], deadline)

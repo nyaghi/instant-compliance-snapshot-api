@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T18:11:34.449683+00:00",
+  "updated_at": "2026-12-28T21:35:22.477504+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 6,
@@ -15,19 +15,24 @@
     {
       "state": "AL",
       "status": "cataloged",
-      "last_verified_capture_at": "2026-12-28T16:14:49.237000+00:00",
+      "last_verified_capture_at": "2026-12-28T21:27:06.325Z",
       "baseline_manifest": "testing/fixtures/al-spelling-review-20261228/PROVENANCE.json",
       "supplemental_manifest": "testing/fixtures/al-spelling-review-20261228/ADDITIONAL-PROVENANCE.json",
       "source_contract": "Public AGO Business Lookup, organization-name search and verification code; complete Name, License/Registration#, Status, Registration Type, Issued Date, Expiration Date, Address, City, State, Zip, Print grid. Completed count and verification_pending=false retained. Native original selected rows and wrapping preserved. Six real one-character full-name variants use the same source schema. No portal migration demonstrated; false negatives arose in master identity filtering, not source access or field parsing.",
-      "verification_time_note": "Exact original source capture epoch from preserved main28 API snapshot metadata; this catalog is not a fresh source request."
+      "verification_time_note": "The baseline retains the original main28 capture. The latest supplemental time is the fresh complete Ntl query preserved on December28; it is source evidence, not a deployed product-validation pass.",
+      "latest_verified_supplemental_manifest": "testing/fixtures/al-abbreviated-history-20261228/provenance.json",
+      "additional_real_source_manifest": "testing/fixtures/al-abbreviated-history-20261228/additional-provenance.json",
+      "additional_contract": "Same complete eleven-column AGO result grid and normal verification form. Original abbreviated names Ntl/Sept/Intl can coexist with older withdrawn full-name registrations. No portal migration established; incomplete candidate shortlisting caused the demonstrated master selection defect. Page-size control used normally to expose all14 rows in one independently captured query."
     },
     {
       "state": "AR",
       "status": "cataloged",
-      "last_verified_capture_at": "2026-12-27T23:49:02.488378+00:00",
+      "last_verified_capture_at": "2026-12-28T20:26:31.252Z",
       "baseline_manifest": "testing/fixtures/ar-broad-generated-20261226/manifest.json",
       "source_contract": "Anonymous charity name form; bound /charity/results?name=...; Name/Type/Status/Registration Date grid,50visible rows per page,250-record refinement alert. No portal migration demonstrated; current failures concern generated query breadth. Separately captured Open rows remain unresolved standing; accepted source identity and original record must remain visible. No layout migration established.",
-      "supplemental_manifest": "testing/fixtures/ar-open-evidence-20261227/manifest.json"
+      "supplemental_manifest": "testing/fixtures/ar-open-evidence-20261227/manifest.json",
+      "latest_verified_supplemental_manifest": "testing/fixtures/ar-reviewed-truncation-20261228/receipts.json",
+      "additional_contract": "Same four-column original charity grid. Fifty-character displayed names can occur on multiple dated historical registrations. No EIN is supplied in that grid. No portal schema or migration change established; incident concerns master identity selection."
     },
     {
       "state": "CA",

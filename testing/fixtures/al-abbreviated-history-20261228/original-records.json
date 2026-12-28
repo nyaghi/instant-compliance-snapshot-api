@@ -1,0 +1,51 @@
+{
+  "query": {
+    "state": "AL",
+    "operation": "search",
+    "name": "9/11 Memorial"
+  },
+  "headers": [
+    "Name",
+    "License/Registration#",
+    "Status",
+    "Registration Type",
+    "Issued Date",
+    "Expiration Date",
+    "Address",
+    "City",
+    "State",
+    "Zip",
+    "Print"
+  ],
+  "rows": [
+    [
+      "National September 11 Memorial & Museum At The World Trade Center",
+      "AL05-381",
+      "Withdrawn",
+      "Charitable Organization",
+      "10/26/2005",
+      "",
+      "200 Liberty Street, 16ht Floor",
+      "New York",
+      "NY",
+      "10281",
+      ""
+    ],
+    [
+      "Ntl Sept 11 Memorial and Museum at the WTC",
+      "AL20-042",
+      "Active",
+      "Charitable Organization",
+      "01/17/2020",
+      "03/31/2027",
+      "200 Liberty Street, Fl. 16",
+      "New York",
+      "NY",
+      "10281",
+      ""
+    ]
+  ],
+  "complete": true,
+  "verification_pending": false,
+  "total": 2
+}

@@ -1,0 +1,21 @@
+{
+  "unchanged_test_assertions": true,
+  "historical_checks_fail_on_ack_and_candidate": [
+    "test_ar_runtime_change_is_only_the_retrieval_plan (testing.test_ar_broad_generated.BroadGenerated.test_ar_runtime_change_is_only_the_retrieval_plan)",
+    "test_current_deployed_master_diff_is_limited_to_open_binding_and_preservation (testing.test_ar_open_evidence.ArkansasOpenOriginalEvidence.test_current_deployed_master_diff_is_limited_to_open_binding_and_preservation)",
+    "test_declared_parser_imports_without_unrelated_site_packages (testing.test_ar_runtime_dependencies.ARRuntimeDependencies.test_declared_parser_imports_without_unrelated_site_packages)",
+    "test_master_diff_from_abs_is_only_optional_ar_retrieval (testing.test_ar_optional_word.AROptionalWord.test_master_diff_from_abs_is_only_optional_ar_retrieval)",
+    "test_only_approved_ar_functions_changed_since_yk (testing.test_ar_complete_literal_coverage.CompleteLiteralCoverage.test_only_approved_ar_functions_changed_since_yk)"
+  ],
+  "functional_checks_passed_in_broad_run": 103,
+  "broad_run_skipped": 1,
+  "new_focused_checks_passed": 10,
+  "distinct_passing_functional_methods": 105,
+  "explanation": "Four historical whole-master/function-inventory assertions prohibit changes made in already released builds and the newly authorized scoped functions. All four fail on ACK too. The fifth isolates only three parser packages although the unchanged source module also imports the declared Playwright dependency; it fails on ACK too. Exact complete release pins and isolated release imports passed. Historical tests and failures are preserved, not weakened or counted as passing.",
+  "current_scope_guard": "testing/test_ar_al_repair_scope.py compares the exact ACK baseline and permits only the documented eight AR/AL functions and release label.",
+  "log_sha256": {
+    "candidate": "3aab2d05dca4c3a34b5e096bd896bf90696b4b944660270afaa71c91fea7b2a7",
+    "ack": "41829e8d64139476a94c62a3fd5db2027433e3f29ae88619ecdb64d2192d8a44",
+    "focused": "db80e6a449123c7d8d1d58b549588f30b1c3e13b918d1f87f79aa940e0da9f06"
+  }
+}

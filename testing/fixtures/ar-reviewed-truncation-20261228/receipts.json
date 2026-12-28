@@ -1,0 +1,91 @@
+[
+  {
+    "ein": "611745872",
+    "name": "National September 11 Memorial and Museum",
+    "aliases": [
+      "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER",
+      "9/11 Memorial",
+      "9/11 Memorial & Museum",
+      "SEPTEMBER 11TH MEMORIAL & MUSEUM",
+      "National September 11 Memorial & Museum at the WTC"
+    ],
+    "query": "NATIONAL SEPTEMBER 11",
+    "source_url": "https://sos-corp-search.ark.org/charity/results?name=NATIONAL+SEPTEMBER+11",
+    "html": "611745872.table.html",
+    "html_sha256": "e500767bf09e3c8427398556928f6bd3caeebf39ea27f91faafcea184e1da4f5",
+    "native": "611745872.png",
+    "native_sha256": "61428c24355bf9200e9a7b49565fc7968f3c17795de264bef7c91c2cec6ca7e2",
+    "original_dom_sha256": "28ab2d2a13aff41e772a4f053f16d5878cfed2b0e7c52cc41c26bb8557df4d03",
+    "rows": [
+      {
+        "name": "National September 11 Memorial & Museum at the Wor",
+        "type": "Charity",
+        "status": "Current",
+        "registration_date": "2020-01-09"
+      },
+      {
+        "name": "National September 11 Memorial & Museum at the Wor",
+        "type": "Charity",
+        "status": "Close",
+        "registration_date": "2005-10-25"
+      }
+    ],
+    "fixture_mode": "Extracted original table; unchanged original pixels; not a fresh source check or an unchanged full DOM"
+  },
+  {
+    "ein": "363258696",
+    "name": "NATIONAL COUNCIL OF YOUNG MEN'S CHRISTIAN ASSOCIATIONS OF THE USA",
+    "aliases": [
+      "NATIONAL COUNCIL OF YOUNG MEN\u2019S CHRISTIAN ASSOCIATIONS OF THE UNITED STATES OF AMERICA",
+      "NATIONAL COUNCIL OF YOUNG MENS CHRISTIAN ASSNS OF THE USA",
+      "NATIONAL COUNCIL OF YMCAs OF THE UNITED STATES OF AMERICA",
+      "NATIONAL COUNCIL OF YOUNG MENS CHRISTIAN ASSOCIATION OF THE USA",
+      "National Council of YMCA Association of the US",
+      "National Council of Young Men's Christian Association USA"
+    ],
+    "query": "NATIONAL COUNCIL OF YOUNG",
+    "source_url": "https://sos-corp-search.ark.org/charity/results?name=NATIONAL+COUNCIL+OF+YOUNG",
+    "html": "363258696.table.html",
+    "html_sha256": "983ee5d9aa5abc1e282c6be4130f2243550b53a82d3f845672fe4467e62c2daf",
+    "native": "363258696.png",
+    "native_sha256": "ad491d0945be819a5b964ab92fdec0c9d14026e4af8f7ab28db880e31672a9f5",
+    "original_dom_sha256": "5fb8a21ad36caadcc93c44f3b72acc816d751e937e38fdd857f23af47dc251eb",
+    "rows": [
+      {
+        "name": "National Council of Young Men's Christian Associat",
+        "type": "Charity",
+        "status": "Current",
+        "registration_date": "2005-11-08"
+      }
+    ],
+    "fixture_mode": "Extracted original table; unchanged original pixels; not a fresh source check or an unchanged full DOM"
+  },
+  {
+    "ein": "351044585",
+    "name": "AMERICAN LEBANESE SYRIAN ASSOCIATED CHARITIES, INC. DBA ST JUDE CHILDREN'S RESEARCH HOSPITAL",
+    "aliases": [
+      "AMERICAN LEBANESE SYRIAN ASSOC CHAR INC",
+      "AMERICAN LEBANESE SYRIAN ASSOCIATED CHARITIES, INC.",
+      "AMERICAN LEBANESE SYRIAN ASSOCIATED CHARITIES, INC. DBA ST JUDE CHILDREN'S RESEARCH HOSP",
+      "AMERICAN LEBANESE SYRIAN ASSOCIATED CHARITIES DBA ST JUDE CHILDREN'S RESEARCH HOSP",
+      "AM LEBANESE SYRIAN ASSOC CHAR INC DBA ST JUDE CHILDREN'S RESEARCH HOSP",
+      "St. Jude Children's Research Hospital"
+    ],
+    "query": "AMERICAN LEBANESE SYRIAN ASSOCIATED",
+    "source_url": "https://sos-corp-search.ark.org/charity/results?name=AMERICAN+LEBANESE+SYRIAN+ASSOCIATED",
+    "html": "351044585.table.html",
+    "html_sha256": "3ac438a8d6258e40635e24e16c90a6fd6d23de032a9cdd1cb6e9a5a33f3b9c70",
+    "native": "351044585.png",
+    "native_sha256": "fe09c8daabfad28ef68e8bde019601e92c34c1acc7832b16d0b916ac0290f3cd",
+    "original_dom_sha256": "97f90ec6daa00c275cf8870a07d14a7467a98cb2babe4756b36e08bcb8b9b5fc",
+    "rows": [
+      {
+        "name": "American Lebanese Syrian Associated Charities, Inc",
+        "type": "Charity",
+        "status": "Current",
+        "registration_date": "2000-10-20"
+      }
+    ],
+    "fixture_mode": "Extracted original table; unchanged original pixels; not a fresh source check or an unchanged full DOM"
+  }
+]
