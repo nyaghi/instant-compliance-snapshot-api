@@ -1,0 +1,517 @@
+{
+  "at": "2026-12-28T00:39:35.630884+00:00",
+  "cohort_execution_complete": true,
+  "distinct_original_cohort_organizations": 100,
+  "states_per_organization": 38,
+  "recorded_state_outputs": 3800,
+  "single_release_cohort": false,
+  "release_counts": {
+    "29.2ACA": 35,
+    "29.2ACB": 6,
+    "29.2ACC": 42,
+    "29.2ACD": 5,
+    "29.2ACE": 12
+  },
+  "all_results_conclusive": false,
+  "cohort_restarted": false,
+  "fresh_distinct_Nevada_checks": 30,
+  "nevada_report": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nv-scope-83-diagnosis\\FRESH-NV30-REPORT.json",
+  "resumed_full38_organizations": 17,
+  "resumed_state_outputs": 646,
+  "resumed_pdfs_preserved": 691,
+  "resumed_evidence_download_errors": 0,
+  "resumed_execution_seconds": {
+    "median": 61,
+    "min": 43.64,
+    "max": 103.12
+  },
+  "discovery_separate": true,
+  "targeted_repairs": [
+    {
+      "state": "NV",
+      "reported_organization": "The University of Arizona Foundation",
+      "original_cohort_number": 83,
+      "local_qualified_replay_organizations": 104,
+      "fresh_live_organizations": 30,
+      "latest_staging": "29.2ACE",
+      "source_outage": false,
+      "fix": "Pass the unsupported competing source record through existing identity classification before selecting the confirmed charity. Preserve ambiguity guards."
+    },
+    {
+      "state": "AR",
+      "reported_organization": "Stonehill College, Inc.",
+      "original_cohort_number": 88,
+      "local_qualified_replay_organizations": 105,
+      "fresh_affected_rechecks": 3,
+      "standing": "Unable to Confirm: source only reports Open",
+      "product_fix": "Retain accepted source record and original image; replace legacy Review required with Unable to Confirm for this condition."
+    }
+  ],
+  "resumed_unaccepted_identity_or_incomplete_findings": [
+    {
+      "number": 86,
+      "organization": "Saving Moses",
+      "state": "AL",
+      "ui_status": "Confirm match",
+      "comments": "AL lists Saving Moses (AL13-493) in Sterling, TX, but the EIN-linked organization record lists Sterling, KS. The address conflict could not be corroborated.\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nAccept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.\n\nSaving Moses\n\nAL13-493 \u00b7 Sterling, TX\n\nActive \u00b7 Expiration: 2027-08-30\n\nView State Snapshot (PDF)\nAccept match\nReject match\nRetry AL",
+      "source_file": "live30/affected-ACD-86/FINAL-RECHECK.json"
+    },
+    {
+      "number": 86,
+      "organization": "Saving Moses",
+      "state": "RI",
+      "ui_status": "Confirm match",
+      "comments": "RI lists Saving Moses (CO.9900275) in Sterling, TX, but the EIN-linked organization record lists Sterling, KS. The address conflict could not be corroborated.\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nAccept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.\n\nSaving Moses\n\nCO.9900275 \u00b7 Sterling, TX\n\nACTIVE PENDING RENEWAL \u00b7 Expiration: 2027-12-19\n\nView State Snapshot (PDF)\nAccept match\nReject match\nRetry RI",
+      "source_file": "live30/affected-ACD-86/FINAL-RECHECK.json"
+    },
+    {
+      "number": 86,
+      "organization": "Saving Moses",
+      "state": "TN",
+      "ui_status": "Confirm match",
+      "comments": "TN lists SAVING MOSES (CO20464) in NORTHLAKE, TX, but the EIN-linked organization record lists Sterling, KS. The address conflict could not be corroborated.\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nAccept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.\n\nSAVING MOSES\n\nCO20464 \u00b7 NORTHLAKE, TX\n\nActive \u00b7 Expiration: 2027-11-30\n\nView State Snapshot (PDF)\nAccept match\nReject match\nRetry TN\nTennessee extensions\nFile Extension\nClick Check for extensions to assess Tennessee.",
+      "source_file": "live30/affected-ACD-86/FINAL-RECHECK.json"
+    },
+    {
+      "number": 88,
+      "organization": "STONEHILL COLLEGE, INC.",
+      "state": "AR",
+      "ui_status": "Review required",
+      "comments": "Arkansas lists the matched charity as \u201cOpen.\u201d Its registration standing could not be verified from that label.\nOrganization checked: STONEHILL COLLEGE, INC. \u00b7 EIN 04-2104229\nNext step: Check the latest registration or filing for this organization in the state registry. If the result is still unclear, confirm it with the registry.\n\nState snapshot unavailable for this check.\n\nReview required\n\nOpen state lookup\nRetry AR",
+      "source_file": "live30/affected-ACD-88/FINAL-RECHECK.json"
+    },
+    {
+      "number": 89,
+      "organization": "Samaritan's Purse",
+      "state": "NJ",
+      "ui_status": "Confirm match",
+      "comments": "The available registry records could not be reliably matched to this organization, so CharityClarity reports Unable to Confirm. Missing information alone does not establish delinquency or non-registration.\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nAccept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.\n\nMUSTARD SEED CHILD CARE CENTER\n\nCHESTER, NJ\n\nExempt\n\nView State Snapshot (PDF)\nAccept match\nReject match\nRetry NJ",
+      "source_file": "live30/affected-ACE-89/FINAL-RECHECK.json"
+    },
+    {
+      "number": 89,
+      "organization": "Samaritan's Purse",
+      "state": "OK",
+      "ui_status": "Confirm match",
+      "comments": "Oklahoma returned plausible filings: SAMARITAN'S PURSE (4312011827); SAMARITAN'S PURSE (4312494224). Compare the filing EIN with the requested organization. Filing 4312011827 supplied no verifiable EIN or corroborated legal name and full office address.\nView Search Attempts (PDF)\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nThe registry returned multiple possible organization records. Choose the record that belongs to your organization. No status is applied until you confirm its identity.\n\nChoosing one record excludes the other options. You can also explicitly reject an excluded record.\n\nSAMARITAN'S PURSE\n\n4312011827 \u00b7 PO BOX 3000, BOONE, NC, 28607, USA\n\nOpen Oklahoma filing 4312011827\n\nExpired \u00b7 Expiration: 2026-12-01\n\nView State Snapshot (PDF)\nConfirm this record\nReject match\n\nSAMARITAN'S PURSE\n\n4312494224 \u00b7 PO BOX 3000, BOONE, NC, 28607, USA\n\nOpen Oklahoma filing 4312494224\n\nIn Existence \u00b7 Expiration: 2027-11-30\n\nView State Snapshot (PDF)\nConfirm this record\nReject match\nRetry OK",
+      "source_file": "live30/affected-ACE-89/FINAL-RECHECK.json"
+    },
+    {
+      "number": 93,
+      "organization": "CATHOLIC RELIEF SERVICES-UNITED STATES CONFERENCE OF CATHOLIC BISHOPS",
+      "state": "NC",
+      "ui_status": "Confirm match",
+      "comments": "The browser connector could not preserve this registry's search sequence. CharityClarity reports Unable to Confirm. This incomplete lookup does not establish non-registration or delinquency. Complete North Carolina profiles were retrieved before the later search failed. Their identity remains unconfirmed; use Accept or Reject match to review them. Rejecting them does not establish non-registration because the search is incomplete.\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nAccept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.\n\nCatholic Relief Services - US Conference of Catholic Bishops\n\nEX000097 \u00b7 Baltimore, MD\n\nCSL Exempt\n\nView State Snapshot (PDF)\nAccept match\nReject match\nRetry NC",
+      "source_file": "live30/affected-ACE-93/FINAL-RECHECK.json"
+    },
+    {
+      "number": 98,
+      "organization": "The Trial Lawyers College",
+      "state": "TN",
+      "ui_status": "Confirm match",
+      "comments": "TN returned a similar name, THE FRITSCH FOUNDATION, INC., but the complete name and available identity evidence do not confirm this organization.\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nAccept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.\n\nTHE FRITSCH FOUNDATION, INC.\n\nCO37287 \u00b7 WEYMOUTH, MA\n\nActive \u00b7 Expiration: 2027-06-30\n\nView State Snapshot (PDF)\nAccept match\nReject match\nRetry TN\nTennessee extensions\nFile Extension\nClick Check for extensions to assess Tennessee.",
+      "source_file": "live30/affected-ACE-98/FINAL-RECHECK.json"
+    },
+    {
+      "number": 99,
+      "organization": "SAINT FRANCIS FOUNDATION INC.",
+      "state": "OK",
+      "ui_status": "Confirm match",
+      "comments": "Oklahoma returned plausible filings: SAINT FRANCIS FOUNDATION INC. (4312713464); SAINT FRANCIS FOUNDATION (4313885328). Compare the filing EIN with the requested organization. Filing 4313885328 supplied no verifiable EIN or corroborated legal name and full office address.\nView Search Attempts (PDF)\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nThe registry returned multiple possible organization records. Choose the record that belongs to your organization. No status is applied until you confirm its identity.\n\nChoosing one record excludes the other options. You can also explicitly reject an excluded record.\n\nSAINT FRANCIS FOUNDATION INC.\n\n4312713464 \u00b7 405 E. IRON AVE., SALINA, KS, 67401, USA\n\nOpen Oklahoma filing 4312713464\n\nExpired\n\nView State Snapshot (PDF)\nConfirm this record\nReject match\n\nSAINT FRANCIS FOUNDATION\n\n4313885328 \u00b7 6161 S YALE AVE, TULSA, OK, 74136, USA\n\nOpen Oklahoma filing 4313885328\n\nExpired \u00b7 Expiration: 2026-10-17\n\nView State Snapshot (PDF)\nConfirm this record\nReject match\nRetry OK",
+      "source_file": "live30/affected-ACE-99/FINAL-RECHECK.json"
+    },
+    {
+      "number": 100,
+      "organization": "Communities in Schools Inc.",
+      "state": "NC",
+      "ui_status": "Confirm match",
+      "comments": "North Carolina returned a registry error on the selected license profile after returning search results. The license status could not be verified. CharityClarity reports Unable to Confirm. This incomplete lookup does not establish non-registration or delinquency. Complete North Carolina profiles were retrieved before the later search failed. Their identity remains unconfirmed; use Accept or Reject match to review them. Rejecting them does not establish non-registration because the search is incomplete.\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nAccept or reject the identity. CharityClarity Aurora calculates the status from the state record. This decision applies to this snapshot.\n\nCommunities in Schools Rocky Mount Region\n\nSL003439 \u00b7 Arlington, VA\n\nCurrent Active \u2013 Filing Extension Granted \u00b7 Expiration: 2027-08-15\n\nView State Snapshot (PDF)\nAccept match\nReject match\nRetry NC",
+      "source_file": "live30/affected-ACE-100/FINAL-RECHECK.json"
+    },
+    {
+      "number": 100,
+      "organization": "Communities in Schools Inc.",
+      "state": "OK",
+      "ui_status": "Confirm match",
+      "comments": "Oklahoma returned multiple plausible filings. Compare the EIN and organization address for COMMUNITIES IN SCHOOLS, INC. (4300595348); CITIES IN SCHOOLS, INC. (4312825829).\nView Search Attempts (PDF)\n\nView the state snapshots in the candidate records below.\n\nConfirm the organization\n\nThe registry returned multiple possible organization records. Choose the record that belongs to your organization. No status is applied until you confirm its identity.\n\nChoosing one record excludes the other options. You can also explicitly reject an excluded record.\n\nCOMMUNITIES IN SCHOOLS, INC.\n\n4300595348 \u00b7 2345 CRYSTAL DR STE 801, ARLINGTON, VA, 22202, USA\n\nOpen Oklahoma filing 4300595348\n\nIn Existence \u00b7 Expiration: 2027-02-04\n\nView State Snapshot (PDF)\nConfirm this record\nReject match\n\nCITIES IN SCHOOLS, INC.\n\n4312825829 \u00b7 825 GRAND AVE, ARDMORE, OK, 73401, USA\n\nOpen Oklahoma filing 4312825829\n\nExpired \u00b7 Expiration: 2022-09-30\n\nView State Snapshot (PDF)\nConfirm this record\nReject match\nRetry OK",
+      "source_file": "live30/affected-ACE-100/FINAL-RECHECK.json"
+    }
+  ],
+  "two_NC_search_failures": [
+    {
+      "number": 93,
+      "organization": "Catholic Relief Services",
+      "reason": "NY_CONNECTOR_INVALID_SEQUENCE",
+      "completed_operations": 5,
+      "failed_operation": "Repeat detail for EX000097",
+      "lookup_seconds": 50.91,
+      "source_profile_original_retained": true,
+      "whole_run_seconds": 103.12
+    },
+    {
+      "number": 100,
+      "organization": "Communities in Schools Inc.",
+      "reason": "NY_CONNECTOR_REGISTRY_NC_PROFILE_SOURCE_ERROR",
+      "completed_operations": 2,
+      "failed_operation": "Detail EX000186",
+      "lookup_seconds": 9.77,
+      "earlier_profile_original_retained": "SL003439",
+      "whole_run_seconds": 82.33
+    }
+  ],
+  "other_preserved_limitations": [
+    "Earlier Wisconsin missing-candidate-image finding and Tides67 identity/comment and speed finding are preserved; this Nevada repair does not close them.",
+    "HI/KY filing-period and other source limitations remain explicit.",
+    "Some NJ/TN source records have contradictory identities; user choices remain unaccepted.",
+    "Original first passes and automatic/manual recoveries are stored separately; no independent accuracy percentage inferred from output count or successful download.",
+    "Post-repair Nevada cohort continued across ACD18 and ACE12; NV functions were unchanged by the AR-only ACE correction."
+  ],
+  "final_deployed_build": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+  "final_release": "29.2ACE",
+  "loaded_connector": "0.6.155",
+  "all_four_workers_final_verified": true,
+  "nevada_source_tabs_left_open": 0,
+  "production_authorized": false,
+  "last17_runs": [
+    {
+      "organization": {
+        "ein": "431152398",
+        "name": "THE GREATER KANSAS CITY COMMUNITY FOUNDATION",
+        "sourceRow": 950,
+        "states": "all",
+        "number": 84
+      },
+      "release": "29.2ACD",
+      "commit": "76d190aff0b270f62964bce1bdcc99cc93c86752",
+      "discovery": "0:13",
+      "displayed_run_time": "1:09",
+      "source_result_wall_seconds": 69.34,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACD-84/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "202877016",
+        "name": "Project Night Night",
+        "sourceRow": 1081,
+        "states": "all",
+        "number": 85
+      },
+      "release": "29.2ACD",
+      "commit": "76d190aff0b270f62964bce1bdcc99cc93c86752",
+      "discovery": "0:13",
+      "displayed_run_time": "0:55",
+      "source_result_wall_seconds": 55.28,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACD-85/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "452894444",
+        "name": "Saving Moses",
+        "sourceRow": 171,
+        "states": "all",
+        "number": 86
+      },
+      "release": "29.2ACD",
+      "commit": "76d190aff0b270f62964bce1bdcc99cc93c86752",
+      "discovery": "0:13",
+      "displayed_run_time": "0:49",
+      "source_result_wall_seconds": 49.94,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACD-86/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "030466352",
+        "name": "The GOG Foundation",
+        "sourceRow": 248,
+        "states": "all",
+        "number": 87
+      },
+      "release": "29.2ACD",
+      "commit": "76d190aff0b270f62964bce1bdcc99cc93c86752",
+      "discovery": "0:13",
+      "displayed_run_time": "1:00",
+      "source_result_wall_seconds": 61,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACD-87/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "042104229",
+        "name": "STONEHILL COLLEGE, INC.",
+        "sourceRow": 916,
+        "states": "all",
+        "number": 88
+      },
+      "release": "29.2ACD",
+      "commit": "76d190aff0b270f62964bce1bdcc99cc93c86752",
+      "discovery": "0:12",
+      "displayed_run_time": "0:42",
+      "source_result_wall_seconds": 47.47,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACD-88/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "581437002",
+        "name": "Samaritan's Purse",
+        "sourceRow": 517,
+        "states": "all",
+        "number": 89
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "1:07",
+      "source_result_wall_seconds": 67.41,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-89/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "522055016",
+        "name": "National Center for Family Philanthropy, Inc.",
+        "sourceRow": 167,
+        "states": "all",
+        "number": 90
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "0:51",
+      "source_result_wall_seconds": 51.18,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-90/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "542062167",
+        "name": "Organization for Autism Research Inc.",
+        "sourceRow": 407,
+        "states": "all",
+        "number": 91
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "0:45",
+      "source_result_wall_seconds": 45.67,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-91/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "750964565",
+        "name": "COMMUNITIES FOUNDATION OF TEXAS",
+        "sourceRow": 737,
+        "states": "all",
+        "number": 92
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "0:43",
+      "source_result_wall_seconds": 43.64,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-92/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "135563422",
+        "name": "CATHOLIC RELIEF SERVICES-UNITED STATES CONFERENCE OF CATHOLIC BISHOPS",
+        "sourceRow": 710,
+        "states": "all",
+        "number": 93
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:12",
+      "displayed_run_time": "1:43",
+      "source_result_wall_seconds": 103.12,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-93/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "592174510",
+        "name": "Food for the Poor Inc.",
+        "sourceRow": 520,
+        "states": "all",
+        "number": 94
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:14",
+      "displayed_run_time": "0:48",
+      "source_result_wall_seconds": 48.05,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-94/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "542115054",
+        "name": "Girls Write Now, Inc.",
+        "sourceRow": 1135,
+        "states": "all",
+        "number": 95
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "1:05",
+      "source_result_wall_seconds": 65.54,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-95/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "240795495",
+        "name": "UNIVERSITY OF SCRANTON",
+        "sourceRow": 1020,
+        "states": "all",
+        "number": 96
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "0:51",
+      "source_result_wall_seconds": 51.53,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-96/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "261501109",
+        "name": "National Marine Mammal Foundation, Inc.",
+        "sourceRow": 1113,
+        "states": "all",
+        "number": 97
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "1:11",
+      "source_result_wall_seconds": 71.8,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-97/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "830306202",
+        "name": "The Trial Lawyers College",
+        "sourceRow": 252,
+        "states": "all",
+        "number": 98
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:12",
+      "displayed_run_time": "1:19",
+      "source_result_wall_seconds": 79.21,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-98/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "815469765",
+        "name": "SAINT FRANCIS FOUNDATION INC.",
+        "sourceRow": 884,
+        "states": "all",
+        "number": 99
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:12",
+      "displayed_run_time": "1:28",
+      "source_result_wall_seconds": 89.01,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-99/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "581289174",
+        "name": "Communities in Schools Inc.",
+        "sourceRow": 595,
+        "states": "all",
+        "number": 100
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "1:22",
+      "source_result_wall_seconds": 82.33,
+      "connector_versions": [
+        "0.6.155"
+      ],
+      "apiCaptureGaps": [],
+      "states": 38,
+      "final_result_file": "live30/affected-ACE-100/FINAL-RECHECK.json"
+    }
+  ]
+}

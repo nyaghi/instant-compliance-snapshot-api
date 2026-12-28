@@ -1,0 +1,73 @@
+{
+  "fresh_checks": 3,
+  "release": "29.2ACE",
+  "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+  "source_status": "Open",
+  "product_status": "Unable to Confirm",
+  "source_standing_verified": false,
+  "product_evidence_and_label_passed": true,
+  "independent_source_images_inspected": 3,
+  "original_pdfs_preserved": 6,
+  "organization_controls": [
+    {
+      "organization": {
+        "ein": "042104229",
+        "name": "STONEHILL COLLEGE, INC.",
+        "aliases": [],
+        "number": 1,
+        "states": [
+          "Arkansas"
+        ]
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:14",
+      "displayed_run_time": "0:04",
+      "source_result_wall_seconds": 6.9,
+      "connector_versions": [],
+      "apiCaptureGaps": [],
+      "states": 1,
+      "final_result_file": "live30/affected-ACE-01/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "430655867",
+        "name": "Columbia College",
+        "aliases": [],
+        "number": 2,
+        "states": [
+          "Arkansas"
+        ]
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "0:04",
+      "source_result_wall_seconds": 8.05,
+      "connector_versions": [],
+      "apiCaptureGaps": [],
+      "states": 1,
+      "final_result_file": "live30/affected-ACE-02/FINAL-RECHECK.json"
+    },
+    {
+      "organization": {
+        "ein": "550357021",
+        "name": "Davis & Elkins College",
+        "aliases": [],
+        "number": 3,
+        "states": [
+          "Arkansas"
+        ]
+      },
+      "release": "29.2ACE",
+      "commit": "9067d6e51ea0beabc4216f1c7b90bb17f3dfb92e",
+      "discovery": "0:13",
+      "displayed_run_time": "0:04",
+      "source_result_wall_seconds": 8.02,
+      "connector_versions": [],
+      "apiCaptureGaps": [],
+      "states": 1,
+      "final_result_file": "live30/affected-ACE-03/FINAL-RECHECK.json"
+    }
+  ]
+}
