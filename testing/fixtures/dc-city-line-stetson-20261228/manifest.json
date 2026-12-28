@@ -1,0 +1,35 @@
+{
+  "state": "DC",
+  "capture_at_utc": "2026-12-28T05:25:43.597000+00:00",
+  "source_page": "https://boss.dc.gov/business/business-license-search",
+  "source_contract": "BOSS Business Name / Contains / Licensing Results with complete returned counts and individually inspected charity licenses. Preserve all source address components and native pixels. A source city can occupy the second street line while the city field contains a county label. No portal-layout migration was demonstrated.",
+  "reported_case": {
+    "organization": "Stetson University, Inc.",
+    "ein": "590624416",
+    "license": "400219000632"
+  },
+  "source_files": [
+    {
+      "path": "boss-search-detail.json",
+      "sha256": "aa3d610c8d96ed15f6a633d2570e9222ddf76f424c265eeb94e16d18555f15be"
+    },
+    {
+      "path": "colorado.json",
+      "sha256": "1c110062f45b761d90f5b4b1feac31b37372efd0cafcc4836b4aad09b59c707c"
+    },
+    {
+      "path": "irs.json",
+      "sha256": "079b213c81d0a52fa75b6324c80667490f72375b4c3812decd32cab0511dc036"
+    },
+    {
+      "path": "original-boss.pdf",
+      "sha256": "ad10b83c11c9b66c9c25cee9accf35b6e11c7e6a62c78177c843aad896c38b87"
+    },
+    {
+      "path": "PROVENANCE.json",
+      "sha256": "b16d8d12afdd0f49dc2907c8270c27d274ac1c0c34fb32c6a458e0f541b63e95"
+    }
+  ],
+  "layout_specific_coverage_exception": "Current user authorized waiving two additional real organizations for this layout only. All other gate requirements retained.",
+  "live_candidate_validation": "pending staging deployment; offline original-source replay is separate."
+}

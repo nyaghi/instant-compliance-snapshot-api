@@ -35,3 +35,5 @@ testing/fixtures/nc-session-handoff-20261227/** -text -whitespace
 testing/fixtures/ok-pagination-20261227/** -text -whitespace
 testing/fixtures/nj-retired-comment-20261227/** -text -whitespace
 validation-results/ok-pagination-nj-comment-20261227/*.log -text -whitespace
+testing/fixtures/dc-city-line-stetson-20261228/** -text -whitespace
+testing/fixtures/dc-city-line-stetson-20261228/original-boss.pdf binary

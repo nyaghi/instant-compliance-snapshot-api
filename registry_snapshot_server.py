@@ -12092,6 +12092,34 @@ def al_ownership_street_key(value):
     return f"{match[1]} HWY {match[2]} {match[3][0]}"
 
 
+def dc_corroborated_city_line(org, row, record):
+    """BOSS can place the actual city in its second street-address field.
+
+    Retain the source fields. Only a complete reviewed name and an independent
+    same-EIN organization office can establish that this line is a city rather
+    than a suite, agent, or additional part of the street.
+    """
+    address = row.get("_dc_source_address")
+    if (not isinstance(address, dict) or address.get("country") != "USA"
+            or not address.get("streetAddress1") or not address.get("streetAddress2")
+            or row.get("match", {}).get("decision") != "accepted"):
+        return False
+    if not any(normalized_match_name(row.get("name", "")) == normalized_match_name(name)
+               for name in [org.organization_name, *known_names_for_ein(org.ein)]):
+        return False
+    line = address["streetAddress2"].strip()
+    if (not re.fullmatch(r"[A-Za-z][A-Za-z .'-]{1,79}", line)
+            or re.search(r"\b(?:suite|ste|unit|floor|fl|building|bldg|box)\b", line, re.I)):
+        return False
+    city_key = lambda value: re.sub(r"[^a-z]", "", str(value or "").casefold())
+    return bool(city_key(line) == city_key(record.get("city"))
+                and str(address.get("state") or "").upper() == str(record.get("state") or "").upper()
+                and str(address.get("zip5") or "")[:5] == str(record.get("postal_code") or "")[:5]
+                and registry_street_key(row.get("street")) == registry_street_key(
+                    address["streetAddress1"] + " " + address["streetAddress2"])
+                and registry_street_key(address["streetAddress1"]) == registry_street_key(record.get("street")))
+
+
 def licensed_charity_street_evidence(org, row, deadline):
     """An exact street/state/ZIP can reconcile differing municipal labels.
 
@@ -12107,12 +12135,17 @@ def licensed_charity_street_evidence(org, row, deadline):
             evidence = identity_source_result(source, canonical_ein_digits(org.ein), min(deadline, time.monotonic()+6))
             for record in evidence.get("organization_records", []):
                 if (record.get("address_role") != "organization" or canonical_ein_digits(record.get("ein", "")) != canonical_ein_digits(org.ein)
-                        or str(record.get("state", "")).upper() != region or str(record.get("postal_code", ""))[:5] != postal
-                        or registry_street_key(record.get("street")) != street): continue
+                        or str(record.get("state", "")).upper() != region or str(record.get("postal_code", ""))[:5] != postal): continue
+                city_line = False
+                if registry_street_key(record.get("street")) != street:
+                    city_line = dc_corroborated_city_line(org, row, record)
+                    if not city_line: continue
                 if not any(score_candidate(org.organization_name, org.ein, {"name": n})["decision"] == "accepted" for n in record.get("names", [])): continue
                 return {"decision":"corroborated", "registry_location":row.get("location", ""),
                         "ein_linked_location":f"{record.get('city', '')}, {region}", "source_url":record.get("source_url", ""),
-                        "cross_state_records":[record], "basis":f"The street address, state and ZIP agree with the organization record retrieved by EIN in {source}; the sources use different city labels. Address alone does not establish identity."}
+                        "cross_state_records":[record], "basis":f"The street address, state and ZIP agree with the organization record retrieved by EIN in {source}; the sources use different city labels. "
+                        + ("BOSS places the corroborated organization city in its second address line. " if city_line else "")
+                        + "Address alone does not establish identity."}
         except Exception:
             continue
     return {}

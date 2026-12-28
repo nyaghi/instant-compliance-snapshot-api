@@ -1,0 +1,30 @@
+{
+  "mode": "Original source captures; one organization, not a 100-organization qualification gate",
+  "organization": "Stetson University, Inc.",
+  "ein": "590624416",
+  "source_packets": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-10\\api-379012-104.json",
+      "sha256": "624805a9b51507d65258e9fbbbc0f358f6b9acc0ba4687e068c7d6a956eb6665",
+      "action": "dc-boss-finish"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-10\\api-379012-99.json",
+      "sha256": "510d21a516752d01851fa5b74ed3cd4979cf707a9bfe4053e481b1bbbc1a062c",
+      "action": "dc-boss-search"
+    }
+  ],
+  "colorado.json": {
+    "sha256": "1c110062f45b761d90f5b4b1feac31b37372efd0cafcc4836b4aad09b59c707c",
+    "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\identity-sources\\stetson.json"
+  },
+  "irs.json": {
+    "sha256": "079b213c81d0a52fa75b6324c80667490f72375b4c3812decd32cab0511dc036",
+    "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\identity-sources\\stetson-irs.json"
+  },
+  "original-boss.pdf": {
+    "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-10\\DC-candidate-1.pdf",
+    "sha256": "ad10b83c11c9b66c9c25cee9accf35b6e11c7e6a62c78177c843aad896c38b87",
+    "note": "Original saved BOSS pixels, prior identity choice. Local capture-control metadata is rebound only for offline functional testing."
+  }
+}

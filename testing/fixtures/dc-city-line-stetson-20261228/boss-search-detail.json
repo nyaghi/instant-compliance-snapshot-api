@@ -1,0 +1,92 @@
+{
+  "dc-boss-finish": {
+    "ok": true,
+    "request": {
+      "state": "DC",
+      "operation": "inspect",
+      "discovery_schema": 1,
+      "ein": "590624416",
+      "name": "STETSON UNIVERSITY, INC.",
+      "run_id": "ad018b2e8b364dc0b02c37e4698cd837",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1798435524.4982288,
+      "expires_at": 1798435614.4982288,
+      "targets": [
+        {
+          "identifier": "400219000632",
+          "name": "Stetson University, Inc.",
+          "license_id": "186dead3-3703-485e-972f-b6aee68d56ff"
+        }
+      ]
+    },
+    "details": [
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nStetson University, Inc.\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400219000632\n\nPremise Address\n\n421 North Woodland BLVD, DeLand, Volusia, FL, 32723, USA\n\nLicense Status\n\nActive\n\nIssue Date\n\n07/25/2025\n\nExpiration Date\n\n08/31/2027\n\nLicensee Information\n\nLicensee Name\n\nStetson University, Inc.\n\nRecord Name\n\nN00006263538\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nREGISTERED AGENTS INC.\n\nStreet Address\n\n1717 N STREET NW, SUITE 1, Washington, DC, 20036, USA\n\nPhone Number\n\nN/A\n\nEmail\n\neastern@registeredagentsinc.com",
+        "observed_at": 1798435543.597
+      }
+    ],
+    "timing": {
+      "seconds": 2.69,
+      "queue_seconds": 0,
+      "active_seconds": 2.69,
+      "inspection_handoff_reused": true
+    }
+  },
+  "dc-boss-search": {
+    "ok": true,
+    "request": {
+      "state": "DC",
+      "operation": "discover",
+      "discovery_schema": 1,
+      "ein": "590624416",
+      "name": "STETSON UNIVERSITY, INC.",
+      "run_id": "ad018b2e8b364dc0b02c37e4698cd837",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1798435524.4982288,
+      "expires_at": 1798435614.4982288,
+      "terms": [
+        "STETSON UNIVERSITY"
+      ]
+    },
+    "receipts": [
+      {
+        "term": "STETSON UNIVERSITY",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 1,
+        "rows": [
+          {
+            "licenseId": "186dead3-3703-485e-972f-b6aee68d56ff",
+            "licenseNumber": "400219000632",
+            "licenseeName": "Stetson University, Inc.",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2025-07-25T00:00:00",
+            "licenseEndDate": "2027-08-31T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "421 North Woodland BLVD",
+              "streetAddress2": "DeLand",
+              "city": "Volusia",
+              "state": "FL",
+              "zip5": "32723",
+              "country": "USA",
+              "fullAddress": "421 North Woodland BLVD, DeLand, Volusia, FL, 32723, USA"
+            }
+          }
+        ],
+        "submitted_at": 1798435538.242538,
+        "completed_at": 1798435540.771
+      }
+    ],
+    "timing": {
+      "seconds": 17.147,
+      "queue_seconds": 13.121,
+      "active_seconds": 4.026,
+      "inspection_handoff_reused": false
+    }
+  }
+}

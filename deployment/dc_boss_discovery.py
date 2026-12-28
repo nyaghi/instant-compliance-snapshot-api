@@ -415,6 +415,7 @@ def interpret(master, scope, details, *, store=None, include_records=False):
             expiration=expires,location='' if address['state']=='DC' else ', '.join(v for v in [address['city'],address['state']] if v),
             street=' '.join(v for v in [address['streetAddress1'],address['streetAddress2']] if v),
             postal_code=address['zip5'] or '',region=address['state'] or '',
+            _dc_source_address=dict(address),
             license_category=fields['License Activity'],url=SEARCH,
             renewal=source_date(fields['Issue Date']),renewal_label='Issue Date',
             renewal_type='current_issue_date',initial='',initial_label=''))
