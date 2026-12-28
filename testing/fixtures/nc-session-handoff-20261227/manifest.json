@@ -31,5 +31,16 @@
       "file": "communities-in-schools.json",
       "sha256": "48c37555a795d19843163cbdbe8d33600545a7e5979b3e1a98d0366345081949"
     }
+  ],
+  "fresh_source_variant": "SL003439 fresh source pixels display Communities in Schools Rocky Mount Region; its search card declares that alias. Earlier observation displayed Communities in Schools. Both observations are retained without assuming when or why the name changed. The source EX000186 warning persists.",
+  "fresh_variant_files": [
+    {
+      "file": "communities-in-schools-live-acf-SL003439.png",
+      "sha256": "73746b0feac526b13523ee9266d900489cef194593567b47d4f1f114e48e06c2"
+    },
+    {
+      "file": "communities-in-schools-live-acf.json",
+      "sha256": "9957bfb0fc4400e0e6a37698cd4ad27a99cfd5572b6128af9fdb5d7c9b2d60f5"
+    }
   ]
 }

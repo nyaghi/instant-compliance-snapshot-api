@@ -1,0 +1,76 @@
+{
+  "at": 1798421926.0026596,
+  "target": {
+    "commit": "2b87fc36b12667445eafcc8668101c92bdd5d00c",
+    "release": "29.2ACF",
+    "origin": "https://charityclarity-final-four-29-2.onrender.com"
+  },
+  "workers": [
+    {
+      "id": "srv-dau1s0navr4c73fc41fg-7854f47464-l54dm-bd4f23c9353d4d12844de37a92745771",
+      "commit": "2b87fc36b12667445eafcc8668101c92bdd5d00c",
+      "checks": {
+        "supervisor_commit": true,
+        "supervisor_files": true,
+        "warm_ready": true,
+        "warm_commit": true,
+        "warm_files": true,
+        "loaded_unchanged_mi_policy": true,
+        "heartbeat_fresh": true,
+        "instance_match": true
+      },
+      "passed": true
+    },
+    {
+      "id": "srv-dau1rv0u01pc73auc4jg-688d986cd5-v7pms-91024e9522bb4e67b410f5ad8c988035",
+      "commit": "2b87fc36b12667445eafcc8668101c92bdd5d00c",
+      "checks": {
+        "supervisor_commit": true,
+        "supervisor_files": true,
+        "warm_ready": true,
+        "warm_commit": true,
+        "warm_files": true,
+        "loaded_unchanged_mi_policy": true,
+        "heartbeat_fresh": true,
+        "instance_match": true
+      },
+      "passed": true
+    },
+    {
+      "id": "srv-dau1s0navr4c73fc41fg-7854f47464-v76wm-c7bf1718d457470bb99c2bfaa5be126c",
+      "commit": "2b87fc36b12667445eafcc8668101c92bdd5d00c",
+      "checks": {
+        "supervisor_commit": true,
+        "supervisor_files": true,
+        "warm_ready": true,
+        "warm_commit": true,
+        "warm_files": true,
+        "loaded_unchanged_mi_policy": true,
+        "heartbeat_fresh": true,
+        "instance_match": true
+      },
+      "passed": true
+    },
+    {
+      "id": "srv-dau1s0navr4c73fc41fg-7854f47464-wv82b-d9b95181d6af4d0abb32719e1e2f9229",
+      "commit": "2b87fc36b12667445eafcc8668101c92bdd5d00c",
+      "checks": {
+        "supervisor_commit": true,
+        "supervisor_files": true,
+        "warm_ready": true,
+        "warm_commit": true,
+        "warm_files": true,
+        "loaded_unchanged_mi_policy": true,
+        "heartbeat_fresh": true,
+        "instance_match": true
+      },
+      "passed": true
+    }
+  ],
+  "health_release": "29.2ACF",
+  "supported_states": 38,
+  "frontend_release_correct": true,
+  "frontend_cache_reference": true,
+  "served_identity_script_exact": true,
+  "passed": true
+}

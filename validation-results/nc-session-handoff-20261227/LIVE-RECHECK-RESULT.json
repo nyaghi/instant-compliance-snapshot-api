@@ -1,0 +1,205 @@
+{
+  "scope": "Two reported NC issues only; completed100 all38 cohort preserved, no restart or expanded cohort.",
+  "completed_at": "2026-12-28T01:44:30.006488+00:00",
+  "staging_release": "29.2ACF",
+  "runtime_commit": "2b87fc36b12667445eafcc8668101c92bdd5d00c",
+  "connector": "0.6.155",
+  "local_qualified_distinct_organizations": 103,
+  "local_mode": "Offline replay of independently captured original NC source DOM, native pixels and identity receipts; not fresh live verification.",
+  "required_source_conditions": 17,
+  "missing_critical_conditions": [],
+  "synthetic_organizations_counted": 0,
+  "supplemental_session_fault_models": 4,
+  "supplemental_models_add_organizations": false,
+  "focused_regression_methods_passed": 30,
+  "fresh_source_variant_regression_methods_passed": 4,
+  "legacy_broad_suite": {
+    "baseline_tests": 195,
+    "candidate_tests": 198,
+    "identical_existing_failures": 23,
+    "identical_existing_errors": 7,
+    "new_failures": 0,
+    "all_tests_passed": false
+  },
+  "workers_verified": 4,
+  "all_workers_exact_candidate": true,
+  "fresh_live_organizations": 2,
+  "fresh_conclusive_results": 1,
+  "fresh_source_limited_results": 1,
+  "live_results": [
+    {
+      "organization": "CATHOLIC RELIEF SERVICES-UNITED STATES CONFERENCE OF CATHOLIC BISHOPS",
+      "ein": "135563422",
+      "state": "NC",
+      "discovery_time": "0:15",
+      "run_time": "0:27",
+      "source_result_wall_seconds": 27.63,
+      "lookup_seconds": 27.36,
+      "api_status": "Exempt",
+      "displayed_status": "Exempt",
+      "reason_code": "STATUS_RAW_EXEMPT",
+      "selected_identifier": "EX000097",
+      "candidate_identifiers": [],
+      "identity_decisions_submitted": 0,
+      "first_pass_and_recovery_preserved": true,
+      "fresh_source_commands": [
+        {
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "CATHOLIC RELIEF",
+            "search_mode": "ALL_WORDS"
+          },
+          "complete": true
+        },
+        {
+          "query": {
+            "state": "NC",
+            "operation": "detail",
+            "identifier": "EX000097",
+            "url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529",
+            "history": "profile"
+          },
+          "complete": true
+        },
+        {
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "STATES CONFERENCE",
+            "search_mode": "ALL_WORDS"
+          },
+          "complete": true
+        },
+        {
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "USCCB"
+          },
+          "complete": true
+        },
+        {
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "CRS"
+          },
+          "complete": true
+        },
+        {
+          "query": {
+            "state": "NC",
+            "operation": "detail",
+            "identifier": "EX000097",
+            "url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529",
+            "history": "selected"
+          },
+          "complete": true
+        }
+      ],
+      "source_warning_retried_once": false,
+      "fresh_session_recovery_exercised": false,
+      "evidence": [
+        {
+          "state": "NC",
+          "kind": "selected",
+          "url": "/state-snapshots/4f639ce23801143f8e37c7d8980c13b06e16c11db2709ce1e361c273276a0755.pdf",
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\candidate-live\\live30\\affected-ACF-01\\NC-selected.pdf",
+          "sha256": "4b7db4416a4c87c0374c301d52fe1392174dfba9e59f97f7821214ae4972b955",
+          "pages": 1,
+          "images": [
+            {
+              "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\candidate-live\\live30\\affected-ACF-01\\NC-selected-page1-image1.jpg",
+              "sha256": "8d721803bdfa6031a124e7bae311d33216a3676c0129d1919300f74d22d82351",
+              "mode": "Image extracted with the PDF reader convenience API; JPEG extraction may re-encode. The unchanged original PDF is retained and hashed."
+            }
+          ],
+          "text_ein_present": false,
+          "original_source_review": "Visually compared downloaded PDF image with the original profile and parsed fields: complete name, license, status, address and relevant dates readable. Native image stream verified byte-for-byte against captured source pixels.",
+          "native_image_stream_exact": true,
+          "source_profile_identifier": "EX000097",
+          "source_profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7677529"
+        }
+      ],
+      "readable_original_snapshot": true,
+      "capture_gaps": 0,
+      "independent_ein_ownership_accuracy_claimed": false,
+      "outcome": "Conclusive Exempt; no invalid-sequence failure. The fresh run completed on one connector lookup; the cross-session failure and candidate correction were tested locally against the actual captured failing sequence."
+    },
+    {
+      "organization": "Communities in Schools Inc.",
+      "ein": "581289174",
+      "state": "NC",
+      "discovery_time": "0:14",
+      "run_time": "0:10",
+      "source_result_wall_seconds": 10.58,
+      "lookup_seconds": 10.3,
+      "api_status": "Unable to Confirm",
+      "displayed_status": "Confirm match",
+      "reason_code": "PORTAL_ERROR",
+      "selected_identifier": "",
+      "candidate_identifiers": [
+        "SL003439"
+      ],
+      "identity_decisions_submitted": 0,
+      "first_pass_and_recovery_preserved": true,
+      "fresh_source_commands": [
+        {
+          "query": {
+            "state": "NC",
+            "operation": "search",
+            "name": "Communities Schools",
+            "search_mode": "ALL_WORDS"
+          },
+          "complete": true
+        },
+        {
+          "query": {
+            "state": "NC",
+            "operation": "detail",
+            "identifier": "SL003439",
+            "url": "https://www.sosnc.gov/online_services/search/charities_profile/7769997",
+            "history": "profile"
+          },
+          "complete": true
+        }
+      ],
+      "source_warning_retried_once": true,
+      "fresh_session_recovery_exercised": false,
+      "evidence": [
+        {
+          "state": "NC",
+          "kind": "candidate-1",
+          "url": "/state-snapshots/0db09be1c57f53a22c02342f784eb7a7b227991c3cab8c5915524116dff78b7f.pdf",
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\candidate-live\\live30\\affected-ACF-02\\NC-candidate-1.pdf",
+          "sha256": "18965cec744e89599f37f125c82c78ee270b811f82bff958b13e35451501d133",
+          "pages": 1,
+          "images": [
+            {
+              "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261227-aca-ex400\\nc-open-93-100-diagnosis\\candidate-live\\live30\\affected-ACF-02\\NC-candidate-1-page1-image1.jpg",
+              "sha256": "3f172ddf962b912a7cda0ce120ab1bf5c2b3b23b2af66b719bb60e26e61a6c87",
+              "mode": "Image extracted with the PDF reader convenience API; JPEG extraction may re-encode. The unchanged original PDF is retained and hashed."
+            }
+          ],
+          "text_ein_present": false,
+          "original_source_review": "Visually compared downloaded PDF image with the original profile and parsed fields: complete name, license, status, address and relevant dates readable. Native image stream verified byte-for-byte against captured source pixels.",
+          "native_image_stream_exact": true,
+          "source_profile_identifier": "SL003439",
+          "source_profile_url": "https://www.sosnc.gov/online_services/search/charities_profile/7769997"
+        }
+      ],
+      "readable_original_snapshot": true,
+      "capture_gaps": 0,
+      "independent_ein_ownership_accuracy_claimed": false,
+      "outcome": "Source-limited, not a conclusive pass: EX000186 still returns the independently observed official warning after one bounded automatic retry. SL003439 source pixels retain the declared Rocky Mount Region alias; original snapshot and Accept/Reject remain available. No identity accepted and no definitive negative/delinquency manufactured."
+    }
+  ],
+  "material_source_blocker": "North Carolina EX000186 official profile warning persists. This case remains inconclusive with a signed user identity choice; not a clean bill of health.",
+  "no_open_demonstrated_cc_defect_in_this_scope": true,
+  "independent_accuracy_limit": "Source values and original pixels checked. NC profiles do not display input EIN; an unaccepted identity choice is not independently confirmed ownership.",
+  "runtime_speed_limit": "Reported times are NC-only. The prior CRS reproduction encountered fresh-session rate recovery; this fresh run did not. No matched-condition speed improvement percentage is claimed.",
+  "source_tabs_left_open": 0,
+  "authorized_staging_tabs_retained": 1,
+  "production_changed": false
+}

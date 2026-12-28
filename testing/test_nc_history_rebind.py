@@ -68,7 +68,7 @@ class HistoryRebind(unittest.TestCase):
                 if original is None and q.get('history')=='selected':
                     original=next(e for e in originals if e['query'].get('identifier')==q['identifier'])
                 # The inaccessible EX page has no fabricated profile response.
-                failed=label=='communities-in-schools' and q.get('identifier')=='EX000186'
+                failed=label.startswith('communities-in-schools') and q.get('identifier')=='EX000186'
                 if original is None and not failed:self.fail('Missing original source callback: '+str(q))
                 source={'ok':False,'reason':'NY_CONNECTOR_REGISTRY_NC_PROFILE_SOURCE_ERROR'} if failed else {'ok':True,'evidence':{**copy.deepcopy(original),'query':q}}
                 if limited and q.get('name')=='CATHOLIC RELIEF' and source_change:
@@ -120,6 +120,15 @@ class HistoryRebind(unittest.TestCase):
         self.assertTrue(review['candidates'][0]['evidence_url'])
         failed=next(t for t in traces if t.get('error'))
         self.assertEqual(len([x for x in failed['trace'] if x['operation']=='navigate']),2)
+
+    def test_fresh_source_alias_variant_remains_an_unaccepted_choice(self):
+        result,traces=self.exercise('communities-in-schools-live-acf')
+        self.assertFalse(result['success'])
+        self.assertFalse(result['identity_review']['search_complete'])
+        choices=result['identity_review']['candidates']
+        self.assertEqual([r['identifier'] for r in choices],['SL003439'])
+        self.assertEqual(choices[0]['name'],'Communities in Schools Rocky Mount Region')
+        self.assertTrue(choices[0]['evidence_url'])
 
     def test_changed_or_missing_profile_never_reaches_an_unbound_detail(self):
         for change in ['missing','url']:
