@@ -9690,7 +9690,10 @@ def nm_browser_lookup(org, evidence):
         result.source_note = ('The public browser search and detail heading both match the requested EIN. '
                               + getattr(result, 'source_note', ''))
         copied = copy_external_result(org, 'NM', result)
-        if copied.success:
+        if copied.success or copied.reason_code == "NM_EXTENSION_PERIOD_UNCONFIRMED":
+            # Exact-EIN search/detail identity remains proved even when the
+            # later extension's filing period cannot be reconciled. Retain
+            # that original evidence without promoting its filing standing.
             copied.matched_registry_name = selected['name']
             copied._cc_selected_source_identity = ('NM', selected['name'], format_ein(ein), copied.source_url)
         if other_periods:
@@ -17297,6 +17300,10 @@ def copy_external_result(org, state: str, external_result):
     normalized_error = getattr(external_result, "error", "") or ""
     external_organization_name = (getattr(external_result, "organization_name", "") or "").strip()
     state_upper = state.upper()
+    nm_extension_period_unconfirmed = (
+        state_upper == "NM"
+        and getattr(external_result, "reason_code", "") == "NM_EXTENSION_PERIOD_UNCONFIRMED"
+    )
     nm_access_blocked = state_upper == "NM" and status in {
         checker.STATUS_UNKNOWN, "Unknown", "Unable to Verify", "Unable to Confirm", "Site Not Reachable"
     } and bool(re.search(r"upstream block page|you have been blocked|unable to access nmdoj\.gov|Cloudflare|Ray ID|CAPTCHA|human verification",
@@ -17305,7 +17312,7 @@ def copy_external_result(org, state: str, external_result):
         status = "Closed / Withdrawn / Canceled"
     if state_upper == "AR" and re.search(r"\bStatus\s*:\s*(?:Close|Closed)\b|\b(?:Close|Closed|Withdrawn|Terminated|Cancel(?:ed|led)|Inactive)\b", raw_status, re.I):
         status = "Closed / Withdrawn / Canceled"
-    if state_upper == "NM":
+    if state_upper == "NM" and not nm_extension_period_unconfirmed:
         nm_status = classify_nm_status_history(raw_status)
         if nm_status:
             status = nm_status
@@ -17407,6 +17414,10 @@ def copy_external_result(org, state: str, external_result):
             "CharityClarity reports Site Not Reachable. This lookup did not confirm the organization's identity or status; "
             "it does not establish non-registration or delinquency."
         )
+    if nm_extension_period_unconfirmed:
+        result.status, result.success = "Unable to Confirm", False
+        result.status_reason = result.reason_code = "NM_EXTENSION_PERIOD_UNCONFIRMED"
+        return result
     if state_upper == "WA" and getattr(external_result, "verified_registry_ein", "") and external_result.verified_registry_ein == canonical_ein_digits(org.ein):
         result.verified_registry_ein = external_result.verified_registry_ein
         result.identity_anchor = "EIN"
@@ -20199,7 +20210,14 @@ def md_registry_match_from_entries(result, body: str, org) -> None:
 
 def preserves_selected_source_identity(result):
     source_identity = getattr(result, '_cc_selected_source_identity', None)
-    return bool(result.state in {'TN', 'NM'} and result.success and isinstance(source_identity, tuple)
+    nm_period_identity = (
+        result.state == 'NM'
+        and getattr(result, 'reason_code', '') == 'NM_EXTENSION_PERIOD_UNCONFIRMED'
+        and canonical_ein_digits(getattr(result, 'matched_registry_identifier', '')) == canonical_ein_digits(result.ein)
+        and re.fullmatch(r'\d{2}-?\d{7}', str(getattr(result, 'matched_registry_identifier', '')))
+        and result.source_url == 'https://secure.nmdoj.gov/CharitySearch/CharityDetail.aspx?FEIN=' + format_ein(result.ein)
+    )
+    return bool(result.state in {'TN', 'NM'} and (result.success or nm_period_identity) and isinstance(source_identity, tuple)
             and len(source_identity) == 4 and source_identity == (
                 result.state, getattr(result, 'matched_registry_name', ''),
                 getattr(result, 'matched_registry_identifier', ''), result.source_url)
@@ -34718,7 +34736,9 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
         return result.source_note
     if result.state == "AL" and getattr(result, "status_reason", "") == "AL_CONFIRMED_ACTIVE_PRIVATE_FOUNDATION":
         return result.source_note
-    if result.state == "NM" and getattr(result, "reason_code", "") == "NM_CONFLICTING_FISCAL_PERIODS":
+    if result.state == "NM" and getattr(result, "reason_code", "") in {
+        "NM_CONFLICTING_FISCAL_PERIODS", "NM_EXTENSION_PERIOD_UNCONFIRMED"
+    }:
         return result.source_note
     if result.state == "NM" and getattr(result, "reason_code", "") == "NM_DETAIL_CONFIRMATION_INCOMPLETE":
         return result.source_note + " CharityClarity reports Unable to Confirm."
@@ -41946,6 +41966,26 @@ def nm_apply_status_history_master(module, result, rows, fye_text="", context=No
                               "The fiscal period is derived from the last submitted registration and the extension's tax year. "
                               "The six-month state extension follows the six-month annual reporting deadline.")
         result.success = True
+        return result
+    if later_grant and latest_year == submitted_year:
+        # A post-submission grant can reuse a tax-year label after a short
+        # filing period. The label alone cannot bind it to either that filed
+        # period or the next obligation. Do not inherit the old cycle's due
+        # date, or advance it from an administrative opening date.
+        result.status = module.STATUS_UNKNOWN
+        result.success = False
+        result.reason_code = "NM_EXTENSION_PERIOD_UNCONFIRMED"
+        result.raw_status_text = (
+            f"Tax Year {latest_year} | Extension Granted after submitted filing | "
+            "Extension fiscal period unconfirmed"
+        )
+        result.source_note = (
+            "New Mexico records an approved extension after a submitted filing "
+            "under the same tax-year label. The available evidence does not "
+            "establish which fiscal period that later extension covers; no filing "
+            "deadline has been inferred. The registration identity is confirmed, "
+            "but current filing standing remains unconfirmed."
+        )
         return result
     if later_grant or latest_year > submitted_year:
         return result
