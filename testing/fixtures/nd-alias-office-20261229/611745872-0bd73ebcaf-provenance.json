@@ -1,0 +1,16 @@
+{
+  "ein": "611745872",
+  "term": "9 11 Memorial",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "response_url": "https://firststop.sos.nd.gov/api/Records/charitablesearch",
+  "request": {
+    "SEARCH_VALUE": "9 11 Memorial",
+    "STARTS_WITH_YN": false,
+    "ACTIVE_ONLY_YN": false
+  },
+  "requestId": "386684.93",
+  "captured_at": "2026-12-29T02:51:56.770Z",
+  "original_file": "611745872-0bd73ebcaf-original-response.json",
+  "original_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+  "mode": "Fresh normal visible source search, raw observed response; not a CC validation run"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "file": "131866796-IRS.json",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/131866796.json",
+    "captured_at": 1798512531.342101,
+    "http_status": 200,
+    "sha256": "9b273101fbf466d8b3fac99dee1b1dc6a625bd81f60aeea2a09c18cebcb1daa2",
+    "mode": "Independently retrieved own-EIN public IRS metadata; not an ND search",
+    "verified_ein": "131866796"
+  },
+  {
+    "file": "311145986-IRS.json",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/311145986.json",
+    "captured_at": 1798512531.4210322,
+    "http_status": 200,
+    "sha256": "d3c469f4bd44e7a91f100bcac47e61303a6b74a74b785f6ecf9696fbaf060163",
+    "mode": "Independently retrieved own-EIN public IRS metadata; not an ND search",
+    "verified_ein": "311145986"
+  },
+  {
+    "file": "351044585-IRS.json",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/351044585.json",
+    "captured_at": 1798512531.5823524,
+    "http_status": 200,
+    "sha256": "fe72fb10f86456d77dfb8327142a9d764f84857ad726461641fc1dab75cfb716",
+    "mode": "Independently retrieved own-EIN public IRS metadata; not an ND search",
+    "verified_ein": "351044585"
+  },
+  {
+    "file": "420703280-IRS.json",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/420703280.json",
+    "captured_at": 1798512531.647485,
+    "http_status": 200,
+    "sha256": "e3946a40ff0f34a4c6e9a9d01c16ae2359851927d740ae4d9d7882781ba9acb1",
+    "mode": "Independently retrieved own-EIN public IRS metadata; not an ND search",
+    "verified_ein": "420703280"
+  },
+  {
+    "file": "521089824-IRS.json",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/521089824.json",
+    "captured_at": 1798512531.5144315,
+    "http_status": 200,
+    "sha256": "bae64bef1e425fda0e4ee86054a0fd98da8470dd6ac62f44e0627e6af7ffe42d",
+    "mode": "Independently retrieved own-EIN public IRS metadata; not an ND search",
+    "verified_ein": "521089824"
+  },
+  {
+    "file": "611745872-IRS.json",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/611745872.json",
+    "captured_at": 1798512531.295945,
+    "http_status": 200,
+    "sha256": "2c7a008df3994acd973328771237b1d002e1eb57fc28a553b9fa4c5b0b9ab3ff",
+    "mode": "Independently retrieved own-EIN public IRS metadata; not an ND search",
+    "verified_ein": "611745872"
+  },
+  {
+    "file": "751835298-IRS.json",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/751835298.json",
+    "captured_at": 1798512531.474317,
+    "http_status": 200,
+    "sha256": "26d510b842139a08437f6ac2609374365d71f85a01093c63c5c436810a5b6a4b",
+    "mode": "Independently retrieved own-EIN public IRS metadata; not an ND search",
+    "verified_ein": "751835298"
+  },
+  {
+    "file": "841362696-IRS.json",
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/841362696.json",
+    "captured_at": 1798512531.2494013,
+    "http_status": 200,
+    "sha256": "3cb0a3d3d3dec45861ced3cb1a74b41be631bd43ad7ea17063f99ae02fab8398",
+    "mode": "Independently retrieved own-EIN public IRS metadata; not an ND search",
+    "verified_ein": "841362696"
+  }
+]

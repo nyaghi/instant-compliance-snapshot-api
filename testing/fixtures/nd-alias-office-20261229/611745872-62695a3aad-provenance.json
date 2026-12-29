@@ -1,0 +1,16 @@
+{
+  "ein": "611745872",
+  "term": "National September 11 Memorial Museum",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "response_url": "https://firststop.sos.nd.gov/api/Records/charitablesearch",
+  "request": {
+    "SEARCH_VALUE": "National September 11 Memorial Museum",
+    "STARTS_WITH_YN": false,
+    "ACTIVE_ONLY_YN": false
+  },
+  "requestId": "386684.99",
+  "captured_at": "2026-12-29T02:52:36.638Z",
+  "original_file": "611745872-62695a3aad-original-response.json",
+  "original_sha256": "c6285575372643c92c6e96e1a1547a5b2a0231635c6ef77c5aca1dd7833676e5",
+  "mode": "Fresh normal visible source search, raw observed response; not a CC validation run"
+}

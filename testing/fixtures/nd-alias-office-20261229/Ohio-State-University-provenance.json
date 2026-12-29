@@ -1,0 +1,14 @@
+{
+  "url": "https://firststop.sos.nd.gov/api/Records/charitablesearch",
+  "requestBody": {
+    "SEARCH_VALUE": "The Ohio State University",
+    "STARTS_WITH_YN": false,
+    "ACTIVE_ONLY_YN": false
+  },
+  "responseFile": "Ohio-State-University-original-response.json",
+  "responseRows": 0,
+  "organization": "THE OHIO STATE UNIVERSITY FOUNDATION",
+  "ein": "311145986",
+  "observed_at": "2026-12-29T02:22:00.884Z",
+  "truncated": false
+}

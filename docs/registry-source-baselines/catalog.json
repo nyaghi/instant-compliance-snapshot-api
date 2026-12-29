@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:07:59.955313+00:00",
+  "updated_at": "2026-12-29T03:12:31.693965+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 8,
-  "not_cataloged_states": 30,
+  "cataloged_states": 9,
+  "not_cataloged_states": 29,
   "entries": [
     {
       "state": "AK",
@@ -152,9 +152,10 @@
     },
     {
       "state": "ND",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-29T03:09:26.543000+00:00",
+      "baseline_manifest": "testing/fixtures/nd-alias-office-20261229/PROVENANCE.json",
+      "source_contract": "Official FirstStop contains-name public search with active-only disabled, complete result rows and selected public registration number/detail. Two original response formats retained. No source schema migration demonstrated; alias ownership was incorrectly inferred by master matching."
     },
     {
       "state": "NH",

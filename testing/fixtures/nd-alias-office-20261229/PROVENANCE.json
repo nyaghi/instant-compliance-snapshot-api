@@ -1,0 +1,338 @@
+{
+  "state": "ND",
+  "scope": "Original FirstStop search/detail contract and alias ownership regression, not an external source migration",
+  "prior_build": "f173776945bd3d3e9bd377ff887999d6177eb367",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "original_reported_native": {
+    "file": "Pelotonia-ND-original.jpg",
+    "sha256": "fb13be9eb1b0b9361d57bd379aa851a95799aecfdaa8bbdfa71ddd079cf94969"
+  },
+  "official_search_endpoint": "/api/Records/charitablesearch",
+  "search_fields": [
+    "SEARCH_VALUE",
+    "STARTS_WITH_YN",
+    "ACTIVE_ONLY_YN"
+  ],
+  "search_filters": {
+    "contains": true,
+    "active_only": false
+  },
+  "official_search_rows": {
+    "type": "map of internal IDs",
+    "fields": [
+      "ID",
+      "RECORD_NUM",
+      "TITLE",
+      "STATUS"
+    ]
+  },
+  "identifier_contract": "Public ten-digit RECORD_NUM, not internal row ID",
+  "official_detail_endpoint": "/api/FilingDetail/charitable/{internal_id}/false",
+  "detail_contract": {
+    "container": "DRAWER_DETAIL_LIST",
+    "fields": [
+      "LABEL",
+      "VALUE"
+    ]
+  },
+  "browser_receipt_contract": "nd_browser.clean validates the query, source URL, completion, literal term, all result rows and public record number. Native capture remains bound to the selected record.",
+  "source_ein_field": false,
+  "change_cause": "Master matching treated a reviewed alternate name as established ownership. No publisher schema or navigation change demonstrated.",
+  "source_formats": 2,
+  "form_textbox_limit": 49,
+  "source_response_limit": 250,
+  "supplemental_originals": [
+    {
+      "provenance_file": "131866796-0004010133-provenance.json",
+      "raw_file": "131866796-0004010133-original-detail.json",
+      "raw_sha256": "8e5f6c2531457630cc757aa4fc6525fd6bd4740cf56de61cac09a9ee83732c62",
+      "ein": "131866796",
+      "operation": "detail",
+      "captured_at": 1798512664.706
+    },
+    {
+      "provenance_file": "131866796-6b23a526b7-provenance.json",
+      "raw_file": "131866796-6b23a526b7-original-response.json",
+      "raw_sha256": "04813fbb72654a39d6e46ea051eb018216bde73a8e8d732bac39ca3cdd5f5f22",
+      "ein": "131866796",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:50:26.405Z"
+    },
+    {
+      "provenance_file": "131866796-f71efc21f9-provenance.json",
+      "raw_file": "131866796-f71efc21f9-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "131866796",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:45:38.322Z"
+    },
+    {
+      "provenance_file": "420703280-0b92fc5fb5-provenance.json",
+      "raw_file": "420703280-0b92fc5fb5-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "420703280",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:49:59.149Z"
+    },
+    {
+      "provenance_file": "420703280-409a61b9ec-provenance.json",
+      "raw_file": "420703280-409a61b9ec-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "420703280",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:50:06.111Z"
+    },
+    {
+      "provenance_file": "420703280-c2a3faf97a-provenance.json",
+      "raw_file": "420703280-c2a3faf97a-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "420703280",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:45:50.220Z"
+    },
+    {
+      "provenance_file": "520742294-0003002079-provenance.json",
+      "raw_file": "520742294-0003002079-original-detail.json",
+      "raw_sha256": "cf61b407f03186ce1ba974f3edd04c616c792ca5efcdd9f0ff68e718433452ea",
+      "ein": "520742294",
+      "operation": "detail",
+      "captured_at": 1798513766.543
+    },
+    {
+      "provenance_file": "520742294-atlantic-council-provenance.json",
+      "raw_file": "520742294-atlantic-council-original-response.json",
+      "raw_sha256": "7dc6d103d52a88678e259d60442e52aabbcf843f0f0d6f202f9512b8c4b99971",
+      "ein": "520742294",
+      "operation": "search",
+      "captured_at": "2026-12-29T03:09:12.117Z"
+    },
+    {
+      "provenance_file": "521089824-60328e5083-provenance.json",
+      "raw_file": "521089824-60328e5083-original-response.json",
+      "raw_sha256": "58265eb8342b9170e67f0721ad40c86f8f4020fc298c9d4867b35461c08aa999",
+      "ein": "521089824",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:53:24.041Z"
+    },
+    {
+      "provenance_file": "521089824-7363a27117-provenance.json",
+      "raw_file": "521089824-7363a27117-original-response.json",
+      "raw_sha256": "58265eb8342b9170e67f0721ad40c86f8f4020fc298c9d4867b35461c08aa999",
+      "ein": "521089824",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:54:23.753Z"
+    },
+    {
+      "provenance_file": "521089824-8582ca8f2f-provenance.json",
+      "raw_file": "521089824-8582ca8f2f-original-response.json",
+      "raw_sha256": "58265eb8342b9170e67f0721ad40c86f8f4020fc298c9d4867b35461c08aa999",
+      "ein": "521089824",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:54:34.591Z"
+    },
+    {
+      "provenance_file": "521089824-918cdfedc5-provenance.json",
+      "raw_file": "521089824-918cdfedc5-original-response.json",
+      "raw_sha256": "58265eb8342b9170e67f0721ad40c86f8f4020fc298c9d4867b35461c08aa999",
+      "ein": "521089824",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:54:37.925Z"
+    },
+    {
+      "provenance_file": "521089824-bbaf53699b-provenance.json",
+      "raw_file": "521089824-bbaf53699b-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "521089824",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:54:27.121Z"
+    },
+    {
+      "provenance_file": "521089824-d6de99a4cd-provenance.json",
+      "raw_file": "521089824-d6de99a4cd-original-response.json",
+      "raw_sha256": "58265eb8342b9170e67f0721ad40c86f8f4020fc298c9d4867b35461c08aa999",
+      "ein": "521089824",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:54:30.847Z"
+    },
+    {
+      "provenance_file": "611745872-0bd73ebcaf-provenance.json",
+      "raw_file": "611745872-0bd73ebcaf-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:51:56.770Z"
+    },
+    {
+      "provenance_file": "611745872-2710366894-provenance.json",
+      "raw_file": "611745872-2710366894-original-response.json",
+      "raw_sha256": "c6285575372643c92c6e96e1a1547a5b2a0231635c6ef77c5aca1dd7833676e5",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:40.805Z"
+    },
+    {
+      "provenance_file": "611745872-43852a9213-provenance.json",
+      "raw_file": "611745872-43852a9213-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:15.901Z"
+    },
+    {
+      "provenance_file": "611745872-62695a3aad-provenance.json",
+      "raw_file": "611745872-62695a3aad-original-response.json",
+      "raw_sha256": "c6285575372643c92c6e96e1a1547a5b2a0231635c6ef77c5aca1dd7833676e5",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:36.638Z"
+    },
+    {
+      "provenance_file": "611745872-961f6f0465-provenance.json",
+      "raw_file": "611745872-961f6f0465-original-response.json",
+      "raw_sha256": "c6285575372643c92c6e96e1a1547a5b2a0231635c6ef77c5aca1dd7833676e5",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:51:25.912Z"
+    },
+    {
+      "provenance_file": "611745872-9d16dbea1d-provenance.json",
+      "raw_file": "611745872-9d16dbea1d-original-response.json",
+      "raw_sha256": "a8d5ac722798f5a207b06a18a0a9b759764235be6acc43df1c8660608e35076b",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:32.768Z"
+    },
+    {
+      "provenance_file": "611745872-9d93fa7883-provenance.json",
+      "raw_file": "611745872-9d93fa7883-original-response.json",
+      "raw_sha256": "813e2442f1fe0bbc8a8a3495c125efb9955623cd4dabca26e605472341dca4f7",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:27.269Z"
+    },
+    {
+      "provenance_file": "611745872-c29e67f02a-provenance.json",
+      "raw_file": "611745872-c29e67f02a-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:20.013Z"
+    },
+    {
+      "provenance_file": "611745872-e23b399859-provenance.json",
+      "raw_file": "611745872-e23b399859-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "611745872",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:10.246Z"
+    },
+    {
+      "provenance_file": "751835298-0004013602-provenance.json",
+      "raw_file": "751835298-0004013602-original-detail.json",
+      "raw_sha256": "ff004408386fb03127d604fb325653e687ece67010c7c884d7f003622a52736f",
+      "ein": "751835298",
+      "operation": "detail",
+      "captured_at": 1798512907.389
+    },
+    {
+      "provenance_file": "751835298-17f350964f-provenance.json",
+      "raw_file": "751835298-17f350964f-original-response.json",
+      "raw_sha256": "7ca11ea2450c006f884e3af407f410beebbed91fd78c2e787ed90c0493fd60d7",
+      "ein": "751835298",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:52.176Z"
+    },
+    {
+      "provenance_file": "751835298-4228718d9f-provenance.json",
+      "raw_file": "751835298-4228718d9f-original-response.json",
+      "raw_sha256": "7ca11ea2450c006f884e3af407f410beebbed91fd78c2e787ed90c0493fd60d7",
+      "ein": "751835298",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:53:02.912Z"
+    },
+    {
+      "provenance_file": "751835298-60791ce6d9-provenance.json",
+      "raw_file": "751835298-60791ce6d9-original-response.json",
+      "raw_sha256": "7ca11ea2450c006f884e3af407f410beebbed91fd78c2e787ed90c0493fd60d7",
+      "ein": "751835298",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:45.936Z"
+    },
+    {
+      "provenance_file": "751835298-6ce13a9554-provenance.json",
+      "raw_file": "751835298-6ce13a9554-original-response.json",
+      "raw_sha256": "39209a2a323035e48de4152c3f6b5606428847e999198fe583e624d7ca4d1235",
+      "ein": "751835298",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:53:07.096Z"
+    },
+    {
+      "provenance_file": "751835298-6d76a2b1ab-provenance.json",
+      "raw_file": "751835298-6d76a2b1ab-original-response.json",
+      "raw_sha256": "7ca11ea2450c006f884e3af407f410beebbed91fd78c2e787ed90c0493fd60d7",
+      "ein": "751835298",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:52:56.325Z"
+    },
+    {
+      "provenance_file": "751835298-ae717d8dd8-provenance.json",
+      "raw_file": "751835298-ae717d8dd8-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "751835298",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:53:16.218Z"
+    },
+    {
+      "provenance_file": "751835298-d2ce816b1d-provenance.json",
+      "raw_file": "751835298-d2ce816b1d-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "751835298",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:53:11.065Z"
+    },
+    {
+      "provenance_file": "841362696-479644d8b8-provenance.json",
+      "raw_file": "841362696-479644d8b8-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "841362696",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:50:13.310Z"
+    },
+    {
+      "provenance_file": "841362696-6567653149-provenance.json",
+      "raw_file": "841362696-6567653149-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "841362696",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:50:17.612Z"
+    },
+    {
+      "provenance_file": "841362696-c70058ba20-provenance.json",
+      "raw_file": "841362696-c70058ba20-original-response.json",
+      "raw_sha256": "241084cd151742ae701af2b4f71be18385be62fc4a21e08f392d56af782ad04a",
+      "ein": "841362696",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:45:27.267Z"
+    },
+    {
+      "provenance_file": "841362696-d72c07881d-provenance.json",
+      "raw_file": "841362696-d72c07881d-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "841362696",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:50:22.362Z"
+    },
+    {
+      "provenance_file": "841362696-ea64606a77-provenance.json",
+      "raw_file": "841362696-ea64606a77-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "ein": "841362696",
+      "operation": "search",
+      "captured_at": "2026-12-29T02:50:09.884Z"
+    }
+  ],
+  "permanent_real_variants": "alias-cases.json",
+  "identity_sources": "identity-source-index.json",
+  "qualification_archive": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\nd-alias-office-20261229",
+  "count_note": "Eight actual alias organizations. Multiple queries, retries and supporting IRS profiles do not multiply the ND organization count."
+}

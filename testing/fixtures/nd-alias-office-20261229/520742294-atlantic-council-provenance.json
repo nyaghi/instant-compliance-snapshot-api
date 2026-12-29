@@ -1,0 +1,15 @@
+{
+  "ein": "520742294",
+  "term": "Atlantic Council",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "response_url": "https://firststop.sos.nd.gov/api/Records/charitablesearch",
+  "request": {
+    "SEARCH_VALUE": "Atlantic Council",
+    "STARTS_WITH_YN": false,
+    "ACTIVE_ONLY_YN": false
+  },
+  "captured_at": "2026-12-29T03:09:12.117Z",
+  "original_file": "520742294-atlantic-council-original-response.json",
+  "original_sha256": "7dc6d103d52a88678e259d60442e52aabbcf843f0f0d6f202f9512b8c4b99971",
+  "mode": "Fresh completed official search; one real organization"
+}

@@ -1,0 +1,284 @@
+{
+  "organization": {
+    "organization_name": "THE OHIO STATE UNIVERSITY FOUNDATION",
+    "ein": "311145986",
+    "alternate_names": [
+      "THE OHIO STATE UNIVERSITY FOUNDATION",
+      "Ohio State University Foundation",
+      "Ohio State University Foundation (The)",
+      "Pelotonia",
+      "The James",
+      "The Ohio State University",
+      "THE OHIO STATE ALUMNI ASSOCIATION"
+    ],
+    "mode": "standard"
+  },
+  "source_receipts": [
+    {
+      "query": {
+        "state": "ND",
+        "operation": "search",
+        "name": "THE OHIO STATE UNIVERSITY FOUNDATION"
+      },
+      "complete": true,
+      "source_url": "https://firststop.sos.nd.gov/search/charitable",
+      "term": "THE OHIO STATE UNIVERSITY FOUNDATION",
+      "empty_term": "THE OHIO STATE UNIVERSITY FOUNDATION",
+      "total": 0,
+      "rows": [],
+      "contains": true,
+      "active_only": false
+    },
+    {
+      "query": {
+        "state": "ND",
+        "operation": "search",
+        "name": "Ohio State University Foundation"
+      },
+      "complete": true,
+      "source_url": "https://firststop.sos.nd.gov/search/charitable",
+      "term": "Ohio State University Foundation",
+      "empty_term": "Ohio State University Foundation",
+      "total": 0,
+      "rows": [],
+      "contains": true,
+      "active_only": false
+    },
+    {
+      "query": {
+        "state": "ND",
+        "operation": "search",
+        "name": "Pelotonia"
+      },
+      "complete": true,
+      "source_url": "https://firststop.sos.nd.gov/search/charitable",
+      "term": "Pelotonia",
+      "total": 1,
+      "rows": [
+        {
+          "name": "Pelotonia",
+          "identifier": "0005743401",
+          "raw_status": "Inactive - Involuntary"
+        }
+      ],
+      "contains": true,
+      "active_only": false
+    },
+    {
+      "query": {
+        "state": "ND",
+        "operation": "detail",
+        "name": "Pelotonia",
+        "identifier": "0005743401"
+      },
+      "complete": true,
+      "source_url": "https://firststop.sos.nd.gov/search/charitable",
+      "name": "Pelotonia",
+      "identifier": "0005743401",
+      "fields": {
+        "Status": "Inactive - Involuntary",
+        "AR Due Date": "9/1/2026",
+        "AR Extended Due Date": "12/1/2026",
+        "Inactive Date": "12/15/2026",
+        "Principal Address": "2281 KENNY RD STE 450\nNICHOLAS DENBY\nCOLUMBUS, OH 43210",
+        "Registration Date": "12/30/2021"
+      }
+    },
+    {
+      "query": {
+        "state": "ND",
+        "operation": "search",
+        "name": "The James"
+      },
+      "source_url": "https://firststop.sos.nd.gov/search/charitable",
+      "complete": true,
+      "term": "The James",
+      "contains": true,
+      "active_only": false,
+      "total": 6,
+      "rows": [
+        {
+          "identifier": "0004010554",
+          "name": "Jamestown Lodge Number 995, Benevolent and Protective Order of Elks of the United States of America",
+          "raw_status": "Inactive - Involuntary"
+        },
+        {
+          "identifier": "0004010403",
+          "name": "THE ERNEST DE NAULT ROBERTSON POST NUMBER FOURTEEN OF THE AMERICAN LEGION DEPARTMENT OF NORTH DAKOTA JAMESTOWN NORTH DAKOTA",
+          "raw_status": "Inactive - Involuntary"
+        },
+        {
+          "identifier": "0004017066",
+          "name": "The James Beard Foundation, Inc.",
+          "raw_status": "Active"
+        },
+        {
+          "identifier": "0004013863",
+          "name": "THE JAMES PARTNERSHIP",
+          "raw_status": "Inactive - Involuntary"
+        },
+        {
+          "identifier": "0004010734",
+          "name": "THE OPTIMIST CLUB OF JAMESTOWN, INC.",
+          "raw_status": "Inactive - Involuntary"
+        },
+        {
+          "identifier": "0004012329",
+          "name": "THE RAYMOND JAMES CHARITABLE ENDOWMENT FUND",
+          "raw_status": "Inactive - Involuntary"
+        }
+      ]
+    },
+    {
+      "query": {
+        "state": "ND",
+        "operation": "search",
+        "name": "The Ohio State University"
+      },
+      "source_url": "https://firststop.sos.nd.gov/search/charitable",
+      "complete": true,
+      "term": "The Ohio State University",
+      "contains": true,
+      "active_only": false,
+      "total": 0,
+      "rows": [],
+      "empty_term": "The Ohio State University"
+    },
+    {
+      "query": {
+        "state": "ND",
+        "operation": "search",
+        "name": "THE OHIO STATE ALUMNI ASSOCIATION"
+      },
+      "source_url": "https://firststop.sos.nd.gov/search/charitable",
+      "complete": true,
+      "term": "THE OHIO STATE ALUMNI ASSOCIATION",
+      "contains": true,
+      "active_only": false,
+      "total": 0,
+      "rows": [],
+      "empty_term": "THE OHIO STATE ALUMNI ASSOCIATION"
+    },
+    {
+      "query": {
+        "state": "ND",
+        "operation": "search",
+        "name": "OHIO STATE UNIVERSITY"
+      },
+      "source_url": "https://firststop.sos.nd.gov/search/charitable",
+      "complete": true,
+      "term": "OHIO STATE UNIVERSITY",
+      "contains": true,
+      "active_only": false,
+      "total": 0,
+      "rows": [],
+      "empty_term": "OHIO STATE UNIVERSITY"
+    }
+  ],
+  "original_packet_provenance": [
+    {
+      "packet": "api-388884-462.json",
+      "packet_sha256": "3de05afc7d1f248bd85b82ecdae566c2154d9e2de30f76eef2c43f1012a4e6ba"
+    },
+    {
+      "packet": "api-388884-465.json",
+      "packet_sha256": "c0aca3f3a41335d2f5fca71e3c975e080cb315b3ae6c64f62e1ec33aa99aa093"
+    },
+    {
+      "packet": "api-388884-468.json",
+      "packet_sha256": "1b343aa94f39611c65c61fae27d2e30ee1c1839cc20be78870fdec3e250a69fc"
+    },
+    {
+      "packet": "api-388884-472.json",
+      "packet_sha256": "2def7279b5f045a2d0776e242d0c6bb0b98a3d14a4a0b6a39920132a37fd8ca8"
+    }
+  ],
+  "additional_source_provenance": [
+    {
+      "raw_file": "The-James-original-response.json",
+      "raw_sha256": "bcd3d2a3386f93a6aec2165d0439a78d7b21c5f319cb3753f7f5f0503d90c2e5",
+      "provenance_file": "The-James-provenance.json",
+      "mode": "Normalized only into the unchanged ND browser receipt schema from separately observed raw official response; no source rows altered or invented."
+    },
+    {
+      "raw_file": "Ohio-State-University-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "provenance_file": "Ohio-State-University-provenance.json",
+      "mode": "Normalized only into the unchanged ND browser receipt schema from separately observed raw official response; no source rows altered or invented."
+    },
+    {
+      "raw_file": "Ohio-State-Alumni-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "provenance_file": "Ohio-State-Alumni-provenance.json",
+      "mode": "Normalized only into the unchanged ND browser receipt schema from separately observed raw official response; no source rows altered or invented."
+    },
+    {
+      "raw_file": "Ohio-State-final-original-response.json",
+      "raw_sha256": "4a4c9289ca7895de8bb8a094c17265fb080c1767245feeacaf241c2bf61fd862",
+      "provenance_file": "Ohio-State-final-provenance.json",
+      "mode": "Normalized from unchanged observed official response; no fabricated source rows."
+    }
+  ],
+  "foreign_identity": {
+    "source_url": "https://projects.propublica.org/nonprofits/api/v2/organizations/824997087.json",
+    "retrieved_at": 1798510140.7255163,
+    "sha256": "f0cc72b3a5af6ca1c9123b5b33f6f6322dd9f3e70a3cf15153a2788777df7e68",
+    "fields": {
+      "ein": 824997087,
+      "name": "Pelotonia",
+      "street": null,
+      "city": "Columbus",
+      "state": "OH",
+      "zipcode": "43210-1158",
+      "address": "2281 KENNY RD SUITE 450",
+      "careofname": "% NICK DENBY"
+    },
+    "source_type": "ProPublica profile based on IRS public data; separately retrieved, not a ND registry EIN",
+    "original_capture_note": "Original source body preserved unchanged; address key added to review metadata after inspection."
+  },
+  "native_original": {
+    "file": "Pelotonia-ND-original.jpg",
+    "sha256": "fb13be9eb1b0b9361d57bd379aa851a95799aecfdaa8bbdfa71ddd079cf94969"
+  },
+  "prior_build": {
+    "commit": "f173776945bd3d3e9bd377ff887999d6177eb367",
+    "result": {
+      "source_mode": "Offline replay of four unchanged real ND browser receipts",
+      "independently_evidenced_organizations": 1,
+      "source_requests": 0,
+      "organization": "THE OHIO STATE UNIVERSITY FOUNDATION",
+      "ein": "311145986",
+      "raw_status": "Inactive - Involuntary",
+      "public_status": "Closed / Withdrawn / Canceled",
+      "success": true,
+      "matched_registry_name": "Pelotonia",
+      "matched_registry_identifier": "0005743401",
+      "identity_review": null,
+      "queries_observed": [
+        {
+          "state": "ND",
+          "operation": "search",
+          "name": "THE OHIO STATE UNIVERSITY FOUNDATION"
+        },
+        {
+          "state": "ND",
+          "operation": "search",
+          "name": "Ohio State University Foundation"
+        },
+        {
+          "state": "ND",
+          "operation": "search",
+          "name": "Pelotonia"
+        },
+        {
+          "state": "ND",
+          "operation": "detail",
+          "name": "Pelotonia",
+          "identifier": "0005743401"
+        }
+      ],
+      "elapsed_seconds": 0.01600000006146729
+    }
+  },
+  "count": "One independently evidenced organization, including retries/aliases/source probes; never eight organizations."
+}

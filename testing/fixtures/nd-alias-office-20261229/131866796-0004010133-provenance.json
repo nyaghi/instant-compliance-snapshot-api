@@ -1,0 +1,15 @@
+{
+  "ein": "131866796",
+  "name": "PARKINSON'S FOUNDATION, INC.",
+  "identifier": "0004010133",
+  "operation": "detail",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "response_url": "https://firststop.sos.nd.gov/api/FilingDetail/charitable/133/false",
+  "captured_at": 1798512664.706,
+  "original_file": "131866796-0004010133-original-detail.json",
+  "original_sha256": "8e5f6c2531457630cc757aa4fc6525fd6bd4740cf56de61cac09a9ee83732c62",
+  "native_image_file": "131866796-0004010133-source.png",
+  "native_image_sha256": "dcf91f805b8a0bd77fc66de1a51e82f0c20b781abbd59958f3654432d1520a54",
+  "public_text": "Charitable Organizations Search\n\n\n\nAdvanced Search\nContains\nStarts with\nActive entities only\nSearch\nClear Filters\n\nAdvanced\nResults: 3\nForm Info\n\t\nSOS Control ID#\n\t\nStatus\n\t\nFiling Date\n\n\nNATIONAL PARKINSON FOUNDATION, INC.\nNonprofit Corporation\n\t0004010189\tInactive - Involuntary\t04/27/1990\n\nPARKINSON RESEARCH FOUNDATION, INC.\nNonprofit Corporation\n\t0004012903\tActive\t06/27/2007\n\nPARKINSON'S FOUNDATION, INC.\nNonprofit Corporation\n\t0004010133\tActive\t06/01/1993\nPARKINSON'S FOUNDATION, INC.\n\nNonprofit Corporation\n\nStatus\tActive\nAR Due Date\t9/1/2027\nAR Extended Due Date\tN/A\nInactive Date\tN/A\nPrincipal Address\t1350 BROADWAY, SUITE 1530\nNEW YORK, NY 10018\nMailing Address\t1350 BROADWAY RM 1530\nNEW YORK, NY 10018-0918\nBusiness Phone\t(800) 473-4636\nRegistration Date\t06/01/1993\nView History",
+  "mode": "Actual selected official record and original visible screenshot"
+}

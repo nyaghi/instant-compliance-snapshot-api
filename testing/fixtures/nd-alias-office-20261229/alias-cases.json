@@ -1,0 +1,2625 @@
+{
+  "mode": "Eight distinct actual organizations, independently captured real source receipts. Additional official responses and original screenshots retained separately; no renamed fixtures or generated records.",
+  "cases": [
+    {
+      "organization": {
+        "organization_name": "Linus Project (known as Project Linus)",
+        "ein": "841362696",
+        "alternate_names": [
+          "PROJECT LINUS",
+          "LINUS PROJECT"
+        ],
+        "mode": "standard"
+      },
+      "original_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Linus Project known as Project Linus"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Linus Project known as Project Linus",
+          "empty_term": "Linus Project known as Project Linus",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "PROJECT LINUS"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "PROJECT LINUS",
+          "total": 1,
+          "rows": [
+            {
+              "name": "PROJECT LINUS",
+              "identifier": "0004011008",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "PROJECT LINUS",
+            "identifier": "0004011008"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "PROJECT LINUS",
+          "identifier": "0004011008",
+          "fields": {
+            "Status": "Active",
+            "AR Due Date": "9/1/2027",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "N/A",
+            "Principal Address": "111 E LOCUST ST\nPATTY L. GREGORY\nSTOCKTON, MO 65785",
+            "Registration Date": "01/27/2006"
+          }
+        }
+      ],
+      "candidate_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Linus Project known as Project Linus"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Linus Project known as Project Linus",
+          "empty_term": "Linus Project known as Project Linus",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "PROJECT LINUS"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "PROJECT LINUS",
+          "total": 1,
+          "rows": [
+            {
+              "name": "PROJECT LINUS",
+              "identifier": "0004011008",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "PROJECT LINUS",
+            "identifier": "0004011008"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "PROJECT LINUS",
+          "identifier": "0004011008",
+          "fields": {
+            "Status": "Active",
+            "AR Due Date": "9/1/2027",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "N/A",
+            "Principal Address": "111 E LOCUST ST\nPATTY L. GREGORY\nSTOCKTON, MO 65785",
+            "Registration Date": "01/27/2006"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Linus Project known as"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Linus Project known as",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "Linus Project known as"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Linus Project known"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Linus Project known",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "Linus Project known"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "LINUS PROJECT"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "LINUS PROJECT",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004011008",
+              "name": "PROJECT LINUS",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "as Project Linus"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "as Project Linus",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "as Project Linus"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "known as Project Linus"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "known as Project Linus",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "known as Project Linus"
+        }
+      ],
+      "original_packet_provenance": [
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACJ-29\\api-387916-190.json",
+          "sha256": "231b7bf9f0b5038c9968ab21686640851845e5edc46ebd255a3595aad7259d70"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACJ-29\\api-387916-194.json",
+          "sha256": "636159bc7175ddf8a474593ea98bb7da1cb3f2e09b9478d0831d81b2cc041ec5"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACJ-29\\api-387916-199.json",
+          "sha256": "ca951b0362fa77b4b5d9ccf4d9b21dcf08602912b1365bbf6e16e8000a26db8b"
+        }
+      ],
+      "prior_build_result": {
+        "status": "Active",
+        "public_status": "Current",
+        "success": true,
+        "name": "PROJECT LINUS",
+        "identifier": "0004011008",
+        "review": null
+      }
+    },
+    {
+      "organization": {
+        "organization_name": "National September 11 Memorial and Museum",
+        "ein": "611745872",
+        "alternate_names": [
+          "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER",
+          "9/11 Memorial",
+          "9/11 Memorial & Museum",
+          "SEPTEMBER 11TH MEMORIAL & MUSEUM",
+          "National September 11 Memorial & Museum at the WTC"
+        ],
+        "mode": "standard"
+      },
+      "original_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National September 11 Memorial and Museum"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National September 11 Memorial and Museum",
+          "total": 2,
+          "rows": [
+            {
+              "name": "National September 11 Memorial and Museum at the World Trade Center",
+              "identifier": "0003041899",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "name": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER FOUNDATION, INC.",
+              "identifier": "0004013182",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "National September 11 Memorial and Museum at the World Trade Center",
+            "identifier": "0003041899"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "National September 11 Memorial and Museum at the World Trade Center",
+          "identifier": "0003041899",
+          "fields": {
+            "Status": "Inactive - Involuntary",
+            "AR Due Date": "9/1/2026",
+            "AR Extended Due Date": "12/1/2026",
+            "Inactive Date": "12/15/2026",
+            "Principal Address": "200 LIBERTY STREET\n16TH FLOOR\nNEW YORK, NY 10281",
+            "Registration Date": "02/05/2020"
+          }
+        }
+      ],
+      "candidate_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National September 11 Memorial and Museum"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National September 11 Memorial and Museum",
+          "total": 2,
+          "rows": [
+            {
+              "name": "National September 11 Memorial and Museum at the World Trade Center",
+              "identifier": "0003041899",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "name": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER FOUNDATION, INC.",
+              "identifier": "0004013182",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "National September 11 Memorial and Museum at the World Trade Center",
+            "identifier": "0003041899"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "National September 11 Memorial and Museum at the World Trade Center",
+          "identifier": "0003041899",
+          "fields": {
+            "Status": "Inactive - Involuntary",
+            "AR Due Date": "9/1/2026",
+            "AR Extended Due Date": "12/1/2026",
+            "Inactive Date": "12/15/2026",
+            "Principal Address": "200 LIBERTY STREET\n16TH FLOOR\nNEW YORK, NY 10281",
+            "Registration Date": "02/05/2020"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "9 11 Memorial"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "9 11 Memorial",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "9 11 Memorial"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National September 11"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National September 11",
+          "total": 2,
+          "rows": [
+            {
+              "identifier": "0003041899",
+              "name": "National September 11 Memorial and Museum at the World Trade Center",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013182",
+              "name": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER FOUNDATION, INC.",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "SEPTEMBER 11TH MEMORIAL MUSEUM"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "SEPTEMBER 11TH MEMORIAL MUSEUM",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "SEPTEMBER 11TH MEMORIAL MUSEUM"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National September 11 Memorial Museum"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National September 11 Memorial Museum",
+          "total": 2,
+          "rows": [
+            {
+              "identifier": "0003041899",
+              "name": "National September 11 Memorial and Museum at the World Trade Center",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013182",
+              "name": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER FOUNDATION, INC.",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE",
+          "total": 2,
+          "rows": [
+            {
+              "identifier": "0003041899",
+              "name": "National September 11 Memorial and Museum at the World Trade Center",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013182",
+              "name": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER FOUNDATION, INC.",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Museum"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Museum",
+          "total": 97,
+          "rows": [
+            {
+              "identifier": "0002889590",
+              "name": "Academy Museum Foundation",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0003035043",
+              "name": "AMERICAN KENNEL CLUB MUSEUM OF THE DOG",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0006859451",
+              "name": "Association of Academic Museums and Galleries",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0005229881",
+              "name": "Castle Air Museum Foundation, Incorporated",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004015538",
+              "name": "CHILDREN'S MUSEUM OF MINOT, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0006155919",
+              "name": "Climate Museum",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0005554300",
+              "name": "Coronavirus Frontline Workers National Memorial & Museum",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004014798",
+              "name": "CREATION EVIDENCE MUSEUM OF TEXAS",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0007007951",
+              "name": "CRYSTAL BRIDGES - MUSEUM OF AMERICAN ART, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004010954",
+              "name": "DAKOTA DINOSAUR MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004010364",
+              "name": "DAKOTA TERRITORY AIR MUSEUM, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013479",
+              "name": "DISCOVER MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0005758788",
+              "name": "ENDERLIN HISTORICAL SOCIETY AND MUSEUM, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0005571636",
+              "name": "FARGO-MOORHEAD SCIENCE MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004012445",
+              "name": "FIELD MUSEUM OF NATURAL HISTORY",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004010429",
+              "name": "FLICKERTAIL VILLAGE AND MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0005526289",
+              "name": "Georgia Museums, Inc.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004010454",
+              "name": "GLEN ULLIN MUSEUM AND AUXILIARY",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004016539",
+              "name": "GRAMMY MUSEUM FOUNDATION, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0006984996",
+              "name": "Great Plains Children's Museum, Inc.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0007109498",
+              "name": "Hill Museum & Manuscript Library",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0003157398",
+              "name": "International African American Museum",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004014040",
+              "name": "INTERNATIONAL SKYDIVING MUSEUM & HALL OF FAME",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004014490",
+              "name": "INTREPID MUSEUM FOUNDATION",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004012949",
+              "name": "JAPANESE AMERICAN NATIONAL MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004012402",
+              "name": "KOREAN WAR VETERANS NATIONAL MUSEUM AND LIBRARY",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004010616",
+              "name": "LILLIAN AND COLEMAN TAUBE MUSEUM OF ART",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004012638",
+              "name": "LORRAINE CIVIL RIGHTS MUSEUM FOUNDATION",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004013293",
+              "name": "MARINE CORPS MUSEUM OF THE CAROLINAS",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0006154988",
+              "name": "Military Aviation Museum",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0006207979",
+              "name": "Museum Associates",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0006748904",
+              "name": "Museum of Fine Arts",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0005556941",
+              "name": "Museum of Science",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0006052287",
+              "name": "Museum of The Marine",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004011414",
+              "name": "MUSEUM*ETHNIC(BOGNER,MONTEE-NELSON)",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013243",
+              "name": "NATIONAL BASEBALL HALL OF FAME AND MUSEUM, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004015536",
+              "name": "NATIONAL COAST GUARD MUSEUM ASSOCIATION, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004015629",
+              "name": "NATIONAL CZECH & SLOVAK MUSEUM & LIBRARY, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004011853",
+              "name": "NATIONAL HUNTING AND FISHING MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004012764",
+              "name": "NATIONAL LIBERTY MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004014182",
+              "name": "NATIONAL MUSEUM OF AMERICAN JEWISH HISTORY",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013489",
+              "name": "NATIONAL MUSEUM OF AMERICANS IN WARTIME",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004014313",
+              "name": "NATIONAL MUSEUM OF AMERICANS IN WARTIME",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004014226",
+              "name": "NATIONAL MUSEUM OF FOREST SERVICE HISTORY, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013724",
+              "name": "NATIONAL MUSEUM OF INDUSTRIAL HISTORY",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004016910",
+              "name": "NATIONAL MUSEUM OF THE AMERICAN SAILOR FOUNDATION",
+              "raw_status": "Inactive - Voluntary"
+            },
+            {
+              "identifier": "0004012413",
+              "name": "NATIONAL MUSEUM OF WOMEN IN THE ARTS",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0003041899",
+              "name": "National September 11 Memorial and Museum at the World Trade Center",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013182",
+              "name": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER FOUNDATION, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0003115780",
+              "name": "National Veterans Memorial and Museum Operating Corporation",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013877",
+              "name": "NATIONAL WASP WWII MUSEUM, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004012915",
+              "name": "NATIONAL WOMEN'S HISTORY MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004015036",
+              "name": "NORTH AMERICAN WILDLIFE ENFORCEMENT MEMORIAL MUSEUM & EDUCATIONAL CENTER, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004011029",
+              "name": "NORTH AMERICAN WILDLIFE ENFORCEMENT MEMORIAL MUSEUM & EDUCATIONAL CENTER, INC. (USA)",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013097",
+              "name": "NORTH DAKOTA FIREFIGHTER'S MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004010677",
+              "name": "NORTH DAKOTA FISHING HALL OF FAME AND MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0007127216",
+              "name": "North Dakota Skydiving Museum",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004010762",
+              "name": "NORTH DAKOTA STATE RAILROAD MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004011432",
+              "name": "NORTHERN PLAINS FLYING MUSEUM, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004014746",
+              "name": "OAKLAND MUSEUM OF CALIFORNIA",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004013969",
+              "name": "PATTON MUSEUM FOUNDATION, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013211",
+              "name": "Pearl Harbor Aviation Museum",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004010625",
+              "name": "PLAINS ART MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004012045",
+              "name": "PLAINS ART MUSEUM FOUNDATION",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004010763",
+              "name": "RAILROAD MUSEUM OF MINOT",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004012172",
+              "name": "SCOTTISH RITE MASONIC LIBRARY AND MUSEUM, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004012755",
+              "name": "SS. PETER AND PAUL UKRAINIAN ORTHODOX CHURCH MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0002978243",
+              "name": "The Air Force Museum Foundation, Inc.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004012681",
+              "name": "THE AMERICAN AIR MUSEUM IN BRITAIN",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0005457893",
+              "name": "The American Airpower Heritage Museum, Inc.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0006168176",
+              "name": "The American Association of Museums",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004015676",
+              "name": "THE AMERICAN CIVIL WAR MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0007500165",
+              "name": "The American Museum of Natural History",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004016891",
+              "name": "THE INTERNATIONAL MUSEUM OF WORLD WAR II, INC.",
+              "raw_status": "Inactive - Voluntary"
+            },
+            {
+              "identifier": "0004012434",
+              "name": "THE KNIGHTS OF COLUMBUS MUSEUM, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004011371",
+              "name": "THE MASONIC LIBRARY AND MUSEUM OF PENNSYLVANIA",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004015605",
+              "name": "THE MEDAL OF HONOR MUSEUM FOUNDATION",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004011839",
+              "name": "THE METROPOLITAN MUSEUM OF ART",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004015556",
+              "name": "THE MUSEUM OF THE BIBLE, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004011383",
+              "name": "THE NATIONAL BUILDING MUSEUM",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0007422246",
+              "name": "The National Medal of Honor Museum Foundation",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004016814",
+              "name": "THE NATIONAL VIETNAM WAR MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004012671",
+              "name": "THE NATIONAL WORLD WAR II MUSEUM, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0006917866",
+              "name": "The Naval Aviation Museum Foundation, Inc.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004015971",
+              "name": "THE NEW MUSEUM AT THE BRADFORD BRINTON RANCH",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0007246884",
+              "name": "The Oscar Hammerstein Museum and Theatre Education Center",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004012253",
+              "name": "THE ROCK AND ROLL HALL OF FAME AND MUSEUM, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004011195",
+              "name": "THE ROURKE ART GALLERY MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004014760",
+              "name": "THE SCIENCE MUSEUM OF MINNESOTA",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004016709",
+              "name": "THE TUSKEGEE AIRMEN NATIONAL HISTORICAL MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0006259788",
+              "name": "UDT/SEAL MUSEUM ASSOCIATION, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0007343386",
+              "name": "United States Olympic & Paralympic Museum",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0006173059",
+              "name": "Velva Area History Museum",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0002858506",
+              "name": "Vesterheim Norwegian-American Museum",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004015403",
+              "name": "WHITNEY MUSEUM OF AMERICAN ART",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004010921",
+              "name": "WIMBLEDON COMMUNITY MUSEUM",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004014817",
+              "name": "WYNDMERE MUSEUM FOUNDATION",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Memorial Museum"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Memorial Museum",
+          "total": 6,
+          "rows": [
+            {
+              "identifier": "0005554300",
+              "name": "Coronavirus Frontline Workers National Memorial & Museum",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0003041899",
+              "name": "National September 11 Memorial and Museum at the World Trade Center",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004013182",
+              "name": "NATIONAL SEPTEMBER 11 MEMORIAL AND MUSEUM AT THE WORLD TRADE CENTER FOUNDATION, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0003115780",
+              "name": "National Veterans Memorial and Museum Operating Corporation",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004015036",
+              "name": "NORTH AMERICAN WILDLIFE ENFORCEMENT MEMORIAL MUSEUM & EDUCATIONAL CENTER, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004011029",
+              "name": "NORTH AMERICAN WILDLIFE ENFORCEMENT MEMORIAL MUSEUM & EDUCATIONAL CENTER, INC. (USA)",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National September 11 Memorial Museum at the WTC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National September 11 Memorial Museum at the WTC",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "National September 11 Memorial Museum at the WTC"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "9 11 Memorial Museum"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "9 11 Memorial Museum",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "9 11 Memorial Museum"
+        }
+      ],
+      "original_packet_provenance": [
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACK-34\\api-381120-112.json",
+          "sha256": "3f626f931d04c43058b971313ee7060bf1e1c7695a68cb15940659d56562ef11"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACK-34\\api-381120-118.json",
+          "sha256": "71d5ab37dfe2bffb146074a395b2b41c8168f9aa4f3d5554233df597ca75aa24"
+        }
+      ],
+      "prior_build_result": {
+        "status": "Inactive - Involuntary",
+        "public_status": "Closed / Withdrawn / Canceled",
+        "success": true,
+        "name": "National September 11 Memorial and Museum at the World Trade Center",
+        "identifier": "0003041899",
+        "review": null
+      }
+    },
+    {
+      "organization": {
+        "organization_name": "Parkinson's Foundation Inc.",
+        "ein": "131866796",
+        "alternate_names": [
+          "PARKINSON\u2019S FOUNDATION, INC.",
+          "National Parkinson's Foundation",
+          "National Parkinson Foundation",
+          "Parkinson\u2019s Disease Foundation"
+        ],
+        "mode": "standard"
+      },
+      "original_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Parkinsons Foundation Inc"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Parkinsons Foundation Inc",
+          "empty_term": "Parkinsons Foundation Inc",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Parkinsons Foundation"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Parkinsons Foundation",
+          "empty_term": "National Parkinsons Foundation",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Parkinson Foundation"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Parkinson Foundation",
+          "total": 1,
+          "rows": [
+            {
+              "name": "NATIONAL PARKINSON FOUNDATION, INC.",
+              "identifier": "0004010189",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "NATIONAL PARKINSON FOUNDATION, INC.",
+            "identifier": "0004010189"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "NATIONAL PARKINSON FOUNDATION, INC.",
+          "identifier": "0004010189",
+          "fields": {
+            "Status": "Inactive - Involuntary",
+            "AR Due Date": "9/1/2017",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "10/20/2016",
+            "Principal Address": "1501 NW 9TH AVE\nMIAMI, FL 33136-1407",
+            "Registration Date": "04/27/1990"
+          }
+        }
+      ],
+      "candidate_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Parkinsons Foundation Inc"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Parkinsons Foundation Inc",
+          "empty_term": "Parkinsons Foundation Inc",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Parkinsons Foundation"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Parkinsons Foundation",
+          "empty_term": "National Parkinsons Foundation",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Parkinson Foundation"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Parkinson Foundation",
+          "total": 1,
+          "rows": [
+            {
+              "name": "NATIONAL PARKINSON FOUNDATION, INC.",
+              "identifier": "0004010189",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "NATIONAL PARKINSON FOUNDATION, INC.",
+            "identifier": "0004010189"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "NATIONAL PARKINSON FOUNDATION, INC.",
+          "identifier": "0004010189",
+          "fields": {
+            "Status": "Inactive - Involuntary",
+            "AR Due Date": "9/1/2017",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "10/20/2016",
+            "Principal Address": "1501 NW 9TH AVE\nMIAMI, FL 33136-1407",
+            "Registration Date": "04/27/1990"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "PARKINSON'S FOUNDATION, INC.",
+            "identifier": "0004010133"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "PARKINSON'S FOUNDATION, INC.",
+          "identifier": "0004010133",
+          "fields": {
+            "Status": "Active",
+            "AR Due Date": "9/1/2027",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "N/A",
+            "Principal Address": "1350 BROADWAY, SUITE 1530\nNEW YORK, NY 10018",
+            "Registration Date": "06/01/1993"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Parkinson Foundation Inc"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Parkinson Foundation Inc",
+          "total": 3,
+          "rows": [
+            {
+              "identifier": "0004010189",
+              "name": "NATIONAL PARKINSON FOUNDATION, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004012903",
+              "name": "PARKINSON RESEARCH FOUNDATION, INC.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004010133",
+              "name": "PARKINSON'S FOUNDATION, INC.",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Parkinsons Disease Foundation"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Parkinsons Disease Foundation",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "Parkinsons Disease Foundation"
+        }
+      ],
+      "original_packet_provenance": [
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACL-38\\api-397580-69.json",
+          "sha256": "871f09c832265e94c052dee54e61d242de4414f22cbbd853af789630912985a7"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACL-38\\api-397580-74.json",
+          "sha256": "39c3402b8363352ff95aee28a60bc1e2ba9219321af69a8dc34c70d379a396c8"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACL-38\\api-397580-76.json",
+          "sha256": "5f106323b7160006cf2322b673c031ce7dcbb0db753303fe03aafa59ee69d76b"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACL-38\\api-397580-81.json",
+          "sha256": "8c1ade288f4bf8f8789a45e5e01d17a9506f3312fab300cede32cf6339107a8c"
+        }
+      ],
+      "prior_build_result": {
+        "status": "Inactive - Involuntary",
+        "public_status": "Closed / Withdrawn / Canceled",
+        "success": true,
+        "name": "NATIONAL PARKINSON FOUNDATION, INC.",
+        "identifier": "0004010189",
+        "review": null
+      }
+    },
+    {
+      "organization": {
+        "organization_name": "THE OHIO STATE UNIVERSITY FOUNDATION",
+        "ein": "311145986",
+        "alternate_names": [
+          "THE OHIO STATE UNIVERSITY FOUNDATION",
+          "Ohio State University Foundation",
+          "Ohio State University Foundation (The)",
+          "Pelotonia",
+          "The James",
+          "The Ohio State University",
+          "THE OHIO STATE ALUMNI ASSOCIATION"
+        ],
+        "mode": "standard"
+      },
+      "original_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "THE OHIO STATE UNIVERSITY FOUNDATION"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "THE OHIO STATE UNIVERSITY FOUNDATION",
+          "empty_term": "THE OHIO STATE UNIVERSITY FOUNDATION",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Ohio State University Foundation"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Ohio State University Foundation",
+          "empty_term": "Ohio State University Foundation",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Pelotonia"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Pelotonia",
+          "total": 1,
+          "rows": [
+            {
+              "name": "Pelotonia",
+              "identifier": "0005743401",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "Pelotonia",
+            "identifier": "0005743401"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "Pelotonia",
+          "identifier": "0005743401",
+          "fields": {
+            "Status": "Inactive - Involuntary",
+            "AR Due Date": "9/1/2026",
+            "AR Extended Due Date": "12/1/2026",
+            "Inactive Date": "12/15/2026",
+            "Principal Address": "2281 KENNY RD STE 450\nNICHOLAS DENBY\nCOLUMBUS, OH 43210",
+            "Registration Date": "12/30/2021"
+          }
+        }
+      ],
+      "candidate_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "THE OHIO STATE UNIVERSITY FOUNDATION"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "THE OHIO STATE UNIVERSITY FOUNDATION",
+          "empty_term": "THE OHIO STATE UNIVERSITY FOUNDATION",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Ohio State University Foundation"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Ohio State University Foundation",
+          "empty_term": "Ohio State University Foundation",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Pelotonia"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Pelotonia",
+          "total": 1,
+          "rows": [
+            {
+              "name": "Pelotonia",
+              "identifier": "0005743401",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "Pelotonia",
+            "identifier": "0005743401"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "Pelotonia",
+          "identifier": "0005743401",
+          "fields": {
+            "Status": "Inactive - Involuntary",
+            "AR Due Date": "9/1/2026",
+            "AR Extended Due Date": "12/1/2026",
+            "Inactive Date": "12/15/2026",
+            "Principal Address": "2281 KENNY RD STE 450\nNICHOLAS DENBY\nCOLUMBUS, OH 43210",
+            "Registration Date": "12/30/2021"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "The James"
+          },
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "complete": true,
+          "term": "The James",
+          "contains": true,
+          "active_only": false,
+          "total": 6,
+          "rows": [
+            {
+              "identifier": "0004010554",
+              "name": "Jamestown Lodge Number 995, Benevolent and Protective Order of Elks of the United States of America",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004010403",
+              "name": "THE ERNEST DE NAULT ROBERTSON POST NUMBER FOURTEEN OF THE AMERICAN LEGION DEPARTMENT OF NORTH DAKOTA JAMESTOWN NORTH DAKOTA",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004017066",
+              "name": "The James Beard Foundation, Inc.",
+              "raw_status": "Active"
+            },
+            {
+              "identifier": "0004013863",
+              "name": "THE JAMES PARTNERSHIP",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004010734",
+              "name": "THE OPTIMIST CLUB OF JAMESTOWN, INC.",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004012329",
+              "name": "THE RAYMOND JAMES CHARITABLE ENDOWMENT FUND",
+              "raw_status": "Inactive - Involuntary"
+            }
+          ]
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "The Ohio State University"
+          },
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "complete": true,
+          "term": "The Ohio State University",
+          "contains": true,
+          "active_only": false,
+          "total": 0,
+          "rows": [],
+          "empty_term": "The Ohio State University"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "THE OHIO STATE ALUMNI ASSOCIATION"
+          },
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "complete": true,
+          "term": "THE OHIO STATE ALUMNI ASSOCIATION",
+          "contains": true,
+          "active_only": false,
+          "total": 0,
+          "rows": [],
+          "empty_term": "THE OHIO STATE ALUMNI ASSOCIATION"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "OHIO STATE UNIVERSITY"
+          },
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "complete": true,
+          "term": "OHIO STATE UNIVERSITY",
+          "contains": true,
+          "active_only": false,
+          "total": 0,
+          "rows": [],
+          "empty_term": "OHIO STATE UNIVERSITY"
+        }
+      ],
+      "original_packet_provenance": [
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACN-50\\api-388884-462.json",
+          "sha256": "3de05afc7d1f248bd85b82ecdae566c2154d9e2de30f76eef2c43f1012a4e6ba"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACN-50\\api-388884-465.json",
+          "sha256": "c0aca3f3a41335d2f5fca71e3c975e080cb315b3ae6c64f62e1ec33aa99aa093"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACN-50\\api-388884-468.json",
+          "sha256": "1b343aa94f39611c65c61fae27d2e30ee1c1839cc20be78870fdec3e250a69fc"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACN-50\\api-388884-472.json",
+          "sha256": "2def7279b5f045a2d0776e242d0c6bb0b98a3d14a4a0b6a39920132a37fd8ca8"
+        }
+      ],
+      "prior_build_result": {
+        "status": "Inactive - Involuntary",
+        "public_status": "Closed / Withdrawn / Canceled",
+        "success": true,
+        "name": "Pelotonia",
+        "identifier": "0005743401",
+        "review": null
+      }
+    },
+    {
+      "organization": {
+        "organization_name": "Atlantic Council of the U.S. Inc.",
+        "ein": "520742294",
+        "alternate_names": [
+          "ATLANTIC COUNCIL OF THE UNITED STATES, INC. (THE)",
+          "THE ATLANTIC COUNCIL OF THE UNITED STATES INC",
+          "Atlantic Council Of The U S Inc",
+          "ATLANTIC COUNCIL OF THE UNITED STATES, INC.",
+          "ATLANTIC COUNCIL OF US",
+          "ATLANTIC COUNCIL"
+        ],
+        "mode": "standard"
+      },
+      "original_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Atlantic Council of the U S Inc"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Atlantic Council of the U S Inc",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ATLANTIC COUNCIL OF THE UNITED STATES INC THE"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ATLANTIC COUNCIL OF THE UNITED STATES INC THE",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "THE ATLANTIC COUNCIL OF THE UNITED STATES INC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "THE ATLANTIC COUNCIL OF THE UNITED STATES INC",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ATLANTIC COUNCIL OF THE UNITED STATES INC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ATLANTIC COUNCIL OF THE UNITED STATES INC",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ATLANTIC COUNCIL OF US"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ATLANTIC COUNCIL OF US",
+          "empty_term": "ATLANTIC COUNCIL OF US",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ATLANTIC COUNCIL"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ATLANTIC COUNCIL",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Atlantic Council of"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Atlantic Council of",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        }
+      ],
+      "candidate_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Atlantic Council of the U S Inc"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Atlantic Council of the U S Inc",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ATLANTIC COUNCIL OF THE UNITED STATES INC THE"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ATLANTIC COUNCIL OF THE UNITED STATES INC THE",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "THE ATLANTIC COUNCIL OF THE UNITED STATES INC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "THE ATLANTIC COUNCIL OF THE UNITED STATES INC",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ATLANTIC COUNCIL OF THE UNITED STATES INC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ATLANTIC COUNCIL OF THE UNITED STATES INC",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ATLANTIC COUNCIL OF US"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ATLANTIC COUNCIL OF US",
+          "empty_term": "ATLANTIC COUNCIL OF US",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ATLANTIC COUNCIL"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ATLANTIC COUNCIL",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Atlantic Council of"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Atlantic Council of",
+          "total": 1,
+          "rows": [
+            {
+              "name": "The Atlantic Council of the United States, Inc.",
+              "identifier": "0003002079",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "The Atlantic Council of the United States, Inc.",
+            "identifier": "0003002079"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "The Atlantic Council of the United States, Inc.",
+          "identifier": "0003002079",
+          "fields": {
+            "Status": "Active",
+            "AR Due Date": "9/1/2027",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "N/A",
+            "Principal Address": "1400 L STREET, NW, 11TH FLOOR\nGENEVIEVE DI VITO\nWASHINGTON, DC 20005",
+            "Registration Date": "12/11/2019"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Atlantic Council"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Atlantic Council",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0003002079",
+              "name": "The Atlantic Council of the United States, Inc.",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        }
+      ],
+      "original_packet_provenance": [
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-01\\api-316632-5197.json",
+          "sha256": "b2cb213e8c666fffb3b213ab56d69f0c631f9e5065091de99b558ca71650985b"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-01\\api-316632-5205.json",
+          "sha256": "d83b0a9498faa9eddee97fa41d42990bc119c8a3c98ab2c68096db3faa7782b9"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-01\\api-316632-5212.json",
+          "sha256": "41a968bfdd385daef82b6b0547778d66c00cf53c0ded234ba92cb87a059e6183"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-01\\api-316632-5219.json",
+          "sha256": "01343ff49d194b6c08e18490d63c6e4f750b5cfc44d53e62170df5f148e66790"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-01\\api-316632-5222.json",
+          "sha256": "8a5509f6e376ba0be7a18e5d2df6c89c9c122edfff798df74671165fbe559621"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-01\\api-316632-5226.json",
+          "sha256": "3397e2840a7d762270d7a5c606dc685a0e97105682f165e8f85c1251ad49f25e"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-01\\api-316632-5232.json",
+          "sha256": "8c7c726a8feda16b8959b46e1c58f812579fa5e0a789554384cae5b8b785c460"
+        }
+      ],
+      "prior_build_result": {
+        "status": "Not registered",
+        "public_status": "Not Registered",
+        "success": true,
+        "name": "",
+        "identifier": "",
+        "review": null
+      }
+    },
+    {
+      "organization": {
+        "organization_name": "Susan G. Komen Breast Cancer Foundation \u2014 Susan G. Komen for the Cure",
+        "ein": "751835298",
+        "alternate_names": [
+          "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+          "SUSAN G KOMEN BREAST CANCER FOUNDATION",
+          "KOMEN, SUSAN G. BREAST CANCER FOUNDATION, INC.",
+          "Susan G. Komen Breast Cancer Foundation, Inc., The",
+          "Susan G Komen",
+          "Race for the Cure",
+          "Susan G. Komen 3-Day"
+        ],
+        "mode": "standard"
+      },
+      "original_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Susan G Komen Breast Cancer Foundation Susan G Ko"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Susan G Komen Breast Cancer Foundation Susan G Ko",
+          "total": 1,
+          "rows": [
+            {
+              "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+              "identifier": "0004011725",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+            "identifier": "0004011725"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+          "identifier": "0004011725",
+          "fields": {
+            "Status": "Active",
+            "AR Due Date": "9/1/2027",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "N/A",
+            "Principal Address": "13770 NOEL ROAD\nSUITE 801889\nDALLAS, TX 75380",
+            "Registration Date": "06/10/1997"
+          }
+        }
+      ],
+      "candidate_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Susan G Komen Breast Cancer Foundation Susan G Ko"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Susan G Komen Breast Cancer Foundation Susan G Ko",
+          "total": 1,
+          "rows": [
+            {
+              "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+              "identifier": "0004011725",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+            "identifier": "0004011725"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+          "identifier": "0004011725",
+          "fields": {
+            "Status": "Active",
+            "AR Due Date": "9/1/2027",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "N/A",
+            "Principal Address": "13770 NOEL ROAD\nSUITE 801889\nDALLAS, TX 75380",
+            "Registration Date": "06/10/1997"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "SUSAN G. KOMEN FOR THE CURE ADVOCACY ALLIANCE",
+            "identifier": "0004013602"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "SUSAN G. KOMEN FOR THE CURE ADVOCACY ALLIANCE",
+          "identifier": "0004013602",
+          "fields": {
+            "Status": "Inactive - Involuntary",
+            "AR Due Date": "9/1/2013",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "12/1/2013",
+            "Principal Address": "5005 LBJ FREEWAY STE 250\nDALLAS, TX 75244",
+            "Registration Date": "12/20/2007"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "SUSAN G KOMEN BREAST CANCER FOUNDATION"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "SUSAN G KOMEN BREAST CANCER FOUNDATION",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004011725",
+              "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Susan G Komen Breast Cancer Foundation Inc The"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Susan G Komen Breast Cancer Foundation Inc The",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004011725",
+              "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "THE SUSAN G KOMEN BREAST CANCER FOUNDATION INC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "THE SUSAN G KOMEN BREAST CANCER FOUNDATION INC",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004011725",
+              "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Susan G Komen"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Susan G Komen",
+          "total": 2,
+          "rows": [
+            {
+              "identifier": "0004013602",
+              "name": "SUSAN G. KOMEN FOR THE CURE ADVOCACY ALLIANCE",
+              "raw_status": "Inactive - Involuntary"
+            },
+            {
+              "identifier": "0004011725",
+              "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "KOMEN SUSAN G BREAST CANCER FOUNDATION INC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "KOMEN SUSAN G BREAST CANCER FOUNDATION INC",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004011725",
+              "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Susan G Komen 3 Day"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Susan G Komen 3 Day",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "Susan G Komen 3 Day"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Race for the Cure"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Race for the Cure",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "Race for the Cure"
+        }
+      ],
+      "original_packet_provenance": [
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-26\\api-308016-765.json",
+          "sha256": "297f53f6600dcd2b599daac263632b18ef76cd72ba5685a4dc9a81fa30777c32"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261226-abv\\live30\\affected-ABV-26\\api-308016-770.json",
+          "sha256": "03254e99cbd90c710e0e7d8b4894caacf7d416ad45102910a8384342474b39c4"
+        }
+      ],
+      "prior_build_result": {
+        "status": "Active",
+        "public_status": "Current",
+        "success": true,
+        "name": "THE SUSAN G. KOMEN BREAST CANCER FOUNDATION, INC.",
+        "identifier": "0004011725",
+        "review": null
+      }
+    },
+    {
+      "organization": {
+        "organization_name": "National Low Income Housing Coalition",
+        "ein": "521089824",
+        "alternate_names": [
+          "NATIONAL LOW INCOME HOUSING COALITION",
+          "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+          "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING",
+          "National Low Income Housing Coalition & Low Income Housing",
+          "NLIHC"
+        ],
+        "mode": "standard"
+      },
+      "original_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Low Income Housing Coalition"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Low Income Housing Coalition",
+          "total": 1,
+          "rows": [
+            {
+              "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+              "identifier": "0004016519",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+            "identifier": "0004016519"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+          "identifier": "0004016519",
+          "fields": {
+            "Status": "Active",
+            "AR Due Date": "9/1/2027",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "N/A",
+            "Principal Address": "1000 VERMONT AVENUE NW\nSUITE 500\nWASHINGTON, DC 20005",
+            "Registration Date": "01/08/2018"
+          }
+        }
+      ],
+      "candidate_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Low Income Housing Coalition"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Low Income Housing Coalition",
+          "total": 1,
+          "rows": [
+            {
+              "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+              "identifier": "0004016519",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+            "identifier": "0004016519"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+          "identifier": "0004016519",
+          "fields": {
+            "Status": "Active",
+            "AR Due Date": "9/1/2027",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "N/A",
+            "Principal Address": "1000 VERMONT AVENUE NW\nSUITE 500\nWASHINGTON, DC 20005",
+            "Registration Date": "01/08/2018"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INC",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004016519",
+              "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Low Income Housing Coalition Low Income"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Low Income Housing Coalition Low Income",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004016519",
+              "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Low Income Housing"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Low Income Housing",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004016519",
+              "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "low income housing"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "low income housing",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004016519",
+              "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "NLIHC"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "NLIHC",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "NLIHC"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "National Low Income"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "National Low Income",
+          "total": 1,
+          "rows": [
+            {
+              "identifier": "0004016519",
+              "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+              "raw_status": "Active"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        }
+      ],
+      "original_packet_provenance": [
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-30\\api-159380-3855.json",
+          "sha256": "d4b2f08c5319db862d525c877a03b171976a00fdac19c1ba01202d66d1064106"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-30\\api-159380-3866.json",
+          "sha256": "9dc8d91728bebb22d670b45ca5ebe3fc5deed31180657d444cdcfff3ceae3cc3"
+        }
+      ],
+      "prior_build_result": {
+        "status": "Active",
+        "public_status": "Current",
+        "success": true,
+        "name": "NATIONAL LOW INCOME HOUSING COALITION AND LOW INCOME HOUSING INFORMATION SERVICE",
+        "identifier": "0004016519",
+        "review": null
+      }
+    },
+    {
+      "organization": {
+        "organization_name": "ST. AMBROSE UNIVERSITY",
+        "ein": "420703280",
+        "alternate_names": [
+          "ST. AMBROSE UNIVERSITY",
+          "Mount Mercy University"
+        ],
+        "mode": "standard"
+      },
+      "original_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ST AMBROSE UNIVERSITY"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ST AMBROSE UNIVERSITY",
+          "empty_term": "ST AMBROSE UNIVERSITY",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Mount Mercy University"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Mount Mercy University",
+          "total": 1,
+          "rows": [
+            {
+              "name": "MOUNT MERCY UNIVERSITY",
+              "identifier": "0004015721",
+              "raw_status": "Inactive - Voluntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "MOUNT MERCY UNIVERSITY",
+            "identifier": "0004015721"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "MOUNT MERCY UNIVERSITY",
+          "identifier": "0004015721",
+          "fields": {
+            "Status": "Inactive - Voluntary",
+            "AR Due Date": "9/1/2025",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "7/8/2025",
+            "Principal Address": "1330 ELMHURST DR NE\nCEDAR RAPIDS, IA 52402",
+            "Registration Date": "11/13/2015"
+          }
+        }
+      ],
+      "candidate_receipts": [
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "ST AMBROSE UNIVERSITY"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "ST AMBROSE UNIVERSITY",
+          "empty_term": "ST AMBROSE UNIVERSITY",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Mount Mercy University"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Mount Mercy University",
+          "total": 1,
+          "rows": [
+            {
+              "name": "MOUNT MERCY UNIVERSITY",
+              "identifier": "0004015721",
+              "raw_status": "Inactive - Voluntary"
+            }
+          ],
+          "contains": true,
+          "active_only": false
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "detail",
+            "name": "MOUNT MERCY UNIVERSITY",
+            "identifier": "0004015721"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "name": "MOUNT MERCY UNIVERSITY",
+          "identifier": "0004015721",
+          "fields": {
+            "Status": "Inactive - Voluntary",
+            "AR Due Date": "9/1/2025",
+            "AR Extended Due Date": "N/A",
+            "Inactive Date": "7/8/2025",
+            "Principal Address": "1330 ELMHURST DR NE\nCEDAR RAPIDS, IA 52402",
+            "Registration Date": "11/13/2015"
+          }
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Ambrose"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Ambrose",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "Ambrose"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "Saint AMBROSE UNIVERSITY"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "Saint AMBROSE UNIVERSITY",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "Saint AMBROSE UNIVERSITY"
+        },
+        {
+          "query": {
+            "state": "ND",
+            "operation": "search",
+            "name": "st ambrose"
+          },
+          "complete": true,
+          "source_url": "https://firststop.sos.nd.gov/search/charitable",
+          "term": "st ambrose",
+          "total": 0,
+          "rows": [],
+          "contains": true,
+          "active_only": false,
+          "empty_term": "st ambrose"
+        }
+      ],
+      "original_packet_provenance": [
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-64\\api-159380-9350.json",
+          "sha256": "be7018174523d0ee1c72776468fb533180d9fdadace567803f19484a9cde42fc"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-64\\api-159380-9356.json",
+          "sha256": "ff10342eeb5906deba4f191f56c7f1189f36f45df28b6ac9d38dc2f97e107c37"
+        },
+        {
+          "file": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\random100-all38-20261224-abk\\live30\\random100-ABL-64\\api-159380-9366.json",
+          "sha256": "91d03bf84d6ba10cd3d52aba49824dfcf96180520d7048fcc90aded9db9e458f"
+        }
+      ],
+      "prior_build_result": {
+        "status": "Inactive - Voluntary",
+        "public_status": "Closed / Withdrawn / Canceled",
+        "success": true,
+        "name": "MOUNT MERCY UNIVERSITY",
+        "identifier": "0004015721",
+        "review": null
+      }
+    }
+  ]
+}

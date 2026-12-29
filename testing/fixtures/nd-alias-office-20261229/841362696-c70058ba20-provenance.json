@@ -1,0 +1,16 @@
+{
+  "ein": "841362696",
+  "term": "LINUS PROJECT",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "response_url": "https://firststop.sos.nd.gov/api/Records/charitablesearch",
+  "request": {
+    "SEARCH_VALUE": "LINUS PROJECT",
+    "STARTS_WITH_YN": false,
+    "ACTIVE_ONLY_YN": false
+  },
+  "requestId": "386684.77",
+  "captured_at": "2026-12-29T02:45:27.267Z",
+  "original_file": "841362696-c70058ba20-original-response.json",
+  "original_sha256": "241084cd151742ae701af2b4f71be18385be62fc4a21e08f392d56af782ad04a",
+  "mode": "Fresh normal visible source search, raw observed response; not a CC validation run"
+}

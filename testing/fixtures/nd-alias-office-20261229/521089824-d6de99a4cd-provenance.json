@@ -1,0 +1,16 @@
+{
+  "ein": "521089824",
+  "term": "National Low Income",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "response_url": "https://firststop.sos.nd.gov/api/Records/charitablesearch",
+  "request": {
+    "SEARCH_VALUE": "National Low Income",
+    "STARTS_WITH_YN": false,
+    "ACTIVE_ONLY_YN": false
+  },
+  "requestId": "386684.111",
+  "captured_at": "2026-12-29T02:54:30.847Z",
+  "original_file": "521089824-d6de99a4cd-original-response.json",
+  "original_sha256": "58265eb8342b9170e67f0721ad40c86f8f4020fc298c9d4867b35461c08aa999",
+  "mode": "Fresh normal visible source search, raw observed response; not a CC validation run"
+}

@@ -1,0 +1,16 @@
+{
+  "ein": "751835298",
+  "term": "SUSAN G KOMEN BREAST CANCER FOUNDATION",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "response_url": "https://firststop.sos.nd.gov/api/Records/charitablesearch",
+  "request": {
+    "SEARCH_VALUE": "SUSAN G KOMEN BREAST CANCER FOUNDATION",
+    "STARTS_WITH_YN": false,
+    "ACTIVE_ONLY_YN": false
+  },
+  "requestId": "386684.102",
+  "captured_at": "2026-12-29T02:52:52.176Z",
+  "original_file": "751835298-17f350964f-original-response.json",
+  "original_sha256": "7ca11ea2450c006f884e3af407f410beebbed91fd78c2e787ed90c0493fd60d7",
+  "mode": "Fresh normal visible source search, raw observed response; not a CC validation run"
+}

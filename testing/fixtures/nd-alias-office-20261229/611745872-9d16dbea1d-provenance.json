@@ -1,0 +1,16 @@
+{
+  "ein": "611745872",
+  "term": "Museum",
+  "source_url": "https://firststop.sos.nd.gov/search/charitable",
+  "response_url": "https://firststop.sos.nd.gov/api/Records/charitablesearch",
+  "request": {
+    "SEARCH_VALUE": "Museum",
+    "STARTS_WITH_YN": false,
+    "ACTIVE_ONLY_YN": false
+  },
+  "requestId": "386684.98",
+  "captured_at": "2026-12-29T02:52:32.768Z",
+  "original_file": "611745872-9d16dbea1d-original-response.json",
+  "original_sha256": "a8d5ac722798f5a207b06a18a0a9b759764235be6acc43df1c8660608e35076b",
+  "mode": "Fresh normal visible source search, raw observed response; not a CC validation run"
+}

@@ -13768,9 +13768,11 @@ def separator_entity_scope_gap(original_name: str, registry_name: str, ein: str 
     return bool((scope_declared or scope_in_reviewed_name) and distinctive_match_tokens(qualifier))
 
 
-def scope_identity_review_result(org, state, rows, complete, source, *, freshness="", foundation_scope_name=""):
+def scope_identity_review_result(org, state, rows, complete, source, *, freshness="", foundation_scope_name="", retained_alias_scope=False):
     """Keep source-backed, specific separated-name candidates for signed review."""
     rows = [row for row in rows if len(distinctive_match_tokens(row["name"])) >= 2 or (
+        retained_alias_scope and row.get("identifier") and distinctive_match_tokens(row["name"])
+        and is_reviewed_alias(org.ein, row["name"])) or (
         foundation_scope_name and len(complete_name_identity_key(foundation_scope_name).split()) >= 3
         and distinctive_match_tokens(row["name"])
         and distinct_foundation_name_scope(foundation_scope_name, row["name"]))]
@@ -23216,6 +23218,30 @@ def nd_added_medical_entity_review(original, registry, ein):
     return bool(left and right == left + ' medical center')
 
 
+def nd_verified_primary_name(org, registry_name):
+    """Use retained same-EIN legal identity, never a discovered DBA alone."""
+    requested = canonical_ein_digits(org.ein)
+    if len(requested) != 9:
+        return False
+    with IDENTITY_CACHE_LOCK:
+        sources = [data for (ein, _, _), (expires, data) in IDENTITY_SOURCE_CACHE.items()
+                   if ein == requested and expires > time.time()]
+    current_name = normalized_match_name(registry_name)
+    if any(item.get("verified") and not item.get("historical") and not item.get("identity_conflict")
+           and normalized_match_name(item.get("name", "")) == current_name
+           and any(proof.get("type") == "Form 990 filer legal name" for proof in item.get("evidence", []))
+           for source in sources for item in source.get("names", [])):
+        return True
+    evidence = identity_cached_source_result("IRS", requested) or {}
+    if canonical_ein_digits(str((evidence.get("address") or {}).get("ein") or "")) != requested:
+        return False
+    return any(item.get("verified") and not item.get("historical") and not item.get("identity_conflict")
+               and normalized_match_name(item.get("name", "")) == normalized_match_name(registry_name)
+               and any(proof.get("type") == "IRS organization record"
+                       for proof in item.get("evidence", []))
+               for item in evidence.get("names", []))
+
+
 def search_nd_completed(page, org, *, browser_evidence=None):
     """Read the same public JSON as FirstStop, after the search has completed.
 
@@ -23228,6 +23254,7 @@ def search_nd_completed(page, org, *, browser_evidence=None):
     result.queries_attempted = []
     deadline = time.perf_counter() + 35.0
     targets = organization_match_target_variants(org.organization_name, org.ein)
+    primary_targets = organization_match_target_variants(org.organization_name, "")
     queries = nd_search_queries(org)
     from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
     from deployment.nd_search_progress import bound_search, exhaustive_empty, incomplete_page, verification_page, verification_message
@@ -23364,11 +23391,21 @@ def search_nd_completed(page, org, *, browser_evidence=None):
                     raise ValueError("North Dakota returned an incomplete search row")
                 name = str(row["TITLE"][0]).strip()
                 exact_entered_legal = bool(entered_legal_key and nd_full_legal_key(name) == entered_legal_key)
+                matching_name = registry_name_is_safe_against_targets(name, targets, org.organization_name, org.ein)
                 scope_review = not exact_entered_legal and (
                     separator_entity_scope_gap(org.organization_name, name, org.ein)
                     or institutional_entity_extension_requires_review(org.organization_name, name, org.ein)
-                    or nd_added_medical_entity_review(org.organization_name, name, org.ein))
-                if exact_entered_legal or scope_review or registry_name_is_safe_against_targets(name, targets, org.organization_name, org.ein):
+                    or nd_added_medical_entity_review(org.organization_name, name, org.ein)
+                    # A complete reviewed legal name can still disagree with
+                    # the entered geographic wording. Keep it for signed
+                    # identity review rather than silently proving absence.
+                    or (not matching_name and is_reviewed_alias(org.ein, name)
+                        and len(nd_full_legal_key(name).split()) >= 3 and bool(distinctive_match_tokens(name)))
+                    # FirstStop supplies no EIN. A reviewed DBA can also name
+                    # a separate legal entity; retrieval is not ownership proof.
+                    or (matching_name and not registry_name_is_safe_against_targets(name, primary_targets, org.organization_name, "")
+                        and not nd_verified_primary_name(org, name)))
+                if exact_entered_legal or scope_review or matching_name:
                     rank = checker.candidate_selection_score_for_targets(name, targets, str(row.get("STATUS", "")))
                     candidates.append(((not scope_review, exact_entered_legal, rank), dict(row, _scope_review=scope_review)))
             if not candidates:
@@ -23386,7 +23423,8 @@ def search_nd_completed(page, org, *, browser_evidence=None):
                 # identity guards; a shared fuzzy score is not sufficient.
                 exact_targets = {normalized_match_name(name) for name in targets}
                 if all(
-                    normalized_match_name(row["TITLE"][0]) in exact_targets
+                    not row.get("_scope_review")
+                    and normalized_match_name(row["TITLE"][0]) in exact_targets
                     and re.fullmatch(r"inactive(?:\s*[-\u2013\u2014]\s*(?:involuntary|voluntary))?",
                                      str(row.get("STATUS") or "").strip(), re.I)
                     for row in tied
@@ -23449,7 +23487,7 @@ def search_nd_completed(page, org, *, browser_evidence=None):
                 result.success = True
                 return result
         if scope_candidates:
-            return scope_identity_review_result(org, "ND", list(scope_candidates.values()), not review_truncated, base + "/search/charitable")
+            return scope_identity_review_result(org, "ND", list(scope_candidates.values()), not review_truncated, base + "/search/charitable", retained_alias_scope=True)
         result.status = checker.STATUS_NOT_REGISTERED
         result.raw_status_text = "No qualifying North Dakota registration record found"
         result.source_note = "North Dakota completed the bounded name searches without a safely matching registration record."
@@ -23464,7 +23502,7 @@ def search_nd_completed(page, org, *, browser_evidence=None):
             result.raw_status_text = "North Dakota registry reached its source time limit"
         result.source_note = "North Dakota did not return a completed, confirmed registration result. " + str(exc)
         if scope_candidates:
-            return scope_identity_review_result(org, "ND", list(scope_candidates.values()), False, base + "/search/charitable")
+            return scope_identity_review_result(org, "ND", list(scope_candidates.values()), False, base + "/search/charitable", retained_alias_scope=True)
     return result
 
 
