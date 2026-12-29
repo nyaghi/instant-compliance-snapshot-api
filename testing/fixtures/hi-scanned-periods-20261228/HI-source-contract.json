@@ -1,0 +1,16 @@
+{
+  "state": "HI",
+  "captured_at": "2026-12-29T01:07:59.955313+00:00",
+  "source_contract": "Same-EIN /charity/{ein}/details.html, complete dt/dd FEIN/Primary Name/Registration Status/Registration Type/Documents, actual irs_YYYY labels and actual rel/href IRS attachments. Submitted search negative is accepted only from the matching completed JSON response with the explicit registry no-record message.",
+  "source_change_assessment": "No portal change established. Exact prior/candidate readers consumed identical original PDF bytes; the defect was narrow form-number cropping and tiny uncertain date glyphs.",
+  "own_complete_details": 123,
+  "source_manifest_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\hi-ky-scanned-header-20261228\\originals-html",
+  "fresh_browser_negative_controls": [
+    "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\hi-ky-scanned-header-20261228\\fresh-negative-controls\\020784790\\EIN-provenance.json",
+    "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\hi-ky-scanned-header-20261228\\fresh-negative-controls\\030466352\\EIN-provenance.json",
+    "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\hi-ky-scanned-header-20261228\\fresh-negative-controls\\041958460\\EIN-provenance.json"
+  ],
+  "permanent_return_cases": "manifest.json",
+  "qualified_gate": "validation-results/hi-ky-scanned-header-20261228/HI/LOCAL-GATE.json",
+  "automatic_monitoring": false
+}

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T21:35:22.477504+00:00",
+  "updated_at": "2026-12-29T01:07:59.955313+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 6,
-  "not_cataloged_states": 32,
+  "cataloged_states": 8,
+  "not_cataloged_states": 30,
   "entries": [
     {
       "state": "AK",
@@ -75,9 +75,11 @@
     },
     {
       "state": "HI",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-29T01:07:59.955313+00:00",
+      "baseline_manifest": "testing/fixtures/hi-scanned-periods-20261228/HI-source-contract.json",
+      "source_contract": "Same-EIN /charity/{ein}/details.html, complete dt/dd FEIN/Primary Name/Registration Status/Registration Type/Documents, actual irs_YYYY labels and actual rel/href IRS attachments. Submitted search negative is accepted only from the matching completed JSON response with the explicit registry no-record message.",
+      "verification_time_note": "Originals inspected during this repair; not a fresh staging product-validation pass. Kentucky dataset download/source dates remain explicit. No automatic monitoring claimed."
     },
     {
       "state": "IL",
@@ -93,9 +95,11 @@
     },
     {
       "state": "KY",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-29T01:07:59.955313+00:00",
+      "baseline_manifest": "testing/fixtures/hi-scanned-periods-20261228/KY-source-contract.json",
+      "source_contract": "Full official charity.pdf downloaded12/21 with source date12/14; registration/name/DBA/last-filed-year columns reconciled across all6988 rows. Same-year federal return period reader may use an actual same-EIN Hawaii attachment. Public list supplies no EIN; strict name/alias and protected identity decisions retained.",
+      "verification_time_note": "Originals inspected during this repair; not a fresh staging product-validation pass. Kentucky dataset download/source dates remain explicit. No automatic monitoring claimed."
     },
     {
       "state": "LA",

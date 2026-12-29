@@ -1,0 +1,30 @@
+{
+  "real_distinct_organizations": 4,
+  "synthetic_organization_credit": 0,
+  "cases": [
+    {
+      "ein": "202329938",
+      "directory": "202329938",
+      "original_pdf_sha256": "4a4609476be7f6d61e9a5820140d20f5b862e53f3bbcbb05f1eef386f2151a1f",
+      "source_url": "https://charity.ehawaii.gov/charity/attachments/irs/202329938/2024/0/T/202329938.022426/8600762026055k731774/attachment/202329938a_705775_Attachment_IRSForm_1.pdf"
+    },
+    {
+      "ein": "136093337",
+      "directory": "136093337",
+      "original_pdf_sha256": "5fa8bb8ef5f1d06795ac92d6cf841b168fe26ee54c5e6787d5752d7ccda57342",
+      "source_url": "https://charity.ehawaii.gov/charity/attachments/irs/136093337/2024/0/T/136093337.090426/8600762026246h784291/attachment/136093337a_757330_Attachment_IRSForm_1.pdf"
+    },
+    {
+      "ein": "136213516",
+      "directory": "136213516",
+      "original_pdf_sha256": "ec1e77847b183b881b06d15b9a4ccfbf5cdb5bf99dc6ceee77bea7fb0943be38",
+      "source_url": "https://charity.ehawaii.gov/charity/attachments/irs/136213516/2024/0/T/136213516.021726/8600762026047m733337/attachment/136213516a_707307_Attachment_IRSForm_2.pdf"
+    },
+    {
+      "ein": "232655669",
+      "directory": "232655669",
+      "original_pdf_sha256": "f9e0fa9ce9d0a8536f3d36568806951efd0ad710023b6a8f84c1644be5b0fea7",
+      "source_url": "https://charity.ehawaii.gov/charity/attachments/irs/232655669/2024/0/T/232655669.022726/8600762026058g736753/attachment/232655669a_710652_Attachment_IRSForm_1.pdf"
+    }
+  ]
+}

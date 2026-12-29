@@ -4180,7 +4180,10 @@ def irs_scanned_period_fields(picture, rows, ocr, ein, label, url, deadline):
                 with picture.crop(bounds) as field:
                     if field.width <= 0 or field.height <= 0:
                         break
-                    with field.resize((field.width*2,field.height*2),Image.Resampling.LANCZOS) as enlarged:
+                    # Tiny scanned glyphs need a readable height, without an
+                    # extra OCR attempt or a lower confidence threshold.
+                    scale = min(4, max(2, (40 + field.height - 1) // field.height))
+                    with field.resize((field.width*scale,field.height*scale),Image.Resampling.LANCZOS) as enlarged:
                         with ImageOps.expand(enlarged,border=8,fill='white') as framed:
                             candidates,_ = ocr(framed,use_det=False,use_cls=False)
                 if time.monotonic() >= deadline or not candidates or len(candidates)!=1:
@@ -4244,7 +4247,11 @@ def irs_scanned_header_period(images: list, ein: str, label: int, url: str, dead
                 text = " ".join(r[1] for r in title_rows or [] if float(r[2]) >= .95)
                 title_ok = bool(re.search(r"8879-TE\b", text) or (re.search(r"990(?:-EZ|-PF)?\b", text) and "returnoforganization" in re.sub(r"\s", "", text.lower())))
                 clipped_form_number = any(float(r[2]) >= .95 and re.fullmatch(r"(?:Form\s+)?(?:990(?:-EZ|-PF)?|8879-TE)", r[1].strip(), re.I) for r in title_rows or [])
-                if not title_ok and clipped_form_number:
+                recognized_return_title = any(float(r[2]) >= .95 and re.sub(r"\s", "", r[1]).casefold() == "returnoforganizationexemptfromincometax" for r in title_rows or [])
+                # The narrow crop can cut off the form number while retaining
+                # the complete IRS title. Reread the existing bounded header;
+                # acceptance still requires the form number and trusted title.
+                if not title_ok and (clipped_form_number or recognized_return_title) and time.monotonic() < deadline:
                     full_title_rows, _ = IRS_HEADER_TITLE_OCR(picture, use_cls=False)
                     text = " ".join(r[1] for r in ([*(title_rows or []), *(full_title_rows or [])]
                         if full_picture is not picture else full_title_rows or []) if float(r[2]) >= .95)

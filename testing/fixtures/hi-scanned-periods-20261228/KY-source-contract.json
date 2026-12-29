@@ -1,0 +1,31 @@
+{
+  "state": "KY",
+  "captured_at": "2026-12-29T01:07:59.955313+00:00",
+  "source_contract": "Full official charity.pdf downloaded12/21 with source date12/14; registration/name/DBA/last-filed-year columns reconciled across all6988 rows. Same-year federal return period reader may use an actual same-EIN Hawaii attachment. Public list supplies no EIN; strict name/alias and protected identity decisions retained.",
+  "original_dataset": {
+    "state": "KY",
+    "record_count": 6988,
+    "source_url": "https://www.ag.ky.gov/Resources/Consumer-Resources/charity/Documents/charity.pdf",
+    "source_date": "12/14/2026",
+    "downloaded_at": "2026-12-21T13:33:54.524173+00:00",
+    "assets": [
+      {
+        "path": "downloadable-data/KY.pdf",
+        "sha256": "b0f6b17f65711b058c883e7559eb1b4644d60c958fcc724e56797c2916b26bbe"
+      },
+      {
+        "path": "downloadable-data/KY-records.json",
+        "sha256": "f0312ab74da96670d62cf86537f4b99ca25c251eb8828b61c7872a23d6598513"
+      }
+    ],
+    "usable": true
+  },
+  "full_original_pdf_parser_reconciliation": {
+    "original_pdf_sha256": "b0f6b17f65711b058c883e7559eb1b4644d60c958fcc724e56797c2916b26bbe",
+    "rows_parsed_and_compared": 6988,
+    "full_original_pdf_parser_matches_deployed_dataset": true
+  },
+  "source_change_assessment": "No portal or dataset schema change established; shared original return-header reader defect only.",
+  "qualified_gate": "validation-results/hi-ky-scanned-header-20261228/KY/LOCAL-GATE.json",
+  "automatic_monitoring": false
+}
