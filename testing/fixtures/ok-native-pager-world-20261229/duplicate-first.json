@@ -1,0 +1,27 @@
+{
+  "ein": "310955962",
+  "term": "learning",
+  "captures": [
+    {
+      "page": 1,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-term02-page01.html",
+      "original_sha256": "89af03898793e60a9e34707db44485dcfacdd647864fd0f21a700ac6159c94c6",
+      "fixture": "page01.html",
+      "fixture_sha256": "f2d68cfc0ad8d06c81de7eba0b93bf467281412d4e4390a67ab44cc90b40ea16",
+      "captured_at": "2026-12-29T15:03:57.676Z",
+      "file": "310955962-term02-page1.html",
+      "sha256": "89af03898793e60a9e34707db44485dcfacdd647864fd0f21a700ac6159c94c6"
+    },
+    {
+      "page": 11,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-term02-page11.html",
+      "original_sha256": "51de2b0ec7a942eb4e3862d0d6968c657e1872cf9bc85288dec2e6011c540987",
+      "fixture": "page11.html",
+      "fixture_sha256": "a9daeaf26d96b9ea289c3ccfe0a002fca6131db7ce5e4d85350b940c2e443f8a",
+      "captured_at": "2026-12-29T15:04:07.244Z",
+      "file": "310955962-term02-page11.html",
+      "sha256": "51de2b0ec7a942eb4e3862d0d6968c657e1872cf9bc85288dec2e6011c540987"
+    }
+  ],
+  "mode": "Same independently evidenced organization, no additional organization credit"
+}

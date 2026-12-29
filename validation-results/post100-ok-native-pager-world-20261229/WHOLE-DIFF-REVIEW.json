@@ -1,0 +1,91 @@
+{
+  "baseline": "8a158963894287478d14e912485284fd37b5b457",
+  "functional_changes": [
+    "OK isolated reader uses guarded native-page acknowledgement event",
+    "Exact-URL MAIN helper clicks only existing next/first native pager controls",
+    "Equivalent First/page1 same-grid controls accepted"
+  ],
+  "unchanged_protected_paths": [
+    "registry_snapshot_server.py",
+    "deployment/ok_first_pass.py",
+    "deployment/ok_verified_filing.py",
+    "deployment/state_snapshots.py",
+    "deployment/dc_pixel_binding.py",
+    "deployment/post-run-recovery.js",
+    "deployment/ok-first-pass-ui.js",
+    "deployment/staging_connector/ok-first-pass-worker.js",
+    "deployment/staging_connector/ok-recovery-bridge.js",
+    "deployment/staging_connector/dc-boss-source.js",
+    "deployment/staging_connector/dc-boss-discovery.js",
+    "deployment/staging_connector/state-snapshot-worker.js",
+    "downloadable-state-data.json"
+  ],
+  "permissions_unchanged": true,
+  "other_state_code_unchanged": true,
+  "query_terms_and_order_unchanged": true,
+  "source_and_watchdog_deadlines_unchanged": true,
+  "original_results_preserved": true,
+  "bundle_count": 37,
+  "new_bundle_file": "ok-pager-main.js",
+  "no_production_changes": true,
+  "test_notes": [
+    "29 master and16 runtime controls pass. Obsolete ee0e41c whole-repository whitelist excluded; this review uses exact161 baseline.",
+    "Permanent actual isolated/MAIN old-failure/candidate-success regression3 owners, duplicate native First/page1 regression same owner.",
+    "103 original replay controls and16 supplements pass; only81 originals+16supplements+3complete plans count toward100.",
+    "Signed master rejects a missing required native page; no definitive negative manufactured."
+  ],
+  "proofs": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\OK-fullpath\\OK-CURRENT-MASTER-REPLAY.json",
+      "sha256": "303f05340d17c65cbeaa73f6b8e3a84d7eda377333db7eb9e0fb578f8b76e4db"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\OK-supplement\\SUPPLEMENT-RESULTS.json",
+      "sha256": "47b8dfca5b0538261803d20bfbcb62d746a7de0305c2cf4e96b41834bf238e53"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\OK-complete-plan-fullpath\\RESULTS.json",
+      "sha256": "1003d1a5ad0e02e419737204353bdf993fad3744ade12ab162fe3a13d3257578"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\REAL-EXTENSION-FULLPLANS.json",
+      "sha256": "e060a88b5e12aea4292e2ebbbc293fbecb94d9a1555a04e83bd8ae8c453d092c"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\ISOLATED-PAGER-PROBE.json",
+      "sha256": "90b96e37fcf7d1f80204ed594986ebb9d9cc3f3c1b81c2abd1bcf47d84d6aad9"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\NATIVE-WORLD-REGRESSION-FINAL.log",
+      "sha256": "bea34ab27f68ab669b8fa1301ded13381b55a1cf8bb652359fa0993b9c0d053e"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\REAL-EXTENSION-SIGNED-MASTER-PASS.log",
+      "sha256": "d0b7d701ff73566b90c0fb874c00fe1fe31ccbba1083dcce868be996e9f373aa"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\OK-RUNTIME-COMPATIBILITY-scoped.log",
+      "sha256": "caf7014f3da3040035ca31996b10b3a6b1104e4659736675ef3a46e39e2ee2e6"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\OK-MASTER-COMPATIBILITY-focused.log",
+      "sha256": "b0142cc79774ec340d67c947224511cf69d84ebea3f699ab97f43aed71fa53ea"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\.codex\\worktrees\\nv-scope-review\\CharityClarity\\testing\\fixtures\\ok-native-pager-world-20261229\\source.json",
+      "sha256": "5e07d3925d8aaf59ee9446c77ecc55cf1a9e2101c70cdfe21043cd602ddcb84f"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\.codex\\worktrees\\nv-scope-review\\CharityClarity\\testing\\fixtures\\ok-native-pager-world-20261229\\duplicate-first.json",
+      "sha256": "39fb1294d99b18a37d46f00ea2a5e42a5063bb1b9f0d6f429ee66730675a8fc8"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\VASSAR-NARROW-ORIGINAL.json",
+      "sha256": "770163748c698b0d90f65d3a02a6a14b62fb2d852de161b16850b19c44c22dcc"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings162\\AMPUTEE-NARROW-ORIGINAL.json",
+      "sha256": "e1ffe52cbd020d5dc5f76477a335f30bbefa3554883466b8b5c3619e103fe425"
+    }
+  ]
+}

@@ -172,14 +172,22 @@
        &&m.page===state.pagination.index&&m.next===1){
       const link=[...document.querySelectorAll('.AspNet-GridView-Pagination a')].find(e=>
         /'Page\$(?:1|First)'\)$/.test(e.getAttribute('href')||''));
-      if(link&&link.getClientRects().length){reply({phase:'dispatched',from:m.page,to:1});link.click();return;}
+      if(link&&link.getClientRects().length){
+        const native=new CustomEvent('cc-ok-native-pager',{cancelable:true,detail:{from:m.page,to:1}});
+        const handled=!document.dispatchEvent(native);
+        reply(handled?{phase:'dispatched',from:m.page,to:1}:{phase:'incomplete'});return;
+      }
       reply({phase:'incomplete'});return;
     }
     if(m.command==='next-page'&&state.phase==='rows'&&state.pagination?.has_next
        &&m.page===state.pagination.index&&m.next===state.pagination.next_page){
       const link=[...document.querySelectorAll('.AspNet-GridView-Pagination a')].find(e=>
         e.getAttribute('href')?.endsWith("'Page$"+m.next+"')"));
-      if(link&&link.getClientRects().length){reply({phase:'dispatched',from:m.page,to:m.next});link.click();return;}
+      if(link&&link.getClientRects().length){
+        const native=new CustomEvent('cc-ok-native-pager',{cancelable:true,detail:{from:m.page,to:m.next}});
+        const handled=!document.dispatchEvent(native);
+        reply(handled?{phase:'dispatched',from:m.page,to:m.next}:{phase:'incomplete'});return;
+      }
       reply({phase:'incomplete'});return;
     }
     // The worker sends this command only after observing the explicit rejection.

@@ -19,13 +19,13 @@ def verified_files(source=SOURCE):
     source=Path(source)
     expected=json.loads((ROOT/'staging_connector_hashes.json').read_text())
     files={p.name:p.read_bytes() for p in source.iterdir() if p.is_file() and p.name!='.gitattributes'}
-    if set(files)!=set(expected) or len(files)!=36:
+    if set(files)!=set(expected) or len(files)!=37:
         raise ValueError('Staging connector file inventory differs from validated package')
     for name,data in files.items():
         if hashlib.sha256(data).hexdigest()!=expected[name]:
             raise ValueError('Staging connector bytes differ: '+name)
     manifest=json.loads(files['manifest.json'])
-    if (manifest['version']!='0.6.161' or manifest['name']!='CharityClarity — DC NV Evidence'
+    if (manifest['version']!='0.6.162' or manifest['name']!='CharityClarity — DC NV Evidence'
             or manifest['host_permissions'][0]!=ORIGIN+'/*'
             or any('compliance-express.com' in h for h in manifest['host_permissions'])):
         raise ValueError('Staging package identity or isolation changed')

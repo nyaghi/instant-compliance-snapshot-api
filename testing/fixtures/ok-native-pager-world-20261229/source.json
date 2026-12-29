@@ -1,0 +1,83 @@
+[
+  {
+    "ein": "310955962",
+    "name": "Learning Forward",
+    "captures": [
+      {
+        "page": 1,
+        "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page01.html",
+        "original_sha256": "34a8666628241b4b17cc33852df2837ae7de7e4a32c15fbcc9ac6d41a3bc7d03",
+        "fixture": "page01.html",
+        "fixture_sha256": "b599c27ab2e83c14bf737d9480d1b3671910792ef84442a3742cbf2ae39e2b02",
+        "captured_at": "2026-12-29T14:19:39.246Z",
+        "file": "310955962-page1.html",
+        "sha256": "34a8666628241b4b17cc33852df2837ae7de7e4a32c15fbcc9ac6d41a3bc7d03"
+      },
+      {
+        "page": 2,
+        "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page02.html",
+        "original_sha256": "35594b63a910c08fd2b5099983886a1363d0c0691c5afc0d6cfae41090326863",
+        "fixture": "page02.html",
+        "fixture_sha256": "26882d51b017de027214ef1627d61f32964ee124036b05315e36f55b750f3285",
+        "captured_at": "2026-12-29T14:19:39.966Z",
+        "file": "310955962-page2.html",
+        "sha256": "35594b63a910c08fd2b5099983886a1363d0c0691c5afc0d6cfae41090326863"
+      }
+    ],
+    "mode": "Original recorded source HTML, not fresh live verification or additional organization credit"
+  },
+  {
+    "ein": "141338587",
+    "name": "VASSAR COLLEGE",
+    "captures": [
+      {
+        "page": 1,
+        "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page01.html",
+        "original_sha256": "8a48b43418c6cf825d7418c6cdfc50557ee499dc4334271ec4679cbcd5205b06",
+        "fixture": "page01.html",
+        "fixture_sha256": "45799edc2e74be2942f8cc4a2571fc084dadeb4c66fb9ac6c1fa72ef0c91a41d",
+        "captured_at": "2026-12-29T15:04:33.727Z",
+        "file": "141338587-page1.html",
+        "sha256": "8a48b43418c6cf825d7418c6cdfc50557ee499dc4334271ec4679cbcd5205b06"
+      },
+      {
+        "page": 2,
+        "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page02.html",
+        "original_sha256": "6746e36823a5dc65bfedaf996768314c39115cf5385aa0e2adb014e668d30604",
+        "fixture": "page02.html",
+        "fixture_sha256": "3a5f59ec3193c24d80ef517c88d33dedb9f0f8eaa52ec8edaaa7bfa94ffac009",
+        "captured_at": "2026-12-29T15:04:34.495Z",
+        "file": "141338587-page2.html",
+        "sha256": "6746e36823a5dc65bfedaf996768314c39115cf5385aa0e2adb014e668d30604"
+      }
+    ],
+    "mode": "Original recorded source HTML, not fresh live verification or additional organization credit"
+  },
+  {
+    "ein": "453782439",
+    "name": "Amputee Blade Runners",
+    "captures": [
+      {
+        "page": 1,
+        "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page01.html",
+        "original_sha256": "5ee22318152050f18f397beab668c0e37a3dd1e836320d9f3eb99b2874212b1a",
+        "fixture": "page01.html",
+        "fixture_sha256": "89b91647e023e4f04772ac8ddca26f7ba327197a7fc1aa1f57c8d2aba8614cee",
+        "captured_at": "2026-12-29T14:45:23.662Z",
+        "file": "453782439-page1.html",
+        "sha256": "5ee22318152050f18f397beab668c0e37a3dd1e836320d9f3eb99b2874212b1a"
+      },
+      {
+        "page": 2,
+        "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page02.html",
+        "original_sha256": "218cfee876b77a1eb7c9fa670a43fb07fccf89060e9165aef0ef74e31ada43fc",
+        "fixture": "page02.html",
+        "fixture_sha256": "c44022f6bf6b67134e318ea0a45e4f0c0090eea69ee8055d35abd8e5789a0e1a",
+        "captured_at": "2026-12-29T14:45:24.259Z",
+        "file": "453782439-page2.html",
+        "sha256": "218cfee876b77a1eb7c9fa670a43fb07fccf89060e9165aef0ef74e31ada43fc"
+      }
+    ],
+    "mode": "Original recorded source HTML, not fresh live verification or additional organization credit"
+  }
+]
