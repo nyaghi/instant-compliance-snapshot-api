@@ -29,8 +29,10 @@ async function captureStateSnapshot(job, query, commandId, prepared = null, sett
   if(job.registryState==='GA'&&!Object.hasOwn(query,'identifier')&&(job.snapshotCaptures||0)>=3){observed.phase='detail-slot-reserved';trace();return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:29:143:return",(null));}
   const ilDetail=job.registryState==='IL'&&Object.hasOwn(query,'identifier');
   if(job.registryState==='IL'&&!ilDetail&&(job.snapshotCaptures||0)>=3){observed.phase='detail-slot-reserved';trace();return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:31:118:return",(null));}
-  const nvExactDetail=job.registryState==='NV' && query.operation==='detail' && job.nvPrimaryCaptureCommand===commandId;
-  const imageLimit=((job.registryState==='GA'&&Object.hasOwn(query,'identifier'))||(['NC','TN','NM'].includes(job.registryState)&&query.operation==='detail'))?24:(nvExactDetail?5:4);
+  // Later Nevada candidates need their own original detail, even after four
+  // earlier records were photographed. Keep the shared capture clock and the
+  // absolute source deadline; this only removes the four-record admission cap.
+  const imageLimit=((job.registryState==='GA'&&Object.hasOwn(query,'identifier'))||(['NV','NC','TN','NM'].includes(job.registryState)&&query.operation==='detail'))?24:4;
   if(!alive() || job.snapshotCleanupBusy || job.snapshotViewportBusy || job.ilTnSnapshotCleanupBusy || (job.registryState==='AL'&&job.alSnapshotCaptureBusy) || !chrome.debugger || (job.snapshotCaptures||0)>=imageLimit
 
       || job.activeExpiresAt-Date.now()<4000){observed.phase='entry-rejected';trace();return wfReturn(job,"state-snapshot-worker.js:captureStateSnapshot:34:86:return",(null));}

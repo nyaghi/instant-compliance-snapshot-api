@@ -1,0 +1,29 @@
+{
+  "baseline": "380fcb0a7a9c29067df22df356c1ce1a849a792a",
+  "review_passed": true,
+  "runtime_semantic_changes": [
+    "OK exact requested consecutive grid can be read while unrelated resources retain tab loading status",
+    "NV native detail admission count24; capture clock, primary reserve and source expiry unchanged"
+  ],
+  "master_matching_status_query_policy_unchanged": true,
+  "backend_automatic_recovery_unchanged": true,
+  "frontend_logic_unchanged": true,
+  "permissions_and_origins_unchanged": true,
+  "datasets_and_indexes_unchanged": true,
+  "label_and_packager_version_only_python_changes": true,
+  "files_reviewed": [
+    "deployment/lab_identity.py",
+    "deployment/package_validated_staging_connector.py",
+    "deployment/staging_connector/build-evidence.json",
+    "deployment/staging_connector/manifest.json",
+    "deployment/staging_connector/ok-first-pass-worker.js",
+    "deployment/staging_connector/state-snapshot-worker.js",
+    "deployment/staging_connector/worker.js",
+    "deployment/staging_connector_hashes.json",
+    "testing/test_installed_connector_compatibility.py",
+    "testing/test_ok_complete_native_plans.cjs",
+    "testing/test_post100_nv_renderer.cjs"
+  ],
+  "source_condition_examples": 3,
+  "production_authorized": false
+}

@@ -75,6 +75,16 @@
       return {phase:'initial-navigation-pending'};
     if(tab.pendingUrl && tab.pendingUrl!==tab.url)return null;
     if(tab.status==='loading' && !(run.selected && tab.url===detail+run.selected)) {
+      // A native pager POST can finish its grid while unrelated resources keep
+      // Chrome's tab marked loading. Admit only the exact consecutive page
+      // requested by this owned lookup; an old grid cannot advance the chain.
+      if(tab.url===search && run.submitted && !run.selected && run.pageTransition
+          && run.pageTransition.term===run.terms[run.index]) {
+        const page=await chrome.tabs.sendMessage(tab.id,{action:'ok-public-form',command:'inspect',
+          firstSearch:true,term:run.terms[run.index]},{frameId:0}).catch(()=>null);
+        if(page?.phase==='rows' && page.pagination?.schema===1
+            && page.pagination.index===run.pageTransition.to)return page;
+      }
       if (tab.url !== search || run.submitted || run.selected ||
           Date.now() < formOpenedAt(run) + 15000) return null;
       // A committed document can still be loading resources. Only classify the
@@ -310,6 +320,7 @@
         if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
         const initialPage=page.pagination?.index;
         if(Number.isInteger(initialPage)&&initialPage>1&&Date.now()<responseDeadline){
+          run.pageTransition={term,from:initialPage,to:1};
           const first=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'first-page',page:initialPage,next:1},{frameId:0}).catch(()=>null);
           if(first?.phase==='dispatched'&&first.from===initialPage&&first.to===1){
             while(Date.now()<responseDeadline&&!run.stopped){
@@ -319,6 +330,7 @@
               await new Promise(resolve=>setTimeout(resolve,100));
             }
           }
+          delete run.pageTransition;
         }
         const pages=[];
         let rows=page.rows||[],hadPages=!!page.paged;
@@ -329,6 +341,7 @@
             has_next:p.has_next,next_page:p.next_page});
           if(!p.has_next||pages.length>=40||rows.some(row=>filingNameKey(row.name)===filingNameKey(run.name)))break;
           if(Date.now()>=responseDeadline||run.stopped)break;
+          run.pageTransition={term,from:p.index,to:p.next_page};
           const next=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'next-page',page:p.index,next:p.next_page},{frameId:0}).catch(()=>null);
           if(next?.phase!=='dispatched'||next.from!==p.index||next.to!==p.next_page)break;
           let advanced=null;
@@ -339,10 +352,12 @@
             if(observed?.phase==='rows'&&observed.pagination?.index!==p.index)break;
             await new Promise(resolve=>setTimeout(resolve,100));
           }
+          delete run.pageTransition;
           if(!advanced)break;
           page=advanced;rows=[...rows,...page.rows];
         }
         const matches=rows.filter(row=>filingNameKey(row.name)===filingNameKey(run.name));
+        delete run.pageTransition;
         run.receipts.push({term,phase:page.phase,paged:hadPages,rows,assisted:resume && !submittedHere,
           ...(Number.isInteger(initialPage)&&initialPage>1?{initial_page:initialPage}:{}),
           ...(pages.length?{pagination_schema:1,pages}:{})});

@@ -6,6 +6,10 @@ import registry_snapshot_server as c
 
 VERSION=json.loads(Path('deployment/staging_connector/manifest.json').read_text(encoding='utf-8'))['version']
 FUTURE='0.6.'+str(int(VERSION.rsplit('.',1)[1])+1)
+SUPPORTED_LEGACY={'0.6.135','0.6.136','0.6.137','0.6.138','0.6.139','0.6.140','0.6.141','0.6.142','0.6.143'}
+# The one-release154 transition belonged to155. Later releases retain the
+# recorded rejection and must accept their own installed version instead.
+SUPPORTED=SUPPORTED_LEGACY|{VERSION}|({'0.6.154'} if VERSION=='0.6.155' else set())
 
 class InstalledConnector(unittest.TestCase):
  def test_recorded_ywca_154_rejection_and_automatic_recovery(self):
@@ -37,7 +41,7 @@ class InstalledConnector(unittest.TestCase):
    return {'phase':'search',**record['pending']}
   with patch.object(c,'trial_identity',return_value={'origin':origin} if trial else None),patch.object(c,'is_verified_internal_passcode',return_value=authorized),patch.object(c,'NY_CONNECTOR_SIGNING_KEY','local-only-key-'*5),patch.object(c,'ny_connector_advance',side_effect=advance) as called:
    code,result=c.ny_connector_request(payload,origin)
-   if trial and authorized and version in {'0.6.135','0.6.136','0.6.137','0.6.138','0.6.139','0.6.140','0.6.141','0.6.142','0.6.143','0.6.154',VERSION}:
+   if trial and authorized and version in SUPPORTED:
     self.assertEqual(code,200,result);self.assertEqual(result['phase'],'search')
     record=c.ny_connector_unpack(result['check_token'],payload['email'],payload['device_id'])
     self.assertEqual(record['connector_version'],version)
@@ -65,7 +69,7 @@ class InstalledConnector(unittest.TestCase):
    connector_version=version,organization_name=name,ein=ein,issued=100,expires=1000,
    completed=[],al_verification_attempts=0,pending=dict(query_id='original-query',query=dict(state='AL',operation='search')))
   with patch.object(c,'trial_identity',return_value={'origin':'local'}):reply=c.al_uncertain_image_recovery(record,110)
-  if version in {'0.6.135','0.6.136','0.6.137','0.6.138','0.6.139','0.6.140','0.6.141','0.6.142','0.6.143',VERSION}:
+  if version in SUPPORTED:
    self.assertIsNotNone(reply);self.assertEqual(reply['phase'],'search')
    self.assertNotEqual(reply['query_id'],'original-query');self.assertNotIn('verification',reply['query'])
    self.assertEqual(record['expires'],1000);self.assertEqual(record['ein'],ein)

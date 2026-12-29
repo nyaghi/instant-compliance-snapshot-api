@@ -949,7 +949,7 @@ async function performSearch(job, query, id) {
     const {nv_snapshot_metadata,...publicResponse}=response;response=publicResponse;
   }
   // NV positive searches need the observed detail, not an offscreen result
-  // list. Reserve the original four-capture allowance for those detail pages.
+  // list. Reserve the bounded capture allowance for those detail pages.
   const nvPositiveSearch=P.TRIAL_ORIGIN&&job.registryState==='NV'&&query.operation==='search'
     &&response.ok===true&&response.evidence?.complete===true&&response.evidence.total>0
     &&Array.isArray(response.evidence.rows)&&response.evidence.rows.length>0;

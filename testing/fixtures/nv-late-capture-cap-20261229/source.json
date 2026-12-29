@@ -1,0 +1,160 @@
+{
+  "kind": "Unmodified observed per-organization native-detail capture audit; late-ordinal scheduling controls are modeled separately. Not three fresh current live checks.",
+  "organizations": [
+    {
+      "organization": "NATIONAL UNIVERSITY",
+      "ein": "23-7172306",
+      "state": "NV",
+      "observed_status": "Upcoming Filing",
+      "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACG-09\\FINAL-RECHECK.json",
+      "source_sha256": "67979e1286ce9c7a2f67a9796d338a6606c709b99fc4d5f00682dc1e88205372",
+      "native_detail_audit": [
+        {
+          "disposition": "retained",
+          "identifier": "NV19881025254",
+          "query_id": "hC9ussfeFyPHxA5E4zuE1DiK"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20041426512",
+          "query_id": "Z6mX7yMWynFvc6RP2zDYG3Ck"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20222418109",
+          "query_id": "5OqvAn-tYWpioiUnAtOF6v7i"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20243187500",
+          "query_id": "qNCsUIJBkpD6NID0n3ar6pie"
+        },
+        {
+          "disposition": "no_pixels",
+          "identifier": "NV20222641817",
+          "query_id": "LlJK-mqwE3GyKZaue4v3G-WQ"
+        }
+      ],
+      "late_missing_pixels": [
+        {
+          "identifier": "NV20222641817",
+          "earlier_retained_details": 4
+        }
+      ]
+    },
+    {
+      "organization": "Mercy Housing Inc.",
+      "ein": "47-0646706",
+      "state": "NV",
+      "observed_status": "Upcoming Filing",
+      "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACO-55\\FINAL-RECHECK.json",
+      "source_sha256": "c268106f8962f318518985dfd4aecdbafcab9da044c11dacbb086b6cf38a109a",
+      "native_detail_audit": [
+        {
+          "disposition": "retained",
+          "identifier": "NV20243067035",
+          "query_id": "vb6j4gfaxPAG0Jffwj1OCxk-"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20191253985",
+          "query_id": "x3SXD6uiIaWIPG8SZg_Dr-10"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20222339057",
+          "query_id": "bE6mj8gA2zfcT6QMvCnnRJQN"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20212050641",
+          "query_id": "fuVEUxP5_nnHU9P9sP16LAGl"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV19971343306",
+          "query_id": "2pKasq5bDVpHE71VFVdkNRDt"
+        },
+        {
+          "disposition": "no_pixels",
+          "identifier": "NV20191226901",
+          "query_id": "Mn4yfGc3tggxhBrLFhXNOIQn"
+        },
+        {
+          "query_id": "BFf1S7dDSgQUg28CSUG7Tw0c",
+          "identifier": "NV19981397238",
+          "disposition": "no_pixels"
+        }
+      ],
+      "late_missing_pixels": [
+        {
+          "identifier": "NV20191226901",
+          "earlier_retained_details": 5
+        },
+        {
+          "identifier": "NV19981397238",
+          "earlier_retained_details": 5
+        }
+      ]
+    },
+    {
+      "organization": "WAKE FOREST UNIVERSITY HEALTH SCIENCES",
+      "ein": "22-3849199",
+      "state": "NV",
+      "observed_status": "Unable to Confirm",
+      "source_path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACT-97\\FINAL-RECHECK.json",
+      "source_sha256": "aa3fd700909336b7d59c6130526453a94cabae771dbf5a17b64194b23426dd62",
+      "native_detail_audit": [
+        {
+          "disposition": "retained",
+          "identifier": "NV20161242012",
+          "query_id": "s_zOD4aGfYOSWsElRMvomXHG"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20161211090",
+          "query_id": "4SQSMdDgZkIJPrzy4PCDZxyn"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20171463512",
+          "query_id": "QJL-pIEl2E6K1-ShzIZQmUKj"
+        },
+        {
+          "disposition": "retained",
+          "identifier": "NV20171775691",
+          "query_id": "rfXYu7e00b-kKShZllWmODjZ"
+        },
+        {
+          "disposition": "no_pixels",
+          "identifier": "NV20171775777",
+          "query_id": "HzvlPa1onO3t-SfX9wbPMKXr"
+        },
+        {
+          "disposition": "no_pixels",
+          "identifier": "NV20161290541",
+          "query_id": "ur9eNlu5KkOzljiTuopAms43"
+        },
+        {
+          "disposition": "no_pixels",
+          "identifier": "NV20171620233",
+          "query_id": "7NWXf4wLUhAoRD0w4IPP0UF9"
+        }
+      ],
+      "late_missing_pixels": [
+        {
+          "identifier": "NV20171775777",
+          "earlier_retained_details": 4
+        },
+        {
+          "identifier": "NV20161290541",
+          "earlier_retained_details": 4
+        },
+        {
+          "identifier": "NV20171620233",
+          "earlier_retained_details": 4
+        }
+      ]
+    }
+  ]
+}

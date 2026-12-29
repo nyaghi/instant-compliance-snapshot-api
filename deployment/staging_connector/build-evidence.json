@@ -1,5 +1,5 @@
 {
-  "build": "dc-inspection-snapshot-ok-complete-pagination-20261229",
-  "version": "0.6.158",
-  "scope": "Reuse the native DC snapshot captured during inspection within the original acquisition deadline. Read consecutive native Oklahoma result pages, including a retained page index, within the existing lookup clock. Preserve master identity/status selection, source bindings, permissions, automatic recovery and owned-tab cleanup."
+  "build": "ok-loading-pager-nv-later-detail-evidence-20261229",
+  "version": "0.6.159",
+  "scope": "Read only the expected consecutive Oklahoma grid while unrelated resources retain Chrome loading state. Admit later Nevada native details up to24 while retaining the shared capture clock, existing primary reserve and absolute deadline. Preserve query plans, master identity/status, evidence quality, permissions and owned-tab cleanup."
 }
