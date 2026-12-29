@@ -1,0 +1,302 @@
+{
+  "query": {
+    "state": "NM",
+    "operation": "detail",
+    "identifier": "611745872",
+    "name": "National September 11 Memorial and Museum at the World Trade Center"
+  },
+  "evidence": {
+    "query": {
+      "state": "NM",
+      "operation": "detail",
+      "identifier": "611745872",
+      "name": "National September 11 Memorial and Museum at the World Trade Center"
+    },
+    "complete": true,
+    "name": "National September 11 Memorial and Museum at the World Trade Center",
+    "ein": "611745872",
+    "history_rows": [
+      [
+        "2025",
+        "Registration Amended 20254122633733974",
+        "12/3/2026"
+      ],
+      [
+        "2025",
+        "Registration Amended 20254122632344906",
+        "11/19/2026"
+      ],
+      [
+        "2025",
+        "Registration Submitted 20254122632137713",
+        "11/17/2026"
+      ],
+      [
+        "2025",
+        "Extension Granted",
+        "4/16/2026"
+      ],
+      [
+        "2025",
+        "Extension Requested",
+        "4/16/2026"
+      ],
+      [
+        "2025",
+        "Tax Year Registration Open",
+        "1/1/2026"
+      ],
+      [
+        "2024",
+        "Registration Amended 20244122521941200",
+        "8/7/2025"
+      ],
+      [
+        "2024",
+        "Registration Submitted 20244122519033766",
+        "7/9/2025"
+      ],
+      [
+        "2024",
+        "Extension Granted",
+        "6/3/2025"
+      ],
+      [
+        "2024",
+        "Extension Requested",
+        "6/3/2025"
+      ],
+      [
+        "2024",
+        "Tax Year Registration Open",
+        "1/1/2025"
+      ],
+      [
+        "2023",
+        "Registration Amended 20234122430539676",
+        "10/31/2024"
+      ],
+      [
+        "2023",
+        "Registration Submitted 20234122427735147",
+        "10/3/2024"
+      ],
+      [
+        "2023",
+        "Extension Granted",
+        "4/1/2024"
+      ],
+      [
+        "2023",
+        "Extension Requested",
+        "4/1/2024"
+      ],
+      [
+        "2023",
+        "Tax Year Registration Open",
+        "1/1/2024"
+      ],
+      [
+        "2022",
+        "Registration Amended 20224122335652427",
+        "12/22/2023"
+      ],
+      [
+        "2022",
+        "Registration Submitted 20224122335342734",
+        "12/19/2023"
+      ],
+      [
+        "2022",
+        "Extension Granted",
+        "4/12/2023"
+      ],
+      [
+        "2022",
+        "Extension Requested",
+        "4/11/2023"
+      ],
+      [
+        "2022",
+        "Tax Year Registration Open",
+        "1/1/2023"
+      ],
+      [
+        "2021",
+        "Registration Amended 20214122234954094",
+        "12/15/2022"
+      ],
+      [
+        "2021",
+        "Registration Submitted 20214122234733941",
+        "12/13/2022"
+      ],
+      [
+        "2021",
+        "Extension Granted",
+        "4/18/2022"
+      ],
+      [
+        "2021",
+        "Extension Requested",
+        "4/14/2022"
+      ],
+      [
+        "2021",
+        "Tax Year Registration Open",
+        "1/1/2022"
+      ],
+      [
+        "2020",
+        "Registration Submitted 20204122204154218",
+        "2/10/2022"
+      ],
+      [
+        "2020",
+        "Extension Granted",
+        "2/10/2022"
+      ],
+      [
+        "2020",
+        "Extension Requested",
+        "2/10/2022"
+      ],
+      [
+        "2020",
+        "Reinstatement Issued",
+        "2/10/2022"
+      ],
+      [
+        "2020",
+        "Registration Submission Delinquent",
+        "1/1/2022"
+      ],
+      [
+        "2020",
+        "Extension Granted",
+        "5/11/2021"
+      ],
+      [
+        "2020",
+        "Extension Requested",
+        "5/11/2021"
+      ],
+      [
+        "2020",
+        "Tax Year Registration Open",
+        "1/1/2021"
+      ],
+      [
+        "2019",
+        "Registration Submitted 20194122104857707",
+        "2/17/2021"
+      ],
+      [
+        "2019",
+        "Extension Granted",
+        "2/17/2021"
+      ],
+      [
+        "2019",
+        "Extension Requested",
+        "2/17/2021"
+      ],
+      [
+        "2019",
+        "Reinstatement Issued",
+        "2/17/2021"
+      ],
+      [
+        "2019",
+        "Registration Submission Delinquent",
+        "1/1/2021"
+      ],
+      [
+        "2019",
+        "Extension Granted",
+        "4/22/2020"
+      ],
+      [
+        "2019",
+        "Extension Requested",
+        "4/22/2020"
+      ],
+      [
+        "2019",
+        "Tax Year Registration Open",
+        "1/1/2020"
+      ],
+      [
+        "2018",
+        "Registration Submitted 20184122001740109",
+        "1/17/2020"
+      ],
+      [
+        "2018",
+        "Tax Year Registration Open",
+        "12/19/2019"
+      ],
+      [
+        "",
+        "Registration Submitted 00004122125846194",
+        "9/15/2021"
+      ],
+      [
+        "",
+        "Charity Added to COROS",
+        "12/19/2019"
+      ]
+    ],
+    "financial_periods": [
+      {
+        "tax_year": 2025,
+        "period_start": "1/1/2025",
+        "period_end": "12/31/2025"
+      },
+      {
+        "tax_year": 2024,
+        "period_start": "1/1/2024",
+        "period_end": "12/31/2024"
+      },
+      {
+        "tax_year": 2023,
+        "period_start": "1/1/2023",
+        "period_end": "12/31/2023"
+      },
+      {
+        "tax_year": 2022,
+        "period_start": "1/1/2022",
+        "period_end": "12/31/2022"
+      },
+      {
+        "tax_year": 2021,
+        "period_start": "1/1/2021",
+        "period_end": "12/31/2021"
+      },
+      {
+        "tax_year": 2020,
+        "period_start": "1/1/2020",
+        "period_end": "12/31/2020"
+      },
+      {
+        "tax_year": 2019,
+        "period_start": "1/1/2019",
+        "period_end": "12/31/2019"
+      },
+      {
+        "tax_year": 2018,
+        "period_start": "1/1/2018",
+        "period_end": "12/31/2018"
+      }
+    ]
+  },
+  "source_url": "https://secure.nmdoj.gov/CharitySearch/CharityDetail.aspx?FEIN=61-1745872",
+  "public_text": "New Mexico Charity Search\nCharity Detail\n\nThe information listed below is based on the registration information provided to the New Mexico Department of Justice via NM-COROS (New Mexico - Charitable Organization Registration Online System) by the charity or it's registration agent.\n\nNM-COROS was established by the New Mexico Department of Justice on February 10, 2010. The \"Charity Added to COROS\" date listed in the status section is the date in which the charity began using NM-COROS to submit their registration information. Information prior to this date is not in electronic form.\n\n\n\nNational September 11 Memorial and Museum at the World Trade Center (61-1745872)\nwww.911memorial.org\n200 Liberty Street, 16th Floor\nNew York, NY \u00a010281\n212-312-8800 (Telephone)\n212-227-7931 (Fax)\n\n\nRemember and honor the victims of the 9/11/2001 and 2/26/1993 attacks and those who risked their lives to save others.\n\n\n\nGo Back\nStatus History\n\nRegistration documents are in PDF format.\n\n\t\u00a0\nTax Year\tRegistration Details\tStatus Date\n2025\tRegistration Amended\n20254122633733974\t12/3/2026\n2025\tRegistration Amended\n20254122632344906\t11/19/2026\n2025\tRegistration Submitted\n20254122632137713\t11/17/2026\n2025\tExtension Granted\n\t4/16/2026\n2025\tExtension Requested\n\t4/16/2026\n2025\tTax Year Registration Open\n\t1/1/2026\n2024\tRegistration Amended\n20244122521941200\t8/7/2025\n2024\tRegistration Submitted\n20244122519033766\t7/9/2025\n2024\tExtension Granted\n\t6/3/2025\n2024\tExtension Requested\n\t6/3/2025\n2024\tTax Year Registration Open\n\t1/1/2025\n2023\tRegistration Amended\n20234122430539676\t10/31/2024\n2023\tRegistration Submitted\n20234122427735147\t10/3/2024\n2023\tExtension Granted\n\t4/1/2024\n2023\tExtension Requested\n\t4/1/2024\n2023\tTax Year Registration Open\n\t1/1/2024\n2022\tRegistration Amended\n20224122335652427\t12/22/2023\n2022\tRegistration Submitted\n20224122335342734\t12/19/2023\n2022\tExtension Granted\n\t4/12/2023\n2022\tExtension Requested\n\t4/11/2023\n2022\tTax Year Registration Open\n\t1/1/2023\n2021\tRegistration Amended\n20214122234954094\t12/15/2022\n2021\tRegistration Submitted\n20214122234733941\t12/13/2022\n2021\tExtension Granted\n\t4/18/2022\n2021\tExtension Requested\n\t4/14/2022\n2021\tTax Year Registration Open\n\t1/1/2022\n2020\tRegistration Submitted\n20204122204154218\t2/10/2022\n2020\tExtension Granted\n\t2/10/2022\n2020\tExtension Requested\n\t2/10/2022\n2020\tReinstatement Issued\n\t2/10/2022\n2020\tRegistration Submission Delinquent\n\t1/1/2022\n2020\tExtension Granted\n\t5/11/2021\n2020\tExtension Requested\n\t5/11/2021\n2020\tTax Year Registration Open\n\t1/1/2021\n2019\tRegistration Submitted\n20194122104857707\t2/17/2021\n2019\tExtension Granted\n\t2/17/2021\n2019\tExtension Requested\n\t2/17/2021\n2019\tReinstatement Issued\n\t2/17/2021\n2019\tRegistration Submission Delinquent\n\t1/1/2021\n2019\tExtension Granted\n\t4/22/2020\n2019\tExtension Requested\n\t4/22/2020\n2019\tTax Year Registration Open\n\t1/1/2020\n2018\tRegistration Submitted\n20184122001740109\t1/17/2020\n2018\tTax Year Registration Open\n\t12/19/2019\n\tRegistration Submitted\n00004122125846194\t9/15/2021\n\tCharity Added to COROS\n\t12/19/2019\n\n\nFinancials\n\n\nTax Year\tRevenue & Net Assets\tExpenses\n\n2025\n1/1/2025 - 12/31/2025\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $17,796,058\nTotal Gross Revenue: $98,099,026\n\nNet Assets\nBeginning of Year: $510,504,642\nEnd of Year: $492,041,629\n\t\nTotal Expenses: $118,778,007\n% of Revenue: 121.08%\n\n\nProgram Services: $93,712,873\n% of Revenue: 95.53%\n\n\nManagement General: $17,507,223\n% of Revenue: 17.85%\n\n\nFundraising Costs: $7,557,911\n% of Revenue: 7.70%\n\n\n\n\n2024\n1/1/2024 - 12/31/2024\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $15,246,824\nTotal Gross Revenue: $93,280,595\n\nNet Assets\nBeginning of Year: $529,025,430\nEnd of Year: $510,504,642\n\t\nTotal Expenses: $112,307,344\n% of Revenue: 120.40%\n\n\nProgram Services: $86,322,570\n% of Revenue: 92.54%\n\n\nManagement General: $20,736,605\n% of Revenue: 22.23%\n\n\nFundraising Costs: $5,248,169\n% of Revenue: 5.63%\n\n\n\n\n2023\n1/1/2023 - 12/31/2023\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $16,829,436\nTotal Gross Revenue: $90,298,639\n\nNet Assets\nBeginning of Year: $541,656,642\nEnd of Year: $529,025,430\n\t\nTotal Expenses: $102,735,263\n% of Revenue: 113.77%\n\n\nProgram Services: $79,562,680\n% of Revenue: 88.11%\n\n\nManagement General: $16,323,097\n% of Revenue: 18.08%\n\n\nFundraising Costs: $6,849,486\n% of Revenue: 7.59%\n\n\n\n\n2022\n1/1/2022 - 12/31/2022\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $13,694,716\nTotal Gross Revenue: $61,970,121\n\nNet Assets\nBeginning of Year: $570,906,867\nEnd of Year: $541,656,642\n\t\nTotal Expenses: $90,883,616\n% of Revenue: 146.66%\n\n\nProgram Services: $70,611,528\n% of Revenue: 113.94%\n\n\nManagement General: $15,072,670\n% of Revenue: 24.32%\n\n\nFundraising Costs: $5,199,418\n% of Revenue: 8.39%\n\n\n\n\n2021\n1/1/2021 - 12/31/2021\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $64,406,964\nTotal Gross Revenue: $89,488,435\n\nNet Assets\nBeginning of Year: $561,573,183\nEnd of Year: $570,906,867\n\t\nTotal Expenses: $79,658,072\n% of Revenue: 89.01%\n\n\nProgram Services: $63,494,265\n% of Revenue: 70.95%\n\n\nManagement General: $12,180,922\n% of Revenue: 13.61%\n\n\nFundraising Costs: $3,982,885\n% of Revenue: 4.45%\n\n\n\n\n2020\n1/1/2020 - 12/31/2020\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $11,768,896\nTotal Gross Revenue: $12,788,662\n\nNet Assets\nBeginning of Year: $1,130,893\nEnd of Year: $345,372\n\t\nTotal Expenses: $13,574,183\n% of Revenue: 106.14%\n\n\nProgram Services: $7,351,918\n% of Revenue: 57.49%\n\n\nManagement General: $788,051\n% of Revenue: 6.16%\n\n\nFundraising Costs: $5,434,214\n% of Revenue: 42.49%\n\n\n\n\n2019\n1/1/2019 - 12/31/2019\nIRS Document Filed: 990-N\n\t\nRevenue\nContributions: $0\nTotal Gross Revenue: $0\n\nNet Assets\nBeginning of Year: $0\nEnd of Year: $608,846,380\n\t\nTotal Expenses: $0\n% of Revenue: NaN\n\n\nProgram Services: $0\n% of Revenue: NaN\n\n\nManagement General: $0\n% of Revenue: NaN\n\n\nFundraising Costs: $0\n% of Revenue: NaN\n\n\n\n\n2018\n1/1/2018 - 12/31/2018\nIRS Document Filed: 990-EZ\n\t\nRevenue\nContributions: $0\nTotal Gross Revenue: $0\n\nNet Assets\nBeginning of Year: $0\nEnd of Year: $0\n\t\nTotal Expenses: $0\n% of Revenue: NaN\n\n\nProgram Services: $0\n% of Revenue: NaN\n\n\nManagement General: $0\n% of Revenue: NaN\n\n\nFundraising Costs: $0\n% of Revenue: NaN\n\n\n\n\nDocuments\n\nDocuments will open in a new tab/window and are in PDF format.\n\nTax Year\tDocument Name\tDocument Description\n2025\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2025\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2025\tIRS Tax Form\tFederal Tax Document\n2024\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2024\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2024\tIRS Tax Form\tFederal Tax Document\n2023\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2023\tIRS Tax Form\tFederal Tax Document\n2022\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2022\tIRS Tax Form\tFederal Tax Document\n2021\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2021\tIRS Tax Form\tFederal Tax Document\n2020\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2020\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2020\tIRS Tax Form\tFederal Tax Document\n2019\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2019\tIRS Tax Form\tFederal Tax Document\n2018\tIRS Tax Form\tFederal Tax Document\n\tArticles of Incorporation\tIncorporation Document\n\tIRS Determination Letter\tIRS Determination Letter\n\tIRS Tax Exempt Application (Form 1023)\tIRS Tax Exempt Application (Form 1023)\n\tSigned Bylaws\tOrganization Bylaws\n\nGo Back\n\u00a92024 New Mexico Department of Justice - New Mexico Charity Search",
+  "captured_at": 1798489047.397,
+  "image_sha256": "0d4143eb8fd8ed101c17f1be00b8752841f3d89ed980405b483637944a824c8a",
+  "provenance": {
+    "mode": "Sanitized public source fixture; original fields and native JPEG retained, credentials omitted",
+    "packet_sha256": "59906e80d327b5882038747cd72001ba107ec61011127a00f8a09a3a233a695f",
+    "local_original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACK-34\\api-381120-214.json"
+  }
+}

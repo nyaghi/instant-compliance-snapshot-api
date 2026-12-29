@@ -1,0 +1,459 @@
+{
+  "query": {
+    "state": "NM",
+    "operation": "detail",
+    "identifier": "135613797",
+    "name": "American Heart Association, Inc."
+  },
+  "evidence": {
+    "query": {
+      "state": "NM",
+      "operation": "detail",
+      "identifier": "135613797",
+      "name": "American Heart Association, Inc."
+    },
+    "complete": true,
+    "name": "American Heart Association, Inc.",
+    "ein": "135613797",
+    "history_rows": [
+      [
+        "2025",
+        "Extension Granted",
+        "12/22/2026"
+      ],
+      [
+        "2025",
+        "Extension Requested",
+        "12/22/2026"
+      ],
+      [
+        "2025",
+        "Tax Year Registration Open",
+        "7/1/2026"
+      ],
+      [
+        "2024",
+        "Registration Submitted 20244212618049473",
+        "6/29/2026"
+      ],
+      [
+        "2024",
+        "Extension Granted",
+        "12/30/2025"
+      ],
+      [
+        "2024",
+        "Extension Requested",
+        "12/30/2025"
+      ],
+      [
+        "2024",
+        "Tax Year Registration Open",
+        "7/1/2025"
+      ],
+      [
+        "2023",
+        "Registration Submitted 20234212518174172",
+        "6/30/2025"
+      ],
+      [
+        "2023",
+        "Extension Granted",
+        "12/27/2024"
+      ],
+      [
+        "2023",
+        "Extension Requested",
+        "12/27/2024"
+      ],
+      [
+        "2023",
+        "Tax Year Registration Open",
+        "7/1/2024"
+      ],
+      [
+        "2022",
+        "Registration Submitted 20224212418069381",
+        "6/28/2024"
+      ],
+      [
+        "2022",
+        "Extension Granted",
+        "12/28/2023"
+      ],
+      [
+        "2022",
+        "Extension Requested",
+        "12/28/2023"
+      ],
+      [
+        "2022",
+        "Tax Year Registration Open",
+        "7/1/2023"
+      ],
+      [
+        "2021",
+        "Registration Submitted 20214212318153832",
+        "6/30/2023"
+      ],
+      [
+        "2021",
+        "Extension Granted",
+        "12/14/2022"
+      ],
+      [
+        "2021",
+        "Extension Requested",
+        "12/14/2022"
+      ],
+      [
+        "2021",
+        "Tax Year Registration Open",
+        "7/1/2022"
+      ],
+      [
+        "2020",
+        "Registration Submitted 20204212218063132",
+        "6/29/2022"
+      ],
+      [
+        "2020",
+        "Extension Granted",
+        "12/19/2021"
+      ],
+      [
+        "2020",
+        "Extension Requested",
+        "12/19/2021"
+      ],
+      [
+        "2020",
+        "Tax Year Registration Open",
+        "7/1/2021"
+      ],
+      [
+        "2019",
+        "Registration Submitted 20194212118050791",
+        "6/29/2021"
+      ],
+      [
+        "2019",
+        "Extension Granted",
+        "12/28/2020"
+      ],
+      [
+        "2019",
+        "Extension Requested",
+        "12/28/2020"
+      ],
+      [
+        "2019",
+        "Tax Year Registration Open",
+        "7/1/2020"
+      ],
+      [
+        "2018",
+        "Registration Submitted 20184212016464391",
+        "6/12/2020"
+      ],
+      [
+        "2018",
+        "Extension Granted",
+        "12/12/2019"
+      ],
+      [
+        "2018",
+        "Extension Requested",
+        "12/12/2019"
+      ],
+      [
+        "2018",
+        "Tax Year Registration Open",
+        "7/1/2019"
+      ],
+      [
+        "2017",
+        "Registration Submitted 20174211918170588",
+        "6/30/2019"
+      ],
+      [
+        "2017",
+        "Extension Granted",
+        "12/13/2018"
+      ],
+      [
+        "2017",
+        "Extension Requested",
+        "12/13/2018"
+      ],
+      [
+        "2017",
+        "Tax Year Registration Open",
+        "7/1/2018"
+      ],
+      [
+        "2016",
+        "Registration Submitted 20164211816355809",
+        "6/12/2018"
+      ],
+      [
+        "2016",
+        "Extension Granted",
+        "12/20/2017"
+      ],
+      [
+        "2016",
+        "Extension Requested",
+        "12/20/2017"
+      ],
+      [
+        "2016",
+        "Tax Year Registration Open",
+        "7/1/2017"
+      ],
+      [
+        "2015",
+        "Registration Submitted 20154211708850256",
+        "3/29/2017"
+      ],
+      [
+        "2015",
+        "Extension Granted",
+        "12/13/2016"
+      ],
+      [
+        "2015",
+        "Extension Requested",
+        "12/13/2016"
+      ],
+      [
+        "2015",
+        "Tax Year Registration Open",
+        "7/1/2016"
+      ],
+      [
+        "2014",
+        "Registration Submitted 20144211608952432",
+        "3/29/2016"
+      ],
+      [
+        "2014",
+        "Extension Granted",
+        "12/16/2015"
+      ],
+      [
+        "2014",
+        "Extension Requested",
+        "12/16/2015"
+      ],
+      [
+        "2014",
+        "Tax Year Registration Open",
+        "7/1/2015"
+      ],
+      [
+        "2013",
+        "Registration Submitted 20134211508641681",
+        "3/27/2015"
+      ],
+      [
+        "2013",
+        "Extension Granted",
+        "12/29/2014"
+      ],
+      [
+        "2013",
+        "Extension Requested",
+        "12/29/2014"
+      ],
+      [
+        "2013",
+        "Tax Year Registration Open",
+        "7/1/2014"
+      ],
+      [
+        "2012",
+        "Registration Submitted 20124211408548475",
+        "3/26/2014"
+      ],
+      [
+        "2012",
+        "Extension Granted",
+        "12/16/2013"
+      ],
+      [
+        "2012",
+        "Extension Requested",
+        "12/16/2013"
+      ],
+      [
+        "2012",
+        "Tax Year Registration Open",
+        "7/1/2013"
+      ],
+      [
+        "2011",
+        "Registration Submitted 20114211308449003",
+        "3/25/2013"
+      ],
+      [
+        "2011",
+        "Extension Granted",
+        "12/20/2012"
+      ],
+      [
+        "2011",
+        "Extension Requested",
+        "12/20/2012"
+      ],
+      [
+        "2011",
+        "Tax Year Registration Open",
+        "7/1/2012"
+      ],
+      [
+        "2010",
+        "Registration Amended 20104211209037036",
+        "3/30/2012"
+      ],
+      [
+        "2010",
+        "Registration Submitted 20104211208979709",
+        "3/29/2012"
+      ],
+      [
+        "2010",
+        "Extension Granted",
+        "12/13/2011"
+      ],
+      [
+        "2010",
+        "Extension Requested",
+        "12/13/2011"
+      ],
+      [
+        "2010",
+        "Tax Year Registration Open",
+        "7/1/2011"
+      ],
+      [
+        "2009",
+        "Registration Submitted 20094211104555066",
+        "2/14/2011"
+      ],
+      [
+        "2009",
+        "Extension Granted",
+        "12/21/2010"
+      ],
+      [
+        "2009",
+        "Extension Requested",
+        "12/21/2010"
+      ],
+      [
+        "2009",
+        "Tax Year Registration Open",
+        "12/7/2010"
+      ],
+      [
+        "",
+        "Charity Added to COROS",
+        "12/7/2010"
+      ]
+    ],
+    "financial_periods": [
+      {
+        "tax_year": 2024,
+        "period_start": "7/1/2024",
+        "period_end": "6/30/2025"
+      },
+      {
+        "tax_year": 2023,
+        "period_start": "7/1/2023",
+        "period_end": "6/30/2024"
+      },
+      {
+        "tax_year": 2022,
+        "period_start": "7/1/2022",
+        "period_end": "6/30/2023"
+      },
+      {
+        "tax_year": 2021,
+        "period_start": "7/1/2021",
+        "period_end": "6/30/2022"
+      },
+      {
+        "tax_year": 2020,
+        "period_start": "7/1/2020",
+        "period_end": "6/30/2021"
+      },
+      {
+        "tax_year": 2019,
+        "period_start": "7/1/2019",
+        "period_end": "6/30/2020"
+      },
+      {
+        "tax_year": 2018,
+        "period_start": "7/1/2018",
+        "period_end": "6/30/2019"
+      },
+      {
+        "tax_year": 2017,
+        "period_start": "7/1/2017",
+        "period_end": "6/30/2018"
+      },
+      {
+        "tax_year": 2016,
+        "period_start": "7/1/2016",
+        "period_end": "6/30/2017"
+      },
+      {
+        "tax_year": 2015,
+        "period_start": "7/1/2015",
+        "period_end": "6/30/2016"
+      },
+      {
+        "tax_year": 2014,
+        "period_start": "7/1/2014",
+        "period_end": "6/30/2015"
+      },
+      {
+        "tax_year": 2013,
+        "period_start": "7/1/2013",
+        "period_end": "6/30/2014"
+      },
+      {
+        "tax_year": 2012,
+        "period_start": "7/1/2012",
+        "period_end": "6/30/2013"
+      },
+      {
+        "tax_year": 2011,
+        "period_start": "7/1/2011",
+        "period_end": "6/30/2012"
+      },
+      {
+        "tax_year": 2010,
+        "period_start": "7/1/2010",
+        "period_end": "6/30/2011"
+      },
+      {
+        "tax_year": 2009,
+        "period_start": "7/1/2009",
+        "period_end": "6/30/2010"
+      }
+    ]
+  },
+  "source_url": "https://secure.nmdoj.gov/CharitySearch/CharityDetail.aspx?FEIN=13-5613797",
+  "public_text": "New Mexico Charity Search\nCharity Detail\n\nThe information listed below is based on the registration information provided to the New Mexico Department of Justice via NM-COROS (New Mexico - Charitable Organization Registration Online System) by the charity or it's registration agent.\n\nNM-COROS was established by the New Mexico Department of Justice on February 10, 2010. The \"Charity Added to COROS\" date listed in the status section is the date in which the charity began using NM-COROS to submit their registration information. Information prior to this date is not in electronic form.\n\n\n\nAmerican Heart Association, Inc. (13-5613797)\nwww.heart.org\n7272 Greenville Avenue\nDallas, TX \u00a075231\n505-485-1330 (Telephone)\n512-338-2400 (Telephone)\n214-373-6300 (Telephone)\n\n\nThe mission of the organization is to be a relentless force for a world of longer, healthier lives.\nThe American Heart Association is a national voluntary health agency focused on activities related to the causes, diagnosis, prevention, and treatment of cardiovascular disease, stroke, and other related diseases.\n\n\n\nGo Back\nStatus History\n\nRegistration documents are in PDF format.\n\n\t\u00a0\nTax Year\tRegistration Details\tStatus Date\n2025\tExtension Granted\n\t12/22/2026\n2025\tExtension Requested\n\t12/22/2026\n2025\tTax Year Registration Open\n\t7/1/2026\n2024\tRegistration Submitted\n20244212618049473\t6/29/2026\n2024\tExtension Granted\n\t12/30/2025\n2024\tExtension Requested\n\t12/30/2025\n2024\tTax Year Registration Open\n\t7/1/2025\n2023\tRegistration Submitted\n20234212518174172\t6/30/2025\n2023\tExtension Granted\n\t12/27/2024\n2023\tExtension Requested\n\t12/27/2024\n2023\tTax Year Registration Open\n\t7/1/2024\n2022\tRegistration Submitted\n20224212418069381\t6/28/2024\n2022\tExtension Granted\n\t12/28/2023\n2022\tExtension Requested\n\t12/28/2023\n2022\tTax Year Registration Open\n\t7/1/2023\n2021\tRegistration Submitted\n20214212318153832\t6/30/2023\n2021\tExtension Granted\n\t12/14/2022\n2021\tExtension Requested\n\t12/14/2022\n2021\tTax Year Registration Open\n\t7/1/2022\n2020\tRegistration Submitted\n20204212218063132\t6/29/2022\n2020\tExtension Granted\n\t12/19/2021\n2020\tExtension Requested\n\t12/19/2021\n2020\tTax Year Registration Open\n\t7/1/2021\n2019\tRegistration Submitted\n20194212118050791\t6/29/2021\n2019\tExtension Granted\n\t12/28/2020\n2019\tExtension Requested\n\t12/28/2020\n2019\tTax Year Registration Open\n\t7/1/2020\n2018\tRegistration Submitted\n20184212016464391\t6/12/2020\n2018\tExtension Granted\n\t12/12/2019\n2018\tExtension Requested\n\t12/12/2019\n2018\tTax Year Registration Open\n\t7/1/2019\n2017\tRegistration Submitted\n20174211918170588\t6/30/2019\n2017\tExtension Granted\n\t12/13/2018\n2017\tExtension Requested\n\t12/13/2018\n2017\tTax Year Registration Open\n\t7/1/2018\n2016\tRegistration Submitted\n20164211816355809\t6/12/2018\n2016\tExtension Granted\n\t12/20/2017\n2016\tExtension Requested\n\t12/20/2017\n2016\tTax Year Registration Open\n\t7/1/2017\n2015\tRegistration Submitted\n20154211708850256\t3/29/2017\n2015\tExtension Granted\n\t12/13/2016\n2015\tExtension Requested\n\t12/13/2016\n2015\tTax Year Registration Open\n\t7/1/2016\n2014\tRegistration Submitted\n20144211608952432\t3/29/2016\n2014\tExtension Granted\n\t12/16/2015\n2014\tExtension Requested\n\t12/16/2015\n2014\tTax Year Registration Open\n\t7/1/2015\n2013\tRegistration Submitted\n20134211508641681\t3/27/2015\n2013\tExtension Granted\n\t12/29/2014\n2013\tExtension Requested\n\t12/29/2014\n2013\tTax Year Registration Open\n\t7/1/2014\n2012\tRegistration Submitted\n20124211408548475\t3/26/2014\n2012\tExtension Granted\n\t12/16/2013\n2012\tExtension Requested\n\t12/16/2013\n2012\tTax Year Registration Open\n\t7/1/2013\n2011\tRegistration Submitted\n20114211308449003\t3/25/2013\n2011\tExtension Granted\n\t12/20/2012\n2011\tExtension Requested\n\t12/20/2012\n2011\tTax Year Registration Open\n\t7/1/2012\n2010\tRegistration Amended\n20104211209037036\t3/30/2012\n2010\tRegistration Submitted\n20104211208979709\t3/29/2012\n2010\tExtension Granted\n\t12/13/2011\n2010\tExtension Requested\n\t12/13/2011\n2010\tTax Year Registration Open\n\t7/1/2011\n2009\tRegistration Submitted\n20094211104555066\t2/14/2011\n2009\tExtension Granted\n\t12/21/2010\n2009\tExtension Requested\n\t12/21/2010\n2009\tTax Year Registration Open\n\t12/7/2010\n\tCharity Added to COROS\n\t12/7/2010\n\n\nFinancials\n\n\nTax Year\tRevenue & Net Assets\tExpenses\n\n2024\n7/1/2024 - 6/30/2025\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $681,883,692\nTotal Gross Revenue: $1,070,192,712\n\nNet Assets\nBeginning of Year: $1,344,827,655\nEnd of Year: $1,425,851,126\n\t\nTotal Expenses: $1,010,930,601\n% of Revenue: 94.46%\n\n\nProgram Services: $796,193,791\n% of Revenue: 74.40%\n\n\nManagement General: $102,957,870\n% of Revenue: 9.62%\n\n\nFundraising Costs: $111,778,940\n% of Revenue: 10.44%\n\n\n\n\n2023\n7/1/2023 - 6/30/2024\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $677,815,672\nTotal Gross Revenue: $972,755,203\n\nNet Assets\nBeginning of Year: $1,246,507,973\nEnd of Year: $1,344,827,655\n\t\nTotal Expenses: $965,007,244\n% of Revenue: 99.20%\n\n\nProgram Services: $773,960,459\n% of Revenue: 79.56%\n\n\nManagement General: $89,665,940\n% of Revenue: 9.22%\n\n\nFundraising Costs: $101,380,845\n% of Revenue: 10.42%\n\n\n\n\n2022\n7/1/2022 - 6/30/2023\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $647,447,749\nTotal Gross Revenue: $1,191,113,566\n\nNet Assets\nBeginning of Year: $1,112,206,673\nEnd of Year: $1,246,507,973\n\t\nTotal Expenses: $862,517,013\n% of Revenue: 72.41%\n\n\nProgram Services: $673,845,685\n% of Revenue: 56.57%\n\n\nManagement General: $90,949,453\n% of Revenue: 7.64%\n\n\nFundraising Costs: $97,721,875\n% of Revenue: 8.20%\n\n\n\n\n2021\n7/1/2021 - 6/30/2022\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $608,045,401\nTotal Gross Revenue: $855,744,080\n\nNet Assets\nBeginning of Year: $1,145,463,928\nEnd of Year: $1,112,206,673\n\t\nTotal Expenses: $751,717,150\n% of Revenue: 87.84%\n\n\nProgram Services: $591,473,995\n% of Revenue: 69.12%\n\n\nManagement General: $71,484,796\n% of Revenue: 8.35%\n\n\nFundraising Costs: $88,758,359\n% of Revenue: 10.37%\n\n\n\n\n2020\n7/1/2020 - 6/30/2021\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $542,287,875\nTotal Gross Revenue: $803,987,961\n\nNet Assets\nBeginning of Year: $877,961,055\nEnd of Year: $1,145,463,928\n\t\nTotal Expenses: $693,590,695\n% of Revenue: 86.27%\n\n\nProgram Services: $543,970,706\n% of Revenue: 67.66%\n\n\nManagement General: $71,813,909\n% of Revenue: 8.93%\n\n\nFundraising Costs: $77,806,080\n% of Revenue: 9.68%\n\n\n\n\n2019\n7/1/2019 - 6/30/2020\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $511,100,070\nTotal Gross Revenue: $700,362,587\n\nNet Assets\nBeginning of Year: $945,562,979\nEnd of Year: $877,961,055\n\t\nTotal Expenses: $740,233,913\n% of Revenue: 105.69%\n\n\nProgram Services: $571,105,193\n% of Revenue: 81.54%\n\n\nManagement General: $75,178,121\n% of Revenue: 10.73%\n\n\nFundraising Costs: $93,950,599\n% of Revenue: 13.41%\n\n\n\n\n2018\n7/1/2018 - 6/30/2019\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $591,046,382\nTotal Gross Revenue: $746,432,389\n\nNet Assets\nBeginning of Year: $951,798,476\nEnd of Year: $945,562,979\n\t\nTotal Expenses: $769,704,445\n% of Revenue: 103.12%\n\n\nProgram Services: $595,748,038\n% of Revenue: 79.81%\n\n\nManagement General: $74,424,653\n% of Revenue: 9.97%\n\n\nFundraising Costs: $99,531,754\n% of Revenue: 13.33%\n\n\n\n\n2017\n7/1/2017 - 6/30/2018\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $659,678,567\nTotal Gross Revenue: $851,806,734\n\nNet Assets\nBeginning of Year: $908,263,482\nEnd of Year: $951,798,476\n\t\nTotal Expenses: $827,059,831\n% of Revenue: 97.09%\n\n\nProgram Services: $666,496,215\n% of Revenue: 78.25%\n\n\nManagement General: $54,482,773\n% of Revenue: 6.40%\n\n\nFundraising Costs: $106,080,843\n% of Revenue: 12.45%\n\n\n\n\n2016\n7/1/2016 - 6/30/2017\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $630,262,946\nTotal Gross Revenue: $805,527,562\n\nNet Assets\nBeginning of Year: $889,410,491\nEnd of Year: $908,263,482\n\t\nTotal Expenses: $829,311,681\n% of Revenue: 102.95%\n\n\nProgram Services: $667,540,142\n% of Revenue: 82.87%\n\n\nManagement General: $60,407,863\n% of Revenue: 7.50%\n\n\nFundraising Costs: $101,363,676\n% of Revenue: 12.58%\n\n\n\n\n2015\n7/1/2015 - 6/30/2016\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $693,094,040\nTotal Gross Revenue: $830,379,423\n\nNet Assets\nBeginning of Year: $888,197,943\nEnd of Year: $889,410,491\n\t\nTotal Expenses: $811,460,893\n% of Revenue: 97.72%\n\n\nProgram Services: $653,394,727\n% of Revenue: 78.69%\n\n\nManagement General: $62,254,399\n% of Revenue: 7.50%\n\n\nFundraising Costs: $95,811,767\n% of Revenue: 11.54%\n\n\n\n\n2014\n7/1/2014 - 6/30/2015\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $650,674,889\nTotal Gross Revenue: $780,275,142\n\nNet Assets\nBeginning of Year: $863,604,407\nEnd of Year: $888,197,943\n\t\nTotal Expenses: $744,056,399\n% of Revenue: 95.36%\n\n\nProgram Services: $594,000,253\n% of Revenue: 76.13%\n\n\nManagement General: $61,756,425\n% of Revenue: 7.91%\n\n\nFundraising Costs: $88,299,721\n% of Revenue: 11.32%\n\n\n\n\n2013\n7/1/2013 - 6/30/2014\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $566,341,053\nTotal Gross Revenue: $755,958,251\n\nNet Assets\nBeginning of Year: $746,338,173\nEnd of Year: $863,604,407\n\t\nTotal Expenses: $643,703,041\n% of Revenue: 85.15%\n\n\nProgram Services: $502,765,823\n% of Revenue: 66.51%\n\n\nManagement General: $59,391,646\n% of Revenue: 7.86%\n\n\nFundraising Costs: $81,545,572\n% of Revenue: 10.79%\n\n\n\n\n2012\n7/1/2012 - 6/30/2013\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $520,544,964\nTotal Gross Revenue: $632,636,617\n\nNet Assets\nBeginning of Year: $674,054,419\nEnd of Year: $746,338,173\n\t\nTotal Expenses: $591,341,173\n% of Revenue: 93.47%\n\n\nProgram Services: $462,670,009\n% of Revenue: 73.13%\n\n\nManagement General: $53,363,480\n% of Revenue: 8.44%\n\n\nFundraising Costs: $75,307,684\n% of Revenue: 11.90%\n\n\n\n\n2011\n7/1/2011 - 6/30/2012\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $529,653,173\nTotal Gross Revenue: $626,004,591\n\nNet Assets\nBeginning of Year: $652,988,414\nEnd of Year: $674,054,419\n\t\nTotal Expenses: $595,934,019\n% of Revenue: 95.20%\n\n\nProgram Services: $465,069,220\n% of Revenue: 74.29%\n\n\nManagement General: $49,789,963\n% of Revenue: 7.95%\n\n\nFundraising Costs: $81,074,836\n% of Revenue: 12.95%\n\n\n\n\n2010\n7/1/2010 - 6/30/2011\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $510,657,964\nTotal Gross Revenue: $657,224,306\n\nNet Assets\nBeginning of Year: $552,163,058\nEnd of Year: $652,988,414\n\t\nTotal Expenses: $597,862,142\n% of Revenue: 90.97%\n\n\nProgram Services: $467,860,232\n% of Revenue: 71.19%\n\n\nManagement General: $48,618,019\n% of Revenue: 7.40%\n\n\nFundraising Costs: $81,383,891\n% of Revenue: 12.38%\n\n\n\n\n2009\n7/1/2009 - 6/30/2010\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $527,940,836\nTotal Gross Revenue: $600,461,606\n\nNet Assets\nBeginning of Year: $517,905,298\nEnd of Year: $552,163,058\n\t\nTotal Expenses: $580,426,352\n% of Revenue: 96.66%\n\n\nProgram Services: $436,929,989\n% of Revenue: 72.77%\n\n\nManagement General: $47,908,189\n% of Revenue: 7.98%\n\n\nFundraising Costs: $95,588,174\n% of Revenue: 15.92%\n\n\n\n\nDocuments\n\nDocuments will open in a new tab/window and are in PDF format.\n\nTax Year\tDocument Name\tDocument Description\n2024\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2024\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2024\tIRS Tax Form\tFederal Tax Document\n2023\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2023\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2023\tIRS Tax Form\tFederal Tax Document\n2022\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2022\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2022\tIRS Tax Form\tFederal Tax Document\n2021\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2021\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2021\tIRS Tax Form\tFederal Tax Document\n2020\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2020\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2020\tIRS Tax Form\tFederal Tax Document\n2019\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2019\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2019\tIRS Tax Form\tFederal Tax Document\n2018\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2018\tIRS Form 8868 - Application for Extension of Time to File\tRequired when an extension is requested with selection of IRS Extension Requested\n2018\tIRS Tax Form\tFederal Tax Document\n2017\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2017\tIRS Tax Form\tFederal Tax Document\n2016\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2016\tIRS Tax Form\tFederal Tax Document\n2015\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2015\tIRS Tax Form\tFederal Tax Document\n2014\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2014\tIRS Tax Form\tFederal Tax Document\n2013\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2013\tIRS Tax Form\tFederal Tax Document\n2012\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2012\tIRS Tax Form\tFederal Tax Document\n2011\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2011\tIRS Tax Form\tFederal Tax Document\n2010\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2010\tIRS Tax Form\tFederal Tax Document\n2009\tIndependent Auditors Report\tRequired When Revenue > $500K for a Fiscal Year prior to 2024, Required When Expenses > $750K for Fiscal Year 2024 and after.\n2009\tIRS Tax Form\tFederal Tax Document\n\tArticles of Incorporation\tIncorporation Document\n\tSigned Bylaws\tOrganization Bylaws\n\tIRS Determination Letter\tIRS Determination Letter\n\tIRS Tax Exempt Application (Form 1023)\tIRS Tax Exempt Application (Form 1023)\n\nGo Back\n\u00a92024 New Mexico Department of Justice - New Mexico Charity Search",
+  "captured_at": 1798518489.777,
+  "image_sha256": "be1595aaefbeb749329980f1d83674cac0ec4d707d66aef7af261eb0258e65c0",
+  "provenance": {
+    "mode": "Sanitized own-source fixture; query/evidence/public text unchanged; no credentials or query tokens included",
+    "packet_sha256": "316e82dd01f1d70848cc5ed15e8e2acd79388f39e5c9b0d4a9f3e962a5e92223",
+    "prior_build": "59f55bd2f64dfc5d4469d1a46684666620722258",
+    "prior_snapshot_sha256": "5e07d8a0682e1ace8d08f690395295d831df27d2cf7ab90f76078a6854f955a8",
+    "source_history_independently_rechecked": "2026-12-29;2025ExtensionGranted12/22/2026visible"
+  }
+}

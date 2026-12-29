@@ -1,0 +1,66 @@
+{
+  "state": "NM",
+  "scope": "Current official history missing from archived evidence; evidence rendering only",
+  "prior_build": "59f55bd2f64dfc5d4469d1a46684666620722258",
+  "source_contract": {
+    "search": "Exact FEIN public search; completed results followed to EIN-bound CharityDetail.aspx?FEIN=",
+    "detail": "Same-EIN organization header, three-column Status History (Tax Year, Registration Details, Status Date), Financial Information periods",
+    "submission": "Original /coros/getregdoc.aspx?RegNumber= document for latest submitted history row; not a substitute for newer extensions"
+  },
+  "demonstrated_cause": "Native capture stops above current history; full current response was already present. No portal migration established.",
+  "independent_source_check": {
+    "captured_at": "2026-12-29T04:32:13.209Z",
+    "local_provenance": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACO-58\\NM-independent-current-detail-PROVENANCE.json",
+    "finding": "Same-EIN American Heart Association; TaxYear2025 ExtensionGranted12/22/2026, older2024 submission still present"
+  },
+  "reported_fixture": "reported.json",
+  "reported_native": "reported-detail.jpg",
+  "additional_real_variants": [
+    {
+      "ein": "530196932",
+      "fixture": "530196932.json",
+      "native_image": "530196932.jpg",
+      "native_image_sha256": "aa4e39c2451bfcb6bb28a340652bcac37f5c877cf02ba756a0e3f50f0946316a",
+      "source_packet_sha256": "fdf4b2aed31f4cdfe3922367602b1e0c10996f30b72a9120a0ae88234bc8e576"
+    },
+    {
+      "ein": "131623886",
+      "fixture": "131623886.json",
+      "native_image": "131623886.jpg",
+      "native_image_sha256": "2565804ec58db725764efc28aca23a39ced560bc5b0df6c7f493331bc0c74081",
+      "source_packet_sha256": "ca04d8b527bf149bfa60d8ad869ef710ecab0a316e3381157ebb368fe489762f"
+    },
+    {
+      "ein": "363432023",
+      "fixture": "363432023.json",
+      "native_image": "363432023.jpg",
+      "native_image_sha256": "681b68f076da930dcb1f22f2d4406d0a789cc5308799f8c16611a62cb32a31b4",
+      "source_packet_sha256": "9f5f219136d704f0417c84db6600bb6f4ddccae4b94557305f16c61db5cdcece"
+    },
+    {
+      "ein": "611745872",
+      "fixture": "611745872.json",
+      "native_image": "611745872.jpg",
+      "native_image_sha256": "0d4143eb8fd8ed101c17f1be00b8752841f3d89ed980405b483637944a824c8a",
+      "source_packet_sha256": "59906e80d327b5882038747cd72001ba107ec61011127a00f8a09a3a233a695f"
+    },
+    {
+      "ein": "363258696",
+      "fixture": "363258696.json",
+      "native_image": "363258696.jpg",
+      "native_image_sha256": "7054edf1093d4631e4d8b5cc905e8e102f6c9d53a1a1b15c5622ddf2902e53bc",
+      "source_packet_sha256": "dfa77d1461b646dac8e3081fd8afcb03042cd5911bb2442f33dd1160422eb1b6"
+    },
+    {
+      "ein": "850437114",
+      "fixture": "850437114.json",
+      "native_image": "850437114.jpg",
+      "native_image_sha256": "67b60a91957353a0032c9a8902f26eed7524a503eaee3d24e96e56fcd51c51b9",
+      "source_packet_sha256": "f5e5274b930df3730922b7e9302f419483fba5a37b7c64390cc9f49c45995c83"
+    }
+  ],
+  "baseline_comparison": "Prior original native pixels and every original registration page retained. New clearly labelled source-history extract is below the unchanged native image. No new source requests.",
+  "actual_source_format_count": 2,
+  "qualification_archive": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\nm-current-history-20261229",
+  "automatic_monitoring": false
+}

@@ -1,0 +1,692 @@
+{
+  "query": {
+    "state": "NM",
+    "operation": "detail",
+    "identifier": "530196932",
+    "name": "National Academy of Sciences"
+  },
+  "evidence": {
+    "query": {
+      "state": "NM",
+      "operation": "detail",
+      "identifier": "530196932",
+      "name": "National Academy of Sciences"
+    },
+    "complete": true,
+    "name": "National Academy of Sciences",
+    "ein": "530196932",
+    "history_rows": [
+      [
+        "2025",
+        "Registration Submitted 20253812634241282",
+        "12/8/2026"
+      ],
+      [
+        "2025",
+        "Extension Granted",
+        "4/28/2026"
+      ],
+      [
+        "2025",
+        "Extension Requested",
+        "4/28/2026"
+      ],
+      [
+        "2025",
+        "Tax Year Registration Open",
+        "1/1/2026"
+      ],
+      [
+        "2024",
+        "Registration Amended 20243812534460996",
+        "12/10/2025"
+      ],
+      [
+        "2024",
+        "Registration Amended 20243812534460640",
+        "12/10/2025"
+      ],
+      [
+        "2024",
+        "Registration Amended 20243812534460252",
+        "12/10/2025"
+      ],
+      [
+        "2024",
+        "Registration Submitted 20243812534443011",
+        "12/10/2025"
+      ],
+      [
+        "2024",
+        "Extension Granted",
+        "5/27/2025"
+      ],
+      [
+        "2024",
+        "Extension Requested",
+        "5/27/2025"
+      ],
+      [
+        "2024",
+        "Tax Year Registration Open",
+        "1/1/2025"
+      ],
+      [
+        "2023",
+        "Registration Submitted 20233812433840772",
+        "12/3/2024"
+      ],
+      [
+        "2023",
+        "Extension Granted",
+        "6/11/2024"
+      ],
+      [
+        "2023",
+        "Extension Requested",
+        "6/11/2024"
+      ],
+      [
+        "2023",
+        "Tax Year Registration Open",
+        "1/1/2024"
+      ],
+      [
+        "2022",
+        "Registration Submitted 20223812331751513",
+        "11/13/2023"
+      ],
+      [
+        "2022",
+        "Extension Granted",
+        "5/30/2023"
+      ],
+      [
+        "2022",
+        "Extension Requested",
+        "5/30/2023"
+      ],
+      [
+        "2022",
+        "Extension Granted",
+        "5/30/2023"
+      ],
+      [
+        "2022",
+        "Extension Requested",
+        "5/30/2023"
+      ],
+      [
+        "2022",
+        "Tax Year Registration Open",
+        "1/1/2023"
+      ],
+      [
+        "2021",
+        "Registration Submitted 20213812233246178",
+        "11/28/2022"
+      ],
+      [
+        "2021",
+        "Extension Granted",
+        "6/1/2022"
+      ],
+      [
+        "2021",
+        "Extension Requested",
+        "6/1/2022"
+      ],
+      [
+        "2021",
+        "Tax Year Registration Open",
+        "1/1/2022"
+      ],
+      [
+        "2020",
+        "Registration Submitted 20203812131924112",
+        "11/15/2021"
+      ],
+      [
+        "2020",
+        "Extension Granted",
+        "11/4/2021"
+      ],
+      [
+        "2020",
+        "Extension Requested",
+        "11/4/2021"
+      ],
+      [
+        "2020",
+        "Registration Submission Delinquent",
+        "7/1/2021"
+      ],
+      [
+        "2020",
+        "Tax Year Registration Open",
+        "1/1/2021"
+      ],
+      [
+        "2019",
+        "Registration Submitted 20193812036542051",
+        "12/30/2020"
+      ],
+      [
+        "2019",
+        "Extension Granted",
+        "4/29/2020"
+      ],
+      [
+        "2019",
+        "Extension Requested",
+        "4/29/2020"
+      ],
+      [
+        "2019",
+        "Tax Year Registration Open",
+        "1/1/2020"
+      ],
+      [
+        "2018",
+        "Registration Submitted 20183811933861057",
+        "12/4/2019"
+      ],
+      [
+        "2018",
+        "Extension Granted",
+        "6/4/2019"
+      ],
+      [
+        "2018",
+        "Extension Requested",
+        "6/4/2019"
+      ],
+      [
+        "2018",
+        "Tax Year Registration Open",
+        "1/1/2019"
+      ],
+      [
+        "2017",
+        "Registration Submitted 20173811832530713",
+        "11/21/2018"
+      ],
+      [
+        "2017",
+        "Extension Granted",
+        "6/15/2018"
+      ],
+      [
+        "2017",
+        "Extension Granted",
+        "6/15/2018"
+      ],
+      [
+        "2017",
+        "Extension Requested",
+        "6/14/2018"
+      ],
+      [
+        "2017",
+        "Tax Year Registration Open",
+        "1/1/2018"
+      ],
+      [
+        "2016",
+        "Registration Amended 20163811734837491",
+        "12/14/2017"
+      ],
+      [
+        "2016",
+        "Registration Submitted 20163811734628630",
+        "12/12/2017"
+      ],
+      [
+        "2016",
+        "Extension Denied",
+        "9/22/2017"
+      ],
+      [
+        "2016",
+        "Extension Requested",
+        "9/22/2017"
+      ],
+      [
+        "2016",
+        "Extension Granted",
+        "6/22/2017"
+      ],
+      [
+        "2016",
+        "Extension Requested",
+        "6/22/2017"
+      ],
+      [
+        "2016",
+        "Tax Year Registration Open",
+        "1/1/2017"
+      ],
+      [
+        "2015",
+        "Registration Amended 20153811633550078",
+        "11/30/2016"
+      ],
+      [
+        "2015",
+        "Registration Submitted 20153811633545631",
+        "11/30/2016"
+      ],
+      [
+        "2015",
+        "Extension Granted",
+        "9/22/2016"
+      ],
+      [
+        "2015",
+        "Extension Requested",
+        "9/14/2016"
+      ],
+      [
+        "2015",
+        "Extension Granted",
+        "6/21/2016"
+      ],
+      [
+        "2015",
+        "Extension Requested",
+        "6/21/2016"
+      ],
+      [
+        "2015",
+        "Tax Year Registration Open",
+        "1/1/2016"
+      ],
+      [
+        "2014",
+        "Registration Amended 20143811533734671",
+        "12/3/2015"
+      ],
+      [
+        "2014",
+        "Registration Submitted 20143811532337780",
+        "11/19/2015"
+      ],
+      [
+        "2014",
+        "Extension Granted",
+        "9/22/2015"
+      ],
+      [
+        "2014",
+        "Extension Requested",
+        "9/21/2015"
+      ],
+      [
+        "2014",
+        "Extension Granted",
+        "6/9/2015"
+      ],
+      [
+        "2014",
+        "Extension Requested",
+        "6/9/2015"
+      ],
+      [
+        "2014",
+        "Extension Denied",
+        "6/9/2015"
+      ],
+      [
+        "2014",
+        "Extension Requested",
+        "6/9/2015"
+      ],
+      [
+        "2014",
+        "Tax Year Registration Open",
+        "1/1/2015"
+      ],
+      [
+        "2013",
+        "Registration Submitted 20133811432848787",
+        "11/24/2014"
+      ],
+      [
+        "2013",
+        "Extension Granted",
+        "10/23/2014"
+      ],
+      [
+        "2013",
+        "Extension Requested",
+        "10/23/2014"
+      ],
+      [
+        "2013",
+        "Reinstatement Issued",
+        "10/23/2014"
+      ],
+      [
+        "2013",
+        "Registration Submission Delinquent",
+        "9/29/2014"
+      ],
+      [
+        "2013",
+        "Extension Granted",
+        "6/6/2014"
+      ],
+      [
+        "2013",
+        "Extension Requested",
+        "6/6/2014"
+      ],
+      [
+        "2013",
+        "Tax Year Registration Open",
+        "1/1/2014"
+      ],
+      [
+        "2012",
+        "Extension Denied",
+        "6/18/2015"
+      ],
+      [
+        "2012",
+        "Registration Submitted 20123831336045627",
+        "12/26/2013"
+      ],
+      [
+        "2012",
+        "Extension Granted",
+        "12/26/2013"
+      ],
+      [
+        "2012",
+        "Extension Requested",
+        "12/26/2013"
+      ],
+      [
+        "2012",
+        "Reinstatement Issued",
+        "12/26/2013"
+      ],
+      [
+        "2012",
+        "Registration Submission Delinquent",
+        "12/16/2013"
+      ],
+      [
+        "2012",
+        "Extension Granted",
+        "9/27/2013"
+      ],
+      [
+        "2012",
+        "Extension Requested",
+        "9/27/2013"
+      ],
+      [
+        "2012",
+        "Extension Denied",
+        "9/20/2013"
+      ],
+      [
+        "2012",
+        "Extension Requested",
+        "9/20/2013"
+      ],
+      [
+        "2012",
+        "Extension Requested",
+        "9/20/2013"
+      ],
+      [
+        "2012",
+        "Extension Granted",
+        "6/26/2013"
+      ],
+      [
+        "2012",
+        "Extension Requested",
+        "6/26/2013"
+      ],
+      [
+        "2012",
+        "Tax Year Registration Open",
+        "1/1/2013"
+      ],
+      [
+        "2011",
+        "Registration Submitted 20113831327052704",
+        "9/27/2013"
+      ],
+      [
+        "2011",
+        "Extension Granted",
+        "9/27/2013"
+      ],
+      [
+        "2011",
+        "Extension Requested",
+        "9/27/2013"
+      ],
+      [
+        "2011",
+        "Reinstatement Issued",
+        "9/27/2013"
+      ],
+      [
+        "2011",
+        "Registration Submission Delinquent",
+        "12/16/2012"
+      ],
+      [
+        "2011",
+        "Extension Granted",
+        "9/24/2012"
+      ],
+      [
+        "2011",
+        "Extension Requested",
+        "9/19/2012"
+      ],
+      [
+        "2011",
+        "Extension Granted",
+        "6/4/2012"
+      ],
+      [
+        "2011",
+        "Extension Requested",
+        "6/4/2012"
+      ],
+      [
+        "2011",
+        "Tax Year Registration Open",
+        "1/1/2012"
+      ],
+      [
+        "2010",
+        "Registration Submitted 20103811134048650",
+        "12/6/2011"
+      ],
+      [
+        "2010",
+        "Extension Granted",
+        "10/18/2011"
+      ],
+      [
+        "2010",
+        "Extension Requested",
+        "9/16/2011"
+      ],
+      [
+        "2010",
+        "Extension Granted",
+        "9/16/2011"
+      ],
+      [
+        "2010",
+        "Extension Requested",
+        "9/16/2011"
+      ],
+      [
+        "2010",
+        "Extension Granted",
+        "6/3/2011"
+      ],
+      [
+        "2010",
+        "Extension Requested",
+        "6/3/2011"
+      ],
+      [
+        "2010",
+        "Tax Year Registration Open",
+        "12/31/2010"
+      ],
+      [
+        "2009",
+        "Registration Amended 20093811035548830",
+        "12/21/2010"
+      ],
+      [
+        "2009",
+        "Registration Amended 20093811034951386",
+        "12/15/2010"
+      ],
+      [
+        "2009",
+        "Registration Submitted 20093811033647208",
+        "12/2/2010"
+      ],
+      [
+        "2009",
+        "Extension Granted",
+        "10/14/2010"
+      ],
+      [
+        "2009",
+        "Extension Requested",
+        "9/22/2010"
+      ],
+      [
+        "2009",
+        "Extension Granted",
+        "6/29/2010"
+      ],
+      [
+        "2009",
+        "Extension Requested",
+        "6/29/2010"
+      ],
+      [
+        "2009",
+        "Tax Year Registration Open",
+        "6/29/2010"
+      ],
+      [
+        "",
+        "Charity Added to COROS",
+        "6/29/2010"
+      ]
+    ],
+    "financial_periods": [
+      {
+        "tax_year": 2025,
+        "period_start": "1/1/2025",
+        "period_end": "12/31/2025"
+      },
+      {
+        "tax_year": 2024,
+        "period_start": "1/1/2024",
+        "period_end": "12/31/2024"
+      },
+      {
+        "tax_year": 2023,
+        "period_start": "1/1/2023",
+        "period_end": "12/31/2023"
+      },
+      {
+        "tax_year": 2022,
+        "period_start": "1/1/2022",
+        "period_end": "12/31/2022"
+      },
+      {
+        "tax_year": 2021,
+        "period_start": "1/1/2021",
+        "period_end": "12/31/2021"
+      },
+      {
+        "tax_year": 2020,
+        "period_start": "1/1/2020",
+        "period_end": "12/31/2020"
+      },
+      {
+        "tax_year": 2019,
+        "period_start": "1/1/2019",
+        "period_end": "12/31/2019"
+      },
+      {
+        "tax_year": 2018,
+        "period_start": "1/1/2018",
+        "period_end": "12/31/2018"
+      },
+      {
+        "tax_year": 2017,
+        "period_start": "1/1/2017",
+        "period_end": "12/31/2017"
+      },
+      {
+        "tax_year": 2016,
+        "period_start": "1/1/2016",
+        "period_end": "12/31/2016"
+      },
+      {
+        "tax_year": 2015,
+        "period_start": "1/1/2015",
+        "period_end": "12/31/2015"
+      },
+      {
+        "tax_year": 2014,
+        "period_start": "1/1/2014",
+        "period_end": "12/31/2014"
+      },
+      {
+        "tax_year": 2013,
+        "period_start": "1/1/2013",
+        "period_end": "12/31/2013"
+      },
+      {
+        "tax_year": 2012,
+        "period_start": "1/1/2012",
+        "period_end": "12/31/2012"
+      },
+      {
+        "tax_year": 2011,
+        "period_start": "1/1/2011",
+        "period_end": "12/31/2011"
+      },
+      {
+        "tax_year": 2010,
+        "period_start": "1/1/2010",
+        "period_end": "12/31/2010"
+      },
+      {
+        "tax_year": 2009,
+        "period_start": "1/1/2009",
+        "period_end": "12/31/2009"
+      }
+    ]
+  },
+  "source_url": "https://secure.nmdoj.gov/CharitySearch/CharityDetail.aspx?FEIN=53-0196932",
+  "public_text": "New Mexico Charity Search\nCharity Detail\n\nThe information listed below is based on the registration information provided to the New Mexico Department of Justice via NM-COROS (New Mexico - Charitable Organization Registration Online System) by the charity or it's registration agent.\n\nNM-COROS was established by the New Mexico Department of Justice on February 10, 2010. The \"Charity Added to COROS\" date listed in the status section is the date in which the charity began using NM-COROS to submit their registration information. Information prior to this date is not in electronic form.\n\n\n\nNational Academy of Sciences (53-0196932)\nnationalacademies.org/giving\n2101 Constitution Avenue, N.W.\nWashington, DC \u00a020418\n(202) 334-1848 ext N/A (Telephone)\n\n\nThe National Academy of Sciences (\u201cNAS\u201d) is a nonprofit membership corporation created by an Act of Congress in 1863 with its principal place of business in Washington, D.C. The members of the NAS, who are elected for life, are individuals of high distinction and achievement in scientific research. The corporate charter of the NAS also provides in part that the NAS \u201cshall, on request of the United States Government, investigate, examine, experiment, and report upon any subject of science or art....\u201d 36 U.S.C. \u00a7 150303.\n\nThe NAS is a private corporation and is not an agency of the federal government. The federal government plays no role in the selection of NAS members, officers and directors or in the governance of the corporation. The Internal Revenue Service has determined that the NAS is a tax-exempt organization described in Section 501(c)(3) of the Internal Revenue Code of 1986, as amended (the \"Code\"). The Internal Revenue Service has also determined that the NAS is not a private foundation by virtue of the fact that the NAS is a publicly supported organization described in Section 170(b)(1)(A)(vi) of the Code.\n\nThe National Academy of Engineering (\u201cNAE\u201d) was established in 1964 as a separate membership organization of the NAS under the corporate charter of the NAS. The members of the NAE, who are elected for life, are distinguished individuals in engineering and technology development. The NAE works cooperatively with the NAS in carrying out the obligation under the NAS charter. It is not a separate corporate entity.\n\nThe National Research Council (\u201cNRC\u201d) was established in 1916 by the NAS under its corporate charter and was perpetuated by the NAS in 1918 at the request of President Woodrow Wilson. The NRC functions through hundreds of commissions, boards, and committees composed of thousands of volunteer scientists, engineers, health professionals and others, supported by a professional staff. The NRC is the principal operating agency of the Institution. It is not a separate corporate entity.\n\nThe Institute of Medicine (\u201cIOM\u201d) was established in 1970 as a separate membership organization of the NAS under the corporate charter of the NAS. Effective July 1, 2015, the IOM has been reconstituted as the National Academy of Medicine (NAM.) It is not a separate corporate identity.\n\n\nNational Academy of Sciences\n\nThe NAS currently has more than 2,700 members. For an American scientist, election to membership in the NAS is widely regarded as an honor second only to winning the Nobel Prize. The NAS is also generally considered to be the preeminent academy of science in the world.\n\nAs a scientific society, the NAS conducts membership meetings and other activities, including the publication of a major scientific journal. However, the principal activity of the NAS is the performance of studies and other services for the United States Government pursuant to the provision in the NAS corporate charter that the NAS \u201cshall, on the request of the United States Government, investigate, examine, experiment, and report upon any subject of science or art....\u201d The NAS corporate charter further provides that the NAS may not receive compensation for services to the Government, but the \u201cactual expense\u201d of such investigations, examinations, experiments, and reports \u201cshall be paid by the Government from appropriations which may be made for that purpose. \u201d 36 U.S.C. \u00a7 150303.\n\nThe studies and services performed for the U.S. Government are performed primarily through the NRC under contracts, grants and cooperative agreements between the NAS and sponsoring federal agencies. NAS also performs studies and services for, and receives significant financial support from state governments, foundations, and other private sources.\n\nNational Academy of Engineering\n\nThe NAE, which was established under the corporate charter of the NAS, operates as a largely separate membership organization that is autonomous in the selection of its members and officers. The NAE has more than 2,800 members and includes within its membership many individuals from major American corporations and universities.\n\nThe NAE conducts membership meetings and other activities. One of the principal activities of the NAE is to work with the NAS through the NRC in the performance of studies and other services for the United States Government pursuant to the NAS corporate charter. Similar to the NAS, the NAE also performs studies and services for state governments, foundations and other private sources.\n\nThe revenues and expenses associated with NRC research and study activities are included in the NAS financial statements. While NAE is not separately incorporated, most funds raised on behalf of the NAE and the assets of the NAE are held by a separate nonprofit corporation, the National Academy of Engineering Fund (\"NAEF\"), which is discussed below.\n\nNational Academy of Medicine\n\nThe NAM is also organized under the NAS charter. The NAM has more than 2,400, members. Membership in the NAM is based upon distinguished professional achievement in a field relevant to medicine and health; demonstrated and continued involvement with the issues of health care, prevention of disease, education or research; skills and resources likely to contribute to the institution\u2019s tasks of assessing current knowledge, conducting studies, and considering policy issues; and willingness to be an active participant in the NAM. The NAM is not separately incorporated. Annual financial activity and results for the NAM are included in the annual financial statements for NAS.\n\nNational Research Council\n\nThe NRC is the principal operating agency of the institution. Annual financial activity and results for the NRC are included in the annual financial statements for the NAS and constitute the bulk of the annual financial activity and results reported on the annual financial statements of the NAS.\n\nThe NRC was established in 1916 by the NAS pursuant to its corporate charter and was perpetuated by the NAS in 1918 at the request of President Woodrow Wilson by Presidential Executive Order 2859. The Executive Order was amended in 1956 by President Eisenhower in Executive Order 10668 and again in 1993 by President Bush in Executive Order 12832. Executive Orders 2859, 10668 and 12832 are referred to herein as the \"Executive Order.\"\n\nThe Executive Order provides that the actual expense of NAS studies for the executive branch shall be recovered by the NAS from private gifts and bequests, appropriations for the benefit of the NAS, and grants, contracts and other forms of financial agreement with federal agencies. The Executive Order (as amended) also states: \u201cWhen a department or agency of the executive branch of the Government determines that the Academy, because of its unique qualifications, is the only source that can provide the measure of expertise, independence, objectivity, and audience acceptance necessary to meet the department\u2019s or agency\u2019s program requirements, acquisition of services by the Academy may be obtained on a noncompetitive basis if otherwise in accordance with applicable law and regulations.\u201d\n\nNational Academy of Engineering Fund\n\nNAEF is a tax-exempt corporation established under the laws of the District of Columbia that raises funds and holds assets on behalf of the NAE. NAEF has been recognized by the IRS as a supporting organization of the NAS described in IRC \u00a7 509(a)(3). Funds raised or solicited on behalf of NAE are routinely transferred by NAS, at NAE\u2019s request, to NAEF, and NAEF routinely transfers funds to the NAS to cover costs incurred by the NAS for certain NAE activities (the NRC provides funds for certain NAE and joint NAE/NAS projects). There is a high degree of overlap between the officers and members of the Council of the NAE and the officers and trustees of the NAEF. The NAEF is separately incorporated and the financial activity and results of the NAEF are not included in NAS\u2019s financial statements or the NAS IRS Form 990.\n\n\nFundraising Activities\n\nThe reputation of the NAS, founded in 1863, for providing credible, reliable, independent, and impartial advice has made the NAS one of the most important private scientific advisory organizations in the United States. The strength of the NAS rests in the distinguished memberships of the NAS, NAE, and NAM, and in their ability to tap thousands of experts nationwide, both members and non-members, who volunteer their time in service on study committees in the public interest. This vast expertise allows the NAS, NAE, NAM, and NRC to examine issues across the broad spectrum of science, engineering, and health. All of the parts of the institution work in concert to provide advice not only to the federal government, as outlined in NAS\u2019s charter, but also to policy makers from many sectors, business and education leaders, and the American public. This latter role has become increasingly important, as crucial issues that fall outside the federal government's agenda require examination from a variety of scientific perspectives.\n\nTo fully take advantage of the organization\u2019s capacity to be of service to the nation when support from the government is unavailable, the NAS engages in an ongoing fundraising program. This effort is intended, among other things, to ensure that the organization will have a sufficient measure of financial independence for undertaking self-initiated studies, for broadly disseminating the content of its study reports, and for other activities that help to ensure the vitality of the nation's science, engineering, and health enterprises. For example, some of the other activities supported by the organization\u2019s fundraising activities include fellowships for graduate students and post-doctoral researchers, cultural programs and public lectures and symposia.\n\n\n\n\n\n\nGo Back\nStatus History\n\nRegistration documents are in PDF format.\n\n\t\u00a0\nTax Year\tRegistration Details\tStatus Date\n2025\tRegistration Submitted\n20253812634241282\t12/8/2026\n2025\tExtension Granted\n\t4/28/2026\n2025\tExtension Requested\n\t4/28/2026\n2025\tTax Year Registration Open\n\t1/1/2026\n2024\tRegistration Amended\n20243812534460996\t12/10/2025\n2024\tRegistration Amended\n20243812534460640\t12/10/2025\n2024\tRegistration Amended\n20243812534460252\t12/10/2025\n2024\tRegistration Submitted\n20243812534443011\t12/10/2025\n2024\tExtension Granted\n\t5/27/2025\n2024\tExtension Requested\n\t5/27/2025\n2024\tTax Year Registration Open\n\t1/1/2025\n2023\tRegistration Submitted\n20233812433840772\t12/3/2024\n2023\tExtension Granted\n\t6/11/2024\n2023\tExtension Requested\n\t6/11/2024\n2023\tTax Year Registration Open\n\t1/1/2024\n2022\tRegistration Submitted\n20223812331751513\t11/13/2023\n2022\tExtension Granted\n\t5/30/2023\n2022\tExtension Requested\n\t5/30/2023\n2022\tExtension Granted\n\t5/30/2023\n2022\tExtension Requested\n\t5/30/2023\n2022\tTax Year Registration Open\n\t1/1/2023\n2021\tRegistration Submitted\n20213812233246178\t11/28/2022\n2021\tExtension Granted\n\t6/1/2022\n2021\tExtension Requested\n\t6/1/2022\n2021\tTax Year Registration Open\n\t1/1/2022\n2020\tRegistration Submitted\n20203812131924112\t11/15/2021\n2020\tExtension Granted\n\t11/4/2021\n2020\tExtension Requested\n\t11/4/2021\n2020\tRegistration Submission Delinquent\n\t7/1/2021\n2020\tTax Year Registration Open\n\t1/1/2021\n2019\tRegistration Submitted\n20193812036542051\t12/30/2020\n2019\tExtension Granted\n\t4/29/2020\n2019\tExtension Requested\n\t4/29/2020\n2019\tTax Year Registration Open\n\t1/1/2020\n2018\tRegistration Submitted\n20183811933861057\t12/4/2019\n2018\tExtension Granted\n\t6/4/2019\n2018\tExtension Requested\n\t6/4/2019\n2018\tTax Year Registration Open\n\t1/1/2019\n2017\tRegistration Submitted\n20173811832530713\t11/21/2018\n2017\tExtension Granted\n\t6/15/2018\n2017\tExtension Granted\n\t6/15/2018\n2017\tExtension Requested\n\t6/14/2018\n2017\tTax Year Registration Open\n\t1/1/2018\n2016\tRegistration Amended\n20163811734837491\t12/14/2017\n2016\tRegistration Submitted\n20163811734628630\t12/12/2017\n2016\tExtension Denied\n\t9/22/2017\n2016\tExtension Requested\n\t9/22/2017\n2016\tExtension Granted\n\t6/22/2017\n2016\tExtension Requested\n\t6/22/2017\n2016\tTax Year Registration Open\n\t1/1/2017\n2015\tRegistration Amended\n20153811633550078\t11/30/2016\n2015\tRegistration Submitted\n20153811633545631\t11/30/2016\n2015\tExtension Granted\n\t9/22/2016\n2015\tExtension Requested\n\t9/14/2016\n2015\tExtension Granted\n\t6/21/2016\n2015\tExtension Requested\n\t6/21/2016\n2015\tTax Year Registration Open\n\t1/1/2016\n2014\tRegistration Amended\n20143811533734671\t12/3/2015\n2014\tRegistration Submitted\n20143811532337780\t11/19/2015\n2014\tExtension Granted\n\t9/22/2015\n2014\tExtension Requested\n\t9/21/2015\n2014\tExtension Granted\n\t6/9/2015\n2014\tExtension Requested\n\t6/9/2015\n2014\tExtension Denied\n\t6/9/2015\n2014\tExtension Requested\n\t6/9/2015\n2014\tTax Year Registration Open\n\t1/1/2015\n2013\tRegistration Submitted\n20133811432848787\t11/24/2014\n2013\tExtension Granted\n\t10/23/2014\n2013\tExtension Requested\n\t10/23/2014\n2013\tReinstatement Issued\n\t10/23/2014\n2013\tRegistration Submission Delinquent\n\t9/29/2014\n2013\tExtension Granted\n\t6/6/2014\n2013\tExtension Requested\n\t6/6/2014\n2013\tTax Year Registration Open\n\t1/1/2014\n2012\tExtension Denied\n\t6/18/2015\n2012\tRegistration Submitted\n20123831336045627\t12/26/2013\n2012\tExtension Granted\n\t12/26/2013\n2012\tExtension Requested\n\t12/26/2013\n2012\tReinstatement Issued\n\t12/26/2013\n2012\tRegistration Submission Delinquent\n\t12/16/2013\n2012\tExtension Granted\n\t9/27/2013\n2012\tExtension Requested\n\t9/27/2013\n2012\tExtension Denied\n\t9/20/2013\n2012\tExtension Requested\n\t9/20/2013\n2012\tExtension Requested\n\t9/20/2013\n2012\tExtension Granted\n\t6/26/2013\n2012\tExtension Requested\n\t6/26/2013\n2012\tTax Year Registration Open\n\t1/1/2013\n2011\tRegistration Submitted\n20113831327052704\t9/27/2013\n2011\tExtension Granted\n\t9/27/2013\n2011\tExtension Requested\n\t9/27/2013\n2011\tReinstatement Issued\n\t9/27/2013\n2011\tRegistration Submission Delinquent\n\t12/16/2012\n2011\tExtension Granted\n\t9/24/2012\n2011\tExtension Requested\n\t9/19/2012\n2011\tExtension Granted\n\t6/4/2012\n2011\tExtension Requested\n\t6/4/2012\n2011\tTax Year Registration Open\n\t1/1/2012\n2010\tRegistration Submitted\n20103811134048650\t12/6/2011\n2010\tExtension Granted\n\t10/18/2011\n2010\tExtension Requested\n\t9/16/2011\n2010\tExtension Granted\n\t9/16/2011\n2010\tExtension Requested\n\t9/16/2011\n2010\tExtension Granted\n\t6/3/2011\n2010\tExtension Requested\n\t6/3/2011\n2010\tTax Year Registration Open\n\t12/31/2010\n2009\tRegistration Amended\n20093811035548830\t12/21/2010\n2009\tRegistration Amended\n20093811034951386\t12/15/2010\n2009\tRegistration Submitted\n20093811033647208\t12/2/2010\n2009\tExtension Granted\n\t10/14/2010\n2009\tExtension Requested\n\t9/22/2010\n2009\tExtension Granted\n\t6/29/2010\n2009\tExtension Requested\n\t6/29/2010\n2009\tTax Year Registration Open\n\t6/29/2010\n\tCharity Added to COROS\n\t6/29/2010\n\n\nFinancials\n\n\nTax Year\tRevenue & Net Assets\tExpenses\n\n2025\n1/1/2025 - 12/31/2025\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $279,491,600\nTotal Gross Revenue: $381,449,576\n\nNet Assets\nBeginning of Year: $1,341,967,347\nEnd of Year: $1,454,601,393\n\t\nTotal Expenses: $369,312,344\n% of Revenue: 96.82%\n\n\nProgram Services: $287,791,239\n% of Revenue: 75.45%\n\n\nManagement General: $77,207,910\n% of Revenue: 20.24%\n\n\nFundraising Costs: $4,313,195\n% of Revenue: 1.13%\n\n\n\n\n2024\n1/1/2024 - 12/31/2024\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $277,342,249\nTotal Gross Revenue: $361,712,009\n\nNet Assets\nBeginning of Year: $1,296,617,805\nEnd of Year: $1,341,967,347\n\t\nTotal Expenses: $378,834,923\n% of Revenue: 104.73%\n\n\nProgram Services: $300,637,047\n% of Revenue: 83.12%\n\n\nManagement General: $73,811,380\n% of Revenue: 20.41%\n\n\nFundraising Costs: $4,386,496\n% of Revenue: 1.21%\n\n\n\n\n2023\n1/1/2023 - 12/31/2023\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $274,904,240\nTotal Gross Revenue: $324,567,142\n\nNet Assets\nBeginning of Year: $1,219,289,477\nEnd of Year: $1,296,617,805\n\t\nTotal Expenses: $364,349,582\n% of Revenue: 112.26%\n\n\nProgram Services: $287,002,645\n% of Revenue: 88.43%\n\n\nManagement General: $73,274,236\n% of Revenue: 22.58%\n\n\nFundraising Costs: $4,072,701\n% of Revenue: 1.25%\n\n\n\n\n2022\n1/1/2022 - 12/31/2022\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $281,382,538\nTotal Gross Revenue: $279,925,416\n\nNet Assets\nBeginning of Year: $1,433,319,025\nEnd of Year: $1,219,289,477\n\t\nTotal Expenses: $342,729,113\n% of Revenue: 122.44%\n\n\nProgram Services: $271,557,156\n% of Revenue: 97.01%\n\n\nManagement General: $67,772,426\n% of Revenue: 24.21%\n\n\nFundraising Costs: $3,399,531\n% of Revenue: 1.21%\n\n\n\n\n2021\n1/1/2021 - 12/31/2021\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $278,346,510\nTotal Gross Revenue: $3,180,788\n\nNet Assets\nBeginning of Year: $1,287,582,211\nEnd of Year: $1,433,319,025\n\t\nTotal Expenses: $286,829,847\n% of Revenue: 9,017.57%\n\n\nProgram Services: $234,333,043\n% of Revenue: 7,367.14%\n\n\nManagement General: $49,316,724\n% of Revenue: 1,550.46%\n\n\nFundraising Costs: $3,180,080\n% of Revenue: 99.98%\n\n\n\n\n2020\n1/1/2020 - 12/31/2020\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $258,178,179\nTotal Gross Revenue: $6,856,570\n\nNet Assets\nBeginning of Year: $1,160,640,438\nEnd of Year: $1,287,582,211\n\t\nTotal Expenses: $296,824,040\n% of Revenue: 4,329.05%\n\n\nProgram Services: $239,015,996\n% of Revenue: 3,485.94%\n\n\nManagement General: $54,747,157\n% of Revenue: 798.46%\n\n\nFundraising Costs: $3,060,887\n% of Revenue: 44.64%\n\n\n\n\n2019\n1/1/2019 - 12/31/2019\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $278,346,510\nTotal Gross Revenue: $406,416,247\n\nNet Assets\nBeginning of Year: $1,061,919,279\nEnd of Year: $1,160,640,438\n\t\nTotal Expenses: $339,454,609\n% of Revenue: 83.52%\n\n\nProgram Services: $272,871,420\n% of Revenue: 67.14%\n\n\nManagement General: $62,845,449\n% of Revenue: 15.46%\n\n\nFundraising Costs: $3,737,740\n% of Revenue: 0.92%\n\n\n\n\n2018\n1/1/2018 - 12/31/2018\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $268,443,497\nTotal Gross Revenue: $298,227,583\n\nNet Assets\nBeginning of Year: $1,116,294,415\nEnd of Year: $1,061,919,279\n\t\nTotal Expenses: $313,096,686\n% of Revenue: 104.99%\n\n\nProgram Services: $252,160,532\n% of Revenue: 84.55%\n\n\nManagement General: $56,731,505\n% of Revenue: 19.02%\n\n\nFundraising Costs: $4,204,649\n% of Revenue: 1.41%\n\n\n\n\n2017\n1/1/2017 - 12/31/2017\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $273,576,648\nTotal Gross Revenue: $314,452,484\n\nNet Assets\nBeginning of Year: $1,049,465,999\nEnd of Year: $1,116,294,415\n\t\nTotal Expenses: $319,025,056\n% of Revenue: 101.45%\n\n\nProgram Services: $262,129,112\n% of Revenue: 83.36%\n\n\nManagement General: $53,682,811\n% of Revenue: 17.07%\n\n\nFundraising Costs: $3,213,133\n% of Revenue: 1.02%\n\n\n\n\n2016\n1/1/2016 - 12/31/2016\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $299,919,256\nTotal Gross Revenue: $336,511,440\n\nNet Assets\nBeginning of Year: $1,003,563,859\nEnd of Year: $1,049,465,999\n\t\nTotal Expenses: $312,432,241\n% of Revenue: 92.84%\n\n\nProgram Services: $250,825,417\n% of Revenue: 74.54%\n\n\nManagement General: $58,375,891\n% of Revenue: 17.35%\n\n\nFundraising Costs: $3,230,933\n% of Revenue: 0.96%\n\n\n\n\n2015\n1/1/2015 - 12/31/2015\nIRS Document Filed: 990\n\t\nRevenue\nContributions: $288,946,721\nTotal Gross Revenue: $320,703,469\n\nNet Assets\nBeginning of Year: $1,299,714,329\nEnd of Year: $1,291,793,976\n\t\nTotal Expenses: $304,300,695\n% of Revenue: 94.89%\n\n\nProgram Services: $251,046,216\n% of Revenue: 78.28%\n\n\nManagement General: $50,428,820\n% of Revenue: 1",
+  "captured_at": 1798471471.064,
+  "image_sha256": "aa4e39c2451bfcb6bb28a340652bcac37f5c877cf02ba756a0e3f50f0946316a",
+  "provenance": {
+    "mode": "Sanitized public source fixture; original fields and native JPEG retained, credentials omitted",
+    "packet_sha256": "fdf4b2aed31f4cdfe3922367602b1e0c10996f30b72a9120a0ae88234bc8e576",
+    "local_original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACI-20\\api-384800-607.json"
+  }
+}

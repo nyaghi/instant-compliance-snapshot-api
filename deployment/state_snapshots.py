@@ -141,6 +141,9 @@ def validate_asset(asset, *, ein, state, run_id):
     if 'ca_registration_extract' in asset:
         from deployment.ca_registration_extract import validate
         meta['ca_registration_extract']=validate(asset['ca_registration_extract'],meta)
+    if 'nm_status_history_extract' in asset:
+        from deployment.nm_status_history_extract import validate
+        meta['nm_status_history_extract']=validate(asset['nm_status_history_extract'],meta)
     return meta,raw
 
 def asset_for(raw, *, kind, state, ein, run_id, source_url, **meta):
@@ -1493,6 +1496,9 @@ def _connector_archive(record,payload,query,evidence):
                 identifier=ident,record_name=name,organization_name=record['organization_name'],operation='detail' if il_detail else query.get('operation',''),
                 public_text=text,query_id=str(payload['query_id']))
             if record['state']=='NM' and query.get('operation')=='detail':
+                from deployment.nm_status_history_extract import bind
+                history=bind(asset,record,query,evidence)
+                if history:asset['nm_status_history_extract']=history
                 from deployment.nm_registration_document import append_to_asset
                 asset=append_to_asset(asset,incoming.get('registration_document'),record,query,evidence)
             from deployment.nv_snapshot_quality import LoadingFrame
@@ -1650,7 +1656,11 @@ def render_pdf(meta,raw):
     may follow; they are never presented as portal screenshots.
     Original state PDF page bytes are returned without a cover or overlays.
     """
-    if meta['kind']=='source_pdf':return raw
+    if meta['kind']=='source_pdf':
+        if meta.get('nm_status_history_extract'):
+            from deployment.nm_status_history_extract import append_to_first_capture
+            return append_to_first_capture(raw,meta['nm_status_history_extract'])
+        return raw
     if meta['kind'] not in {'image','image_pages'}:
         raise ValueError('Snapshot requires actual page pixels or original state PDF pages')
     from reportlab.pdfgen import canvas
@@ -1666,6 +1676,9 @@ def render_pdf(meta,raw):
         scale=min(612/width,14400/height);w,h=width*scale,height*scale
         c.setPageSize((w,h));c.drawImage(ImageReader(io.BytesIO(raw_page)),0,0,width=w,height=h);c.showPage()
     c.save()
+    if meta.get('nm_status_history_extract'):
+        from deployment.nm_status_history_extract import append_to_first_capture
+        return append_to_first_capture(out.getvalue(),meta['nm_status_history_extract'])
     if meta.get('or_export_evidence'):
         from deployment.or_export_evidence import append
         return append(out.getvalue(),meta['or_export_evidence'])
