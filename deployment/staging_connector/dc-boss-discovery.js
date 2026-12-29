@@ -492,13 +492,14 @@ const CCDCBossDiscovery=(()=>{
         if(!positioned?.capture_fit?.ok||!atStart(positioned)
           ||JSON.stringify(CCDCSource.fields(positioned.url,positioned.text,binding))!==JSON.stringify(before))throw Error('snapshot_fields_clipped_or_changed');
         const options={format:'jpeg',quality:80,captureBeyondViewport:false,fromSurface:true};
-        const shot=await limited(CCOwnedSourcePixels.capture(tab.id,options,{deadline:end,alive:()=>!closed&&!signal?.aborted,verifyFrameSize:true}),'inspection_snapshot',3000);
+        const shot=await limited(CCDCSource.paintedPixels(tab.id,options,{deadline:end,alive:()=>!closed&&!signal?.aborted}),'inspection_snapshot',3000);
         const after=await frame('metadata');check();
         if(!shot?.data||shot.data.length>4000000||after?.url!==positioned.url||!after.capture_fit?.ok||!atStart(after)
            ||after.position.width!==positioned.position.width
            ||JSON.stringify(CCDCSource.fields(after.url,after.text,binding))!==JSON.stringify(before))throw Error('snapshot_binding_changed');
         pruneSnapshots();inspectedSnapshots.set(snapshotKey(binding,sender),{ein:d.ein,issued_at:d.issued_at,expires_at:d.expires_at,
-         until:(d.issued_at+120)*1000,url:after.url,public_text:after.text,source_fields:before,image:shot.data,
+         until:(d.issued_at+120)*1000,url:after.url,public_text:after.text,source_fields:before,
+         source_panel:after.capture_fit.panel,image:shot.data,
          captured_at:Date.now()/1000,navigation_started_at:started/1000});pruneSnapshots();
        }
       }catch{/* A failed optional photo cannot manufacture or discard a source detail. */}

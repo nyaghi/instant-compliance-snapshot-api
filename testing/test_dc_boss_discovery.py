@@ -1,4 +1,4 @@
-"""Actual BOSS fixtures and 500 distinct recorded inputs under controlled source conditions."""
+"""BOSS field fixtures and synthetic protocol controls; not source-coverage qualification."""
 import base64,copy,io,json,os,re,socket,subprocess,tempfile,time,types,unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -221,7 +221,8 @@ class BossDiscovery(unittest.TestCase):
         output=io.BytesIO();image.save(output,format='PNG')
         original=dict(ok=True,request=request,url=FIXTURE['detail']['url'],public_text=outcome['details'][0]['public_text'],
             source_fields=fields,captured_at=time.time(),image=base64.b64encode(output.getvalue()).decode())
-        with tempfile.TemporaryDirectory() as folder:
+        with tempfile.TemporaryDirectory() as folder,patch('deployment.dc_pixel_binding.validate',
+                return_value={'schema':1,'modeled_protocol_transport_only':True}):
             store=snapshots.SQLiteStore(str(Path(folder)/'local.db'))
             result=d.capture(m,captured,[original],store=store)
             self.assertEqual(result['status'],response['result']['status'])

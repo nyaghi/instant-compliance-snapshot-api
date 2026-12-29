@@ -1,0 +1,32 @@
+{
+  "baseline": "892ea5de71249823a5c4ddb59575b88404712180",
+  "non_dc_archive_guard_ast_unchanged": true,
+  "master_matching_status_query_unchanged": true,
+  "unchanged_paths": [
+    "registry_snapshot_server.py",
+    "deployment/staging_connector/owned-source-pixels.js",
+    "deployment/staging_connector/ok-first-pass-worker.js",
+    "deployment/staging_connector/state-snapshot-worker.js",
+    "downloadable-state-data.json"
+  ],
+  "permissions_unchanged": {
+    "permissions": true,
+    "host_permissions": true,
+    "content_scripts": true
+  },
+  "source_bytes_preserved": true,
+  "runtime_org_exceptions": false,
+  "production_changes": false,
+  "local_gate_is_not_live_validation": true,
+  "legacy_synthetic_suite": {
+    "tests": 26,
+    "preexisting_failures": 67,
+    "preexisting_errors": 1,
+    "candidate_and_prior_failure_ids_identical": true,
+    "logs": [
+      "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings160\\FINAL-SHARED-COMPATIBILITY.log",
+      "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings160\\LEGACY-BASELINE-COMPATIBILITY.log"
+    ],
+    "reason": "October synthetic image fixtures omit current native-evidence contracts; Windows CRLF frontend assembly mismatch. Original-source100 and native pixel suites pass; no safeguard weakened."
+  }
+}

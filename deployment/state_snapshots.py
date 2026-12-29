@@ -132,6 +132,10 @@ def validate_asset(asset, *, ein, state, run_id):
     if any(not isinstance(v,str) or len(v)>20000 for v in meta.values()):raise ValueError('Invalid archive metadata')
     meta.update(state=state,ein=digits(ein),run_id=run_id,kind=kind,source_url=url,
                 captured_at=stamp,source_sha256=hashlib.sha256(raw).hexdigest())
+    if state=='DC' and kind in {'image','image_pages'}:
+        from deployment.dc_pixel_binding import DETAILS,validate
+        if url in DETAILS:
+            meta['dc_pixel_binding']=validate(asset,pages,min(DEADLINE.get(),time.monotonic()+10))
     if 'or_export_evidence' in asset:
         from deployment.or_export_evidence import validate
         meta['or_export_evidence']=validate(asset['or_export_evidence'],meta)

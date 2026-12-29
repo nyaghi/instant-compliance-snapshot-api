@@ -1,4 +1,4 @@
-"""Same-license renewal requires stable original pixels and atomic interpretation."""
+"""Period interpretation under modeled image transport; native pixels are tested separately."""
 import base64,copy,io,json,os,tempfile,time,unittest
 from datetime import date
 from pathlib import Path
@@ -15,6 +15,11 @@ def text(fields):return 'License Information\n'+'\n'.join(k+'\n'+fields[k]for k 
 
 class PeriodReconciliation(unittest.TestCase):
     def setUp(self):
+        # The image below is a typed unit fixture, not a native BOSS panel.
+        # This class tests period/transaction rules, not pixel accuracy or
+        # independently evidenced organization coverage.
+        guard=patch('deployment.dc_pixel_binding.validate',return_value={'schema':1,'modeled_period_transport_only':True})
+        guard.start();self.addCleanup(guard.stop)
         self.result=copy.deepcopy(F['result']);self.fields=copy.deepcopy(F['fields'])
         self.run=SimpleNamespace(state='DC',ein='232792333',run_id='a'*32,
           dc_boss_selected={'identifier':'400215000055','name':self.result['matched_registry_name'],'raw_status':'Active','expiration':'2026-10-31'},dc_boss_selected_activity='Charitable Solicitation')

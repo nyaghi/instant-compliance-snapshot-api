@@ -20,6 +20,8 @@ async function replay(c){
     assert.ok(attached.has(t.tabId));
     if(method==='Network.getResponseBody')return{body:JSON.stringify({succeeded:true,messages:[],data:{licensingResults:[current],businessResults:[]}}),base64Encoded:false};
     if(method!=='Runtime.evaluate')return{};
+    if(p.expression==='document.hasFocus()')return{result:{value:false}};
+    if(p.awaitPromise&&p.expression.includes('requestAnimationFrame'))return{result:{value:true}};
     const a=JSON.parse(p.expression.slice(p.expression.lastIndexOf(')(')+2,-2));let value;
     if(a.d){const detail=textFor(a.d.identifier);value={url:detail.url,text:detail.public_text,ready:'complete',capture_fit:{ok:true},position:{x:0,y:0,width:1280,content:[]}};}
     else if(a.phase==='type')value={next:'fill'};

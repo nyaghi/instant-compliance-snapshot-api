@@ -1,0 +1,7 @@
+DC native license snapshot binding
+
+The fresh Wake Forest result selected license400219000154 but its original photograph printed400218000288. Metadata alone did not establish the photographed credential. The connector now primes its owned renderer and waits two native paint turns within the existing source deadline. The archive independently reads license number, status and dates from unchanged original pixels and rejects conflicting or unreadable photographs. Native panel geometry reduces reading work; the full original image is still archived.
+
+Local qualification:100 distinct source-backed DC organizations replayed through the full affected path,55 original images read successfully,53 own-source transport cases,3 independent multi-license organizations with6 original photographs. Swapped-image/browser-clock controls are supplemental. The deployed prior archive guard accepts the reported wrong photo; the candidate rejects it before save. OK100/NV101 qualifications carry forward unchanged runtime. Matching, status policy, query plans, deadlines, datasets, permissions and production are unchanged.
+
+Fresh live validation remains incomplete:3/30 first passes and27 preserved unrun cases. Recheck affected states on the exact deployed build and loaded connector, then resume without restarting. Original failures, timings and the legacy preceding matching-coverage diagnostic remain preserved.

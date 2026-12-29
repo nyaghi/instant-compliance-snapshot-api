@@ -122,7 +122,8 @@ def asset(result,payload):
     return dict(kind='image_pages',state='DC',ein=request['ein'],run_id=request['run_id'],source_url=current['url'],
         captured_at=current['captured_at'],content=base64.b64encode(json.dumps([current['image'],corporate['image']]).encode()).decode(),identifier=target['identifier'],
         record_name=target['name'],organization_name=result.get('organization_name',''),
-        public_text=current['public_text']+'\n'+corporate['public_text'],
+        public_text=current['public_text']+'\n'+corporate['public_text'],dc_primary_license_text=current['public_text'],
+        **({'dc_source_panel':current['source_panel']} if current.get('source_panel') is not None else {}),
         capture_note='Original current license and its source-linked corporate profile. Full legal name and EIN-linked organization address confirmed.')
 
 def update(result,payload):

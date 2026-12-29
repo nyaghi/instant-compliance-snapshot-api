@@ -93,7 +93,11 @@ const CCDCSource=(()=>{
      if(!fits){clipped.push(cell.children[0].textContent.trim());break;}
     }
    }
-   return {ok:clipped.length===0,clipped:[...new Set(clipped)],fields:labels.length};
+   const rects=selected.map(v=>v[0].getBoundingClientRect());
+   const left=Math.max(0,Math.min(...rects.map(r=>r.left))-24),top=Math.max(0,Math.min(...rects.map(r=>r.top))-110);
+   const right=Math.min(innerWidth,Math.max(...rects.map(r=>r.right))+24),bottom=Math.min(innerHeight,Math.max(...rects.map(r=>r.bottom))+24);
+   return {ok:clipped.length===0,clipped:[...new Set(clipped)],fields:labels.length,
+    panel:[left,top,right-left,bottom-top,innerWidth,innerHeight]};
   };
   if(phase==='metadata'||phase==='capture_position')return {url,text,ready:document.readyState,capture_fit:captureFit(),
    position:{x:scrollX,y:scrollY,width:innerWidth,content:[...document.querySelectorAll('mat-sidenav-content')].map(e=>({x:e.scrollLeft,y:e.scrollTop}))}};
@@ -168,6 +172,31 @@ const CCDCSource=(()=>{
   }
   return {error:'unknown_source_phase'};
  }
+ async function paintedPixels(tabId,options,{deadline,alive}){
+  const stop=Math.min(deadline,Date.now()+3000);let restore=false;
+  const invoke=async(method,params)=>{
+   if(!alive()||Date.now()>=stop)throw Error('source_paint_deadline');
+   let timer;
+   try{return await Promise.race([chrome.debugger.sendCommand({tabId},method,params),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('source_paint_deadline')),Math.max(1,stop-Date.now()));})]);}
+   finally{clearTimeout(timer);}
+  };
+  try{
+   const focused=(await invoke('Runtime.evaluate',{expression:'document.hasFocus()',returnByValue:true}))?.result?.value;
+   if(typeof focused!=='boolean')throw Error('source_paint_focus_unproved');
+   if(!focused){restore=true;await invoke('Emulation.setFocusEmulationEnabled',{enabled:true});}
+   // The first timestamped compositor frame may still show the preceding
+   // license. Prime that owned renderer, then wait for two native paint turns.
+   await CCOwnedSourcePixels.capture(tabId,options,{deadline:stop,alive,verifyFrameSize:true});
+   const painted=await invoke('Runtime.evaluate',{
+    expression:'new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))',
+    awaitPromise:true,returnByValue:true});
+   if(painted?.result?.value!==true)throw Error('source_paint_unproved');
+   return await CCOwnedSourcePixels.capture(tabId,options,{deadline:stop,alive,verifyFrameSize:true});
+  }finally{
+   if(restore)await chrome.debugger.sendCommand({tabId},'Emulation.setFocusEmulationEnabled',{enabled:false}).catch(()=>{});
+  }
+ }
  async function captureOne(d,sender,signal,activeBudgetMs=30000,requireCorporate=false,corporateProof=null){
   const start=Date.now(),steps=[];let end=Math.min(start+activeBudgetMs,d.expires_at*1000),owned=null,tab=null,attached=false,closed=false,rail=null,selection=null;
   let onCancel,inspectionHandoffReused=false;
@@ -179,7 +208,7 @@ const CCDCSource=(()=>{
   function captureTiming(finished){const seconds=(finished-start)/1000,queue_seconds=steps.find(s=>s.phase==='queue')?.seconds||0;return {seconds,queue_seconds,active_seconds:seconds-queue_seconds,inspection_handoff_reused:inspectionHandoffReused,steps,...(selection?{selection}: {})};}
   const command=(method,params={},reserve=null,label=method)=>{check();return limited((async()=>{
     if(method==='Page.captureScreenshot'&&typeof CCOwnedSourcePixels!=='undefined'){
-      try{return await CCOwnedSourcePixels.capture(tab.id,params,{deadline:end-(reserve||1000),alive:()=>!closed&&!signal?.aborted});}
+      try{return await paintedPixels(tab.id,params,{deadline:end-(reserve||1000),alive:()=>!closed&&!signal?.aborted});}
       catch(error){if(closed||signal?.aborted)throw error;}
     }
     return chrome.debugger.sendCommand({tabId:tab.id},method,params);
@@ -262,7 +291,8 @@ const CCDCSource=(()=>{
    check();
    if(requireCorporate&&JSON.stringify(corporateRecord(after?.text||''))!==JSON.stringify(corporateRecord(meta.text)))throw Error('corporate_record_changed');
    if(after?.url!==meta.url||!afterFields||!after.capture_fit?.ok||JSON.stringify(before)!==JSON.stringify(afterFields)||!atStart(after)||after.position.width!==meta.position.width||finished>=end)throw Error('selected_detail_changed');
-   const license={ok:true,request:d,url:after.url,public_text:after.text,source_fields:afterFields,image:shot.data,captured_at:finished/1000,navigation_started_at:start/1000,timing:captureTiming(finished)};
+   const license={ok:true,request:d,url:after.url,public_text:after.text,source_fields:afterFields,
+    source_panel:after.capture_fit.panel,image:shot.data,captured_at:finished/1000,navigation_started_at:start/1000,timing:captureTiming(finished)};
    if(!corporateProof)return license;
    linkedIdentifier=corporateRecord(after.text)?.identifier;
    if(!linkedIdentifier)throw Error('corporate_link_missing');
@@ -341,6 +371,6 @@ const CCDCSource=(()=>{
   if(!a||!b||a.identifier!==b.identifier||norm(a.name)!==norm(d.name)||norm(b.name)!==norm(next.name))return {ok:false,reason:'corporate_identity_not_established',timing};
   return {...current,request:d,prior_license:prior,current_license:current,timing,navigation_started_at:prior.navigation_started_at};
  }
- return {valid,fields,pageStep,capture,continuityRequest,corporateRecord,corporateFields,linkedRequest};
+ return {valid,fields,pageStep,capture,paintedPixels,continuityRequest,corporateRecord,corporateFields,linkedRequest};
 })();
 if(typeof module!=='undefined')module.exports=CCDCSource;

@@ -525,7 +525,8 @@ def capture(master, scope, payloads, *, store=None):
         ref=archive(dict(kind='image',state='DC',ein=scope['ein'],run_id=scope['id'],
             source_url=payload['url'],captured_at=stamp,content=payload['image'],
             identifier=d['identifier'],record_name=d['name'],organization_name=scope['name'],
-            public_text=payload['public_text'],capture_note='Original BOSS charitable-license detail from this lookup; identity and status are interpreted by the master.'),
+            public_text=payload['public_text'],**({'dc_source_panel':payload['source_panel']} if payload.get('source_panel') is not None else {}),
+            capture_note='Original BOSS charitable-license detail from this lookup; identity and status are interpreted by the master.'),
             ein=scope['ein'],state='DC',run_id=scope['id'],store=store)
         refs.append(ref)
         if data.get('success') is True and data.get('matched_registry_identifier')==d['identifier']:

@@ -74,6 +74,7 @@ def asset(result,payload):
     return dict(kind='image',state='DC',ein=request['ein'],run_id=request['run_id'],source_url=current['url'],
         captured_at=current['captured_at'],content=current['image'],identifier=target['identifier'],record_name=target['name'],
         organization_name=result.get('organization_name',''),public_text=current['public_text'],
+        **({'dc_source_panel':current['source_panel']} if current.get('source_panel') is not None else {}),
         capture_note='Original current BOSS license. Both prior and current license details identify the same corporate record '+corporate+'.')
 
 def update(result,payload):
