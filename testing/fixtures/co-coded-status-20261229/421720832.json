@@ -1,0 +1,57 @@
+[
+  {
+    "entityid": "20073003174",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "COLORADO CHILDRENS ASSISTANCE NETWORK",
+    "fein": "42-1720832",
+    "documentid": "20113017617",
+    "registrationapproveddate": "2011-05-20T00:00:00.000",
+    "nextrenewalregistrationdate": "2012-05-15T00:00:00.000",
+    "currentstatus": "REVOKED",
+    "expirationdate": "2012-08-15T00:00:00.000"
+  },
+  {
+    "entityid": "20073003174",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "COLORADO CHILDRENS ASSISTANCE NETWORK",
+    "fein": "42-1720832",
+    "documentid": "20113008235",
+    "registrationapproveddate": "2011-03-15T00:00:00.000",
+    "nextrenewalregistrationdate": "2011-05-15T00:00:00.000",
+    "currentstatus": "REVOKED",
+    "expirationdate": "2012-08-15T00:00:00.000"
+  },
+  {
+    "entityid": "20073003174",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "COLORADO CHILDRENS ASSISTANCE NETWORK",
+    "fein": "42-1720832",
+    "documentid": "20113005805",
+    "registrationapproveddate": "2011-02-15T00:00:00.000",
+    "nextrenewalregistrationdate": "2010-05-15T00:00:00.000",
+    "currentstatus": "REVOKED",
+    "expirationdate": "2012-08-15T00:00:00.000"
+  },
+  {
+    "entityid": "20073003174",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "COLORADO CHILDRENS ASSISTANCE NETWORK",
+    "fein": "42-1720832",
+    "documentid": "20113002468",
+    "registrationapproveddate": "2011-02-03T00:00:00.000",
+    "nextrenewalregistrationdate": "2009-05-15T00:00:00.000",
+    "currentstatus": "REVOKED",
+    "expirationdate": "2012-08-15T00:00:00.000"
+  },
+  {
+    "entityid": "20073003174",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "COLORADO CHILDRENS ASSISTANCE NETWORK",
+    "fein": "42-1720832",
+    "documentid": "20073003174",
+    "registrationapproveddate": "2007-04-17T00:00:00.000",
+    "nextrenewalregistrationdate": "2009-05-15T00:00:00.000",
+    "currentstatus": "REVOKED",
+    "expirationdate": "2012-08-15T00:00:00.000"
+  }
+]

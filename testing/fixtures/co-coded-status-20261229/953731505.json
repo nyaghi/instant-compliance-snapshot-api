@@ -1,0 +1,111 @@
+[
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "FRONTIERS USA",
+    "fein": "95-3731505",
+    "documentid": "20223003989",
+    "registrationapproveddate": "2022-02-09T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "FRONTIERS USA",
+    "fein": "95-3731505",
+    "documentid": "20213012840",
+    "registrationapproveddate": "2021-05-14T00:00:00.000",
+    "nextrenewalregistrationdate": "2021-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "MIO FRONTIERS",
+    "fein": "95-3731505",
+    "documentid": "20203004719",
+    "registrationapproveddate": "2020-02-10T00:00:00.000",
+    "nextrenewalregistrationdate": "2020-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "MIO FRONTIERS",
+    "fein": "95-3731505",
+    "documentid": "20193008142",
+    "registrationapproveddate": "2019-03-18T00:00:00.000",
+    "nextrenewalregistrationdate": "2019-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "MIO FRONTIERS",
+    "fein": "95-3731505",
+    "documentid": "20183012911",
+    "registrationapproveddate": "2018-04-26T00:00:00.000",
+    "nextrenewalregistrationdate": "2018-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "MIO FRONTIERS",
+    "fein": "95-3731505",
+    "documentid": "20173016395",
+    "registrationapproveddate": "2017-05-18T00:00:00.000",
+    "nextrenewalregistrationdate": "2017-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "MIO FRONTIERS",
+    "fein": "95-3731505",
+    "documentid": "20163001341",
+    "registrationapproveddate": "2016-01-21T00:00:00.000",
+    "nextrenewalregistrationdate": "2016-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "MIO FRONTIERS",
+    "fein": "95-3731505",
+    "documentid": "20153017618",
+    "registrationapproveddate": "2015-05-11T00:00:00.000",
+    "nextrenewalregistrationdate": "2015-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "MIO FRONTIERS",
+    "fein": "95-3731505",
+    "documentid": "20143006098",
+    "registrationapproveddate": "2014-02-10T00:00:00.000",
+    "nextrenewalregistrationdate": "2014-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  },
+  {
+    "entityid": "20023008096",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "MIO FRONTIERS",
+    "fein": "95-3731505",
+    "documentid": "20133007034",
+    "registrationapproveddate": "2013-02-25T00:00:00.000",
+    "nextrenewalregistrationdate": "2013-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2022-02-09T00:00:00.000"
+  }
+]

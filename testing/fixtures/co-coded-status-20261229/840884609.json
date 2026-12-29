@@ -1,0 +1,112 @@
+[
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT",
+    "fein": "84-0884609",
+    "documentid": "20243032717",
+    "registrationapproveddate": "2024-11-04T00:00:00.000",
+    "nextrenewalregistrationdate": "2025-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT",
+    "fein": "84-0884609",
+    "documentid": "20233033623",
+    "registrationapproveddate": "2023-11-13T00:00:00.000",
+    "nextrenewalregistrationdate": "2024-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT",
+    "fein": "84-0884609",
+    "documentid": "20223035677",
+    "registrationapproveddate": "2022-12-09T00:00:00.000",
+    "nextrenewalregistrationdate": "2023-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT HOME CARE-HOSPICE, INC.",
+    "fein": "84-0884609",
+    "documentid": "20223032665",
+    "registrationapproveddate": "2022-11-16T00:00:00.000",
+    "nextrenewalregistrationdate": "2023-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT HOME CARE-HOSPICE, INC.",
+    "fein": "84-0884609",
+    "documentid": "20213034548",
+    "registrationapproveddate": "2021-12-03T00:00:00.000",
+    "nextrenewalregistrationdate": "2022-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT HOME CARE-HOSPICE, INC.",
+    "fein": "84-0884609",
+    "documentid": "20203030082",
+    "registrationapproveddate": "2020-11-06T00:00:00.000",
+    "nextrenewalregistrationdate": "2021-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT HOME CARE-HOSPICE, INC.",
+    "fein": "84-0884609",
+    "documentid": "20193033649",
+    "registrationapproveddate": "2019-11-05T00:00:00.000",
+    "nextrenewalregistrationdate": "2020-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT HOME CARE-HOSPICE, INC.",
+    "fein": "84-0884609",
+    "documentid": "20183037765",
+    "registrationapproveddate": "2018-11-29T00:00:00.000",
+    "nextrenewalregistrationdate": "2019-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT HOME CARE-HOSPICE, INC.",
+    "fein": "84-0884609",
+    "documentid": "20173033910",
+    "registrationapproveddate": "2017-10-26T00:00:00.000",
+    "nextrenewalregistrationdate": "2018-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  },
+  {
+    "entityid": "20033002561",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PROSPECT HOME CARE-HOSPICE, INC.",
+    "fein": "84-0884609",
+    "documentid": "20163033385",
+    "registrationapproveddate": "2016-10-27T00:00:00.000",
+    "nextrenewalregistrationdate": "2017-11-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2026-02-15T00:00:00.000"
+  }
+]

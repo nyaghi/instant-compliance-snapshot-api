@@ -1,0 +1,46 @@
+[
+  {
+    "entityid": "20073008567",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "KOZIOL FAMILY FOUNDATION (CHANGED NAME FROM THE CARES FOUNDATION)",
+    "fein": "36-4409677",
+    "documentid": "20103020025",
+    "registrationapproveddate": "2010-08-13T00:00:00.000",
+    "nextrenewalregistrationdate": "2011-05-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2011-05-15T00:00:00.000"
+  },
+  {
+    "entityid": "20073008567",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "THE CARES FOUNDATION",
+    "fein": "36-4409677",
+    "documentid": "20093004492",
+    "registrationapproveddate": "2009-05-13T00:00:00.000",
+    "nextrenewalregistrationdate": "2010-05-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2011-05-15T00:00:00.000"
+  },
+  {
+    "entityid": "20073008567",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "THE CARES FOUNDATION",
+    "fein": "36-4409677",
+    "documentid": "20083004003",
+    "registrationapproveddate": "2008-05-06T00:00:00.000",
+    "nextrenewalregistrationdate": "2009-05-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2011-05-15T00:00:00.000"
+  },
+  {
+    "entityid": "20073008567",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "THE CARES FOUNDATION",
+    "fein": "36-4409677",
+    "documentid": "20073008567",
+    "registrationapproveddate": "2007-09-07T00:00:00.000",
+    "nextrenewalregistrationdate": "2008-05-15T00:00:00.000",
+    "currentstatus": "WITHDRAWN",
+    "expirationdate": "2011-05-15T00:00:00.000"
+  }
+]

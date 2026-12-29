@@ -1,0 +1,34 @@
+[
+  {
+    "entityid": "20053004499",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PEOPLE UNITED FOR CHRIST, INC.",
+    "fein": "33-0214242",
+    "documentid": "20153022640",
+    "registrationapproveddate": "2015-07-13T00:00:00.000",
+    "currentstatus": "EXEMPT",
+    "expirationdate": "2015-07-13T00:00:00.000"
+  },
+  {
+    "entityid": "20053004499",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PEOPLE UNITED FOR CHRIST, INC.",
+    "fein": "33-0214242",
+    "documentid": "20063006654",
+    "registrationapproveddate": "2006-08-02T00:00:00.000",
+    "nextrenewalregistrationdate": "2007-05-15T00:00:00.000",
+    "currentstatus": "EXEMPT",
+    "expirationdate": "2015-07-13T00:00:00.000"
+  },
+  {
+    "entityid": "20053004499",
+    "registranttypeabbr": "Charitable Organization",
+    "name": "PEOPLE UNITED FOR CHRIST, INC.",
+    "fein": "33-0214242",
+    "documentid": "20053004499",
+    "registrationapproveddate": "2005-05-17T00:00:00.000",
+    "nextrenewalregistrationdate": "2006-05-15T00:00:00.000",
+    "currentstatus": "EXEMPT",
+    "expirationdate": "2015-07-13T00:00:00.000"
+  }
+]

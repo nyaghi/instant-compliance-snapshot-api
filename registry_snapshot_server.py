@@ -18529,14 +18529,14 @@ def co_api_fallback_result(org):
                 org.organization_name,
                 ein,
             )
-            or normalized_name(row.get("name") or "") in targets
+            or any(normalized_match_name(row.get("name") or "") == normalized_match_name(target)
+                   for target in targets)
         )
     ]
     if not safe_rows:
-        result = checker.StateResult(org.organization_name, format_ein(ein), "CO", checker.STATUS_NOT_REGISTERED, url)
-        result.raw_status_text = "Colorado FEIN rows did not safely match the requested organization name"
-        result.source_note = "Colorado's public search page was unavailable, and the official dataset did not expose a safe registry-name match for this FEIN."
-        result.success = True
+        result = co_unverified_browser_result(org, url,
+            "Colorado's official dataset returned records for the requested FEIN, but their names did not safely match the entered or reviewed names. Identity remains unconfirmed.")
+        result.raw_status_text = "Colorado FEIN records require organization-name confirmation"
         return result
 
     row = max(safe_rows, key=lambda item: (
@@ -18547,7 +18547,9 @@ def co_api_fallback_result(org):
     raw_status = str(row.get("currentstatus") or "").strip()
     expiration = parse_due_date(str(row.get("expirationdate") or "").split("T", 1)[0])
     from deployment.gates2930_repairs import co_expired_restriction
-    if co_expired_restriction(raw_status):
+    if raw_status.upper() == "EXEMPT":
+        status = "Exempt"
+    elif co_expired_restriction(raw_status):
         status = "Suspended"
     elif re.search(r"\b(suspend|revok|notice\s*\d*|may\s+not|not\s+authorized)\b", raw_status, re.I):
         status = "Suspended"
@@ -34958,6 +34960,15 @@ def comments_for_result_base(result, body: str, public_facing_status: str) -> st
 
     if state == "WA" and status == "Exempt" and "Optional Charity: Yes" in raw:
         return "The Washington registry shows an active optional charity registration. Washington offers optional registration to organizations exempt from mandatory charity registration, so CharityClarity infers Exempt."
+
+    if state == "CO" and status == "Suspended":
+        coded = re.search(r"(?:^|\|)\s*Current Status:\s*(NOTICE\s*[123](?:\s+ESTIMATE)?|REVOKED)\s*(?:\||$)", raw, re.I)
+        if coded:
+            text = f'Colorado\'s official registration dataset lists the current status as "{coded.group(1).strip()}".'
+            expiration = comment_labeled_date(raw, r"Expiration Date")
+            if expiration:
+                text += f" The listed registration expiration date is {format_date(expiration)}."
+            return text + " CharityClarity maps this registry restriction to Suspended."
 
     # Explicit statuses take precedence over a future date, and retain their distinct meaning.
     if state == "NM" and "Extension Granted" in raw and status in {"Current", "Upcoming Filing", "Delinquent"}:

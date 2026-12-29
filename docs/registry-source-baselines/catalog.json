@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:06:49.467841+00:00",
+  "updated_at": "2026-12-29T07:47:22.633119+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 10,
-  "not_cataloged_states": 28,
+  "cataloged_states": 11,
+  "not_cataloged_states": 27,
   "entries": [
     {
       "state": "AK",
@@ -42,9 +42,12 @@
     },
     {
       "state": "CO",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-29T07:47:22.633119+00:00",
+      "baseline_manifest": "testing/fixtures/co-coded-status-20261229/SOURCE-CONTRACT.json",
+      "source_contract": "https://data.colorado.gov/resource/37wu-kn3g.json with limit10, exact dashedFEIN, registrationapproveddate DESC. Preserve name/FEIN/entityid/currentstatus/expirationdate/nextrenewalregistrationdate/approval date and all returned original rows.",
+      "verification_time_note": "Fallback path original responses and local native replay reviewed. This is not a fresh browser-portal availability assertion or automated monitoring.",
+      "additional_contract": "No source migration or schema change established. Defects were undefined master name normalizer, missing coded-status comment basis and expiration overriding EXEMPT."
     },
     {
       "state": "CT",

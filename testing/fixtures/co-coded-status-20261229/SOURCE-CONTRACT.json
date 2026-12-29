@@ -1,0 +1,23 @@
+{
+  "state": "CO",
+  "captured_at": "2026-12-29T07:47:22.633119+00:00",
+  "path_scope": "Official FEIN JSON fallback only; regular public browser portal remains a separate existing path.",
+  "query_contract": "https://data.colorado.gov/resource/37wu-kn3g.json with limit10, exact dashedFEIN, registrationapproveddate DESC. Preserve name/FEIN/entityid/currentstatus/expirationdate/nextrenewalregistrationdate/approval date and all returned original rows.",
+  "source_change_assessment": "No source migration or schema change established. Defects were undefined master name normalizer, missing coded-status comment basis and expiration overriding EXEMPT.",
+  "original_own_nonempty_responses": 113,
+  "native_original_offline_replays": 111,
+  "protected_identity_holds": 2,
+  "rule_sources": [
+    {
+      "url": "https://www.sos.state.co.us/pubs/charities/FAQ/notices.html",
+      "sha256": "4b6eaa335d6ff610b67a1fe03815501e4cd8027ef38a02423883e25d0476c19d"
+    },
+    {
+      "url": "https://coloradosos.gov/pubs/charities/instructions/charity/reinstatement2.html",
+      "sha256": "1d3c5f27f3092090619a7871bc6b66f69a3fe6d883ccdce4ac90707f25a40277"
+    }
+  ],
+  "source_fixtures": "PROVENANCE.json",
+  "qualified_gate": "validation-results/co-coded-status-20261229/LOCAL-GATE.json",
+  "automatic_monitoring": false
+}
