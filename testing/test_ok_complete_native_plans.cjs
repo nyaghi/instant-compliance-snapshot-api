@@ -3,14 +3,15 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const plans=JSON.parse(fs.readFileSync('testing/fixtures/ok-consecutive-pages-20261229/complete-plans.json','utf8'));
 const workerPath='deployment/staging_connector/ok-first-pass-worker.js';
 const search='https://business.sos.ok.gov/corp/charityInquiryFind.aspx',origin='https://charityclarity-final-four-29-2.onrender.com';
-async function replay(source,plan,{stall=false,loadingPager=false}={}){
+async function replay(source,plan,{stall=false,loadingPager=false,retainedResults=false}={}){
  let now=1800000000000,term=0,page=1,submitted=false,removed=0,rewinds=0,advances=0,pagerLoading=false;const listeners=[];
  const chrome={runtime:{id:'fixture',onMessage:{addListener:f=>listeners.push(f)}},storage:{session:{get:async()=>({}),remove:async()=>{}}},tabs:{
   create:async()=>({id:9}),get:async()=>({id:9,url:search,status:pagerLoading?'loading':'complete'}),remove:async()=>removed++,
-  update:async(_,p)=>{assert.equal(p.url,search);term++;submitted=false;pagerLoading=false;},
+  update:async(_,p)=>{assert.equal(p.url,search);if(!retainedResults){term++;submitted=false;}pagerLoading=false;},
   sendMessage:async(id,m)=>{
    if(id!==9)return;
-   if(m.command==='submit'){assert.equal(m.term,plan.terms[term].term);submitted=true;page=term===0?plan.initial_retained_page:1;now+=100;return{phase:'dispatched',clicked:now};}
+   if(m.command==='reset-search'){assert(submitted);term++;submitted=false;pagerLoading=true;return{phase:'dispatched'};}
+   if(m.command==='submit'){assert.equal(m.term,plan.terms[term].term);submitted=true;pagerLoading=false;page=term===0?plan.initial_retained_page:1;now+=100;return{phase:'dispatched',clicked:now};}
    if(m.command==='first-page'){assert.equal(m.page,page);rewinds++;page=1;pagerLoading=loadingPager;return{phase:'dispatched',from:m.page,to:1};}
    if(m.command==='next-page'){assert.equal(m.page,page);assert.equal(m.next,page+1);advances++;pagerLoading=loadingPager;if(!stall)page++;now+=100;return{phase:'dispatched',from:m.page,to:m.next};}
    assert.equal(m.command,'inspect');
@@ -44,7 +45,12 @@ async function replay(source,plan,{stall=false,loadingPager=false}={}){
   for(let i=0;i<3;i++)assert.equal(JSON.stringify(loadingAfter.result.receipts[i].rows),JSON.stringify(plan.terms[i].pages.flatMap(p=>p.rows)));
   const loadingStalled=await replay(candidate,plan,{loadingPager:true,stall:true});
   assert(loadingStalled.result.phase!=='complete'||loadingStalled.result.receipts.some((r,i)=>r.rows.length<plan.terms[i].pages.flatMap(p=>p.rows).length));
-  reports.push({before,after,stalled,loadingBefore,loadingAfter,loadingStalled});
+  const deployed160=cp.execFileSync('git',['show','063eaa1cc738e1c428fac2f83c821c7a50e468b3:'+workerPath],{encoding:'utf8'});
+  const retainedBefore=await replay(deployed160,plan,{retainedResults:true}),retainedAfter=await replay(candidate,plan,{retainedResults:true});
+  assert.notEqual(retainedBefore.result.phase,'complete','Prior worker must fail when same-URL navigation retains the posted grid');
+  assert.equal(retainedAfter.result.phase,'complete');
+  for(let i=0;i<3;i++)assert.equal(JSON.stringify(retainedAfter.result.receipts[i].rows),JSON.stringify(plan.terms[i].pages.flatMap(p=>p.rows)));
+  reports.push({before,after,stalled,loadingBefore,loadingAfter,loadingStalled,retainedBefore,retainedAfter});
  }
  if(process.env.CC_OK_COMPLETE_PLAN_REPORT)fs.writeFileSync(process.env.CC_OK_COMPLETE_PLAN_REPORT,JSON.stringify(reports,null,2));
  console.log(JSON.stringify({distinct:reports.length,passed:reports.length,sourcePages:plans.reduce((n,p)=>n+p.terms.reduce((s,t)=>s+t.pages.length,0),0),priorOmissionReproduced:true,ownedTabsClosed:true}));

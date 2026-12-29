@@ -37,6 +37,9 @@ async function run(source,org,profileName='viola',mode='negative',options={}){
       sendMessage:async(tab,message)=>{
         if(tab===42){calls.push(message.action);return;}
         assert.equal(tab,9);
+        if(message.command==='reset-search'){
+          assert.equal(selected,false);index++;click=retryClick=post=0;return{phase:'dispatched'};
+        }
         if(selected){
           if((mode==='detail-delay'&&clock-base<39000)||(mode==='source-detail-delay'&&clock-base<58000))return {};
           if(mode==='source-detail-verification'&&clock-base<68800)return {verification:true};

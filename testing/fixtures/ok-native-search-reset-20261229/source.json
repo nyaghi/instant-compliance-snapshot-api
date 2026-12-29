@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Learning Forward",
+    "ein": "310955962",
+    "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+    "mode": "Fresh manual source condition capture, not full live CC validation or additional organization credit",
+    "captures": {
+      "results": {
+        "file": "learning-first-grid.json",
+        "sha256": "bd5aa953b6818e24823709c376292d251b84d7aff65afe930a58070ac5ae1a6e",
+        "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\source\\learning-first-grid.json"
+      },
+      "native_reset": {
+        "file": "learning-native-cancel.json",
+        "sha256": "97d72491c47a02b8c42e2165819c53e67affa5b6533c9ddde5c3e1cf2bf23ace",
+        "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\source\\learning-native-cancel.json"
+      }
+    }
+  },
+  {
+    "name": "VASSAR COLLEGE",
+    "ein": "141338587",
+    "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+    "mode": "Fresh manual source condition capture, not full live CC validation or additional organization credit",
+    "captures": {
+      "results": {
+        "file": "vassar-completed-grid.json",
+        "sha256": "5461d07bb58470609b3086155906a0f8f18c152ccdee88253feab45308949975",
+        "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\source\\vassar-completed-grid.json"
+      },
+      "native_reset": {
+        "file": "vassar-native-cancel.json",
+        "sha256": "abc03719d206509915a6c36ef332e67356547ec213e8d3e86e14198c0edc26c3",
+        "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\source\\vassar-native-cancel.json"
+      }
+    }
+  },
+  {
+    "name": "Amputee Blade Runners",
+    "ein": "453782439",
+    "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+    "mode": "Fresh manual source condition capture, not full live CC validation or additional organization credit",
+    "captures": {
+      "results": {
+        "file": "amputee-completed-grid.json",
+        "sha256": "32702c3e175ad0407b1db455da41bd73e61ab30b0dd60cbc24b6857889548829",
+        "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\source\\amputee-completed-grid.json"
+      },
+      "native_reset": {
+        "file": "amputee-native-cancel.json",
+        "sha256": "ee89785717b8244de4e4792e1c6bbf3b7db4e9ef0b1c0236f0b427342fb969f8",
+        "original_capture": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\source\\amputee-native-cancel.json"
+      }
+    }
+  }
+]

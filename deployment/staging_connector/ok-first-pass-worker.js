@@ -75,6 +75,10 @@
       return {phase:'initial-navigation-pending'};
     if(tab.pendingUrl && tab.pendingUrl!==tab.url)return null;
     if(tab.status==='loading' && !(run.selected && tab.url===detail+run.selected)) {
+      if(tab.url===search && run.resetDispatched && !run.submitted && !run.selected){
+        const form=await chrome.tabs.sendMessage(tab.id,{action:'ok-public-form',command:'inspect'},{frameId:0}).catch(()=>null);
+        if(['choose','name','verification'].includes(form?.phase))return form;
+      }
       // A native pager POST can finish its grid while unrelated resources keep
       // Chrome's tab marked loading. Admit only the exact consecutive page
       // requested by this owned lookup; an old grid cannot advance the chain.
@@ -214,6 +218,17 @@
     }
     return true;
   }
+  async function returnToSearch(run,deadline){
+    while(!run.stopped && Date.now()<deadline){
+      const reset=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'reset-search'},{frameId:0}).catch(()=>null);
+      if(reset?.phase==='dispatched'){run.resetDispatched=true;return;}
+      if(['choose','name','verification'].includes(reset?.phase))return;
+      if(reset?.phase==='incomplete')throw Error('Oklahoma did not expose its native search reset.');
+      await new Promise(resolve=>setTimeout(resolve,Math.min(100,Math.max(0,deadline-Date.now()))));
+    }
+    if(run.stopped)throw Error('Oklahoma check stopped.');
+    throw Error('Oklahoma did not finish returning to its search form within the lookup deadline.');
+  }
   async function perform(run,resume) {
     const started=Date.now();
     const deadline=(resume ? started : run.navigationStarted) + 25000;
@@ -246,9 +261,12 @@
       if(!run.selected){
         if (finalTerm && Date.now() >= formDeadline)
           throw Error('Oklahoma did not finish loading the search form within the lookup deadline.');
-        if(!resume && run.index)await chrome.tabs.update(run.tabId,{url:search});
+        // Updating the current POST URL can reload its previous result grid.
+        // Use the registry's own Cancel control to return to Available Searches.
+        if(!resume && run.index)await returnToSearch(run,formDeadline);
         const opening = !resume && !run.submitted;
         let page = await readForm(run, resume ? ['choose','name','rows','empty'] : ['choose','name'], formDeadline, opening);
+        delete run.resetDispatched;
         if (page.phase === 'verification') return unavailable('search form');
         if (opening && Date.now() >= formDeadline)
           throw Error('Oklahoma did not finish loading the search form within the lookup deadline.');

@@ -159,6 +159,15 @@
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
     if (sender.id!==chrome.runtime.id || sender.tab || m?.action!=='ok-public-form') return;
     const state=inspect();
+    if(m.command==='reset-search'){
+      if(['choose','name','verification'].includes(state.phase)){reply(state);return;}
+      const cancel=document.querySelector('input[id$="_Button9" i],button[id$="_Button9" i]');
+      if(['rows','empty'].includes(state.phase) && cancel && !cancel.matches(':disabled')
+          && cancel.getClientRects().length && /^cancel$/i.test(normalize(cancel.value||cancel.innerText))){
+        reply({phase:'dispatched'});cancel.click();return;
+      }
+      reply({phase:'incomplete'});return;
+    }
     if(m.command==='first-page'&&state.phase==='rows'&&state.pagination?.index>1
        &&m.page===state.pagination.index&&m.next===1){
       const link=[...document.querySelectorAll('.AspNet-GridView-Pagination a')].find(e=>

@@ -1,0 +1,65 @@
+{
+  "baseline": "063eaa1cc738e1c428fac2f83c821c7a50e468b3",
+  "functional_changes": [
+    "OK native result-to-search reset",
+    "OK search reader injection at document_end",
+    "ready-form read after verified reset while noncritical resources load"
+  ],
+  "unchanged_protected_paths": [
+    "registry_snapshot_server.py",
+    "deployment/ok_first_pass.py",
+    "deployment/ok_verified_filing.py",
+    "deployment/state_snapshots.py",
+    "deployment/dc_pixel_binding.py",
+    "deployment/post-run-recovery.js",
+    "deployment/ok-first-pass-ui.js",
+    "deployment/staging_connector/dc-boss-source.js",
+    "deployment/staging_connector/dc-boss-discovery.js",
+    "deployment/staging_connector/state-snapshot-worker.js",
+    "downloadable-state-data.json"
+  ],
+  "permissions_unchanged": true,
+  "other_state_code_unchanged": true,
+  "query_terms_and_order_unchanged": true,
+  "source_and_watchdog_deadlines_unchanged": true,
+  "original_results_preserved": true,
+  "no_production_changes": true,
+  "legacy_test_notes": [
+    "Obsolete ee0e41c whole-repository diff whitelist excluded; current whole-diff checks use063eaa1.16 runtime controls pass.",
+    "Legacy October browser-adapter suite stopped after obsolete setup wait; current browser test uses exact candidate source reader and3 original source HTML/reset pairs.29 master controls pass."
+  ],
+  "proofs": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\OK-fullpath\\OK-CURRENT-MASTER-REPLAY.json",
+      "sha256": "adf8492f108feabc782fa24c26416ed7809dc4eed8f956df129fd137fd72b75d"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\OK-supplement\\SUPPLEMENT-RESULTS.json",
+      "sha256": "47b8dfca5b0538261803d20bfbcb62d746a7de0305c2cf4e96b41834bf238e53"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\OK-complete-plan-fullpath\\RESULTS.json",
+      "sha256": "9527ecbce82fa84e4a552fa4517e433f7dcecaca9e26983d4c846c2e96988b23"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\OK-NATIVE-TRANSITION-WORKER.json",
+      "sha256": "b9bd54ba6801961ab6e5b3d15d590a062d59501aa274519b6e6bf19f3233e958"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\.codex\\worktrees\\nv-scope-review\\CharityClarity\\testing\\fixtures\\ok-native-search-reset-20261229\\source.json",
+      "sha256": "195b6ef264dfcb111a2c68b416caf1c2b86c6bfcca185283f16d2cc73c973d0c"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\NATIVE-CANCEL-BROWSER-final.log",
+      "sha256": "3d662016cd3f0fba3ae4b9b7b6e71163e6a8775c5762f0c96456ec6ccdd9eb24"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\OK-RUNTIME-COMPATIBILITY-scoped.log",
+      "sha256": "6c035d3a0d49542f76aa30b510a66e94d85569d6177c570f0a9f656d76f0aae9"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live-findings161\\OK-MASTER-COMPATIBILITY-focused.log",
+      "sha256": "127d4a23519e47637c26e63763005ea7ce81f3a1af3b9e34ca6ffd2b61cfafdd"
+    }
+  ]
+}

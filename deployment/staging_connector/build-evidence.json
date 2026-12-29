@@ -1,5 +1,5 @@
 {
-  "build": "dc-native-license-pixel-binding-20261229",
-  "version": "0.6.160",
-  "scope": "Retain the original owned DC license image only after a bounded native paint barrier. Independently compare license number, status and dates printed in the original pixels with the selected source fields before archive. Preserve original image bytes, identity/status/query policy, existing deadlines and permissions. Includes preceding OK loading pager and NV later-detail fixes."
+  "build": "ok-native-search-reset-20261229",
+  "version": "0.6.161",
+  "scope": "Use the original Oklahoma result-page Cancel control between existing fallback terms; same-URL reload can retain the prior POST results. Attach only the Oklahoma search reader at document_end and admit its verified fresh form within the original source clock. Query plan, identity/status/evidence policies and deadlines unchanged. Retains preceding DC native pixel guard and NV later-detail evidence fix."
 }
