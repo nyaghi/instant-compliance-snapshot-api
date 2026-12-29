@@ -1,0 +1,341 @@
+{
+  "organization": {
+    "name": "Learning Forward",
+    "ein": "310955962"
+  },
+  "query": "forward",
+  "mode": "Local parser replay of independently captured consecutive official pages, not fresh live verification",
+  "pages": [
+    {
+      "index": 1,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556661.431,
+      "rows": [
+        {
+          "id": "4313063409",
+          "name": "VOTE FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312638231",
+          "name": "FORWARD TOGETHER",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313152089",
+          "name": "RACE FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312571363",
+          "name": "PUSH FORWARD, LLC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4413784675",
+          "name": "FORWARD STRATEGIES, INC.",
+          "entityType": "Professional Fund Raiser",
+          "relatedParty": ""
+        },
+        {
+          "id": "4312648125",
+          "name": "FORWARD EDGE INTERNATIONAL",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313860979",
+          "name": "LAW FORWARD, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312746557",
+          "name": "SEE FORWARD FUND, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312729392",
+          "name": "FEED IT FORWARD OKC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313249824",
+          "name": "POINT FORWARD, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312753508",
+          "name": "MAJORITY FORWARD FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4313800697",
+          "name": "A PATH FORWARD INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312756502",
+          "name": "CUT IT FORWARD, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313855396",
+          "name": "FAITH FORWARD MOVEMENT",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4513808210",
+          "name": "FORREST GENE REYNOLDS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        }
+      ],
+      "has_next": true,
+      "next_page": 2
+    },
+    {
+      "index": 2,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556662.268,
+      "rows": [
+        {
+          "id": "4312543841",
+          "name": "THE FORWARD ASSOCIATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312245143",
+          "name": "THE FORWARD ASSOCIATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312677462",
+          "name": "REACH FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312756744",
+          "name": "REACH FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312801028",
+          "name": "FAVORED NATIONS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313647689",
+          "name": "FULL THROTTLE FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313986434",
+          "name": "MAJORITY FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512454237",
+          "name": "FORREST MONROE SUGGS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4313215544",
+          "name": "DEMOCRACY FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313848393",
+          "name": "PATHWAY FORWARD INITIATIVE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512231967",
+          "name": "LORETTA FORREST",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SHARE GROUP, INC. NEWTON MA"
+        },
+        {
+          "id": "4312892120",
+          "name": "HUMANITY FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313732136",
+          "name": "NATIVE FORWARD SCHOLARS FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313085748",
+          "name": "THE FLORIDA AQUARIUM, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312491659",
+          "name": "BOARD SOURCE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 3
+    },
+    {
+      "index": 3,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556663.409,
+      "rows": [
+        {
+          "id": "4313053619",
+          "name": "SHE STEPS FORWARD INTERNATIONAL",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312922585",
+          "name": "PLAY IT FORWARD TENNIS FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312265758",
+          "name": "FLORIDA STATE UNIVERSITY FOUNDATION, INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312095202",
+          "name": "FLORIDA SHERIFFS YOUTH RANCHES, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313384521",
+          "name": "FLORIDA MISSION ETERNAL GOSPEL CHURCH",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312373637",
+          "name": "FLORIDA ATLANTIC UNIVERSITY FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312691557",
+          "name": "FLORIDA POLYTECHNIC UNIVERSITY FOUNDATION, INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313369894",
+          "name": "FLORIDA GULF COAST UNIVERSITY FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312331769",
+          "name": "FOUNDATION BOARD OF GREAT PLAINS REGIONAL MEDICAL CENTER",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312370682",
+          "name": "FLORIDA INTERNATIONAL UNIVERSITY FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": false,
+      "next_page": null
+    }
+  ],
+  "provenance": [
+    {
+      "page": 1,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-term03-page01.html",
+      "original_sha256": "b1c624a83d9f1e5cbfabbcd17cd0d6f85367c5bb8a454dcbcda6bd5a6273ec7b",
+      "fixture": "page01.html",
+      "fixture_sha256": "24bd84d6dee4ad6e4bed71d0069c2fde9900f48c345e1bbbc74bea6334c731a6",
+      "captured_at": "2026-12-29T15:04:21.431Z"
+    },
+    {
+      "page": 2,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-term03-page02.html",
+      "original_sha256": "26e6bac312c0f6591b4f874170d3052c8a9377dc17db073ea59965ca09fdceef",
+      "fixture": "page02.html",
+      "fixture_sha256": "c4ccdd7548dcaf5e5cc698431cfc0bcff15f3012cdc83153e58404b64131641e",
+      "captured_at": "2026-12-29T15:04:22.268Z"
+    },
+    {
+      "page": 3,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-term03-page03.html",
+      "original_sha256": "00ff0dbb0dc861c5250377043da2621a837d8553f8ad5d0c4decc4d7a6e6d02d",
+      "fixture": "page03.html",
+      "fixture_sha256": "5fdf7a295f1e9d29aa589508d7fe6016f3b2157bef131260552705d2b7a48aad",
+      "captured_at": "2026-12-29T15:04:23.409Z"
+    }
+  ],
+  "initial_page": 1,
+  "rewound_to_first": false
+}

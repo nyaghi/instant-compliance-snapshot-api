@@ -8,6 +8,28 @@ const CCDCBossDiscovery=(()=>{
  const BASE=['discovery_schema','ein','expires_at','issued_at','name','operation','run_id','state','url'];
  const text=s=>typeof s==='string'&&s.trim().length>0&&s.length<=300;
  const captureRails=new Map();
+ const inspectedSnapshots=new Map();
+ const snapshotOrigin=s=>JSON.stringify([s?.tab?.id,s?.tab?.windowId,s?.url,s?.documentId||'']);
+ const snapshotKey=(d,s)=>snapshotOrigin(s)+':'+d.run_id+':'+d.identifier;
+ function pruneSnapshots(){
+  for(const [key,value] of inspectedSnapshots)if(value.until<=Date.now())inspectedSnapshots.delete(key);
+  let bytes=[...inspectedSnapshots.values()].reduce((n,v)=>n+v.image.length,0);
+  for(const [key,value] of inspectedSnapshots){if(inspectedSnapshots.size<=100&&bytes<=16000000)break;bytes-=value.image.length;inspectedSnapshots.delete(key);}
+ }
+ function takeInspectedSnapshot(d,sender){
+  pruneSnapshots();
+  if(typeof sender?.documentId!=='string'||!sender.documentId||d?.inspection_snapshot_schema!==1||d.deadline_schema!==1||!Number.isFinite(d.archive_expires_at)
+     ||d.archive_expires_at<=d.expires_at||d.archive_expires_at>d.issued_at+120.1
+     ||Date.now()/1000>=d.archive_expires_at)return null;
+  const key=snapshotKey(d,sender),saved=inspectedSnapshots.get(key);
+  if(!saved||saved.ein!==d.ein||saved.issued_at!==d.issued_at||saved.expires_at!==d.expires_at
+     ||saved.captured_at>d.expires_at||saved.captured_at<d.issued_at
+     ||JSON.stringify(CCDCSource.fields(saved.url,saved.public_text,d))!==JSON.stringify(saved.source_fields))return null;
+  inspectedSnapshots.delete(key);
+  const held=captureRails.get(railKey(d,sender));if(held)releaseCaptureRail(held).catch(()=>{});
+  const {ein,issued_at,expires_at,until,...payload}=saved;
+  return {ok:true,request:d,...payload,timing:{seconds:0,queue_seconds:0,active_seconds:0,inspection_snapshot_reused:true}};
+ }
  const railKey=(d,sender)=>sender?.tab?.id+':'+d.run_id;
  async function releaseCaptureRail(held){
   if(captureRails.get(held.key)!==held)return;
@@ -450,6 +472,36 @@ const CCDCBossDiscovery=(()=>{
       else observed={...observed,complete:true,rendered:current.rendered};
      }
      if(target&&phase==='detail'&&observed?.public_text){
+      // Photograph the native detail while it is already open. The master
+      // still selects the license; this private cache cannot decide identity.
+      try{
+       const lines=observed.public_text.split('\n').map(s=>s.trim()).filter(Boolean);
+       const value=label=>lines[lines.indexOf(label)+1];
+       const date=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(value('Expiration Date')||'');
+       const binding={state:'DC',operation:'detail',url:SEARCH,ein:d.ein,run_id:d.run_id,
+        issued_at:d.issued_at,expires_at:d.expires_at,name:target.name,identifier:target.identifier,
+        raw_status:value('License Status'),expiration:date?`${date[3]}-${date[1]}-${date[2]}`:''};
+       const before=CCDCSource.fields(observed.url,observed.public_text,binding);
+       if(before&&Date.now()+1000<end){
+        await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1600,deviceScaleFactor:1,mobile:false});
+        const frame=async phase=>{const r=await command('Runtime.evaluate',{
+         expression:`JSON.stringify((${CCDCSource.pageStep.toString()})(${JSON.stringify({phase,d:binding})}))`,returnByValue:true});
+         if(r.exceptionDetails)throw Error('snapshot_dom_exception');return JSON.parse(r.result?.value||'null');};
+        const positioned=await frame('capture_position');
+        const atStart=m=>m?.position?.x===0&&m.position.y===0&&m.position.content.every(e=>e.x===0&&e.y===0);
+        if(!positioned?.capture_fit?.ok||!atStart(positioned)
+          ||JSON.stringify(CCDCSource.fields(positioned.url,positioned.text,binding))!==JSON.stringify(before))throw Error('snapshot_fields_clipped_or_changed');
+        const options={format:'jpeg',quality:80,captureBeyondViewport:false,fromSurface:true};
+        const shot=await limited(CCOwnedSourcePixels.capture(tab.id,options,{deadline:end,alive:()=>!closed&&!signal?.aborted,verifyFrameSize:true}),'inspection_snapshot',3000);
+        const after=await frame('metadata');check();
+        if(!shot?.data||shot.data.length>4000000||after?.url!==positioned.url||!after.capture_fit?.ok||!atStart(after)
+           ||after.position.width!==positioned.position.width
+           ||JSON.stringify(CCDCSource.fields(after.url,after.text,binding))!==JSON.stringify(before))throw Error('snapshot_binding_changed');
+        pruneSnapshots();inspectedSnapshots.set(snapshotKey(binding,sender),{ein:d.ein,issued_at:d.issued_at,expires_at:d.expires_at,
+         until:(d.issued_at+120)*1000,url:after.url,public_text:after.text,source_fields:before,image:shot.data,
+         captured_at:Date.now()/1000,navigation_started_at:started/1000});pruneSnapshots();
+       }
+      }catch{/* A failed optional photo cannot manufacture or discard a source detail. */}
       details.push({...observed,observed_at:Date.now()/1000});completed=true;break;
      }
      if(!target&&observed?.complete){
@@ -484,7 +536,7 @@ const CCDCBossDiscovery=(()=>{
    if(rail&&!(completedSource&&holdCaptureRail(d,sender,rail)))await CCSourceRail.release(rail);
   }
  }
- return {valid,pageStep,publicRows,overbroadAlias,capture,holdCaptureRail,takeCaptureRail,takeInspectionRail,pendingCaptureRails:()=>captureRails.size};
+ return {valid,pageStep,publicRows,overbroadAlias,capture,holdCaptureRail,takeCaptureRail,takeInspectionRail,takeInspectedSnapshot,pendingCaptureRails:()=>captureRails.size};
 })();
 if(typeof module!=='undefined')module.exports=CCDCBossDiscovery;
 if(typeof chrome!=='undefined')chrome.runtime.onMessage.addListener((message,sender,respond)=>{

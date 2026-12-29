@@ -27,7 +27,7 @@ class OklahomaFirstPass(unittest.TestCase):
         for file in ROOT.glob("ok-*.js"):
             staged = ROOT.parent / "deployment" / "staging_connector" / file.name
             shutil.copy(staged if staged.exists() else file, ext / file.name)
-        for filename in ("ok-source-setup.html", "ok-source-setup.js"):
+        for filename in ("ok-source-setup.html", "ok-source-setup.js", "owned-source-pixels.js"):
             shutil.copy(ROOT.parent / "deployment" / "staging_connector" / filename, ext / filename)
         # Chromium may start an extension-created tab's first request before
         # Playwright attaches its fixture routes. Admit the blank QA target
@@ -39,7 +39,7 @@ class OklahomaFirstPass(unittest.TestCase):
             await new Promise(resolve => setTimeout(resolve, 250));
             return chrome.tabs.update(tab.id, {url:options.url});
           };
-          importScripts('ok-recovery-worker.js','ok-first-pass-worker.js');""")
+          importScripts('owned-source-pixels.js','ok-recovery-worker.js','ok-first-pass-worker.js');""")
         (ext/"manifest.json").write_text(json.dumps(dict(manifest_version=3,name="OK QA",version="1.0",
             permissions=["storage","debugger"],host_permissions=[SITE+"/*",STATE+"/*"],
             content_scripts=scripts,background={"service_worker":"main.js"})))
@@ -191,7 +191,7 @@ class OklahomaFirstPass(unittest.TestCase):
 
     def test_first_pass_and_guardrails(self):
         self.ctx.route(STATE+"/**", self.fixture)
-        for mode,expected in [("exact","detail"),("empty","complete"),("paged","detail"),("duplicate",None),("verify","source-unavailable")]:
+        for mode,expected in [("exact","detail"),("empty","complete"),("paged","detail"),("duplicate","competing-filings"),("verify","source-unavailable")]:
             self.mode=mode
             count=len(self.posts)
             ident,out=self.request()
@@ -201,7 +201,9 @@ class OklahomaFirstPass(unittest.TestCase):
                 self.assertEqual(out["detail"]["address"],"123 Main St, Boston, MA 02108")
                 self.assertEqual(out["detail"]["rows"][0]["document"],"58523820002")
                 self.assertGreater(len(out["detail"]["image"]),500)
-            if mode=="duplicate":self.assertIn("error",out)
+            if mode=="duplicate":
+                self.assertNotIn("detail",out)
+                self.assertEqual(len(out['receipts'][0]['rows']),2)
             if mode=="verify":self.assertNotIn("requestId",out)
         roster=os.getenv("CC_OK_TEST_ROSTER")
         if roster:
@@ -264,7 +266,7 @@ class OklahomaFirstPass(unittest.TestCase):
         self.assertEqual(timing["lastPhase"],"rows")
         self.assertEqual(len(self.posts),1)
 
-    def test_rejection_disappears_with_filled_form(self):
+    def test_accepted_post_notice_clear_preserves_original_search(self):
         self.ctx.route(STATE+"/**", self.fixture)
         self.mode="edited"
         _,out=self.request()
@@ -278,15 +280,18 @@ class OklahomaFirstPass(unittest.TestCase):
                 self.name=case["name"]
                 self.posts.clear()
                 _,out=self.request()
-                self.assertEqual(out.get("phase"),"detail",out.get("error"))
-                self.assertEqual(len(self.posts),2)
-                self.assertEqual(self.posts[0],self.posts[1])
-                self.assertEqual(out["detail"]["name"],self.name)
+                # This fixture accepted a real POST; it did not cancel the
+                # native submission. Clearing its notice is not a new search.
+                self.assertEqual(out.get("phase"),"form-no-result",out.get("error"))
+                self.assertEqual(len(self.posts),1)
+                self.assertNotIn('detail',out)
+                self.assertGreater(out['firstSearch']['postNavigation'],0)
 
-    def test_rejected_search_returns_to_empty_name_form(self):
+    def test_accepted_post_reset_form_does_not_authorize_another_search(self):
         self.ctx.route(STATE+"/**", self.fixture)
         self.mode = "reset-name"
         _, out = self.request()
-        self.assertEqual(out.get("phase"), "detail", out.get("error"))
-        self.assertEqual(len(self.posts), 2)
-        self.assertEqual(self.posts[0], self.posts[1])
+        self.assertEqual(out.get("phase"), "form-no-result", out.get("error"))
+        self.assertEqual(len(self.posts), 1)
+        self.assertNotIn('detail',out)
+        self.assertGreater(out['firstSearch']['postNavigation'],0)

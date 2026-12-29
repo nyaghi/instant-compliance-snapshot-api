@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-29T16:41:14.838618+00:00",
+  "mode": "Dated source-contract catalog and local own-source replay evidence; fresh deployed browser validation remains pending",
+  "source_migration_onset": "No new source migration asserted; publication content changes are distinguished from product defects",
+  "states": {
+    "DC": {
+      "source": "https://boss.dc.gov/business/business-license-search",
+      "navigation": "Native licensing grid to selected license detail; master retains selection and status",
+      "comparison": "No source migration established. Product lost optional snapshot after late inspection; native image now retained during inspection.",
+      "capture": {
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\DC-Wake-Forest-source.json",
+        "sha256": "2e08e5a381583dcd49488fed8441689eaa14b70b09aa3225eabfe7e9e12a0edd"
+      },
+      "fixture": "testing/fixtures/dc-inspection-cache-20261229/cases.json",
+      "prior_build": "3334d9d05244d8f61b7081850c2fc70905011ab7"
+    },
+    "OK": {
+      "source": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "navigation": "Native WebForms EntityGridView consecutive numeric pages and first-page rewind",
+      "completion": "Every native result page through terminal pager; same query, original clock. Unknown pager stays partial for negatives and preserves verified-positive selection.",
+      "comparison": "No source migration established. Prior product inspected one returned page; native source can also retain a prior page index.",
+      "capture": {
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-PAGES.json",
+        "sha256": "c8b4795e3301679901de0de0c352a6c1241d03021268074cad8a8633a34827f3"
+      },
+      "fixture": "testing/fixtures/ok-consecutive-pages-20261229/complete-plans.json",
+      "independent_critical_organizations": 3,
+      "native_pages": 76,
+      "prior_build": "3334d9d05244d8f61b7081850c2fc70905011ab7"
+    },
+    "KS": {
+      "source": "https://www.ag.ks.gov/home/showpublisheddocument/24722/639328508737630000",
+      "source_date": "",
+      "actual_downloaded_at": "2026-12-29T13:55:45.546364+00:00",
+      "assets": [
+        {
+          "path": "KS_weekly_checker.py",
+          "sha256": "99d08a9423064f700de858d6e9d0a41f3639e8aa0828d9d86f6ecf832ec7a06d"
+        },
+        {
+          "path": "downloadable-data/KS-original-row-images.json",
+          "sha256": "9bfaf6093ea9f92426ecbad02627c7133ae25601e375f2760f8a61784ae44e84"
+        },
+        {
+          "path": "downloadable-data/KS-original-row-images.zip",
+          "sha256": "b83949d370b31bc80fb02c3a6851796a824c1bb789933054d0fea12cd42ebac8"
+        }
+      ],
+      "comparison": "NH publication changed December18 to December24 with paired PDF/record/index refresh; KS and KY current official publication bytes were unchanged. Expired local assets are not evidence of nonregistration.",
+      "evidence": "Original native publisher rows/full PDF pages, separately bound organization-specific query results and complete negative histories",
+      "local_source_audit": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\KS-FINAL-SOURCE-GATE.json"
+    },
+    "NH": {
+      "source": "https://mm.nh.gov/files/uploads/doj/remote-docs/registered-charities.pdf",
+      "source_date": "December 24, 2026",
+      "actual_downloaded_at": "2026-12-29T13:56:32.568456+00:00",
+      "assets": [
+        {
+          "path": "registered-charities.pdf",
+          "sha256": "ebb54a37045a0d0a9ba7d080b364e3bf84fea9704f1010225a8b4c9df8f35b5a"
+        },
+        {
+          "path": "downloadable-data/NH-records.json",
+          "sha256": "d519c1292904d5af4a9d689a89ec0eae950cd83dab21795d98e839119957b0ec"
+        }
+      ],
+      "comparison": "NH publication changed December18 to December24 with paired PDF/record/index refresh; KS and KY current official publication bytes were unchanged. Expired local assets are not evidence of nonregistration.",
+      "evidence": "Original native publisher rows/full PDF pages, separately bound organization-specific query results and complete negative histories",
+      "local_source_audit": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\NH-FINAL-SOURCE-GATE.json"
+    },
+    "KY": {
+      "source": "https://www.ag.ky.gov/Resources/Consumer-Resources/charity/Documents/charity.pdf",
+      "source_date": "12/14/2026",
+      "actual_downloaded_at": "2026-12-29T13:55:18.767002+00:00",
+      "assets": [
+        {
+          "path": "downloadable-data/KY.pdf",
+          "sha256": "b0f6b17f65711b058c883e7559eb1b4644d60c958fcc724e56797c2916b26bbe"
+        },
+        {
+          "path": "downloadable-data/KY-records.json",
+          "sha256": "f0312ab74da96670d62cf86537f4b99ca25c251eb8828b61c7872a23d6598513"
+        }
+      ],
+      "comparison": "NH publication changed December18 to December24 with paired PDF/record/index refresh; KS and KY current official publication bytes were unchanged. Expired local assets are not evidence of nonregistration.",
+      "evidence": "Original native publisher rows/full PDF pages, separately bound organization-specific query results and complete negative histories",
+      "local_source_audit": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\KY-FINAL-SOURCE-GATE.json"
+    },
+    "HI": {
+      "source": "https://charity.ehawaii.gov/charity/",
+      "comparison": "No source migration established. Optional annual-return enrichment was slow; bounded at30 seconds using retained100-case p95=24.33 seconds. Exact-EIN registration evidence remains independent.",
+      "qualified_source_manifest": {
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\hi-registration-label-20261229\\SOURCE-COHORT.json",
+        "sha256": "39aabb2dc4fb81a73a71c76f8a84043eca5e01d501758d586dbe210760549f2f"
+      },
+      "source_condition_audit": {
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\hi-ky-scanned-header-20261228\\SOURCE-CONDITION-COVERAGE.json",
+        "sha256": "b36fdf6c7ead2893a6b96be812b410d87f2dfb0ff3d9912c7e4d5472862b124e"
+      },
+      "fixture": "testing/fixtures/hi-scanned-periods-20261228/manifest.json"
+    }
+  },
+  "automatic_monitoring": false
+}

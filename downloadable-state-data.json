@@ -6,7 +6,7 @@
       "record_count": 6988,
       "source_url": "https://www.ag.ky.gov/Resources/Consumer-Resources/charity/Documents/charity.pdf",
       "source_date": "12/14/2026",
-      "downloaded_at": "2026-12-21T13:33:54.524173+00:00",
+      "downloaded_at": "2026-12-29T13:55:18.767002+00:00",
       "assets": [
         {
           "path": "downloadable-data/KY.pdf",
@@ -42,20 +42,20 @@
     "NH": {
       "state": "NH",
       "status": "changed",
-      "record_count": 14157,
-      "updated_label": "December 18, 2026",
-      "checksum": "57a2d2b735d355a4e613f7ba7c7a6869b110ae25eeeb440a73ed080c952f7635",
+      "record_count": 14169,
+      "updated_label": "December 24, 2026",
+      "checksum": "ebb54a37045a0d0a9ba7d080b364e3bf84fea9704f1010225a8b4c9df8f35b5a",
       "source_url": "https://mm.nh.gov/files/uploads/doj/remote-docs/registered-charities.pdf",
-      "source_date": "December 18, 2026",
-      "downloaded_at": "2026-12-21T13:35:27.644591+00:00",
+      "source_date": "December 24, 2026",
+      "downloaded_at": "2026-12-29T13:56:32.568456+00:00",
       "assets": [
         {
           "path": "registered-charities.pdf",
-          "sha256": "57a2d2b735d355a4e613f7ba7c7a6869b110ae25eeeb440a73ed080c952f7635"
+          "sha256": "ebb54a37045a0d0a9ba7d080b364e3bf84fea9704f1010225a8b4c9df8f35b5a"
         },
         {
           "path": "downloadable-data/NH-records.json",
-          "sha256": "d0eb81cd3891a5b238837ab7df5d5eaeecbec92356372adb849c6e4a27e37f9f"
+          "sha256": "d519c1292904d5af4a9d689a89ec0eae950cd83dab21795d98e839119957b0ec"
         }
       ]
     },
@@ -65,11 +65,11 @@
       "source_url": "https://www.ag.ks.gov/home/showpublisheddocument/24722/639328508737630000",
       "source_date": "",
       "content_last_changed_at": "2026-12-21T08:34:17",
-      "downloaded_at": "2026-12-21T13:34:17+00:00",
+      "downloaded_at": "2026-12-29T13:55:45.546364+00:00",
       "assets": [
         {
           "path": "KS_weekly_checker.py",
-          "sha256": "4411f643e4118d6a5d8945856e77e1980b60220d83a4d7205e615dc98dbda9db"
+          "sha256": "99d08a9423064f700de858d6e9d0a41f3639e8aa0828d9d86f6ecf832ec7a06d"
         },
         {
           "path": "downloadable-data/KS-original-row-images.json",
@@ -96,7 +96,7 @@
     }
   },
   "last_run": {
-    "at": "2026-12-21T13:42:26.867251+00:00",
+    "at": "2026-12-29T13:57:09.032241+00:00",
     "errors": []
   }
 }

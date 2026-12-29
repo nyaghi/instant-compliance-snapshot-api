@@ -30,6 +30,10 @@
         if (!/^\d{1,20}$/.test(id) || href.href !== 'https://business.sos.ok.gov/corp/charityDetail.aspx?id='+id || !name?.trim())
           return {phase:'incomplete'};
         const record = {id, name:normalize(name)};
+        if(entityIndex>=0&&nameStatusIndex===entityIndex+2){
+          record.entityType=normalize(row.cells[entityIndex]?.innerText||'');
+          record.relatedParty=normalize(row.cells[entityIndex+1]?.innerText||'');
+        }
         if (row.cells?.[entityIndex]?.innerText.trim() === 'Charitable Organization') {
           const designation = normalize(row.cells[nameStatusIndex]?.innerText || '').toLowerCase();
           if (['legal in use', 'legal former'].includes(designation)) record.legalNameStatus = designation;
@@ -37,7 +41,29 @@
         rows.push(record);
       }
       const paged = !!main.querySelector('a[href*="Page$"]');
-      if (rows.length) return {phase:'rows', rows, paged};
+      if (rows.length) {
+        let pagination;
+        if(paged){
+          const pagers=[...main.querySelectorAll('.AspNet-GridView-Pagination')];
+          const pager=pagers.length===1?pagers[0]:null;
+          const current=pager?[...pager.querySelectorAll('span')].filter(e=>/^\d+$/.test(e.innerText.trim())):[];
+          const links=pager?[...pager.querySelectorAll('a')]:[];
+          const pattern=/^javascript:__doPostBack\('([^']+\$EntityGridView)','Page\$(\d+|First|Last)'\)$/;
+          const parsed=links.map(e=>pattern.exec(e.getAttribute('href')||''));
+          // Unknown pager markup still supplies readable first-page rows for
+          // the existing independently verified positive path. It cannot
+          // supply a completed-page proof or authorize a negative.
+          if(!pager||current.length!==1||parsed.some(v=>!v)||parsed.some(v=>v[1].replace(/\$/g,'_')!==grid.id))return {phase:'rows',rows,paged};
+          const index=Number(current[0].innerText.trim());
+          const next=links.find((e,i)=>parsed[i][2]===String(index+1));
+          const more=parsed.some(v=>v[2]==='Last'||/^\d+$/.test(v[2])&&Number(v[2])>index);
+          if(!Number.isSafeInteger(index)||index<1||more&&!next)return {phase:'rows',rows,paged};
+          const first=index===1||parsed.some(v=>['1','First'].includes(v[2]));
+          if(!first)return {phase:'rows',rows,paged};
+          pagination={schema:1,index,has_next:more,next_page:next?index+1:null};
+        }
+        return {phase:'rows',rows,paged,...(pagination?{pagination}:{})};
+      }
       const empty = grid.querySelector('tfoot tr.AspNet-GridView-Empty [id$="_NoResultsLabel"]');
       if (!paged && empty?.getClientRects().length && !grid.querySelector('tbody tr td') &&
           normalize(empty.innerText).toLowerCase() === 'no results found for criteria.')
@@ -133,6 +159,20 @@
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
     if (sender.id!==chrome.runtime.id || sender.tab || m?.action!=='ok-public-form') return;
     const state=inspect();
+    if(m.command==='first-page'&&state.phase==='rows'&&state.pagination?.index>1
+       &&m.page===state.pagination.index&&m.next===1){
+      const link=[...document.querySelectorAll('.AspNet-GridView-Pagination a')].find(e=>
+        /'Page\$(?:1|First)'\)$/.test(e.getAttribute('href')||''));
+      if(link&&link.getClientRects().length){reply({phase:'dispatched',from:m.page,to:1});link.click();return;}
+      reply({phase:'incomplete'});return;
+    }
+    if(m.command==='next-page'&&state.phase==='rows'&&state.pagination?.has_next
+       &&m.page===state.pagination.index&&m.next===state.pagination.next_page){
+      const link=[...document.querySelectorAll('.AspNet-GridView-Pagination a')].find(e=>
+        e.getAttribute('href')?.endsWith("'Page$"+m.next+"')"));
+      if(link&&link.getClientRects().length){reply({phase:'dispatched',from:m.page,to:m.next});link.click();return;}
+      reply({phase:'incomplete'});return;
+    }
     // The worker sends this command only after observing the explicit rejection.
     if (m.command==='retry-rejected' && state.phase==='name') {
       if((m.requireRefusal && !retryReady(m.term)) || (m.firstSearch && (firstProbe?.times.postNavigation || firstProbe?.times.retried))){

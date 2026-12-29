@@ -1,0 +1,834 @@
+{
+  "organization": {
+    "name": "Amputee Blade Runners",
+    "ein": "453782439"
+  },
+  "query": "Amputee Blade Runners",
+  "mode": "Local parser replay of independently captured consecutive official pages, not fresh live verification",
+  "pages": [
+    {
+      "index": 1,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798555523.662,
+      "rows": [
+        {
+          "id": "4512563720",
+          "name": "JAMES BLAKE DENNIS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "DONOR RELATIONS, LLC WILMINGTON DE"
+        },
+        {
+          "id": "4312086358",
+          "name": "AMPUTEE COALITION OF AMERICA, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300593112",
+          "name": "AMPUTEE COALITION OF AMERICA, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION KNOXVILLE TN",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313567979",
+          "name": "ROAD RUNNERS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312414821",
+          "name": "AMERICAN BLADDER CANCER SOCIETY, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512643376",
+          "name": "CELSEY RAE RYNEARSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "CAPITOL RESOURCES, INC. BROOKLYN IA"
+        },
+        {
+          "id": "4512765176",
+          "name": "BLAKE VERNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "GORDON AND SCHWENKMEYER, INC TORRANCE CA"
+        },
+        {
+          "id": "4312703332",
+          "name": "AMERICAN GUILD OF ENGLISH HANDBELL RINGERS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512431295",
+          "name": "DANIEL TODD ROHNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "XENTEL, INC. MILWAUKEE WI"
+        },
+        {
+          "id": "4512604125",
+          "name": "VICTORIA MAE RUTTNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATION CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512611159",
+          "name": "BRENDA TURNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MERCHANDISE PICKUP SERVICE, INC. HOUSTON TX"
+        },
+        {
+          "id": "4300594265",
+          "name": "THE ANGEL PLANES",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4512563714",
+          "name": "COLTON BLAKE BROWN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "DONOR RELATIONS, LLC WILMINGTON DE"
+        },
+        {
+          "id": "4512563663",
+          "name": "COLTON BLAKE BROWN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COURTESY CALL, INC. NV"
+        },
+        {
+          "id": "4312556029",
+          "name": "NEW YORK ROAD RUNNERS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 2
+    },
+    {
+      "index": 2,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798555524.259,
+      "rows": [
+        {
+          "id": "4300643062",
+          "name": "AMVETS (AMERICAN VETERANS) CORPORATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512407500",
+          "name": "SARA JESI BRADY WESTER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "S.H.O. & ASSOCIATES, INC. OK"
+        },
+        {
+          "id": "4312996968",
+          "name": "TAHLEQUAH BREAD OF LIFE MINISTRIES",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512519771",
+          "name": "JACQUELINE BLAND",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "INFOCISION, INC. AKRON OH"
+        },
+        {
+          "id": "4513290446",
+          "name": "BRENDA LEE GREEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4300594259",
+          "name": "AMVETS NATIONAL SERVICE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512922327",
+          "name": "BRENDA LEE GREEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513098344",
+          "name": "BRENDA LEE GREEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513577653",
+          "name": "BRENDA LEE GREEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513807869",
+          "name": "BRENDA LEE GREEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513917739",
+          "name": "BRENDA LEE GREEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512818778",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513807857",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513577329",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512499396",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        }
+      ],
+      "has_next": true,
+      "next_page": 3
+    },
+    {
+      "index": 3,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798555525.105,
+      "rows": [
+        {
+          "id": "4512734950",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513097581",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513917148",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512549977",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": ""
+        },
+        {
+          "id": "4512922264",
+          "name": "STEVEN BRADLEY MENDOZA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4313991246",
+          "name": "THE LOUIS D. BRANDEIS CENTER, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512467243",
+          "name": "BRADLEY ALAN BUBELA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "FRONT LINE SUPPORT, LLC LARGO FL"
+        },
+        {
+          "id": "4513807677",
+          "name": "DOMINIC BRADLY MUELLER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512359508",
+          "name": "BRADLEY COLVIN ROBERTS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "CORPORATIONS FOR CHARACTER, LC UT"
+        },
+        {
+          "id": "4512499468",
+          "name": "BRANDIE ELIZABETH WALKER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512205770",
+          "name": "DEVIN SHANTEL RAINES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512407975",
+          "name": "BRANDEE COLLETTE VANCE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COURTESY CALL, INC. NV"
+        },
+        {
+          "id": "4512818826",
+          "name": "JEREMY BLAKE HABLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513917822",
+          "name": "JEREMY BLAKE HABLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512922510",
+          "name": "JEREMY BLAKE HABLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        }
+      ],
+      "has_next": true,
+      "next_page": 4
+    },
+    {
+      "index": 4,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798555525.771,
+      "rows": [
+        {
+          "id": "4513808030",
+          "name": "JEREMY BLAKE HABLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513290412",
+          "name": "JEREMY BLAKE HABLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513577609",
+          "name": "JEREMY BLAKE HABLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512734830",
+          "name": "JEREMY BLAKE HABLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4513097762",
+          "name": "JEREMY BLAKE HABLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312744197",
+          "name": "KEEPING THE BLUES ALIVE FOUNDATION INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313905058",
+          "name": "UNLEASHED BRANDS FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313776162",
+          "name": "TEAM RIVER RUNNER INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512024215",
+          "name": "KIMBERLY RUTH BELDEN DE LEVY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "OUTREACH ASSOCIATES PITTSBURGH PA"
+        },
+        {
+          "id": "4313325601",
+          "name": "SHAWNEE BRIDGES OUT OF POVERTY, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313795678",
+          "name": "BREAKING BREAD MINISTRIES",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512362493",
+          "name": "LETA BELINDA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PDR II, INC. NEWTON MA"
+        },
+        {
+          "id": "4512375078",
+          "name": "AUSTIN DAVID BELDEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        },
+        {
+          "id": "4512533142",
+          "name": "PAMELA M. BOLDEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MERCHANDISE PICKUP SERVICE, INC. HOUSTON TX"
+        },
+        {
+          "id": "4512552409",
+          "name": "BRADLEY ALAN DENT",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "RESIDENTIAL PROGRAMS, INC. EATONTOWN NJ"
+        }
+      ],
+      "has_next": true,
+      "next_page": 5
+    },
+    {
+      "index": 5,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798555526.49,
+      "rows": [
+        {
+          "id": "4512448864",
+          "name": "BRADLEY ALAN DENT",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "RESIDENTIAL PROGRAMS, INC. EATONTOWN NJ"
+        },
+        {
+          "id": "4512609817",
+          "name": "BRADLEY ALAN DENT",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "RESIDENTIAL PROGRAMS, INC. EATONTOWN NJ"
+        },
+        {
+          "id": "4512490686",
+          "name": "BRADLEY ALAN DENT",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "RESIDENTIAL PROGRAMS, INC. EATONTOWN NJ"
+        },
+        {
+          "id": "4312055903",
+          "name": "TUPPERWARE BRANDS CHARITABLE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512734769",
+          "name": "KENNETH ALLEN BRIDGES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4512818674",
+          "name": "KENNETH ALLEN BRIDGES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513291241",
+          "name": "KENNETH ALLEN BRIDGES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513097772",
+          "name": "KENNETH ALLEN BRIDGES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312412167",
+          "name": "BRADLEY IMPACT FUND, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512690379",
+          "name": "DAVENNA LATRICE BLAKE INMAN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4312117943",
+          "name": "ROAD RUNNERS CLUB OF AMERICA",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312556952",
+          "name": "ROAD RUNNERS CLUB OF AMERICA",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512454085",
+          "name": "ARLENE RENEL YOUNG",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512622431",
+          "name": "JARMEN JAMELA BROADER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4313159242",
+          "name": "GAMETIME 2K16 BRADLEY",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 6
+    },
+    {
+      "index": 6,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798555527.386,
+      "rows": [
+        {
+          "id": "4512375117",
+          "name": "MICHAEL THOMAS RIEMER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        },
+        {
+          "id": "4312746240",
+          "name": "AMERICAN SOCIETY FOR BLOOD AND MARROW TRANSPLANTATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4512474304",
+          "name": "MICHAEL CHRISTOPHER BLAKE DOLLAR",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        },
+        {
+          "id": "4513290460",
+          "name": "JEROME BRADY WHITESIDE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513808116",
+          "name": "JEROME BRADY WHITESIDE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513917804",
+          "name": "JEROME BRADY WHITESIDE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513577496",
+          "name": "JEROME BRADY WHITESIDE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312327433",
+          "name": "OKLAHOMA RESCUE RANGERS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512550150",
+          "name": "KIMBERELY ANN PLYES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512918361",
+          "name": "PAMELA BRADY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PUBLISHING CONCEPTS, LP DALLAS TX"
+        },
+        {
+          "id": "4513808226",
+          "name": "BLAKE RAY DEBUSK",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513097456",
+          "name": "AUBRIANNA SIRENA RUMIREZ",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512496528",
+          "name": "BRENDA MARIE KLUNK",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "OUTREACH CALLING RENO NV"
+        },
+        {
+          "id": "4312349161",
+          "name": "INSPIRE BRANDS FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512881180",
+          "name": "RAINER BUEHLMAIER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PUBLISHING CONCEPTS, LP DALLAS TX"
+        }
+      ],
+      "has_next": true,
+      "next_page": 7
+    },
+    {
+      "index": 7,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798555528.156,
+      "rows": [
+        {
+          "id": "4512302384",
+          "name": "BRENDA JEAN ANDERSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512495590",
+          "name": "BRENDA LEE HUDSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "CAPITOL RESOURCES, INC. BROOKLYN IA"
+        },
+        {
+          "id": "4300599916",
+          "name": "THE BRIDGES FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312877613",
+          "name": "BELLA'S HEART ANIMAL RESCUE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512470116",
+          "name": "SHELIA DENISE BRADEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4312665318",
+          "name": "BLESS THE CHILDREN MINISTRIES, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313822970",
+          "name": "LEFLORE COUNTY BRIDGES OUT OF POVERTY",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512324861",
+          "name": "BRADLEY RAMSEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512423291",
+          "name": "TENISHA MARIE BYLES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512435541",
+          "name": "BLAKE RYAN LUMAN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SAFETY SERVICES, INC. MINNEAPOLIS MN"
+        },
+        {
+          "id": "4512314787",
+          "name": "HEIDIE LEE BRADY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "CORPORATIONS FOR CHARACTER, LC MURRAY UT"
+        },
+        {
+          "id": "4512474604",
+          "name": "TENISHA MARIE BYLES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512463608",
+          "name": "KIMBERLY MICHELLE BRIDGES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COURTESY CALL, INC. LAS VEGAS NV"
+        },
+        {
+          "id": "4512505659",
+          "name": "STEVEN MONROE BRIDGES JR",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COURTESY CALL, INC. LAS VEGAS NV"
+        },
+        {
+          "id": "4512502288",
+          "name": "BRADY HANSEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        }
+      ],
+      "has_next": true,
+      "next_page": 8
+    },
+    {
+      "index": 8,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798555528.744,
+      "rows": [
+        {
+          "id": "4313795604",
+          "name": "THE JOSHUA BLAKE SHARP FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512280196",
+          "name": "PATRICIA BRADLEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES DEARBORN MI"
+        },
+        {
+          "id": "4512735020",
+          "name": "KIMBERLY ANN PLYES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4313054905",
+          "name": "BRIDGES FAMILY VISITATION CENTER",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": false,
+      "next_page": null
+    }
+  ],
+  "provenance": [
+    {
+      "page": 1,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page01.html",
+      "original_sha256": "5ee22318152050f18f397beab668c0e37a3dd1e836320d9f3eb99b2874212b1a",
+      "fixture": "page01.html",
+      "fixture_sha256": "89b91647e023e4f04772ac8ddca26f7ba327197a7fc1aa1f57c8d2aba8614cee",
+      "captured_at": "2026-12-29T14:45:23.662Z"
+    },
+    {
+      "page": 2,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page02.html",
+      "original_sha256": "218cfee876b77a1eb7c9fa670a43fb07fccf89060e9165aef0ef74e31ada43fc",
+      "fixture": "page02.html",
+      "fixture_sha256": "c44022f6bf6b67134e318ea0a45e4f0c0090eea69ee8055d35abd8e5789a0e1a",
+      "captured_at": "2026-12-29T14:45:24.259Z"
+    },
+    {
+      "page": 3,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page03.html",
+      "original_sha256": "a5be234e596b01bfb7b86490c59a44bf015c429428858a586b8d57968b4b87b6",
+      "fixture": "page03.html",
+      "fixture_sha256": "58b2b2653b19e7025f7c1afd551ce7007fb23e12b6ff5f897cefed3c57923fa2",
+      "captured_at": "2026-12-29T14:45:25.105Z"
+    },
+    {
+      "page": 4,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page04.html",
+      "original_sha256": "50c81491eb3c8470987f0d25cfa9681b0c00d7470db6ee302e6c3f2ca7464cce",
+      "fixture": "page04.html",
+      "fixture_sha256": "5202a43d558e1ccd05963d880545e62220e90cc59ee299cb86d94b79e16f4822",
+      "captured_at": "2026-12-29T14:45:25.771Z"
+    },
+    {
+      "page": 5,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page05.html",
+      "original_sha256": "3decda23d03437ceba8f8b5b8adec224d7ca03be275aa89bee1dbf416c85a337",
+      "fixture": "page05.html",
+      "fixture_sha256": "6713cdb22e5544df2b3738f81a50e0b21969fa3e22d59a4c1fefcf096780582e",
+      "captured_at": "2026-12-29T14:45:26.490Z"
+    },
+    {
+      "page": 6,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page06.html",
+      "original_sha256": "7cdb23a5ff79861e38e94d14fb3dc7a11c2e9bb41037a600b746297ae87ee39b",
+      "fixture": "page06.html",
+      "fixture_sha256": "3fd64b9a865accc4470518723a80ec90bf2e54dc739b330ae1a95190175dc148",
+      "captured_at": "2026-12-29T14:45:27.386Z"
+    },
+    {
+      "page": 7,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page07.html",
+      "original_sha256": "a1205bb93a7a7a0b966c85d7b8459df127e13771ff67b2d4534f596e6739350e",
+      "fixture": "page07.html",
+      "fixture_sha256": "15687bb37d99ec41fcbf0fad62fa31de61032ef1d5e5d4f031b49e00ee03d1a4",
+      "captured_at": "2026-12-29T14:45:28.156Z"
+    },
+    {
+      "page": 8,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Amputee-Blade-Runners-page08.html",
+      "original_sha256": "6ea7c0926ff7405e791916db2ec49929f5ec38103dabbc9309a458e3d533d879",
+      "fixture": "page08.html",
+      "fixture_sha256": "ecdb8129fdb6117f08eb4ca44cf142513afdb3658bf4eaff59076040167c799b",
+      "captured_at": "2026-12-29T14:45:28.744Z"
+    }
+  ],
+  "initial_page": 1,
+  "rewound_to_first": false
+}

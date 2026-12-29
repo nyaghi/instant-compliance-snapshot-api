@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:08:58.152676+00:00",
+  "updated_at": "2026-12-29T16:41:14.838618+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 11,
-  "not_cataloged_states": 27,
+  "cataloged_states": 7,
+  "not_cataloged_states": 31,
   "entries": [
     {
       "state": "AK",
@@ -14,25 +14,15 @@
     },
     {
       "state": "AL",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-28T21:27:06.325Z",
-      "baseline_manifest": "testing/fixtures/al-spelling-review-20261228/PROVENANCE.json",
-      "supplemental_manifest": "testing/fixtures/al-spelling-review-20261228/ADDITIONAL-PROVENANCE.json",
-      "source_contract": "Public AGO Business Lookup, organization-name search and verification code; complete Name, License/Registration#, Status, Registration Type, Issued Date, Expiration Date, Address, City, State, Zip, Print grid. Completed count and verification_pending=false retained. Native original selected rows and wrapping preserved. Six real one-character full-name variants use the same source schema. No portal migration demonstrated; false negatives arose in master identity filtering, not source access or field parsing.",
-      "verification_time_note": "The baseline retains the original main28 capture. The latest supplemental time is the fresh complete Ntl query preserved on December28; it is source evidence, not a deployed product-validation pass.",
-      "latest_verified_supplemental_manifest": "testing/fixtures/al-abbreviated-history-20261228/provenance.json",
-      "additional_real_source_manifest": "testing/fixtures/al-abbreviated-history-20261228/additional-provenance.json",
-      "additional_contract": "Same complete eleven-column AGO result grid and normal verification form. Original abbreviated names Ntl/Sept/Intl can coexist with older withdrawn full-name registrations. No portal migration established; incomplete candidate shortlisting caused the demonstrated master selection defect. Page-size control used normally to expose all14 rows in one independently captured query."
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
     },
     {
       "state": "AR",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-28T20:26:31.252Z",
-      "baseline_manifest": "testing/fixtures/ar-broad-generated-20261226/manifest.json",
-      "source_contract": "Anonymous charity name form; bound /charity/results?name=...; Name/Type/Status/Registration Date grid,50visible rows per page,250-record refinement alert. No portal migration demonstrated; current failures concern generated query breadth. Separately captured Open rows remain unresolved standing; accepted source identity and original record must remain visible. No layout migration established.",
-      "supplemental_manifest": "testing/fixtures/ar-open-evidence-20261227/manifest.json",
-      "latest_verified_supplemental_manifest": "testing/fixtures/ar-reviewed-truncation-20261228/receipts.json",
-      "additional_contract": "Same four-column original charity grid. Fifty-character displayed names can occur on multiple dated historical registrations. No EIN is supplied in that grid. No portal schema or migration change established; incident concerns master identity selection."
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
     },
     {
       "state": "CA",
@@ -42,14 +32,9 @@
     },
     {
       "state": "CO",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-29T07:47:22.633119+00:00",
-      "baseline_manifest": "testing/fixtures/co-coded-status-20261229/SOURCE-CONTRACT.json",
-      "source_contract": "https://data.colorado.gov/resource/37wu-kn3g.json with limit10, exact dashedFEIN, registrationapproveddate DESC. Preserve name/FEIN/entityid/currentstatus/expirationdate/nextrenewalregistrationdate/approval date and all returned original rows.",
-      "verification_time_note": "Fallback path original responses and local native replay reviewed. This is not a fresh browser-portal availability assertion or automated monitoring.",
-      "additional_contract": "No source migration or schema change established. Defects were undefined master name normalizer, missing coded-status comment basis and expiration overriding EXEMPT.",
-      "latest_verified_supplemental_manifest": "testing/fixtures/co-source-unavailable-20261229/cases.json",
-      "source_availability_observation": "Independent normal browser visit to the public search endpoint showed ServiceUnavailable and no search form. Official FEIN JSON fallback remains usable for positive records. Three actual no-record inputs retained backend SiteNotReachable because the browser search could not complete. Onset unknown; this is a dated observation, not permanent availability or automatic monitoring."
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
     },
     {
       "state": "CT",
@@ -59,12 +44,18 @@
     },
     {
       "state": "DC",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-28T14:17:34.802696+00:00",
-      "baseline_manifest": "testing/fixtures/dc-city-line-stetson-20261228/manifest.json",
-      "source_contract": "BOSS Business Name / Contains / Licensing Results with complete returned counts and individually inspected charity licenses. Preserve all source address components and native pixels. A source city can occupy the second street line while the city field contains a county label. No portal-layout migration was demonstrated.",
-      "supplemental_manifest": "testing/fixtures/dc-overbroad-alias-20261228/CASES.json",
-      "additional_contract": "Three independently observed two/three-letter Contains queries return more than 5000 licensing rows. Native Exact Match results and complete full-name searches retained separately. Existing search/detail schema and native form controls unchanged; no portal migration or actual onset date established."
+      "status": "cataloged_source_contract_replay",
+      "last_verified_capture_at": null,
+      "baseline_manifest": "docs/registry-source-baselines/source-recovery-20261229.json",
+      "baseline_state": "DC",
+      "original_evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229",
+      "last_contract_verified_at": "2026-12-29T16:41:14.838618+00:00",
+      "source_search_url": "https://boss.dc.gov/business/business-license-search",
+      "fresh_live_product_validation": "pending",
+      "limitations": [
+        "Source acquisition dates/provenance are in the original immutable captures. Local replay is not a fresh search for every organization.",
+        "No automatic source monitor configured."
+      ]
     },
     {
       "state": "FL",
@@ -80,14 +71,18 @@
     },
     {
       "state": "HI",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-29T01:07:59.955313+00:00",
-      "baseline_manifest": "testing/fixtures/hi-scanned-periods-20261228/HI-source-contract.json",
-      "source_contract": "Same-EIN /charity/{ein}/details.html, complete dt/dd FEIN/Primary Name/Registration Status/Registration Type/Documents, actual irs_YYYY labels and actual rel/href IRS attachments. Submitted search negative is accepted only from the matching completed JSON response with the explicit registry no-record message.",
-      "verification_time_note": "Originals inspected during this repair; not a fresh staging product-validation pass. Kentucky dataset download/source dates remain explicit. No automatic monitoring claimed.",
-      "latest_verified_supplemental_manifest": "testing/fixtures/hi-registration-only/PROVENANCE.json",
-      "additional_contract": "Complete same-EIN Active/Registered details can expose Registration YYYY/URS documents without any irs_YYYY annual-return tab. Three independent real sources retained. A registration-document year is not a tax-year anchor. No portal migration/change date demonstrated; missing master unconfirmed-period handling was the defect.",
-      "latest_supplemental_observed_at": "2026-12-29T07:06:49.467841+00:00"
+      "status": "cataloged_source_contract_replay",
+      "last_verified_capture_at": null,
+      "baseline_manifest": "docs/registry-source-baselines/source-recovery-20261229.json",
+      "baseline_state": "HI",
+      "original_evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229",
+      "last_contract_verified_at": "2026-12-29T16:41:14.838618+00:00",
+      "source_search_url": "https://charity.ehawaii.gov/charity/",
+      "fresh_live_product_validation": "pending",
+      "limitations": [
+        "Source acquisition dates/provenance are in the original immutable captures. Local replay is not a fresh search for every organization.",
+        "No automatic source monitor configured."
+      ]
     },
     {
       "state": "IL",
@@ -97,17 +92,33 @@
     },
     {
       "state": "KS",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged_source_contract_replay",
+      "last_verified_capture_at": "2026-12-29T13:55:45.546364+00:00",
+      "baseline_manifest": "docs/registry-source-baselines/source-recovery-20261229.json",
+      "baseline_state": "KS",
+      "original_evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229",
+      "last_contract_verified_at": "2026-12-29T16:41:14.838618+00:00",
+      "source_search_url": "https://www.ag.ks.gov/home/showpublisheddocument/24722/639328508737630000",
+      "fresh_live_product_validation": "pending",
+      "limitations": [
+        "Source acquisition dates/provenance are in the original immutable captures. Local replay is not a fresh search for every organization.",
+        "No automatic source monitor configured."
+      ]
     },
     {
       "state": "KY",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-29T01:07:59.955313+00:00",
-      "baseline_manifest": "testing/fixtures/hi-scanned-periods-20261228/KY-source-contract.json",
-      "source_contract": "Full official charity.pdf downloaded12/21 with source date12/14; registration/name/DBA/last-filed-year columns reconciled across all6988 rows. Same-year federal return period reader may use an actual same-EIN Hawaii attachment. Public list supplies no EIN; strict name/alias and protected identity decisions retained.",
-      "verification_time_note": "Originals inspected during this repair; not a fresh staging product-validation pass. Kentucky dataset download/source dates remain explicit. No automatic monitoring claimed."
+      "status": "cataloged_source_contract_replay",
+      "last_verified_capture_at": "2026-12-29T13:55:18.767002+00:00",
+      "baseline_manifest": "docs/registry-source-baselines/source-recovery-20261229.json",
+      "baseline_state": "KY",
+      "original_evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229",
+      "last_contract_verified_at": "2026-12-29T16:41:14.838618+00:00",
+      "source_search_url": "https://www.ag.ky.gov/Resources/Consumer-Resources/charity/Documents/charity.pdf",
+      "fresh_live_product_validation": "pending",
+      "limitations": [
+        "Source acquisition dates/provenance are in the original immutable captures. Local replay is not a fresh search for every organization.",
+        "No automatic source monitor configured."
+      ]
     },
     {
       "state": "LA",
@@ -153,23 +164,30 @@
     },
     {
       "state": "NC",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-28T01:30:30.893099+00:00",
-      "baseline_manifest": "testing/fixtures/nc-session-handoff-20261227/manifest.json",
-      "source_contract": "Completed query-bound ALL_WORDS/STARTS_WITH/EXACT_MATCH charity grids; profile URLs belong to search rows; issued SL/EX and unissued applications; optional document filing history. Guarded detail URL registration belongs to the current owned connector job. No portal migration demonstrated; master session handoff defect and separately verified EX000186 source warning."
-    },
-    {
-      "state": "ND",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-29T03:09:26.543000+00:00",
-      "baseline_manifest": "testing/fixtures/nd-alias-office-20261229/PROVENANCE.json",
-      "source_contract": "Official FirstStop contains-name public search with active-only disabled, complete result rows and selected public registration number/detail. Two original response formats retained. No source schema migration demonstrated; alias ownership was incorrectly inferred by master matching."
-    },
-    {
-      "state": "NH",
       "status": "not_cataloged",
       "last_verified_capture_at": null,
       "baseline_manifest": null
+    },
+    {
+      "state": "ND",
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
+    },
+    {
+      "state": "NH",
+      "status": "cataloged_source_contract_replay",
+      "last_verified_capture_at": "2026-12-29T13:56:32.568456+00:00",
+      "baseline_manifest": "docs/registry-source-baselines/source-recovery-20261229.json",
+      "baseline_state": "NH",
+      "original_evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229",
+      "last_contract_verified_at": "2026-12-29T16:41:14.838618+00:00",
+      "source_search_url": "https://mm.nh.gov/files/uploads/doj/remote-docs/registered-charities.pdf",
+      "fresh_live_product_validation": "pending",
+      "limitations": [
+        "Source acquisition dates/provenance are in the original immutable captures. Local replay is not a fresh search for every organization.",
+        "No automatic source monitor configured."
+      ]
     },
     {
       "state": "NJ",
@@ -193,34 +211,19 @@
       "limitations": [
         "Portal migration time unknown.",
         "Catalog entry is source evidence, not a passed full state validation gate."
-      ],
-      "additional_regressions": [
-        "testing/fixtures/nj-retired-comment-20261227/manifest.json"
-      ],
-      "latest_product_contract_review": {
-        "at": "2026-12-28T04:13:36.035706+00:00",
-        "portal_migration_demonstrated": false,
-        "repair": "Observed Retired standing retained in customer comments; selected source status and evidence unchanged."
-      }
+      ]
     },
     {
       "state": "NM",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-29T04:32:13.209Z",
-      "baseline_manifest": "testing/fixtures/nm-current-history-20261229/PROVENANCE.json",
-      "source_contract": {
-        "search": "Exact FEIN public search; completed results followed to EIN-bound CharityDetail.aspx?FEIN=",
-        "detail": "Same-EIN organization header, three-column Status History (Tax Year, Registration Details, Status Date), Financial Information periods",
-        "submission": "Original /coros/getregdoc.aspx?RegNumber= document for latest submitted history row; not a substitute for newer extensions"
-      },
-      "change_cause": "Native capture stops above current history; full current response was already present. No portal migration established."
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
     },
     {
       "state": "NV",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-27T21:26:50.015Z",
-      "baseline_manifest": "testing/fixtures/nv-competing-scope-20261227/manifest.json",
-      "source_contract": "Original query-bound ORION search rows and complete entity details/filing history. Known NT7 business records must enter master identity comparison before vetoing a separate confirmed nonprofit record. No portal migration or source-schema change established."
+      "status": "not_cataloged",
+      "last_verified_capture_at": null,
+      "baseline_manifest": null
     },
     {
       "state": "NY",
@@ -236,23 +239,18 @@
     },
     {
       "state": "OK",
-      "status": "cataloged",
-      "last_verified_capture_at": "2026-12-28T17:57:32.502000+00:00",
-      "baseline_manifest": "testing/fixtures/ok-paired-applications-20261226/manifest.json",
-      "source_contract": "Public charity name search and ASP.NET charityDetail.aspx?id with Name/Status/Address and complete document/type/date/pages history; CharityDocs native PDF packets. Same-date certificates can name one entity while attached applications name different entities/EINs. Two current pairs plus one historical2015 pair retained. No portal migration demonstrated.",
-      "additional_regressions": [
-        "testing/fixtures/ok-certificate-name-field-20261227/manifest.json",
-        "testing/fixtures/ok-former-name-20261227/manifest.json",
-        "testing/fixtures/ok-primary-former-name-20261227/manifest.json",
-        "testing/fixtures/ok-pagination-20261227/manifest.json",
-        "testing/fixtures/ok-issued-ez-20261228/PROVENANCE.json"
-      ],
-      "source_reader_notes": "Original single-line and wrapped certificate names and their printed expirations. Whole-page OCR can drop/misread a legal-name line; bounded anchored native field rereading retains existing confidence and identity requirements. No portal or source format migration demonstrated. Field-completeness audit must require readable latest source dates on returned identity candidates, including competing older/current records. Current/former legal names returned under the same filing number must retain the explicitly labeled current name when planning candidate details; last-row ordering is not identity proof. December27 failure was backend deduplication, not a demonstrated portal change. Direct former-name selection requires both exact names in the same filing card name history; backend-only candidate replay cannot cover this connector acquisition branch.",
-      "latest_product_contract_review": {
-        "at": "2026-12-28T18:11:34.449683+00:00",
-        "portal_migration_demonstrated": false,
-        "repair": "Unique latest Application for Registration - EZ goes through existing issued-certificate, identity, original-evidence and expiration checks. Original italic-year field rereading uses the bounded native OCR reader; no guessed dates or allowance changes."
-      }
+      "status": "cataloged_source_contract_replay",
+      "last_verified_capture_at": null,
+      "baseline_manifest": "docs/registry-source-baselines/source-recovery-20261229.json",
+      "baseline_state": "OK",
+      "original_evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229",
+      "last_contract_verified_at": "2026-12-29T16:41:14.838618+00:00",
+      "source_search_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "fresh_live_product_validation": "pending",
+      "limitations": [
+        "Source acquisition dates/provenance are in the original immutable captures. Local replay is not a fresh search for every organization.",
+        "No automatic source monitor configured."
+      ]
     },
     {
       "state": "OR",

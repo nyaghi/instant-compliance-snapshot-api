@@ -10,7 +10,7 @@ const CCDCSource=(()=>{
  function sameName(a,b,d){return norm(a)===norm(b)||reconcileRequest(d)&&articleKey(a)===articleKey(b);}
 
  function terminalUndated(d){return d?.expiration===''&&['cancelled','canceled','closed','withdrawn','revoked','expired'].includes(String(d.raw_status||'').toLowerCase());}
- function valid(d){return d?.state==='DC'&&d.operation==='detail'&&d.url===SEARCH&&/^\d{9}$/.test(d.ein)&&/^[a-f0-9]{32}$/.test(d.run_id)&&/^\d{4,16}$/.test(d.identifier)&&typeof d.name==='string'&&d.name.length>0&&d.name.length<=300&&typeof d.raw_status==='string'&&d.raw_status.length>0&&d.raw_status.length<=100&&(/^\d{4}-\d\d-\d\d$/.test(d.expiration)||terminalUndated(d))&&Number.isFinite(d.issued_at)&&Number.isFinite(d.expires_at)&&d.expires_at>d.issued_at&&(!Object.hasOwn(d,'deadline_schema')||d.deadline_schema===1)&&d.expires_at-d.issued_at<=(d.deadline_schema===1?300.1:60.1)&&Date.now()/1000>=d.issued_at-5&&Date.now()/1000<d.expires_at&&(!Object.hasOwn(d,'boss_reconcile_schema')||reconcileRequest(d));}
+ function valid(d){return d?.state==='DC'&&d.operation==='detail'&&d.url===SEARCH&&/^\d{9}$/.test(d.ein)&&/^[a-f0-9]{32}$/.test(d.run_id)&&/^\d{4,16}$/.test(d.identifier)&&typeof d.name==='string'&&d.name.length>0&&d.name.length<=300&&typeof d.raw_status==='string'&&d.raw_status.length>0&&d.raw_status.length<=100&&(/^\d{4}-\d\d-\d\d$/.test(d.expiration)||terminalUndated(d))&&Number.isFinite(d.issued_at)&&Number.isFinite(d.expires_at)&&d.expires_at>d.issued_at&&(!Object.hasOwn(d,'deadline_schema')||d.deadline_schema===1)&&d.expires_at-d.issued_at<=(d.deadline_schema===1?300.1:60.1)&&Date.now()/1000>=d.issued_at-5&&(Date.now()/1000<d.expires_at||(d.inspection_snapshot_schema===1&&d.deadline_schema===1&&Number.isFinite(d.archive_expires_at)&&d.archive_expires_at>d.expires_at&&d.archive_expires_at<=d.issued_at+120.1&&Date.now()/1000<d.archive_expires_at))&&(!Object.hasOwn(d,'boss_reconcile_schema')||reconcileRequest(d));}
  function fields(url,text,d){
   if(!DETAILS.includes(url)||typeof text!=='string'||text.length>20000||/user validation required|recaptcha timeout|verify you are human|access denied/i.test(text))return null;
   const end=text.includes('Licensee Information')?'Licensee Information':'Registered/Resident Agent Information';
@@ -313,6 +313,15 @@ const CCDCSource=(()=>{
   const {corporate_continuity_schema,corporate_continuity_candidate,corporate_link_proof,...base}=d;return {...base,...c};
  }
  async function capture(d,sender,signal){
+  if(d?.inspection_snapshot_schema===1){
+   if(signal?.aborted)return {ok:false,request:d,reason:'source_cancelled'};
+   const saved=typeof CCDCBossDiscovery!=='undefined'?CCDCBossDiscovery.takeInspectedSnapshot(d,sender):null;
+   if(saved)return saved;
+   // Archival acknowledgement may outlive acquisition. A missing cache never
+   // authorizes another source query after the original 90-second deadline.
+   if(!valid(d)||d.expires_at*1000-Date.now()<8000)
+    return {ok:false,request:d,reason:'inspection_snapshot_unavailable'};
+  }
   if(d?.corporate_continuity_schema===2){
    let next;try{next=linkedRequest(d);}catch(e){return {ok:false,reason:e.message};}
    const current=await captureOne(next,sender,signal,30000,true,d.corporate_link_proof);

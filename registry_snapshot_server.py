@@ -4502,10 +4502,12 @@ def hi_public_filing_period(page, ein: str) -> dict:
         return {"ein": canonical_ein_digits(ein), "state_source_url": page.url,
                 "period_unconfirmed": True,
                 "period_read_failure": "Hawaii shows no annual-return tax-year label; registration document years do not establish a filing period."}
-    label = max(labels); deadline = time.monotonic() + 80.0
+    # In the retained 100-organization cohort p95 was 24.33s. Bound optional
+    # period enrichment at 30s; the exact-EIN registration remains independent.
+    label = max(labels); deadline = time.monotonic() + 30.0
     read_failure = ""
     try:
-        evidence = hi_attachment_period(source, ein, label, min(deadline - 8.0, time.monotonic() + 72.0))
+        evidence = hi_attachment_period(source, ein, label, deadline - 8.0)
     except FilingPeriodReadIncomplete as exc:
         evidence = {}; read_failure = str(exc)
     if evidence:
@@ -35255,11 +35257,9 @@ def load_ky_snapshot_records() -> list[tuple[str, str, str, str]]:
     path = weekly_asset("KY", "downloadable-data/KY-records.json")
     if path is not None:
         return json.loads(path.read_text(encoding="utf-8"))
-    # The live loader owns the bounded cache. Never fall back to an undated embedded list.
-    records = load_ky_live_pdf_records()
-    if len(records) < 1000:
-        raise RuntimeError("Kentucky weekly data is unavailable/stale and the live PDF could not be verified")
-    return records
+    # Full PDF acquisition/parsing belongs to maintenance, not a timed customer
+    # lookup. An expired paired dataset proves no registration conclusion.
+    raise RuntimeError("Kentucky verified weekly source is unavailable; refresh required before this lookup")
 
 
 def ky_parse_pdf_table_records(pdf_bytes: bytes) -> list[tuple[str, str, str, str]]:

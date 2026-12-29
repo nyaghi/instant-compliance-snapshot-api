@@ -1,0 +1,1417 @@
+{
+  "organization": {
+    "name": "VASSAR COLLEGE",
+    "ein": "141338587"
+  },
+  "query": "VASSAR COLLEGE",
+  "mode": "Local parser replay of independently captured consecutive official pages, not fresh live verification",
+  "pages": [
+    {
+      "index": 1,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556673.727,
+      "rows": [
+        {
+          "id": "4312684827",
+          "name": "MESSIAH COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312383503",
+          "name": "BARNARD COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312806989",
+          "name": "MARIST COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312417530",
+          "name": "LASELL COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4313969645",
+          "name": "AUSTIN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313808249",
+          "name": "AUSTIN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312377392",
+          "name": "BEREA COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312382083",
+          "name": "BRYAN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312326057",
+          "name": "BRYAN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312842211",
+          "name": "DEAN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312517205",
+          "name": "URSINUS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313511566",
+          "name": "ZAYTUNA COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312715604",
+          "name": "WILSON COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312821976",
+          "name": "ALVERNO COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312820412",
+          "name": "REGIS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 2
+    },
+    {
+      "index": 2,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556674.495,
+      "rows": [
+        {
+          "id": "4312240022",
+          "name": "DAVIDSON COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION DAVIDSON NC",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312993203",
+          "name": "ITHACA COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312469492",
+          "name": "ITHACA COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4314007108",
+          "name": "KING'S COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313886426",
+          "name": "HOPE COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312089209",
+          "name": "GORDON COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION WENHAM MA",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312542256",
+          "name": "ALBION COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312431504",
+          "name": "BRYN MAWR COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312422421",
+          "name": "MILLS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312463265",
+          "name": "SIMMONS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4312345390",
+          "name": "KALAMAZOO COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312503670",
+          "name": "KENYON COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312276277",
+          "name": "WHEATON COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312775535",
+          "name": "WESTMINSTER COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313008143",
+          "name": "ST. OLAF COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 3
+    },
+    {
+      "index": 3,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556675.481,
+      "rows": [
+        {
+          "id": "4312120870",
+          "name": "SWARTHMORE COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312461018",
+          "name": "ROLLINS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312600355",
+          "name": "MERRIMACK COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312554543",
+          "name": "NICHOLS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312890282",
+          "name": "OBERLIN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312775608",
+          "name": "CORNELL COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313939671",
+          "name": "RALSTON COLLEGE, INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312384095",
+          "name": "GOUCHER COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313900503",
+          "name": "MCPHERSON COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312457470",
+          "name": "CEDAR CREST COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312130060",
+          "name": "CARLETON COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312524230",
+          "name": "CANCER FOR COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312354430",
+          "name": "CALVERT HALL COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312929860",
+          "name": "COLBY-SAWYER COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313855638",
+          "name": "TRIAL LAWYERS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 4
+    },
+    {
+      "index": 4,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556676.331,
+      "rows": [
+        {
+          "id": "4313228622",
+          "name": "LAKE FOREST COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312345326",
+          "name": "THOMAS AQUINAS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313789871",
+          "name": "LUTHER CLASSICAL COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512288472",
+          "name": "CRYSTAL COLLIE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "FINE LINE COMMUNICATIONS LTD. WINNIPEG MB"
+        },
+        {
+          "id": "4312354026",
+          "name": "LEWIS & CLARK COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313188666",
+          "name": "STERLING COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512470961",
+          "name": "VASIA TEREY ROC JONES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4312732743",
+          "name": "EMMAUS BIBLE COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312264592",
+          "name": "ST. JOSEPH COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4312271973",
+          "name": "THE AMERICAN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312581993",
+          "name": "COLUMBIA COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312378329",
+          "name": "GROVE CITY COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312412138",
+          "name": "GUSTAVUS ADOLPHUS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312010708",
+          "name": "GIRARD COLLEGE ALUMNI",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION PHILADELPHIA PA",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512523934",
+          "name": "ZACKARY SCOTT CAGLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PUBLIC SAFETY, INC. MINNEAPOLIS MN"
+        }
+      ],
+      "has_next": true,
+      "next_page": 5
+    },
+    {
+      "index": 5,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556678.059,
+      "rows": [
+        {
+          "id": "4312511539",
+          "name": "ENDICOTT COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312691628",
+          "name": "ST. JOHN'S COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300627112",
+          "name": "MEHARRY MEDICAL COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION NASHVILLE TN",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312702465",
+          "name": "ALLEGHENY COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312984677",
+          "name": "PANHANDLE BIBLE COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312169700",
+          "name": "CARROLL COLLEGE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION WAUKESHA WI",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312032678",
+          "name": "PATRICK HENRY COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION PURCELLVILLE VA",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312120767",
+          "name": "PATRICK HENRY COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312251894",
+          "name": "GLOBAL WATER CHALLENGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION WASHINGTON DC",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312929816",
+          "name": "MOUNT ALOYSIUS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312321710",
+          "name": "OZARK BIBLE COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313079185",
+          "name": "VALENCIA COLLEGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313774461",
+          "name": "VASSAR BROTHERS HOSPITAL FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512764764",
+          "name": "KRYSTAL COLLETTE SMITH",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TELEFUND, INC. BOSTON MA"
+        },
+        {
+          "id": "4512504252",
+          "name": "THOMAS LAWRENCE COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MERCHANDISE PICKUP SERVICE, INC. HOUSTON TX"
+        }
+      ],
+      "has_next": true,
+      "next_page": 6
+    },
+    {
+      "index": 6,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556679.007,
+      "rows": [
+        {
+          "id": "4313938373",
+          "name": "AMERION COLLEGE, INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312461138",
+          "name": "THE COLORADO COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313016247",
+          "name": "THE BARUCH COLLEGE FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313504441",
+          "name": "BAYLOR COLLEGE OF MEDICINE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312226311",
+          "name": "THE KING'S COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION NEW YORK NY",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313000808",
+          "name": "THE KING'S COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512508172",
+          "name": "VALERIE LYNNE COLLIS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "CAPITOL RESOURCES, INC. BROOKLYN IA"
+        },
+        {
+          "id": "4312712360",
+          "name": "CHESTNUT HILL COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312247045",
+          "name": "TRUSTEES OF TUFTS COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512604476",
+          "name": "JESSE COLLINS DUKE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512734803",
+          "name": "JESSE COLLINS DAKE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4512818706",
+          "name": "JESSE COLLINS DUKE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512922421",
+          "name": "JESSE COLLINS DUKE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512550278",
+          "name": "JESSE COLLINS DUKE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4312582985",
+          "name": "HOLY CROSS COLLEGE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 7
+    },
+    {
+      "index": 7,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556679.959,
+      "rows": [
+        {
+          "id": "4312264580",
+          "name": "ECKERD COLLEGE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300597776",
+          "name": "KENTUCKY CHRISTIAN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION GRAYSON KY"
+        },
+        {
+          "id": "4512499426",
+          "name": "ERICA COLLEEN PREVOS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312846374",
+          "name": "ROCKY MOUNTAIN COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512489209",
+          "name": "MATTHEW RAY COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "DONOR SERVICES GROUP, LLC LOS ANGELES CA"
+        },
+        {
+          "id": "4312549012",
+          "name": "AMERICAN CHRISTIAN COLLEGE INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312149241",
+          "name": "AMERICAN INDIAN COLLEGE FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512499263",
+          "name": "KAREN COGSWELL",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "INFOCISION, INC. AKRON OH"
+        },
+        {
+          "id": "4312670143",
+          "name": "WORLD CHALLENGE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300649117",
+          "name": "THURGOOD MARSHALL COLLEGE FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512375136",
+          "name": "PATRICIA LEE COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        },
+        {
+          "id": "4512563670",
+          "name": "CHRISTEN COLLEEN GRAYSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COURTESY CALL, INC. NV"
+        },
+        {
+          "id": "4512563724",
+          "name": "CHRISTEN COLLEEN GRAYSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "DONOR RELATIONS, LLC WILMINGTON DE"
+        },
+        {
+          "id": "4313935493",
+          "name": "POTSDAM COLLEGE FOUNDATION INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512257375",
+          "name": "SHANEL RITA CHOLAGH",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        }
+      ],
+      "has_next": true,
+      "next_page": 8
+    },
+    {
+      "index": 8,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556680.915,
+      "rows": [
+        {
+          "id": "4512873295",
+          "name": "CARLOS LOPEZ",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COMMSENSE, LLC AGUADILLA PR"
+        },
+        {
+          "id": "4312403927",
+          "name": "OKLAHOMA COLLEGE BOWL, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512581430",
+          "name": "CYNTHIA COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TSM DONOR ENGAGEMENT TEAM, INC FREEDOM PA"
+        },
+        {
+          "id": "4512554880",
+          "name": "ADRIAN DEANGELO COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4312649964",
+          "name": "STONEHILL COLLEGE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312712362",
+          "name": "PAN MASSACHUSETTS CHALLENGE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312730471",
+          "name": "BROWARD COLLEGE FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313550581",
+          "name": "NEW YORK MEDICAL COLLEGE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512331775",
+          "name": "DANNY L. COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512422345",
+          "name": "DANNY L. COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512469161",
+          "name": "DANNY L. COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512546129",
+          "name": "DANNY L. COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TSM DONOR ENGAGEMENT TEAM, INC FREEDOM PA"
+        },
+        {
+          "id": "4313188071",
+          "name": "ROSE STATE COLLEGE FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512873308",
+          "name": "CARLOS ACEVEDO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COMMSENSE, LLC AGUADILLA PR"
+        },
+        {
+          "id": "4312563660",
+          "name": "PURCHASE COLLEGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 9
+    },
+    {
+      "index": 9,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556681.976,
+      "rows": [
+        {
+          "id": "4512660903",
+          "name": "HUNTER ROSE COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4512458401",
+          "name": "PAUL JOSEPH GOELLER III",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TELEFUND, INC. MA"
+        },
+        {
+          "id": "4512547886",
+          "name": "RITA VASSER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "INFOCISION, INC. AKRON OH"
+        },
+        {
+          "id": "4313241087",
+          "name": "COURAGE FOR LIFE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512016466",
+          "name": "MATTHEW GEORGE COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SAFETY AWARENESS, INC. SAINT PAUL MN"
+        },
+        {
+          "id": "4513808060",
+          "name": "ASHLEY LYNN COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513917156",
+          "name": "ASHLEY LYNN COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312847379",
+          "name": "VASCULAR BIRTHMARKS FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512499517",
+          "name": "RANDALL COLLINS KING",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "CHARITY PROMOTIONS, INC. BIRMINGHAM AL"
+        },
+        {
+          "id": "4512318082",
+          "name": "ANTHONY COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PDR II INC NEWTON MA"
+        },
+        {
+          "id": "4512362424",
+          "name": "ANTHONY COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PDR II, INC. NEWTON MA"
+        },
+        {
+          "id": "4512705620",
+          "name": "ASHLEY MICHELLE CORCEL",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STATEWIDE APPEAL, INC. DENTON TX"
+        },
+        {
+          "id": "4312515300",
+          "name": "NORTHWEST COLLEGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512983833",
+          "name": "CARMENCITA CROWELLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "NATIONAL FUNDRAISING MANAGEMENT, INC. HOPKINS MN"
+        },
+        {
+          "id": "4512765140",
+          "name": "CARMENCITA CROWELLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "NATIONAL FUNDRAISING MANAGEMENT, INC. HOPKINS MN"
+        }
+      ],
+      "has_next": true,
+      "next_page": 10
+    },
+    {
+      "index": 10,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556682.995,
+      "rows": [
+        {
+          "id": "4512623932",
+          "name": "CARMENCITA CROWELLE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "NATIONAL FUNDRAISING MANAGEMENT, INC. HOPKINS MN"
+        },
+        {
+          "id": "4512032368",
+          "name": "CHARLES COLLINS SR.",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "LAS, LLC WASHINGTON DC"
+        },
+        {
+          "id": "4300713761",
+          "name": "GIRARD COLLEGE DEVELOPMENT FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION PHILADELPHIA PA",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300598684",
+          "name": "MURRAY STATE COLLEGE FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION TISHOMINGO OK",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312101221",
+          "name": "AMERICAN COLLEGE OF SURGEONS FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313999475",
+          "name": "AMERICAN COLLEGE OF SURGEONS FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4513807651",
+          "name": "CARLOS VAN TURNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512499340",
+          "name": "CHELSEA GURLEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512550248",
+          "name": "CHELSEA GURLEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4312563500",
+          "name": "WILLIAMSON COLLEGE OF THE TRADES",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312395363",
+          "name": "SCHOOLCRAFT COLLEGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312601976",
+          "name": "DES MOINES AREA COMMUNITY COLLEGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312205063",
+          "name": "AMERICAN COLLEGE OF ENDOCRINOLOGY",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312924141",
+          "name": "CORTLAND COLLEGE FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4314008531",
+          "name": "AMERICAN COLLEGE OF PEDIATRICIANS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 11
+    },
+    {
+      "index": 11,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556683.92,
+      "rows": [
+        {
+          "id": "4312162826",
+          "name": "ASSOCIATION OF AMERICAN COLLEGES & UNIVERSITIES",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313903050",
+          "name": "YOUTH CHALLENGE WEST, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312047228",
+          "name": "THUNDERBIRD CHALLENGE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION PRYOR OK",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312463500",
+          "name": "ASSOCIATION OF AMERICAN MEDICAL COLLEGES",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312458088",
+          "name": "CLOVES SYNDROME COMMUNITY",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512020102",
+          "name": "CLAYTON JOHN CELLEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SAFETY AWARENESS, INC. SAINT PAUL MN"
+        },
+        {
+          "id": "4512454311",
+          "name": "CARLOS IVAN SALVATIERRA DURAN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512499273",
+          "name": "CARLOS LEWIS ALEAZAR",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312337263",
+          "name": "THE EVERGREEN STATE COLLEGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312827300",
+          "name": "NATIONAL COLLEGE ADVISING CORPS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512922388",
+          "name": "CHELSEA JOYCE GAARDER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513290825",
+          "name": "CHELSEA JOYCE GAARDER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513807867",
+          "name": "CHELSEA JOYCE GAARDER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312466047",
+          "name": "COLON CANCER CHALLENGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4412314507",
+          "name": "COVENANT CALLS, LLC",
+          "entityType": "Professional Fund Raiser",
+          "relatedParty": "LOCATION SEEKONK MA"
+        }
+      ],
+      "has_next": true,
+      "next_page": 12
+    },
+    {
+      "index": 12,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798556684.889,
+      "rows": [
+        {
+          "id": "4512694209",
+          "name": "ALEXANDRA CRIMSON LACE COLLINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "THE FUNDRAISING GROUP, INC. RED BANK NJ"
+        },
+        {
+          "id": "4313845645",
+          "name": "VERSA K-9 FOR VETS NE OKLA",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312948995",
+          "name": "AMERICAN COLLEGE HEALTH ASSOCIATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312141027",
+          "name": "AMERICAN COLLEGE OF PHYSICIANS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512097175",
+          "name": "CARLOS DOUGLAS TOMS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4312464193",
+          "name": "ST. MARY'S COLLEGE OF MARYLAND FOUNDATION, INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312360314",
+          "name": "TEACHERS COLLEGE, COLUMBIA UNIVERSITY",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312837065",
+          "name": "ALL IN CHALLENGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312856008",
+          "name": "NATIONAL ASSOCIATION FOR COLLEGE ADMISSION COUNSELING",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313391748",
+          "name": "AMERICAN COLLEGE OF CHEST PHYSICIANS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312808594",
+          "name": "COMMAND AND GENERAL STAFF COLLEGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300600108",
+          "name": "WESTERN OKLAHOMA STATE COLLEGE FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313270222",
+          "name": "AMERICAN ASSOCIATION OF COLLEGES FOR TEACHER EDUCATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512280198",
+          "name": "BREANNA CALISE BUCHANAN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES DEARBORN MI"
+        }
+      ],
+      "has_next": false,
+      "next_page": null
+    }
+  ],
+  "provenance": [
+    {
+      "page": 1,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page01.html",
+      "original_sha256": "8a48b43418c6cf825d7418c6cdfc50557ee499dc4334271ec4679cbcd5205b06",
+      "fixture": "page01.html",
+      "fixture_sha256": "45799edc2e74be2942f8cc4a2571fc084dadeb4c66fb9ac6c1fa72ef0c91a41d",
+      "captured_at": "2026-12-29T15:04:33.727Z"
+    },
+    {
+      "page": 2,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page02.html",
+      "original_sha256": "6746e36823a5dc65bfedaf996768314c39115cf5385aa0e2adb014e668d30604",
+      "fixture": "page02.html",
+      "fixture_sha256": "3a5f59ec3193c24d80ef517c88d33dedb9f0f8eaa52ec8edaaa7bfa94ffac009",
+      "captured_at": "2026-12-29T15:04:34.495Z"
+    },
+    {
+      "page": 3,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page03.html",
+      "original_sha256": "2f5d7e8b88a861de12c53779ee3909c4386a00466e09f1de8d98bbd67e6e5989",
+      "fixture": "page03.html",
+      "fixture_sha256": "24e5fa7ec0b10b174bc1b853da77540d760df5f831cb499f46dd67ef9dc9c54c",
+      "captured_at": "2026-12-29T15:04:35.481Z"
+    },
+    {
+      "page": 4,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page04.html",
+      "original_sha256": "8fd28a79b56b6720a749efe734fac93ca0c624c245d0799f0ec65c97caa550eb",
+      "fixture": "page04.html",
+      "fixture_sha256": "fa94fb166d4fef29c1f8294bd9da3b8a6ae0e8202826e4383fa45d23484110f3",
+      "captured_at": "2026-12-29T15:04:36.331Z"
+    },
+    {
+      "page": 5,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page05.html",
+      "original_sha256": "4176de086b300eeaa596149e681d4d782caff77684636959547020edb928b588",
+      "fixture": "page05.html",
+      "fixture_sha256": "01fb3c46e7c644406f7c99cb5d9242a97c437dd435f7351adf171213778dc522",
+      "captured_at": "2026-12-29T15:04:38.059Z"
+    },
+    {
+      "page": 6,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page06.html",
+      "original_sha256": "91eb7f9c6f5b15c9035d58d5efb82f6d4131d5b691a2e097299a8bbde3ee700c",
+      "fixture": "page06.html",
+      "fixture_sha256": "2af873c0bf5aa5902b31eb2d3961786246f6cf8e5f480c0c2f780154b0b1407e",
+      "captured_at": "2026-12-29T15:04:39.007Z"
+    },
+    {
+      "page": 7,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page07.html",
+      "original_sha256": "1ceb99f577e9725e24415cef1cce044010272a1533835dba1a4fa7b64a2bb7e9",
+      "fixture": "page07.html",
+      "fixture_sha256": "d3e90595749549e580234793e77ca8d7be1799348c301e49e69c7b7843fc26d8",
+      "captured_at": "2026-12-29T15:04:39.959Z"
+    },
+    {
+      "page": 8,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page08.html",
+      "original_sha256": "3f8b2421e2ac80c5788f2d439db37e6584ce35f5ce5c5459ccc62d7f33dd4fc8",
+      "fixture": "page08.html",
+      "fixture_sha256": "d70c51987b42e3645d0fd6b6ffc229c025d42ecfe16cb17e6b3b83021f7e80e2",
+      "captured_at": "2026-12-29T15:04:40.915Z"
+    },
+    {
+      "page": 9,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page09.html",
+      "original_sha256": "fd752865096a4c131c7ae321b705f3d1eafaad703b06e513934e0160c4cc7ad3",
+      "fixture": "page09.html",
+      "fixture_sha256": "66f4253c6365abe628d42d395642b3de173cffe5e5f0f83640b036921c2c1fde",
+      "captured_at": "2026-12-29T15:04:41.976Z"
+    },
+    {
+      "page": 10,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page10.html",
+      "original_sha256": "3f2303c2673c47aa72d4a9445e216991abc007c42ca89c52afa1473e3c6a0810",
+      "fixture": "page10.html",
+      "fixture_sha256": "bf36f3078105646489ab10338dd273a9dce633b3731b40227a674d739e7f9b26",
+      "captured_at": "2026-12-29T15:04:42.995Z"
+    },
+    {
+      "page": 11,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page11.html",
+      "original_sha256": "fceda6b65c7e8ba03deff627aa82ef2be8ee0df65ac6f714014c454e3c3a88a9",
+      "fixture": "page11.html",
+      "fixture_sha256": "8c555d580539063d3cf3805e57e14a68725296d9a9913005e920f553f8889a63",
+      "captured_at": "2026-12-29T15:04:43.920Z"
+    },
+    {
+      "page": 12,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Vassar-College-exact-term01-page12.html",
+      "original_sha256": "66c79d5c5ca45b506c4442ad03aa813a5e376ca7826fbe6ccbf231bb907e4202",
+      "fixture": "page12.html",
+      "fixture_sha256": "80c0c5805a76a3a5afbb70bfa5359e8b81a23e5d167ebea98c60cf9315f721a0",
+      "captured_at": "2026-12-29T15:04:44.889Z"
+    }
+  ],
+  "initial_page": 1,
+  "rewound_to_first": false
+}

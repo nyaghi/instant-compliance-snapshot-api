@@ -1,6 +1,7 @@
 """Bind the public Oklahoma search and its evidence to one staging lookup."""
 from datetime import datetime
 import re
+import json
 import time
 import uuid
 
@@ -418,6 +419,30 @@ def partial_search(scope, outcome, store):
     return search_history.attach(record, result, store=store, now=now)
 
 
+def pagination_complete(receipt, scope):
+    """Require every native result page in order; legacy first pages stay partial."""
+    if 'pagination_schema' not in receipt:
+        return not receipt['paged']
+    pages=receipt.get('pages')
+    if receipt['pagination_schema']!=1 or receipt['paged'] is not True or not isinstance(pages,list) or not 1<=len(pages)<=40:
+        raise ValueError('Oklahoma pagination proof is incomplete.')
+    flattened=[];last_time=scope['issued']-5
+    for index,page in enumerate(pages,1):
+        if (not isinstance(page,dict) or page.get('index')!=index or page.get('url')!=SEARCH_URL
+                or type(page.get('has_next')) is not bool or not isinstance(page.get('rows'),list)
+                or not 1<=len(page['rows'])<=15 or type(page.get('observed_at')) not in (int,float)
+                or not last_time<=page['observed_at']<=min(time.time()+5,scope.get('expires',scope['issued']+600))
+                or page.get('next_page')!=(index+1 if page['has_next'] else None)
+                or index<len(pages) and (not page['has_next'] or len(page['rows'])!=15)):
+            raise ValueError('Oklahoma result-page order or provenance changed.')
+        flattened.extend(page['rows']);last_time=page['observed_at']
+    # Different solicitor/employer rows may legitimately share an identifier
+    # and name. Reject repeated whole pages, not legitimate source rows.
+    if flattened!=receipt['rows'] or len({json.dumps(p['rows'],sort_keys=True) for p in pages})!=len(pages):
+        raise ValueError('Oklahoma result pages are repeated or incomplete.')
+    return pages[-1]['has_next'] is False
+
+
 def finish(master, scope, outcome, *, store=None):
     if scope.get("kind") != "ok-first-pass-v1" or not isinstance(outcome, dict):
         raise ValueError("Invalid Oklahoma search.")
@@ -433,11 +458,15 @@ def finish(master, scope, outcome, *, store=None):
         if not isinstance(row, dict) or row.get("term") != scope["terms"][i] or type(row.get("paged")) is not bool or type(row.get("assisted")) is not bool:
             raise ValueError("The returned Oklahoma search differs from the submitted query.")
         rows = row.get("rows")
-        if not isinstance(rows, list) or len(rows)>200 or row.get("phase") != ("rows" if rows else "empty"):
+        if not isinstance(rows, list) or len(rows)>(600 if row.get('pagination_schema')==1 else 200) or row.get("phase") != ("rows" if rows else "empty"):
             raise ValueError("Oklahoma did not confirm a complete search response.")
+        pagination_complete(row,scope)
         for item in rows:
             if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not 1<=len(item["name"].strip())<=500 or not re.fullmatch(r"\d{1,20}", str(item.get("id",""))):
                 raise ValueError("An Oklahoma result row is incomplete.")
+            if any(k in item and (not isinstance(item[k],str) or len(item[k])>limit)
+                   for k,limit in [('entityType',100),('relatedParty',1000)]):
+                raise ValueError('An Oklahoma source row qualifier is incomplete.')
             if filing_identity_key(item["name"]) == filing_identity_key(scope.get("registry_name") or scope["name"]):
                 matched.append((i,item))
     if outcome.get("phase") == "detail":
@@ -759,7 +788,7 @@ def finish(master, scope, outcome, *, store=None):
     if competing and len(receipts) < len(scope["terms"]):
         raise FilingIdentityReview("The competing Oklahoma filings did not establish the requested identity. "
                                   "The remaining planned searches were not completed.")
-    if any(receipt["paged"] for receipt in receipts):
+    if any(not pagination_complete(receipt,scope) for receipt in receipts):
         # A matching, independently verified filing can establish a positive
         # above. Unrelated first-page rows cannot establish a complete negative
         # while the registry still offers uninspected result pages.
@@ -778,7 +807,8 @@ def finish(master, scope, outcome, *, store=None):
     if filings:
         result["reason_code"] = ("OK_NO_MATCH_ON_THREE_FIRST_PAGES" if len(receipts) == 3
                                  else "OK_NO_MATCH_ON_PLANNED_FIRST_PAGES")
-        result["comments"] = "No matching Oklahoma filing appeared on the first page of any planned search: " + " / ".join(scope["terms"]) + "."
+        result["comments"] = "No matching Oklahoma filing appeared in the completed planned searches: " + " / ".join(scope["terms"]) + "."
+        if any(r.get('pagination_schema')==1 for r in receipts):result['reason_code']='OK_NO_MATCH_ON_COMPLETED_PAGES'
     if rejected:
         result["comments"] += " The following filings showed a different EIN: " + "; ".join(rejected) + "."
     return attach_receipts(scope, receipts, result, store=store)
@@ -791,7 +821,11 @@ def attach_receipts(scope, receipts, result, *, store=None):
     for i, receipt in enumerate(receipts):
         pending=dict(query_id=str(i+1),query=dict(state="OK",operation="search",name=receipt["term"]))
         completed = {**pending,**search_history.complete_receipt(record,pending,{"rows":receipt["rows"]},now)}
-        if receipt["paged"]:
-            completed["search_receipt"]["outcome"] = "First page read; additional result pages not checked"
+        if receipt["paged"] and not pagination_complete(receipt,scope):
+            initial=receipt.get('initial_page')
+            completed["search_receipt"]["outcome"] = (f'Returned page {initial} read; other result pages not checked' if type(initial)is int and initial>1 else "First page read; additional result pages not checked")
+        elif receipt.get('pagination_schema')==1:
+            completed['search_receipt']['outcome']='All '+str(len(receipt['pages']))+' consecutive result pages read'
+            completed['search_receipt']['result_pages']=receipt['pages']
         record["completed"].append(completed)
     return search_history.attach(record,result,store=store,now=now)

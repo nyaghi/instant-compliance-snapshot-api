@@ -13,7 +13,7 @@ function dcBossMessage(request,signal) {
     if(signal?.aborted){abort();return;}
     window.addEventListener('message',receive);signal?.addEventListener('abort',abort,{once:true});
     timer=setTimeout(()=>{cancel();cleanup();resolve({ok:false,request,reason:'source_lookup_deadline'});},
-      Math.max(1,Math.min(90000,request.expires_at*1000-Date.now())));
+      Math.max(1,Math.min(90000,(request.inspection_snapshot_schema===1?request.archive_expires_at:request.expires_at)*1000-Date.now())));
     window.postMessage({channel,direction:'request',id,request},location.origin);
   });
 }
@@ -69,7 +69,9 @@ async function dcBossLookup({apiBase,credentials,name,ein,aliases=[],signal,trac
       const captures=[];
       for(const request of response.requests){
         signal?.throwIfAborted();
-        if(request.expires_at*1000-Date.now()<8000)break;
+        if(request.inspection_snapshot_schema===1
+            ?request.archive_expires_at*1000-Date.now()<1000
+            :request.expires_at*1000-Date.now()<8000)break;
         const capture=await dcBossMessage(request,signal);
         if(capture.ok)captures.push(capture);
         trace?.('DC BOSS original evidence observed',{state:'DC',identifier:request.identifier,captured:capture.ok===true,reason:capture.reason||'',queue_seconds:capture.timing?.queue_seconds,active_seconds:capture.timing?.active_seconds,inspection_handoff_reused:capture.timing?.inspection_handoff_reused,remaining_at_start_seconds:Number.isFinite(capture.navigation_started_at)?request.expires_at-capture.navigation_started_at:undefined});

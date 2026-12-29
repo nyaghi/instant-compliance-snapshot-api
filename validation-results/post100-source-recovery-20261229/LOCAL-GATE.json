@@ -1,0 +1,1556 @@
+{
+  "release": "29.2ACU",
+  "connector_version": "0.6.158",
+  "created_at": "2026-12-29T16:59:35.185639+00:00",
+  "local_gate_passed": true,
+  "states": {
+    "KS": {
+      "qualified_organizations": 100,
+      "passed": true,
+      "mode": "Original official bulk-source replay and queued public boundary",
+      "source_formats": 1,
+      "bulk_source_downloads": 1,
+      "conditions": {
+        "status:Upcoming Filing": 17,
+        "raw_status:Registered": 44,
+        "reviewed_alias_inputs": 45,
+        "status:Not Registered": 48,
+        "completed_negative": 48,
+        "status:Current": 28,
+        "status:Delinquent": 5,
+        "raw_status:Expired": 5,
+        "status:Closed / Withdrawn / Canceled": 2,
+        "raw_status:Withdrawn": 2,
+        "missing_source_expiration": 2,
+        "raw_status:Incomplete": 1
+      },
+      "proof": {
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\KS-FINAL-SOURCE-GATE.json",
+        "sha256": "2683fea424fc719c82a369a3946d7de4e80e436bf829f71d5494e3b5dc84501c"
+      },
+      "limitations": [
+        "Original complete bulk publication replay, not100 new browser searches. Each organization has its own record/query outcome and original native row/full-page evidence.",
+        "EIN-unissued/pagination/browser-confirmation categories are inapplicable to the affected complete bulk-publication path."
+      ]
+    },
+    "NH": {
+      "qualified_organizations": 100,
+      "passed": true,
+      "mode": "Original official bulk-source replay and queued public boundary",
+      "source_formats": 1,
+      "bulk_source_downloads": 1,
+      "conditions": {
+        "status:Upcoming Filing": 59,
+        "raw_status:G": 68,
+        "missing_source_due_date": 0,
+        "reviewed_alias_inputs": 45,
+        "status:Not Registered": 27,
+        "completed_negative": 27,
+        "status:Delinquent": 10,
+        "wrapped_source_row": 5,
+        "raw_status:X": 5,
+        "status:Current": 4,
+        "exact_source_rows_with_full_original_pages": 1
+      },
+      "proof": {
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\NH-FINAL-SOURCE-GATE.json",
+        "sha256": "0aa5995e369c80c3d8b6a8e9aef949de4dfbeeef094afd8e9b9f8791405262ed"
+      },
+      "limitations": [
+        "Original complete bulk publication replay, not100 new browser searches. Each organization has its own record/query outcome and original native row/full-page evidence.",
+        "EIN-unissued/pagination/browser-confirmation categories are inapplicable to the affected complete bulk-publication path."
+      ]
+    },
+    "KY": {
+      "qualified_organizations": 100,
+      "passed": true,
+      "mode": "Original official bulk-source replay and queued public boundary",
+      "source_formats": 1,
+      "bulk_source_downloads": 1,
+      "conditions": {
+        "status:Delinquent": 55,
+        "last_filed_year:2024": 29,
+        "source_DBA": 4,
+        "wrapped_source_row": 35,
+        "reviewed_alias_inputs": 45,
+        "status:Not Registered": 45,
+        "completed_negative": 45,
+        "last_filed_year:2025": 26,
+        "exact_source_rows_with_full_original_pages": 1
+      },
+      "proof": {
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\KY-FINAL-SOURCE-GATE.json",
+        "sha256": "c1e6907dfd5b272e16377e93dfa8485dbf8ec7eca493d41c05c5bf4487f9c1aa"
+      },
+      "limitations": [
+        "Original complete bulk publication replay, not100 new browser searches. Each organization has its own record/query outcome and original native row/full-page evidence.",
+        "EIN-unissued/pagination/browser-confirmation categories are inapplicable to the affected complete bulk-publication path."
+      ]
+    },
+    "HI": {
+      "qualified_organizations": 108,
+      "passed": true,
+      "mode": "Offline complete affected-path replay of each organization original state HTML, native pixels, auxiliary responses and image-bound observed OCR. New critical examples independently captured from official source. Not fresh live CC validation.",
+      "conditions": {
+        "statuses": {
+          "Delinquent": 36,
+          "Current": 27,
+          "Closed / Withdrawn / Canceled": 5,
+          "Exempt": 8,
+          "Upcoming Filing": 32
+        },
+        "raw_standings": {
+          "Active": 103,
+          "Inactive": 5
+        },
+        "source_types": {
+          "Registered": 100,
+          "Exempt": 8
+        }
+      },
+      "proof": {
+        "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\HI-LOCAL-GATE.json",
+        "sha256": "6c2e06e9f050af618c6d02d2f31727bede483d3dc9b0f7adaf4f2f55a63dbaf7"
+      },
+      "limitations": [
+        "The changed optional-period enrichment path requires an already verified exact-EIN registration. No-record and identity-choice routes do not enter this helper.",
+        "Latency/deadline controls are separate supplemental tests, not extra organizations or fresh speed measurements."
+      ]
+    },
+    "DC": {
+      "qualified_organizations": 100,
+      "additional_reported_organization": "223849199",
+      "passed": true,
+      "mode": "Original own search/detail/profile/native-image replay; actual master selection, archive and signed decisions with controlled late acknowledgement. Not fresh live product validation.",
+      "conditions": {
+        "completed_source_organizations": 100,
+        "original_native_images": 55,
+        "signed_candidate_decisions": 4,
+        "cache_transport_organizations": 53,
+        "portable_source_cache_cases": 4,
+        "reported_case_fullpath": true
+      },
+      "proofs": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\DC-FINAL-FULLPATH-REPLAY.json",
+          "sha256": "e9f6a37498fdbce90889d619c28486d6a11a84e3368f2089987be89712e0ee48"
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\DC-FINAL-CACHE-53.json",
+          "sha256": "d49d5c326f4efb52da34b861d19d861ff993a7d0c0ea1c6693e0cc6290b589f4"
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\DC-reported-fullpath\\REPORT.json",
+          "sha256": "f0236facfd673486cf7d04cca85c78ec67f5c7148b6f553a1129a7b52a26f7c9"
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\dc-stetson-address-20261228\\SOURCE-PDF-FIELD-AUDIT-FINAL.json",
+          "sha256": "e8c162341c607f4382f138505d418d6c41d49da5a9efca6d9c72a2c14e27c6ea"
+        }
+      ],
+      "limitations": [
+        "The earlier city-line matching coverage field in the retained replay summary concerns the already approved preceding matching change. This repair changes snapshot transport only; master identity policy is unchanged.",
+        "Original55 JPEG image archives retain their previously completed source-field/readability audit. The reported original PNG is preserved byte-for-byte; its existing PDF preview conversion was separately visually reviewed."
+      ]
+    },
+    "OK": {
+      "qualified_organizations": 100,
+      "passed": true,
+      "mode": "Own native source acquisition/parser replay, full current master, actual assembled client/recovery and signed decisions; modeled worker navigation clocks, not fresh live product validation.",
+      "conditions": {
+        "statuses": {
+          "Current": 47,
+          "Unable to Confirm": 16,
+          "Upcoming Filing": 21,
+          "Delinquent": 11,
+          "Closed / Withdrawn / Canceled": 2,
+          "Not Registered": 3
+        },
+        "source_reasons": {
+          "OK_VERIFIED_CERTIFICATE": 78,
+          "OK_FILING_IDENTITY_REVIEW": 16,
+          "OK_TERMINAL_FILING_STATUS": 2,
+          "OK_EXPIRED_WITH_HISTORICAL_NOTICE": 1,
+          "OK_NO_MATCH_ON_COMPLETED_PAGES": 3
+        },
+        "critical_paginated_organizations": 3,
+        "actual_complete_query_plans": 3,
+        "native_pages": 76,
+        "excluded_adverse_source_organizations": 22
+      },
+      "qualified_cases": [
+        {
+          "ein": "860481941",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\001\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "51fb0a51b450dad3b4b5a13b87c899ab8492b71b0dacee7bbc27124524c36cd4"
+          }
+        },
+        {
+          "ein": "362934689",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\003\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "25f77d0e609f1b3a7035a731f5849912c46d45236b39d1a94fdd1aceb54956ae"
+          }
+        },
+        {
+          "ein": "520976257",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\004\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "2479c266d613eb03c6b6428b1968dacf0a5680a79ba843acf644b627b0a140f4"
+          }
+        },
+        {
+          "ein": "237235671",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\005\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "43ef870424be514d9a14cb084bdc3615c35c2ef904d7f6ff956d1715bfd872db"
+          }
+        },
+        {
+          "ein": "941730465",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\006\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "24f9fa316d658d7cb64df6072911cd7b2cf21db2fff10b78bafcbbaecfdd0451"
+          }
+        },
+        {
+          "ein": "237169265",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\007\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "ceb14f4d28274e2fac12085ae88d41f52eb7976678a1282147bf6834289d69fa"
+          }
+        },
+        {
+          "ein": "840865803",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\008\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "7087e68ba5ea824e2234e932a78f7ddc54d353d4940f41d26350b474f391c852"
+          }
+        },
+        {
+          "ein": "273990987",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\009\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "ff78dd8c2a1404902f18a3c47157e23a51e8ba8ab77f79d56aa0de769dbe86dd"
+          }
+        },
+        {
+          "ein": "203588745",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\010\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "4265b72a832587da018bb204c83eddd0a8be21a3085608e7bf76f06b9130289d"
+          }
+        },
+        {
+          "ein": "810421425",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\011\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "2b8ec3cbe55e2b4eb41fea18e8b62a22eb925e71e29b14e53fe6789f3e5496ff"
+          }
+        },
+        {
+          "ein": "381612715",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\012\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "09e1213717a8ff33d0b9c48f2940b998f35f07dd80a943477358f16798060235"
+          }
+        },
+        {
+          "ein": "541517707",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\013\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "040f14f7453477a9d5de3cbe812d3d00916ef321b0b6f7cef594882890189371"
+          }
+        },
+        {
+          "ein": "200058563",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\014\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "83a3e222d5911c99ff1e0acc2c2c5673a4c97395480a29826dafe19d64d1b287"
+          }
+        },
+        {
+          "ein": "043534407",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\015\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "913b67b02f6e83ec3a15edfa0d90d6537a4b38d2b0849cbc6b49f409ce5bf6ac"
+          }
+        },
+        {
+          "ein": "520901863",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\018\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "4575284f9162aaf6eb39a689c3a9a2b7798a4ceef5cf19e0b9672f990b7aa845"
+          }
+        },
+        {
+          "ein": "132535763",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\019\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "1f191b6cd44b382f787bbc4d01922c5ed8f6e65c4fff6da00dbc61f7d6cf89a1"
+          }
+        },
+        {
+          "ein": "953964928",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\020\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "7424bc73c98cd07601abfb197eeb0f04c6ec37b2c52b36a44b6fa671ea608535"
+          }
+        },
+        {
+          "ein": "581974410",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\021\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "5dbbd23ac898531da02283de5d33623058805287856577c96125297b00cebed4"
+          }
+        },
+        {
+          "ein": "371665745",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\022\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "000a78060433e6bad86ad5aac8c244c783b32a338abd9a75bd749972e61a6781"
+          }
+        },
+        {
+          "ein": "043243004",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\023\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "b01b0f0e9053a4a81e7b6f445bb441749c61ecc9a6352b1923cf40d7fc40f7b7"
+          }
+        },
+        {
+          "ein": "770480427",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\024\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "823ba15b42da3589013576c09d8748452ca6495e9891e03ec874ea130e62eca4"
+          }
+        },
+        {
+          "ein": "131084135",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\026\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "bc5c98dc97d5f8974156fde47637af887dac2b7356081efd7326b3da6d819c23"
+          }
+        },
+        {
+          "ein": "592551416",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\027\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "28624e21de464d2f64d65a19a796d0ca60a07d2148dfd1eef3803847d3cfc869"
+          }
+        },
+        {
+          "ein": "010885377",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\028\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "607a3d260967e8d7789e167fb182f029a0eacdd06ced767c3b06fd1a92898f97"
+          }
+        },
+        {
+          "ein": "042375956",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\029\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "384e2dc436def958663118de911242c130b72b3421dabcd2c83d064227962db8"
+          }
+        },
+        {
+          "ein": "133541913",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\031\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "4728fca2aa1674b34c3bacfe79c43b28c041c4200bb7aafcbaf0617a5058177c"
+          }
+        },
+        {
+          "ein": "753138664",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\032\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "3d10ad6189eef133e20cf6e7d7e61e27c136e8702cf0529994ef2e885d512b64"
+          }
+        },
+        {
+          "ein": "770568469",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\033\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "21d18ca3cb69dccc9f101879bdbcd696693e6b5f5a65d99eaacd04c9d0801cde"
+          }
+        },
+        {
+          "ein": "813214432",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\034\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "32d291a2692f569119b0c89466bed6cf0faf87299049f15069bbfca6b75c0235"
+          }
+        },
+        {
+          "ein": "860947831",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\035\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "749f1a19881cac635b78c4cb59ef92b1172fc1e79205366d3e2ce595b79e8f73"
+          }
+        },
+        {
+          "ein": "471872676",
+          "status": "Closed / Withdrawn / Canceled",
+          "reason": "OK_TERMINAL_FILING_STATUS",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\036\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "4aae0c4e6176db936f3bd809008694b9117c8c9b2887b6201765beed0d754446"
+          }
+        },
+        {
+          "ein": "260537053",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\037\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "3cccb628a9f963bc9f5d1536781c7592fde3eca0358297a3b6c5a73162f51286"
+          }
+        },
+        {
+          "ein": "830621846",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\038\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "ff19e42f3f6f947375231bdd8946d7c3980e18085578c3ac1320f05ce3150177"
+          }
+        },
+        {
+          "ein": "521955491",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\039\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "6abf5d37b40c2e0ac86a66cc85260e621109256cb5b10876c1aea1318fee80cf"
+          }
+        },
+        {
+          "ein": "237110058",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\040\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "bf4d9ddca3f06576bdf10fff6510d28f971c9413cb39b0241ae67530e5a182d6"
+          }
+        },
+        {
+          "ein": "823980782",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\041\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "91128e486882714742aadad085a5cc917c9d04c2adb64642cde38e5d69ec34d4"
+          }
+        },
+        {
+          "ein": "411558711",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\042\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "5ee22bd93eccc72ee83041c915417cbe31fe09f826891117cf373360c8044ead"
+          }
+        },
+        {
+          "ein": "471614315",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\043\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "f559ba28e3408dbb1a0a90fd1630e9d573e5e7152f947e7d26263f203091d44b"
+          }
+        },
+        {
+          "ein": "872999231",
+          "status": "Closed / Withdrawn / Canceled",
+          "reason": "OK_TERMINAL_FILING_STATUS",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\044\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "5776c964b9f56c98adc5c64e68386144ec33c0b3ad20d3cd41829c1e1a61527d"
+          }
+        },
+        {
+          "ein": "237076117",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\046\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "c98310c2698be3d225d834759a2fe4095cb6a774404ab2194fe5d84c5193656e"
+          }
+        },
+        {
+          "ein": "814770680",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\047\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "356e46f5bcb6a916ace716edfdd8d86841c431406b42b46cad9fe11eb2b987bc"
+          }
+        },
+        {
+          "ein": "231352012",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\048\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "b4cb402494819124c997719b90154dc933a9f26ff9051a774977f70e99c6c124"
+          }
+        },
+        {
+          "ein": "530204661",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\049\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "5427d6d204f3061d0d5d468384346e205c44054b81caf60260ef26e4117bff99"
+          }
+        },
+        {
+          "ein": "850979995",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\050\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "ac83b705ef8a16be2c37267ef6a1138a012cff27a4f49ecec20e1bd5d1f90c16"
+          }
+        },
+        {
+          "ein": "530193361",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\051\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "74216ee1c84b4fccdc54473335c69981c7ea02a0825c4e5a02cfb871c093cf12"
+          }
+        },
+        {
+          "ein": "951690977",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\052\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "a05a093fcf7979b672073e37eddee5c8b5d95d14f003387b3da4dc399d58721e"
+          }
+        },
+        {
+          "ein": "546063408",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\053\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "17788d0544e9a3be05c77ef8fa3c619557b066a41418e283459e3eaf175c2280"
+          }
+        },
+        {
+          "ein": "042103604",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\054\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "68247de7dd73c643e8efcd45b9b603e11c714e9cb5992eda5d0d793c812adc2a"
+          }
+        },
+        {
+          "ein": "042103881",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\055\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "7b73ce43e6fa5b4011d52e18fd84a0f28c89cfec720acd79dcac4ee64b0aff84"
+          }
+        },
+        {
+          "ein": "510454157",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\056\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "89baa14c36a9b2bf9c0d2a6b0a6b35d2ab75afe56f0182382c53a5fcf6aa5878"
+          }
+        },
+        {
+          "ein": "223053747",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\058\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "cbdfd5875ab843aeade1d065c20de09b3db44f2e024035409763ec4f51cb6d84"
+          }
+        },
+        {
+          "ein": "271228232",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\060\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "4903aafc1ec13350718e99d26f9175e9b59556f3b3315f9cd6619ea9033249fb"
+          }
+        },
+        {
+          "ein": "870694180",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\061\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "1faaf27910c30f3a4173321f4c80365368402e90ea85d72a3024cd7e591b527d"
+          }
+        },
+        {
+          "ein": "582366765",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\066\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "7e5382119b2224771ab3ba8577b36aec9d71daffc7071f5d682ad00acad9c9cc"
+          }
+        },
+        {
+          "ein": "363003308",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\067\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "0fd321725efeaa55bbd369de14656d820121302e7810c4b03e29e216a35aaa86"
+          }
+        },
+        {
+          "ein": "872605065",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\068\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "2ebf0d2cfbcedb121c965f114d8cb423bd902980fcd592606f63c31578edcbdb"
+          }
+        },
+        {
+          "ein": "832985088",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\069\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "6135194388b17a7b94c5e62905af8f2a3f5b1335afb1126aec30b8bf776b208e"
+          }
+        },
+        {
+          "ein": "546001718",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\073\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "82ce9f7d5e1c4b25d1a53b57a5d1b376f8a0435eb542ad8ecdba8a216f91a7c9"
+          }
+        },
+        {
+          "ein": "042103567",
+          "status": "Delinquent",
+          "reason": "OK_EXPIRED_WITH_HISTORICAL_NOTICE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\075\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "14a9bb98902641c5e96d351f38ddbc6a765c40ba9beb207d0f421d4b70998d2f"
+          }
+        },
+        {
+          "ein": "271723872",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\076\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "db541b22e16daee5299c0d408c39f861a8336813f244a3db5ebb6eec19070e38"
+          }
+        },
+        {
+          "ein": "650403969",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\077\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "b4319b06e9e36ce49513831fa11cf178fef7496724668a9807110829ebb3b113"
+          }
+        },
+        {
+          "ein": "133970940",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\079\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "84b4a14b48b48d9f03d2791e85059363aeb45533b62ca53a3420ebb675862419"
+          }
+        },
+        {
+          "ein": "451256761",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\080\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "1766f8eeb1c37ebb9cf5bcfc0096b63cc96917bc4f6d7bf9dc0a4ab4f32e0291"
+          }
+        },
+        {
+          "ein": "825406623",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\081\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "e90c1be053b0dde715137b42b712d7605c81ce32f8fd2cec2e7a128180cea8b6"
+          }
+        },
+        {
+          "ein": "934447553",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\083\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "fd8ea9e7de4cf89947ab24bc356781e94b8bcd9f2859bc1e64652b51e3a05227"
+          }
+        },
+        {
+          "ein": "473722575",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\086\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "b5829ebd8768189d02c2d619b5ffe0028b5d942babffe54598ec7162a190dbdd"
+          }
+        },
+        {
+          "ein": "452158585",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\087\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "0bae321cd5feacba97b99fe2c594cfec670133935391b65123270871d7935a9d"
+          }
+        },
+        {
+          "ein": "520853312",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\088\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "e71f6d99695d63538f948deb0ac521d417e5307055a8e3d70b5fb995115d8948"
+          }
+        },
+        {
+          "ein": "521704978",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\089\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "710d314aa2ad88c208e200a47de57239305feaf5e5da53a909c87c2ce4eb2f06"
+          }
+        },
+        {
+          "ein": "813834388",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\090\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "daf2e2ef4818eb53395a61e4948170df08b1f56e4df96d5ce645d08ab94adfc8"
+          }
+        },
+        {
+          "ein": "262851211",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\091\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "1d05310acb0389ce01846e64e625b86e390de20ba36af11d873e49354e842443"
+          }
+        },
+        {
+          "ein": "310833936",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\092\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "71c0bd8e76a4bca408ebdbed387524224be13301f4f0ce76673ccd6899f3803d"
+          }
+        },
+        {
+          "ein": "560532129",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\093\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "2fc761ccc28598e5b62cb303e46cb2c5c073e47efa1684cbec40db50042d4a80"
+          }
+        },
+        {
+          "ein": "844814993",
+          "status": "Delinquent",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\094\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "ad6108cb3e346af50ae65dc627c4a5770c357906de73dd2746573f500c5cb20d"
+          }
+        },
+        {
+          "ein": "590879015",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\096\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "8316196217669457b186af6ed7ddf2b66230b2e43c42be1e8d5fc6bbb7153619"
+          }
+        },
+        {
+          "ein": "814543775",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\097\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "b0e9e5885e65cd3a7007f3e433edfdbdb877135bd997e5a25c39ea0efb48a93b"
+          }
+        },
+        {
+          "ein": "136193105",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\098\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "f449cf7f26c77c85e7159a1d4d016f1f639e6f89955eb4c9a4e0375be6d9b16d"
+          }
+        },
+        {
+          "ein": "132923684",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\099\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "e852774153ea8ed2b80bab2ecfeea02694be89a364a1665ae49a8161067947da"
+          }
+        },
+        {
+          "ein": "860138043",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\100\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "0875e1b51badc242553682bb6feb5562df7d0a1904a03564a6ce793d41ed86a4"
+          }
+        },
+        {
+          "ein": "461723968",
+          "status": "Unable to Confirm",
+          "reason": "OK_FILING_IDENTITY_REVIEW",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\101\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "c7e28d3125b24be365da583f8aa5e597e9681546a0792df6620458b3b59a02b5"
+          }
+        },
+        {
+          "ein": "237424444",
+          "status": "Upcoming Filing",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Original own certificate/card/identity source replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\cases\\103\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "fcfa9301aa9f1ca0d562570e404f46f64e9a21e8bc3f33f7daead4b3a3bd4598"
+          }
+        },
+        {
+          "ein": "132574963",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\001\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "aaa96fc323108cd5753d44f59a4e1a5d6fe20e9f67d952886934b3212e98603a"
+          }
+        },
+        {
+          "ein": "133433452",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\002\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "c97d0ac62ba0e4f83d8138dbfb0a5e0565b2cee12c5c0738800c34f62394da72"
+          }
+        },
+        {
+          "ein": "264826262",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\003\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "c79beb104d408557db679d6ed053eeff75de0976fe490b25d39732b73408f3e9"
+          }
+        },
+        {
+          "ein": "135562308",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\004\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "95c0bd385c35bb5b8d0d888e71d92457cef7e9ad346b4f0e88b0f0997c1201ec"
+          }
+        },
+        {
+          "ein": "131623886",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\005\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "9cda3deacf78e16545dd4462e9bb1a2515d8fe7118108531cea028292ecbab22"
+          }
+        },
+        {
+          "ein": "530196549",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\006\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "76266dc21e0fc328bc437abca71013f73dfe4046ed3716736f00b9ab501f819d"
+          }
+        },
+        {
+          "ein": "631135091",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\007\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "1966b8b20ee45a75beb1c9879aa2b27718fde44e54997e4a3c7a744fe28d2a14"
+          }
+        },
+        {
+          "ein": "510211993",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\008\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "0b93023b307373da639e3279618ef3238f90dab97a8acceabb8d44c581c2ea04"
+          }
+        },
+        {
+          "ein": "131659627",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\009\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "15f53f22f962b488e6c072842ac69f8d384dce9dcf942117e8eb4c8e6fb52993"
+          }
+        },
+        {
+          "ein": "812593815",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\010\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "6245b63364534c2a4acdfe0c14a4146c3d179472b3ac8b7d5b511581b3fcced9"
+          }
+        },
+        {
+          "ein": "611745872",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\011\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "c586602683e56049c3cd9d054d87829d2d250730c0f37d2a2429246b827fc9c5"
+          }
+        },
+        {
+          "ein": "416031510",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\012\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "1dacec5ae28c2ce632742eb33ff0e865e34b80f15c013c0c06a93efd55e7699c"
+          }
+        },
+        {
+          "ein": "131656634",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\013\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "bbcc0104da95e75453a7f63ccc46910b81ba8e27e7a162dabc7cc84ecc7e082d"
+          }
+        },
+        {
+          "ein": "060726487",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\014\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "634409f4c65231acbd2e4f8f9a9c4bb9d023d6ffd9752061d4d09fcd89ac7348"
+          }
+        },
+        {
+          "ein": "060653264",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\015\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "03188d91455ab65f7c166da8e8ed714e921f1b00907755be1111aad3050f014c"
+          }
+        },
+        {
+          "ein": "470646706",
+          "status": "Current",
+          "reason": "OK_VERIFIED_CERTIFICATE",
+          "source": "Additional independently sourced actual main-cohort certificate/card replay",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\cases\\016\\CURRENT-MASTER-REPLAY.json",
+            "sha256": "41d7c9dd618fb2954e68dbaaf056e52c4f4dffb45c2a2b5a356131d19d7fee50"
+          }
+        },
+        {
+          "ein": "310955962",
+          "status": "Not Registered",
+          "reason": "OK_NO_MATCH_ON_COMPLETED_PAGES",
+          "source": "Actual three-query consecutive native-page chain; complete negative",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-complete-plan-fullpath\\310955962\\RESULT.json",
+            "sha256": "f5373dc729cbf354a02b7540306391a42aeb9970f362a9fe38e85dff96a7af90"
+          }
+        },
+        {
+          "ein": "141338587",
+          "status": "Not Registered",
+          "reason": "OK_NO_MATCH_ON_COMPLETED_PAGES",
+          "source": "Actual three-query consecutive native-page chain; complete negative",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-complete-plan-fullpath\\141338587\\RESULT.json",
+            "sha256": "39bfe6aa77508257c24205257d2e963dafc519238a8c5d538fef1951a26e7f13"
+          }
+        },
+        {
+          "ein": "453782439",
+          "status": "Not Registered",
+          "reason": "OK_NO_MATCH_ON_COMPLETED_PAGES",
+          "source": "Actual three-query consecutive native-page chain; complete negative",
+          "proof": {
+            "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-complete-plan-fullpath\\453782439\\RESULT.json",
+            "sha256": "aef3e3743f8ca0944c6b86b59ecdf05b6fa05ba4c43de530743c1c5f0923f540"
+          }
+        }
+      ],
+      "excluded_adverse_cases": [
+        {
+          "ein": "841267604",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "840385934",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "953188150",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "271635830",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "050536854",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "472307715",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "208084828",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "271214049",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "770459884",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "840580665",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "952548452",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "201809567",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "411814223",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "226063412",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "273067797",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "811823628",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "520591602",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "463408177",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "340714652",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "474444592",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        },
+        {
+          "ein": "042704686",
+          "reason": "OK_CERTIFICATE_IDENTITY_REVIEW",
+          "document_source_block": true
+        },
+        {
+          "ein": "042239742",
+          "reason": "OK_SEARCH_RESULTS_INCOMPLETE",
+          "document_source_block": false
+        }
+      ],
+      "proofs": [
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-fullpath\\OK-REPLAY-LAST-EXECUTION.json",
+          "sha256": "23ee681a265654275a318ff62a0fbc753b3f657058635d373eb50081aa7926dd"
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-final-supplement\\SUPPLEMENT-RESULTS.json",
+          "sha256": "47b8dfca5b0538261803d20bfbcb62d746a7de0305c2cf4e96b41834bf238e53"
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-COMPLETE-PLAN-WORKER.json",
+          "sha256": "0350369a05fc095dbf8bb8339ec1b38c5dadda0d82718c62344a6b4455a945ee"
+        },
+        {
+          "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\OK-complete-plan-fullpath\\RESULTS.json",
+          "sha256": "2a6a1c28bf7b7a5b2e030dd0062df5ab54059dc304448eb3b3c15ded2590b0e8"
+        }
+      ],
+      "limitations": [
+        "Twenty-one incomplete first-page searches and one linked-certificate403 remain adverse controls and receive no usable-source organization credit.",
+        "Every counted organization appears once; repeated aliases, retries and generated inputs add no organization credit."
+      ]
+    }
+  },
+  "synthetic_organization_credit": 0,
+  "fresh_live_product_organizations": 0,
+  "fresh_live_target": 30,
+  "deployed_runtime_files": {
+    "registry_snapshot_server.py": "20c27e50835e1c02c9d747731012b3257014127459d832466b8aab130bc34c3f",
+    "deployment/al_final_empty.py": "74180c6a9bfc5fa177abcb9fa9d0cb930cc571448842ac91455a490e649e8a8d",
+    "deployment/alerts.py": "c0fe5c662ad5b99fd2e6259de91bdf862097ebfee770aebf5e66b4549783a6c3",
+    "deployment/alerts_browser.py": "abf5d5da59f0d7629754e8f4aa4e458dd3c591907250b89cb7db77801913afa7",
+    "deployment/alerts_matches.py": "03174cdde849c52ce19bf18c2d303d1d29e4ff0c0ec145398db211928341feee",
+    "deployment/alias_ownership.py": "52779ac37711a2e42c56749a68b0c1afcd865c14c87c43ee9545275d2c20fdae",
+    "deployment/ar_open_evidence.py": "b353f38ee0c4a74405235ff65ef568a6690076e63676983510e6c74b21b3fd1b",
+    "deployment/ar_returned_rows.py": "5b37e242a16eb1bbe0900330d8914cb0e26c38b446eb9291f98e9b669dc0b08d",
+    "deployment/browser_pool.py": "f04f17df56b0dcd361b3c49a711ea5f077a669f7995231d70c7c109188f89ecc",
+    "deployment/ca_accepted_renewal.py": "12e7d4e726737349177e6530010ac5b2c306f205b05811a757b1f17d7ec42a12",
+    "deployment/ca_documented_identity.py": "827fcd2b0402404f711586faf049cd377269ae881fc7dd9dea5d11fd6bbec7a4",
+    "deployment/ca_nonregistration.py": "ed626e763597936f8313c9e78d1f771921ffdb225037624fdbcc2129d556f161",
+    "deployment/ca_record_identity.py": "a78dcab1de4afd15328ad449d37d5c0daed3f27f0fa3da95aa3eba9dadfa60fa",
+    "deployment/ca_registration_extract.py": "5f71a282576b66a61428a9ba411fed6470642f410f23dea060109864bb8c1994",
+    "deployment/ca_review_evidence.py": "22cd7a16e45da4f2477bf8158d53f7920bdb99faf1d6ffdbf9c6595b21a8b254",
+    "deployment/capacity_trial.py": "6f5eecc6ac54e65d51bd9db0e80111b3511b1996e3cb91aac55a8487f6168134",
+    "deployment/casey_state_repairs.py": "f5a0e0b21b2bb85f290646ef0de4d80af78555330c27021e538910509fee034f",
+    "deployment/checks_completed.py": "94bb11c5036dddb2bdb606c39b925725acd616119e1b0dc7af3cc1112699d9a8",
+    "deployment/co_budget.py": "fb5bb88704ac805bac767fa9cdcb934cf66e9022f8dcf48f422936383b1ddefe",
+    "deployment/co_dataset_evidence.py": "51e3ca9d7725a2dd1658edddaab653108356ec838dec743b238a5994c9f5206f",
+    "deployment/completed_response_history.py": "bdd7b5fc3e68b9f47e310949b7403e7cda760d94a511cc8c7cbf6c16ee44cef2",
+    "deployment/compliance_package.py": "c656eeed72e9eb5ab0d50c132dc95fc996a69b844c9058d325c859e5511e4770",
+    "deployment/connector_release.py": "c2b2e12414c7d06f1bee509f867fe1eb923590ddfc9befa07c47fc611b575cde",
+    "deployment/corroborated_identity.py": "66ad1a914d3bfb1b12a584384d7816cd775f80e14ef9fece6b83c598a3ea38c6",
+    "deployment/ct_budget.py": "f2ff5f3aaa2293bbb524b544906330ad695cac24ae99823bab79babaf1a9dc61",
+    "deployment/dataset_row_history.py": "80cc6e5235be607138cb6161b27c83e0062ea8c1067829f7e1d8517a5229b24a",
+    "deployment/dc_boss_discovery.py": "45b9bf2ed5b5583c4c47f3979a9183c9a4d000bb72d0372807d08b8da3fd8001",
+    "deployment/dc_boss_evidence.py": "ae710456145534a4a6adf9b93e629ca7808d1077e2f1b8cd1b9c209c9bce9eb9",
+    "deployment/dc_candidate_feature.py": "89fd4de5ce942fa88d9b504d3a278c8be6ea142dfb8b9d57dc3d0f49089e0516",
+    "deployment/dc_corporate_continuity.py": "cff7017febf72c398be309cef5432ac9300044b21e229555c690ec4744c2bb35",
+    "deployment/dc_linked_identity.py": "3156e5c8859cf9bf369fc515e2b0a7eb7ca1079aa4533c6cc973b6dbd2a17e28",
+    "deployment/dc_native_capture.py": "8a30f657778bcfc4c11cf03996354afe7ccea2c3beb6fc9391f2a16d1fb695d8",
+    "deployment/dc_native_evidence.py": "40810b3c698008ab903f696143bc50e47e1ec9e25b7c86bd5750367445a13545",
+    "deployment/dc_period_reconciliation.py": "dfa353ba4fcc2cfaf2246f78fd9732c4d7853dc24df0d7ab9276f75ee2a7747d",
+    "deployment/dc_review_evidence.py": "447bbc6401610277421c51cfaafb25f80e2c7ae17f08c3a6aa08d3ecfef8b06e",
+    "deployment/dc_transport_diagnostics.py": "f51049b26da08d395b1eaafd32f9db15db7cd5e5b5bd53b8bb0a5d0310706512",
+    "deployment/desktop_source_evidence.py": "69915425b7e1ac6c9d9d3ff00e2a940b4d81c6ee442ed0776c2d3cb84cc2c4cd",
+    "deployment/downloadable_evidence_integrity.py": "a41b4b710dbc68fb9c58fefd6269003bbda02bab0404a5ba7128b5aea7901629",
+    "deployment/durable_queue.py": "07433dff3ce1a978f67d2c860177b291f9e9aaa31c3b3f0c59d3f1f13f02cfab",
+    "deployment/engine_preload.py": "263ee26cb14d90f38948c56760adfd468f2c99790db1197469012e45ed0b2973",
+    "deployment/fl_access_diagnostics.py": "b3282f52f16a876ca11f8db186b0024fea8a57ed392c400fe329a11069ab54ac",
+    "deployment/fl_initial_recovery.py": "f58be50aa014d4f948db18bb329b227ea5cab6b6517685fff9c908debb2029ed",
+    "deployment/fl_license_proof.py": "0f96b7ef988479dcd8e65815338239eda6e0e25f2847a4a1383da37bc5190749",
+    "deployment/fl_registry_migration.py": "2fcc23e7ced70c4154407d08e56f57989ae66e309b4c539e7423b40975141409",
+    "deployment/fl_response_evidence.py": "dd3e17a3305104ec568a17777059abb91012a5790b9eaedee16b70963e1487bd",
+    "deployment/gate28_repairs.py": "a2ce282eecc60dab8357aabde10daa74556fd2972703d2fc2bccb74cae51074f",
+    "deployment/gate41_repairs.py": "3c17671741de1bb6080acd55de4b8e74b645bb6a0e2061dbf7d0988c39ba88b7",
+    "deployment/gate52_repairs.py": "ad2d4a0a68eb45be455cc8b0744586dd0bc0bd0dce2e8e43659fcb93408fa33c",
+    "deployment/gate55_repairs.py": "0ecf0d4503dfa80c67107f9fcd6e605beb997c9abdefbba1fdc8e797d705c427",
+    "deployment/gates2930_repairs.py": "847f9bb2473540c24a2658d8f7c53a36342ef415ce091c3d7e81e1a6a51d1e4f",
+    "deployment/gates3133_repairs.py": "29100f152b33b6b96215a9f8c08fda7e93ab8e23b1001f66b8f9504b720845f1",
+    "deployment/gates4243_repairs.py": "70f6051ba31931fa10adcd58caee7d8368dd046c2ef9cde1035d377e5066930a",
+    "deployment/group_identity_review.py": "ad4c72e22afa1e745cebfdaf7660e5d4361f6648c4d8b8797aaf5aeb4451a10b",
+    "deployment/history_returned_rows.py": "e68ffb6dba500ef65092deedec4c51785623b0fc421946323e67ae94beeea5da",
+    "deployment/identity_evidence.py": "2f56df2cc8e4909e310cd549c3bd6cbb843e18cccebb7a2d6a77cb102cf1b21f",
+    "deployment/initial_source_access.py": "3c2ec84f62cf06f53709422e49f64fad0808770d22f632eef444e66c06aca748",
+    "deployment/kansas_row_evidence.py": "f86d04f3f9b6c472c885eaa11b6e312ec7f5c4581b3a88c4bec1eb2ba7c54547",
+    "deployment/ky_scanned_calendar.py": "c3c485f41e3a638361ceb9c406f0c9ba301e0c3c2518275c35cdf1b11c0189d8",
+    "deployment/la_original_row.py": "d153d167da639e49445c8d3eb03fff05d4581ce4d7676793adbeca537d51b9a9",
+    "deployment/lab_capacity.py": "5f1b8803a58cd9c0459976c23929ab28091a7e8850ffce6c2d7a1de845af9a8d",
+    "deployment/lab_identity.py": "48e27518ed9e40ed9c5638bb898459712911930d0bd7c1b5202a1008bebd9283",
+    "deployment/ma_exemption_filing.py": "40641b01b928c1ebe2bf3f0895cdc8700a559c7ad81976b2f47d4a3e31ed0f7e",
+    "deployment/ma_status_extract.py": "2bd71f9be80573de7228aaebfe42a929e52765498fb0020d054af9e7fba185ef",
+    "deployment/ma_view_more_evidence.py": "2bdf81839423809391f8922b32cc40aabcc7a5336f87bc0d1d46df1aa0964c16",
+    "deployment/ma_withheld_evidence.py": "998e8411114f3a43deb283f6a1439de4a41646702a0334ff9957294cae17aecc",
+    "deployment/md_listing_evidence.py": "75a9a46425cd466e109c57e5814ab54653d001ef7fc6fc13f75587a67699b91f",
+    "deployment/me_alias_review.py": "b1b70ead3b1626e1f9dcf25de8a6e8814e83f87743aab61f60c09905a90b4ad8",
+    "deployment/mi_alias_identity.py": "82c2d7be9b595fe7e0b4d44694096cefd82579f2677ba83f53f20dde4b8cd02f",
+    "deployment/mi_name_evidence.py": "1a365bd39734d0b40ae054ba4718371275f99c79dd0adb33607a5089def85d29",
+    "deployment/mn_empty_response.py": "3bbc3f9da362406c363532cdd1900584f39df9054b0260aca670b5ee104fc236",
+    "deployment/mn_exact_detail.py": "9586b460b8ca2500f97ed0eb124c8a112ad2c2c499b90a5b9d212525ca06994f",
+    "deployment/nc_confirmed_evidence.py": "bb48616a003d02d436fc2abb89c869ed886ba95a4ec35d2c0eb4dbf6a48bf6ce",
+    "deployment/nc_history_rebind.py": "d4c096893a8f1b9cfbd2494cffc69a93b8459aa234016ae298628a454a0b05c8",
+    "deployment/nc_incomplete_review.py": "2e3ab1ed64325a1ac8e96ff4e8dad7356d121ac1d896cb848217e91bafba403f",
+    "deployment/nc_partial_originals.py": "173d3b6c426464fc41939c8143e40067fca1cda1c00e72fb589b6041925291fa",
+    "deployment/nc_pending_precedence.py": "745ba7e60576c97cd08716399a05ac3b0415174205217e3007f580b847d7b903",
+    "deployment/nc_rate_limit_recovery.py": "2a02077b0cb47e687ab21711d77f991e981a271db2b273569e82758bb7fb0bd4",
+    "deployment/nc_selected_history.py": "8de67ff1b7562bcffbccae6fe8af0e26dedfbe589d31787ca90b13456251f018",
+    "deployment/nd_browser.py": "7900e551cea1c98b5a22a247f888894e8fca86d89fa206e477e4bf86f5c52365",
+    "deployment/nd_candidate_evidence.py": "8b6aad5c3330eab8a90b6dbe0d3cd03f885efd1e28dfb635e532d22d2f7cbe62",
+    "deployment/nd_consensus_evidence.py": "46615a4829e7e337595f4018559078dc6ccde814dc8581c79dfa56f1b678e45f",
+    "deployment/nd_search_progress.py": "23af4d9d790c92bc4f5b6e523cbf66adeca1f09f244d2bb3376df90b0f8d68cb",
+    "deployment/nj_public_contract.py": "92388cc28e019de355f7b93cd98e1cfda95b0d4e3c8b2606e33627082d0b26bb",
+    "deployment/nj_unnumbered_review.py": "bdb0943b851a95689e2d4f5201bc3c77cd7503a14591c2561594436e4cfe2395",
+    "deployment/nm_registration_document.py": "f065d23b80a364fc339ae95ac17989b9ab91133cd0370547a032df685f28eca8",
+    "deployment/nm_status_history_extract.py": "efdf707670ddc4de3c996620df3e671d21b73612cc961c5d944e6c9fd42d0deb",
+    "deployment/nv_confirmed_evidence.py": "878761e021e6e82555149bdaf6e9d321a41f4c157c1fe05c813bb0f1a2629c34",
+    "deployment/nv_snapshot_quality.py": "cd3311daeacf696d4f249b7e18aed02ea1cde12ec5c4c80166bc178a2a27764b",
+    "deployment/ny_confirmed_evidence.py": "349cc35482423a2f079a5c35a00497620c446e7907b325db51f95ccd585d530b",
+    "deployment/oh_detail_evidence.py": "c6dd4c66fdfacc7655eae79ba7e928a5616bdff905d527c659127f069f5d132a",
+    "deployment/ok_certificate_evidence.py": "068e48d97a3a1d7a75683a52ac8eb21849e4bdfc87f5b10c786e39cbff0386dd",
+    "deployment/ok_first_pass.py": "1e589ed7e77b17d9df6247556025f03b103753baa71289783160de5e664637c6",
+    "deployment/ok_source.py": "5577e91cc701afa4e714ece340441558043b9c1a432858041c41aba89572d668",
+    "deployment/ok_verified_filing.py": "2de529923e25ccccd0fa42b2cd1618c1f0060d6128535751c1807d90384f1f81",
+    "deployment/or_export_evidence.py": "54b82e1ed25351d44b237c9a2181c0118135a31187feae98c942d1a7fc820e53",
+    "deployment/or_reachability.py": "cb11dcf86cb9ffc8adb6688c5e2306fb05eb30b679cddcef694158ade1d0ebe0",
+    "deployment/original_table_excerpt.py": "bae629e72aec8396e4f710f4986afd6cb21b82b5558c15cb08004000f37ea7d3",
+    "deployment/pa_detail_evidence.py": "363e230227abab316ecf04059a7069dbe287e4cb09d04544ff5d0481ced141a6",
+    "deployment/pa_selected_evidence.py": "ccb7308089a9b73bc38b8a2f22d81d49dd0d1ddceee82f3735fb4ebc2f8ff702",
+    "deployment/package_final_four_connector.py": "bbede2b2400609dc90cecb75929ee665138148a7f8102c4b162cd1047a1ad98a",
+    "deployment/package_validated_staging_connector.py": "f445e7ad9790f9614cd4e1e9dee8626b9096987ab4af622d23bed0846d8b9848",
+    "deployment/pdf_page_index.py": "27bcfaa6b4fcb942893efb7a9dd17de6c5c8ebe2e403d7eb6fcfe23f49d0bb23",
+    "deployment/performance_lab.py": "a4aa21566b0b1d2c715b07a490f56f7fac770813773d66fffb85d3fa20613769",
+    "deployment/prepare_web_release.py": "1fdc3922277ab6d77049858d2da17bdef9f42e987b989acfd475259d80ea2944",
+    "deployment/queue_engine.py": "494a28a07763562c250c78dc58fb9bced85d9ae50ac7b3304d7f712ba22962f8",
+    "deployment/queue_worker.py": "85ae288f5fa7e590acee8a7dfae0029d2a02022feff84569132bc2e9ea8bd443",
+    "deployment/registry_validation_reason.py": "418c8d64ad3218b384e6ac392b6f95724d9ee2bda0097282a1c10aaf240bd046",
+    "deployment/runtime_build.py": "dd5d9ff3168dc691f74bd672e604c5b0d1b6ae94138094021f8082528b868177",
+    "deployment/sc_form990_header.py": "64acda26cbb71a020d704761c9df4d9ab9322bf128c84b31120ce05949651a69",
+    "deployment/sc_review_evidence.py": "796e195b018be8fb68f5ddd086d3102dc47c95c05ed2575edb12898c0c0d1667",
+    "deployment/search_history.py": "cd350b9cfa0827d3b1f0941871ae95467aad2cba1b283e6c8830350400753ee8",
+    "deployment/search_observation.py": "2552991d005dfbbfd58e1b95add1450b1be07f922ce0de43430311d968bcc9b5",
+    "deployment/short_alias_identity.py": "359650fe4db2bdba28a33a4d833980f23d343c0d141028ffdf85818e65394bdc",
+    "deployment/source_availability.py": "a7550d400fe9ed3e159057a80442a4310c5efc4735d70b65bc799799924cd6d9",
+    "deployment/source_visual_adapters.py": "aa3d72913f745725ac201b6ded6c225201ad4b145fe13b09b7dbce667c4bc74f",
+    "deployment/staging_browser_sign_in.py": "b21471b92a73366bdb19432dba74f3fb29fa84424ef47cc73c63713c1dc874e6",
+    "deployment/staging_workflows.py": "c680c98cc8749823bdc8c8c633c16b8a82269f84ecf3a81c232cf34876669541",
+    "deployment/state_snapshots.py": "c687a412255f1474e3aba58a4efd6c040d098ee005ddc2a0d173f2e600631561",
+    "deployment/storage_retention.py": "b1c31af96109c7442c059e265824a771583b188f95ce03851a9b19ad5dc6badb",
+    "deployment/tn_extension_access.py": "4423d7ddf404394478c31628ebec79244b9c1fcfa64b2652576c6bbf44565fee",
+    "deployment/tn_extension_documents.py": "3e43a18d49d90df9142804ae29012819e9a211f691d3a0d111eb4a0b329dca91",
+    "deployment/tn_extension_refresh.py": "09bba6c7c93690ec82b0a142f3ce1ff1cc828547afec174090fc9161041e5f28",
+    "deployment/tn_extensions_demo.py": "0226f090a4cd05a07eae57466eeeffa329d91e6a343dc4991d2f7f12e46f5ba6",
+    "deployment/validated_search_history.py": "cfa42b99f2073bdbf710f3ef6318010245260696cc6cfcbc1d1f4e7661e9a645",
+    "deployment/wa_conflict_review.py": "abb1301b25e45538f8374dda019c5115d1718b5bf301f517dc15c1c9b150094c",
+    "deployment/wi_query_history.py": "400a36ad1aae1d6c0248de9e569d807b53f733b63f7066cea7eb724d8bd16157",
+    "deployment/wi_review_evidence.py": "6b2e952b9c5515dbfbf16fda1fc9ca9255d172460450d665b74b8313c08b50d1",
+    "deployment/workflow_observation.py": "f669ec5e210b4519c6ed00a0a5459b5297360714585ae93d1dfffdff57cb240e",
+    "deployment/wv_legal_identity.py": "312be032e5d2b189d0edb09141617e46176d6c32ac7288659f7f059121d0faa8",
+    "deployment/queue_schema.sql": "592210a10979076b37472608bd5b8f1c383173b27af06ffbfe8d7e5ac0462c5c"
+  },
+  "downloadable_sources": {
+    "KY": {
+      "downloaded_at": "2026-12-29T13:55:18.767002+00:00",
+      "source_date": "12/14/2026",
+      "record_count": 6988,
+      "assets": {
+        "downloadable-data/KY.pdf": {
+          "sha256": "b0f6b17f65711b058c883e7559eb1b4644d60c958fcc724e56797c2916b26bbe",
+          "matches_manifest": true
+        },
+        "downloadable-data/KY-records.json": {
+          "sha256": "f0312ab74da96670d62cf86537f4b99ca25c251eb8828b61c7872a23d6598513",
+          "matches_manifest": true
+        }
+      }
+    },
+    "LA": {
+      "downloaded_at": "2026-12-21T13:40:13.116726+00:00",
+      "source_date": "",
+      "record_count": 438,
+      "assets": {
+        "downloadable-data/LA.xlsx": {
+          "sha256": "65a537ac02569a4959561abe88f2b368c3c367339eb321bffaca27943c7e344a",
+          "matches_manifest": true
+        },
+        "downloadable-data/LA-original-row-images.json": {
+          "sha256": "a3ff27d8510b3a7642d16610711e70708bb36f114ba9c21b44aba0808739c8ad",
+          "matches_manifest": true
+        },
+        "downloadable-data/LA-original-row-images.zip": {
+          "sha256": "1abf181acbdaf15ac58cfd69bde4358dbc7a150814df5fdba57d6bec78538222",
+          "matches_manifest": true
+        }
+      }
+    },
+    "NH": {
+      "downloaded_at": "2026-12-29T13:56:32.568456+00:00",
+      "source_date": "December 24, 2026",
+      "record_count": 14169,
+      "assets": {
+        "registered-charities.pdf": {
+          "sha256": "ebb54a37045a0d0a9ba7d080b364e3bf84fea9704f1010225a8b4c9df8f35b5a",
+          "matches_manifest": true
+        },
+        "downloadable-data/NH-records.json": {
+          "sha256": "d519c1292904d5af4a9d689a89ec0eae950cd83dab21795d98e839119957b0ec",
+          "matches_manifest": true
+        }
+      }
+    },
+    "KS": {
+      "downloaded_at": "2026-12-29T13:55:45.546364+00:00",
+      "source_date": "",
+      "record_count": 6973,
+      "assets": {
+        "KS_weekly_checker.py": {
+          "sha256": "99d08a9423064f700de858d6e9d0a41f3639e8aa0828d9d86f6ecf832ec7a06d",
+          "matches_manifest": true
+        },
+        "downloadable-data/KS-original-row-images.json": {
+          "sha256": "9bfaf6093ea9f92426ecbad02627c7133ae25601e375f2760f8a61784ae44e84",
+          "matches_manifest": true
+        },
+        "downloadable-data/KS-original-row-images.zip": {
+          "sha256": "b83949d370b31bc80fb02c3a6851796a824c1bb789933054d0fea12cd42ebac8",
+          "matches_manifest": true
+        }
+      }
+    },
+    "OR": {
+      "downloaded_at": "2026-12-21T13:35:36.155009+00:00",
+      "source_date": "",
+      "record_count": 24217,
+      "assets": {
+        "Charity_OR.txt": {
+          "sha256": "84cc89190b1f240472d85b0d1abd9d64b83aeeacbabd8aa8da3affb66e9eb278",
+          "matches_manifest": true
+        }
+      }
+    }
+  },
+  "proofs": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\FINAL-BROWSER-COMPATIBILITY.log",
+      "sha256": "d31e4ce5a7af5f5226716018411165b36917d4d49309e23185eea2b449b9e673"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\FINAL-PYTHON-REGRESSIONS.log",
+      "sha256": "b565d784d4f3221739a2aae046419426500f0f5cb4b86b6a9af4d8b6991fc93f"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\PRIOR-BROWSER-CONTRACT.json",
+      "sha256": "1725c0a7a6356777eccf5447aa7c5f73a956d69f3b1ebaf24d2a15d66470df88"
+    }
+  ],
+  "validation_limits": [
+    "Local source replay and controlled timing/transport tests are distinct from fresh deployed browser validation.",
+    "Original100/100 live first passes remain unchanged; the current follow-up scope is30 fresh focused checks.",
+    "Maine source latency is retained for focused staging measurement. The unproved Standard prefix change was removed; no Maine runtime change is included.",
+    "KS/NH/KY publications were actually refreshed and paired. Other state datasets and routing policies are outside this release scope."
+  ],
+  "staging_deployment": "pending; production not authorized"
+}

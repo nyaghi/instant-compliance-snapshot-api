@@ -42,6 +42,20 @@ def build_identity(master=None):
     identity = {'commit': os.environ.get('RENDER_GIT_COMMIT', ''),
                 'instance': os.environ.get('RENDER_INSTANCE_ID', 'local'),
                 'python': platform.python_version(), 'files': files}
+    manifest_path=ROOT/'downloadable-state-data.json'
+    if manifest_path.exists():
+        manifest=json.loads(manifest_path.read_text(encoding='utf8'))
+        sources={}
+        for state,entry in manifest.get('states',{}).items():
+            assets={}
+            for asset in entry.get('assets',[]):
+                path=(ROOT/asset['path']).resolve()
+                if not path.is_relative_to(ROOT.resolve()):raise ValueError('Data asset outside build')
+                actual=hashlib.sha256(path.read_bytes()).hexdigest()
+                assets[asset['path']]={'sha256':actual,'matches_manifest':actual==asset['sha256']}
+            sources[state]={'downloaded_at':entry.get('downloaded_at'),'source_date':entry.get('source_date'),
+                            'record_count':entry.get('record_count'),'assets':assets}
+        identity['downloadable_sources']=sources
     if master is not None:
         code = master.search_mi_name_fallback.__code__
         identity['loaded_mi_sha256'] = _code_digest(code)

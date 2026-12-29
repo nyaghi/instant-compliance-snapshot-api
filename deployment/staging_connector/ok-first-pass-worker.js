@@ -308,9 +308,44 @@
         if(page.phase==='verification')return unavailable('search results');
         if(page.phase==='form-no-result')return {phase:'form-no-result',term,clicks:run.termTiming?.clicks||1};
         if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
-        const rows=page.rows||[];
+        const initialPage=page.pagination?.index;
+        if(Number.isInteger(initialPage)&&initialPage>1&&Date.now()<responseDeadline){
+          const first=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'first-page',page:initialPage,next:1},{frameId:0}).catch(()=>null);
+          if(first?.phase==='dispatched'&&first.from===initialPage&&first.to===1){
+            while(Date.now()<responseDeadline&&!run.stopped){
+              const observed=await observe(run);
+              if(observed?.phase==='verification')break;
+              if(observed?.phase==='rows'&&observed.pagination?.index===1){page=observed;break;}
+              await new Promise(resolve=>setTimeout(resolve,100));
+            }
+          }
+        }
+        const pages=[];
+        let rows=page.rows||[],hadPages=!!page.paged;
+        while(page.phase==='rows'&&page.pagination){
+          const p=page.pagination;
+          if(p.schema!==1||p.index!==pages.length+1||pages.length>=40)break;
+          pages.push({index:p.index,url:search,observed_at:Date.now()/1000,rows:page.rows,
+            has_next:p.has_next,next_page:p.next_page});
+          if(!p.has_next||pages.length>=40||rows.some(row=>filingNameKey(row.name)===filingNameKey(run.name)))break;
+          if(Date.now()>=responseDeadline||run.stopped)break;
+          const next=await chrome.tabs.sendMessage(run.tabId,{action:'ok-public-form',command:'next-page',page:p.index,next:p.next_page},{frameId:0}).catch(()=>null);
+          if(next?.phase!=='dispatched'||next.from!==p.index||next.to!==p.next_page)break;
+          let advanced=null;
+          while(Date.now()<responseDeadline&&!run.stopped){
+            const observed=await observe(run);
+            if(observed?.phase==='verification')break;
+            if(observed?.phase==='rows'&&observed.pagination?.index===p.index+1){advanced=observed;break;}
+            if(observed?.phase==='rows'&&observed.pagination?.index!==p.index)break;
+            await new Promise(resolve=>setTimeout(resolve,100));
+          }
+          if(!advanced)break;
+          page=advanced;rows=[...rows,...page.rows];
+        }
         const matches=rows.filter(row=>filingNameKey(row.name)===filingNameKey(run.name));
-        run.receipts.push({term,phase:page.phase,paged:!!page.paged,rows,assisted:resume && !submittedHere});
+        run.receipts.push({term,phase:page.phase,paged:hadPages,rows,assisted:resume && !submittedHere,
+          ...(Number.isInteger(initialPage)&&initialPage>1?{initial_page:initialPage}:{}),
+          ...(pages.length?{pagination_schema:1,pages}:{})});
         completed.push({term,count:rows.length,elapsedMs:Date.now()-started});
         resume=false;run.submitted=false;run.rejected=false;run.retried=false;
         if(!matches.length)continue;

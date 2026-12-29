@@ -490,6 +490,7 @@ def finish(master, scope, outcome, *, store=None):
         # cannot photograph them all. This never accepts a candidate.
         requests.append(dict(state='DC',operation='detail',deadline_schema=1,ein=scope['ein'],
             run_id=scope['id'],issued_at=scope['issued'],expires_at=scope['source_expires'],url=SEARCH,
+            inspection_snapshot_schema=1, archive_expires_at=scope['expires'],
             name=row['name'],identifier=row['identifier'],raw_status=row['raw_status'],
             expiration=row['expiration'].isoformat() if row.get('expiration') else '',
             result_raw_status=data.get('raw_status_text','')))

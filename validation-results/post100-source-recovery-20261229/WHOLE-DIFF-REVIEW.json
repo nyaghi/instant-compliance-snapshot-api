@@ -1,0 +1,35 @@
+{
+  "base": "3334d9d05244d8f61b7081850c2fc70905011ab7",
+  "master_definitions_changed": [
+    "hi_public_filing_period",
+    "load_ky_snapshot_records"
+  ],
+  "unrelated_master_matching_and_routing_definitions_unchanged": true,
+  "maine_runtime_unchanged": true,
+  "downloadable_states_changed": [
+    "KY",
+    "NH",
+    "KS"
+  ],
+  "unchanged_source_states": [
+    "LA",
+    "OR"
+  ],
+  "only_NH_source_page_index_changed": true,
+  "connector_permissions_and_origin_binding_unchanged": true,
+  "connector_version_before": "0.6.157",
+  "connector_version_after": "0.6.158",
+  "runtime_organization_specific_exceptions_added": false,
+  "reviewed_runtime_scope": [
+    "DC native snapshot retention/private run binding",
+    "OK native consecutive pager/acquisition and master completion proof",
+    "HI optional enrichment deadline",
+    "KY expired verified-source fail-fast",
+    "KS/NH/KY actual paired publication refresh",
+    "Private deployed source fingerprints",
+    "Staging release and validated connector packaging"
+  ],
+  "test_expectation_changes": "Exact ACT predecessor reproduced competing-filings for duplicate rows and form-no-result for accepted POST notice/reset. Assertions now explicitly preserve those safeguards; screenshot harness loads the actual installed native-frame dependency.",
+  "preserved_failures": "Original100 live first passes, source blocked/incomplete controls and earlier failed diagnostic logs retained outside the release fixture subset",
+  "passed": true
+}

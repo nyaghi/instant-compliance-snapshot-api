@@ -1,0 +1,1747 @@
+{
+  "organization": {
+    "name": "Learning Forward",
+    "ein": "310955962"
+  },
+  "query": "Learning Forward",
+  "mode": "Local parser replay of independently captured consecutive official pages, not fresh live verification",
+  "pages": [
+    {
+      "index": 1,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553979.246,
+      "rows": [
+        {
+          "id": "4300668560",
+          "name": "LEARNING FOR LIFE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION IRVING TX",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313152089",
+          "name": "RACE FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300600643",
+          "name": "LEARNING ALLY, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312205899",
+          "name": "LEARNING FOR LIFE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312463321",
+          "name": "LEARNING BRIDGE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312753508",
+          "name": "MAJORITY FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313294759",
+          "name": "DEMOCRACY FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313328541",
+          "name": "LEADING HARVEST",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312608724",
+          "name": "LEANIN.ORG, LLC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313949798",
+          "name": "LEARN WITH AOF FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512770939",
+          "name": "LAURYN SIFFORD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "INFOCISION, INC. AKRON OH"
+        },
+        {
+          "id": "4313063409",
+          "name": "VOTE FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313220537",
+          "name": "LEARNER-CENTERED COLLABORATIVE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312408907",
+          "name": "READING PARTNERS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312753508",
+          "name": "MAJORITY FORWARD FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        }
+      ],
+      "has_next": true,
+      "next_page": 2
+    },
+    {
+      "index": 2,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553979.966,
+      "rows": [
+        {
+          "id": "4313979499",
+          "name": "LEADING EDUCATORS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312760680",
+          "name": "HOUSE MAJORITY FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312729392",
+          "name": "FEED IT FORWARD OKC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300621213",
+          "name": "LEADER DOGS FOR THE BLIND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313032821",
+          "name": "LEADER DOGS FOR THE BLIND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512231967",
+          "name": "LORETTA FORREST",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SHARE GROUP, INC. NEWTON MA"
+        },
+        {
+          "id": "4313647689",
+          "name": "FULL THROTTLE FORWARD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512770800",
+          "name": "LORRAINE ROHDE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "INFOCISION, INC. AKRON OH"
+        },
+        {
+          "id": "4312612982",
+          "name": "SPRINGING FAMILIES FORWARD, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512290537",
+          "name": "LORRAINE MARY DURICK",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. SAINT PAUL MN"
+        },
+        {
+          "id": "4512267816",
+          "name": "JUANDRA BORGARDING",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312878320",
+          "name": "LEARNING DISABILITIES ASSOCIATION OF AMERICA",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313082901",
+          "name": "LINEAGE FOUNDATION FOR GOOD",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512310882",
+          "name": "LORRAINE JOANN SAUCEDO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4513894718",
+          "name": "LARINA DIANE MORSE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "GATEWAY COMMUNICATIONS PORTLAND OR"
+        }
+      ],
+      "has_next": true,
+      "next_page": 3
+    },
+    {
+      "index": 3,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553980.756,
+      "rows": [
+        {
+          "id": "4512454504",
+          "name": "LEANDRO MASSEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COURTESY HEALTH WATCH, INC. MILWAUKEE WI"
+        },
+        {
+          "id": "4513097499",
+          "name": "LORIN MEANS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512765170",
+          "name": "LENNA VAUGHN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "GORDON AND SCHWENKMEYER, INC TORRANCE CA"
+        },
+        {
+          "id": "4512283714",
+          "name": "LARON JOHNSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512983336",
+          "name": "LEONARD HARDGRAVE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PUBLISHING CONCEPTS, LP DALLAS TX"
+        },
+        {
+          "id": "4312566422",
+          "name": "LEAD LEARN LIVE CORP",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4513885718",
+          "name": "LORRAINE JOHNSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ITP INC PORT HURON MI"
+        },
+        {
+          "id": "4512457526",
+          "name": "LAUREN A TURNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "NELNET SERVICING, LLC LINCOLN NE"
+        },
+        {
+          "id": "4512424946",
+          "name": "LEILANI VILLA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        },
+        {
+          "id": "4512273076",
+          "name": "LORRAINE SAUCEDO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512550358",
+          "name": "LORRAINE DANIELS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "INFOCISION, INC. AKRON OH"
+        },
+        {
+          "id": "4313860979",
+          "name": "LAW FORWARD, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4513570803",
+          "name": "CHERIE LEONARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MIDWEST PUBLISHING-DN, INC. PHOENIX AZ"
+        },
+        {
+          "id": "4312364634",
+          "name": "SANDBOX LEARNING CENTER INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312685529",
+          "name": "LEONARDO DICAPRIO FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 4
+    },
+    {
+      "index": 4,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553981.622,
+      "rows": [
+        {
+          "id": "4512418472",
+          "name": "LERON SAVONIE-N FULLERTON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512423741",
+          "name": "LORRAINE KAY WESTON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "GATEWAY COMMUNICATIONS PORTLAND OR"
+        },
+        {
+          "id": "4512550083",
+          "name": "LENORA PATRICIA ARCHER-WALKER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512411450",
+          "name": "LAMONT F WEBB",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4313249824",
+          "name": "POINT FORWARD, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313986434",
+          "name": "MAJORITY FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312862899",
+          "name": "WAVE LEARNING FESTIVAL INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512667731",
+          "name": "BREANNA NICOLE LEONARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TSM DONOR ENGAGEMENT TEAM, INC FREEDOM PA"
+        },
+        {
+          "id": "4513917584",
+          "name": "KENDA DIANE FAWRS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312635773",
+          "name": "REINING HORSE FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313215544",
+          "name": "DEMOCRACY FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512354377",
+          "name": "LUANN ALLISON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "BEE, L.C. MCLEAN VA"
+        },
+        {
+          "id": "4512706908",
+          "name": "JENNIFER LAUREN HOWLAND",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STATEWIDE APPEAL, INC. DENTON TX"
+        },
+        {
+          "id": "4512734809",
+          "name": "LENORA ANTOINETTE FAZZIO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4512660914",
+          "name": "LENORA ANTOINETTE FAZZIO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        }
+      ],
+      "has_next": true,
+      "next_page": 5
+    },
+    {
+      "index": 5,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553982.535,
+      "rows": [
+        {
+          "id": "4512818632",
+          "name": "LENORA ANTOINETTE FAZZIO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312177363",
+          "name": "LIVING LANDS & WATERS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512690484",
+          "name": "LEONARD E GRAY JR",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4312892120",
+          "name": "HUMANITY FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512292568",
+          "name": "WAYNE FORDE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ECHO MARKETING SOLUTIONS, INC. TORONTO ON"
+        },
+        {
+          "id": "4312127683",
+          "name": "DRE LEARNING CENTERS ORGANIZATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION SAINT CHARLES MO",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312752490",
+          "name": "LIFE SKILLS LEARNING ASSOCIATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300674899",
+          "name": "LUTHERAN COMMUNITY FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4512622432",
+          "name": "DEFARREL LENNARD DAVIS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4313943763",
+          "name": "LEMNIS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512016633",
+          "name": "JUNE MARIE LEONARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SHARE GROUP, INC. SOMERVILLE MA"
+        },
+        {
+          "id": "4512444144",
+          "name": "LOREN H. LOKER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512918445",
+          "name": "LOREN JONES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PUBLISHING CONCEPTS, LP DALLAS TX"
+        },
+        {
+          "id": "4512495583",
+          "name": "LOREN H. LOKER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512546116",
+          "name": "LOREN H. LOKER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TSM DONOR ENGAGEMENT TEAM, INC FREEDOM PA"
+        }
+      ],
+      "has_next": true,
+      "next_page": 6
+    },
+    {
+      "index": 6,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553983.289,
+      "rows": [
+        {
+          "id": "4512499347",
+          "name": "LEONARDO JOSEPH HERNANDEZ",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513360783",
+          "name": "GLORIA LIENHARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PUBLISHING CONCEPTS, LP DALLAS TX"
+        },
+        {
+          "id": "4313668581",
+          "name": "LEYENDA FOUNDATION INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312648125",
+          "name": "FORWARD EDGE INTERNATIONAL",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313800697",
+          "name": "A PATH FORWARD INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4513808127",
+          "name": "KENDA DIANE FAVORS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512352642",
+          "name": "LORN L. FERGUSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512354462",
+          "name": "NICHOLE LORRAINE STANFORD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "GIVERIGHT, INC. LOS ANGELES CA"
+        },
+        {
+          "id": "4512373789",
+          "name": "LAURYN A. LOMAS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512362600",
+          "name": "LORRAINE J BOUKNIGHT",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PDR II, INC. NEWTON MA"
+        },
+        {
+          "id": "4312049503",
+          "name": "SUSTAINABLE FORESTRY BOARD, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal former"
+        },
+        {
+          "id": "4312290581",
+          "name": "RENEWING AMERICAN LEADERSHIP",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION LINCOLN VA",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512613475",
+          "name": "LAURAN JEANETTE WOODS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HCB CANADA"
+        },
+        {
+          "id": "4512424919",
+          "name": "LAUREN ADRIANNA ALBIZUREZ",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        },
+        {
+          "id": "4512272023",
+          "name": "LORAINNE GIBSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        }
+      ],
+      "has_next": true,
+      "next_page": 7
+    },
+    {
+      "index": 7,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553984.294,
+      "rows": [
+        {
+          "id": "4512310625",
+          "name": "LENORA GONZALES WEST",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512273057",
+          "name": "JEAN O'LEARY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4312166386",
+          "name": "TEACHERS WITHOUT BORDERS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION SEATTLE WA",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312083628",
+          "name": "CROSSTOWN LEARNING CENTER, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300657422",
+          "name": "THE READING ROOM, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512559277",
+          "name": "LEAH MICHELLE LARKINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512349896",
+          "name": "KATHERINE LOUAN WEAVER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512352502",
+          "name": "LENORA DENISE SNEED",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512310611",
+          "name": "LANDRY REGAN HOMSHER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512922377",
+          "name": "LENORA A FAZZIO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512642744",
+          "name": "elizabeth lynn farrow",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TSM DONOR ENGAGEMENT TEAM, INC PA"
+        },
+        {
+          "id": "4312759624",
+          "name": "LEADER TRANSITION INSTITUTE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512296120",
+          "name": "LORIN D DAVIS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SHARE GROUP, INC. NEWTON MA"
+        },
+        {
+          "id": "4512631976",
+          "name": "LEE L. LORENZ",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "GREEN COUNTRY MARKETING, INC. TULSA OK"
+        },
+        {
+          "id": "4313935047",
+          "name": "CARON OF FLORIDA, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 8
+    },
+    {
+      "index": 8,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553985.071,
+      "rows": [
+        {
+          "id": "4313855396",
+          "name": "FAITH FORWARD MOVEMENT",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512612621",
+          "name": "DEBORAH FORREST",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "GORDON AND SCHWENKMEYER, INC EL SEGUNDO CA"
+        },
+        {
+          "id": "4512413889",
+          "name": "TIA S FEARS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4313053619",
+          "name": "SHE STEPS FORWARD INTERNATIONAL",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312352812",
+          "name": "LAUREN ELISE MEMORIAL FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313931064",
+          "name": "LAWYERING PROJECT INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512604341",
+          "name": "LAUREN RENEE BARNEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512550332",
+          "name": "LAUREN RENEE BARNEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4513097466",
+          "name": "LAUREN RENEE BARNEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513290599",
+          "name": "LAUREN RENEE BARNEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512922504",
+          "name": "LAUREN RENEE BARNEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512818729",
+          "name": "LAUREN RENEE BARNEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512734754",
+          "name": "LAUREN RENEE BARNEY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4512550109",
+          "name": "SIERRA LANAE SWABODA",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4313071942",
+          "name": "LUTHERAN LEGACY FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 9
+    },
+    {
+      "index": 9,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553993.682,
+      "rows": [
+        {
+          "id": "4513098323",
+          "name": "LENORA A FAZZIO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512734911",
+          "name": "LEONARD CHARLES KALOM",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512604224",
+          "name": "LORRAINE DENISE JONES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4513361521",
+          "name": "LAUREN NICOLE HATCHER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PUBLISHING CONCEPTS, LP DALLAS TX"
+        },
+        {
+          "id": "4513101585",
+          "name": "LAUREN NICOLE HATCHER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PUBLISHING CONCEPTS, LP DALLAS TX"
+        },
+        {
+          "id": "4312880837",
+          "name": "THE AURORA LEARNING COMMUNITY ASSOC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512296212",
+          "name": "LAURAN WEBB",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SHARE GROUP, INC. NEWTON MA"
+        },
+        {
+          "id": "4313933758",
+          "name": "THE LANDING PLACE CORP",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312023089",
+          "name": "REINING HORSE SPORTS FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512273492",
+          "name": "LORRAINE L. EMILE",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "OUTREACH CALLING RENO NV"
+        },
+        {
+          "id": "4312098186",
+          "name": "THE REMNANT OF PERFORMING ARTS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION OKLAHOMA CITY OK",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512623938",
+          "name": "LEONARD JEFFREY JOHNSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": ""
+        },
+        {
+          "id": "4512715339",
+          "name": "LORRAINE ELIZABETH SAMPEDRO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "AMERIDIAL, INC. NORTH CANTON OH"
+        },
+        {
+          "id": "4512379816",
+          "name": "LAUREN WILKINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512294201",
+          "name": "LAUREN WILKINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        }
+      ],
+      "has_next": true,
+      "next_page": 10
+    },
+    {
+      "index": 10,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798553994.381,
+      "rows": [
+        {
+          "id": "4312328969",
+          "name": "WORLD LEARNING INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313848393",
+          "name": "PATHWAY FORWARD INITIATIVE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512505668",
+          "name": "LAUREN PONNIE MCCORMICK",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512398967",
+          "name": "LAUREN BETHANY DURANT",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION AZ"
+        },
+        {
+          "id": "4313732136",
+          "name": "NATIVE FORWARD SCHOLARS FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512677602",
+          "name": "SEAIRRA LEANN BUTTERFIELD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "NEW PARTNERS TELESERVICES, LLC MINNEAPOLIS MN"
+        },
+        {
+          "id": "4312752548",
+          "name": "LUTHERAN MUSIC PROGRAM",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312263096",
+          "name": "LUTHERAN MUSIC PROGRAM",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312110285",
+          "name": "LEADING THE WAY WITH DR. MICHAEL YOUSSEF, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION ATLANTA GA",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300598187",
+          "name": "LUTHERAN WORLD RELIEF, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512401255",
+          "name": "SAMUEL FORREST",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "GIVERIGHT, INC. LOS ANGELES CA"
+        },
+        {
+          "id": "4312677462",
+          "name": "REACH FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312725160",
+          "name": "CREATIVE LEARNING 4 KIDS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312756744",
+          "name": "REACH FORWARD FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312922585",
+          "name": "PLAY IT FORWARD TENNIS FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 11
+    },
+    {
+      "index": 11,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798554014.501,
+      "rows": [
+        {
+          "id": "4313826786",
+          "name": "VETERINARIANS WITHOUT BORDERS USA",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512318032",
+          "name": "LORRAINE JUNE BOUKNIGHT",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PDR II, INC. NEWTON MA"
+        },
+        {
+          "id": "4312516741",
+          "name": "LISTEN LEARN CARE FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512604221",
+          "name": "LEILANI IMANI JACOBS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": ""
+        },
+        {
+          "id": "4512314742",
+          "name": "LENORA J. COHO",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "CORPORATIONS FOR CHARACTER, LC MURRAY UT"
+        },
+        {
+          "id": "4313695961",
+          "name": "LIONS, TIGERS & BEARS",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313912947",
+          "name": "BELMONT LEARNING ACADEMY INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512336715",
+          "name": "TINA LOUISE LEONARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COURTESY CALL, INC. NV"
+        },
+        {
+          "id": "4313760979",
+          "name": "KNOWLEDGENEST LEARNING COMMUNITY",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512550065",
+          "name": "LATRINA LOUISE HORTON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512818631",
+          "name": "JOSEPH DANIEL FARRIS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4313281089",
+          "name": "INDIGENOUS LEADERS OF NORTH AMERICA INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512406921",
+          "name": "LANCE FORREST HENDRICKS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        },
+        {
+          "id": "4512424930",
+          "name": "LANCE FORREST HENDRICKS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. OAKDALE MN"
+        },
+        {
+          "id": "4512896395",
+          "name": "CHERIE MARIE LEONARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MIDWEST PUBLISHING-DN, INC. AZ"
+        }
+      ],
+      "has_next": true,
+      "next_page": 12
+    },
+    {
+      "index": 12,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798554015.501,
+      "rows": [
+        {
+          "id": "4512942692",
+          "name": "YVONNE D. LEONARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SD&A TELESERVICES, INC. LOS ANGELES CA"
+        },
+        {
+          "id": "4312274518",
+          "name": "FAITH AND LEARNING INTERNATIONAL, NFP",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312948984",
+          "name": "CENTER FOR RENEWING AMERICA, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512503383",
+          "name": "WILLIAM LAWEREN BALLARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512402739",
+          "name": "WILLIAM LAWEREN BALLARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512458426",
+          "name": "WILLIAM LAWEREN BALLARD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4312665855",
+          "name": "LORENA DUKE ELLINGTON MEMORIAL SCHOLARSHIP FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313782067",
+          "name": "THE REMNANT RADIO",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512362492",
+          "name": "TERENCE LEONARD GREEN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PDR II, INC. NEWTON MA"
+        },
+        {
+          "id": "4312354088",
+          "name": "LUTHERAN IMMIGRATION AND REFUGEE SERVICE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312881448",
+          "name": "PATHWAYS ADULT LEARNING CENTER, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512288495",
+          "name": "GILLIAN LAUREN RICHARDS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "FINE LINE COMMUNICATIONS LTD. WINNIPEG MB"
+        },
+        {
+          "id": "4300671832",
+          "name": "READING IS FUNDAMENTAL, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512323052",
+          "name": "LAUREEN ELIZABETH FERRINGTON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "AFRC INC. DBA ADVANTAGE CONSULTING NV"
+        },
+        {
+          "id": "4312567466",
+          "name": "SOFT LANDINGS PARROT RESCUE INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 13
+    },
+    {
+      "index": 13,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798554016.52,
+      "rows": [
+        {
+          "id": "4512690374",
+          "name": "LAMONT DE ANTHONY PRYOR",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4512316285",
+          "name": "KELLI LEONA RICHARDSON",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES SOUTHFIELD MI"
+        },
+        {
+          "id": "4312641653",
+          "name": "FOUNDAITON FOR LEARNING EQUALITY, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512922473",
+          "name": "ERICA LORRAINE TUCKER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4300688079",
+          "name": "LORRAINE CIVIL RIGHTS MUSEUM FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312294209",
+          "name": "RENEWING AMERICAN LEADERSHIP ACTION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4314006348",
+          "name": "CONSERVATION LANDS FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312664943",
+          "name": "READING RIGHTING ARITHMETIC INC",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312829516",
+          "name": "LAWYERS FOR GOOD GOVERNMENT FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4313664870",
+          "name": "READING IN MOTION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512016464",
+          "name": "O-LEARY S. ANTHONY",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "SAFETY AWARENESS, INC. SAINT PAUL MN"
+        },
+        {
+          "id": "4312484884",
+          "name": "THE LEANDRO P. RIZZUTO FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512565087",
+          "name": "NANCY LEANN FOSTER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TELEFUND, INC. BOSTON MA"
+        },
+        {
+          "id": "4512695391",
+          "name": "NANCY LEANN FOSTER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TELEFUND, INC. BOSTON MA"
+        },
+        {
+          "id": "4312512586",
+          "name": "LUTHERAN SERVICES IN AMERICA INCORPORATED",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": true,
+      "next_page": 14
+    },
+    {
+      "index": 14,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798554017.32,
+      "rows": [
+        {
+          "id": "4313899434",
+          "name": "PRAGUE AG LEADERS OF TOMORROW FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312963481",
+          "name": "CITIZENS FOR RENEWING AMERICA, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4314010644",
+          "name": "AFTERSCHOOL AND SUMMER LEARNING SCHOLARSHIP FUND",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4300592959",
+          "name": "LIONS CLUBS INTERNATIONAL FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312587262",
+          "name": "THE AMERICAN LEGION DEPARTMENT OF FLORIDA",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512457311",
+          "name": "BHREANNA LORENE JONES",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "COURTESY HEALTH WATCH, INC. MILWAUKEE WI"
+        },
+        {
+          "id": "4312387192",
+          "name": "THE AMERICAN BOARD OF RADIOLOGY FOUNDATION",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512565059",
+          "name": "LAUREN MARIE EVANS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "TELEFUND, INC. BOSTON MA"
+        },
+        {
+          "id": "4412090371",
+          "name": "READING RECOVERY COUNCIL OF NORTH AMERICA, INC.",
+          "entityType": "Professional Fund Raiser",
+          "relatedParty": "LOCATION WORTHINGTON OH"
+        },
+        {
+          "id": "4512414674",
+          "name": "LAUREN MONIQUE NABINETT",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "PDR II, INC. NEWTON MA"
+        },
+        {
+          "id": "4312152178",
+          "name": "TULSA LAWYERS FOR CHILDREN, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312129409",
+          "name": "READING RECOVERY COUNCIL OF NORTH AMERICA, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512288269",
+          "name": "ELIZABETH LORRAINE TURNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "STRATEGIC FUNDRAISING, INC. SAINT PAUL MN"
+        },
+        {
+          "id": "4512550061",
+          "name": "SAMANTHA LORRAINE SAWWALL",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4512499463",
+          "name": "DENISE LORRAINE TIEDMANN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        }
+      ],
+      "has_next": true,
+      "next_page": 15
+    },
+    {
+      "index": 15,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798554018.121,
+      "rows": [
+        {
+          "id": "4312491659",
+          "name": "BOARD SOURCE",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512327769",
+          "name": "WARREN LEITNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512422344",
+          "name": "WARREN LEITNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512403852",
+          "name": "JANISHIA LINEAR",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512291222",
+          "name": "CHERYL RENAUD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES DEARBORN MI"
+        },
+        {
+          "id": "4512368845",
+          "name": "WARREN LEITNER",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4512283921",
+          "name": "CHERYL RENAUD",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "ASSOCIATED COMMUNITY SERVICES DEARBORN MI"
+        },
+        {
+          "id": "4312635725",
+          "name": "UNBOUNDED LEARNING, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512375834",
+          "name": "VERONICA C. HERNANDEZ-DE LUIAN",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "HARRIS CONNECT, LLC CHESAPEAKE VA"
+        },
+        {
+          "id": "4513097503",
+          "name": "DARRION LAMONT PERKINS",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312611815",
+          "name": "LITTLE LONGEARS MINI DONKEY RESCUE, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4312775835",
+          "name": "FAIR LINES AMERICA FOUNDATION, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512352545",
+          "name": "LATRENA S. RATILIFF",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "MDS COMMUNICATIONS CORPORATION MESA AZ"
+        },
+        {
+          "id": "4312230219",
+          "name": "LUTHERAN SENIOR CITIZENS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "",
+          "legalNameStatus": "legal in use"
+        },
+        {
+          "id": "4512328149",
+          "name": "KAMBIA MEGAIL FARROW",
+          "entityType": "Professional Solicitor",
+          "relatedParty": "S.H.O. & ASSOCIATES, INC. OK"
+        }
+      ],
+      "has_next": true,
+      "next_page": 16
+    },
+    {
+      "index": 16,
+      "url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+      "observed_at": 1798554019.087,
+      "rows": [
+        {
+          "id": "4312091738",
+          "name": "LUTHERAN SENIOR CITIZENS, INC.",
+          "entityType": "Charitable Organization",
+          "relatedParty": "LOCATION OKLAHOMA CITY OK",
+          "legalNameStatus": "legal in use"
+        }
+      ],
+      "has_next": false,
+      "next_page": null
+    }
+  ],
+  "provenance": [
+    {
+      "page": 1,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page01.html",
+      "original_sha256": "34a8666628241b4b17cc33852df2837ae7de7e4a32c15fbcc9ac6d41a3bc7d03",
+      "fixture": "page01.html",
+      "fixture_sha256": "b599c27ab2e83c14bf737d9480d1b3671910792ef84442a3742cbf2ae39e2b02",
+      "captured_at": "2026-12-29T14:19:39.246Z"
+    },
+    {
+      "page": 2,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page02.html",
+      "original_sha256": "35594b63a910c08fd2b5099983886a1363d0c0691c5afc0d6cfae41090326863",
+      "fixture": "page02.html",
+      "fixture_sha256": "26882d51b017de027214ef1627d61f32964ee124036b05315e36f55b750f3285",
+      "captured_at": "2026-12-29T14:19:39.966Z"
+    },
+    {
+      "page": 3,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page03.html",
+      "original_sha256": "f23f13e0fa8cab6ee625829ba27b7ac1022bf769c824babd3a81d21c84f1cb54",
+      "fixture": "page03.html",
+      "fixture_sha256": "7e99e94993e1969f80c679dc19233c9b9e9728acc22581e1d4f52d24ac8da5ee",
+      "captured_at": "2026-12-29T14:19:40.756Z"
+    },
+    {
+      "page": 4,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page04.html",
+      "original_sha256": "03e9ac68ad0240f32dde77385eab92e6e20cc9867b569ec5cdd802b7c103540e",
+      "fixture": "page04.html",
+      "fixture_sha256": "a56665b58774c33cb798141e936869a226d381c162f0d1c0f2c8dc72250b6def",
+      "captured_at": "2026-12-29T14:19:41.622Z"
+    },
+    {
+      "page": 5,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page05.html",
+      "original_sha256": "bcb64963063900fb0ff71787fb8e54fc4e4a93594821dd6727e4567c2964f1ca",
+      "fixture": "page05.html",
+      "fixture_sha256": "3441a8793a1c406ab7dae42e31c080eac27a3cf1eebe7c1bd15c2cea1397ecfe",
+      "captured_at": "2026-12-29T14:19:42.535Z"
+    },
+    {
+      "page": 6,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page06.html",
+      "original_sha256": "27ea75703793be57b20d20cfb16588dc971a0971839958fc18f09e2725dcd57b",
+      "fixture": "page06.html",
+      "fixture_sha256": "95d8c19aeead4ef72fc960e91a81cfbc2a307f258df0006ae7219851e9253500",
+      "captured_at": "2026-12-29T14:19:43.289Z"
+    },
+    {
+      "page": 7,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page07.html",
+      "original_sha256": "0d32eb7f512c5e2f9f0600a86991c4da38767593e35714710e6914f02efa3979",
+      "fixture": "page07.html",
+      "fixture_sha256": "46ca36c3c50222f69cbd69d84e92c1880b2214eef91ec103ad06293013d60e6f",
+      "captured_at": "2026-12-29T14:19:44.294Z"
+    },
+    {
+      "page": 8,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page08.html",
+      "original_sha256": "fd7cd58976f07c88bf7efbbf954eb80f0da602875673d4bf29dd295356477ac6",
+      "fixture": "page08.html",
+      "fixture_sha256": "010562cfcbee03bbf55c4a8202ea55d2e8977376176b00dae42b8b2ed866699d",
+      "captured_at": "2026-12-29T14:19:45.071Z"
+    },
+    {
+      "page": 9,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page09.html",
+      "original_sha256": "b9ea8e78af34f842245d77e8c4d215e635cb0dd8359e8353d593bd4e19b80bee",
+      "fixture": "page09.html",
+      "fixture_sha256": "2adb7764ac02b9049967d4114033c66de5e3faeda2c68553bc459ad36469fc84",
+      "captured_at": "2026-12-29T14:19:53.682Z"
+    },
+    {
+      "page": 10,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page10.html",
+      "original_sha256": "b062f3176f36951dd0e246bf8051f15aa637a92db2d62dc23ee1e98ed3e8d52a",
+      "fixture": "page10.html",
+      "fixture_sha256": "53b866d85814686c504c250c0afae252f71258f222da45b827b50744ab853b2f",
+      "captured_at": "2026-12-29T14:19:54.381Z"
+    },
+    {
+      "page": 11,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page11.html",
+      "original_sha256": "9941877495369b13ded7cc254bec41dcf2a327c120e3a1575662ae57dc7d1a0e",
+      "fixture": "page11.html",
+      "fixture_sha256": "130a5180d41955262e75fe2b344ccdf75b96a3feecb6b98e45350a49b912762d",
+      "captured_at": "2026-12-29T14:20:14.501Z"
+    },
+    {
+      "page": 12,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page12.html",
+      "original_sha256": "a54fb2121edaae29cfdd291a4846b0e3e3f57ee199c9fd3ece769279320e35ae",
+      "fixture": "page12.html",
+      "fixture_sha256": "1591f308d7bfc7d7e737e9e675d102ac643cf2bb0bf59c1d9e21846347c67750",
+      "captured_at": "2026-12-29T14:20:15.501Z"
+    },
+    {
+      "page": 13,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page13.html",
+      "original_sha256": "29cb7f8b01bb991ce59dbc6534eeec095efe88bc5c828850c1f4d1f7acc0c7c9",
+      "fixture": "page13.html",
+      "fixture_sha256": "7821bf848dce0d0ede3c7ec2c8c0334ff863ffd33d21d1d48e40a6a0fc50262f",
+      "captured_at": "2026-12-29T14:20:16.520Z"
+    },
+    {
+      "page": 14,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page14.html",
+      "original_sha256": "e0bc5702c0e177f012ad3e39c011eda521ad9fd39bb0bd41b4622d6e1555cfcb",
+      "fixture": "page14.html",
+      "fixture_sha256": "d06aa2fb18c0716298508948fe3bb8fd69bdd1da3c5c9b4be306fb5594ee626a",
+      "captured_at": "2026-12-29T14:20:17.320Z"
+    },
+    {
+      "page": 15,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page15.html",
+      "original_sha256": "fcd0b20b27c3723736b76f9a70133998b68545f9d7b474e20448477d235273b1",
+      "fixture": "page15.html",
+      "fixture_sha256": "14c2302a39b1d2d0bd4941d0eb33262d6c71512f52560a4ad8c28d5008996da6",
+      "captured_at": "2026-12-29T14:20:18.121Z"
+    },
+    {
+      "page": 16,
+      "original": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\source\\OK-Learning-Forward-page16.html",
+      "original_sha256": "a8a0a3560e6a543ff7374f8d82b66ee7539443b80dfa3b0ae919e4deb3013615",
+      "fixture": "page16.html",
+      "fixture_sha256": "e44659448d5b37f8e640f4083fd44f1a8a07a874ec7168f412316ef98e07ec47",
+      "captured_at": "2026-12-29T14:20:19.087Z"
+    }
+  ],
+  "initial_page": 1,
+  "rewound_to_first": false
+}

@@ -1,0 +1,272 @@
+{
+  "search": {
+    "ok": true,
+    "request": {
+      "state": "DC",
+      "operation": "discover",
+      "discovery_schema": 1,
+      "ein": "223849199",
+      "name": "WAKE FOREST UNIVERSITY HEALTH SCIENCES",
+      "run_id": "bc7c109e64514ad1aa0834d301f05195",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1798550081.355596,
+      "expires_at": 1798550171.355596,
+      "terms": [
+        "wake forest",
+        "Childress Institute for",
+        "Atrium Health Wake",
+        "childress pediatric trauma",
+        "Wake-Forest School of Medicine",
+        "Wake-Forest Baptist Health"
+      ]
+    },
+    "receipts": [
+      {
+        "term": "wake forest",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 1,
+        "rows": [
+          {
+            "licenseId": "345e8bbb-07ce-41c0-af84-1b6ce06f010f",
+            "licenseNumber": "400218000155",
+            "licenseeName": "Wake Forest University",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2018-01-15T00:00:00",
+            "licenseEndDate": "2021-11-30T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "1 DUPONT CIR NW",
+              "streetAddress2": "420",
+              "city": "WASHINGTON",
+              "state": "DC",
+              "zip5": "20036",
+              "country": "USA",
+              "fullAddress": "1 DUPONT CIR NW, 420, WASHINGTON, DC, 20036, USA"
+            }
+          }
+        ],
+        "submitted_at": 1798550139.280798,
+        "completed_at": 1798550141.863
+      },
+      {
+        "term": "Childress Institute for",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 3,
+        "rows": [
+          {
+            "licenseId": "93875c93-1184-48c1-be1a-0aab8ba155ce",
+            "licenseNumber": "400218000288",
+            "licenseeName": "CHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2018-03-05T00:00:00",
+            "licenseEndDate": "2020-01-31T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "475 Vine ST",
+              "streetAddress2": "STE 1340",
+              "city": "Winston Salem",
+              "state": "NC",
+              "zip5": "27101",
+              "country": "USA",
+              "fullAddress": "475 Vine ST, STE 1340, Winston Salem, NC, 27101, USA"
+            }
+          },
+          {
+            "licenseId": "3bf50358-a478-4065-9c86-8c49e5c6ac4e",
+            "licenseNumber": "400219000154",
+            "licenseeName": "CHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2019-02-14T00:00:00",
+            "licenseEndDate": "2020-12-31T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "486 Patterson AVE",
+              "streetAddress2": " 4th Floor",
+              "city": "Winston Salem",
+              "state": "NC",
+              "zip5": "27101",
+              "country": "USA",
+              "fullAddress": "486 Patterson AVE,  4th Floor, Winston Salem, NC, 27101, USA"
+            }
+          },
+          {
+            "licenseId": "d2109789-a062-4c72-9827-cb2cd4632067",
+            "licenseNumber": "400217000021",
+            "licenseeName": "CHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA",
+            "licenseActivity": "Charitable Solicitation",
+            "licenseMultipleActivties": null,
+            "effectiveDate": "2016-10-28T00:00:00",
+            "licenseEndDate": "2018-09-30T00:00:00",
+            "licenseeAddress": {
+              "streetAddress1": "575 Patterson AVE",
+              "streetAddress2": "STE 148",
+              "city": "Winston Salem",
+              "state": "NC",
+              "zip5": "27101",
+              "country": "USA",
+              "fullAddress": "575 Patterson AVE, STE 148, Winston Salem, NC, 27101, USA"
+            }
+          }
+        ],
+        "submitted_at": 1798550142.087268,
+        "completed_at": 1798550144.545
+      },
+      {
+        "term": "Atrium Health Wake",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 0,
+        "rows": [],
+        "submitted_at": 1798550144.781384,
+        "completed_at": 1798550147.173
+      },
+      {
+        "term": "childress pediatric trauma",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 0,
+        "rows": [],
+        "submitted_at": 1798550147.41017,
+        "completed_at": 1798550149.717
+      },
+      {
+        "term": "Wake-Forest School of Medicine",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 0,
+        "rows": [],
+        "submitted_at": 1798550149.948852,
+        "completed_at": 1798550152.818
+      },
+      {
+        "term": "Wake-Forest Baptist Health",
+        "url": "https://boss.dc.gov/business/business-license-search",
+        "search_type": "Business Name",
+        "comparison": "Contains",
+        "http_status": 200,
+        "complete": true,
+        "count": 0,
+        "rows": [],
+        "submitted_at": 1798550153.214064,
+        "completed_at": 1798550155.894
+      }
+    ],
+    "timing": {
+      "seconds": 74.889,
+      "queue_seconds": 56.263,
+      "active_seconds": 18.626,
+      "inspection_handoff_reused": false
+    }
+  },
+  "inspection": {
+    "ok": true,
+    "request": {
+      "state": "DC",
+      "operation": "inspect",
+      "discovery_schema": 1,
+      "ein": "223849199",
+      "name": "WAKE FOREST UNIVERSITY HEALTH SCIENCES",
+      "run_id": "bc7c109e64514ad1aa0834d301f05195",
+      "url": "https://boss.dc.gov/business/business-license-search",
+      "issued_at": 1798550081.355596,
+      "expires_at": 1798550171.355596,
+      "targets": [
+        {
+          "identifier": "400218000155",
+          "name": "Wake Forest University",
+          "license_id": "345e8bbb-07ce-41c0-af84-1b6ce06f010f"
+        },
+        {
+          "identifier": "400218000288",
+          "name": "CHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA",
+          "license_id": "93875c93-1184-48c1-be1a-0aab8ba155ce"
+        },
+        {
+          "identifier": "400219000154",
+          "name": "CHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA",
+          "license_id": "3bf50358-a478-4065-9c86-8c49e5c6ac4e"
+        },
+        {
+          "identifier": "400217000021",
+          "name": "CHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA",
+          "license_id": "d2109789-a062-4c72-9827-cb2cd4632067"
+        }
+      ]
+    },
+    "details": [
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nWake Forest University\n\nTrade Name\n\nWake Forest University\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400218000155\n\nPremise Address\n\n1 DUPONT CIR NW, 420, WASHINGTON, DC, 20036, USA\n\nLicense Status\n\nExpired - Enforcement\n\nIssue Date\n\n01/15/2018\n\nExpiration Date\n\n11/30/2021\n\nLicensee Information\n\nLicensee Name\n\nWake Forest University\n\nRecord Name\n\nN00005792334\n\nEntity Status\n\nActive - In Good Standing\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nJennifer Richwine\n\nStreet Address\n\n1 Dupont Circle NW, Ste 420, Washington\n\nPhone Number\n\n336-758-4050\n\nEmail\n\nrichwijl@wfu.edu",
+        "observed_at": 1798550159.528
+      },
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nCHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400218000288\n\nPremise Address\n\n475 Vine ST, STE 1340, Winston Salem, NC, 27101, USA\n\nLicense Status\n\nCancelled\n\nIssue Date\n\n03/05/2018\n\nExpiration Date\n\n01/31/2020\n\nLicensee Information\n\nLicensee Name\n\nCHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA\n\nRecord Name\n\nN00005232478\n\nEntity Status\n\nWithdrawn\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nCORPORATION SERVICE COMPANY\n\nStreet Address\n\n1156 15TH STREET NW, Suite 605, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\ncompliancemail@cscglobal.com",
+        "observed_at": 1798550160.663
+      },
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nCHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400219000154\n\nPremise Address\n\n486 Patterson AVE, 4th Floor, Winston Salem, NC, 27101, USA\n\nLicense Status\n\nCancelled\n\nIssue Date\n\n02/14/2019\n\nExpiration Date\n\n12/31/2020\n\nLicensee Information\n\nLicensee Name\n\nCHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+        "observed_at": 1798550161.749
+      },
+      {
+        "url": "https://boss.dc.gov/licensing/license-details",
+        "public_text": "License Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nCHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400217000021\n\nPremise Address\n\n575 Patterson AVE, STE 148, Winston Salem, NC, 27101, USA\n\nLicense Status\n\nClosed\n\nIssue Date\n\n10/28/2016\n\nExpiration Date\n\n09/30/2018\n\nLicensee Information\n\nLicensee Name\n\nCHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA\n\nRecord Name\n\nN00005232478\n\nEntity Status\n\nWithdrawn\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nCORPORATION SERVICE COMPANY\n\nStreet Address\n\n1156 15TH STREET NW, Suite 605, Washington, DC, 20005, USA\n\nPhone Number\n\nN/A\n\nEmail\n\ncompliancemail@cscglobal.com",
+        "observed_at": 1798550162.93
+      }
+    ],
+    "timing": {
+      "seconds": 6.832,
+      "queue_seconds": 0.002,
+      "active_seconds": 6.83,
+      "inspection_handoff_reused": true
+    }
+  },
+  "alternate_names": [
+    "WAKE FOREST UNIVERSITY HEALTH SCIENCES",
+    "Wake Forest University School of Medicine",
+    "Wake Forest Institute for Regenerative Medicine",
+    "Childress Institute for Pediatric Trauma",
+    "Atrium Health Wake Forest Baptist",
+    "Wake Forest School of Medicine",
+    "Wake Forest Baptist Health"
+  ],
+  "expected": {
+    "status": "Closed / Withdrawn / Canceled",
+    "raw_status_text": "Cancelled",
+    "matched_registry_name": "CHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA",
+    "matched_registry_identifier": "400219000154"
+  },
+  "native_text": "Skip to main content\nMenu\nHow-To Videos\nHome\nCorporate Filings\nBusiness Licensing\nSearch\nDLCP Main Page\nOccupational and Professional Licensing Portal\nSelect Language\nAmharic\nChinese (Simplified)\nFrench\nKorean\nSpanish\nVietnamese\nPowered by Translate\n0\nitems in cart\nShopping Cart\naccount_circle\nLicense Detail\nSearch\nLicense Search\nLicense Detail\nBack\nLicense Information\n\nLicensee\n\nCHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA\n\nTrade Name\n\nN/A\n\nLicense Category\n\nCharitable Services\n\nLicense Activity\n\nCharitable Solicitation\n\nLicense Number\n\n400219000154\n\nPremise Address\n\n486 Patterson AVE, 4th Floor, Winston Salem, NC, 27101, USA\n\nLicense Status\n\nCancelled\n\nIssue Date\n\n02/14/2019\n\nExpiration Date\n\n12/31/2020\n\nLicensee Information\n\nLicensee Name\n\nCHILDRESS INSTITUTE FOR PEDIATRIC TRAUMA\n\nRecord Name\n\nN/A\n\nEntity Status\n\nN/A\n\nRegistered/Resident Agent Information\n\nAgent Name\n\nN/A\n\nStreet Address\n\nN/A\n\nPhone Number\n\nN/A\n\nEmail\n\nN/A",
+  "native_image": "223849199-400219000154.png",
+  "profile_file": "reported-profile.json",
+  "profile_sha256": "83b5a369e8233200f1b56a4cf368c8a50380a379688b33d3270d6eaaecddaec6",
+  "source_packets": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACT-97\\api-409260-4133.json",
+      "sha256": "8b3eb6e944abcff3bef332782cb7f3c48c230335b4d1dfda4745e53adec376d6"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\live30\\affected-ACT-97\\api-409260-4138.json",
+      "sha256": "b43a2b332ab1fdd72280b3e2e9e500d004eefcdc2ad1a59c1f236abdfb199994"
+    }
+  ],
+  "mode": "Extracted public outcome fields from immutable original packets; not original packet bytes. Same-record photo freshly captured independently; source times are preserved separately from modeled local transport time."
+}

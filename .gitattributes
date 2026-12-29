@@ -1,4 +1,6 @@
 KS_weekly_checker.py -text
+testing/fixtures/ok-consecutive-pages-20261229/** -text -whitespace
+testing/fixtures/dc-inspection-cache-20261229/** -text -whitespace
 Charity_OR.txt -text
 registered-charities.pdf -text
 downloadable-data/* -text
