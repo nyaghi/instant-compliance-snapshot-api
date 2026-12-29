@@ -166,7 +166,7 @@
         : 'The state lookup did not provide enough confirmed information to establish a status. Review the explanation and available evidence, then retry this state or check its official lookup.';
       if (tnVerificationPending(result)) {
         add(box, 'p', 'Tennessee kept Search disabled on both attempts. Open the official search and complete any verification it shows, then retry Tennessee here.', 'mt-1 text-xs text-slate-600');
-      } else if (!ndVerificationRequired(result) && statusLabel(result) !== 'Review required') add(box, 'p', result.source_note || fallback, 'mt-1 text-xs text-slate-600');
+      } else if (!ndVerificationRequired(result) && statusLabel(result) !== 'Review required' && !coSourceUnavailable(result)) add(box, 'p', result.source_note || fallback, 'mt-1 text-xs text-slate-600');
       try {
         const url = new URL(tnVerificationPending(result) ? 'https://tncab.tnsos.gov/portal/registered-charities-search' : result.source_url);
         if (url.protocol === 'https:' && !url.username && !url.password) {
@@ -291,9 +291,14 @@
       action(controls, ndVerificationRequired(result) ? "Retry North Dakota in Chrome" : `Retry ${result.state}`, retry).dataset.stateRetry = 'true';
     }
   }
+  function coSourceUnavailable(result) {
+    return result.state === 'CO' && result.status === 'Site Not Reachable'
+      && !result.identity_review?.candidates?.some(candidate => !candidate.decision);
+  }
   function statusLabel(result) {
     if (result.state === 'OK' && result.success === false && ['OK_SEARCH_VERIFICATION_PENDING', 'OK_DETAIL_VERIFICATION_PENDING'].includes(result.reason_code)) return 'Site Not Reachable';
     if (ndVerificationRequired(result) || tnVerificationPending(result)) return 'Browser verification required';
+    if (coSourceUnavailable(result)) return 'Site Not Reachable';
     if (result.status === 'Closed / Withdrawn / Canceled') return 'Closed / Withdrawn / Canceled / Inactive';
     if (result.state === 'MS' && result.reason_code === 'MS_PARTIAL_SEARCH_DENIED' && result.success === false)
       return 'Registry check incomplete';
@@ -321,7 +326,7 @@
     return inconclusive ? 'Review required' : result.status || 'Unknown';
   }
   function reviewHandoff(result) {
-    if (statusLabel(result) !== 'Review required') return '';
+    if (statusLabel(result) !== 'Review required' && !coSourceUnavailable(result)) return '';
     const genericNote = text => !text || /^(?:The registry check did not provide enough information|The registry search or selected record did not return complete|No explanation accompanied)/i.test(text);
     const notes = [result.source_note, result.comments].map(value => String(value || '').trim());
     const note = notes.find(text => !genericNote(text)) || notes.find(Boolean) || '';

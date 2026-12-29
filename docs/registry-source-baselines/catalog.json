@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:47:22.633119+00:00",
+  "updated_at": "2026-12-29T08:08:58.152676+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 11,
@@ -47,7 +47,9 @@
       "baseline_manifest": "testing/fixtures/co-coded-status-20261229/SOURCE-CONTRACT.json",
       "source_contract": "https://data.colorado.gov/resource/37wu-kn3g.json with limit10, exact dashedFEIN, registrationapproveddate DESC. Preserve name/FEIN/entityid/currentstatus/expirationdate/nextrenewalregistrationdate/approval date and all returned original rows.",
       "verification_time_note": "Fallback path original responses and local native replay reviewed. This is not a fresh browser-portal availability assertion or automated monitoring.",
-      "additional_contract": "No source migration or schema change established. Defects were undefined master name normalizer, missing coded-status comment basis and expiration overriding EXEMPT."
+      "additional_contract": "No source migration or schema change established. Defects were undefined master name normalizer, missing coded-status comment basis and expiration overriding EXEMPT.",
+      "latest_verified_supplemental_manifest": "testing/fixtures/co-source-unavailable-20261229/cases.json",
+      "source_availability_observation": "Independent normal browser visit to the public search endpoint showed ServiceUnavailable and no search form. Official FEIN JSON fallback remains usable for positive records. Three actual no-record inputs retained backend SiteNotReachable because the browser search could not complete. Onset unknown; this is a dated observation, not permanent availability or automatic monitoring."
     },
     {
       "state": "CT",

@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "ein": "131879954",
+      "name": "Andrew W. Mellon Foundation",
+      "row": {
+        "ein": "13-1879954",
+        "error": "Could not find CO search input",
+        "state": "CO",
+        "status": "Site Not Reachable",
+        "success": false,
+        "comments": "The state registry could not be accessed, so CharityClarity could not complete the check and reports Site Not Reachable. This does not mean the organization is unregistered or delinquent.",
+        "source_url": "https://www.coloradosos.gov/ccsa/pages/search/basic.xhtml",
+        "app_version": "2026.09.29.2-performance-lab",
+        "reason_code": "PORTAL_ERROR",
+        "source_note": "Colorado supports name fallback after a completed FEIN no-match. Because the browser FEIN search was incomplete, CharityClarity did not finalize Not Registered from the FEIN dataset alone.",
+        "lookup_seconds": 4.33,
+        "raw_status_text": "Colorado public search did not complete; official FEIN dataset fallback returned no row",
+        "organization_name": "Andrew W. Mellon Foundation"
+      },
+      "prior_displayed_label": "Review required",
+      "original_product_result": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\co-notice-comment-20261229\\fresh-co-acr\\live30\\affected-ACR-04\\FINAL-RECHECK.json",
+      "original_product_result_sha256": "44bbf559c5d762cdb397854780788c7f0966f2c568226c90816d05b3654f22ba",
+      "original_own_EIN_response_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "original_own_EIN_response_url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=10&%24where=fein%3D%2713-1879954%27&%24order=registrationapproveddate+DESC",
+      "actual_attempts": 2,
+      "mode": "Actual separate product run and automatic recovery, not generated input or source-negative proof. Source-unavailable controls receive no100-organization qualification credit."
+    },
+    {
+      "ein": "237093598",
+      "name": "John D. & Catherine T. MacArthur Foundation",
+      "row": {
+        "ein": "23-7093598",
+        "error": "Could not find CO search input",
+        "state": "CO",
+        "status": "Site Not Reachable",
+        "success": false,
+        "comments": "The state registry could not be accessed, so CharityClarity could not complete the check and reports Site Not Reachable. This does not mean the organization is unregistered or delinquent.",
+        "source_url": "https://www.coloradosos.gov/ccsa/pages/search/basic.xhtml",
+        "app_version": "2026.09.29.2-performance-lab",
+        "reason_code": "PORTAL_ERROR",
+        "source_note": "Colorado supports name fallback after a completed FEIN no-match. Because the browser FEIN search was incomplete, CharityClarity did not finalize Not Registered from the FEIN dataset alone.",
+        "lookup_seconds": 3.29,
+        "raw_status_text": "Colorado public search did not complete; official FEIN dataset fallback returned no row",
+        "organization_name": "John D. & Catherine T. MacArthur Foundation"
+      },
+      "prior_displayed_label": "Review required",
+      "original_product_result": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\co-notice-comment-20261229\\portal-controls-acr\\live30\\affected-ACR-01\\FINAL-RECHECK.json",
+      "original_product_result_sha256": "a1048112db128484e047207c84bd27638dff334ab8d39a55f73820bb9c2cfa6f",
+      "original_own_EIN_response_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "original_own_EIN_response_url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=10&%24where=fein%3D%2723-7093598%27&%24order=registrationapproveddate+DESC",
+      "actual_attempts": 2,
+      "mode": "Actual separate product run and automatic recovery, not generated input or source-negative proof. Source-unavailable controls receive no100-organization qualification credit."
+    },
+    {
+      "ein": "941655673",
+      "name": "William & Flora Hewlett Foundation",
+      "row": {
+        "ein": "94-1655673",
+        "error": "Could not find CO search input",
+        "state": "CO",
+        "status": "Site Not Reachable",
+        "success": false,
+        "comments": "The state registry could not be accessed, so CharityClarity could not complete the check and reports Site Not Reachable. This does not mean the organization is unregistered or delinquent.",
+        "source_url": "https://www.coloradosos.gov/ccsa/pages/search/basic.xhtml",
+        "app_version": "2026.09.29.2-performance-lab",
+        "reason_code": "PORTAL_ERROR",
+        "source_note": "Colorado supports name fallback after a completed FEIN no-match. Because the browser FEIN search was incomplete, CharityClarity did not finalize Not Registered from the FEIN dataset alone.",
+        "lookup_seconds": 2.79,
+        "raw_status_text": "Colorado public search did not complete; official FEIN dataset fallback returned no row",
+        "organization_name": "William & Flora Hewlett Foundation"
+      },
+      "prior_displayed_label": "Review required",
+      "original_product_result": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\co-notice-comment-20261229\\portal-controls-acr\\live30\\affected-ACR-02\\FINAL-RECHECK.json",
+      "original_product_result_sha256": "25aff9943d2e89f17f4c5502db02d5d84ad9ee676bde518a850adb676a28994b",
+      "original_own_EIN_response_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "original_own_EIN_response_url": "https://data.colorado.gov/resource/37wu-kn3g.json?%24limit=10&%24where=fein%3D%2794-1655673%27&%24order=registrationapproveddate+DESC",
+      "actual_attempts": 2,
+      "mode": "Actual separate product run and automatic recovery, not generated input or source-negative proof. Source-unavailable controls receive no100-organization qualification credit."
+    }
+  ],
+  "source_portal": {
+    "url": "https://www.coloradosos.gov/ccsa/pages/search/basic.xhtml",
+    "checked_at": "2026-12-29T07:59:43.113Z",
+    "observed": "Official Service Unavailable page; no registry search form available",
+    "mode": "Independent native public portal check, not another CC retry",
+    "product_release": "29.2ACR"
+  },
+  "source_portal_dom_sha256": "97ee2420810621990472f9bc1aaeb44192c6928d498e14952faec724aaaad972",
+  "qualified_organization_credit": 0
+}
