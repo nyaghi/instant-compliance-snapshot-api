@@ -1,0 +1,38 @@
+[
+  {
+    "ein": "042104397",
+    "name": "WGBH EDUCATIONAL FOUNDATION",
+    "source_url": "https://charity.ehawaii.gov/charity/042104397/details.html",
+    "source_sha256": "c275eda00e8a46bb1b6cb8b1bf202044edac5a7fd78db26d6de3270033e55e85",
+    "captured_at_epoch": 1798527251.1617503,
+    "fixture_sha256": "70edbeb008aaeb17d5eb69aa245e38bc3d4b24c9995e99eb00f015b0164a0b11",
+    "fixture_kind": "Sanitized extraction of original dt/dd identity and status fields and registration document labels; scripts/session data omitted. Immutable original retained in local QA evidence.",
+    "registration_labels": [
+      "Registration 2025"
+    ]
+  },
+  {
+    "ein": "510173482",
+    "name": "PUBLIC COMMUNICATORS INC",
+    "source_url": "https://charity.ehawaii.gov/charity/510173482/details.html",
+    "source_sha256": "dd318f39fb55a0758422007e4f0b986f4983639a6337f28596f8985e5c3e1c2f",
+    "captured_at_epoch": 1798527348.5155156,
+    "fixture_sha256": "91c8c5f5c25fb67ef3656f6e2ee115f0564586b9f87b098e38ae58d5eca351c3",
+    "fixture_kind": "Sanitized extraction of original dt/dd identity and status fields and registration document labels; scripts/session data omitted. Immutable original retained in local QA evidence.",
+    "registration_labels": [
+      "Registration 2025"
+    ]
+  },
+  {
+    "ein": "881621102",
+    "name": "BARBARA MCDOWELL PUBLIC INTEREST LAW CENTER INC",
+    "source_url": "https://charity.ehawaii.gov/charity/881621102/details.html",
+    "source_sha256": "c41ad1cb7c1a72d340a6598a622e971f50cde0b8768979e99ddb95d0d8383790",
+    "captured_at_epoch": 1798527372.8641183,
+    "fixture_sha256": "d3bf10d9c7b68fd4eb9fc4b6e780d17717622abfec96b8f7f36fb49a8186ba04",
+    "fixture_kind": "Sanitized extraction of original dt/dd identity and status fields and registration document labels; scripts/session data omitted. Immutable original retained in local QA evidence.",
+    "registration_labels": [
+      "Registration 2021"
+    ]
+  }
+]

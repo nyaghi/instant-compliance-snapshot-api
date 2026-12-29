@@ -4496,7 +4496,12 @@ def hi_attachment_period(source: str, ein: str, label: int, deadline: float, *, 
 def hi_public_filing_period(page, ein: str) -> dict:
     source = page.content()
     labels = [int(value) for value in re.findall(r'id="irs_(20\d{2})"', source)]
-    if not labels: return {}
+    if not labels:
+        # Registration/URS document years do not identify an annual tax return.
+        # Keep this explicit so later calendar inference cannot consume them.
+        return {"ein": canonical_ein_digits(ein), "state_source_url": page.url,
+                "period_unconfirmed": True,
+                "period_read_failure": "Hawaii shows no annual-return tax-year label; registration document years do not establish a filing period."}
     label = max(labels); deadline = time.monotonic() + 80.0
     read_failure = ""
     try:

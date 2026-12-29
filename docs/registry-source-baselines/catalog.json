@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T05:02:17.641271+00:00",
+  "updated_at": "2026-12-29T07:06:49.467841+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
   "cataloged_states": 10,
@@ -79,7 +79,10 @@
       "last_verified_capture_at": "2026-12-29T01:07:59.955313+00:00",
       "baseline_manifest": "testing/fixtures/hi-scanned-periods-20261228/HI-source-contract.json",
       "source_contract": "Same-EIN /charity/{ein}/details.html, complete dt/dd FEIN/Primary Name/Registration Status/Registration Type/Documents, actual irs_YYYY labels and actual rel/href IRS attachments. Submitted search negative is accepted only from the matching completed JSON response with the explicit registry no-record message.",
-      "verification_time_note": "Originals inspected during this repair; not a fresh staging product-validation pass. Kentucky dataset download/source dates remain explicit. No automatic monitoring claimed."
+      "verification_time_note": "Originals inspected during this repair; not a fresh staging product-validation pass. Kentucky dataset download/source dates remain explicit. No automatic monitoring claimed.",
+      "latest_verified_supplemental_manifest": "testing/fixtures/hi-registration-only/PROVENANCE.json",
+      "additional_contract": "Complete same-EIN Active/Registered details can expose Registration YYYY/URS documents without any irs_YYYY annual-return tab. Three independent real sources retained. A registration-document year is not a tax-year anchor. No portal migration/change date demonstrated; missing master unconfirmed-period handling was the defect.",
+      "latest_supplemental_observed_at": "2026-12-29T07:06:49.467841+00:00"
     },
     {
       "state": "IL",
