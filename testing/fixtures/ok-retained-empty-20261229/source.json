@@ -1,0 +1,70 @@
+{
+  "source_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+  "captured_date": "2026-12-29 America/New_York",
+  "method": "Native Chrome search, Cancel, new actual public query, native page-one control. Raw originals remain private; fixture sanitation removes unrelated scripts/resources and request hidden-state values only.",
+  "cases": [
+    {
+      "ein": "141959018",
+      "term": "CNATURENET",
+      "kind": "same-organization alias; unpaged control captured independently before retained-page reproduction",
+      "captures": [
+        {
+          "phase": "stale",
+          "file": "141959018-stale.html",
+          "sha256": "8f9614dbacbc3e1ed87563c5e3340a091f1c888526610d043fbefa73df88b394",
+          "original_file": "141959018-manual-stale.html",
+          "original_sha256": "9e1739eb1aca1825008a660cd875f6e688e8ad8d527771223d6e56192a982ac7"
+        },
+        {
+          "phase": "fresh",
+          "file": "141959018-fresh.html",
+          "sha256": "63a64c9ac3b1968c5e550a9db55cd3d3b165aac68222cdac13137e02efa67631",
+          "original_file": "141959018.html",
+          "original_sha256": "4e550095a30764e7ab86b251f7b3a52f0b512061debf91103c2dc8949273ab7d"
+        }
+      ]
+    },
+    {
+      "ein": "562676328",
+      "term": "CANCERGRACE",
+      "kind": "same-organization reviewed alias; native first-page response",
+      "captures": [
+        {
+          "phase": "stale",
+          "file": "562676328-stale.html",
+          "sha256": "105420184d3c01efd519835987219484df25c9c02edb84c499928e8474f5b07c",
+          "original_file": "562676328-stale.html",
+          "original_sha256": "5a46eebe481893210ad25596014fd250c3bb5a44face15995835a27d9eff8c68"
+        },
+        {
+          "phase": "fresh",
+          "file": "562676328-fresh.html",
+          "sha256": "bc4f65fa3a5baa5aaa5cdad8e7f6738a7315099022de8a7ae085558f94a0e764",
+          "original_file": "562676328-rewound.html",
+          "original_sha256": "e95e72b99fa0f263f640f3335779d239b038144580a303ebad5160a6fbc8c5d4"
+        }
+      ]
+    },
+    {
+      "ein": "237379473",
+      "term": "MDRC",
+      "kind": "cross-organization retained context control after actual US Soccer legal-name query; not MDRC default product path",
+      "captures": [
+        {
+          "phase": "stale",
+          "file": "237379473-stale.html",
+          "sha256": "34d4a90b88ea52c9a3f57e0b8097d870981a6e3789a35388826c72abdea8c176",
+          "original_file": "237379473-stale.html",
+          "original_sha256": "73981319c682df2e435d94c6e0019123cfc08bda330ff46f1e8e126c7b9db976"
+        },
+        {
+          "phase": "fresh",
+          "file": "237379473-fresh.html",
+          "sha256": "edaa660282dccc49af673139fb7198c4a327ed9466689952c00b13f15f214d99",
+          "original_file": "237379473-rewound.html",
+          "original_sha256": "95fe615847d27f8e3bbd97361cada6dd9790d0b3606e136a2be840eee7e0a9b2"
+        }
+      ]
+    }
+  ]
+}

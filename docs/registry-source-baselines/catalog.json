@@ -251,7 +251,9 @@
         "Source acquisition dates/provenance are in the original immutable captures. Local replay is not a fresh search for every organization.",
         "No automatic source monitor configured."
       ],
-      "latest_incident_manifest": "docs/registry-source-baselines/ok-history-storage-20261229.json",
+      "latest_incident_manifest": "docs/registry-source-baselines/ok-retained-empty-20261229.json",
+      "latest_incident_status": "candidate focused regressions passed; 100-owner full-path local gate open; not deployed",
+      "previous_incident_manifest": "docs/registry-source-baselines/ok-history-storage-20261229.json",
       "latest_observed_capture_at": "2026-12-29T23:53:02.439Z"
     },
     {

@@ -1,0 +1,25 @@
+{
+  "state": "OK",
+  "observed_local_date": "2026-12-29 America/New_York",
+  "incident": "A new empty name search retains the preceding result pager after native Cancel.",
+  "source_search_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+  "source_contract_changed": "Unknown onset; this condition was missing from the previous collector contract.",
+  "previous_manifest": "docs/registry-source-baselines/ok-history-storage-20261229.json",
+  "new_fixture_manifest": "testing/fixtures/ok-retained-empty-20261229/source.json",
+  "original_private_capture_root": "C:/Users/nyagh/AppData/Local/CharityClarityQA/ok-empty-20261229",
+  "comparison": "The same native empty label is present in clean unpaged responses and retained page34/page2 responses. The prior collector recognizes only the unpaged response. Original native page-one navigation removes the retained pager and yields the new query's first-page response.",
+  "source_conditions": [
+    "Children and Nature Network's reviewed CNATURENET alias after its legal-name variant retains page34.",
+    "GRACE's reviewed CANCERGRACE alias after its legal name retains page34.",
+    "MDRC query after the preceding U.S. Soccer query's page2 retains that pager. This is a cross-query context control, not MDRC's ordinary fresh owned-tab product path."
+  ],
+  "candidate_behavior": "A validated retained empty pager permits only the original native first-page control. A fresh readable empty response or page-one rows is required. Unknown pagers, failed rewinds and verification remain inconclusive.",
+  "originals_preserved": true,
+  "candidate_deployed": false,
+  "automatic_monitoring": false,
+  "limitations": [
+    "The Children and Nature unpaged HTML control was independently captured before the retained-page reproduction; its subsequent native rewind was recorded in the accessibility capture.",
+    "Sanitized fixtures retain the source grid and pager but remove unrelated scripts/resources and opaque hidden form state. They are not the original bytes.",
+    "This incident record is not a completed 100-organization local gate or fresh product validation."
+  ]
+}

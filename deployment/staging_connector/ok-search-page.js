@@ -65,9 +65,24 @@
         return {phase:'rows',rows,paged,...(pagination?{pagination}:{})};
       }
       const empty = grid.querySelector('tfoot tr.AspNet-GridView-Empty [id$="_NoResultsLabel"]');
-      if (!paged && empty?.getClientRects().length && !grid.querySelector('tbody tr td') &&
-          normalize(empty.innerText).toLowerCase() === 'no results found for criteria.')
-        return {phase:'empty'};
+      if (empty?.getClientRects().length && !grid.querySelector('tbody tr td') &&
+          normalize(empty.innerText).toLowerCase() === 'no results found for criteria.') {
+        if (!paged) return {phase:'empty'};
+        // Cancel preserves the previous query's page index. A new query can
+        // therefore show an empty page34 with its old pager still present.
+        // This is not a completed negative: expose only a validated rewind.
+        const pagers=[...main.querySelectorAll('.AspNet-GridView-Pagination')];
+        const pager=pagers.length===1?pagers[0]:null;
+        const current=pager?[...pager.querySelectorAll('span')].filter(e=>/^\d+$/.test(e.innerText.trim())):[];
+        const pattern=/^javascript:__doPostBack\('([^']+\$EntityGridView)','Page\$(\d+|First|Last)'\)$/;
+        const links=pager?[...pager.querySelectorAll('a')]:[];
+        const parsed=links.map(e=>pattern.exec(e.getAttribute('href')||''));
+        const index=current.length===1?Number(current[0].innerText.trim()):NaN;
+        if (Number.isSafeInteger(index) && index>1 && index<=40 && parsed.length &&
+            parsed.every(v=>v && v[1].replace(/\$/g,'_')===grid.id) &&
+            parsed.some(v=>['1','First'].includes(v[2])))
+          return {phase:'empty-paged',pagination:{schema:1,index},paged:true,rows:[]};
+      }
     }
     if (!grid && /^(?:no records found|no matching records(?: found)?|no results found)(?: with your search criteria)?[.!]?$/im.test(text))
       return {phase:'empty'};
@@ -168,7 +183,7 @@
       }
       reply({phase:'incomplete'});return;
     }
-    if(m.command==='first-page'&&state.phase==='rows'&&state.pagination?.index>1
+    if(m.command==='first-page'&&['rows','empty-paged'].includes(state.phase)&&state.pagination?.index>1
        &&m.page===state.pagination.index&&m.next===1){
       const link=[...document.querySelectorAll('.AspNet-GridView-Pagination a')].find(e=>
         /'Page\$(?:1|First)'\)$/.test(e.getAttribute('href')||''));

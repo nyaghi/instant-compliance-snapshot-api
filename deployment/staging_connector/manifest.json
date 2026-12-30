@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "options_page": "ok-source-setup.html",
   "name": "CharityClarity \u2014 DC NV Evidence",
-  "version": "0.6.162",
+  "version": "0.6.163",
   "minimum_chrome_version": "132",
   "description": "Existing quiet registry collectors plus explicitly requested, read-only Tennessee account history checks.",
   "permissions": [
@@ -192,5 +192,5 @@
       "world": "MAIN"
     }
   ],
-  "version_name": "0.6.162 OK original native pager world"
+  "version_name": "0.6.163 OK retained empty page recovery"
 }

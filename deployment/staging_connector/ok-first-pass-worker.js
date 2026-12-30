@@ -88,6 +88,10 @@
           firstSearch:true,term:run.terms[run.index]},{frameId:0}).catch(()=>null);
         if(page?.phase==='rows' && page.pagination?.schema===1
             && page.pagination.index===run.pageTransition.to)return page;
+        if(page?.phase==='rows' && !page.paged && run.pageTransition.from>1
+            && run.pageTransition.to===1)return page;
+        if(page?.phase==='empty' && run.pageTransition.from>1
+            && run.pageTransition.to===1)return page;
       }
       if (tab.url !== search || run.submitted || run.selected ||
           Date.now() < formOpenedAt(run) + 15000) return null;
@@ -174,6 +178,7 @@
         if(quickRejection && page.rejected)return page;
         deadline=Math.max(deadline,verificationDeadline);
       } else {
+        if(page?.phase==='empty-paged' && phases.includes('rows'))return page;
         if(page && (phases.includes(page.phase) || page.phase==='incomplete'))return page;
       }
       if(readingResults && !atLimit)finalRead=true;
@@ -335,7 +340,7 @@
           responseDeadline=Math.max(responseDeadline,run.termTiming.finalResponseReadUntil);
         if(page.phase==='verification')return unavailable('search results');
         if(page.phase==='form-no-result')return {phase:'form-no-result',term,clicks:run.termTiming?.clicks||1};
-        if(!['rows','empty'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
+        if(!['rows','empty','empty-paged'].includes(page.phase))throw Error('Oklahoma returned an unreadable result grid.');
         const initialPage=page.pagination?.index;
         if(Number.isInteger(initialPage)&&initialPage>1&&Date.now()<responseDeadline){
           run.pageTransition={term,from:initialPage,to:1};
@@ -344,12 +349,14 @@
             while(Date.now()<responseDeadline&&!run.stopped){
               const observed=await observe(run);
               if(observed?.phase==='verification')break;
-              if(observed?.phase==='rows'&&observed.pagination?.index===1){page=observed;break;}
+              if(observed?.phase==='empty'){page=observed;break;}
+              if(observed?.phase==='rows'&&(!observed.paged||observed.pagination?.index===1)){page=observed;break;}
               await new Promise(resolve=>setTimeout(resolve,100));
             }
           }
           delete run.pageTransition;
         }
+        if(page.phase==='empty-paged')throw Error('Oklahoma did not finish returning the new search’s first page. Registration remains unconfirmed.');
         const pages=[];
         let rows=page.rows||[],hadPages=!!page.paged;
         while(page.phase==='rows'&&page.pagination){
