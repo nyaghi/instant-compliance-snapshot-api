@@ -1,0 +1,23 @@
+{
+  "state": "OK",
+  "recorded_at": "2026-12-30T00:13:04.284690+00:00",
+  "incident": "Large completed native page proof exceeded the internal search-history byte limit.",
+  "source_contract_changed": false,
+  "source_search_url": "https://business.sos.ok.gov/corp/charityInquiryFind.aspx",
+  "comparison": "Native result index/rows/has_next/next_page/url/observed_at fields agree with the earlier independently captured complete plans. The changed condition is returned volume, not an observed portal schema change.",
+  "new_capture": {
+    "path": "C:\\Users\\nyagh\\.codex\\worktrees\\nv-scope-review\\CharityClarity\\testing\\fixtures\\ok-large-page-history-20261229\\reported.json",
+    "sha256": "f348e4a5036a46d38f978dd3a5a626b0ec8a344249e1f664cc0814257a42f294"
+  },
+  "previous_source_manifests": [
+    "docs/registry-source-baselines/source-recovery-20261229.json",
+    "testing/fixtures/ok-consecutive-pages-20261229/complete-plans.json"
+  ],
+  "original_private_capture_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\sample100-fresh-20261227-acf-ex500\\post100-source-recovery-20261229\\live30-ACY\\16-foodbank-seven",
+  "old_and_new_originals_preserved": true,
+  "automatic_monitoring": false,
+  "limitations": [
+    "Extracted fixture replaces session owner with an offline test owner and omits credentials/signature; original HAR remains private and immutable.",
+    "This is a focused source-contract/storage incident record, not all38-state availability monitoring or100 fresh live verifications."
+  ]
+}

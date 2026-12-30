@@ -1,0 +1,13 @@
+{
+  "baseline": "2e71b388ef8a2c58c29e7bf382e8feac32a36c5d",
+  "functional_changed_files": [
+    "deployment/ok_first_pass.py"
+  ],
+  "changed_function": "attach_receipts",
+  "all_other_functions_ast_identical": true,
+  "shared_storage_bound_unchanged": true,
+  "query_identity_status_timing_and_other_states_unchanged": true,
+  "source_rows_retained_losslessly": true,
+  "test_fixture_only_change": "Native Cancel submit added to synthetic empty result; original source HTML reference is retained.",
+  "production_unchanged": true
+}

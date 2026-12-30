@@ -89,7 +89,13 @@ class OklahomaFirstPass(unittest.TestCase):
                         edit = "document.querySelector('input').value='';"
                     body += "<script>setTimeout(()=>{document.querySelector('p').remove();" + edit + "},1000)</script>"
             elif self.mode in ("empty","later-refusals"):
-                body = "<p>No records found.</p>"
+                # The recorded registry result page exposes this native Cancel
+                # submit to return to the name form. A bare paragraph cannot
+                # exercise a subsequent term under the current source contract.
+                body = ('<p>No records found.</p><form method="post">'
+                        '<input id="ctl00_DefaultContent_CharityNameSearch1_Button9" '
+                        'name="ctl00$DefaultContent$CharityNameSearch1$Button9" '
+                        'type="submit" value="Cancel"></form>')
             else:
                 body = f'<table id="x_EntityGridView"><tr><td><a href="{DETAIL}">4313036918</a></td><td>{html.escape(self.name)}</td></tr></table>'
                 if self.mode == "slow-filing":

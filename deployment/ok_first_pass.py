@@ -1,9 +1,12 @@
 """Bind the public Oklahoma search and its evidence to one staging lookup."""
 from datetime import datetime
+import base64
+import hashlib
 import re
 import json
 import time
 import uuid
+import zlib
 
 from deployment import ok_verified_filing, search_history
 from deployment.ok_source import SEARCH_URL
@@ -826,6 +829,14 @@ def attach_receipts(scope, receipts, result, *, store=None):
             completed["search_receipt"]["outcome"] = (f'Returned page {initial} read; other result pages not checked' if type(initial)is int and initial>1 else "First page read; additional result pages not checked")
         elif receipt.get('pagination_schema')==1:
             completed['search_receipt']['outcome']='All '+str(len(receipt['pages']))+' consecutive result pages read'
-            completed['search_receipt']['result_pages']=receipt['pages']
+            # Keep the already-validated native page proof losslessly. Repeating
+            # every source row as JSON exceeded the shared 150 KB history bound
+            # for broad completed searches, even after optional summaries fell
+            # away. Compression changes storage only; no page or row is dropped.
+            raw=json.dumps(receipt['pages'],ensure_ascii=False,separators=(',',':')).encode('utf-8')
+            completed['search_receipt']['result_pages_archive']={
+                'encoding':'zlib+base64','uncompressed_bytes':len(raw),
+                'sha256':hashlib.sha256(raw).hexdigest(),
+                'data':base64.b64encode(zlib.compress(raw)).decode('ascii')}
         record["completed"].append(completed)
     return search_history.attach(record,result,store=store,now=now)
