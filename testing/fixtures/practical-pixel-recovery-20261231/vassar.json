@@ -1,0 +1,979 @@
+{
+  "scope": "Real extracted recovery-controller inputs and capture trace; not source acquisition/parser replay or fresh validation.",
+  "qualified_organization_credit": 0,
+  "distinct_real_organizations": 1,
+  "states": 4,
+  "provenance": {
+    "folder": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\practical-staging-110\\live\\006-141338587",
+    "commit": "6186c5025c826ee7bd69c4032d96a50f92e29e5e",
+    "diagnostics_sha256": "54a8cb4a7357edce2ba9b3a9c55832e260d4d7e6c00314eab4ff9f6765e66dd8",
+    "excel_sha256": "23857212a068c7149c5fae71b55788180f8043eb145b9798ef852011004086ce",
+    "first_pass_ax": "03-progress.ax.txt",
+    "original_pixel_data": "Unchanged native compliance-package.pdf; stored separately in the original case folder."
+  },
+  "cases": [
+    {
+      "state": "AL",
+      "first_event": {
+        "at": 1798731573838,
+        "state": "AL",
+        "stage": "state result",
+        "elapsed_ms": 47980,
+        "status": "Exempt",
+        "reason": "LICENSED_CHARITY_SOURCE",
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "evidence_link_present": false,
+        "al_evidence_audit": {
+          "initial": "no_pixels",
+          "retry": "no_pixels",
+          "linked": false
+        }
+      },
+      "first": {
+        "organization_name": "VASSAR COLLEGE",
+        "ein": "141338587",
+        "state": "AL",
+        "status": "Exempt",
+        "success": true,
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "matched_registry_name": "Vassar College",
+        "matched_registry_identifier": "EC-1246",
+        "comments": "AL lists Vassar College (EC-1246) as Active. CharityClarity reports Exempt. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence. Organization location compared with same-EIN IRS organization metadata; address alone does not establish identity. Registry match: Vassar College (ID: EC-1246).",
+        "evidence_url": ""
+      },
+      "recovered": {
+        "organization_name": "VASSAR COLLEGE",
+        "ein": "141338587",
+        "state": "AL",
+        "status": "Exempt",
+        "success": true,
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "matched_registry_name": "Vassar College",
+        "matched_registry_identifier": "EC-1246",
+        "comments": "AL lists Vassar College (EC-1246) as Active. CharityClarity reports Exempt. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence. Organization location compared with same-EIN IRS organization metadata; address alone does not establish identity. Registry match: Vassar College (ID: EC-1246).",
+        "evidence_url": "/state-snapshots/b3edc0f1ceea5975ad9830c9d3887269484c0b92e452f419bdd40a65dd34deff.pdf"
+      },
+      "source_capture_diagnostics": [
+        [
+          {
+            "at": 1798731527452,
+            "type": "admitted",
+            "detail": "AL queue_ms=1035"
+          }
+        ],
+        [
+          {
+            "at": 1798731527452,
+            "type": "admitted",
+            "detail": "AL queue_ms=1035"
+          },
+          {
+            "at": 1798731565772,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"postvalidation-timeout\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":20000,\"steps\":[{\"api\":\"tab\",\"ms\":55},{\"api\":\"metadata\",\"ms\":1279},{\"api\":\"attach\",\"ms\":489},{\"api\":\"layout\",\"ms\":175},{\"api\":\"AL-full-viewport\",\"ms\":20},{\"api\":\"AL-full-metadata\",\"ms\":452},{\"api\":\"AL-full-layout\",\"ms\":313},{\"api\":\"AL-full-metadata\",\"ms\":1553},{\"api\":\"AL-full-layout\",\"ms\":1163},{\"api\":\"AL-full-metadata\",\"ms\":1131},{\"api\":\"AL-full-layout\",\"ms\":61},{\"api\":\"capture:0\",\"ms\":9756},{\"api\":\"post-tab\",\"ms\":2534}],\"wait_started_ms\":19838,\"pixel_recovery\":\"pixel_capture_frame_timeout\",\"wa"
+          },
+          {
+            "at": 1798731565772,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":20285,\"saved\":false,\"pages\":0}"
+          }
+        ],
+        [
+          {
+            "at": 1798731646923,
+            "type": "admitted",
+            "detail": "AL queue_ms=5"
+          }
+        ],
+        [
+          {
+            "at": 1798731646923,
+            "type": "admitted",
+            "detail": "AL queue_ms=5"
+          },
+          {
+            "at": 1798731653390,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"published\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":20000,\"steps\":[{\"api\":\"tab\",\"ms\":26},{\"api\":\"metadata\",\"ms\":536},{\"api\":\"attach\",\"ms\":154},{\"api\":\"layout\",\"ms\":32},{\"api\":\"AL-full-viewport\",\"ms\":28},{\"api\":\"AL-full-metadata\",\"ms\":99},{\"api\":\"AL-full-layout\",\"ms\":49},{\"api\":\"AL-full-metadata\",\"ms\":48},{\"api\":\"AL-full-layout\",\"ms\":69},{\"api\":\"AL-full-metadata\",\"ms\":14},{\"api\":\"AL-full-layout\",\"ms\":2},{\"api\":\"capture:0\",\"ms\":143},{\"api\":\"post-tab\",\"ms\":3},{\"api\":\"post-metadata\",\"ms\":2},{\"api\":\"detach\",\"ms\":1}],\"wait_started_ms\":1332,\"pixel_method\":\"original"
+          },
+          {
+            "at": 1798731653390,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":1333,\"saved\":true,\"pages\":1}"
+          }
+        ]
+      ]
+    },
+    {
+      "state": "DC",
+      "first_event": {
+        "at": 1798731612501,
+        "state": "DC",
+        "stage": "state result",
+        "elapsed_ms": 86643,
+        "status": "Current",
+        "reason": "LICENSED_CHARITY_SOURCE",
+        "reason_code": "MATCH_NAME_EXACT",
+        "evidence_link_present": false
+      },
+      "first": {
+        "organization_name": "VASSAR COLLEGE",
+        "ein": "141338587",
+        "state": "DC",
+        "status": "Current",
+        "success": true,
+        "reason_code": "MATCH_NAME_EXACT",
+        "matched_registry_name": "VASSAR COLLEGE",
+        "matched_registry_identifier": "400216000545",
+        "comments": "DC lists VASSAR COLLEGE (400216000545) as Active. The displayed license expiration date is 2028-07-31. CharityClarity reports Current. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence. Organization location compared with same-EIN IRS organization metadata; address alone does not establish identity. License category: Charitable Solicitation. Source: the current BOSS licensing search, inspected in the browser during this run; corporate entity standing is separate. Registry match: VASSAR COLLEGE (ID: 400216000545).",
+        "evidence_url": ""
+      },
+      "recovered": {
+        "organization_name": "VASSAR COLLEGE",
+        "ein": "141338587",
+        "state": "DC",
+        "status": "Current",
+        "success": true,
+        "reason_code": "MATCH_NAME_EXACT",
+        "matched_registry_name": "VASSAR COLLEGE",
+        "matched_registry_identifier": "400216000545",
+        "comments": "DC lists VASSAR COLLEGE (400216000545) as Active. The displayed license expiration date is 2028-07-31. CharityClarity reports Current. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence. Organization location compared with same-EIN IRS organization metadata; address alone does not establish identity. License category: Charitable Solicitation. Source: the current BOSS licensing search, inspected in the browser during this run; corporate entity standing is separate. Registry match: VASSAR COLLEGE (ID: 400216000545).",
+        "evidence_url": "/state-snapshots/b897fc055ce9d95ecb9e644fcf86b91df6ef30c0672d46bd11a589e59c3a0aa2.pdf"
+      },
+      "source_capture_diagnostics": []
+    },
+    {
+      "state": "MS",
+      "first_event": {
+        "at": 1798731575556,
+        "state": "MS",
+        "stage": "state result",
+        "elapsed_ms": 49698,
+        "status": "Exempt",
+        "reason": "",
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "evidence_link_present": false
+      },
+      "first": {
+        "organization_name": "VASSAR COLLEGE",
+        "ein": "141338587",
+        "state": "MS",
+        "status": "Exempt",
+        "success": true,
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "matched_registry_name": "Vassar College",
+        "matched_registry_identifier": "100019723",
+        "comments": "The state registry lists the organization as \"Exempt\". The result is based on the exemption recorded by the state, so CharityClarity classifies the status as Exempt. Registry match: Vassar College (ID: 100019723).",
+        "evidence_url": ""
+      },
+      "recovered": {
+        "organization_name": "VASSAR COLLEGE",
+        "ein": "141338587",
+        "state": "MS",
+        "status": "Exempt",
+        "success": true,
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "matched_registry_name": "Vassar College",
+        "matched_registry_identifier": "100019723",
+        "comments": "The state registry lists the organization as \"Exempt\". The result is based on the exemption recorded by the state, so CharityClarity classifies the status as Exempt. Registry match: Vassar College (ID: 100019723).",
+        "evidence_url": "/state-snapshots/efcd31fcd87e7bca78e5de7fca4a13e94d5c975250fe6b9f0e07b06031e77a00.pdf"
+      },
+      "source_capture_diagnostics": [
+        [
+          {
+            "at": 1798731527459,
+            "type": "admitted",
+            "detail": "MS queue_ms=622"
+          },
+          {
+            "at": 1798731534489,
+            "type": "ms-navigation-start",
+            "detail": "open fresh form"
+          },
+          {
+            "at": 1798731535504,
+            "type": "ms-tab-created",
+            "detail": "ms=1015"
+          },
+          {
+            "at": 1798731538473,
+            "type": "ms-page-ready",
+            "detail": "ms=3984 tab=185412069"
+          },
+          {
+            "at": 1798731538473,
+            "type": "ms-navigation-done",
+            "detail": "reuse=false ms=3985"
+          },
+          {
+            "at": 1798731538991,
+            "type": "ms-command",
+            "detail": "reuse=false ms=518 NY_CONNECTOR_MS_SEARCH_DENIED"
+          },
+          {
+            "at": 1798731538992,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":214}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":167,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+          },
+          {
+            "at": 1798731538992,
+            "type": "ms-partial-retry",
+            "detail": "One delayed retry per unfinished name in the same tab"
+          },
+          {
+            "at": 1798731548092,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1513},{\"event\":\"ready\",\"elapsed_ms\":2385}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":7,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+          },
+          {
+            "at": 1798731549854,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"metadata-timeout\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":1500,\"steps\":[{\"api\":\"tab\",\"ms\":229}],\"wait_started_ms\":229,\"waiting\":\"metadata\"}"
+          },
+          {
+            "at": 1798731549854,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":1762,\"saved\":false,\"pages\":0}"
+          }
+        ],
+        [
+          {
+            "at": 1798731527459,
+            "type": "admitted",
+            "detail": "MS queue_ms=622"
+          },
+          {
+            "at": 1798731534489,
+            "type": "ms-navigation-start",
+            "detail": "open fresh form"
+          },
+          {
+            "at": 1798731535504,
+            "type": "ms-tab-created",
+            "detail": "ms=1015"
+          },
+          {
+            "at": 1798731538473,
+            "type": "ms-page-ready",
+            "detail": "ms=3984 tab=185412069"
+          },
+          {
+            "at": 1798731538473,
+            "type": "ms-navigation-done",
+            "detail": "reuse=false ms=3985"
+          },
+          {
+            "at": 1798731538991,
+            "type": "ms-command",
+            "detail": "reuse=false ms=518 NY_CONNECTOR_MS_SEARCH_DENIED"
+          },
+          {
+            "at": 1798731538992,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"incomplete\",\"elapsed_ms\":214}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":167,\"response_error\":\"http\",\"http_status\":403,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"source_error\":\"UNEXPECTED_ERROR\"}"
+          },
+          {
+            "at": 1798731538992,
+            "type": "ms-partial-retry",
+            "detail": "One delayed retry per unfinished name in the same tab"
+          },
+          {
+            "at": 1798731548092,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1513},{\"event\":\"ready\",\"elapsed_ms\":2385}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":7,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+          },
+          {
+            "at": 1798731549854,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"metadata-timeout\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":1500,\"steps\":[{\"api\":\"tab\",\"ms\":229}],\"wait_started_ms\":229,\"waiting\":\"metadata\"}"
+          },
+          {
+            "at": 1798731549854,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":1762,\"saved\":false,\"pages\":0}"
+          },
+          {
+            "at": 1798731558099,
+            "type": "ms-detail",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":true,\"grid_rebound\":true,\"relevant_mutations\":1,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":1513},{\"event\":\"ready\",\"elapsed_ms\":2385}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":7,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"detail\":{\"phase\":\"ready\",\"click_dispatched\":true,\"checks\":4,\"request_started\":true,\"elapsed_seconds\":1.166,\"visibility\":\"hidden\",\"panel_present\":true,\"panel_visible\":true,\"empty_dialog\":false,"
+          },
+          {
+            "at": 1798731562070,
+            "type": "ms-capture-admission",
+            "detail": "{\"detail_ready\":true,\"summary_visible\":false,\"content\":[1641,927],\"viewport\":[0,0,1641,927],\"text_length\":930,\"identifier\":\"100019723\"}"
+          },
+          {
+            "at": 1798731570268,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"detail\",\"phase\":\"MS-full-viewport-timeout\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":12000,\"steps\":[{\"api\":\"tab\",\"ms\":750},{\"api\":\"metadata\",\"ms\":34},{\"api\":\"attach\",\"ms\":82},{\"api\":\"layout\",\"ms\":2666},{\"api\":\"MS-full-viewport\",\"ms\":814},{\"api\":\"MS-full-metadata\",\"ms\":2445},{\"api\":\"MS-full-layout\",\"ms\":472},{\"api\":\"MS-full-metadata\",\"ms\":858},{\"api\":\"MS-full-layout\",\"ms\":236},{\"api\":\"MS-full-metadata\",\"ms\":914}],\"wait_started_ms\":11574,\"waiting\":\"MS-full-layout\"}"
+          },
+          {
+            "at": 1798731570268,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"detail\",\"capture_ms\":12168,\"saved\":false,\"pages\":0}"
+          }
+        ],
+        [
+          {
+            "at": 1798731646925,
+            "type": "admitted",
+            "detail": "MS queue_ms=4"
+          },
+          {
+            "at": 1798731647662,
+            "type": "ms-navigation-start",
+            "detail": "open fresh form"
+          },
+          {
+            "at": 1798731648245,
+            "type": "ms-tab-created",
+            "detail": "ms=583"
+          },
+          {
+            "at": 1798731648810,
+            "type": "ms-page-ready",
+            "detail": "ms=1148 tab=185412133"
+          },
+          {
+            "at": 1798731648810,
+            "type": "ms-navigation-done",
+            "detail": "reuse=false ms=1148"
+          },
+          {
+            "at": 1798731652022,
+            "type": "ms-command",
+            "detail": "reuse=false ms=3212 complete"
+          },
+          {
+            "at": 1798731652022,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":2051},{\"event\":\"ready\",\"elapsed_ms\":2767}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":36,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+          },
+          {
+            "at": 1798731653233,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"published\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":1500,\"steps\":[{\"api\":\"tab\",\"ms\":61},{\"api\":\"metadata\",\"ms\":615},{\"api\":\"attach\",\"ms\":99},{\"api\":\"layout\",\"ms\":9},{\"api\":\"capture:0\",\"ms\":412},{\"api\":\"post-tab\",\"ms\":4},{\"api\":\"post-metadata\",\"ms\":5},{\"api\":\"detach\",\"ms\":2}],\"wait_started_ms\":1208}"
+          },
+          {
+            "at": 1798731653233,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":1210,\"saved\":true,\"pages\":1}"
+          }
+        ],
+        [
+          {
+            "at": 1798731646925,
+            "type": "admitted",
+            "detail": "MS queue_ms=4"
+          },
+          {
+            "at": 1798731647662,
+            "type": "ms-navigation-start",
+            "detail": "open fresh form"
+          },
+          {
+            "at": 1798731648245,
+            "type": "ms-tab-created",
+            "detail": "ms=583"
+          },
+          {
+            "at": 1798731648810,
+            "type": "ms-page-ready",
+            "detail": "ms=1148 tab=185412133"
+          },
+          {
+            "at": 1798731648810,
+            "type": "ms-navigation-done",
+            "detail": "reuse=false ms=1148"
+          },
+          {
+            "at": 1798731652022,
+            "type": "ms-command",
+            "detail": "reuse=false ms=3212 complete"
+          },
+          {
+            "at": 1798731652022,
+            "type": "ms-page",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":2051},{\"event\":\"ready\",\"elapsed_ms\":2767}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":36,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true}"
+          },
+          {
+            "at": 1798731653233,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"published\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":1500,\"steps\":[{\"api\":\"tab\",\"ms\":61},{\"api\":\"metadata\",\"ms\":615},{\"api\":\"attach\",\"ms\":99},{\"api\":\"layout\",\"ms\":9},{\"api\":\"capture:0\",\"ms\":412},{\"api\":\"post-tab\",\"ms\":4},{\"api\":\"post-metadata\",\"ms\":5},{\"api\":\"detach\",\"ms\":2}],\"wait_started_ms\":1208}"
+          },
+          {
+            "at": 1798731653233,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":1210,\"saved\":true,\"pages\":1}"
+          },
+          {
+            "at": 1798731653882,
+            "type": "ms-detail",
+            "detail": "{\"visibility\":\"hidden\",\"ready_state\":\"complete\",\"reused_form\":false,\"grid_rebound\":true,\"relevant_mutations\":0,\"events\":[{\"event\":\"observed\",\"elapsed_ms\":2051},{\"event\":\"ready\",\"elapsed_ms\":2767}],\"response_observer\":true,\"click_dispatched\":true,\"request_started\":true,\"request_started_ms\":36,\"response_confirmed\":true,\"rows\":1,\"pages\":1,\"field_still_matches\":true,\"button_disabled\":false,\"grid_present\":true,\"detail\":{\"phase\":\"ready\",\"click_dispatched\":true,\"checks\":4,\"request_started\":true,\"elapsed_seconds\":0.304,\"visibility\":\"hidden\",\"panel_present\":true,\"panel_visible\":true,\"empty_dialog\":fals"
+          },
+          {
+            "at": 1798731654842,
+            "type": "ms-capture-admission",
+            "detail": "{\"detail_ready\":true,\"summary_visible\":true,\"content\":[1641,927],\"viewport\":[0,0,1641,927],\"text_length\":930,\"identifier\":\"100019723\"}"
+          },
+          {
+            "at": 1798731656342,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"detail\",\"phase\":\"published\",\"captures\":1,\"prior_capture_ms\":0,\"budget_ms\":12000,\"steps\":[{\"api\":\"tab\",\"ms\":193},{\"api\":\"metadata\",\"ms\":315},{\"api\":\"attach\",\"ms\":429},{\"api\":\"layout\",\"ms\":23},{\"api\":\"MS-full-viewport\",\"ms\":116},{\"api\":\"MS-full-metadata\",\"ms\":175},{\"api\":\"MS-full-layout\",\"ms\":1},{\"api\":\"MS-full-metadata\",\"ms\":7},{\"api\":\"MS-full-layout\",\"ms\":1},{\"api\":\"MS-full-metadata\",\"ms\":33},{\"api\":\"MS-full-layout\",\"ms\":15},{\"api\":\"capture:0\",\"ms\":857},{\"api\":\"post-tab\",\"ms\":10},{\"api\":\"post-metadata\",\"ms\":84},{\"api\":\"detach\",\"ms\":1}],\"wait_started_ms\":2458,\"pixel_method\":\"origi"
+          },
+          {
+            "at": 1798731656342,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"detail\",\"capture_ms\":2460,\"saved\":true,\"pages\":1}"
+          }
+        ]
+      ]
+    },
+    {
+      "state": "NC",
+      "first_event": {
+        "at": 1798731608777,
+        "state": "NC",
+        "stage": "state result",
+        "elapsed_ms": 82919,
+        "status": "Exempt",
+        "reason": "LICENSED_CHARITY_SOURCE",
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "evidence_link_present": false
+      },
+      "first": {
+        "organization_name": "VASSAR COLLEGE",
+        "ein": "141338587",
+        "state": "NC",
+        "status": "Exempt",
+        "success": true,
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "matched_registry_name": "Vassar College",
+        "matched_registry_identifier": "EX003862",
+        "comments": "NC lists Vassar College (EX003862) as CSL Exempt. CharityClarity reports Exempt. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence. Organization location compared with same-EIN IRS organization metadata; address alone does not establish identity. Registry match: Vassar College (ID: EX003862).",
+        "evidence_url": ""
+      },
+      "recovered": {
+        "organization_name": "VASSAR COLLEGE",
+        "ein": "141338587",
+        "state": "NC",
+        "status": "Exempt",
+        "success": true,
+        "reason_code": "STATUS_RAW_EXEMPT",
+        "matched_registry_name": "Vassar College",
+        "matched_registry_identifier": "EX003862",
+        "comments": "NC lists Vassar College (EX003862) as CSL Exempt. CharityClarity reports Exempt. The public record does not display an EIN; matching uses the organization name, reviewed alternate names, and available organization-location evidence. Organization location compared with same-EIN IRS organization metadata; address alone does not establish identity. Registry match: Vassar College (ID: EX003862).",
+        "evidence_url": "/state-snapshots/e5909cb416bb7579cd4f76717765caf06626f4479a19318b2ce66f70629fdeeb.pdf"
+      },
+      "source_capture_diagnostics": [
+        [
+          {
+            "at": 1798731527459,
+            "type": "admitted",
+            "detail": "NC queue_ms=417"
+          },
+          {
+            "at": 1798731534822,
+            "type": "nc-phase",
+            "detail": "search:start total_ms=0"
+          },
+          {
+            "at": 1798731538481,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":46,\"responseStart_ms\":196,\"responseEnd_ms\":225,\"domInteractive_ms\":1177,\"loadEventEnd_ms\":2294}"
+          },
+          {
+            "at": 1798731538481,
+            "type": "nc-phase",
+            "detail": "search:navigate total_ms=3659"
+          },
+          {
+            "at": 1798731538969,
+            "type": "nc-phase",
+            "detail": "search:form-submitted total_ms=4147"
+          },
+          {
+            "at": 1798731543987,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":9,\"responseStart_ms\":130,\"responseEnd_ms\":160,\"domInteractive_ms\":221,\"loadEventEnd_ms\":298}"
+          },
+          {
+            "at": 1798731543987,
+            "type": "nc-phase",
+            "detail": "search:results-ready total_ms=9165"
+          },
+          {
+            "at": 1798731545537,
+            "type": "nc-phase",
+            "detail": "search:rows-complete total_ms=10715"
+          },
+          {
+            "at": 1798731549734,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"postvalidation-timeout\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":3000,\"steps\":[{\"api\":\"tab\",\"ms\":1269},{\"api\":\"metadata\",\"ms\":495},{\"api\":\"attach\",\"ms\":170},{\"api\":\"layout\",\"ms\":1},{\"api\":\"capture:0\",\"ms\":2200}],\"wait_started_ms\":4170,\"pixel_recovery\":\"pixel_capture_deadline\",\"waiting\":\"post-tab\"}"
+          },
+          {
+            "at": 1798731549734,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":4197,\"saved\":false,\"pages\":0}"
+          }
+        ],
+        [
+          {
+            "at": 1798731527459,
+            "type": "admitted",
+            "detail": "NC queue_ms=417"
+          },
+          {
+            "at": 1798731534822,
+            "type": "nc-phase",
+            "detail": "search:start total_ms=0"
+          },
+          {
+            "at": 1798731538481,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":46,\"responseStart_ms\":196,\"responseEnd_ms\":225,\"domInteractive_ms\":1177,\"loadEventEnd_ms\":2294}"
+          },
+          {
+            "at": 1798731538481,
+            "type": "nc-phase",
+            "detail": "search:navigate total_ms=3659"
+          },
+          {
+            "at": 1798731538969,
+            "type": "nc-phase",
+            "detail": "search:form-submitted total_ms=4147"
+          },
+          {
+            "at": 1798731543987,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":9,\"responseStart_ms\":130,\"responseEnd_ms\":160,\"domInteractive_ms\":221,\"loadEventEnd_ms\":298}"
+          },
+          {
+            "at": 1798731543987,
+            "type": "nc-phase",
+            "detail": "search:results-ready total_ms=9165"
+          },
+          {
+            "at": 1798731545537,
+            "type": "nc-phase",
+            "detail": "search:rows-complete total_ms=10715"
+          },
+          {
+            "at": 1798731549734,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"postvalidation-timeout\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":3000,\"steps\":[{\"api\":\"tab\",\"ms\":1269},{\"api\":\"metadata\",\"ms\":495},{\"api\":\"attach\",\"ms\":170},{\"api\":\"layout\",\"ms\":1},{\"api\":\"capture:0\",\"ms\":2200}],\"wait_started_ms\":4170,\"pixel_recovery\":\"pixel_capture_deadline\",\"waiting\":\"post-tab\"}"
+          },
+          {
+            "at": 1798731549734,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":4197,\"saved\":false,\"pages\":0}"
+          },
+          {
+            "at": 1798731553031,
+            "type": "nc-phase",
+            "detail": "detail:start total_ms=5"
+          },
+          {
+            "at": 1798731559335,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"profile\",\"source_status\":200,\"requestStart_ms\":5,\"responseStart_ms\":203,\"responseEnd_ms\":204,\"domInteractive_ms\":294,\"loadEventEnd_ms\":1353}"
+          },
+          {
+            "at": 1798731559336,
+            "type": "nc-phase",
+            "detail": "detail:profile-navigate total_ms=6310"
+          },
+          {
+            "at": 1798731562789,
+            "type": "nc-phase",
+            "detail": "detail:profile-complete total_ms=9763"
+          },
+          {
+            "at": 1798731582185,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"detail\",\"phase\":\"capture-timeout\",\"captures\":0,\"prior_capture_ms\":4197,\"budget_ms\":15803,\"steps\":[{\"api\":\"tab\",\"ms\":2532},{\"api\":\"metadata\",\"ms\":454},{\"api\":\"attach\",\"ms\":62},{\"api\":\"layout\",\"ms\":1402},{\"api\":\"NC-full-viewport\",\"ms\":514},{\"api\":\"NC-full-metadata\",\"ms\":1002},{\"api\":\"NC-full-layout\",\"ms\":883},{\"api\":\"NC-full-metadata\",\"ms\":1620},{\"api\":\"NC-full-layout\",\"ms\":803},{\"api\":\"NC-full-metadata\",\"ms\":1513},{\"api\":\"NC-full-layout\",\"ms\":460}],\"wait_started_ms\":12499,\"waiting\":\"capture:0\"}"
+          },
+          {
+            "at": 1798731582185,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"detail\",\"capture_ms\":19395,\"saved\":false,\"pages\":0}"
+          },
+          {
+            "at": 1798731582185,
+            "type": "nc-profile-history-deferred",
+            "detail": "identity profile and original pixels retained; optional history deferred"
+          }
+        ],
+        [
+          {
+            "at": 1798731527459,
+            "type": "admitted",
+            "detail": "NC queue_ms=417"
+          },
+          {
+            "at": 1798731534822,
+            "type": "nc-phase",
+            "detail": "search:start total_ms=0"
+          },
+          {
+            "at": 1798731538481,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":46,\"responseStart_ms\":196,\"responseEnd_ms\":225,\"domInteractive_ms\":1177,\"loadEventEnd_ms\":2294}"
+          },
+          {
+            "at": 1798731538481,
+            "type": "nc-phase",
+            "detail": "search:navigate total_ms=3659"
+          },
+          {
+            "at": 1798731538969,
+            "type": "nc-phase",
+            "detail": "search:form-submitted total_ms=4147"
+          },
+          {
+            "at": 1798731543987,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":9,\"responseStart_ms\":130,\"responseEnd_ms\":160,\"domInteractive_ms\":221,\"loadEventEnd_ms\":298}"
+          },
+          {
+            "at": 1798731543987,
+            "type": "nc-phase",
+            "detail": "search:results-ready total_ms=9165"
+          },
+          {
+            "at": 1798731545537,
+            "type": "nc-phase",
+            "detail": "search:rows-complete total_ms=10715"
+          },
+          {
+            "at": 1798731549734,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"postvalidation-timeout\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":3000,\"steps\":[{\"api\":\"tab\",\"ms\":1269},{\"api\":\"metadata\",\"ms\":495},{\"api\":\"attach\",\"ms\":170},{\"api\":\"layout\",\"ms\":1},{\"api\":\"capture:0\",\"ms\":2200}],\"wait_started_ms\":4170,\"pixel_recovery\":\"pixel_capture_deadline\",\"waiting\":\"post-tab\"}"
+          },
+          {
+            "at": 1798731549734,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":4197,\"saved\":false,\"pages\":0}"
+          },
+          {
+            "at": 1798731553031,
+            "type": "nc-phase",
+            "detail": "detail:start total_ms=5"
+          },
+          {
+            "at": 1798731559335,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"profile\",\"source_status\":200,\"requestStart_ms\":5,\"responseStart_ms\":203,\"responseEnd_ms\":204,\"domInteractive_ms\":294,\"loadEventEnd_ms\":1353}"
+          },
+          {
+            "at": 1798731559336,
+            "type": "nc-phase",
+            "detail": "detail:profile-navigate total_ms=6310"
+          },
+          {
+            "at": 1798731562789,
+            "type": "nc-phase",
+            "detail": "detail:profile-complete total_ms=9763"
+          },
+          {
+            "at": 1798731582185,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"detail\",\"phase\":\"capture-timeout\",\"captures\":0,\"prior_capture_ms\":4197,\"budget_ms\":15803,\"steps\":[{\"api\":\"tab\",\"ms\":2532},{\"api\":\"metadata\",\"ms\":454},{\"api\":\"attach\",\"ms\":62},{\"api\":\"layout\",\"ms\":1402},{\"api\":\"NC-full-viewport\",\"ms\":514},{\"api\":\"NC-full-metadata\",\"ms\":1002},{\"api\":\"NC-full-layout\",\"ms\":883},{\"api\":\"NC-full-metadata\",\"ms\":1620},{\"api\":\"NC-full-layout\",\"ms\":803},{\"api\":\"NC-full-metadata\",\"ms\":1513},{\"api\":\"NC-full-layout\",\"ms\":460}],\"wait_started_ms\":12499,\"waiting\":\"capture:0\"}"
+          },
+          {
+            "at": 1798731582185,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"detail\",\"capture_ms\":19395,\"saved\":false,\"pages\":0}"
+          },
+          {
+            "at": 1798731582185,
+            "type": "nc-profile-history-deferred",
+            "detail": "identity profile and original pixels retained; optional history deferred"
+          },
+          {
+            "at": 1798731601405,
+            "type": "nc-phase",
+            "detail": "detail:start total_ms=0"
+          },
+          {
+            "at": 1798731605418,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"filings\",\"source_status\":200,\"requestStart_ms\":64,\"responseStart_ms\":167,\"responseEnd_ms\":169,\"domInteractive_ms\":324,\"loadEventEnd_ms\":873}"
+          },
+          {
+            "at": 1798731605940,
+            "type": "nc-selected-history",
+            "detail": "requested record history; original profile retained"
+          }
+        ],
+        [
+          {
+            "at": 1798731646926,
+            "type": "admitted",
+            "detail": "NC queue_ms=5"
+          },
+          {
+            "at": 1798731647727,
+            "type": "nc-phase",
+            "detail": "search:start total_ms=0"
+          },
+          {
+            "at": 1798731649133,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":11,\"responseStart_ms\":64,\"responseEnd_ms\":100,\"domInteractive_ms\":324,\"loadEventEnd_ms\":874}"
+          },
+          {
+            "at": 1798731649134,
+            "type": "nc-phase",
+            "detail": "search:navigate total_ms=1407"
+          },
+          {
+            "at": 1798731649264,
+            "type": "nc-phase",
+            "detail": "search:form-submitted total_ms=1537"
+          },
+          {
+            "at": 1798731649272,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":false,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":11,\"responseStart_ms\":64,\"responseEnd_ms\":100,\"domInteractive_ms\":324,\"loadEventEnd_ms\":874}"
+          },
+          {
+            "at": 1798731651199,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"interactive\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":9,\"responseStart_ms\":144,\"responseEnd_ms\":177,\"domInteractive_ms\":294,\"loadEventEnd_ms\":0}"
+          },
+          {
+            "at": 1798731651200,
+            "type": "nc-phase",
+            "detail": "search:results-ready total_ms=3473"
+          },
+          {
+            "at": 1798731651449,
+            "type": "nc-phase",
+            "detail": "search:rows-complete total_ms=3722"
+          },
+          {
+            "at": 1798731652823,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"published\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":3000,\"steps\":[{\"api\":\"tab\",\"ms\":1},{\"api\":\"metadata\",\"ms\":15},{\"api\":\"attach\",\"ms\":2},{\"api\":\"layout\",\"ms\":1},{\"api\":\"capture:0\",\"ms\":1039},{\"api\":\"post-tab\",\"ms\":166},{\"api\":\"post-metadata\",\"ms\":105},{\"api\":\"detach\",\"ms\":16}],\"wait_started_ms\":1358,\"pixel_recovery\":\"pixel_capture_not_viewport\"}"
+          },
+          {
+            "at": 1798731652823,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":1374,\"saved\":true,\"pages\":1}"
+          }
+        ],
+        [
+          {
+            "at": 1798731646926,
+            "type": "admitted",
+            "detail": "NC queue_ms=5"
+          },
+          {
+            "at": 1798731647727,
+            "type": "nc-phase",
+            "detail": "search:start total_ms=0"
+          },
+          {
+            "at": 1798731649133,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":11,\"responseStart_ms\":64,\"responseEnd_ms\":100,\"domInteractive_ms\":324,\"loadEventEnd_ms\":874}"
+          },
+          {
+            "at": 1798731649134,
+            "type": "nc-phase",
+            "detail": "search:navigate total_ms=1407"
+          },
+          {
+            "at": 1798731649264,
+            "type": "nc-phase",
+            "detail": "search:form-submitted total_ms=1537"
+          },
+          {
+            "at": 1798731649272,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":false,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":11,\"responseStart_ms\":64,\"responseEnd_ms\":100,\"domInteractive_ms\":324,\"loadEventEnd_ms\":874}"
+          },
+          {
+            "at": 1798731651199,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"interactive\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":9,\"responseStart_ms\":144,\"responseEnd_ms\":177,\"domInteractive_ms\":294,\"loadEventEnd_ms\":0}"
+          },
+          {
+            "at": 1798731651200,
+            "type": "nc-phase",
+            "detail": "search:results-ready total_ms=3473"
+          },
+          {
+            "at": 1798731651449,
+            "type": "nc-phase",
+            "detail": "search:rows-complete total_ms=3722"
+          },
+          {
+            "at": 1798731652823,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"published\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":3000,\"steps\":[{\"api\":\"tab\",\"ms\":1},{\"api\":\"metadata\",\"ms\":15},{\"api\":\"attach\",\"ms\":2},{\"api\":\"layout\",\"ms\":1},{\"api\":\"capture:0\",\"ms\":1039},{\"api\":\"post-tab\",\"ms\":166},{\"api\":\"post-metadata\",\"ms\":105},{\"api\":\"detach\",\"ms\":16}],\"wait_started_ms\":1358,\"pixel_recovery\":\"pixel_capture_not_viewport\"}"
+          },
+          {
+            "at": 1798731652823,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":1374,\"saved\":true,\"pages\":1}"
+          },
+          {
+            "at": 1798731653454,
+            "type": "nc-phase",
+            "detail": "detail:start total_ms=0"
+          },
+          {
+            "at": 1798731653468,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":9,\"responseStart_ms\":144,\"responseEnd_ms\":177,\"domInteractive_ms\":294,\"loadEventEnd_ms\":1507}"
+          },
+          {
+            "at": 1798731655132,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"interactive\",\"verification\":false,\"route\":\"profile\",\"source_status\":200,\"requestStart_ms\":5,\"responseStart_ms\":198,\"responseEnd_ms\":229,\"domInteractive_ms\":325,\"loadEventEnd_ms\":0}"
+          },
+          {
+            "at": 1798731655132,
+            "type": "nc-phase",
+            "detail": "detail:profile-navigate total_ms=1678"
+          },
+          {
+            "at": 1798731655194,
+            "type": "nc-phase",
+            "detail": "detail:profile-complete total_ms=1740"
+          },
+          {
+            "at": 1798731656390,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"detail\",\"phase\":\"published\",\"captures\":1,\"prior_capture_ms\":1374,\"budget_ms\":16000,\"steps\":[{\"api\":\"tab\",\"ms\":3},{\"api\":\"metadata\",\"ms\":9},{\"api\":\"attach\",\"ms\":159},{\"api\":\"layout\",\"ms\":4},{\"api\":\"NC-full-viewport\",\"ms\":13},{\"api\":\"NC-full-metadata\",\"ms\":3},{\"api\":\"NC-full-layout\",\"ms\":29},{\"api\":\"NC-full-metadata\",\"ms\":39},{\"api\":\"NC-full-layout\",\"ms\":13},{\"api\":\"NC-full-metadata\",\"ms\":99},{\"api\":\"NC-full-layout\",\"ms\":2},{\"api\":\"capture:0\",\"ms\":173},{\"api\":\"post-tab\",\"ms\":2},{\"api\":\"post-metadata\",\"ms\":2},{\"api\":\"detach\",\"ms\":1}],\"wait_started_ms\":1195,\"pixel_method\":\"original-f"
+          },
+          {
+            "at": 1798731656390,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"detail\",\"capture_ms\":1196,\"saved\":true,\"pages\":1}"
+          },
+          {
+            "at": 1798731656390,
+            "type": "nc-profile-history-deferred",
+            "detail": "identity profile and original pixels retained; optional history deferred"
+          }
+        ],
+        [
+          {
+            "at": 1798731646926,
+            "type": "admitted",
+            "detail": "NC queue_ms=5"
+          },
+          {
+            "at": 1798731647727,
+            "type": "nc-phase",
+            "detail": "search:start total_ms=0"
+          },
+          {
+            "at": 1798731649133,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":11,\"responseStart_ms\":64,\"responseEnd_ms\":100,\"domInteractive_ms\":324,\"loadEventEnd_ms\":874}"
+          },
+          {
+            "at": 1798731649134,
+            "type": "nc-phase",
+            "detail": "search:navigate total_ms=1407"
+          },
+          {
+            "at": 1798731649264,
+            "type": "nc-phase",
+            "detail": "search:form-submitted total_ms=1537"
+          },
+          {
+            "at": 1798731649272,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":false,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":11,\"responseStart_ms\":64,\"responseEnd_ms\":100,\"domInteractive_ms\":324,\"loadEventEnd_ms\":874}"
+          },
+          {
+            "at": 1798731651199,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"interactive\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":9,\"responseStart_ms\":144,\"responseEnd_ms\":177,\"domInteractive_ms\":294,\"loadEventEnd_ms\":0}"
+          },
+          {
+            "at": 1798731651200,
+            "type": "nc-phase",
+            "detail": "search:results-ready total_ms=3473"
+          },
+          {
+            "at": 1798731651449,
+            "type": "nc-phase",
+            "detail": "search:rows-complete total_ms=3722"
+          },
+          {
+            "at": 1798731652823,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"search\",\"phase\":\"published\",\"captures\":0,\"prior_capture_ms\":0,\"budget_ms\":3000,\"steps\":[{\"api\":\"tab\",\"ms\":1},{\"api\":\"metadata\",\"ms\":15},{\"api\":\"attach\",\"ms\":2},{\"api\":\"layout\",\"ms\":1},{\"api\":\"capture:0\",\"ms\":1039},{\"api\":\"post-tab\",\"ms\":166},{\"api\":\"post-metadata\",\"ms\":105},{\"api\":\"detach\",\"ms\":16}],\"wait_started_ms\":1358,\"pixel_recovery\":\"pixel_capture_not_viewport\"}"
+          },
+          {
+            "at": 1798731652823,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"search\",\"capture_ms\":1374,\"saved\":true,\"pages\":1}"
+          },
+          {
+            "at": 1798731653454,
+            "type": "nc-phase",
+            "detail": "detail:start total_ms=0"
+          },
+          {
+            "at": 1798731653468,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"search\",\"source_status\":200,\"requestStart_ms\":9,\"responseStart_ms\":144,\"responseEnd_ms\":177,\"domInteractive_ms\":294,\"loadEventEnd_ms\":1507}"
+          },
+          {
+            "at": 1798731655132,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"interactive\",\"verification\":false,\"route\":\"profile\",\"source_status\":200,\"requestStart_ms\":5,\"responseStart_ms\":198,\"responseEnd_ms\":229,\"domInteractive_ms\":325,\"loadEventEnd_ms\":0}"
+          },
+          {
+            "at": 1798731655132,
+            "type": "nc-phase",
+            "detail": "detail:profile-navigate total_ms=1678"
+          },
+          {
+            "at": 1798731655194,
+            "type": "nc-phase",
+            "detail": "detail:profile-complete total_ms=1740"
+          },
+          {
+            "at": 1798731656390,
+            "type": "source-snapshot-phase",
+            "detail": "{\"operation\":\"detail\",\"phase\":\"published\",\"captures\":1,\"prior_capture_ms\":1374,\"budget_ms\":16000,\"steps\":[{\"api\":\"tab\",\"ms\":3},{\"api\":\"metadata\",\"ms\":9},{\"api\":\"attach\",\"ms\":159},{\"api\":\"layout\",\"ms\":4},{\"api\":\"NC-full-viewport\",\"ms\":13},{\"api\":\"NC-full-metadata\",\"ms\":3},{\"api\":\"NC-full-layout\",\"ms\":29},{\"api\":\"NC-full-metadata\",\"ms\":39},{\"api\":\"NC-full-layout\",\"ms\":13},{\"api\":\"NC-full-metadata\",\"ms\":99},{\"api\":\"NC-full-layout\",\"ms\":2},{\"api\":\"capture:0\",\"ms\":173},{\"api\":\"post-tab\",\"ms\":2},{\"api\":\"post-metadata\",\"ms\":2},{\"api\":\"detach\",\"ms\":1}],\"wait_started_ms\":1195,\"pixel_method\":\"original-f"
+          },
+          {
+            "at": 1798731656390,
+            "type": "source-snapshot",
+            "detail": "{\"operation\":\"detail\",\"capture_ms\":1196,\"saved\":true,\"pages\":1}"
+          },
+          {
+            "at": 1798731656390,
+            "type": "nc-profile-history-deferred",
+            "detail": "identity profile and original pixels retained; optional history deferred"
+          },
+          {
+            "at": 1798731656668,
+            "type": "nc-phase",
+            "detail": "detail:start total_ms=0"
+          },
+          {
+            "at": 1798731658816,
+            "type": "nc-source-observation",
+            "detail": "{\"ready\":true,\"document_state\":\"complete\",\"verification\":false,\"route\":\"filings\",\"source_status\":200,\"requestStart_ms\":4,\"responseStart_ms\":121,\"responseEnd_ms\":150,\"domInteractive_ms\":359,\"loadEventEnd_ms\":699}"
+          },
+          {
+            "at": 1798731658818,
+            "type": "nc-selected-history",
+            "detail": "requested record history; original profile retained"
+          }
+        ]
+      ]
+    }
+  ]
+}
