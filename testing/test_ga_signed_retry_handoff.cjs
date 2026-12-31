@@ -21,7 +21,13 @@ assert.deepEqual(setProvenance.after.map(c=>c.candidate_count),[1,2,3]);
 assert.deepEqual(setProvenance.after.map(c=>c.signed_UI_actions),[4,8,12]);
 for(const control of setProvenance.after)for(const source of control.images)
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,source.image))).digest('hex'),source.sha256);
-const create=vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/post-run-recovery.js'),'utf8')+'\ncreatePostRunRecovery',
+const requiredNative=JSON.parse(fs.readFileSync(path.join(evidence,'required-native-evidence-provenance.json'),'utf8'));
+assert.equal(requiredNative.before.automatic_evidence_retry,false);
+assert.equal(requiredNative.after.actual_signed_actions,12);
+assert.equal(requiredNative.after.all_candidate_PDFs_retained,true);
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,requiredNative.source_image))).digest('hex'),requiredNative.source_image_sha256);
+const controllerFile=process.env.CC_GA_CONTROLLER_FILE || path.join(root,'deployment/post-run-recovery.js');
+const create=vm.runInNewContext(fs.readFileSync(controllerFile,'utf8')+'\ncreatePostRunRecovery',
   {AbortController,performance,setTimeout,clearTimeout});
 const original={state:'GA',ein:'510211993',organization_name:'American Hiking Society',
   status:'Unable to Confirm',success:false,reason_code:'PORTAL_ERROR',_request_id:'preserved-first-pass',
@@ -151,6 +157,51 @@ async function exercise(next,first=original){
     {identity_review:{...required.identity_review,candidates:required.identity_review.candidates.map(c=>({...c,evidence_url:''}))}}]){
     assert.equal((await exercise({...required,...change},requiredFirst)).row,requiredFirst);controls++;
   }
+  // Actual first-tab native-capture rejection 244 left both required signed
+  // campus-conflict cards without PDFs and queued no evidence recovery.
+  // This uses reconstructed public fields, synthetic tokens and URLs; the
+  // full workflow separately verifies actual source capture and signatures.
+  const requiredMissing={...required,identity_review:{...required.identity_review,
+    token:'synthetic-required-missing',candidates:required.identity_review.candidates.map(c=>({...c,evidence_url:'',location:'Jamaica, NY 11439',raw_status:'Exempt'}))}};
+  const requiredCaptured={...required,identity_review:{...required.identity_review,
+    token:'synthetic-required-captured',candidates:requiredMissing.identity_review.candidates.map((c,i)=>({...c,
+      id:'new-source-session-'+i,evidence_url:pdf,source_url:'https://verify.sos.ga.gov/verification/Details.aspx?result=new-'+i}))}};
+  const requiredRecovered=await exercise(requiredCaptured,requiredMissing);
+  assert.equal(requiredRecovered.calls,1,'required signed GA cards with missing PDFs must receive evidence recovery');
+  assert.equal(requiredRecovered.row.identity_review,requiredCaptured.identity_review);
+  assert.equal(requiredRecovered.row.status,'Unable to Confirm');
+  assert.equal(requiredRecovered.row.confirmation_required,true);
+  assert.ok(requiredRecovered.row.identity_review.candidates.every(c=>!c.decision));
+  assert.equal((await exercise(requiredCaptured,requiredCaptured)).calls,0,'complete required evidence needs no retry');
+  assert.equal((await exercise(requiredCaptured,{...requiredMissing,identity_review_decision:'reject'})).calls,0);
+  const reverseRequired={...requiredCaptured,identity_review:{...requiredCaptured.identity_review,
+    candidates:[...requiredCaptured.identity_review.candidates].reverse()}};
+  assert.equal((await exercise(reverseRequired,requiredMissing)).row.identity_review,reverseRequired.identity_review);
+  for(const change of [{ein:'000000000'},{state:'CA'},{organization_name:'Other'},
+    {status:'Not Registered'},{success:true},{confirmation_required:false},{identity_review_decision:'accept'},
+    {identity_review_evidence_final:true},{registration_date:'2099-01-01'},
+    ...[{token:''},{scope:'other_snapshot'},{search_complete:false},{exclusive:true},
+      {candidates:requiredCaptured.identity_review.candidates.slice(1)},
+      {candidates:[requiredCaptured.identity_review.candidates[0],requiredCaptured.identity_review.candidates[0]]},
+      ...['location','raw_status','identifier','name','ein','expiration','initial','license_category','decision','evidence_url']
+        .map(key=>({candidates:requiredCaptured.identity_review.candidates.map((c,i)=>i?c:{...c,[key]:key==='evidence_url'?'':'changed'})}))]
+      .map(r=>({identity_review:{...requiredCaptured.identity_review,...r}}))]) {
+    assert.equal((await exercise({...requiredCaptured,...change},requiredMissing)).row,requiredMissing);
+    controls++;
+  }
+  const partlyCaptured={...requiredMissing,identity_review:{...requiredMissing.identity_review,
+    candidates:requiredMissing.identity_review.candidates.map((c,i)=>({...c,evidence_url:i?'':pdf}))}};
+  assert.equal((await exercise(requiredCaptured,partlyCaptured)).row.identity_review,requiredCaptured.identity_review,
+    'a missing alternative must recover without losing the already captured source');
+  let liveRequired=requiredMissing,finishRetry,lateCommits=0;
+  const pendingRunner=create({lookup:()=>new Promise(resolve=>{finishRetry=resolve;}),contains:row=>row===liveRequired,
+    commit:()=>{lateCommits++;},statusLabel:row=>row.status,historyOnly:()=>false,rowBusy:()=>{},display:()=>{}});
+  const pendingRequired=pendingRunner.start([requiredMissing],{});
+  assert.equal(typeof finishRetry,'function');
+  liveRequired={...requiredMissing,identity_review_decision:'reject'};
+  finishRetry(requiredCaptured);await pendingRequired;
+  assert.equal(lateCommits,0,'an evidence retry must not overwrite a newer user decision');
   console.log(JSON.stringify({controller_regressions:1,supplemental_protocol_controls:controls+1,
+    concurrent_user_decision_regressions:1,partial_required_evidence_control:1,
     independently_evidenced_qualified_organizations:0,source:'observed field reconstruction; synthetic signature placeholder'}));
 })().catch(error=>{console.error(error);process.exitCode=1;});

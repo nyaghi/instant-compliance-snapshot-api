@@ -49,5 +49,7 @@
   "final_candidate_full_gate": "Pending remaining organization and critical source-condition coverage; recovery controls are supplemental and do not add organization credit.",
   "automatic_monitoring": false,
   "native_evidence_recovery_regression": "testing/fixtures/ga-optional-retry-20261231/native-evidence-recovery-provenance.json",
-  "native_multi_record_recovery_regression": "testing/fixtures/ga-optional-retry-20261231/multi-record-evidence-recovery-provenance.json"
+  "native_multi_record_recovery_regression": "testing/fixtures/ga-optional-retry-20261231/multi-record-evidence-recovery-provenance.json",
+  "required_native_recovery_regression": "testing/fixtures/ga-optional-retry-20261231/required-native-evidence-provenance.json",
+  "legacy_required_source_variation": "Two numberless exempt records can have identical visible facts. Preserve the complete fresh signed set and multiplicity; session UUIDs change on each search. Identity remains pending until every required decision is completed."
 }

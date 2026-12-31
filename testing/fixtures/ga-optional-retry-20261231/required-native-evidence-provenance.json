@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "state": "GA",
+  "organization": "Saint John's University, Minnesota",
+  "ein": "453656162",
+  "as_of": "2026-12-31",
+  "source_condition": "Two numberless exempt New York campus records with identical visible facts; user identity remains unconfirmed",
+  "source_navigation": "https://verify.sos.ga.gov/verification/Search.aspx?facility=Y -> Details.aspx?result=<session UUID>",
+  "before": {
+    "build": "3806802d0faa0a1c521ebeb72e42c901379b9068",
+    "original_workflow": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-required-native-before-244",
+    "native_capture_rejected": true,
+    "automatic_evidence_retry": false,
+    "candidate_PDFs": 0,
+    "controller_sha256": "5e0cc48edd5f81a5a8bc63a139743368ddbb91deed7c775ffa5b5d154b9a4f55",
+    "component_failure_proved": true
+  },
+  "after": {
+    "original_workflow": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-required-native-fixed-252",
+    "automatic_evidence_retry": true,
+    "candidate_PDFs": 2,
+    "actual_signed_actions": 12,
+    "all_candidate_PDFs_retained": true,
+    "source_application_gaps": 0,
+    "unmatched_original_documents": 0,
+    "controller_sha256": "9d445ee391e3e28e3b85115e300cde1aa7959fd06bb8e11f5ff23922dae3ab10"
+  },
+  "source_image": "st-john-required-native-recovered.png",
+  "source_image_sha256": "293842678a6417786fdb71af33198c4fd1de9204a6ab2a4baf79c7e3e0d4f15c",
+  "visual_review": "Actual recovered rendered PDF independently viewed: complete St Johns name, 8000 Utopia Parkway, Jamaica NY11439, Exempt Charity/Exempt; license and dates visibly blank.",
+  "QA_history": "245 incorrectly required a final status after only one of two required decisions; 247 used positions despite accepted-card sorting; preserved, not qualified. 249 was source-blocked with four unmatched verification documents, no credit. 252 binds clicks to genuine returned candidate IDs and verifies intermediate pending status and final selected evidence.",
+  "source_session_intervention": "Ordinary owned profile inspection251 automatically displayed the search form before252. No CAPTCHA action or security change. This is not counted as automatic source recovery.",
+  "qualification_credit": 0,
+  "fresh_staging_speed_credit": false,
+  "controlled_accept_limit": "Accept/Undo in the isolated QA fixture tests signed evidence retention and status calculation only; it does not establish that the New York record belongs to the Minnesota organization.",
+  "private_integrity": [
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-required-native-before-244\\UI-EXECUTION.json",
+      "sha256": "9785348bc27d70f952dd7f1b3c3b0f1512f2da7b50e410af02fe4ece14deebfa"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-required-native-fixed-252\\UI-EXECUTION.json",
+      "sha256": "e839988556cf5857886407d0f7193f1f3066ee60bba4af001a2d682c361f2968"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-required-native-fixed-252\\native-originals\\CAPTURE.json",
+      "sha256": "141e281a5c2decf1871dbef00c96c0b3372ec7aac55e045182f105a3519a970e"
+    },
+    {
+      "path": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-required-native-fixed-252\\api-originals\\CAPTURE.json",
+      "sha256": "36b27a0956668cced318eef8896cc75f8119cd20829babca6051a83fda5fd512"
+    }
+  ]
+}

@@ -41,6 +41,16 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     if (row.matched_registry_identifier && candidates.some(candidate =>
         candidate.identifier === row.matched_registry_identifier && candidate.name === row.matched_registry_name)) return candidates;
   }
+  function requiredGeorgiaCandidates(row) {
+    const review = row.identity_review, candidates = review?.candidates;
+    if (row.state !== 'GA' || row.success !== false || row.status !== 'Unable to Confirm' ||
+        row.confirmation_required !== true || row.identity_review_decision || row.identity_review_evidence_final ||
+        review?.scope !== 'this_snapshot' || !review.token || review.search_complete !== true || review.exclusive !== false ||
+        !Array.isArray(candidates) || candidates.length < 1 || candidates.length > 3 ||
+        !candidates.every(candidate => candidate?.id && candidate.name && !candidate.decision) ||
+        new Set(candidates.map(candidate => candidate.id)).size !== candidates.length) return;
+    return candidates;
+  }
   function freshGeorgiaReview(first, next) {
     const review = next?.identity_review, candidates = review?.candidates;
     // A completed retry may need an identity decision or retain optional
@@ -72,6 +82,8 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   }
   function plan(row) {
     if (californiaCandidateEvidence(row)) return 'candidate-evidence';
+    const requiredGeorgia = requiredGeorgiaCandidates(row);
+    if (requiredGeorgia?.some(candidate => !snapshot(candidate))) return 'ga-candidate-evidence';
     const candidates = optionalGeorgiaCandidates(row);
     if (candidates && (!snapshot(row) || candidates.some(candidate => !snapshot(candidate))) && !unresolved(row)) return 'evidence';
     if (protectedRow(row)) return '';
@@ -81,6 +93,21 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   }
   function improved(first, next, kind) {
     const ein = digits(first.ein);
+    if (kind === 'ga-candidate-evidence') {
+      const prior = requiredGeorgiaCandidates(first), fresh = next && requiredGeorgiaCandidates(next);
+      if (!prior || !fresh || !/^\d{9}$/.test(ein) || digits(next.ein) !== ein ||
+          next.organization_name !== first.organization_name || prior.length !== fresh.length || !fresh.every(snapshot)) return;
+      for (const key of ['computed_due_date','registration_date','renewal_date','matched_registry_identifier','matched_registry_name']) {
+        if ((first[key] ?? '') !== (next[key] ?? '')) return;
+      }
+      // Legacy exempt entries can have the same visible facts and no license
+      // number. Preserve their multiplicity, without treating new session IDs
+      // as stable record IDs or assigning an old decision to a new candidate.
+      const facts = candidates => JSON.stringify(candidates.map(georgiaRecordKey).sort());
+      if (facts(prior) !== facts(fresh)) return;
+      return {...next, _request_id:first._request_id,
+        reviewed_alternate_names:first.reviewed_alternate_names ?? next.reviewed_alternate_names};
+    }
     if (kind === 'candidate-evidence') {
       const prior = californiaCandidateEvidence(first), review = next?.identity_review;
       if (!prior || !/^\d{9}$/.test(ein) || next?.state !== 'CA' || digits(next.ein) !== ein ||

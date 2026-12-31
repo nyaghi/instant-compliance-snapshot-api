@@ -25,12 +25,24 @@ tokens are labelled. These checks preserve each response's status, dates,
 record selection, complete candidate set and undecided identity controls.
 They do not replay original source acquisition, parsing, or signature checking.
 
-The candidate changes only the Georgia optional-review recovery handoff.
-It requires a complete, successful same-organization response, a bound selected
-snapshot, one to three distinct undecided cards and the existing signed-review
-scope/token checks. Existing user decisions remain protected. Source access,
-matching, status/date rules, capture budgets and connector scheduling are unchanged.
+The candidate changes Georgia's signed-review recovery handoff. Completed
+status retries retain the fresh signed review and snapshots together. Evidence
+recovery supports one to three undecided optional or required candidates, with
+the same owner, status, source facts and complete fresh PDFs. Required legacy
+exempt entries can repeat the same visible facts; their full multiplicity is
+retained without treating session URLs as stable identifiers. Existing user
+decisions remain protected. Source access, matching, status/date rules, capture
+budgets and connector scheduling are unchanged.
 
-The full 100-organization source-path gate remains open. Staging deployment
-requires that gate or an explicit testing exception for this controller-only
-change. No production deployment is authorized by this record.
+`required-native-evidence-provenance.json` preserves the later complete source
+workflow that exposed missing automatic PDF recovery on required identity cards.
+Its correction passed twelve genuine signed Accept, Reject and Undo actions,
+tracking candidate IDs as the UI reorders accepted cards. Undecided records stay
+pending; a completed controlled acceptance retains its selected original PDF.
+These isolated QA acceptance actions do not verify the Minnesota organization's
+identity against the New York campus record. The rendered source is unchanged.
+
+Full organization/source-path qualification and its build matrix are recorded
+separately in the private QA receipts. These component and fault controls add
+zero organizations to the 100-organization gate. No production deployment is
+authorized by this record.
