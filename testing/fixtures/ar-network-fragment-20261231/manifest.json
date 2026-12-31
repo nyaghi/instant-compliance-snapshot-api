@@ -1,0 +1,93 @@
+{
+  "ein": "141959018",
+  "name": "Children and Nature Network",
+  "aliases": [
+    "CHILDREN & NATURE NETWORK",
+    "CNATURENET",
+    "Children And Nature Network"
+  ],
+  "mode": "Original organization-specific HTTP pages with anonymous CSRF meta fields removed; source rows unchanged. Offline record replay, not fresh access or CAPTCHA replay.",
+  "original_har": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\local-functional\\first10-MA-AR-all-fresh-106\\004-141959018\\workflows\\073d5412-f48a-4468-851d-5268a141e3a7\\AR-originals\\browser-000.har",
+  "original_har_sha256": "b79883514307ac91108342746ff7dcea2f12cbf27280a378537f125e7dd218d8",
+  "queries": [
+    {
+      "file": "query-01.html",
+      "sha256": "b82c752e97dd44092c4d44e3fb262c4cc079e81f7ba148117ee675ce9966cfd1",
+      "original_entry": 19,
+      "original_response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=Children+and+Nature+Network",
+      "captured_at": "2026-12-31T12:29:16.739Z",
+      "anonymous_csrf_fields_removed": 1,
+      "query": "Children and Nature Network"
+    },
+    {
+      "file": "query-02.html",
+      "sha256": "b82c752e97dd44092c4d44e3fb262c4cc079e81f7ba148117ee675ce9966cfd1",
+      "original_entry": 49,
+      "original_response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=CHILDREN+%26+NATURE+NETWORK",
+      "captured_at": "2026-12-31T12:29:18.505Z",
+      "anonymous_csrf_fields_removed": 1,
+      "query": "CHILDREN & NATURE NETWORK"
+    },
+    {
+      "file": "query-03.html",
+      "sha256": "b82c752e97dd44092c4d44e3fb262c4cc079e81f7ba148117ee675ce9966cfd1",
+      "original_entry": 79,
+      "original_response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=CNATURENET",
+      "captured_at": "2026-12-31T12:29:20.336Z",
+      "anonymous_csrf_fields_removed": 1,
+      "query": "CNATURENET"
+    },
+    {
+      "file": "query-04.html",
+      "sha256": "b82c752e97dd44092c4d44e3fb262c4cc079e81f7ba148117ee675ce9966cfd1",
+      "original_entry": 109,
+      "original_response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=nature+network",
+      "captured_at": "2026-12-31T12:29:22.120Z",
+      "anonymous_csrf_fields_removed": 1,
+      "query": "nature network"
+    },
+    {
+      "file": "query-05.html",
+      "sha256": "b82c752e97dd44092c4d44e3fb262c4cc079e81f7ba148117ee675ce9966cfd1",
+      "original_entry": 139,
+      "original_response_sha256": "7df524d9648d8db6dfcd66d147f3f9d9b8a33f6733885b52990567668b0389ac",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=Children+Nature+Network",
+      "captured_at": "2026-12-31T12:29:23.517Z",
+      "anonymous_csrf_fields_removed": 1,
+      "query": "Children Nature Network"
+    },
+    {
+      "file": "query-06.html",
+      "sha256": "33c6fd62c0c1c2fd479702932f7502fdb3e14ac1deddc8083725d9a648d6cc1c",
+      "original_entry": 169,
+      "original_response_sha256": "de6a7be3c8dc8fe04e93ede3d0cc7a4089ab8ffa53e6dc323004275a27ff844c",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=Nature",
+      "captured_at": "2026-12-31T12:29:25.187Z",
+      "anonymous_csrf_fields_removed": 1,
+      "query": "Nature"
+    },
+    {
+      "file": "query-07.html",
+      "sha256": "26ed4574e418b343f37b57c16281e9d33d6083373945ff49eb4ee0779ccb1f6b",
+      "original_entry": 199,
+      "original_response_sha256": "4776613b364d30a18d213014d409ee49be10300f9e368a958f5ce4f278da4742",
+      "source_url": "https://sos-corp-search.ark.org/charity/results?name=Network",
+      "captured_at": "2026-12-31T12:29:26.802Z",
+      "anonymous_csrf_fields_removed": 1,
+      "query": "Network"
+    }
+  ],
+  "form": {
+    "file": "search-form.html",
+    "sha256": "c550973aab7732c6f43a6857433ac4b6dd7dcd551a7f2df1ed5252b497f2ed2c",
+    "original_entry": 4,
+    "original_response_sha256": "8ee367c1b665c41b0ee38d6aea03f75ecfa8a4e851d17da503ac655b59ec2f86",
+    "source_url": "https://sos-corp-search.ark.org/index.php/charity",
+    "captured_at": "2026-12-31T12:29:16.028Z",
+    "anonymous_csrf_fields_removed": 1
+  }
+}

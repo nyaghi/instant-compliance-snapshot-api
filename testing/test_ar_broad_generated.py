@@ -10,10 +10,10 @@ from deployment.state_snapshots import CaptureRun
 ROOT=Path(__file__).resolve().parents[1]
 FIX=ROOT/'testing/fixtures/ar-broad-generated-20261226'
 
-def local_prior_source():
+def local_prior_source(ref='2d04e87511f646d3e4cbba3276ab77afd647c161'):
     # This is a local object read, independent of injected authentication config.
     env={k:v for k,v in os.environ.items()if not k.startswith('GIT_CONFIG_')}
-    return subprocess.check_output(['git','show','2d04e87511f646d3e4cbba3276ab77afd647c161:registry_snapshot_server.py'],cwd=ROOT,env=env).decode('utf8')
+    return subprocess.check_output(['git','show',ref+':registry_snapshot_server.py'],cwd=ROOT,env=env).decode('utf8')
 
 class BroadGenerated(unittest.TestCase):
     @classmethod
@@ -72,7 +72,9 @@ class BroadGenerated(unittest.TestCase):
         plan,_=m.ar_reviewed_search_plan(org,['Resilient','Coders'])
         self.assertIn('Resilient',plan);self.assertIn('Coders',plan)
     def test_ar_runtime_change_is_only_the_retrieval_plan(self):
-        old=ast.parse(local_prior_source())
+        # Keep ABX for the historical behavior regressions above. The release
+        # scope guard compares this candidate with the currently deployed build.
+        old=ast.parse(local_prior_source('99837025c0e212ea27f17f47f2e2a74fce54a36c'))
         new=ast.parse((ROOT/'registry_snapshot_server.py').read_text(encoding='utf8'))
         a={n.name:ast.dump(n)for n in old.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
         b={n.name:ast.dump(n)for n in new.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}

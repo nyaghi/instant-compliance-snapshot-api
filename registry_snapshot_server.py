@@ -39192,7 +39192,7 @@ def ar_reviewed_search_plan(org, generated):
     # literal entered/reviewed identity (including a one-word legal core), but
     # do not add these broad fragments to an otherwise precise search plan.
     identities = [org.organization_name, *known_names_for_ein(org.ein)]
-    planned = [query for query in planned if query.casefold() not in {"public", "research", "family", "health"}
+    planned = [query for query in planned if query.casefold() not in {"public", "research", "family", "health", "network"}
                or focused_generated_name_queries(identities, [query])]
     pairs = reviewed_name_search_probes(org.ein)
     # Some long legal names begin with generic words, so the ordinary
