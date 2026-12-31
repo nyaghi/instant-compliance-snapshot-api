@@ -1,0 +1,62 @@
+// Controller regression for the observed Hiking retry. Protocol input is
+// reconstructed from saved UI/source fields; it is not an original API replay
+// or a 100-organization state gate. The token below is deliberately synthetic.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..');
+const evidence=path.join(__dirname,'fixtures/ga-optional-retry-20261231');
+const provenance=JSON.parse(fs.readFileSync(path.join(evidence,'provenance.json'),'utf8'));
+assert.equal(provenance.observed_failure.outcome,'unresolved');
+assert.equal(provenance.observed_failure.retry_status,'Upcoming Filing');
+for(const source of provenance.sources)
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,source.native_image))).digest('hex'),source.native_image_sha256);
+const create=vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/post-run-recovery.js'),'utf8')+'\ncreatePostRunRecovery',
+  {AbortController,performance,setTimeout,clearTimeout});
+const original={state:'GA',ein:'510211993',organization_name:'American Hiking Society',
+  status:'Unable to Confirm',success:false,reason_code:'PORTAL_ERROR',_request_id:'preserved-first-pass',
+  reviewed_alternate_names:['AMERICAN HIKING SOCIETY']};
+const pdf='/state-snapshots/'+'a'.repeat(64)+'.pdf';
+const recovered={...original,status:'Upcoming Filing',success:true,reason_code:'MATCH_NAME_EXACT',
+  matched_registry_identifier:'CH017558',matched_registry_name:'American Hiking Society',
+  computed_due_date:'2027-05-22',evidence_url:pdf,
+  identity_review:{scope:'this_snapshot',token:'synthetic-controller-token',search_complete:true,exclusive:false,candidates:[
+    {id:'historical',identifier:'CH000581',name:'American Hiking Society',raw_status:'Registration Terminated',expiration:'1998-10-27',decision:''},
+    {id:'current',identifier:'CH017558',name:'American Hiking Society',raw_status:'Active',expiration:'2027-05-22',evidence_url:pdf,decision:''}]}};
+async function exercise(next,first=original){
+  const h={row:first,calls:0,events:[]};
+  const runner=create({lookup:async()=>{h.calls++;return next;},contains:r=>r===h.row,
+    commit:(_first,fresh)=>{h.row=fresh;},observe:e=>h.events.push(e),display:()=>{},rowBusy:()=>{},
+    statusLabel:r=>r.status,historyOnly:()=>false});
+  await runner.start([first],{});return h;
+}
+(async()=>{
+  const h=await exercise(recovered);
+  assert.equal(h.row.status,'Upcoming Filing','fresh Georgia result and its signed optional review must reach the user');
+  assert.equal(h.row.identity_review,recovered.identity_review,'retain the complete fresh token/candidate set together');
+  assert.equal(h.row._request_id,original._request_id);
+  assert.equal(h.row.reviewed_alternate_names,original.reviewed_alternate_names);
+  assert.ok(h.row.identity_review.candidates.every(c=>!c.decision),'recovery must never accept or reject identity');
+  assert.equal(h.events[0].outcome,'identity_review');
+  let controls=0;
+  for(const change of [
+    {ein:'000000000'},{state:'DC'},{organization_name:'Different organization'},
+    {success:false},{status:'Unknown'},{evidence_url:''},{confirmation_required:true},
+    {identity_review_decision:'accept'},{identity_review_evidence_final:true},
+    {matched_registry_identifier:'different'},
+    ...[{token:''},{scope:'other_snapshot'},{search_complete:false},{exclusive:true},
+      {candidates:recovered.identity_review.candidates.map(c=>({...c,decision:'reject'}))},
+      {candidates:[...recovered.identity_review.candidates,...recovered.identity_review.candidates]}]
+      .map(change=>({identity_review:{...recovered.identity_review,...change}}))
+  ]){
+    const blocked=await exercise({...recovered,...change});
+    assert.equal(blocked.row,original,'reject an unbound, unsigned, incomplete, decided or conflicting retry');controls++;
+  }
+  const reviewed={...original,identity_review_decision:'accept'};
+  assert.equal((await exercise(recovered,reviewed)).calls,0,'never overwrite a user decision');
+  // An empty optional review is an ordinary conclusive backend response in
+  // the existing controller contract. The new review branch must not claim it.
+  const ordinary=await exercise({...recovered,identity_review:{...recovered.identity_review,candidates:[]}});
+  assert.equal(ordinary.row.status,recovered.status);
+  assert.equal(ordinary.events[0].outcome,'recovered');
+  console.log(JSON.stringify({controller_regressions:1,supplemental_protocol_controls:controls+1,
+    independently_evidenced_qualified_organizations:0,source:'observed field reconstruction; synthetic signature placeholder'}));
+})().catch(error=>{console.error(error);process.exitCode=1;});

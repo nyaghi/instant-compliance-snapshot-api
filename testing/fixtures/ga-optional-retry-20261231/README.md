@@ -1,0 +1,36 @@
+# Georgia retry discarded an optional signed review
+
+American Hiking Society's December 31, 2026 first pass returned an incomplete
+Georgia lookup. Automatic recovery subsequently returned Upcoming Filing with
+MATCH_NAME_EXACT, but the frontend retained the original failure. The shared
+controller protected every incoming result containing identity candidates;
+its signed-review handoff covered Nevada, DC and some Oklahoma results, but
+omitted Georgia's optional review contract.
+
+The unchanged-build focused recheck returned two real charity credentials:
+CH000581, Registration Terminated, expiration October 27, 1998; and CH017558,
+Active, expiration May 22, 2027. Both original native images are preserved here,
+unchanged. The provenance manifest binds the saved assets and first-failure
+diagnostics. The original source displays no organization address or EIN.
+
+`test_ga_signed_retry_handoff.cjs` reconstructs minimal controller inputs from
+the observed fields. Its token and card IDs are explicitly synthetic. This is
+a permanent source-backed controller regression, not an original signed API
+or source-acquisition replay. It contributes zero full-path gate organizations.
+
+`replay_ga_archived_controller.cjs` separately accepts the private 100-case
+cohort assembled from actual archived Georgia API outputs, each paired with
+its own original registry PDF. Its simulated initial failures and replacement
+tokens are labelled. These checks preserve each response's status, dates,
+record selection, complete candidate set and undecided identity controls.
+They do not replay original source acquisition, parsing, or signature checking.
+
+The candidate changes only the Georgia optional-review recovery handoff.
+It requires a complete, successful same-organization response, a bound selected
+snapshot, one to three distinct undecided cards and the existing signed-review
+scope/token checks. Existing user decisions remain protected. Source access,
+matching, status/date rules, capture budgets and connector scheduling are unchanged.
+
+The full 100-organization source-path gate remains open. Staging deployment
+requires that gate or an explicit testing exception for this controller-only
+change. No production deployment is authorized by this record.

@@ -1,0 +1,51 @@
+{
+  "organization": "American Hiking Society",
+  "ein": "510211993",
+  "state": "GA",
+  "release": "29.2ADA",
+  "deployed_commit": "6186c5025c826ee7bd69c4032d96a50f92e29e5e",
+  "connector": "0.6.163",
+  "failure_diagnostics_sha256": "3387e1ca1f4f7dad0aac5b1fd86465dc6470a1996a98c9f8891dd2f1fa277745",
+  "observed_failure": {
+    "at": 1798732559424,
+    "stage": "post-run recovery",
+    "state": "GA",
+    "kind": "status",
+    "first_status": "Unable to Confirm",
+    "first_reason": "PORTAL_ERROR",
+    "first_evidence": "",
+    "first_comments": "The registry check did not provide enough information to confirm the organization's registration status, so CharityClarity reports Unable to Confirm. Missing information alone does not establish delinquency or non-registration.",
+    "attempts": [
+      {
+        "status": "Upcoming Filing",
+        "reason": "MATCH_NAME_EXACT",
+        "elapsed_ms": 52198
+      }
+    ],
+    "retry_status": "Upcoming Filing",
+    "retry_reason": "MATCH_NAME_EXACT",
+    "outcome": "unresolved",
+    "elapsed_ms": 52198
+  },
+  "source_capture": "Fresh focused unchanged-build recheck at 2026-12-31 16:11 UTC; separate from the earlier first pass",
+  "sources": [
+    {
+      "kind": "historical",
+      "saved_asset_url": "https://charityclarity-final-four-29-2.onrender.com/state-snapshots/e80759c089f8b541b3e68865dfad3d2314312bd13729a9d351abb745406b376d.pdf",
+      "original_pdf_sha256": "ff1f4e7f135df110e6481d68595b8b68517b4df4d11f1e19f52b0797adb23fcf",
+      "native_image": "hiking-historical.jpg",
+      "native_image_sha256": "ef58e588b3a165543be64aa8853e563586d62f15f08d409aa757527b8d3ca2c8",
+      "image_bytes_unchanged": true
+    },
+    {
+      "kind": "current",
+      "saved_asset_url": "https://charityclarity-final-four-29-2.onrender.com/state-snapshots/ef556a2f8f3219c180e1318de352fafc8d118ab0fbbd559c5d71e424a649741a.pdf",
+      "original_pdf_sha256": "3d292ccda7fb9057cde22a79f40d0599f4eda0b57078d6084616b306d19d4570",
+      "native_image": "hiking-current.jpg",
+      "native_image_sha256": "11ea0e265ab511d663491839d5ffa1c11e05e26624be1cedefc73f08263a348f",
+      "image_bytes_unchanged": true
+    }
+  ],
+  "test_scope": "Controller protocol input reconstructed from observed fields; synthetic token/card ids; not an original signed API replay",
+  "qualified_full_path_organization_credit": 0
+}

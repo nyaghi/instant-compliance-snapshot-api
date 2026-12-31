@@ -35,6 +35,22 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     if (candidate.identifier && candidate.identifier === row.matched_registry_identifier &&
         candidate.name && candidate.name === row.matched_registry_name) return candidate;
   }
+  function freshGeorgiaReview(first, next) {
+    const review = next?.identity_review, candidates = review?.candidates;
+    // A completed Georgia retry can retain optional identity cards alongside
+    // its calculated status. Transfer that fresh signed response intact;
+    // do not turn its undecided cards into automatic identity decisions.
+    return first.state === 'GA' && next?.state === 'GA' &&
+      next.organization_name === first.organization_name && next.success === true &&
+      !unresolved(next) && !next.confirmation_required && !next.identity_review_decision &&
+      !next.identity_review_evidence_final && snapshot(next) &&
+      review?.search_complete === true && review.exclusive === false &&
+      Array.isArray(candidates) && candidates.length > 0 && candidates.length <= 3 &&
+      candidates.every(candidate => candidate?.id && candidate.name && !candidate.decision) &&
+      new Set(candidates.map(candidate => candidate.id)).size === candidates.length &&
+      candidates.some(candidate => candidate.identifier === next.matched_registry_identifier &&
+        candidate.name === next.matched_registry_name);
+  }
   function californiaCandidateEvidence(row) {
     const review = row.identity_review;
     if (row.state !== 'CA' || row.confirmation_required !== true || row.identity_review_decision ||
@@ -212,7 +228,7 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
           commit(row, {...next, _request_id:row._request_id,
             reviewed_alternate_names:row.reviewed_alternate_names ?? next.reviewed_alternate_names});
           outcome = 'search_incomplete';
-        } else if (kind === 'status' && (row.state === 'NV' ||
+        } else if (kind === 'status' && (row.state === 'NV' || freshGeorgiaReview(row, next) ||
                    (row.state === 'DC' && next?.dc_discovery_source === 'dc-boss-discovery-v1' &&
                     next.organization_name === row.organization_name) ||
                    (row.state === 'OK' && next?.reason_code === 'OK_CERTIFICATE_IDENTITY_REVIEW')) &&
