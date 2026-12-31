@@ -46,7 +46,8 @@
   ],
   "incident_comparison": "Existing Hiking original source images and fresh captures retain the same source structure. Demonstrated failure is frontend recovery adoption, not an established portal-format change.",
   "regression_provenance": "testing/fixtures/ga-optional-retry-20261231/required-review-provenance.json",
-  "final_candidate_full_gate": "pending after required-review correction",
+  "final_candidate_full_gate": "Pending remaining organization and critical source-condition coverage; recovery controls are supplemental and do not add organization credit.",
   "automatic_monitoring": false,
-  "native_evidence_recovery_regression": "testing/fixtures/ga-optional-retry-20261231/native-evidence-recovery-provenance.json"
+  "native_evidence_recovery_regression": "testing/fixtures/ga-optional-retry-20261231/native-evidence-recovery-provenance.json",
+  "native_multi_record_recovery_regression": "testing/fixtures/ga-optional-retry-20261231/multi-record-evidence-recovery-provenance.json"
 }

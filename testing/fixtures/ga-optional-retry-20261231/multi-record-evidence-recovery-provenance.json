@@ -1,0 +1,150 @@
+{
+  "as_of": "2026-12-31",
+  "state": "GA",
+  "scope": "Actual fresh local source workflows with explicit first-tab screenshot API failure; not staging or live speed",
+  "source_condition": "Optional signed1–3record confirmation sets with missing source snapshots",
+  "runtime_issue": "Old plan only attempted evidence recovery for one record; missing multi-record snapshots were protected from recovery.",
+  "before": [
+    {
+      "case": 1,
+      "automatic_native_recovery_captures": 0,
+      "source_and_application_gaps": 0,
+      "UI_execution_sha256": "bdd02d9daba18e4859e4289e7ae25ebd0e811635b2335a61a0e9b36ce7205187"
+    },
+    {
+      "case": 18,
+      "automatic_native_recovery_captures": 0,
+      "source_and_application_gaps": 0,
+      "UI_execution_sha256": "f579f5313b963329b0ce72412a1032668a4a57bed0035a9013011e65136f2258"
+    }
+  ],
+  "after": [
+    {
+      "case": 3,
+      "candidate_count": 1,
+      "signed_UI_actions": 4,
+      "all_candidate_evidence_retained": true,
+      "source_and_application_gaps": 0,
+      "unmatched_originals": 0,
+      "UI_execution_sha256": "614b0b19ef8fa8de31be8252a6ad20d2caa610b508d4ed9c33a66adfe14d3580",
+      "actual_actions_audit_sha256": "7ec12f87ee6ee610b5c94206d154785b268963fa8a396fbbf3ca387a1c8300c3",
+      "images": [
+        {
+          "image": "recovered-set-3-CH008983.png",
+          "sha256": "204a2b7507de3f501d81f2c58bced155b9fcd1ab52c242c2aad3ce86e448a0ce",
+          "source_fields": {
+            "full_name": "Children's Hunger Fund",
+            "license_no": "CH008983",
+            "profession": "Charities",
+            "license_type": "Charity",
+            "status": "Active",
+            "issue_date": "9/8/2010",
+            "expiry": "9/8/2028",
+            "last_ren": "10/15/2026"
+          }
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "candidate_count": 2,
+      "signed_UI_actions": 8,
+      "all_candidate_evidence_retained": true,
+      "source_and_application_gaps": 0,
+      "unmatched_originals": 0,
+      "UI_execution_sha256": "8a062876305fc0f57449d075b79dcd65160ab14738abbdb096a00e26063e4fd9",
+      "actual_actions_audit_sha256": "8e008e69022354bd3a40e0fae04421b055384a9f4d0273163a3c716379d1b2b6",
+      "images": [
+        {
+          "image": "recovered-set-1-CH009720.png",
+          "sha256": "a04084e6733877a995b2ee216127dd3b2b5f269d4e89fa1bb1a1da4e0822ca8e",
+          "source_fields": {
+            "full_name": "YWCA USA",
+            "license_no": "CH009720",
+            "profession": "Charities",
+            "license_type": "Charity",
+            "status": "Active",
+            "issue_date": "12/28/2011",
+            "expiry": "2/27/2028",
+            "last_ren": "1/8/2026"
+          }
+        },
+        {
+          "image": "recovered-set-1-CH003705.png",
+          "sha256": "add1177465a73b61d50d90f59ff276fb04e8388903d59c58775a31dab0b08f7d",
+          "source_fields": {
+            "full_name": "YWCA Of The U.S.A. National Board",
+            "license_no": "CH003705",
+            "profession": "Charities",
+            "license_type": "Charity",
+            "status": "Expired",
+            "issue_date": "",
+            "expiry": "6/12/2008",
+            "last_ren": "8/1/2007"
+          }
+        }
+      ]
+    },
+    {
+      "case": 18,
+      "candidate_count": 3,
+      "signed_UI_actions": 12,
+      "all_candidate_evidence_retained": true,
+      "source_and_application_gaps": 0,
+      "unmatched_originals": 0,
+      "UI_execution_sha256": "421863d7073f4bb985e48ed9d6605ec3314a4f823bd6602d7df1779a6efc46db",
+      "actual_actions_audit_sha256": "9fe82467a9a1cb2e5957c217b1a16b0dd8f6e44bc5c137d9ba2b4b98678e1b13",
+      "images": [
+        {
+          "image": "recovered-set-18-CH05756.png",
+          "sha256": "5f8be60ab380113d42944108d96da94468c36ab484e1973c53de2da4f128aea8",
+          "source_fields": {
+            "full_name": "American Civil Liberties Union Foundation, Inc.",
+            "license_no": "CH05756",
+            "profession": "Charities",
+            "license_type": "Charity",
+            "status": "Active",
+            "issue_date": "7/20/2004",
+            "expiry": "2/13/2027",
+            "last_ren": "2/19/2025"
+          }
+        },
+        {
+          "image": "recovered-set-18-CH012441.png",
+          "sha256": "359007dbe97035349dad8610ac2a3da4cf672231a53ea14f4d645c057c0bbbb2",
+          "source_fields": {
+            "full_name": "American Civil Liberties Union Foundation of Georgia, Inc.",
+            "license_no": "CH012441",
+            "profession": "Charities",
+            "license_type": "Charity",
+            "status": "Active",
+            "issue_date": "12/16/2016",
+            "expiry": "12/16/2026",
+            "last_ren": "11/18/2024"
+          }
+        },
+        {
+          "image": "recovered-set-18-CH004137.png",
+          "sha256": "510307b72198fcb07986470501c18ac21460eb826a42a43b06fb0173d27eebe9",
+          "source_fields": {
+            "full_name": "American Civil Liberties Union, Inc.",
+            "license_no": "CH004137",
+            "profession": "Charities",
+            "license_type": "Charity",
+            "status": "Active",
+            "issue_date": "",
+            "expiry": "12/2/2028",
+            "last_ren": "12/16/2026"
+          }
+        }
+      ]
+    }
+  ],
+  "controller_sha256_normalized": "5e0cc48edd5f81a5a8bc63a139743368ddbb91deed7c775ffa5b5d154b9a4f55",
+  "images_are": "Rendered pages from actual saved source PDFs; original raw captures and full signed actions remain private.",
+  "visually_reviewed": true,
+  "bookkeeping": "One helper overwrote receipt identifier after clicking. Actual candidate IDs/actions were independently audited against original network request/response pairs; originals preserved. No source or signature substitution.",
+  "additional_qualified_organizations": 0,
+  "fresh_live_speed_credit": false,
+  "private_originals_root": "C:/Users/nyagh/AppData/Local/CharityClarityQA/local-live-mirror-20261230/ga-recovery-154/full-workflow"
+}

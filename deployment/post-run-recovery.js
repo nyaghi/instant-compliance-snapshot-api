@@ -27,13 +27,19 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     const pending = /^(?:Needs Review|Review required|Unable to Confirm|Unable to Verify|Site Not Reachable|No Confirmed Match|Unknown|Runner Timeout|Browser Verification Required|Search timed out|Registry check incomplete)$/i;
     return pending.test(statusLabel(row)) || pending.test(row.status) && statusLabel(row) !== 'Not Doing Business in Massachusetts';
   }
-  function optionalGeorgiaCandidate(row) {
+  const georgiaRecordKey = candidate => JSON.stringify(['identifier','name','ein','location','raw_status','expiration','initial','license_category']
+    .map(key => candidate[key] ?? ''));
+  function optionalGeorgiaCandidates(row) {
     if (row.state !== 'GA' || row.success !== true || row.confirmation_required || row.identity_review_decision ||
-        row.identity_review_evidence_final || row.identity_review?.candidates?.length !== 1) return;
-    const candidate = row.identity_review.candidates[0];
-    if (candidate.decision === 'accept' || candidate.decision === 'reject') return;
-    if (candidate.identifier && candidate.identifier === row.matched_registry_identifier &&
-        candidate.name && candidate.name === row.matched_registry_name) return candidate;
+        row.identity_review_evidence_final) return;
+    const review = row.identity_review, candidates = review?.candidates;
+    if (review?.scope !== 'this_snapshot' || !review.token || review.search_complete !== true || review.exclusive !== false ||
+        !Array.isArray(candidates) || candidates.length < 1 || candidates.length > 3 ||
+        !candidates.every(candidate => candidate?.id && candidate.name && !candidate.decision) ||
+        new Set(candidates.map(candidate => candidate.id)).size !== candidates.length ||
+        new Set(candidates.map(georgiaRecordKey)).size !== candidates.length) return;
+    if (row.matched_registry_identifier && candidates.some(candidate =>
+        candidate.identifier === row.matched_registry_identifier && candidate.name === row.matched_registry_name)) return candidates;
   }
   function freshGeorgiaReview(first, next) {
     const review = next?.identity_review, candidates = review?.candidates;
@@ -66,8 +72,8 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   }
   function plan(row) {
     if (californiaCandidateEvidence(row)) return 'candidate-evidence';
-    const candidate = optionalGeorgiaCandidate(row);
-    if (candidate && !snapshot(row) && !snapshot(candidate) && !unresolved(row)) return 'evidence';
+    const candidates = optionalGeorgiaCandidates(row);
+    if (candidates && (!snapshot(row) || candidates.some(candidate => !snapshot(candidate))) && !unresolved(row)) return 'evidence';
     if (protectedRow(row)) return '';
     if (unresolved(row)) return 'status';
     if (!row.status || row.success === false) return '';
@@ -99,22 +105,20 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
       return {...next, _request_id:first._request_id,
         reviewed_alternate_names:first.reviewed_alternate_names ?? next.reviewed_alternate_names};
     }
-    const candidate = optionalGeorgiaCandidate(first);
-    if (kind === 'evidence' && candidate) {
-      const fresh = next && optionalGeorgiaCandidate(next);
+    const candidates = optionalGeorgiaCandidates(first);
+    if (kind === 'evidence' && candidates) {
+      const fresh = next && optionalGeorgiaCandidates(next);
       if (!fresh || !/^\d{9}$/.test(ein) || digits(next.ein) !== ein || first.status !== next.status ||
           next.state !== first.state || next.organization_name !== first.organization_name ||
-          fresh.name !== candidate.name || fresh.identifier !== candidate.identifier ||
-          !fresh.id || next.identity_review?.scope !== 'this_snapshot' ||
-          !next.identity_review.token || next.identity_review.search_complete !== true ||
-          next.identity_review.exclusive !== false || !snapshot(fresh) || !snapshot(next) ||
-          fresh.evidence_url !== next.evidence_url) return;
-      for (const key of ['computed_due_date','registration_date','renewal_date']) {
+          candidates.length !== fresh.length || !snapshot(next) || !fresh.every(snapshot)) return;
+      for (const key of ['computed_due_date','registration_date','renewal_date','matched_registry_identifier','matched_registry_name']) {
         if ((first[key] ?? '') !== (next[key] ?? '')) return;
       }
-      for (const key of ['ein','location','raw_status','expiration']) {
-        if ((fresh[key] ?? '') !== (candidate[key] ?? '')) return;
-      }
+      const priorKeys = new Set(candidates.map(georgiaRecordKey));
+      if (!fresh.every(candidate => priorKeys.has(georgiaRecordKey(candidate)))) return;
+      const selected = fresh.find(candidate => candidate.identifier === next.matched_registry_identifier &&
+        candidate.name === next.matched_registry_name);
+      if (selected?.evidence_url !== next.evidence_url) return;
       // Snapshot URLs are part of the signed review. Keep the retry's whole
       // response and token together so a subsequent decision retains evidence.
       // GA issues a new detail URL and signed candidate ID for each search;

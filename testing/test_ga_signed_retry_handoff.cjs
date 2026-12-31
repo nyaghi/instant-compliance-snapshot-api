@@ -16,6 +16,11 @@ const nativeProvenance=JSON.parse(fs.readFileSync(path.join(evidence,'native-evi
 assert.equal(nativeProvenance.before.accept_retained_snapshot,false);
 assert.equal(nativeProvenance.after.accept_retained_snapshot,true);
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,nativeProvenance.source_image))).digest('hex'),nativeProvenance.source_image_sha256);
+const setProvenance=JSON.parse(fs.readFileSync(path.join(evidence,'multi-record-evidence-recovery-provenance.json'),'utf8'));
+assert.deepEqual(setProvenance.after.map(c=>c.candidate_count),[1,2,3]);
+assert.deepEqual(setProvenance.after.map(c=>c.signed_UI_actions),[4,8,12]);
+for(const control of setProvenance.after)for(const source of control.images)
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,source.image))).digest('hex'),source.sha256);
 const create=vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/post-run-recovery.js'),'utf8')+'\ncreatePostRunRecovery',
   {AbortController,performance,setTimeout,clearTimeout});
 const original={state:'GA',ein:'510211993',organization_name:'American Hiking Society',
@@ -87,6 +92,38 @@ async function exercise(next,first=original){
       .map(r=>({identity_review:{...optionalReady.identity_review,...r}}))]) {
     assert.equal((await exercise({...optionalReady,...change},optionalMissing)).row,optionalMissing);
     controls++;
+  }
+  // Actual native failure controls 228 exposed the same omission with the
+  // two-record YWCA and three-record national/Georgia ACLU sets. These are
+  // observed source facts with synthetic protocol IDs, tokens and PDF URLs.
+  for(const records of [recovered.identity_review.candidates,
+    [{id:'national-foundation',identifier:'CH05756',name:'American Civil Liberties Union Foundation, Inc.',raw_status:'Active',expiration:'2027-02-13'},
+     {id:'georgia-foundation',identifier:'CH012441',name:'American Civil Liberties Union Foundation of Georgia, Inc.',raw_status:'Active',expiration:'2026-12-16'},
+     {id:'national-union',identifier:'CH004137',name:'American Civil Liberties Union, Inc.',raw_status:'Active',expiration:'2028-12-02'}]]) {
+    const selected=records[records.length===3?0:1];
+    const complete={...recovered,matched_registry_identifier:selected.identifier,matched_registry_name:selected.name,
+      identity_review:{...recovered.identity_review,token:'synthetic-complete-set',
+        candidates:records.map(c=>({...c,decision:'',evidence_url:pdf}))}};
+    const missing={...complete,evidence_url:'',identity_review:{...complete.identity_review,token:'synthetic-missing-set',
+      candidates:complete.identity_review.candidates.map(c=>({...c,evidence_url:''}))}};
+    const handed=await exercise(complete,missing);
+    assert.equal(handed.calls,1,'recover missing evidence for the complete signed1–3 record set');
+    assert.equal(handed.row.identity_review,complete.identity_review);
+    const reordered={...complete,identity_review:{...complete.identity_review,
+      candidates:[...complete.identity_review.candidates].reverse().map(c=>({...c,id:c.id+'-new-session'}))}};
+    assert.equal((await exercise(reordered,missing)).row.identity_review,reordered.identity_review);
+    for(const candidates of [complete.identity_review.candidates.slice(1),
+      [...complete.identity_review.candidates,complete.identity_review.candidates[0]],
+      complete.identity_review.candidates.map((c,i)=>i?c:{...c,evidence_url:''}),
+      complete.identity_review.candidates.map((c,i)=>i?c:{...c,expiration:'2099-01-01'}),
+      complete.identity_review.candidates.map((c,i)=>i?c:{...c,decision:'accept'})]) {
+      assert.equal((await exercise({...complete,identity_review:{...complete.identity_review,candidates}},missing)).row,missing);
+      controls++;
+    }
+    const partial={...missing,evidence_url:pdf,identity_review:{...missing.identity_review,
+      candidates:missing.identity_review.candidates.map((c,i)=>({...c,evidence_url:i?'':pdf}))}};
+    assert.equal((await exercise(complete,partial)).row.identity_review,complete.identity_review,
+      'recover a missing alternative even when the selected record already has its snapshot');
   }
   // An empty optional review is an ordinary conclusive backend response in
   // the existing controller contract. The new review branch must not claim it.
