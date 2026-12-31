@@ -53,13 +53,16 @@ async function test(base) {
     }
   }
   if (base.state === 'GA') {
-    const c = {identifier:base.matched_registry_identifier, name:base.organization_name};
-    const row = {...good, matched_registry_name:c.name, evidence_url:'', identity_review:{candidates:[c]}};
-    const fresh = {...row, identity_review:{candidates:[{...c,evidence_url:pdf}]}};
+    const c = {id:'first-session',identifier:base.matched_registry_identifier, name:base.organization_name};
+    const review = {scope:'this_snapshot',token:'synthetic-missing-evidence',search_complete:true,exclusive:false,candidates:[c]};
+    const row = {...good, matched_registry_name:c.name, evidence_url:'', identity_review:review};
+    const fresh = {...row,evidence_url:pdf,identity_review:{...review,token:'synthetic-recovered-evidence',
+      candidates:[{...c,id:'new-source-session',evidence_url:pdf}]}};
     const saved = harness(row,()=>fresh);
     await saved.runner.start([row],{});
     assert.equal(saved.row.evidence_url,pdf);
     assert.equal(saved.row.identity_review.candidates[0].evidence_url,pdf);
+    assert.equal(saved.row.identity_review,fresh.identity_review,'keep the new evidence with its signed review');
     for (const changed of [{...fresh,ein:'000000000'}, {...fresh,status:'Exempt'}, {...fresh,computed_due_date:'2028-12-11'},
         {...fresh,matched_registry_identifier:'different'}, {...fresh,confirmation_required:true}]) {
       const h=harness(row,()=>changed); await h.runner.start([row],{}); assert.equal(h.row,row);

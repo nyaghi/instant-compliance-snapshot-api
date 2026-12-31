@@ -103,12 +103,24 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
     if (kind === 'evidence' && candidate) {
       const fresh = next && optionalGeorgiaCandidate(next);
       if (!fresh || !/^\d{9}$/.test(ein) || digits(next.ein) !== ein || first.status !== next.status ||
+          next.state !== first.state || next.organization_name !== first.organization_name ||
           fresh.name !== candidate.name || fresh.identifier !== candidate.identifier ||
-          first.computed_due_date !== next.computed_due_date) return;
-      const url = snapshot(fresh) ? fresh.evidence_url : snapshot(next) ? next.evidence_url : '';
-      if (url) return {...first, evidence_url:url, evidence_capture:'captured', identity_review:{...first.identity_review,
-        candidates:[{...candidate, evidence_url:url}]}};
-      return;
+          !fresh.id || next.identity_review?.scope !== 'this_snapshot' ||
+          !next.identity_review.token || next.identity_review.search_complete !== true ||
+          next.identity_review.exclusive !== false || !snapshot(fresh) || !snapshot(next) ||
+          fresh.evidence_url !== next.evidence_url) return;
+      for (const key of ['computed_due_date','registration_date','renewal_date']) {
+        if ((first[key] ?? '') !== (next[key] ?? '')) return;
+      }
+      for (const key of ['ein','location','raw_status','expiration']) {
+        if ((fresh[key] ?? '') !== (candidate[key] ?? '')) return;
+      }
+      // Snapshot URLs are part of the signed review. Keep the retry's whole
+      // response and token together so a subsequent decision retains evidence.
+      // GA issues a new detail URL and signed candidate ID for each search;
+      // compare the stable license/name/source facts, not those session keys.
+      return {...next, _request_id:first._request_id,
+        reviewed_alternate_names:first.reviewed_alternate_names ?? next.reviewed_alternate_names};
     }
     if (!next || !/^\d{9}$/.test(ein) || digits(next.ein) !== ein || next.state !== first.state ||
         !next.status || next.success === false || protectedRow(next) || unresolved(next)) return;

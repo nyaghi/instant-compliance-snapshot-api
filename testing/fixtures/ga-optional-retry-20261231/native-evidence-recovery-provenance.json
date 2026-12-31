@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-31",
+  "state": "GA",
+  "organization": "CHILDREN'S HUNGER FUND",
+  "ein": "954335462",
+  "source_image": "children-hunger-recovered-source.png",
+  "source_image_sha256": "204a2b7507de3f501d81f2c58bced155b9fcd1ab52c242c2aad3ce86e448a0ce",
+  "source_contract": "Real GA search/detail source uses a new Details.aspx result UUID for each search; stable license CH008983 and full facts match. Signed review candidate IDs change with that URL.",
+  "fault": "Explicit test-only native captureScreenshot/startScreencast rejection on the first real GA tab. No source response or signing substitution.",
+  "before": {
+    "folder": "ga-native-evidence-fault-220",
+    "execution_sha256": "e9aed71765b2e2cb285b72d7f0868265d3b23f84e209c2730ca27e53b91ac95d",
+    "accept_retained_snapshot": false
+  },
+  "after": {
+    "folder": "ga-native-evidence-fixed-223",
+    "execution_sha256": "ce56ad54810e0d636bddb2ed728228dd970682d3722cf654564414dc6cf9603d",
+    "accept_retained_snapshot": true,
+    "candidate_evidence_retained_after_accept_reject_undo": true,
+    "source_gaps": 0,
+    "unmatched_originals": 0
+  },
+  "additional_qualified_organizations": 0,
+  "fresh_live_speed_credit": false,
+  "private_originals_root": "C:/Users/nyagh/AppData/Local/CharityClarityQA/local-live-mirror-20261230/ga-recovery-154/full-workflow"
+}

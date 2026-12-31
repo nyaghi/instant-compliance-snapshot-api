@@ -12,6 +12,10 @@ for(const source of provenance.sources)
 const requiredProvenance=JSON.parse(fs.readFileSync(path.join(evidence,'required-review-provenance.json'),'utf8'));
 assert.equal(requiredProvenance.after.signed_UI_decisions,4);
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,requiredProvenance.source_image))).digest('hex'),requiredProvenance.source_image_sha256);
+const nativeProvenance=JSON.parse(fs.readFileSync(path.join(evidence,'native-evidence-recovery-provenance.json'),'utf8'));
+assert.equal(nativeProvenance.before.accept_retained_snapshot,false);
+assert.equal(nativeProvenance.after.accept_retained_snapshot,true);
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,nativeProvenance.source_image))).digest('hex'),nativeProvenance.source_image_sha256);
 const create=vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/post-run-recovery.js'),'utf8')+'\ncreatePostRunRecovery',
   {AbortController,performance,setTimeout,clearTimeout});
 const original={state:'GA',ein:'510211993',organization_name:'American Hiking Society',
@@ -55,6 +59,35 @@ async function exercise(next,first=original){
   }
   const reviewed={...original,identity_review_decision:'accept'};
   assert.equal((await exercise(recovered,reviewed)).calls,0,'never overwrite a user decision');
+  // Actual screenshot-failure workflow 220 recovered a PDF but retained the
+  // first token. Accept then lost that PDF. This component reconstruction uses
+  // synthetic signatures; the saved full workflow exercises genuine signing.
+  const optionalReady={...recovered,identity_review:{...recovered.identity_review,
+    token:'synthetic-fresh-evidence-token',candidates:[recovered.identity_review.candidates[1]]}};
+  const optionalMissing={...optionalReady,evidence_url:'',identity_review:{...optionalReady.identity_review,
+    token:'synthetic-prior-missing-evidence-token',
+    candidates:optionalReady.identity_review.candidates.map(c=>({...c,evidence_url:''}))}};
+  const evidenceReady=await exercise(optionalReady,optionalMissing);
+  assert.equal(evidenceReady.row.identity_review,optionalReady.identity_review,
+    'evidence recovery must transfer the fresh signed review, never graft a PDF onto the old token');
+  assert.equal(evidenceReady.row.evidence_url,pdf);
+  assert.equal(evidenceReady.row._request_id,optionalMissing._request_id);
+  const newSourceSession={...optionalReady,identity_review:{...optionalReady.identity_review,
+    candidates:optionalReady.identity_review.candidates.map(c=>({...c,id:'fresh-session-id',
+      source_url:'https://verify.sos.ga.gov/verification/Details.aspx?result=fresh-session'}))}};
+  assert.equal((await exercise(newSourceSession,optionalMissing)).row.identity_review,newSourceSession.identity_review,
+    'a new real source session has new URLs and candidate IDs; transfer its complete signed response');
+  for(const change of [{state:'DC'},{ein:'000000000'},{organization_name:'Other'},
+    {status:'Current'},{computed_due_date:'2099-01-01'},{registration_date:'2099-01-01'},
+    {renewal_date:'2099-01-01'},{evidence_url:''},
+    ...[{token:''},{scope:'other_snapshot'},{search_complete:false},{exclusive:true},
+      {candidates:optionalReady.identity_review.candidates.map(c=>({...c,id:''}))},
+      ...['identifier','name','ein','location','raw_status','expiration','evidence_url']
+        .map(key=>({candidates:optionalReady.identity_review.candidates.map(c=>({...c,[key]:'changed'}))}))]
+      .map(r=>({identity_review:{...optionalReady.identity_review,...r}}))]) {
+    assert.equal((await exercise({...optionalReady,...change},optionalMissing)).row,optionalMissing);
+    controls++;
+  }
   // An empty optional review is an ordinary conclusive backend response in
   // the existing controller contract. The new review branch must not claim it.
   const ordinary=await exercise({...recovered,identity_review:{...recovered.identity_review,candidates:[]}});

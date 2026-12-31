@@ -34,7 +34,8 @@
       "blank legacy exempt",
       "literal EXEMPT"
     ],
-    "missing_fields": "Blank date remains blank; source address retrieval error is not corroborated identity"
+    "missing_fields": "Blank date remains blank; source address retrieval error is not corroborated identity",
+    "session_identity": "Details.aspx result UUID and review candidate ID change on each search; they are not stable license identifiers. Preserve fresh signed response and evidence together."
   },
   "observed_source_statuses": [
     "Active",
@@ -46,5 +47,6 @@
   "incident_comparison": "Existing Hiking original source images and fresh captures retain the same source structure. Demonstrated failure is frontend recovery adoption, not an established portal-format change.",
   "regression_provenance": "testing/fixtures/ga-optional-retry-20261231/required-review-provenance.json",
   "final_candidate_full_gate": "pending after required-review correction",
-  "automatic_monitoring": false
+  "automatic_monitoring": false,
+  "native_evidence_recovery_regression": "testing/fixtures/ga-optional-retry-20261231/native-evidence-recovery-provenance.json"
 }
