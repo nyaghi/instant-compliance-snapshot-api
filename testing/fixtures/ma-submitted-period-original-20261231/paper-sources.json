@@ -1,0 +1,17 @@
+{
+  "record": {
+    "record_id": "a095e000009HkhyAAC",
+    "ago_account": "046070",
+    "ein": "340714585",
+    "name": "CLEVELAND CLINIC FOUNDATION"
+  },
+  "source_url": "https://masscharities.my.site.com/FilingSearch/sfc/servlet.shepherd/document/download/0694U00000BMAAzQAP",
+  "provenance": {
+    "captured_at": "2026-12-31",
+    "har_folder": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ma-period-cohort-122\\paper-bound-130\\062-340714585-originals",
+    "source_image": "testing/fixtures/gates22-23/cleveland-ma-2020.tiff",
+    "conservation_ocr": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ma-period-cohort-122\\paper-bound-130\\105-261154515\\original-scan-ocr.txt",
+    "conservation_ocr_sha256": "6e6e5825c7ad632ba61d1313262e52788ceca4ba84b7d7db1f95db2b67dc8a7f"
+  },
+  "classification": "Original-source regression replay; not a new live validation or distinct-organization credit"
+}

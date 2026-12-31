@@ -25927,6 +25927,12 @@ def ma_read_legacy_form_pc(page, completed: dict, account: str, read_progress=No
                         registry_record=record, document_url=row["url"], allow_older_period=allow_older_period)
                     if evidence:
                         evidence["legacy_period_row_reread"] = True
+            if evidence and evidence.get("legacy_scanned_form_pc"):
+                from deployment.state_snapshots import CURRENT, capture_ma_scan
+                try:
+                    capture_ma_scan(CURRENT.get(), scanned, record, row["url"], text)
+                except Exception:
+                    pass
         if evidence:
             evidence["source_url"] = row["url"]
         return evidence
@@ -26035,13 +26041,15 @@ def ma_read_latest_form_pc(page, result, body: str, completed=None) -> dict:
                     name_key = complete_name_identity_key(record["name"])
                     if not any(complete_name_identity_key(line) == name_key for line in text.splitlines()):
                         return context
-                    from deployment.state_snapshots import CURRENT, capture_ma_formpc
-                    evidence["source_url"] = detail.url
-                    try:
-                        capture_ma_formpc(CURRENT.get(), detail, evidence)
-                    except Exception:
-                        pass
                 evidence["source_url"] = detail.url
+                # The selected submitted period controls the deadline for both
+                # EIN-bound and attachment-bound identities. Preserve its own
+                # existing popup before closing it in either path.
+                from deployment.state_snapshots import CURRENT, capture_ma_formpc
+                try:
+                    capture_ma_formpc(CURRENT.get(), detail, evidence)
+                except Exception:
+                    pass
                 forms.append(evidence)
             finally:
                 if detail is not None:

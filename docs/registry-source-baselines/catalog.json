@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T00:13:04.284690+00:00",
+  "updated_at": "2026-12-31T14:47:30.272251+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 7,
-  "not_cataloged_states": 31,
+  "cataloged_states": 8,
+  "not_cataloged_states": 30,
   "entries": [
     {
       "state": "AK",
@@ -128,9 +128,9 @@
     },
     {
       "state": "MA",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged",
+      "last_verified_capture_at": "2026-12-31T14:47:30.272251+00:00",
+      "baseline_manifest": "docs/registry-source-baselines/ma-2026-12-31.json"
     },
     {
       "state": "MD",

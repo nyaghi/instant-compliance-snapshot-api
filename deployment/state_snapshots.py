@@ -485,9 +485,16 @@ def capture_ma_scan(run, scanned, record, source_url, text):
     if (u.scheme!='https' or u.netloc!='masscharities.my.site.com' or u.query or u.fragment
         or not re.fullmatch(r'/FilingSearch/sfc/servlet\.shepherd/document/download/069[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?',u.path)):return
     eins={digits(x) for x in re.findall(r'(?<!\d)\d{2}[- ]?\d{7}(?!\d)',text)}
-    if eins!={run.ein} or not source_name_present(record.get('name',''),text,'MA'):return
+    if eins!={run.ein}:return
     accounts=re.findall(r"Attorney\s+General(?:['’]s)?\s+Account\s*#?\s*:?\s*(\d{6})(?!\d)",text,re.I)
     if any(x.lstrip('0')!=record['ago_account'].lstrip('0') for x in accounts):return
+    # Preserve the same identity proof already accepted by the paper reader.
+    # Some printed names omit a legal suffix, or place a stamped AGO number
+    # before its label; the exact EIN and exact account still bind that page.
+    account_readable=bool(re.search(r'(?<!\d)0*'+re.escape(record['ago_account'].lstrip('0'))+r'(?!\d)',text))
+    if not source_name_present(record.get('name',''),text,'MA') and not account_readable:
+        from registry_snapshot_server import ma_scanned_registry_identity
+        if not ma_scanned_registry_identity(text,record['ago_account'],run.ein,record,source_url):return
     if scanned.tell()!=0 or not 0<scanned.width*scanned.height<=20_000_000:return
     original=io.BytesIO();scanned.save(original,format='PNG');raw=original.getvalue()
     if not 0<len(raw)<=MAX_BYTES or time.monotonic()>=DEADLINE.get():return
@@ -501,16 +508,16 @@ def capture_ma_scan(run, scanned, record, source_url, text):
     bindings[hashlib.sha256(raw).hexdigest()]['url']=source_url
 
 
-def ma_selected_scan(run, ordered, row):
+def ma_selected_scan(run, ordered, row, *, require_bound=False):
     """Pair only the same selected account's original scan and original list."""
     if (run.state!='MA' or row.get('state')!='MA' or digits(row.get('ein',''))!=run.ein
         or row.get('success') is not True
-        or row.get('status') in {'Not Registered','Unable to Confirm','Site Not Reachable','Unable to Verify'}):return ordered
+        or row.get('status') in {'Not Registered','Unable to Confirm','Site Not Reachable','Unable to Verify'}):return [] if require_bound else ordered
     identifier=str(row.get('matched_registry_identifier') or '')
     name=row.get('matched_registry_name','')
     for detail in ordered:
         proof=getattr(run,'ma_scan_bindings',{}).get(hashlib.sha256(detail[1]).hexdigest(),{})
-        if (not proof or detail[2]!='image' or detail[0]!=proof.get('url')
+        if (not proof or detail[2]!='image' or detail[0]!=proof.get('url') or detail[0]!=row.get('source_url')
             or proof.get('ein')!=run.ein or proof.get('ago_account')!=identifier
             or key(proof.get('name',''))!=key(name)):continue
         for listing in ordered:
@@ -520,11 +527,12 @@ def ma_selected_scan(run, ordered, row):
                 or run.ein not in digits(listing[3]) or not source_name_present(name,listing[3],'MA')
                 or not re.search(r'(?<![\w])'+re.escape(identifier)+r'(?![\w])',listing[3])):continue
             raw=json.dumps([base64.b64encode(d[1]).decode('ascii') for d in (listing,detail)]).encode('utf8')
-            if len(raw)>MAX_BYTES:return ordered
+            if len(raw)>MAX_BYTES:return [] if require_bound else ordered
             paired=(detail[0],raw,'image_pages',(listing[3]+'\n\n'+detail[3])[:20000],detail[4],
                 'Original filing list and '+detail[5])
             return [paired,*ordered]
-    return ordered
+    if require_bound:run.errors.append('MA_selected_scanned_form_pc_original_unavailable')
+    return [] if require_bound else ordered
 
 
 def capture_ma_formpc(run, page, evidence):

@@ -132,7 +132,7 @@ def preserves_activity_identity(result):
 
 
 def select(run, ordered, row):
-    """Never substitute a filing attachment for the charity View more page."""
+    """Retain the bound original source that controls the selected conclusion."""
     from deployment.state_snapshots import MAX_BYTES, digits, key
     if run.state != 'MA':
         return ordered
@@ -142,7 +142,14 @@ def select(run, ordered, row):
     from deployment import ma_exemption_filing
     if row.get('status_reason') == ma_exemption_filing.REASON:
         return ma_exemption_filing.select(run, ordered, row)
-    if row.get('status_reason') == 'MA_SUBMITTED_FORM_PC_FISCAL_PERIOD' and evidence.get('attachment_identity'):
+    if row.get('status_reason') == 'MA_SUBMITTED_FORM_PC_FISCAL_PERIOD' and evidence.get('legacy_scanned_form_pc'):
+        from deployment.state_snapshots import ma_selected_scan
+        return ma_selected_scan(run, ordered, row, require_bound=True)[:1]
+    source = urlsplit(str(evidence.get('source_url', '')))
+    electronic_period = (source.scheme == 'https' and source.netloc == 'masscharities.my.site.com'
+                         and re.fullmatch(r'/FilingSearch/s/detail/[A-Za-z0-9]{15,18}', source.path)
+                         and not source.query and not source.fragment)
+    if row.get('status_reason') == 'MA_SUBMITTED_FORM_PC_FISCAL_PERIOD' and (evidence.get('attachment_identity') or electronic_period):
         from deployment.state_snapshots import ma_selected_originals
         return ma_selected_originals(run, ordered, row, require_bound=True)[:1]
     if row.get('status_reason') == 'MA_FORM_PC_DETAIL_UNCONFIRMED':
