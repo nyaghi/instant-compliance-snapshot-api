@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "state": "GA",
+  "organization": "SAINT JOHN'S UNIVERSITY",
+  "ein": "453656162",
+  "input_identity": "Collegeville, MN from own EIN-linked discovery",
+  "source_identity": "St. John’s University, 8000 Utopia Parkway, Jamaica NY11439; source exemption without license/dates",
+  "as_of": "2026-12-31",
+  "bug": "Recovery discarded a complete genuinely signed required identity review",
+  "before_controller_commit": "a18a817a1bd6b611874d9b2177fef237e0edb18c",
+  "after_controller_sha256": "2ec404a38461d38530b3006ccdd7b87e5cee7020d6071da6655bc10b846a39b9",
+  "disclosed_fault": "First actual GA collector job transport aborted. The normal retry acquired this owner’s real source pages; no substituted records/status/ready/signatures.",
+  "before": {
+    "output": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-required-review-fresh-fault-206",
+    "execution_sha256": "611feff57a13f454426d2eefec1027497efd38d12bf64cd94f58bb803c8ba9cd",
+    "visible_result": "Review required; no candidate controls"
+  },
+  "after": {
+    "output": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-required-review-fixed-fault-209",
+    "execution_sha256": "55d14d81235160973a09cff387816a863d7f5541723bcf672395773d186c7076",
+    "visible_result": "Confirm match; actual reject-all and Undo controls complete",
+    "signed_UI_decisions": 4,
+    "application_source_gaps": 0,
+    "browser_source_gaps": 0,
+    "unmatched_original_documents": 0
+  },
+  "source_image": "st-john-required-review.png",
+  "source_image_sha256": "293842678a6417786fdb71af33198c4fd1de9204a6ab2a4baf79c7e3e0d4f15c",
+  "original_HAR_sha256": "d56c0c1fa10cc4e56927d71162c7189b6cc5870f4dd0ab2a423af79ebfc22de2",
+  "qualification_credit": 0,
+  "fresh_speed_credit": false,
+  "synthetic_component_controls": "Separate test file uses explicit signature placeholders; zero organization credit"
+}

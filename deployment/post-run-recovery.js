@@ -37,19 +37,22 @@ function createPostRunRecovery({lookup, contains, commit, display, rowBusy, hist
   }
   function freshGeorgiaReview(first, next) {
     const review = next?.identity_review, candidates = review?.candidates;
-    // A completed Georgia retry can retain optional identity cards alongside
-    // its calculated status. Transfer that fresh signed response intact;
-    // do not turn its undecided cards into automatic identity decisions.
+    // A completed retry may need an identity decision or retain optional
+    // cards beside its calculated status. Transfer its complete fresh signed
+    // response; recovery never accepts or rejects any identity.
+    const optional = Array.isArray(candidates) && next?.success === true && !unresolved(next) && !next.confirmation_required && snapshot(next) &&
+      candidates.some(candidate => candidate && candidate.identifier === next.matched_registry_identifier &&
+        candidate.name === next.matched_registry_name);
+    const required = Array.isArray(candidates) && next?.success === false && next.confirmation_required === true &&
+      next.status === 'Unable to Confirm' && candidates.every(candidate => candidate && snapshot(candidate));
     return first.state === 'GA' && next?.state === 'GA' &&
-      next.organization_name === first.organization_name && next.success === true &&
-      !unresolved(next) && !next.confirmation_required && !next.identity_review_decision &&
-      !next.identity_review_evidence_final && snapshot(next) &&
+      next.organization_name === first.organization_name && !next.identity_review_decision &&
+      !next.identity_review_evidence_final &&
       review?.search_complete === true && review.exclusive === false &&
       Array.isArray(candidates) && candidates.length > 0 && candidates.length <= 3 &&
       candidates.every(candidate => candidate?.id && candidate.name && !candidate.decision) &&
       new Set(candidates.map(candidate => candidate.id)).size === candidates.length &&
-      candidates.some(candidate => candidate.identifier === next.matched_registry_identifier &&
-        candidate.name === next.matched_registry_name);
+      (optional || required);
   }
   function californiaCandidateEvidence(row) {
     const review = row.identity_review;

@@ -9,6 +9,9 @@ assert.equal(provenance.observed_failure.outcome,'unresolved');
 assert.equal(provenance.observed_failure.retry_status,'Upcoming Filing');
 for(const source of provenance.sources)
   assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,source.native_image))).digest('hex'),source.native_image_sha256);
+const requiredProvenance=JSON.parse(fs.readFileSync(path.join(evidence,'required-review-provenance.json'),'utf8'));
+assert.equal(requiredProvenance.after.signed_UI_decisions,4);
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(evidence,requiredProvenance.source_image))).digest('hex'),requiredProvenance.source_image_sha256);
 const create=vm.runInNewContext(fs.readFileSync(path.join(root,'deployment/post-run-recovery.js'),'utf8')+'\ncreatePostRunRecovery',
   {AbortController,performance,setTimeout,clearTimeout});
 const original={state:'GA',ein:'510211993',organization_name:'American Hiking Society',
@@ -57,6 +60,27 @@ async function exercise(next,first=original){
   const ordinary=await exercise({...recovered,identity_review:{...recovered.identity_review,candidates:[]}});
   assert.equal(ordinary.row.status,recovered.status);
   assert.equal(ordinary.events[0].outcome,'recovered');
+  // Real Saint John's full workflow returned two numberless exempt records
+  // after a disclosed first-job transport abort. Required confirmation must
+  // reach the user intact, without being mistaken for a conclusive match.
+  const requiredFirst={...original,organization_name:"SAINT JOHN'S UNIVERSITY",ein:'453656162'};
+  const required={...requiredFirst,confirmation_required:true,
+    identity_review:{scope:'this_snapshot',token:'synthetic-required-controller-token',search_complete:true,exclusive:false,
+      candidates:[{id:'source-entry-2016',identifier:'',name:"St. John's University",decision:'',evidence_url:pdf},
+                  {id:'source-entry-2015',identifier:'',name:"St. John's University",decision:'',evidence_url:pdf}]}};
+  const handed=await exercise(required,requiredFirst);
+  assert.equal(handed.row.identity_review,required.identity_review,'required review keeps its fresh signed response');
+  assert.equal(handed.row.confirmation_required,true);
+  assert.equal(handed.row.success,false,'identity is still unconfirmed');
+  assert.equal(handed.row.status,'Unable to Confirm');
+  assert.equal(handed.events[0].outcome,'identity_review');
+  for(const change of [{ein:'000000000'},{state:'NV'},{organization_name:'Different'},
+    {confirmation_required:false},{status:'Not Registered'},{success:true},{identity_review_decision:'accept'},
+    {identity_review:{...required.identity_review,search_complete:false}},
+    {identity_review:{...required.identity_review,token:''}},
+    {identity_review:{...required.identity_review,candidates:required.identity_review.candidates.map(c=>({...c,evidence_url:''}))}}]){
+    assert.equal((await exercise({...required,...change},requiredFirst)).row,requiredFirst);controls++;
+  }
   console.log(JSON.stringify({controller_regressions:1,supplemental_protocol_controls:controls+1,
     independently_evidenced_qualified_organizations:0,source:'observed field reconstruction; synthetic signature placeholder'}));
 })().catch(error=>{console.error(error);process.exitCode=1;});

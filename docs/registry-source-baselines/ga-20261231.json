@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "state": "GA",
+  "captured_as_of": "2026-12-31",
+  "scope": "GA full local fresh source workflows; not staging or all-state speed validation",
+  "original_evidence_root": "C:\\Users\\nyagh\\AppData\\Local\\CharityClarityQA\\local-live-mirror-20261230\\ga-recovery-154\\full-workflow\\ga-100-fresh-local-190",
+  "reviewed_distinct_organizations_on_initial_candidate": 100,
+  "fresh_local": 99,
+  "full_original_source_replay": 1,
+  "original_plan_sha256": "2da8f132cffd5b85f70f8ed404c96f1178a8f67219e1a0653de7deead338c53f",
+  "search_url": "https://verify.sos.ga.gov/verification/Search.aspx?facility=Y",
+  "search_contract": {
+    "method": "ASP.NET form POST with actual viewstate/session fields",
+    "profession": "Charities",
+    "query": "reviewed name prefix with trailing wildcard",
+    "results": "SearchResults.aspx six-column grid; complete empty grid can lack literal no-record text",
+    "pagination": "datagrid page controls; never infer negative from incomplete grid"
+  },
+  "detail_contract": {
+    "path": "Details.aspx?result=<source record key>",
+    "primary": "Primary spans before associated-license tables",
+    "fields": [
+      "full_name",
+      "license_no",
+      "profession",
+      "license_type",
+      "status",
+      "issue_date",
+      "expiry",
+      "last_ren"
+    ],
+    "observed_identifiers": [
+      "CH numbered including five-digit suffix",
+      "blank legacy exempt",
+      "literal EXEMPT"
+    ],
+    "missing_fields": "Blank date remains blank; source address retrieval error is not corroborated identity"
+  },
+  "observed_source_statuses": [
+    "Active",
+    "Expired",
+    "Lapsed",
+    "Registration Terminated",
+    "Exempt"
+  ],
+  "incident_comparison": "Existing Hiking original source images and fresh captures retain the same source structure. Demonstrated failure is frontend recovery adoption, not an established portal-format change.",
+  "regression_provenance": "testing/fixtures/ga-optional-retry-20261231/required-review-provenance.json",
+  "final_candidate_full_gate": "pending after required-review correction",
+  "automatic_monitoring": false
+}

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:47:30.272251+00:00",
+  "updated_at": "2026-12-31T20:46:21.899178+00:00",
   "scope": "38-state source-baseline inventory; not a live availability check.",
   "automatic_monitoring": false,
-  "cataloged_states": 8,
-  "not_cataloged_states": 30,
+  "cataloged_states": 9,
+  "not_cataloged_states": 29,
   "entries": [
     {
       "state": "AK",
@@ -65,9 +65,14 @@
     },
     {
       "state": "GA",
-      "status": "not_cataloged",
-      "last_verified_capture_at": null,
-      "baseline_manifest": null
+      "status": "cataloged_fresh_local_source_contract",
+      "last_verified_capture_at": "2026-12-31",
+      "baseline_manifest": "docs/registry-source-baselines/ga-20261231.json",
+      "fresh_live_product_validation": "pending",
+      "limitations": [
+        "Local Windows workflow, not Render worker/queue equivalence",
+        "Final candidate gate and staging validation remain pending"
+      ]
     },
     {
       "state": "HI",
